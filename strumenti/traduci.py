@@ -6,6 +6,7 @@ Applicare una traduzione:        python3 strumenti/traduci.py applica cap00 file
 
 Il testo si traduce a unità (un paragrafo, una cella, un titolo). Le formule restano fuori:
 nel testo compaiono come $1, $2... e tornano al loro posto da sole, così non si possono rovinare.
+Le righe F1, F2... sono le scritte delle figure; T1, T2... le parole dentro le formule, in \\text{}.
 Marcatori: **grassetto**, __corsivo__, | a capo, [[testo del collegamento]], # numero del paragrafo.
 """
 import importlib.util
@@ -25,11 +26,15 @@ PAROLE = {"MCD": "GCD", "mcm": "LCM", "con ": "with ", "per ogni ": "for every "
           "tasso": "rate", "totale": "whole", "nuovo": "new", "vecchio": "old"}
 
 
+MISURE = {"km", "dm", "cm", "mm", "kg", "ml", "km/h", "m/s", "min", "rad"}
+
+
 def formula_en(f):
     """Convenzioni inglesi: punto decimale, virgola per le migliaia, segno ÷ per la divisione."""
     f = re.sub(r"\\text\{([^}]*)\}", lambda m: "\\text{" + PAROLE.get(m.group(1), m.group(1)) + "}", f)
     # I due punti sono una divisione, tranne nelle scale (1 : 25 000) e dopo un quantificatore.
-    if not re.search(r"\\exists|\\forall|25\\,000", f):
+    # e nelle funzioni f : A \to B, dove comunque nei sorgenti si scrive \colon.
+    if not re.search(r"\\exists|\\forall|\\to|\\mapsto|\\mid|\\{|25\\,000", f):
         f = re.sub(r" ?: ?(?!=)", lambda m: r" \div ", f)
     f = re.sub(r"(?<=\d)\{,\}(?=[\d\\])", ".", f)
     f = re.sub(r"(?<=\d)\\,(?=\d{3}(?!\d))", "{,}", f)
@@ -71,8 +76,14 @@ def pezzi(html):
     return [re.sub(r"\x00(\d+)\x00", lambda m: fs[int(m.group(1))], x) for x in BLOCCO.split(h)]
 
 
+def cartella(cap):
+    trovate = list((RADICE / "sorgenti").glob(f"parte-*/{cap}"))
+    assert len(trovate) == 1, f"{cap}: {trovate}"
+    return trovate[0]
+
+
 def file_capitolo(cap):
-    d = RADICE / "sorgenti" / "parte-1" / cap
+    d = cartella(cap)
     conf = json.loads((d / "capitolo.json").read_text(encoding="utf-8"))
     return d, [f for p in conf["pagine"] for f in p["pezzi"]]
 
@@ -92,6 +103,8 @@ def unita(cap):
 
 def etichette(cap):
     d, files = file_capitolo(cap)
+    if not (d / "figure.py").exists():
+        return []
     spec = importlib.util.spec_from_file_location("fig", d / "figure.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
@@ -105,6 +118,18 @@ def etichette(cap):
     return out
 
 
+def parole(cap):
+    """Le parole dentro \\text{...} che non sono già in PAROLE."""
+    d, files = file_capitolo(cap)
+    out = []
+    for f in files:
+        for u in FORMULA.findall((d / f).read_text(encoding="utf-8")):
+            for t in re.findall(r"\\text\{([^}]*)\}", u):
+                if re.search(r"[a-zà-ù]{2}|\b[aeo]\b", t) and t not in PAROLE and t.strip() not in MISURE and t not in out:
+                    out.append(t)
+    return out
+
+
 if __name__ == "__main__":
     comando, cap = sys.argv[1:3]
     if comando == "estrai":
@@ -113,18 +138,23 @@ if __name__ == "__main__":
             print(f"{k}\t" + re.sub(r"\$(\d+)\$", lambda m: f"${m.group(1)}:" + re.sub(r"\s+", " ", fs[int(m.group(1)) - 1][2:-2].strip()) + "$", t).replace("\n", " "))
         for k, t in enumerate(etichette(cap), 1):
             print(f"F{k}\t{t}")
+        for k, t in enumerate(parole(cap), 1):
+            print(f"T{k}\t{t}")
     else:
         trad = {}
         for riga in Path(sys.argv[3]).read_text(encoding="utf-8").splitlines():
             if riga.strip():
                 k, t = riga.split("\t", 1)
                 assert k not in trad, f"doppio {k}"
-                trad[k] = t.strip()
-        viste, et = unita(cap), etichette(cap)
-        manca = [k for k in viste.values() if str(k) not in trad] + [f"F{k}" for k in range(1, len(et) + 1) if f"F{k}" not in trad]
+                trad[k] = t.strip() if k[0] != "T" else t
+        viste, et, pa = unita(cap), etichette(cap), parole(cap)
+        manca = ([k for k in viste.values() if str(k) not in trad] + [f"F{k}" for k in range(1, len(et) + 1) if f"F{k}" not in trad]
+                 + [f"T{k}" for k in range(1, len(pa) + 1) if f"T{k}" not in trad])
         assert not manca, f"mancano: {manca}"
+        # Gli spazi attorno alle parole nelle formule restano quelli dell'originale.
+        PAROLE.update({t: re.match(r"\s*", t).group() + trad[f"T{k}"].strip() + re.search(r"\s*$", t).group() for k, t in enumerate(pa, 1)})
         d, files = file_capitolo(cap)
-        out = RADICE / "sorgenti" / "en" / "part-1" / cap.replace("cap", "ch")
+        out = RADICE / "sorgenti" / "en" / d.parent.name.replace("parte", "part") / cap.replace("cap", "ch")
         out.mkdir(parents=True, exist_ok=True)
         for f in files:
             res = []
@@ -138,4 +168,4 @@ if __name__ == "__main__":
                 res.append(u.replace(s, nuovo))
             (out / f).write_text("".join(res), encoding="utf-8")
         (out / "figure.json").write_text(json.dumps({t: trad[f"F{k}"] for k, t in enumerate(et, 1)}, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"{cap}: {len(viste)} unità, {len(et)} etichette")
+        print(f"{cap}: {len(viste)} unità, {len(et)} etichette, {len(pa)} parole nelle formule")

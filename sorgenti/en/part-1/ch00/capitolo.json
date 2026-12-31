@@ -2,9 +2,6 @@
   "lingua": "en",
   "figure": "sorgenti/parte-1/cap00/figure.py",
   "uscita": "chapters/part-1",
-  "collegamenti": {
-    "SOLUZIONI": "ch00-test-solutions.html"
-  },
   "pagine": [
     {
       "file": "ch00-basic-arithmetic.html",

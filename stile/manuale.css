@@ -219,3 +219,34 @@ svg text.ins { fill: var(--ink); }
 td.no { background: var(--f3-fill); font-weight: 700; }
 td.si { background: var(--f4-fill); font-weight: 700; }
 td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }

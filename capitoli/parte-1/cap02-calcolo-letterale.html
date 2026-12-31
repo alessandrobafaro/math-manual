@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-radice="../../" data-cap="c02">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -228,6 +228,37 @@ svg text.ins { fill: var(--ink); }
 td.no { background: var(--f3-fill); font-weight: 700; }
 td.si { background: var(--f4-fill); font-weight: 700; }
 td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
 </style>
 <script>
 window.MathJax = {
@@ -259,6 +290,7 @@ window.MathJax = {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
 </head>
 <body>
+<nav class="avanza"><a href="../../index.html">Programma</a><span class="binario"><i id="p-cap-barra"></i></span><span id="p-cap" class="cifra"></span></nav>
 <main class="page">
 <p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 2</p>
 <h1>Calcolo letterale</h1>
@@ -304,7 +336,7 @@ window.MathJax = {
 <section id="lettere">
 <h2><span class="n">1</span>Lettere al posto dei numeri</h2>
 
-<h3><span class="n">1.1</span>Un trucco che funziona sempre</h3>
+<h3 id="c02-1-1"><span class="n">1.1</span>Un trucco che funziona sempre</h3>
 <p>Pensa un numero. Raddoppialo, aggiungi 10, dividi per 2, togli il numero che avevi pensato. Il risultato è 5.</p>
 <p>Funziona con 3, con 100 e con \(-7\). Per sapere se funziona <em>sempre</em> non basta provare: gli esempi non dimostrano (Capitolo 1, paragrafo 4.2). Serve un calcolo che non dipenda dal numero scelto. Lo chiamiamo \(n\) e facciamo i conti senza sapere quanto vale:</p>
 \[ \frac{2n + 10}{2} - n = n + 5 - n = 5 \]
@@ -316,14 +348,16 @@ window.MathJax = {
   <li><strong>un numero fissato ma non precisato</strong>, come \(a\) in «il quadrato di lato \(a\)»: si chiama anche <em>parametro</em>.</li>
 </ul>
 
-<h3><span class="n">1.2</span>Scrittura e valore</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-1-1" data-w="2.9"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-1-2"><span class="n">1.2</span>Scrittura e valore</h3>
 <p>Il segno di moltiplicazione si omette: \(3ab\) è \(3 \cdot a \cdot b\). Il numero va davanti. Il coefficiente 1 non si scrive: \(x\) è \(1x\), \(-x\) è \(-1x\).</p>
 <p>L'ordine delle operazioni resta quello del Capitolo 0. In \(3x^2\) l'esponente riguarda solo \(x\); per elevare tutto si scrive \((3x)^2\), che vale \(9x^2\).</p>
 <p>Un'<strong>espressione letterale</strong> diventa un numero quando si dà un valore alle lettere. Il numero va messo <strong>tra parentesi</strong>, perché prende il posto della lettera tutto intero, segno compreso. Per \(x = -3\):</p>
 \[ \begin{aligned} x^2 &= (-3)^2 = 9 \\ -x^2 &= -(-3)^2 = -9 \\ 2x^2 - 5x &= 2 \cdot (-3)^2 - 5 \cdot (-3) \\ &= 18 + 15 = 33 \end{aligned} \]
 <p>Senza parentesi la seconda riga diventerebbe \(--3^2\), che non significa niente, e la terza perderebbe un segno.</p>
 
-<h3><span class="n">1.3</span>Quando due scritture sono la stessa cosa</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-1-2" data-w="5.5"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c02-1-3"><span class="n">1.3</span>Quando due scritture sono la stessa cosa</h3>
 <p>\(2(x + 1)\) e \(2x + 2\) danno lo stesso risultato per ogni \(x\): si possono scambiare in qualunque calcolo. Tutto il capitolo consiste nel passare da una scrittura a un'altra equivalente.</p>
 <p>Come si controlla?</p>
 <ul>
@@ -332,22 +366,25 @@ window.MathJax = {
 </ul>
 <p>Provare un numero resta un ottimo controllo dei propri conti, se si evitano 0 e 1: con questi due valori troppe cose diverse coincidono. Meglio 2, 3 o 10. Nel paragrafo 5.6 si vedrà che per i polinomi un numero <em>sufficiente</em> di prove diventa una vera dimostrazione.</p>
 
-<h3><span class="n">1.4</span>Dalle parole alle formule</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-1-3" data-w="1.9"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-1-4"><span class="n">1.4</span>Dalle parole alle formule</h3>
 <p>La difficoltà è l'ordine: in italiano l'ultima operazione è spesso la prima parola. «Il doppio della somma di \(a\) e \(b\)» è un doppio, e quello che si raddoppia è una somma: \(2(a + b)\). «La somma del doppio di \(a\) e di \(b\)» è una somma: \(2a + b\).</p>
 <p>Quantità legate tra loro si scrivono con la stessa lettera: tre interi consecutivi sono \(n\), \(n + 1\), \(n + 2\).</p>
 <p>Il numero con decine \(d\) e unità \(u\) è \(10d + u\). Non è \(du\), che sarebbe un prodotto.</p>
+<label class="fatto"><input type="checkbox" data-sez="c02-1-4" data-w="2.3"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
 </section>
 
 <section id="monomi">
 <h2><span class="n">2</span>Monomi</h2>
 
-<h3><span class="n">2.1</span>Solo moltiplicazioni</h3>
+<h3 id="c02-2-1"><span class="n">2.1</span>Solo moltiplicazioni</h3>
 <p>Un <strong>monomio</strong> è un prodotto di numeri e lettere, con le lettere elevate a esponenti naturali: \(5x^2y\), \(-\frac{2}{3}a^3\), \(x\), \(7\).</p>
 <p>In \(5x^2y\) il numero 5 è il <strong>coefficiente</strong>, \(x^2y\) è la <strong>parte letterale</strong>. Il <strong>grado</strong> conta i fattori letterali: \(x^2y = x \cdot x \cdot y\) ha grado 3. Un numero diverso da zero ha grado 0, perché non ha lettere. Al monomio 0 non si assegna un grado.</p>
 <p>Non sono monomi \(x + 1\), che è una somma, e \(\frac{1}{x}\), che divide per una lettera.</p>
 <p>Il grado ha un significato geometrico. Se \(x\) è una lunghezza, \(3x\) è una lunghezza, \(3x^2\) un'area, \(3x^3\) un volume.</p>
 
-<h3><span class="n">2.2</span>Sommare: solo pezzi della stessa forma</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-2-1" data-w="2.4"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-2-2"><span class="n">2.2</span>Sommare: solo pezzi della stessa forma</h3>
 <p>\(2x + 3x = 5x\) è la distributiva letta all'indietro: \(2x + 3x = (2 + 3)x\). Si possono raccogliere solo fattori comuni, quindi la parte letterale deve essere la stessa.</p>
 <p>Due monomi con la stessa parte letterale si dicono <strong>simili</strong>. L'ordine delle lettere non conta: \(3xy\) e \(5yx\) sono simili, \(3x^2y\) e \(3xy^2\) no.</p>
 <div class="rule-box">
@@ -356,7 +393,8 @@ window.MathJax = {
 </div>
 <p>La somma \(5x^2 + 2x\) invece resta com'è. Non è un conto lasciato a metà: è già il risultato.</p>
 
-<h3><span class="n">2.3</span>Moltiplicare, elevare, dividere</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-2-2" data-w="1.7"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-2-3"><span class="n">2.3</span>Moltiplicare, elevare, dividere</h3>
 <p>Nei prodotti non serve che i monomi siano simili. Si possono riordinare i fattori, e poi si contano:</p>
 \[ \begin{aligned} & (3x^2y) \cdot (-2xy^3) \\ &= (3 \cdot (-2)) \cdot (x^2 \cdot x) \cdot (y \cdot y^3) \\ &= -6x^3y^4 \end{aligned} \]
 <p>I gradi si sommano: \(3 + 4 = 7\).</p>
@@ -366,7 +404,8 @@ window.MathJax = {
 \[ \begin{aligned} & (12x^5y^2) : (-4x^2y) \\ &= \frac{12}{-4} \cdot \frac{x^5}{x^2} \cdot \frac{y^2}{y} = -3x^3y \end{aligned} \]
 <p>Il risultato è un monomio solo se sopra ci sono abbastanza fattori di ogni lettera. \(x^2 : x^5\) è \(\frac{1}{x^3}\), una frazione algebrica: argomento del Capitolo 3. E la divisione presuppone \(x\) e \(y\) diversi da zero.</p>
 
-<h3><span class="n">2.4</span>Massimo comune divisore e minimo comune multiplo</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-2-3" data-w="6.1"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c02-2-4"><span class="n">2.4</span>Massimo comune divisore e minimo comune multiplo</h3>
 <p>Le lettere si comportano come i numeri primi del Capitolo 0. \(12x^3y\) e \(18x^2z\) si scompongono così:</p>
 \[ \begin{aligned} 12x^3y &= 2^2 \cdot 3 \cdot x^3 \cdot y \\ 18x^2z &= 2 \cdot 3^2 \cdot x^2 \cdot z \end{aligned} \]
 <ul>
@@ -374,12 +413,13 @@ window.MathJax = {
   <li><strong>mcm:</strong> tutti i fattori, con l'esponente più grande: \(36x^3yz\).</li>
 </ul>
 <p>Il MCD serve per raccogliere (paragrafo 6.2), il mcm per sommare le frazioni algebriche (Capitolo 3).</p>
+<label class="fatto"><input type="checkbox" data-sez="c02-2-4" data-w="2.6"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
 </section>
 
 <section id="polinomi">
 <h2><span class="n">3</span>Polinomi</h2>
 
-<h3><span class="n">3.1</span>Che cos'è un polinomio</h3>
+<h3 id="c02-3-1"><span class="n">3.1</span>Che cos'è un polinomio</h3>
 <p>Un <strong>polinomio</strong> è una somma di monomi, detti <strong>termini</strong>. Le differenze sono comprese: \(x^2 - 3x\) è \(x^2 + (-3x)\). Il segno fa parte del termine.</p>
 <p>Prima di tutto si <strong>riduce</strong>, cioè si sommano i termini simili. Poi conviene ordinarlo, dall'esponente più alto al più basso:</p>
 \[ 4x - x^3 + 2 + 3x = -x^3 + 7x + 2 \]
@@ -391,13 +431,15 @@ window.MathJax = {
 <p>Due polinomi ridotti sono <strong>uguali</strong> quando hanno gli stessi coefficienti. In quel caso danno gli stessi valori per ogni \(x\). Che valga anche il contrario non è scontato, e si dimostra nel paragrafo 5.6.</p>
 <p>Con più lettere il grado è quello del termine di grado più alto: \(x^2y + xy + y^2\) ha grado 3. Se tutti i termini hanno lo stesso grado il polinomio si dice <strong>omogeneo</strong>: è il caso di \(a^2 + 2ab + b^2\).</p>
 
-<h3><span class="n">3.2</span>Somma e differenza</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-3-1" data-w="6.4"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c02-3-2"><span class="n">3.2</span>Somma e differenza</h3>
 <p>Si sommano i termini simili. L'unica attenzione è per il meno davanti a una parentesi, che moltiplica per \(-1\) <em>tutti</em> i termini (Capitolo 0, paragrafo 1.8):</p>
 \[ \begin{aligned} & (3x^2 - x + 4) - (x^2 - 5x + 1) \\ &= 3x^2 - x + 4 - x^2 + 5x - 1 \\ &= 2x^2 + 4x + 3 \end{aligned} \]
 <p><strong>Controllo</strong> con \(x = 2\): \(14 - (-5) = 19\), e \(8 + 8 + 3 = 19\).</p>
 <p>Il grado può scendere, se i termini più alti si annullano: \((x^2 + x) - (x^2 - 1) = x + 1\).</p>
 
-<h3><span class="n">3.3</span>Prodotto: ogni termine per ogni termine</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-3-2" data-w="3.4"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-3-3"><span class="n">3.3</span>Prodotto: ogni termine per ogni termine</h3>
 <p>Un monomio per un polinomio è la distributiva: \(2x(x^2 - 3x + 5) =\) \(2x^3 - 6x^2 + 10x\).</p>
 <p>Per due polinomi la figura è un rettangolo tagliato in entrambe le direzioni.</p>
 <figure class="narrow">
@@ -421,7 +463,8 @@ window.MathJax = {
 </div>
 <p>I termini simili stanno sulle diagonali. Il risultato è \(2x^3 + 5x^2 - 14x + 3\).</p>
 
-<h3><span class="n">3.4</span>Il grado del prodotto</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-3-3" data-w="8.9"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 2% del capitolo</span></label>
+<h3 id="c02-3-4"><span class="n">3.4</span>Il grado del prodotto</h3>
 <p>Nel prodotto il termine più alto nasce in un modo solo: dal più alto del primo per il più alto del secondo. Nessun altro prodotto può raggiungerlo, quindi niente può cancellarlo.</p>
 <div class="rule-box">
   <p class="tag">Regola</p>
@@ -429,13 +472,14 @@ window.MathJax = {
 </div>
 <p>Allo stesso modo il termine noto del prodotto è il prodotto dei termini noti. Primo e ultimo termine si controllano quindi a colpo d'occhio. Nell'esempio sopra: \(2x \cdot x^2 = 2x^3\) e \(-3 \cdot (-1) = 3\).</p>
 <p>La regola tornerà due volte: per mostrare che la divisione ha un solo risultato (5.3) e per sapere quando una scomposizione è finita (6.8).</p>
+<label class="fatto"><input type="checkbox" data-sez="c02-3-4" data-w="1.8"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
 </section>
 
 <section id="notevoli">
 <h2><span class="n">4</span>Prodotti notevoli</h2>
 <p>Sono prodotti che capitano così spesso che conviene riconoscerli. Non aggiungono niente alla regola «ogni termine per ogni termine»: se se ne dimentica uno, si rifà il prodotto.</p>
 
-<h3><span class="n">4.1</span>Il quadrato di un binomio</h3>
+<h3 id="c02-4-1"><span class="n">4.1</span>Il quadrato di un binomio</h3>
 <figure class="narrow">
 <svg viewBox="0 0 220 200" role="img" aria-label="Quadrato di lato a+b diviso in a al quadrato, due rettangoli ab e b al quadrato."><rect class="f1" x="44" y="30" width="110" height="110"/><text class="t1" x="99" y="90" text-anchor="middle">a²</text><text x="99" y="21" text-anchor="middle">a</text><rect class="f2" x="154" y="30" width="50" height="110"/><text class="t2" x="179" y="90" text-anchor="middle">ab</text><text x="179" y="21" text-anchor="middle">b</text><text x="30" y="90" text-anchor="middle">a</text><rect class="f2" x="44" y="140" width="110" height="50"/><text class="t2" x="99" y="170" text-anchor="middle">ab</text><rect class="f4" x="154" y="140" width="50" height="50"/><text class="t4" x="179" y="170" text-anchor="middle">b²</text><text x="30" y="170" text-anchor="middle">b</text></svg>
 <figcaption>Un quadrato di lato \(a + b\). I due quadrati \(a^2\) e \(b^2\) non lo riempiono: restano due rettangoli \(ab\).</figcaption>
@@ -458,7 +502,8 @@ window.MathJax = {
 <p>Funziona anche con i numeri: \(98^2 =\) \((100 - 2)^2 =\) \(10\,000 - 400 + 4 =\) \(9604\).</p>
 <p>Infine \((a - b)^2 = (b - a)^2\): numeri opposti hanno lo stesso quadrato.</p>
 
-<h3><span class="n">4.2</span>Somma per differenza</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-4-1" data-w="14.3"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c02-4-2"><span class="n">4.2</span>Somma per differenza</h3>
 <figure>
 <svg viewBox="0 0 400 166" role="img" aria-label="A sinistra un quadrato di lato a senza l'angolo b al quadrato, tagliato in due rettangoli. A destra gli stessi due rettangoli affiancati: base a+b, altezza a−b."><defs><marker id="sd-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="28" y="30" width="116" height="76"/><rect class="f2" x="28" y="106" width="76" height="40"/><rect class="hole" x="104" y="106" width="40" height="40"/><text class="t3" x="124" y="131" text-anchor="middle">b²</text><text x="86" y="21" text-anchor="middle">a</text><text class="small" x="22" y="73" text-anchor="end">a−b</text><text x="18" y="131" text-anchor="middle">b</text><text class="small" x="66" y="163" text-anchor="middle">a−b</text><line class="arc" x1="152" y1="68" x2="188" y2="68" marker-end="url(#sd-1)"/><rect class="f1" x="198" y="30" width="116" height="76"/><rect class="f2" x="314" y="30" width="40" height="76"/><text x="256" y="21" text-anchor="middle">a</text><text x="334" y="21" text-anchor="middle">b</text><text x="360" y="73" text-anchor="start">a − b</text><path class="tick" d="M198 111 v6 H354 v-6"/><text x="276" y="133" text-anchor="middle">a + b</text></svg>
 <figcaption>Al quadrato \(a^2\) manca l'angolo \(b^2\). La striscia gialla, spostata a destra, trasforma la forma in un rettangolo: base \(a + b\), altezza \(a - b\).</figcaption>
@@ -471,7 +516,8 @@ window.MathJax = {
 <p>Per riconoscerlo si cerca un termine che conserva il segno e uno che lo cambia. In \((-x + 5)(-x - 5)\) quello che lo conserva è \(-x\): il risultato è \((-x)^2 - 25 = x^2 - 25\).</p>
 <p>Con i numeri: \(47 \cdot 53 =\) \((50 - 3)(50 + 3) =\) \(2500 - 9 =\) \(2491\).</p>
 
-<h3><span class="n">4.3</span>Il quadrato di un trinomio</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-4-2" data-w="4.0"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-4-3"><span class="n">4.3</span>Il quadrato di un trinomio</h3>
 <figure class="narrow">
 <svg viewBox="0 0 240 222" role="img" aria-label="Quadrato di lato a+b+c diviso in nove: a², b², c² sulla diagonale e due volte ab, ac, bc."><rect class="f1" x="44" y="30" width="88" height="88"/><text class="t1" x="88" y="79" text-anchor="middle">a²</text><text x="88" y="21" text-anchor="middle">a</text><rect class="f2" x="132" y="30" width="58" height="88"/><text class="t2" x="161" y="79" text-anchor="middle">ab</text><text x="161" y="21" text-anchor="middle">b</text><rect class="f2" x="190" y="30" width="36" height="88"/><text class="t2" x="208" y="79" text-anchor="middle">ac</text><text x="208" y="21" text-anchor="middle">c</text><text x="30" y="79" text-anchor="middle">a</text><rect class="f2" x="44" y="118" width="88" height="58"/><text class="t2" x="88" y="152" text-anchor="middle">ab</text><rect class="f1" x="132" y="118" width="58" height="58"/><text class="t1" x="161" y="152" text-anchor="middle">b²</text><rect class="f2" x="190" y="118" width="36" height="58"/><text class="t2" x="208" y="152" text-anchor="middle">bc</text><text x="30" y="152" text-anchor="middle">b</text><rect class="f2" x="44" y="176" width="88" height="36"/><text class="t2" x="88" y="199" text-anchor="middle">ac</text><rect class="f2" x="132" y="176" width="58" height="36"/><text class="t2" x="161" y="199" text-anchor="middle">bc</text><rect class="f1" x="190" y="176" width="36" height="36"/><text class="t1" x="208" y="199" text-anchor="middle">c²</text><text x="30" y="199" text-anchor="middle">c</text></svg>
 <figcaption>Tre pezzi per lato, nove rettangoli. Sulla diagonale i quadrati; fuori dalla diagonale ogni prodotto compare due volte.</figcaption>
@@ -479,7 +525,8 @@ window.MathJax = {
 \[ \begin{aligned} (a + b + c)^2 = {} & a^2 + b^2 + c^2 \\ & + 2ab + 2ac + 2bc \end{aligned} \]
 <p>La stessa griglia vale per quattro o più termini: tutti i quadrati, più il doppio di ogni coppia.</p>
 
-<h3><span class="n">4.4</span>Il cubo di un binomio</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-4-3" data-w="5.2"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+<h3 id="c02-4-4"><span class="n">4.4</span>Il cubo di un binomio</h3>
 <p>Si moltiplica ancora una volta per \(a + b\):</p>
 \[ \begin{aligned} (a + b)^3 &= (a + b)(a^2 + 2ab + b^2) \\ &= a^3 + 2a^2b + ab^2 \\ &\quad + a^2b + 2ab^2 + b^3 \\ &= a^3 + 3a^2b + 3ab^2 + b^3 \end{aligned} \]
 <p>I 3 hanno un significato: un cubo di spigolo \(a + b\), tagliato una volta in ogni direzione, dà 8 pezzi di quattro tipi.</p>
@@ -491,7 +538,8 @@ window.MathJax = {
 <p>Con la differenza i segni si alternano, perché \(-b\) elevato a esponente dispari è negativo:</p>
 \[ (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3 \]
 
-<h3><span class="n">4.5</span>Le potenze successive: il triangolo di Tartaglia</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-4-4" data-w="11.6"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<h3 id="c02-4-5"><span class="n">4.5</span>Le potenze successive: il triangolo di Tartaglia</h3>
 <p>I coefficienti di \((a + b)^2\) sono 1, 2, 1. Quelli di \((a + b)^3\) sono 1, 3, 3, 1. Per la quarta potenza si moltiplica di nuovo per \(a + b\). Da dove può arrivare \(a^2b^2\)? Solo da due posti: \(3a^2b \cdot b\) e \(3ab^2 \cdot a\). Il coefficiente è \(3 + 3 = 6\).</p>
 <p>Succede così per tutti: ogni coefficiente è la somma dei due vicini della riga precedente.</p>
 <figure>
@@ -502,7 +550,8 @@ window.MathJax = {
 \[ \begin{aligned} (a + b)^4 = {} & a^4 + 4a^3b + 6a^2b^2 \\ & + 4ab^3 + b^4 \end{aligned} \]
 <p>Per \((a + b)^{20}\) servirebbero venti righe. Una formula diretta esiste, e si ottiene contando in quanti modi si scelgono le \(b\), come con le lastre del cubo: è il binomio di Newton, nel Capitolo 15.</p>
 
-<h3><span class="n">4.6</span>Completare il quadrato</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-4-5" data-w="12.1"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 2% del capitolo</span></label>
+<h3 id="c02-4-6"><span class="n">4.6</span>Completare il quadrato</h3>
 <p>In \(x^2 + 6x\) la lettera compare due volte. Si può riscrivere in modo che compaia una volta sola? Si taglia il rettangolo \(6x\) in due strisce uguali e le si appoggia su due lati del quadrato.</p>
 <figure class="narrow">
 <svg viewBox="0 0 220 198" role="img" aria-label="Quadrato di lato x+3: x al quadrato e due strisce 3x sono colorati, l'angolo di area 9 è tratteggiato."><rect class="f1" x="44" y="30" width="110" height="110"/><text class="t1" x="99" y="90" text-anchor="middle">x²</text><text x="99" y="21" text-anchor="middle">x</text><rect class="f2" x="154" y="30" width="48" height="110"/><text class="t2" x="178" y="90" text-anchor="middle">3x</text><text x="178" y="21" text-anchor="middle">3</text><text x="30" y="90" text-anchor="middle">x</text><rect class="f2" x="44" y="140" width="110" height="48"/><text class="t2" x="99" y="169" text-anchor="middle">3x</text><rect class="hole" x="154" y="140" width="48" height="48"/><text class="t3" x="178" y="169" text-anchor="middle">9</text><text x="30" y="169" text-anchor="middle">3</text></svg>
@@ -520,7 +569,8 @@ window.MathJax = {
 <p>In questa forma si legge una cosa nuova. Un quadrato non è mai negativo, quindi \((x - 2)^2 + 3\) vale almeno 3, e vale proprio 3 quando \(x = 2\). Dalla forma di partenza non si vedeva.</p>
 <p>La formula di secondo grado, con la sua radice e il suo \(\pm\), è questo calcolo fatto una volta per tutte con le lettere. Arriva nel Capitolo 6.</p>
 
-<h3><span class="n">4.7</span>Differenza e somma di cubi</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-4-6" data-w="8.6"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<h3 id="c02-4-7"><span class="n">4.7</span>Differenza e somma di cubi</h3>
 <p>\(a^2 - b^2\) contiene il fattore \(a - b\). Succede lo stesso per \(a^3 - b^3\):</p>
 <figure>
 <svg viewBox="0 0 388 120" role="img" aria-label="Due righe di prodotti incolonnati: a³ + a²b + ab² e sotto −a²b − ab² − b³. Al centro si cancellano, resta a³ − b³."><text class="t1" x="20" y="32" text-anchor="start">a · (…)</text><text class="t2" x="20" y="68" text-anchor="start">−b · (…)</text><line class="axis" x1="16" y1="84" x2="372" y2="84"/><text x="20" y="108" text-anchor="start">somma</text><rect class="f3" x="178" y="15" width="56" height="24"/><rect class="f3" x="178" y="51" width="56" height="24"/><rect class="f3" x="242" y="15" width="56" height="24"/><rect class="f3" x="242" y="51" width="56" height="24"/><text x="142" y="32" text-anchor="middle">a³</text><text x="206" y="32" text-anchor="middle">+ a²b</text><text x="270" y="32" text-anchor="middle">+ ab²</text><text x="206" y="68" text-anchor="middle">− a²b</text><text x="270" y="68" text-anchor="middle">− ab²</text><text x="334" y="68" text-anchor="middle">− b³</text><text class="big" x="142" y="108" text-anchor="middle">a³</text><text class="big" x="334" y="108" text-anchor="middle">− b³</text></svg>
@@ -535,18 +585,20 @@ window.MathJax = {
 <p>La stessa cancellazione a catena funziona con qualunque esponente:</p>
 \[ \begin{aligned} a^n - b^n = (a - b)(& a^{n-1} + a^{n-2}b + \ldots \\ & + ab^{n-2} + b^{n-1}) \end{aligned} \]
 <p>Con \(b = 1\) si ottiene un modo rapido per sommare le potenze: \(x^n - 1 =\) \((x - 1)(x^{n-1} + \ldots + x + 1)\). Per \(x = 2\) dice che \(1 + 2 + 4 + \ldots + 2^{n-1} = 2^n - 1\).</p>
+<label class="fatto"><input type="checkbox" data-sez="c02-4-7" data-w="14.9"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 3% del capitolo</span></label>
 </section>
 
 <section id="divisione">
 <h2><span class="n">5</span>Divisione tra polinomi</h2>
 
-<h3><span class="n">5.1</span>Dividere per un monomio</h3>
+<h3 id="c02-5-1"><span class="n">5.1</span>Dividere per un monomio</h3>
 <p>Dividere è moltiplicare per l'inverso, quindi vale la distributiva: si divide ogni termine.</p>
 \[ (6x^3 - 9x^2 + 3x) : 3x = 2x^2 - 3x + 1 \]
 <p>L'ultimo termine è 1, non 0: \(3x : 3x = 1\). <strong>Controllo:</strong> \(3x(2x^2 - 3x + 1)\) ridà il polinomio di partenza.</p>
 <p>Il contrario non vale. Un monomio diviso per una somma non si spezza: \(\frac{12}{2 + 4} = 2\), mentre \(\frac{12}{2} + \frac{12}{4} = 9\).</p>
 
-<h3><span class="n">5.2</span>La divisione con resto</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-5-1" data-w="1.7"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-5-2"><span class="n">5.2</span>La divisione con resto</h3>
 <p>Tra interi, \(47 = 7 \cdot 6 + 5\): si tolgono gruppi da 7 finché quello che avanza è più piccolo di 7. Tra polinomi l'idea è identica, ma «più piccolo» significa <strong>di grado minore</strong>.</p>
 <div class="rule-box">
   <p class="tag">Divisione con resto</p>
@@ -568,13 +620,15 @@ window.MathJax = {
 \[ \begin{aligned} & (x^2 - x + 2)(2x - 1) - x + 7 \\ &= 2x^3 - 3x^2 + 5x - 2 - x + 7 \\ &= 2x^3 - 3x^2 + 4x + 5 \end{aligned} \]
 <p>Due avvertenze. Il dividendo va ordinato, e i termini mancanti vanno scritti con coefficiente 0, altrimenti le colonne non corrispondono. E la procedura finisce sempre, perché a ogni passo il grado scende.</p>
 
-<h3><span class="n">5.3</span>Il risultato è uno solo</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-5-2" data-w="12.8"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c02-5-3"><span class="n">5.3</span>Il risultato è uno solo</h3>
 <p>Due persone che fanno la stessa divisione possono trovare quozienti diversi, entrambi giusti? No. Supponiamo di avere due risultati:</p>
 \[ BQ_1 + R_1 = BQ_2 + R_2 \]
 <p>Spostando i termini: \(B(Q_1 - Q_2) = R_2 - R_1\). Se \(Q_1\) e \(Q_2\) fossero diversi, a sinistra ci sarebbe un polinomio di grado almeno uguale a quello di \(B\), perché nel prodotto i gradi si sommano (3.4). Ma a destra il grado è minore di quello di \(B\). Contraddizione. Quindi \(Q_1 = Q_2\), e di conseguenza \(R_1 = R_2\).</p>
 <p>In pratica: <strong>se in qualunque modo si trovano \(Q\) e \(R\) che soddisfano l'uguaglianza, con \(R\) di grado abbastanza basso, sono quelli giusti.</strong> Lo useremo tra poco.</p>
 
-<h3><span class="n">5.4</span>Il teorema del resto</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-5-3" data-w="6.1"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 1% del capitolo</span></label>
+<h3 id="c02-5-4"><span class="n">5.4</span>Il teorema del resto</h3>
 <p>Il caso più importante è il divisore di primo grado \(x - a\). Il resto deve avere grado 0: è un numero \(R\).</p>
 \[ P(x) = (x - a) \cdot Q(x) + R \]
 <p>L'uguaglianza vale per ogni \(x\). Allora si può scegliere il valore che fa sparire il quoziente, cioè \(x = a\):</p>
@@ -592,7 +646,8 @@ window.MathJax = {
 <p>I due versi: se \(P(a) = 0\) il resto è zero, quindi \(P(x) = (x - a)Q(x)\). Viceversa, se \(P(x) = (x - a)Q(x)\), sostituendo \(a\) si ottiene zero.</p>
 <p>È il ponte tra due mondi. Da una parte «per quali numeri si annulla?», dall'altra «come si scompone?». Sono la stessa domanda.</p>
 
-<h3><span class="n">5.5</span>La regola di Ruffini, e perché funziona</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-5-4" data-w="9.2"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<h3 id="c02-5-5"><span class="n">5.5</span>La regola di Ruffini, e perché funziona</h3>
 <p>Per dividere per \(x - a\) c'è una scorciatoia con i soli coefficienti. Costruiamola per un polinomio di grado 3, \(c_3x^3 + c_2x^2 + c_1x + c_0\). Il quoziente ha grado 2: chiamiamolo \(px^2 + qx + r\), con resto \(s\). Moltiplichiamo:</p>
 \[ \begin{aligned} & (x - a)(px^2 + qx + r) + s \\ &= px^3 + (q - ap)x^2 \\ &\quad + (r - aq)x + (s - ar) \end{aligned} \]
 <p>Per ottenere il polinomio di partenza basta far coincidere i coefficienti, uno alla volta:</p>
@@ -607,7 +662,8 @@ window.MathJax = {
 <p>La regola vale solo per divisori del tipo \(x - a\). Per \(2x - 1\) si divide per \(x - \frac{1}{2}\) e poi si divide il quoziente per 2, perché \(2x - 1 = 2\left(x - \frac{1}{2}\right)\). Il resto non cambia:</p>
 \[ \begin{aligned} P(x) &= \left(x - \tfrac{1}{2}\right) \cdot Q(x) + R \\ &= (2x - 1) \cdot \frac{Q(x)}{2} + R \end{aligned} \]
 
-<h3><span class="n">5.6</span>Quante radici può avere un polinomio</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-5-5" data-w="25.2"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 5% del capitolo</span></label>
+<h3 id="c02-5-6"><span class="n">5.6</span>Quante radici può avere un polinomio</h3>
 <p>Sia \(P\) di grado \(n\), con una radice \(a_1\). Allora \(P(x) = (x - a_1)Q(x)\), e \(Q\) ha grado \(n - 1\).</p>
 <p>Se c'è un'altra radice \(a_2\), diversa dalla prima, sostituendola si ottiene \(0 = (a_2 - a_1) \cdot Q(a_2)\). Il primo fattore non è zero, quindi è zero il secondo: \(a_2\) è radice di \(Q\). Ogni nuova radice toglie dunque un fattore di primo grado, e il grado cala di 1. Dopo \(n\) radici resta un numero diverso da zero, che non si annulla mai.</p>
 <div class="rule-box">
@@ -621,12 +677,13 @@ window.MathJax = {
   <p>Due polinomi di grado al massimo \(n\) che coincidono per \(n + 1\) valori di \(x\) hanno gli stessi coefficienti, e coincidono per tutti gli altri.</p>
 </div>
 <p>Per i polinomi, quindi, un numero finito di prove può diventare una dimostrazione. Non contraddice il Capitolo 1: il «per ogni» lo garantisce il teorema, non gli esempi. Nella Parte IV la stessa idea servirà a costruire curve che passano per punti assegnati.</p>
+<label class="fatto"><input type="checkbox" data-sez="c02-5-6" data-w="10.5"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 2% del capitolo</span></label>
 </section>
 
 <section id="scomposizione">
 <h2><span class="n">6</span>Scomposizione</h2>
 
-<h3><span class="n">6.1</span>Perché scomporre</h3>
+<h3 id="c02-6-1"><span class="n">6.1</span>Perché scomporre</h3>
 <p>Scomporre un polinomio significa scriverlo come <strong>prodotto</strong> di polinomi di grado minore. È il calcolo della parte 3 fatto all'indietro: si parte dai pezzi e si cerca un rettangolo.</p>
 <figure>
 <svg viewBox="0 0 350 132" role="img" aria-label="Un quadrato x², cinque rettangoli x e sei quadratini si ricompongono in un rettangolo di lati x+3 e x+2."><defs><marker id="ri-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="8" y="34" width="54" height="54"/><text class="t1" x="35" y="66" text-anchor="middle">x²</text><rect class="f2" x="70" y="34" width="17" height="54"/><rect class="f2" x="91" y="34" width="17" height="54"/><rect class="f2" x="112" y="34" width="17" height="54"/><rect class="f2" x="133" y="34" width="17" height="54"/><rect class="f2" x="154" y="34" width="17" height="54"/><rect class="f4" x="8" y="98" width="17" height="17"/><rect class="f4" x="30" y="98" width="17" height="17"/><rect class="f4" x="52" y="98" width="17" height="17"/><rect class="f4" x="74" y="98" width="17" height="17"/><rect class="f4" x="96" y="98" width="17" height="17"/><rect class="f4" x="118" y="98" width="17" height="17"/><line class="arc" x1="179" y1="66" x2="209" y2="66" marker-end="url(#ri-1)"/><rect class="f1" x="237" y="26" width="54" height="54"/><text class="t1" x="264" y="58" text-anchor="middle">x²</text><rect class="f2" x="291" y="26" width="17" height="54"/><rect class="f2" x="308" y="26" width="17" height="54"/><rect class="f2" x="325" y="26" width="17" height="54"/><rect class="f2" x="237" y="80" width="54" height="17"/><rect class="f2" x="237" y="97" width="54" height="17"/><rect class="f4" x="291" y="80" width="17" height="17"/><rect class="f4" x="291" y="97" width="17" height="17"/><rect class="f4" x="308" y="80" width="17" height="17"/><rect class="f4" x="308" y="97" width="17" height="17"/><rect class="f4" x="325" y="80" width="17" height="17"/><rect class="f4" x="325" y="97" width="17" height="17"/><text x="264" y="18" text-anchor="middle">x</text><text x="316.5" y="18" text-anchor="middle">3</text><text x="227" y="58" text-anchor="middle">x</text><text x="227" y="102" text-anchor="middle">2</text></svg>
@@ -637,19 +694,22 @@ window.MathJax = {
 <p>Se \(a\) è diverso da zero, si può dividere per \(a\) e si trova \(b = 0\). L'altro verso è immediato. Con 0 funziona, con altri numeri no: da \(a \cdot b = 6\) non si ricava niente su \(a\) e \(b\) presi uno alla volta. Per questo nelle equazioni si porterà tutto da una parte, fino ad avere zero.</p>
 <p>Moltiplicare è una procedura, scomporre è una ricerca: bisogna provare. I metodi seguenti dicono dove cercare. In compenso il controllo è sempre facile, basta rifare il prodotto.</p>
 
-<h3><span class="n">6.2</span>Raccoglimento totale</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-1" data-w="4.9"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-6-2"><span class="n">6.2</span>Raccoglimento totale</h3>
 <p>È la distributiva da destra a sinistra. Si raccoglie il MCD dei termini (2.4):</p>
 \[ \begin{aligned} & 6x^3y - 9x^2y^2 + 3x^2y \\ &= 3x^2y(2x - 3y + 1) \end{aligned} \]
 <p>Dentro la parentesi va il quoziente di ogni termine per il fattore raccolto. Un termine raccolto per intero lascia 1, non sparisce. I termini dentro sono sempre tanti quanti erano fuori.</p>
 <p>È il primo metodo da provare, sempre: rende più semplice tutto ciò che segue.</p>
 
-<h3><span class="n">6.3</span>Raccoglimento parziale</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-2" data-w="2.2"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c02-6-3"><span class="n">6.3</span>Raccoglimento parziale</h3>
 <p>In \(x^3 - 2x^2 + 3x - 6\) non c'è un fattore comune a tutti. Ce n'è uno in ogni metà:</p>
 \[ \begin{aligned} & x^3 - 2x^2 + 3x - 6 \\ &= x^2(x - 2) + 3(x - 2) \\ &= (x - 2)(x^2 + 3) \end{aligned} \]
 <p>La seconda riga non è ancora una scomposizione, perché l'ultima operazione è una somma. Lo diventa perché le due parentesi sono <strong>uguali</strong>: si raccoglie \((x - 2)\) come se fosse una lettera sola.</p>
 <p>Se le parentesi vengono opposte, si raccoglie un segno meno: \(x(x - 2) + 3(2 - x) =\) \(x(x - 2) - 3(x - 2)\). Se vengono diverse, si prova un altro raggruppamento o un altro metodo.</p>
 
-<h3><span class="n">6.4</span>Riconoscere i prodotti notevoli</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-3" data-w="5.1"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+<h3 id="c02-6-4"><span class="n">6.4</span>Riconoscere i prodotti notevoli</h3>
 <ul>
   <li><strong>Due termini, differenza di quadrati:</strong> \(4x^2 - 25 = (2x + 5)(2x - 5)\).</li>
   <li><strong>Due termini, cubi:</strong> \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</li>
@@ -660,7 +720,8 @@ window.MathJax = {
 <p>Anche qui \(a\) e \(b\) possono essere espressioni intere:</p>
 \[ \begin{aligned} (x + 1)^2 - 9 &= (x + 1 + 3)(x + 1 - 3) \\ &= (x + 4)(x - 2) \end{aligned} \]
 
-<h3><span class="n">6.5</span>Trinomi di secondo grado: somma e prodotto</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-4" data-w="5.3"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+<h3 id="c02-6-5"><span class="n">6.5</span>Trinomi di secondo grado: somma e prodotto</h3>
 <p>Moltiplicando \((x + m)(x + n)\) si ottiene \(x^2 + (m + n)x + mn\). Al contrario, per scomporre \(x^2 + sx + p\) si cercano <strong>due numeri con somma \(s\) e prodotto \(p\)</strong>.</p>
 <p>Conviene partire dal prodotto, perché le possibilità sono poche. Per \(x^2 + 2x - 15\):</p>
 <ul>
@@ -677,7 +738,8 @@ window.MathJax = {
 <p>I due pezzi del termine centrale sono \(mq\) e \(np\). Il loro prodotto è \(mq \cdot np = mp \cdot nq\), cioè \(a \cdot c\).</p>
 <p>Se \(a\), \(b\), \(c\) sono interi e i due numeri interi non esistono, il trinomio non si scompone con coefficienti razionali. Qui lo usiamo senza dimostrarlo: il motivo è nel Capitolo 6, insieme a un criterio che non richiede tentativi.</p>
 
-<h3><span class="n">6.6</span>Cercare le radici</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-5" data-w="12.6"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c02-6-6"><span class="n">6.6</span>Cercare le radici</h3>
 <p>Per il teorema di Ruffini ogni radice dà un fattore. Ma provare tutti i numeri è impossibile. Per fortuna i candidati sono pochi.</p>
 <p>Prendiamo \(P(x) = x^3 - 4x^2 + x + 6\) e supponiamo che \(r\) sia una radice intera. Allora \(r^3 - 4r^2 + r + 6 = 0\), cioè</p>
 \[ r \cdot (r^2 - 4r + 1) = -6 \]
@@ -695,14 +757,16 @@ window.MathJax = {
 <p>Per \(2x^3 + x^2 + x - 1\) i candidati sono \(\pm 1\) e \(\pm\frac{1}{2}\). Funziona \(\frac{1}{2}\): \(\frac{1}{4} + \frac{1}{4} + \frac{1}{2} - 1 = 0\). Con Ruffini il quoziente è \(2x^2 + 2x + 2\), e il 2 si può spostare sull'altro fattore:</p>
 \[ \begin{aligned} & \left(x - \tfrac{1}{2}\right)(2x^2 + 2x + 2) \\ &= (2x - 1)(x^2 + x + 1) \end{aligned} \]
 
-<h3><span class="n">6.7</span>Due mosse che allargano i metodi</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-6" data-w="21.7"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 4% del capitolo</span></label>
+<h3 id="c02-6-7"><span class="n">6.7</span>Due mosse che allargano i metodi</h3>
 <p><strong>Dare un nome a un pezzo.</strong> \(x^4 - 5x^2 + 4\) contiene solo \(x^2\) e il suo quadrato. Con \(t = x^2\) diventa \(t^2 - 5t + 4 = (t - 1)(t - 4)\). Tornando a \(x\):</p>
 \[ \begin{aligned} & (x^2 - 1)(x^2 - 4) \\ &= (x + 1)(x - 1)(x + 2)(x - 2) \end{aligned} \]
 <p><strong>Aggiungere e togliere.</strong> \(x^4 + x^2 + 1\) sarebbe il quadrato di \(x^2 + 1\) se al centro ci fosse \(2x^2\). Aggiungiamo un \(x^2\) e togliamolo:</p>
 \[ \begin{aligned} x^4 + x^2 + 1 &= (x^4 + 2x^2 + 1) - x^2 \\ &= (x^2 + 1)^2 - x^2 \\ &= (x^2 + 1 + x)(x^2 + 1 - x) \end{aligned} \]
 <p>È la stessa idea del completamento del quadrato: si aggiunge il pezzo che manca e si tiene il conto.</p>
 
-<h3><span class="n">6.8</span>In che ordine provare, e quando fermarsi</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-7" data-w="11.8"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 2% del capitolo</span></label>
+<h3 id="c02-6-8"><span class="n">6.8</span>In che ordine provare, e quando fermarsi</h3>
 <ol>
   <li><strong>Raccoglimento totale</strong>, sempre per primo.</li>
   <li><strong>Contare i termini.</strong> Due: differenza di quadrati, cubi. Tre: quadrato, somma e prodotto. Quattro: raccoglimento parziale, cubo.</li>
@@ -724,15 +788,17 @@ window.MathJax = {
   <p>Useremo anche il fatto che la scomposizione in irriducibili è unica, a parte l'ordine e i fattori numerici, come per i numeri interi. La dimostrazione è nel modulo Algebra 1 della Parte III.</p>
 </div>
 
-<h3><span class="n">6.9</span>MCD e mcm di polinomi</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-8" data-w="6.7"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+<h3 id="c02-6-9"><span class="n">6.9</span>MCD e mcm di polinomi</h3>
 <p>Dopo aver scomposto si procede come con i numeri. I fattori irriducibili fanno da numeri primi.</p>
 \[ \begin{aligned} x^2 - 4 &= (x + 2)(x - 2) \\ x^2 + 4x + 4 &= (x + 2)^2 \end{aligned} \]
 <p>Il MCD è \(x + 2\), il mcm è \((x + 2)^2(x - 2)\). Conviene lasciarli scomposti. Saranno il denominatore comune del Capitolo 3.</p>
 <p>Se scomporre è difficile, funziona anche l'algoritmo di Euclide (Capitolo 0, paragrafo 1.12): il motivo è identico, con la divisione tra polinomi al posto di quella tra interi.</p>
+<label class="fatto"><input type="checkbox" data-sez="c02-6-9" data-w="3.7"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
 </section>
 
 <section id="errori">
-<h2><span class="n">7</span>Errori tipici</h2>
+<h2 id="c02-err"><span class="n">7</span>Errori tipici</h2>
 <div class="errors">
   <div class="err">
     <h3>Elevare al quadrato pezzo per pezzo</h3>
@@ -799,12 +865,13 @@ window.MathJax = {
     <p class="why">Si cancellano solo fattori. Per questo prima si scompone: è l'argomento del Capitolo 3.</p>
   </div>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c02-err" data-w="7.8"><span>Letti e capiti</span><span class="peso">2% del capitolo</span></label>
 </section>
 
 <section id="esercizi">
 <h2><span class="n">8</span>Esercizi</h2>
 <p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Un buon controllo, quasi sempre: sostituire \(x = 2\) all'inizio e alla fine.</p>
-<h3>Livello 1: meccanici</h3>
+<h3 id="c02-es1">Livello 1: meccanici</h3>
 <div class="ex">
   <p class="q" data-n="1">Calcola \(-x^2 + 3x - y\) per \(x = -2\) e \(y = -5\).</p>
   <details><summary>Soluzione</summary><div>
@@ -868,7 +935,8 @@ window.MathJax = {
     <p>f) \((3x + 1)(9x^2 - 3x + 1)\): somma di cubi.</p>
   </div></details>
 </div>
-<h3>Livello 2: di ragionamento</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-es1" data-w="28"><span>Esercizi svolti</span><span class="peso">6% del capitolo</span></label>
+<h3 id="c02-es2">Livello 2: di ragionamento</h3>
 <div class="ex">
   <p class="q" data-n="8">Pensa un numero. Aggiungi 3 ed eleva al quadrato. Togli il quadrato del numero pensato. Togli 9. Dividi per il numero pensato. Che cosa si ottiene, e perché? C'è un numero con cui il trucco non funziona?</p>
   <details><summary>Soluzione</summary><div>
@@ -946,7 +1014,8 @@ window.MathJax = {
     <p>È 8 per un intero. Nota che qui serve una lettera sola, perché i due numeri sono legati.</p>
   </div></details>
 </div>
-<h3>Livello 3: di sfida</h3>
+<label class="fatto"><input type="checkbox" data-sez="c02-es2" data-w="80"><span>Esercizi svolti</span><span class="peso">16% del capitolo</span></label>
+<h3 id="c02-es3">Livello 3: di sfida</h3>
 <div class="ex">
   <p class="q" data-n="18">Un polinomio diviso per \(x - 1\) dà resto 3, diviso per \(x - 2\) dà resto 5. Che resto dà diviso per \((x - 1)(x - 2)\)?</p>
   <details><summary>Soluzione</summary><div>
@@ -981,6 +1050,7 @@ window.MathJax = {
     <p>Con \(n = 1\) il fattore piccolo vale 1, e infatti \(1 + 4 = 5\) è primo.</p>
   </div></details>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c02-es3" data-w="56"><span>Esercizi svolti</span><span class="peso">11% del capitolo</span></label>
 </section>
 
 <section id="scheda">
@@ -1071,7 +1141,7 @@ window.MathJax = {
 </section>
 
 <section id="verifica">
-<h2><span class="n">10</span>Verifica finale</h2>
+<h2 id="c02-ver"><span class="n">10</span>Verifica finale</h2>
 <p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
 <p><strong>Si passa al Capitolo 3 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
 <ol class="exam">
@@ -1089,10 +1159,13 @@ window.MathJax = {
   <li><p>Un amico ha controllato che \(x^3\) e \(x\) danno lo stesso valore per \(-1\), 0 e 1, e conclude che sono uguali. Che cosa non va? Quanti valori sarebbero stati sufficienti, e perché?</p></li>
 </ol>
 <p>Finita la verifica, correggila con le <a href="cap02-soluzioni-verifica.html">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+<label class="fatto"><input type="checkbox" data-sez="c02-ver" data-w="72"><span>Verifica superata, almeno 10 su 12</span><span class="peso">14% del capitolo</span></label>
 </section>
 
 <footer>Manuale di Matematica, Capitolo 2. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
 
 </main>
+<script src="../../comune/programma.js"></script>
+<script src="../../comune/progressi.js"></script>
 </body>
 </html>

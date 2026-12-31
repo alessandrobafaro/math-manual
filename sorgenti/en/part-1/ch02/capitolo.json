@@ -2,11 +2,6 @@
   "lingua": "en",
   "figure": "sorgenti/parte-1/cap02/figure.py",
   "uscita": "chapters/part-1",
-  "collegamenti": {
-    "SOLUZIONI": "ch02-test-solutions.html",
-    "CAP0": "ch00-basic-arithmetic.html",
-    "CAP1": "ch01-sets-and-logic.html"
-  },
   "pagine": [
     {
       "file": "ch02-algebraic-expressions.html",

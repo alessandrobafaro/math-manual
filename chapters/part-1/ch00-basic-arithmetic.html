@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-radice="../../" data-cap="c00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -228,6 +228,37 @@ svg text.ins { fill: var(--ink); }
 td.no { background: var(--f3-fill); font-weight: 700; }
 td.si { background: var(--f4-fill); font-weight: 700; }
 td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
 </style>
 <script>
 window.MathJax = {
@@ -259,6 +290,7 @@ window.MathJax = {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
 </head>
 <body>
+<nav class="avanza"><a href="../../index-en.html">Program</a><span class="binario"><i id="p-cap-barra"></i></span><span id="p-cap" class="cifra"></span></nav>
 <main class="page">
 <p class="eyebrow">Mathematics Manual · Part I · Chapter 0</p>
 <h1>Basic arithmetic</h1>
@@ -310,7 +342,7 @@ window.MathJax = {
 <section id="interi">
 <h2><span class="n">1</span>Integers</h2>
 
-<h3><span class="n">1.1</span>Adding is moving</h3>
+<h3 id="c00-1-1"><span class="n">1.1</span>Adding is moving</h3>
 <p>Let us put the integers \(\ldots, -2, -1, 0, 1, 2, \ldots\) on a line. Adding a positive number means moving right, subtracting it means moving left.</p>
 <figure>
 <svg viewBox="0 0 360 108" role="img" aria-label="Number line from minus 6 to 6. From 2, three steps right lead to 5; from 2, five steps left lead to minus 3."><defs><marker id="ls-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="ls-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead3" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="12" y1="78" x2="348" y2="78"/><line class="tick" x1="24" y1="73" x2="24" y2="83"/><line class="tick" x1="50" y1="73" x2="50" y2="83"/><line class="tick" x1="76" y1="73" x2="76" y2="83"/><line class="tick" x1="102" y1="73" x2="102" y2="83"/><line class="tick" x1="128" y1="73" x2="128" y2="83"/><line class="tick" x1="154" y1="73" x2="154" y2="83"/><line class="tick" x1="180" y1="73" x2="180" y2="83"/><line class="tick" x1="206" y1="73" x2="206" y2="83"/><line class="tick" x1="232" y1="73" x2="232" y2="83"/><line class="tick" x1="258" y1="73" x2="258" y2="83"/><line class="tick" x1="284" y1="73" x2="284" y2="83"/><line class="tick" x1="310" y1="73" x2="310" y2="83"/><line class="tick" x1="336" y1="73" x2="336" y2="83"/><text class="small" x="24" y="98" text-anchor="middle">−6</text><text class="small" x="50" y="98" text-anchor="middle">−5</text><text class="small" x="76" y="98" text-anchor="middle">−4</text><text class="small" x="102" y="98" text-anchor="middle">−3</text><text class="small" x="128" y="98" text-anchor="middle">−2</text><text class="small" x="154" y="98" text-anchor="middle">−1</text><text class="small" x="180" y="98" text-anchor="middle">0</text><text class="small" x="206" y="98" text-anchor="middle">1</text><text class="small" x="232" y="98" text-anchor="middle">2</text><text class="small" x="258" y="98" text-anchor="middle">3</text><text class="small" x="284" y="98" text-anchor="middle">4</text><text class="small" x="310" y="98" text-anchor="middle">5</text><text class="small" x="336" y="98" text-anchor="middle">6</text><path class="arc" d="M232 70 Q271 36 310 70" marker-end="url(#ls-a)"/><text class="t2" x="271" y="44" text-anchor="middle">+ 3</text><path class="arc3" d="M232 70 Q167 10 102 70" marker-end="url(#ls-b)"/><text class="t3" x="167" y="30" text-anchor="middle">− 5</text><circle class="pt" cx="232" cy="78" r="4.5"/><circle class="pt" cx="310" cy="78" r="4.5"/><circle class="pt" cx="102" cy="78" r="4.5"/></svg>
@@ -318,7 +350,8 @@ window.MathJax = {
 </figure>
 <p>Adding a negative number is moving left: \(2 + (-5)\) and \(2 - 5\) are the same move. So far there is nothing strange about negative numbers: they are the positions to the left of zero.</p>
 
-<h3><span class="n">1.2</span>Subtracting a negative number</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-1" data-w="2.7"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-1-2"><span class="n">1.2</span>Subtracting a negative number</h3>
 <p>That leaves the case \(3 - (-2)\). The rule says it equals \(3 + 2 = 5\). Why?</p>
 <p>Subtraction answers a question: <strong>\(a - b\) is the step that takes you from \(b\) to \(a\)</strong>. Indeed \(7 - 4 = 3\) because from 4 to 7 there are 3 steps to the right, and the check is \(4 + 3 = 7\).</p>
 <p>So \(3 - (-2)\) is the step that takes you from \(-2\) to 3.</p>
@@ -333,7 +366,8 @@ window.MathJax = {
   <p>Subtracting \(-b\) and adding \(b\) are the same move.</p>
 </div>
 
-<h3><span class="n">1.3</span>Multiplying is building a rectangle</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-2" data-w="7.0"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c00-1-3"><span class="n">1.3</span>Multiplying is building a rectangle</h3>
 <p>The product \(3 \cdot 4\) is the area of a 3 by 4 rectangle. Two properties come out of this picture.</p>
 <p><strong>Commutative.</strong> Rotating the rectangle does not change its area: \(3 \cdot 4 = 4 \cdot 3\).</p>
 <p><strong>Distributive.</strong> If you cut the rectangle into two pieces, the total area is the sum of the two areas.</p>
@@ -348,7 +382,8 @@ window.MathJax = {
 </div>
 <p>It is the most used property in the whole manual. It is also how we do sums in our heads: \(7 \cdot 13 =\) \(7 \cdot 10 + 7 \cdot 3 =\) \(70 + 21 =\) \(91\).</p>
 
-<h3><span class="n">1.4</span>Why minus times minus is plus</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-3" data-w="3.6"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-1-4"><span class="n">1.4</span>Why minus times minus is plus</h3>
 <p>A positive times a negative can still be read as repeated addition: \(3 \cdot (-2) =\) \((-2) + (-2) + (-2) =\) \(-6\). Three steps of 2 to the left.</p>
 <p>But \((-3) \cdot (-2)\) cannot be read as “add \(-2\) minus three times”. We need another route, and there are two.</p>
 
@@ -381,7 +416,8 @@ window.MathJax = {
   <p>Equal signs give a positive product, different signs a negative one. The same holds for division, because dividing is the inverse of multiplying: \((-6) \div (-2) = 3\), since \(3 \cdot (-2) = -6\).</p>
 </div>
 
-<h3><span class="n">1.5</span>The order of operations</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-4" data-w="11.6"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c00-1-5"><span class="n">1.5</span>The order of operations</h3>
 <p>What is \(2 + 3 \cdot 4\)? It is 14, because the product is done first. This time it <strong>is</strong> a convention: no law forces it, but without an agreement the same expression would give 14 to some people and 20 to others.</p>
 <p>The choice has a practical reason: with products before sums, expressions like \(3x^2 + 2x + 1\) can be written without brackets.</p>
 <div class="rule-box">
@@ -397,7 +433,8 @@ window.MathJax = {
 <p>An example with every level:</p>
 \[ \begin{aligned} 2 + 3 \cdot (7 - 5)^2 &= 2 + 3 \cdot 2^2 \\ &= 2 + 3 \cdot 4 \\ &= 2 + 12 = 14 \end{aligned} \]
 
-<h3><span class="n">1.6</span>Division, divisors, prime numbers</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-5" data-w="4.0"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-1-6"><span class="n">1.6</span>Division, divisors, prime numbers</h3>
 <p>Dividing is the inverse operation of multiplying: <strong>\(a \div b\) is the number that, multiplied by \(b\), gives \(a\)</strong>. So \(12 \div 4 = 3\) because \(3 \cdot 4 = 12\).</p>
 <p>This definition shows why <strong>you cannot divide by zero</strong>. \(5 \div 0\) would have to be a number that gives 5 when multiplied by 0. But every number multiplied by 0 gives 0: no number works. With \(0 \div 0\) the problem is the opposite: every number multiplied by 0 gives 0, so all of them would work. In both cases the division has no result.</p>
 <p>A <strong>divisor</strong> of an integer is an integer that divides it with no remainder: the positive divisors of 12 are 1, 2, 3, 4, 6, 12. A <strong>prime number</strong> is an integer greater than 1 whose only positive divisors are 1 and itself: 2, 3, 5, 7, 11, 13 and so on.</p>
@@ -416,7 +453,8 @@ window.MathJax = {
 </ul>
 <p><strong>Check:</strong> \(36 = 12 \cdot 3 = 18 \cdot 2\), and no common multiple is smaller. It is also true that \(\text{GCD} \cdot \text{LCM} =\) \(6 \cdot 36 =\) \(216 =\) \(12 \cdot 18\): between “smaller exponent” and “larger exponent”, every factor of the two numbers is taken exactly once.</p>
 
-<h3><span class="n">1.7</span>Order and absolute value</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-6" data-w="6.7"><span>Studied</span><span class="peso">difficulty 1 out of 3 · 1% of the chapter</span></label>
+<h3 id="c00-1-7"><span class="n">1.7</span>Order and absolute value</h3>
 <p>\(a &lt; b\) means that \(a\) lies to the left of \(b\) on the line. So \(-7 &lt; -3\), even though 7 is larger than 3.</p>
 <p>Multiplying by \(-1\) flips the line around zero. What was on the left ends up on the right, and <strong>the direction of the inequality reverses</strong>.</p>
 <figure>
@@ -431,7 +469,8 @@ window.MathJax = {
   <p>In the second case, \(-a\) is a <em>positive</em> number: if \(a = -5\), then \(-a = 5\). A minus sign in front of a letter changes the sign, it does not make things negative.</p>
 </div>
 
-<h3><span class="n">1.8</span>Moving, grouping, removing brackets</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-7" data-w="6.0"><span>Studied</span><span class="peso">difficulty 1 out of 3 · 1% of the chapter</span></label>
+<h3 id="c00-1-8"><span class="n">1.8</span>Moving, grouping, removing brackets</h3>
 <p>Addition and multiplication are commutative (order does not matter) and <strong>associative</strong> (grouping does not matter). Subtraction and division are not:</p>
 \[ (8 - 3) - 2 = 3 \qquad 8 - (3 - 2) = 7 \]
 <p>The remedy is to read every subtraction as adding the opposite. \(17 - 28 + 83 - 22\) is the sum of four numbers, \(17\), \(-28\), \(83\), \(-22\), and a sum can be reordered:</p>
@@ -445,7 +484,8 @@ window.MathJax = {
 <p><strong>Check:</strong> \(10 - (4 - 7) = 10 - (-3) = 13\), and \(10 - 4 + 7 = 13\).</p>
 <p>Division has a useful property of its own, which we will call the <strong>invariance property</strong>: if you multiply or divide both terms by the same number, the quotient does not change. So \(350 \div 25 = 1400 \div 100 = 14\), multiplying everything by 4. In part 2 the same property will be called “equivalent fractions”.</p>
 
-<h3><span class="n">1.9</span>Division with remainder</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-8" data-w="7.3"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c00-1-9"><span class="n">1.9</span>Division with remainder</h3>
 <p>Division between integers is not always exact. How many groups of 7 are there in 47?</p>
 <figure>
 <svg viewBox="0 0 360 82" role="img" aria-label="A bar of 47 cells: 6 groups of 7 and 5 left over."><rect class="f1" x="24" y="26" width="46.2" height="30"/><rect class="f1" x="70.2" y="26" width="46.2" height="30"/><rect class="f1" x="116.4" y="26" width="46.2" height="30"/><rect class="f1" x="162.6" y="26" width="46.2" height="30"/><rect class="f1" x="208.8" y="26" width="46.2" height="30"/><rect class="f1" x="255" y="26" width="46.2" height="30"/><rect class="f2" x="301.2" y="26" width="33" height="30"/><path class="cells" d="M30.6 26v30M37.2 26v30M43.8 26v30M50.4 26v30M57.0 26v30M63.6 26v30M76.8 26v30M83.4 26v30M90.0 26v30M96.6 26v30M103.2 26v30M109.8 26v30M123.0 26v30M129.6 26v30M136.2 26v30M142.8 26v30M149.4 26v30M156.0 26v30M169.2 26v30M175.8 26v30M182.4 26v30M189.0 26v30M195.6 26v30M202.2 26v30M215.4 26v30M222.0 26v30M228.6 26v30M235.2 26v30M241.8 26v30M248.4 26v30M261.6 26v30M268.2 26v30M274.8 26v30M281.4 26v30M288.0 26v30M294.6 26v30M307.8 26v30M314.4 26v30M321.0 26v30M327.6 26v30"/><text class="t1" x="47.1" y="18" text-anchor="middle">7</text><text class="t1" x="93.3" y="18" text-anchor="middle">7</text><text class="t1" x="139.5" y="18" text-anchor="middle">7</text><text class="t1" x="185.7" y="18" text-anchor="middle">7</text><text class="t1" x="231.9" y="18" text-anchor="middle">7</text><text class="t1" x="278.1" y="18" text-anchor="middle">7</text><text class="t2" x="317.7" y="18" text-anchor="middle">5</text><text class="small" x="24" y="74" text-anchor="middle">0</text><text class="small" x="301.2" y="74" text-anchor="middle">42</text><text class="small" x="334.2" y="74" text-anchor="middle">47</text></svg>
@@ -461,7 +501,8 @@ window.MathJax = {
 <p>With negative numbers the remainder must still be at least 0 and less than \(b\). To divide \(-17\) by 5, go down to \(-20\) and come back up by 3: \(-17 = 5 \cdot (-4) + 3\).</p>
 <p>The same expression \(a = b \cdot q + r\) will come back unchanged in Chapter 2, with polynomials in place of numbers.</p>
 
-<h3><span class="n">1.10</span>Divisibility tests, and why they work</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-9" data-w="8.8"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c00-1-10"><span class="n">1.10</span>Divisibility tests, and why they work</h3>
 <p>All the tests come from a single idea: <strong>remove from the number a piece that is certainly divisible, and look at what is left.</strong></p>
 <p><strong>By 2, 5 and 10.</strong> \(3478 = 3470 + 8\). The first piece is a multiple of 10, so it is divisible by 2, by 5 and by 10. The last digit decides.</p>
 <p><strong>By 4.</strong> \(3478 = 3400 + 78\). The first piece is a multiple of 100, and \(100 = 4 \cdot 25\). The last two digits decide: 78 is not divisible by 4, so neither is 3478.</p>
@@ -480,7 +521,8 @@ window.MathJax = {
 </div>
 <p>The tests can be combined only if the two numbers have no prime factors in common. Divisible by 2 and by 3 means divisible by 6. But divisible by 2 and by 4 does not mean divisible by 8: just look at 12.</p>
 
-<h3><span class="n">1.11</span>Recognizing and using prime numbers</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-10" data-w="11.3"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c00-1-11"><span class="n">1.11</span>Recognizing and using prime numbers</h3>
 <p>Is 97 prime? There is no need to try every number up to 96. Divisors come in pairs: if \(97 = a \cdot b\), the two factors cannot both be greater than 10, because the product would exceed 100. So a divisor, if there were one, would be found by 10. And it is enough to try the primes: 2, 3, 5, 7. None of them divides 97, so it is prime.</p>
 <div class="rule-box">
   <p class="tag">Rule</p>
@@ -493,7 +535,8 @@ window.MathJax = {
 <p>The factorization also tells you how many divisors there are. A divisor of 360 is built by choosing how many 2s to take (0, 1, 2 or 3), how many 3s (0, 1 or 2) and how many 5s (0 or 1). The number of choices is \(4 \cdot 3 \cdot 2 = 24\): 360 has 24 positive divisors.</p>
 <p>The prime numbers never end. The proof is short and very beautiful: it is in Chapter 1, section 5.3.</p>
 
-<h3><span class="n">1.12</span>Euclid’s algorithm</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-11" data-w="6.7"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c00-1-12"><span class="n">1.12</span>Euclid’s algorithm</h3>
 <p>With large numbers, factorizing into primes is slow. There is a method for the GCD that does not need it, and it is the tile method. Take a 48 by 18 floor and remove the largest possible squares each time.</p>
 <figure>
 <svg viewBox="0 0 350 146" role="img" aria-label="A 48 by 18 rectangle filled with two squares of side 18, one of side 12 and two of side 6."><rect class="f1" x="26" y="22" width="115.2" height="115.2"/><text class="big" x="83.6" y="84.6" text-anchor="middle">18</text><rect class="f1" x="141.2" y="22" width="115.2" height="115.2"/><text class="big" x="198.8" y="84.6" text-anchor="middle">18</text><rect class="f2" x="256.4" y="22" width="76.8" height="76.8"/><text class="big" x="294.8" y="65.4" text-anchor="middle">12</text><rect class="f4" x="256.4" y="98.8" width="38.4" height="38.4"/><text class="big" x="275.6" y="123" text-anchor="middle">6</text><rect class="f4" x="294.8" y="98.8" width="38.4" height="38.4"/><text class="big" x="314" y="123" text-anchor="middle">6</text><text x="179.6" y="15" text-anchor="middle">48</text><text x="12" y="84.6" text-anchor="middle">18</text></svg>
@@ -508,12 +551,13 @@ window.MathJax = {
 </div>
 <p>With 2024 and 748 five lines are enough: the remainders are 528, 220, 88, 44, 0. The GCD is 44. The LCM follows at once, because GCD times LCM gives the product of the two numbers.</p>
 <p><strong>GCD or LCM, in a word problem?</strong> You need the GCD when things are <em>divided</em> into equal parts that are as large as possible, like the tiles. You need the LCM when two things <em>repeat</em> and have to meet again: two buses that pass every 12 and every 18 minutes coincide every 36 minutes.</p>
+<label class="fatto"><input type="checkbox" data-sez="c00-1-12" data-w="13.8"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 2% of the chapter</span></label>
 </section>
 
 <section id="frazioni">
 <h2><span class="n">2</span>Fractions</h2>
 
-<h3><span class="n">2.1</span>Three ways to read a fraction</h3>
+<h3 id="c00-2-1"><span class="n">2.1</span>Three ways to read a fraction</h3>
 <p>The fraction \(\frac{3}{4}\) is three things at once, and it pays to be able to move from one to another.</p>
 <ul>
   <li><strong>A part.</strong> Divide the unit into 4 equal parts and take 3. The number below, the denominator, says how big each part is. The number above, the numerator, says how many you take.</li>
@@ -527,7 +571,8 @@ window.MathJax = {
 <p>The third reading is the least obvious. It comes from the definition of division: \(3 \div 4\) is the number that gives 3 when multiplied by 4. And four times three quarters makes twelve quarters, that is 3 wholes. So \(\frac{3}{4}\) is exactly \(3 \div 4\).</p>
 <p>For the same reason the denominator cannot be 0: it would be a division by zero.</p>
 
-<h3><span class="n">2.2</span>Equivalent fractions</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-2-1" data-w="3.3"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-2-2"><span class="n">2.2</span>Equivalent fractions</h3>
 <p>If you cut every part in two, there are twice as many parts, and twice as many are taken. The quantity does not change.</p>
 <figure>
 <svg viewBox="0 0 360 136" role="img" aria-label="Three equal bars: one divided into 2 parts with 1 colored, one into 4 with 2 colored, one into 6 with 3 colored. The colored part is the same."><rect class="f1" x="60" y="14" width="135" height="28"/><rect class="f0" x="195" y="14" width="135" height="28"/><text x="30" y="23" text-anchor="middle">1</text><line class="fracbar" x1="22" y1="27" x2="38" y2="27"/><text x="30" y="40" text-anchor="middle">2</text><rect class="f1" x="60" y="54" width="67.5" height="28"/><rect class="f1" x="127.5" y="54" width="67.5" height="28"/><rect class="f0" x="195" y="54" width="67.5" height="28"/><rect class="f0" x="262.5" y="54" width="67.5" height="28"/><text x="30" y="63" text-anchor="middle">2</text><line class="fracbar" x1="22" y1="67" x2="38" y2="67"/><text x="30" y="80" text-anchor="middle">4</text><rect class="f1" x="60" y="94" width="45" height="28"/><rect class="f1" x="105" y="94" width="45" height="28"/><rect class="f1" x="150" y="94" width="45" height="28"/><rect class="f0" x="195" y="94" width="45" height="28"/><rect class="f0" x="240" y="94" width="45" height="28"/><rect class="f0" x="285" y="94" width="45" height="28"/><text x="30" y="103" text-anchor="middle">3</text><line class="fracbar" x1="22" y1="107" x2="38" y2="107"/><text x="30" y="120" text-anchor="middle">6</text><line class="guide" x1="195" y1="6" x2="195" y2="130"/></svg>
@@ -541,7 +586,8 @@ window.MathJax = {
 <p>Dividing by the GCD takes you to lowest terms in one step: \(\frac{12}{18} = \frac{12 \div 6}{18 \div 6} = \frac{2}{3}\).</p>
 <p>The minus sign can go on top, below or in front: \(\frac{-2}{3} = \frac{2}{-3} = -\frac{2}{3}\). It is the rule of signs for division.</p>
 
-<h3><span class="n">2.3</span>Adding: why you need the same denominator</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-2-2" data-w="3.5"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-2-3"><span class="n">2.3</span>Adding: why you need the same denominator</h3>
 <p>What is \(\frac{1}{2} + \frac{1}{3}\)? It is tempting to add tops and bottoms and write \(\frac{2}{5}\). But \(\frac{2}{5}\) is less than \(\frac{1}{2}\): we would have added something to one half and got less than one half.</p>
 <p>The denominator says what kind of part you are counting, the numerator how many. Adding a half and a third is like adding a meter and a centimeter: first you need parts of the same size.</p>
 <figure>
@@ -558,7 +604,8 @@ window.MathJax = {
 \[ \frac{5}{12} + \frac{7}{18} = \frac{15}{36} + \frac{14}{36} = \frac{29}{36} \]
 <p>The same method lets you <strong>compare</strong> two fractions. Between \(\frac{5}{8}\) and \(\frac{7}{12}\) the first is larger, because in twenty-fourths they are \(\frac{15}{24}\) and \(\frac{14}{24}\).</p>
 
-<h3><span class="n">2.4</span>Multiplying: an area</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-2-3" data-w="10.1"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c00-2-4"><span class="n">2.4</span>Multiplying: an area</h3>
 <p>\(\frac{2}{3} \cdot \frac{4}{5}\) means “two thirds of four fifths”. Take a square of area 1.</p>
 <figure class="narrow">
 <svg viewBox="0 0 340 212" role="img" aria-label="A square divided into 5 columns and 3 rows, 15 cells. Four columns are colored: they are the four fifths. Of these, the top two rows, 8 cells, are two thirds of the four fifths."><rect class="f1" x="90" y="48" width="40" height="50"/><rect class="f1" x="130" y="48" width="40" height="50"/><rect class="f1" x="170" y="48" width="40" height="50"/><rect class="f1" x="210" y="48" width="40" height="50"/><rect class="f0" x="250" y="48" width="40" height="50"/><rect class="f1" x="90" y="98" width="40" height="50"/><rect class="f1" x="130" y="98" width="40" height="50"/><rect class="f1" x="170" y="98" width="40" height="50"/><rect class="f1" x="210" y="98" width="40" height="50"/><rect class="f0" x="250" y="98" width="40" height="50"/><rect class="f2" x="90" y="148" width="40" height="50"/><rect class="f2" x="130" y="148" width="40" height="50"/><rect class="f2" x="170" y="148" width="40" height="50"/><rect class="f2" x="210" y="148" width="40" height="50"/><rect class="f0" x="250" y="148" width="40" height="50"/><path class="tick" d="M90 44 v-6 H250 v6"/><text x="170" y="12" text-anchor="middle">4</text><line class="fracbar" x1="162" y1="16" x2="178" y2="16"/><text x="170" y="29" text-anchor="middle">5</text><path class="tick" d="M84 48 h-6 V148 h6"/><text x="62" y="94" text-anchor="middle">2</text><line class="fracbar" x1="54" y1="98" x2="70" y2="98"/><text x="62" y="111" text-anchor="middle">3</text></svg>
@@ -572,7 +619,8 @@ window.MathJax = {
 <p>Notice that \(\frac{8}{15}\) is less than \(\frac{4}{5}\): <strong>multiplying by a number less than 1 makes things smaller</strong>. “Multiply” does not mean “increase”.</p>
 <p>It pays to simplify before multiplying: \(\frac{3}{4} \cdot \frac{8}{9} = \frac{3 \cdot 8}{4 \cdot 9}\). The 3 on top and the 9 below are both divided by 3, the 8 on top and the 4 below are both divided by 4. That leaves \(\frac{1 \cdot 2}{1 \cdot 3} = \frac{2}{3}\).</p>
 
-<h3><span class="n">2.5</span>Dividing: why you flip</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-2-4" data-w="4.4"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-2-5"><span class="n">2.5</span>Dividing: why you flip</h3>
 <p>A division asks how many times the second number fits into the first. How many times does \(\frac{2}{3}\) fit into 2?</p>
 <figure>
 <svg viewBox="0 0 360 108" role="img" aria-label="A bar of length 2, divided into 6 thirds. The thirds are grouped two by two: three groups of two thirds."><rect class="f1" x="30" y="44" width="50" height="34"/><rect class="f1" x="80" y="44" width="50" height="34"/><rect class="f2" x="130" y="44" width="50" height="34"/><rect class="f2" x="180" y="44" width="50" height="34"/><rect class="f3" x="230" y="44" width="50" height="34"/><rect class="f3" x="280" y="44" width="50" height="34"/><line class="outline" x1="180" y1="40" x2="180" y2="82"/><path class="tick" d="M33 38 v-6 H127 v6"/><text x="80" y="10" text-anchor="middle">2</text><line class="fracbar" x1="72" y1="14" x2="88" y2="14"/><text x="80" y="27" text-anchor="middle">3</text><path class="tick" d="M133 38 v-6 H227 v6"/><text x="180" y="10" text-anchor="middle">2</text><line class="fracbar" x1="172" y1="14" x2="188" y2="14"/><text x="180" y="27" text-anchor="middle">3</text><path class="tick" d="M233 38 v-6 H327 v6"/><text x="280" y="10" text-anchor="middle">2</text><line class="fracbar" x1="272" y1="14" x2="288" y2="14"/><text x="280" y="27" text-anchor="middle">3</text><text x="30" y="100" text-anchor="middle">0</text><text x="180" y="100" text-anchor="middle">1</text><text x="330" y="100" text-anchor="middle">2</text></svg>
@@ -590,7 +638,8 @@ window.MathJax = {
 </div>
 <p>In the example: \(\frac{3}{4} \div \frac{2}{3} = \frac{3}{4} \cdot \frac{3}{2} = \frac{9}{8}\). The result is larger than \(\frac{3}{4}\): <strong>dividing by a number less than 1 makes things larger</strong>.</p>
 
-<h3><span class="n">2.6</span>Fractions greater than 1, negative fractions, and comparison</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-2-5" data-w="10.6"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c00-2-6"><span class="n">2.6</span>Fractions greater than 1, negative fractions, and comparison</h3>
 <p>\(\frac{17}{5}\) is a division with remainder: \(17 = 5 \cdot 3 + 2\), so \(\frac{17}{5} = 3 + \frac{2}{5}\). It lies between 3 and 4. Negative fractions work the same way: \(-\frac{7}{3}\) lies between \(-3\) and \(-2\).</p>
 <p>To compare two fractions with positive denominators you can skip the common denominator. \(\frac{5}{8}\) and \(\frac{7}{12}\) become \(\frac{5 \cdot 12}{8 \cdot 12}\) and \(\frac{7 \cdot 8}{12 \cdot 8}\): it is enough to compare the numerators, 60 and 56.</p>
 <div class="rule-box">
@@ -601,7 +650,8 @@ window.MathJax = {
 <p>With equal numerators, the larger fraction is the one with the <em>smaller</em> denominator, because the parts are bigger: \(\frac{3}{7} &gt; \frac{3}{8}\).</p>
 <p>Between two different fractions there is always another one, for example their average. Between \(\frac{1}{2}\) and \(\frac{2}{3}\) there is \(\left(\frac{1}{2} + \frac{2}{3}\right) \div 2 = \frac{7}{12}\). This can be repeated forever: unlike integers, a fraction has no “next” one.</p>
 
-<h3><span class="n">2.7</span>A fraction of a quantity, forwards and backwards</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-2-6" data-w="5.7"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-2-7"><span class="n">2.7</span>A fraction of a quantity, forwards and backwards</h3>
 <p>\(\frac{3}{5}\) of 40 is a product: \(\frac{3}{5} \cdot 40 = 24\). The inverse question is: 24 is \(\frac{3}{5}\) of what number? It is a division:</p>
 \[ 24 \div \frac{3}{5} = 24 \cdot \frac{5}{3} = 40 \]
 <p>The flip has a precise meaning. 24 is made of 3 parts, so one part is \(24 \div 3 = 8\), and the whole has 5 of them: \(8 \cdot 5 = 40\).</p>
@@ -613,7 +663,8 @@ window.MathJax = {
 <p>After the first purchase \(\frac{2}{3}\) is left. After the second, \(\frac{3}{4}\) of that is left: \(\frac{3}{4} \cdot \frac{2}{3} = \frac{1}{2}\). If half is 60, the total was €120.</p>
 <p><strong>Check:</strong> \(120 - 40 = 80\), then \(80 - 20 = 60\).</p>
 
-<h3><span class="n">2.8</span>Stacked fractions and expressions</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-2-7" data-w="7.5"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c00-2-8"><span class="n">2.8</span>Stacked fractions and expressions</h3>
 <p>The fraction bar is a division, and it also acts as brackets: it gathers everything above and everything below.</p>
 \[ \frac{\frac{1}{2} + \frac{1}{3}}{\frac{3}{4}} = \left(\frac{1}{2} + \frac{1}{3}\right) \div \frac{3}{4} = \frac{5}{6} \cdot \frac{4}{3} = \frac{10}{9} \]
 <p>What matters is which bar is the main one, that is, the longest. The two cases are different:</p>
@@ -622,12 +673,13 @@ window.MathJax = {
 <p>In long expressions, rewrite the whole line each time, resolving one level at a time:</p>
 \[ \begin{aligned} & \left[ \left(\frac{3}{2} - \frac{2}{3}\right)^2 \div \frac{5}{6} + \frac{1}{6} \right] \cdot \left(-\frac{3}{2}\right) \\ &= \left[ \left(\frac{5}{6}\right)^2 \div \frac{5}{6} + \frac{1}{6} \right] \cdot \left(-\frac{3}{2}\right) \\ &= \left[ \frac{5}{6} + \frac{1}{6} \right] \cdot \left(-\frac{3}{2}\right) = -\frac{3}{2} \end{aligned} \]
 <p>In the second step there is no need to work out \(\frac{25}{36}\): a number squared, divided by itself, gives the number back. Before calculating, it pays to check whether something simplifies.</p>
+<label class="fatto"><input type="checkbox" data-sez="c00-2-8" data-w="8.6"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
 </section>
 
 <section id="decimali">
 <h2><span class="n">3</span>Decimals</h2>
 
-<h3><span class="n">3.1</span>A decimal is a fraction with denominator 10, 100, 1000…</h3>
+<h3 id="c00-3-1"><span class="n">3.1</span>A decimal is a fraction with denominator 10, 100, 1000…</h3>
 <p>In \(0.37\) each place is worth one tenth of the place to its left: 3 tenths and 7 hundredths.</p>
 \[ 0.37 = \frac{3}{10} + \frac{7}{100} = \frac{37}{100} \]
 <figure>
@@ -640,7 +692,8 @@ window.MathJax = {
 <p>One decimal place plus two decimal places give three, because \(10 \cdot 100 = 1000\).</p>
 <p><strong>Why the decimal point moves when you multiply by 10.</strong> Each digit moves to a place worth ten times as much: \(0.37 \cdot 10 = 3.7\).</p>
 
-<h3><span class="n">3.2</span>From fraction to decimal: terminating or repeating</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-3-1" data-w="4.6"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-3-2"><span class="n">3.2</span>From fraction to decimal: terminating or repeating</h3>
 <p>To write a fraction as a decimal, do the division: \(\frac{3}{8} = 3 \div 8 = 0.375\). But \(\frac{1}{3} = 0.333\ldots\) never ends. What does it depend on?</p>
 
 <h4>When it ends</h4>
@@ -675,7 +728,8 @@ window.MathJax = {
   <p>Every fraction is either a terminating or a repeating decimal. The repeating block has fewer digits than the denominator’s value, because there are fewer possible remainders than that value.</p>
 </div>
 
-<h3><span class="n">3.3</span>From repeating decimal to fraction, and why 0.999… = 1</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-3-2" data-w="10.2"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c00-3-3"><span class="n">3.3</span>From repeating decimal to fraction, and why 0.999… = 1</h3>
 <p>The reverse journey uses the fact that shifting the decimal point by one block does not change the tail. Call \(x = 0.777\ldots\)</p>
 \[ 10x = 7.777\ldots \]
 <p>Subtract \(x\) from \(10x\): the tails after the decimal point are identical and cancel out:</p>
@@ -696,19 +750,22 @@ window.MathJax = {
 </div>
 <p>There are also decimals with infinitely many digits that never repeat, such as \(\sqrt{2} = 1.41421\ldots\) By the previous rule they cannot be fractions: they are the irrational numbers of Chapter 5.</p>
 
-<h3><span class="n">3.4</span>Comparing and dividing decimals</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-3-3" data-w="13.0"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 2% of the chapter</span></label>
+<h3 id="c00-3-4"><span class="n">3.4</span>Comparing and dividing decimals</h3>
 <p>\(0.7\) is greater than \(0.65\), even though 65 is greater than 7: it is 70 hundredths against 65. Compare the digits place by place, from the left. Zeros added at the end do not change the value: \(0.7 = 0.70\).</p>
 <p>To divide by a decimal, use the invariance property of section 1.8: multiply both terms by 10, 100 or 1000 until the divisor becomes an integer.</p>
 \[ 7.2 \div 0.15 = 720 \div 15 = 48 \]
 <p>The decimal point moves by the same amount in both numbers, because both have been multiplied by 100.</p>
 
-<h3><span class="n">3.5</span>Rounding and estimating</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-3-4" data-w="2.0"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-3-5"><span class="n">3.5</span>Rounding and estimating</h3>
 <p>Rounding to hundredths means choosing the nearest hundredth. Look at the first digit you drop: from 0 to 4 leave things as they are, from 5 to 9 increase the last digit you keep by 1. So \(3.14159\) becomes \(3.14\), and \(2.718\) becomes \(2.72\). The error is at most half a hundredth. An exact 5, which is halfway, is rounded up by convention.</p>
 <p>The symbol \(\approx\) means “approximately equal to”. With an equals sign, \(\frac{1}{3} = 0.33\) is false.</p>
 <p><strong>Round at the end, not halfway through.</strong> Working out \(\frac{1}{3} \cdot 300\) gives 100. With \(0.33 \cdot 300\) you get 99: the error of a third of a hundredth has been multiplied by 300.</p>
 <p>Rounding is also useful for <strong>estimating</strong>, that is, knowing beforehand roughly what should come out. \(48.7 \cdot 21.3\) is about \(50 \cdot 20 = 1000\). The exact value is \(1037.31\). If the calculator says \(103.731\), a decimal point is in the wrong place. It is the cheapest check there is.</p>
 
-<h3><span class="n">3.6</span>The general rule for repeating decimals</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-3-5" data-w="2.7"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-3-6"><span class="n">3.6</span>The general rule for repeating decimals</h3>
 <p>The method of section 3.3 can be adapted when other digits come before the repeating block. Take \(x = 0.41666\ldots\) We need two multiples of \(x\) with the same tail:</p>
 \[ \begin{aligned} 1000x &= 416.666\ldots \\ 100x &= 41.666\ldots \end{aligned} \]
 <p>Subtracting: \(900x = 416 - 41 = 375\), so \(x = \frac{375}{900} = \frac{5}{12}\).</p>
@@ -720,12 +777,13 @@ window.MathJax = {
 <p>With a whole part and a two-digit block:</p>
 \[ 2.1\overline{36} = \frac{2136 - 21}{990} = \frac{2115}{990} = \frac{47}{22} \]
 <p>Together with section 3.2, this closes the circle: <strong>the terminating or repeating decimals are exactly the fractions.</strong></p>
+<label class="fatto"><input type="checkbox" data-sez="c00-3-6" data-w="8.5"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 1% of the chapter</span></label>
 </section>
 
 <section id="potenze">
 <h2><span class="n">4</span>Powers</h2>
 
-<h3><span class="n">4.1</span>The rules come from counting factors</h3>
+<h3 id="c00-4-1"><span class="n">4.1</span>The rules come from counting factors</h3>
 <p>With a positive integer exponent, \(a^n\) is the product of \(n\) factors equal to \(a\). The laws of exponents are nothing more than ways of counting those factors.</p>
 <p><strong>Product of powers with the same base.</strong> Three factors plus two factors make five factors:</p>
 \[ 2^3 \cdot 2^2 = \underbrace{2 \cdot 2 \cdot 2}_{3 \text{ factors}} \cdot \underbrace{2 \cdot 2}_{2 \text{ factors}} = 2^5 \]
@@ -743,7 +801,8 @@ window.MathJax = {
 </div>
 <p>All these rules are about products. <strong>There are none for sums:</strong> \((2 + 3)^2 = 5^2 = 25\), while \(2^2 + 3^2 = 4 + 9 = 13\). A square of side \(2 + 3\) shows the reason: besides the two squares \(2^2\) and \(3^2\) it contains two rectangles \(2 \cdot 3\). Chapter 2 starts from there.</p>
 
-<h3><span class="n">4.2</span>Zero and negative exponents</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-4-1" data-w="13.6"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c00-4-2"><span class="n">4.2</span>Zero and negative exponents</h3>
 <p>“Multiplying 2 by itself zero times”, or “minus one time”, means nothing. The definition by factors does not reach this far. The meaning of \(2^0\) and \(2^{-1}\) has to be <em>chosen</em>, and it is chosen so that the rules we have just seen keep working.</p>
 <p>Look at the powers of 2 going down. Each step down removes a factor, that is, divides by 2.</p>
 <figure class="narrow">
@@ -765,7 +824,8 @@ window.MathJax = {
 <p>A negative exponent flips a fraction over: \(\left(\frac{2}{3}\right)^{-2} =\) \(\left(\frac{3}{2}\right)^{2} =\) \(\frac{9}{4}\).</p>
 <p>The condition \(a \neq 0\) is needed because with base 0 the staircase does not go down: you would have to divide by 0. The case \(0^0\) is a separate one, and we return to it in Chapter 16.</p>
 
-<h3><span class="n">4.3</span>Powers and signs</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-4-2" data-w="9.6"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c00-4-3"><span class="n">4.3</span>Powers and signs</h3>
 <p>For a negative base the rule of signs is enough: the minus signs pair up two by two.</p>
 <ul>
   <li>Even exponent, positive result: \((-2)^4 = 16\).</li>
@@ -773,13 +833,15 @@ window.MathJax = {
 </ul>
 <p>Watch the brackets. By the order of operations the power comes before the sign, so \(-2^4\) means \(-(2^4) = -16\). On the other hand \((-2)^4 = 16\).</p>
 
-<h3><span class="n">4.4</span>Powers of 10 and scientific notation</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-4-3" data-w="1.1"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-4-4"><span class="n">4.4</span>Powers of 10 and scientific notation</h3>
 <p>Powers of 10 count how far the decimal point moves: \(10^3 = 1000\), \(10^{-2} = \frac{1}{100} = 0.01\).</p>
 <p><strong>Scientific notation</strong> writes a number as a number from 1 up to (but not including) 10, times a power of 10. The average distance between the Earth and the Moon, about 384,400 km, becomes \(3.844 \cdot 10^5\) km. A small number like \(0.00025\) becomes \(2.5 \cdot 10^{-4}\).</p>
 <p>The advantage is that in products the laws of exponents do the work:</p>
 \[ \begin{aligned} (3 \cdot 10^4) \cdot (2 \cdot 10^{-7}) &= (3 \cdot 2) \cdot 10^{4 + (-7)} \\ &= 6 \cdot 10^{-3} = 0.006 \end{aligned} \]
 
-<h3><span class="n">4.5</span>Same exponent, different bases</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-4-4" data-w="2.8"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-4-5"><span class="n">4.5</span>Same exponent, different bases</h3>
 <p>The rules in section 4.1 also cover the quotient with the same exponent. Counting the factors:</p>
 \[ \left(\frac{2}{3}\right)^3 = \frac{2}{3} \cdot \frac{2}{3} \cdot \frac{2}{3} = \frac{2^3}{3^3} \]
 <div class="rule-box">
@@ -791,14 +853,16 @@ window.MathJax = {
 <p>To <strong>compare</strong> two powers, look for a common base or a common exponent. Which is larger, \(2^{30}\) or \(3^{20}\)? Both exponents are multiples of 10: \(2^{30} = (2^3)^{10} = 8^{10}\) and \(3^{20} = (3^2)^{10} = 9^{10}\). The winner is \(3^{20}\).</p>
 <p>Be careful with bases between 0 and 1: there, raising the exponent makes things smaller. \(\left(\frac{1}{2}\right)^3 = \frac{1}{8}\) is less than \(\left(\frac{1}{2}\right)^2 = \frac{1}{4}\), because each extra factor is a number less than 1.</p>
 
-<h3><span class="n">4.6</span>Adding and comparing in scientific notation</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-4-5" data-w="3.7"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-4-6"><span class="n">4.6</span>Adding and comparing in scientific notation</h3>
 <p>There is no law of exponents for sums, so you need the same power of 10, which you then take out with the distributive property:</p>
 \[ \begin{aligned} 3 \cdot 10^5 + 4 \cdot 10^4 &= 3 \cdot 10^5 + 0.4 \cdot 10^5 \\ &= 3.4 \cdot 10^5 \end{aligned} \]
 <p>To compare, look at the exponent first. The average distance of the Sun from the Earth is about \(1.496 \cdot 10^8\) km, that of the Moon \(3.844 \cdot 10^5\) km. How many times farther away is the Sun?</p>
 \[ \frac{1.496 \cdot 10^8}{3.844 \cdot 10^5} \approx 0.389 \cdot 10^3 = 389 \]
 <p>About 400 times. The exponent alone already gave the idea: between \(10^5\) and \(10^8\) there are three <strong>orders of magnitude</strong>, that is, three factors of 10.</p>
 
-<h3><span class="n">4.7</span>Changing units of measurement</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-4-6" data-w="3.6"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-4-7"><span class="n">4.7</span>Changing units of measurement</h3>
 <p>Changing units is multiplying by 1, written in a convenient way. One kilometer and a thousand meters are the same length, so the fraction \(\frac{1000 \text{ m}}{1 \text{ km}}\) equals 1. The same goes for \(\frac{1 \text{ h}}{3600 \text{ s}}\). Units cancel like factors:</p>
 \[ 90\ \frac{\text{km}}{\text{h}} = 90 \cdot \frac{1000 \text{ m}}{3600 \text{ s}} = 25\ \frac{\text{m}}{\text{s}} \]
 <p>Between km/h and m/s the factor is always \(\frac{3600}{1000} = 3.6\): divide to go to m/s, multiply to come back.</p>
@@ -816,12 +880,13 @@ window.MathJax = {
 </table>
 </div>
 <p>A liter is 1 dm³. So a cubic meter of water is 1000 liters.</p>
+<label class="fatto"><input type="checkbox" data-sez="c00-4-7" data-w="9.2"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
 </section>
 
 <section id="proporzioni">
 <h2><span class="n">5</span>Ratios and proportions</h2>
 
-<h3><span class="n">5.1</span>Direct proportionality</h3>
+<h3 id="c00-5-1"><span class="n">5.1</span>Direct proportionality</h3>
 <p>A recipe uses 300 g of flour for every 2 eggs. The <strong>ratio</strong> between the two quantities is the fraction \(\frac{300}{2} = 150\): you need 150 g of flour per egg.</p>
 <p>Two quantities are <strong>directly proportional</strong> when their ratio always stays the same. If one doubles, so does the other.</p>
 <figure>
@@ -835,7 +900,8 @@ window.MathJax = {
 </div>
 <p>For 5 eggs you need \(150 \cdot 5 = 750\) g of flour. The method is always this one: find the value for one unit, then multiply.</p>
 
-<h3><span class="n">5.2</span>Proportions and cross multiplication</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-5-1" data-w="3.9"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-5-2"><span class="n">5.2</span>Proportions and cross multiplication</h3>
 <p>A <strong>proportion</strong> is an equality between two ratios. The same problem can be written</p>
 \[ \frac{x}{5} = \frac{300}{2} \]
 <p>At school it is solved with “the product of the means equals the product of the extremes”, or cross multiplication: \(2 \cdot x = 300 \cdot 5\). Why is this allowed?</p>
@@ -851,7 +917,8 @@ window.MathJax = {
 </div>
 <p>In the example: \(2x = 1500\), so \(x = 750\). The same result as before.</p>
 
-<h3><span class="n">5.3</span>Inverse proportionality</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-5-2" data-w="5.4"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-5-3"><span class="n">5.3</span>Inverse proportionality</h3>
 <p>Two identical pumps empty a tank in 12 hours. With three pumps it takes less time, not more: here direct proportionality would give an absurd answer.</p>
 <p>The total work is always the same: \(2 \cdot 12 = 24\) hours for a single pump. With 3 pumps, \(24 \div 3 = 8\) hours are enough; with 4 pumps, \(24 \div 4 = 6\) hours.</p>
 <figure>
@@ -865,7 +932,8 @@ window.MathJax = {
 </div>
 <p>Before setting up a proportion it pays to ask: if one quantity doubles, does the other double, halve, or neither? Only in the first case is the proportionality direct. A person’s height, for example, is not proportional to their age in either sense.</p>
 
-<h3><span class="n">5.4</span>Rewriting a proportion and dividing into proportional parts</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-5-3" data-w="3.9"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-5-4"><span class="n">5.4</span>Rewriting a proportion and dividing into proportional parts</h3>
 <p>Since \(\frac{a}{b} = \frac{c}{d}\) is equivalent to \(ad = bc\), any other arrangement that gives the same two products is still a true proportion. From \(\frac{2}{3} = \frac{10}{15}\), swapping places, we get \(\frac{3}{2} = \frac{15}{10}\) and \(\frac{2}{10} = \frac{3}{15}\). The check is always the same: the cross products are 30 and 30.</p>
 <p>Then there is a less predictable property. If two ratios are equal to \(k\), the ratio of the sums is also \(k\). Indeed \(a = kb\) and \(c = kd\), so \(a + c = k(b + d)\):</p>
 \[ \frac{a}{b} = \frac{c}{d} = \frac{a + c}{b + d} \]
@@ -877,7 +945,8 @@ window.MathJax = {
 </figure>
 <p>The parts are \(2 \cdot 120 = 240\), \(3 \cdot 120 = 360\) and \(5 \cdot 120 = 600\) euros. <strong>Check:</strong> the sum is 1200.</p>
 
-<h3><span class="n">5.5</span>Scales and speeds: two ratios that mislead</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-5-4" data-w="8.2"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c00-5-5"><span class="n">5.5</span>Scales and speeds: two ratios that mislead</h3>
 <p>A map with a <strong>scale</strong> of \(1 : 25{,}000\) says that 1 cm on paper stands for 25,000 cm in reality, that is 250 m. Four centimeters are 1 km.</p>
 <p>Areas, however, do not follow the same ratio. A 1 cm² square is 250 m by 250 m, that is 62,500&nbsp;m². If lengths are multiplied by \(k\), areas are multiplied by \(k^2\): a photo enlarged to double size has four times the surface.</p>
 <p><strong>Average speed</strong> is total distance divided by total time. I go to a town 60 km away at 30 km/h and come back at 60 km/h. The average is not 45:</p>
@@ -887,7 +956,8 @@ window.MathJax = {
 </ul>
 <p>The slow stretch lasts longer, so it weighs more. Averaging the two values would be right only if the two <em>times</em> were equal.</p>
 
-<h3><span class="n">5.6</span>More than two quantities</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-5-5" data-w="4.3"><span>Studied</span><span class="peso">difficulty 3 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-5-6"><span class="n">5.6</span>More than two quantities</h3>
 <p>6 workers, working 8 hours a day for 10 days, lay 240 m of pipe. How many days do 8 workers working 6 hours a day need to lay 360 m?</p>
 <p>At school this is set up with arrows pointing up and down. It is safer to go through the unit, as in section 5.1. The right unit is one hour of work by one worker.</p>
 <ul>
@@ -895,12 +965,13 @@ window.MathJax = {
   <li>For 360 m you need \(360 \div 0.5 = 720\) hours of work.</li>
   <li>8 workers for 6 hours make 48 hours a day: \(720 \div 48 = 15\) days.</li>
 </ul>
+<label class="fatto"><input type="checkbox" data-sez="c00-5-6" data-w="2.8"><span>Studied</span><span class="peso">difficulty 3 out of 3 · &lt; 1% of the chapter</span></label>
 </section>
 
 <section id="percentuali">
 <h2><span class="n">6</span>Percentages</h2>
 
-<h3><span class="n">6.1</span>A percentage is a fraction with denominator 100</h3>
+<h3 id="c00-6-1"><span class="n">6.1</span>A percentage is a fraction with denominator 100</h3>
 <p>The symbol % means “divided by 100”. So \(37\% = \frac{37}{100} = 0.37\): three ways of writing the same number.</p>
 <figure class="narrow">
 <svg viewBox="0 0 360 190" role="img" aria-label="A square divided into 100 cells, 37 of them colored: three whole columns and 7 cells of the fourth."><rect class="f1" x="95" y="10" width="17" height="17"/><rect class="f1" x="95" y="27" width="17" height="17"/><rect class="f1" x="95" y="44" width="17" height="17"/><rect class="f1" x="95" y="61" width="17" height="17"/><rect class="f1" x="95" y="78" width="17" height="17"/><rect class="f1" x="95" y="95" width="17" height="17"/><rect class="f1" x="95" y="112" width="17" height="17"/><rect class="f1" x="95" y="129" width="17" height="17"/><rect class="f1" x="95" y="146" width="17" height="17"/><rect class="f1" x="95" y="163" width="17" height="17"/><rect class="f1" x="112" y="10" width="17" height="17"/><rect class="f1" x="112" y="27" width="17" height="17"/><rect class="f1" x="112" y="44" width="17" height="17"/><rect class="f1" x="112" y="61" width="17" height="17"/><rect class="f1" x="112" y="78" width="17" height="17"/><rect class="f1" x="112" y="95" width="17" height="17"/><rect class="f1" x="112" y="112" width="17" height="17"/><rect class="f1" x="112" y="129" width="17" height="17"/><rect class="f1" x="112" y="146" width="17" height="17"/><rect class="f1" x="112" y="163" width="17" height="17"/><rect class="f1" x="129" y="10" width="17" height="17"/><rect class="f1" x="129" y="27" width="17" height="17"/><rect class="f1" x="129" y="44" width="17" height="17"/><rect class="f1" x="129" y="61" width="17" height="17"/><rect class="f1" x="129" y="78" width="17" height="17"/><rect class="f1" x="129" y="95" width="17" height="17"/><rect class="f1" x="129" y="112" width="17" height="17"/><rect class="f1" x="129" y="129" width="17" height="17"/><rect class="f1" x="129" y="146" width="17" height="17"/><rect class="f1" x="129" y="163" width="17" height="17"/><rect class="f1" x="146" y="10" width="17" height="17"/><rect class="f1" x="146" y="27" width="17" height="17"/><rect class="f1" x="146" y="44" width="17" height="17"/><rect class="f1" x="146" y="61" width="17" height="17"/><rect class="f1" x="146" y="78" width="17" height="17"/><rect class="f1" x="146" y="95" width="17" height="17"/><rect class="f1" x="146" y="112" width="17" height="17"/><rect class="f0" x="146" y="129" width="17" height="17"/><rect class="f0" x="146" y="146" width="17" height="17"/><rect class="f0" x="146" y="163" width="17" height="17"/><rect class="f0" x="163" y="10" width="17" height="17"/><rect class="f0" x="163" y="27" width="17" height="17"/><rect class="f0" x="163" y="44" width="17" height="17"/><rect class="f0" x="163" y="61" width="17" height="17"/><rect class="f0" x="163" y="78" width="17" height="17"/><rect class="f0" x="163" y="95" width="17" height="17"/><rect class="f0" x="163" y="112" width="17" height="17"/><rect class="f0" x="163" y="129" width="17" height="17"/><rect class="f0" x="163" y="146" width="17" height="17"/><rect class="f0" x="163" y="163" width="17" height="17"/><rect class="f0" x="180" y="10" width="17" height="17"/><rect class="f0" x="180" y="27" width="17" height="17"/><rect class="f0" x="180" y="44" width="17" height="17"/><rect class="f0" x="180" y="61" width="17" height="17"/><rect class="f0" x="180" y="78" width="17" height="17"/><rect class="f0" x="180" y="95" width="17" height="17"/><rect class="f0" x="180" y="112" width="17" height="17"/><rect class="f0" x="180" y="129" width="17" height="17"/><rect class="f0" x="180" y="146" width="17" height="17"/><rect class="f0" x="180" y="163" width="17" height="17"/><rect class="f0" x="197" y="10" width="17" height="17"/><rect class="f0" x="197" y="27" width="17" height="17"/><rect class="f0" x="197" y="44" width="17" height="17"/><rect class="f0" x="197" y="61" width="17" height="17"/><rect class="f0" x="197" y="78" width="17" height="17"/><rect class="f0" x="197" y="95" width="17" height="17"/><rect class="f0" x="197" y="112" width="17" height="17"/><rect class="f0" x="197" y="129" width="17" height="17"/><rect class="f0" x="197" y="146" width="17" height="17"/><rect class="f0" x="197" y="163" width="17" height="17"/><rect class="f0" x="214" y="10" width="17" height="17"/><rect class="f0" x="214" y="27" width="17" height="17"/><rect class="f0" x="214" y="44" width="17" height="17"/><rect class="f0" x="214" y="61" width="17" height="17"/><rect class="f0" x="214" y="78" width="17" height="17"/><rect class="f0" x="214" y="95" width="17" height="17"/><rect class="f0" x="214" y="112" width="17" height="17"/><rect class="f0" x="214" y="129" width="17" height="17"/><rect class="f0" x="214" y="146" width="17" height="17"/><rect class="f0" x="214" y="163" width="17" height="17"/><rect class="f0" x="231" y="10" width="17" height="17"/><rect class="f0" x="231" y="27" width="17" height="17"/><rect class="f0" x="231" y="44" width="17" height="17"/><rect class="f0" x="231" y="61" width="17" height="17"/><rect class="f0" x="231" y="78" width="17" height="17"/><rect class="f0" x="231" y="95" width="17" height="17"/><rect class="f0" x="231" y="112" width="17" height="17"/><rect class="f0" x="231" y="129" width="17" height="17"/><rect class="f0" x="231" y="146" width="17" height="17"/><rect class="f0" x="231" y="163" width="17" height="17"/><rect class="f0" x="248" y="10" width="17" height="17"/><rect class="f0" x="248" y="27" width="17" height="17"/><rect class="f0" x="248" y="44" width="17" height="17"/><rect class="f0" x="248" y="61" width="17" height="17"/><rect class="f0" x="248" y="78" width="17" height="17"/><rect class="f0" x="248" y="95" width="17" height="17"/><rect class="f0" x="248" y="112" width="17" height="17"/><rect class="f0" x="248" y="129" width="17" height="17"/><rect class="f0" x="248" y="146" width="17" height="17"/><rect class="f0" x="248" y="163" width="17" height="17"/></svg>
@@ -918,7 +989,8 @@ window.MathJax = {
   <li><strong>The whole:</strong> if 12 is 15% of a number, that number is \(12 \div 0.15 = 80\).</li>
 </ul>
 
-<h3><span class="n">6.2</span>Increases and discounts are multiplications</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-6-1" data-w="3.9"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-6-2"><span class="n">6.2</span>Increases and discounts are multiplications</h3>
 <p>A price \(p\) goes up by 20%. The new price is the old one plus 20% of the old one:</p>
 \[ p + 0.20 \cdot p = (1 + 0.20) \cdot p = 1.20 \cdot p \]
 <p>The middle step is the distributive property read backwards: \(p\) is taken out. In the same way, a 20% discount gives \(p - 0.20 \cdot p = 0.80 \cdot p\).</p>
@@ -934,20 +1006,23 @@ window.MathJax = {
 \[ 100 \cdot 1.20 \cdot 0.80 = 100 \cdot 0.96 = 96 \]
 <p>The final price is 96, not 100. In one go: \(1.20 \cdot 0.80 = 0.96\), that is an overall decrease of 4%. It holds for any starting price and in either order, because multiplication is commutative.</p>
 
-<h3><span class="n">6.3</span>Going back</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-6-2" data-w="5.2"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-6-3"><span class="n">6.3</span>Going back</h3>
 <p>After a 20% discount an item costs €68. What did it cost before?</p>
 <p>Adding 20% to 68 is wrong, for the same reason as before: the 20% was calculated on the original price, not on 68. If \(p\) is the original price:</p>
 \[ \begin{aligned} 0.80 \cdot p &= 68 \\ p &= 68 \div 0.80 = 85 \end{aligned} \]
 <p><strong>Check:</strong> 20% of 85 is 17, and \(85 - 17 = 68\).</p>
 <p class="idea">To undo an increase or a discount you do not apply the opposite percentage: you divide by the same factor.</p>
 
-<h3><span class="n">6.4</span>Repeated percentages and percentage points</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-6-3" data-w="3.8"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-6-4"><span class="n">6.4</span>Repeated percentages and percentage points</h3>
 <p><strong>Repeated changes.</strong> A sum of money that grows by 5% a year for 3 years is multiplied by 1.05 three times:</p>
 \[ 1.05^3 = 1.157625 \]
 <p>The overall increase is about 15.76%, not 15%: each year the 5% is calculated on a larger amount. It is a power, and in Chapter 11 it will become the exponential function.</p>
 <p><strong>Percentage points.</strong> If a rate goes from 10% to 12%, it has risen by 2 <em>percentage points</em>. But compared with before it has increased by 20%, because \(\frac{12}{10} = 1.20\). These are two different measures of the same change, and newspapers often confuse them.</p>
 
-<h3><span class="n">6.5</span>Calculating a percentage change</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-6-4" data-w="2.7"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-6-5"><span class="n">6.5</span>Calculating a percentage change</h3>
 <p>A price goes from €80 to €92. By how much has it increased, as a percentage? The factor is \(\frac{92}{80} = 1.15\), that is \(1 + 0.15\): plus 15%.</p>
 <div class="rule-box">
   <p class="tag">Rule</p>
@@ -957,14 +1032,16 @@ window.MathJax = {
 <p>This is why the reverse trip gives a different number: from 92 to 80 the factor is \(\frac{80}{92} \approx 0.87\), about minus 13%.</p>
 <p>An increase can exceed 100%: doubling is \(+100\%\), tripling is \(+200\%\). A decrease cannot, if the quantity cannot become negative: \(-100\%\) already means zero.</p>
 
-<h3><span class="n">6.6</span>VAT, percentages of percentages, mixtures</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-6-5" data-w="2.3"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-6-6"><span class="n">6.6</span>VAT, percentages of percentages, mixtures</h3>
 <p><strong>Removing VAT.</strong> A receipt for €61 includes VAT at 22%. The price without VAT was multiplied by 1.22, so it is \(61 \div 1.22 = 50\) euros. The VAT is €11. 22% of 61 would give €13.42: it is the mistake of section 6.3, in different clothes.</p>
 <p><strong>A percentage of a percentage.</strong> 40% of customers buy online, and 30% of these use their phone. Out of all customers they are \(0.30 \cdot 0.40 = 0.12\), 12%. “Of” is once again a multiplication.</p>
 <p><strong>Mixtures.</strong> 200 g of a solution with 10% salt and 300 g of one with 20%. The final percentage is not 15%, because the quantities are different. Count the grams of salt:</p>
 \[ \begin{aligned} \frac{0.10 \cdot 200 + 0.20 \cdot 300}{200 + 300} &= \frac{20 + 60}{500} \\ &= 0.16 \end{aligned} \]
 <p>The result, 16%, is closer to 20% because there is more of that solution. It is a <strong>weighted average</strong>, the same mechanism as average speed.</p>
 
-<h3><span class="n">6.7</span>Simple interest and compound interest</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-6-6" data-w="4.7"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c00-6-7"><span class="n">6.7</span>Simple interest and compound interest</h3>
 <p>€1000 earns 4% a year. There are two possible agreements.</p>
 <ul>
   <li><strong>Simple interest:</strong> each year you receive €40, always calculated on the initial 1000. After \(n\) years: \(1000 \cdot (1 + 0.04 \cdot n)\).</li>
@@ -975,10 +1052,11 @@ window.MathJax = {
 <figcaption>One dot for each year, from 0 to 30. In blue the simple interest, which grows by €40 a year. In yellow the compound interest, which each year grows by more than the year before.</figcaption>
 </figure>
 <p>After 10 years the difference is small: €1400 against €1480.24. After 30 years it is large: €2200 against €3243.40. One grows by repeated <em>sums</em>, the other by repeated <em>products</em>. It is the difference between linear growth (Chapter 8) and exponential growth (Chapter 11).</p>
+<label class="fatto"><input type="checkbox" data-sez="c00-6-7" data-w="4.7"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
 </section>
 
 <section id="errori">
-<h2><span class="n">7</span>Common mistakes</h2>
+<h2 id="c00-err"><span class="n">7</span>Common mistakes</h2>
 <p>For each mistake there is also a way to notice it by yourself, without knowing the right result.</p>
 
 <div class="errors">
@@ -1079,13 +1157,14 @@ window.MathJax = {
     <p class="why">How to notice: take the case to the extreme. With 1 g at 10% and 1000 g at 20% the result must be almost 20%, not 15%.</p>
   </div>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c00-err" data-w="9.7"><span>Read and understood</span><span class="peso">2% of the chapter</span></label>
 </section>
 
 <section id="esercizi">
 <h2><span class="n">8</span>Exercises</h2>
 <p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. Mistakes go into your error notebook, with their cause.</p>
 
-<h3>Level 1: mechanical</h3>
+<h3 id="c00-es1">Level 1: mechanical</h3>
 
 <div class="ex">
   <p class="q" data-n="1">Calculate: a) \(-7 + 4\) &nbsp; b) \(5 - (-3)\) &nbsp; c) \((-4) \cdot (-6)\) &nbsp; d) \((-2) \cdot 5 - (-3) \cdot (-1)\)</p>
@@ -1160,7 +1239,8 @@ window.MathJax = {
   </div></details>
 </div>
 
-<h3>Level 2: reasoning</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-es1" data-w="32"><span>Exercises done</span><span class="peso">5% of the chapter</span></label>
+<h3 id="c00-es2">Level 2: reasoning</h3>
 
 <div class="ex">
   <p class="q" data-n="9">You know that \(a &lt; b\). What can you say about \(-a\) and \(-b\)? And about \(|a|\) and \(|b|\)?</p>
@@ -1264,7 +1344,8 @@ window.MathJax = {
   </div></details>
 </div>
 
-<h3>Level 3: challenge</h3>
+<label class="fatto"><input type="checkbox" data-sez="c00-es2" data-w="96"><span>Exercises done</span><span class="peso">16% of the chapter</span></label>
+<h3 id="c00-es3">Level 3: challenge</h3>
 
 <div class="ex">
   <p class="q" data-n="21">A shop raises all its prices by 25%. By what percentage must it then discount them to return to the earlier prices?</p>
@@ -1330,6 +1411,7 @@ window.MathJax = {
     <p>It takes 42 folds.</p>
   </div></details>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c00-es3" data-w="98"><span>Exercises done</span><span class="peso">17% of the chapter</span></label>
 </section>
 
 <section id="scheda">
@@ -1477,7 +1559,7 @@ window.MathJax = {
 </section>
 
 <section id="verifica">
-<h2><span class="n">10</span>Final test</h2>
+<h2 id="c00-ver"><span class="n">10</span>Final test</h2>
 <p>Twelve exercises, closed book, no calculator, in 75 minutes. Write down every step: in exercises 2, 7 and 12 the explanation is the answer.</p>
 <p>Each exercise is worth 1 point. Where there are two requests, half a point each. <strong>You move on to Chapter 1 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises.</p>
 
@@ -1497,6 +1579,7 @@ window.MathJax = {
 </ol>
 
 <p>When you have finished the test, correct it with the <a href="ch00-test-solutions.html">test solutions</a>, which are on a separate page. Write down your score and which exercises you got wrong before starting Chapter 1.</p>
+<label class="fatto"><input type="checkbox" data-sez="c00-ver" data-w="72"><span>Test passed, at least 10 out of 12</span><span class="peso">12% of the chapter</span></label>
 </section>
 
 <footer>
@@ -1504,5 +1587,7 @@ window.MathJax = {
 </footer>
 
 </main>
+<script src="../../comune/programma.js"></script>
+<script src="../../comune/progressi.js"></script>
 </body>
 </html>

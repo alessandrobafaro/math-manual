@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-radice="../../" data-cap="c01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -228,6 +228,37 @@ svg text.ins { fill: var(--ink); }
 td.no { background: var(--f3-fill); font-weight: 700; }
 td.si { background: var(--f4-fill); font-weight: 700; }
 td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
 </style>
 <script>
 window.MathJax = {
@@ -259,6 +290,7 @@ window.MathJax = {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
 </head>
 <body>
+<nav class="avanza"><a href="../../index.html">Programma</a><span class="binario"><i id="p-cap-barra"></i></span><span id="p-cap" class="cifra"></span></nav>
 <main class="page">
 <p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 1</p>
 <h1>Insiemi e logica elementare</h1>
@@ -303,7 +335,7 @@ window.MathJax = {
 <section id="insiemi">
 <h2><span class="n">1</span>Insiemi</h2>
 
-<h3><span class="n">1.1</span>Un insieme è deciso solo dai suoi elementi</h3>
+<h3 id="c01-1-1"><span class="n">1.1</span>Un insieme è deciso solo dai suoi elementi</h3>
 <p>Un insieme è una collezione di oggetti, detti <strong>elementi</strong>, per cui è sempre chiaro se un oggetto c'è o non c'è. «I numeri pari» è un insieme. «I numeri grandi» no, finché non si dice quanto grandi.</p>
 <p>Si scrive \(3 \in A\) per dire che 3 è un elemento di \(A\), e \(3 \notin A\) per dire che non lo è.</p>
 <p>Un insieme sa rispondere a una sola domanda: «questo elemento c'è?». Non ricorda in che ordine gli elementi sono stati elencati, né quante volte. Per questo</p>
@@ -316,7 +348,8 @@ window.MathJax = {
 </ul>
 <p>Qui sono lo stesso insieme: \(3^2 = 9\) va bene, \(4^2 = 16\) no, e i negativi hanno gli stessi quadrati. La seconda scrittura contiene un filtro: si prende un insieme di partenza, \(\mathbb{Z}\), e si tengono gli elementi che superano il test. Quasi tutti gli insiemi del manuale nasceranno così, con un'equazione o una disequazione come test.</p>
 
-<h3><span class="n">1.2</span>Gli insiemi di numeri</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-1" data-w="3.7"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-1-2"><span class="n">1.2</span>Gli insiemi di numeri</h3>
 <figure>
 <svg viewBox="0 0 360 200" role="img" aria-label="Quattro insiemi uno dentro l'altro: i naturali N dentro gli interi Z, dentro i razionali Q, dentro i reali R. Meno 3 sta in Z ma non in N, un mezzo in Q ma non in Z, radice di 2 e pi greco in R ma non in Q."><rect class="f0" x="6.0" y="6.0" width="348.0" height="188.0" rx="14"/><rect class="f2" x="20.0" y="40.0" width="250.0" height="140.0" rx="12"/><rect class="f1" x="34.0" y="72.0" width="170.0" height="96.0" rx="10"/><rect class="f4" x="48.0" y="104.0" width="96.0" height="52.0" rx="8"/><text class="big" x="340.0" y="28.0" text-anchor="end">R</text><text class="big" x="258.0" y="62.0" text-anchor="end">Q</text><text class="big" x="194.0" y="94.0" text-anchor="end">Z</text><text class="big" x="136.0" y="124.0" text-anchor="end">N</text><text class="" x="84.0" y="144.0" text-anchor="middle">0, 1, 7</text><text class="" x="174.0" y="136.0" text-anchor="middle">−3</text><text class="" x="174.0" y="156.0" text-anchor="middle">−12</text><text class="" x="237.0" y="104.0" text-anchor="middle">1/2</text><text class="" x="237.0" y="132.0" text-anchor="middle">−0,75</text><text class="" x="312.0" y="92.0" text-anchor="middle">√2</text><text class="" x="312.0" y="124.0" text-anchor="middle">π</text></svg>
 <figcaption>Ogni insieme contiene il precedente e aggiunge qualcosa: gli interi i negativi, i razionali le frazioni, i reali i decimali che non finiscono e non si ripetono.</figcaption>
@@ -324,7 +357,8 @@ window.MathJax = {
 <p>Ogni allargamento nasce da un'operazione che prima non si poteva sempre fare. In \(\mathbb{N}\) non si può calcolare \(3 - 5\); in \(\mathbb{Z}\) sì. In \(\mathbb{Z}\) non si può calcolare \(1 : 2\); in \(\mathbb{Q}\) sì. In \(\mathbb{Q}\) non c'è nessun numero il cui quadrato è 2; in \(\mathbb{R}\) sì. Il Capitolo 5 dimostra che tra le frazioni non c'è.</p>
 <p>In questo manuale \(0 \in \mathbb{N}\). È una convenzione: alcuni testi fanno partire i naturali da 1.</p>
 
-<h3><span class="n">1.3</span>Sottoinsiemi, e perché il vuoto sta dappertutto</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-2" data-w="3.5"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-1-3"><span class="n">1.3</span>Sottoinsiemi, e perché il vuoto sta dappertutto</h3>
 <p>\(A\) è un <strong>sottoinsieme</strong> di \(B\), e si scrive \(A \subseteq B\), quando ogni elemento di \(A\) è anche elemento di \(B\). Nella figura, un'area tutta dentro l'altra: \(\mathbb{N} \subseteq \mathbb{Z}\).</p>
 <p>I simboli \(\in\) e \(\subseteq\) non sono intercambiabili. \(\in\) collega un elemento a un insieme, \(\subseteq\) collega due insiemi:</p>
 \[ 2 \in \{1, 2, 3\} \qquad\qquad \{2\} \subseteq \{1, 2, 3\} \]
@@ -332,7 +366,8 @@ window.MathJax = {
 <p>L'<strong>insieme vuoto</strong> \(\varnothing\) non ha elementi. È sottoinsieme di qualunque insieme \(B\). Per vederlo conviene chiedersi che cosa servirebbe per dire il contrario: un elemento di \(\varnothing\) che non sta in \(B\). Ma in \(\varnothing\) non c'è nessun elemento, quindi nessuno può fare da colpevole. L'affermazione \(\varnothing \subseteq B\) non può essere smentita, e in matematica un'affermazione o è falsa o è vera.</p>
 <p>Lo stesso ragionamento tornerà due volte: con le implicazioni (3.4) e con «per ogni» (4.4).</p>
 
-<h3><span class="n">1.4</span>Quanti sottoinsiemi ci sono</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-3" data-w="6.2"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+<h3 id="c01-1-4"><span class="n">1.4</span>Quanti sottoinsiemi ci sono</h3>
 <p>Per costruire un sottoinsieme di \(\{a, b, c\}\) si passano in rassegna gli elementi e per ciascuno si decide: dentro o fuori. Sono tre decisioni con due esiti.</p>
 <figure>
 <svg viewBox="0 0 360 210" role="img" aria-label="Albero di tre scelte sì o no: a c'è? b c'è? c c'è? Le scelte producono otto rami, cioè gli otto sottoinsiemi di {a, b, c}, dall'insieme intero fino all'insieme vuoto."><text class="t1" x="8.0" y="62.0" text-anchor="start">a?</text><text class="t1" x="8.0" y="112.0" text-anchor="start">b?</text><text class="t1" x="8.0" y="162.0" text-anchor="start">c?</text><line class="ramo_si" x1="192.0" y1="24.0" x2="112.0" y2="82.0"/><text class="small" x="143.0" y="50.0" text-anchor="middle">sì</text><line class="ramo_no" x1="192.0" y1="24.0" x2="272.0" y2="82.0"/><text class="small" x="241.0" y="50.0" text-anchor="middle">no</text><line class="ramo_si" x1="112.0" y1="82.0" x2="72.0" y2="132.0"/><text class="small" x="83.0" y="104.0" text-anchor="middle">sì</text><line class="ramo_no" x1="112.0" y1="82.0" x2="152.0" y2="132.0"/><text class="small" x="141.0" y="104.0" text-anchor="middle">no</text><line class="ramo_si" x1="272.0" y1="82.0" x2="232.0" y2="132.0"/><text class="small" x="243.0" y="104.0" text-anchor="middle">sì</text><line class="ramo_no" x1="272.0" y1="82.0" x2="312.0" y2="132.0"/><text class="small" x="301.0" y="104.0" text-anchor="middle">no</text><line class="ramo_si" x1="72.0" y1="132.0" x2="52.0" y2="182.0"/><line class="ramo_no" x1="72.0" y1="132.0" x2="92.0" y2="182.0"/><line class="ramo_si" x1="152.0" y1="132.0" x2="132.0" y2="182.0"/><line class="ramo_no" x1="152.0" y1="132.0" x2="172.0" y2="182.0"/><line class="ramo_si" x1="232.0" y1="132.0" x2="212.0" y2="182.0"/><line class="ramo_no" x1="232.0" y1="132.0" x2="252.0" y2="182.0"/><line class="ramo_si" x1="312.0" y1="132.0" x2="292.0" y2="182.0"/><line class="ramo_no" x1="312.0" y1="132.0" x2="332.0" y2="182.0"/><circle class="pt" cx="192.0" cy="24.0" r="3.5"/><circle class="pt" cx="112.0" cy="82.0" r="3.5"/><circle class="pt" cx="272.0" cy="82.0" r="3.5"/><circle class="pt" cx="72.0" cy="132.0" r="3.5"/><circle class="pt" cx="152.0" cy="132.0" r="3.5"/><circle class="pt" cx="232.0" cy="132.0" r="3.5"/><circle class="pt" cx="312.0" cy="132.0" r="3.5"/><circle class="pt" cx="52.0" cy="182.0" r="3.5"/><circle class="pt" cx="92.0" cy="182.0" r="3.5"/><circle class="pt" cx="132.0" cy="182.0" r="3.5"/><circle class="pt" cx="172.0" cy="182.0" r="3.5"/><circle class="pt" cx="212.0" cy="182.0" r="3.5"/><circle class="pt" cx="252.0" cy="182.0" r="3.5"/><circle class="pt" cx="292.0" cy="182.0" r="3.5"/><circle class="pt" cx="332.0" cy="182.0" r="3.5"/><text class="small ins" x="52.0" y="202.0" text-anchor="middle">{a,b,c}</text><text class="small ins" x="92.0" y="202.0" text-anchor="middle">{a,b}</text><text class="small ins" x="132.0" y="202.0" text-anchor="middle">{a,c}</text><text class="small ins" x="172.0" y="202.0" text-anchor="middle">{a}</text><text class="small ins" x="212.0" y="202.0" text-anchor="middle">{b,c}</text><text class="small ins" x="252.0" y="202.0" text-anchor="middle">{b}</text><text class="small ins" x="292.0" y="202.0" text-anchor="middle">{c}</text><text class="small ins" x="332.0" y="202.0" text-anchor="middle">∅</text></svg>
@@ -344,7 +379,8 @@ window.MathJax = {
 </div>
 <p>Controllo sul caso estremo: con \(n = 0\) la regola dà \(2^0 = 1\). Infatti \(\varnothing\) ha un solo sottoinsieme, se stesso. È un'altra conferma che la scelta \(2^0 = 1\) del Capitolo 0 è quella giusta.</p>
 
-<h3><span class="n">1.5</span>Intervalli</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-4" data-w="4.8"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+<h3 id="c01-1-5"><span class="n">1.5</span>Intervalli</h3>
 <p>I sottoinsiemi di \(\mathbb{R}\) che si incontrano più spesso sono tratti di retta, e hanno una scrittura propria. La parentesi quadra dice che l'estremo è compreso, la tonda che è escluso.</p>
 <div class="scroll">
 <table>
@@ -360,18 +396,20 @@ window.MathJax = {
 <p>\((2, 5)\) può indicare un intervallo o, più avanti, una coppia di numeri. Lo decide il contesto.</p>
 <p>Attenzione a non pensare agli interi: in \((2, 5)\) ci sono 3 e 4, ma anche \(2{,}001\) e \(\pi\). L'intervallo non ha un primo elemento, perché tra 2 e qualunque numero più grande ce n'è sempre un altro.</p>
 
-<h3><span class="n">1.6</span>Insiemi che contengono insiemi</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-5" data-w="5.0"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c01-1-6"><span class="n">1.6</span>Insiemi che contengono insiemi</h3>
 <p>Gli elementi di un insieme possono essere a loro volta insiemi. L'esempio più usato è l'<strong>insieme delle parti</strong> \(\mathcal{P}(A)\), che ha come elementi tutti i sottoinsiemi di \(A\):</p>
 \[ \mathcal{P}(\{1, 2\}) = \big\{ \varnothing,\ \{1\},\ \{2\},\ \{1, 2\} \big\} \]
 <p>Per il paragrafo 1.4, se \(A\) ha \(n\) elementi \(\mathcal{P}(A)\) ne ha \(2^n\).</p>
 <p>Qui la distinzione tra \(\in\) e \(\subseteq\) serve davvero: \(\{1\} \subseteq \{1, 2\}\) e \(\{1\} \in \mathcal{P}(\{1, 2\})\) dicono la stessa cosa in due modi. E \(\{\varnothing\}\) non è vuoto: è una scatola che contiene una scatola vuota, quindi ha un elemento.</p>
 <p>Quando \(A \subseteq B\) ma \(A \neq B\) si dice che \(A\) è un sottoinsieme <strong>proprio</strong>, e si scrive \(A \subset B\). Non tutti i libri fanno questa distinzione: alcuni usano \(\subset\) anche quando i due insiemi possono coincidere.</p>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-6" data-w="5.5"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
 </section>
 
 <section id="operazioni">
 <h2><span class="n">2</span>Operazioni tra insiemi</h2>
 
-<h3><span class="n">2.1</span>Quattro modi di combinare due insiemi</h3>
+<h3 id="c01-2-1"><span class="n">2.1</span>Quattro modi di combinare due insiemi</h3>
 <p>Fissiamo un insieme «ambiente» \(U\), che contiene tutto ciò di cui si sta parlando: il rettangolo delle figure.</p>
 <figure>
 <svg viewBox="0 0 360 284" role="img" aria-label="Quattro diagrammi con due cerchi A e B. In verde: l'unione, cioè tutti e due i cerchi; l'intersezione, la parte comune; la differenza A meno B; il complementare di A, cioè tutto ciò che sta fuori da A."><rect class="f0" x="6.0" y="6.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 1 0 90.00 90.73A40 40 0 0 1 90.00 25.27Z"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 0 1 90.00 90.73A40 40 0 0 1 90.00 25.27Z"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 1 1 90.00 90.73A40 40 0 0 0 90.00 25.27Z"/><circle class="ca" cx="67.0" cy="58.0" r="40.0"/><circle class="cb" cx="113.0" cy="58.0" r="40.0"/><text class="t1" x="45.0" y="63.0" text-anchor="middle">A</text><text class="t2" x="135.0" y="63.0" text-anchor="middle">B</text><text class="" x="90.0" y="128.0" text-anchor="middle">A ∪ B (unione)</text><rect class="f0" x="186.0" y="6.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M270.00 25.27A40 40 0 0 1 270.00 90.73A40 40 0 0 1 270.00 25.27Z"/><circle class="ca" cx="247.0" cy="58.0" r="40.0"/><circle class="cb" cx="293.0" cy="58.0" r="40.0"/><text class="t1" x="225.0" y="63.0" text-anchor="middle">A</text><text class="t2" x="315.0" y="63.0" text-anchor="middle">B</text><text class="" x="270.0" y="128.0" text-anchor="middle">A ∩ B (intersezione)</text><rect class="f0" x="6.0" y="148.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M90.00 167.27A40 40 0 1 0 90.00 232.73A40 40 0 0 1 90.00 167.27Z"/><circle class="ca" cx="67.0" cy="200.0" r="40.0"/><circle class="cb" cx="113.0" cy="200.0" r="40.0"/><text class="t1" x="45.0" y="205.0" text-anchor="middle">A</text><text class="t2" x="135.0" y="205.0" text-anchor="middle">B</text><text class="" x="90.0" y="270.0" text-anchor="middle">A ∖ B (differenza)</text><rect class="f0" x="186.0" y="148.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M270.00 167.27A40 40 0 1 1 270.00 232.73A40 40 0 0 0 270.00 167.27Z"/><path class="res" fill-rule="evenodd" d="M186 148h168v104h-168ZM270.00 167.27A40 40 0 1 0 270.00 232.73A40 40 0 1 0 270.00 167.27Z"/><circle class="ca" cx="247.0" cy="200.0" r="40.0"/><circle class="cb" cx="293.0" cy="200.0" r="40.0"/><text class="t1" x="225.0" y="205.0" text-anchor="middle">A</text><text class="t2" x="315.0" y="205.0" text-anchor="middle">B</text><text class="" x="270.0" y="270.0" text-anchor="middle">complementare di A</text></svg>
@@ -385,7 +423,8 @@ window.MathJax = {
 </ul>
 <p>La sbarra è la stessa usata per i decimali periodici, ma il significato non c'entra: qui sta sopra un insieme, là sopra delle cifre.</p>
 
-<h3><span class="n">2.2</span>Contare un'unione</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-1" data-w="4.9"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c01-2-2"><span class="n">2.2</span>Contare un'unione</h3>
 <p>In un gruppo di 30 persone 18 bevono caffè, 14 bevono tè, 6 bevono entrambi. Quante bevono almeno una delle due cose?</p>
 <p>\(18 + 14 = 32\) è più del totale: qualcuno è stato contato due volte. Sono i 6 che stanno in entrambi i gruppi.</p>
 <figure>
@@ -400,7 +439,8 @@ window.MathJax = {
   <p>Le sbarrette indicano il numero di elementi. Si toglie l'intersezione perché sommando \(|A|\) e \(|B|\) la si conta due volte.</p>
 </div>
 
-<h3><span class="n">2.3</span>Come si dimostra che due insiemi sono uguali</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-2" data-w="4.7"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-2-3"><span class="n">2.3</span>Come si dimostra che due insiemi sono uguali</h3>
 <p>I numeri multipli sia di 2 sia di 3 sono esattamente i multipli di 6? Un disegno non basta: gli insiemi sono infiniti. Serve un metodo.</p>
 <p>Due insiemi sono uguali quando hanno gli stessi elementi, cioè quando ciascuno è contenuto nell'altro. Quindi le cose da mostrare sono due.</p>
 <ul>
@@ -413,7 +453,8 @@ window.MathJax = {
 </div>
 <p>La seconda metà non è una formalità. I multipli sia di 4 sia di 6 <em>non</em> sono i multipli di 24: 12 è multiplo di entrambi, ma non di 24. Sono i multipli di 12, cioè del minimo comune multiplo.</p>
 
-<h3><span class="n">2.4</span>Coppie ordinate e prodotto cartesiano</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-3" data-w="4.6"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-2-4"><span class="n">2.4</span>Coppie ordinate e prodotto cartesiano</h3>
 <p>\(\{1, 3\}\) e \(\{3, 1\}\) sono lo stesso insieme. Ma «riga 1, posto 3» e «riga 3, posto 1» sono due posti diversi. Quando l'ordine conta si usa la <strong>coppia ordinata</strong>, con le parentesi tonde: \((1, 3) \neq (3, 1)\).</p>
 <p>Il <strong>prodotto cartesiano</strong> \(A \times B\) è l'insieme di tutte le coppie con il primo elemento preso da \(A\) e il secondo da \(B\).</p>
 <figure>
@@ -422,7 +463,8 @@ window.MathJax = {
 </figure>
 <p>Si chiama «prodotto» perché gli elementi si contano come le caselle di un rettangolo: \(|A \times B| = |A| \cdot |B|\). Se al posto di \(A\) e \(B\) si mette tutta la linea dei numeri, la griglia si riempie e diventa il piano cartesiano: \(\mathbb{R} \times \mathbb{R}\), nel Capitolo 8.</p>
 
-<h3><span class="n">2.5</span>Le regole di calcolo</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-4" data-w="4.0"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-2-5"><span class="n">2.5</span>Le regole di calcolo</h3>
 <p>Unione e intersezione si comportano in parte come somma e prodotto. Le proprietà commutativa e associativa valgono per tutte e due. La distributiva vale <em>in entrambi i versi</em>, mentre con i numeri vale in uno solo:</p>
 \[ \begin{aligned} A \cap (B \cup C) &= (A \cap B) \cup (A \cap C) \\ A \cup (B \cap C) &= (A \cup B) \cap (A \cup C) \end{aligned} \]
 <p>Dimostriamo la prima, con la doppia inclusione.</p>
@@ -442,7 +484,8 @@ window.MathJax = {
 <figcaption>\(A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)\). È l'unione senza la parte comune.</figcaption>
 </figure>
 
-<h3><span class="n">2.6</span>Contare con tre insiemi</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-5" data-w="15.7"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 3% del capitolo</span></label>
+<h3 id="c01-2-6"><span class="n">2.6</span>Contare con tre insiemi</h3>
 <p>In una scuola di lingue ci sono 60 persone. Studiano inglese in 30, francese in 25, tedesco in 20. Inglese e francese 10, inglese e tedesco 8, francese e tedesco 7. Tutte e tre le lingue 3. Quante non ne studiano nessuna?</p>
 <p>Tre cerchi dividono il piano in 8 zone, quante sono le combinazioni di tre risposte sì o no. Si riempiono <strong>partendo dal centro</strong>, perché i dati «inglese e francese: 10» comprendono anche chi studia pure tedesco.</p>
 <figure>
@@ -457,7 +500,8 @@ window.MathJax = {
 </div>
 <p><strong>Controllo:</strong> \(75 - 25 + 3 = 53\).</p>
 
-<h3><span class="n">2.7</span>Partizioni</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-6" data-w="12.2"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 3% del capitolo</span></label>
+<h3 id="c01-2-7"><span class="n">2.7</span>Partizioni</h3>
 <p>Dividere un insieme «per tipo» è un'operazione che torna ovunque. Dividendo gli interi secondo il resto nella divisione per 3 si ottengono tre insiemi.</p>
 <figure>
 <svg viewBox="0 0 360 190" role="img" aria-label="Tre colonne di interi. Resto 0: meno 3, 0, 3, 6. Resto 1: meno 2, 1, 4, 7. Resto 2: meno 1, 2, 5, 8."><rect class="f1" x="20.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="70.0" y="18.0" text-anchor="middle">resto 0</text><text class="big" x="70.0" y="52.0" text-anchor="middle">−3</text><text class="big" x="70.0" y="84.0" text-anchor="middle">0</text><text class="big" x="70.0" y="116.0" text-anchor="middle">3</text><text class="big" x="70.0" y="148.0" text-anchor="middle">6</text><rect class="f2" x="130.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="180.0" y="18.0" text-anchor="middle">resto 1</text><text class="big" x="180.0" y="52.0" text-anchor="middle">−2</text><text class="big" x="180.0" y="84.0" text-anchor="middle">1</text><text class="big" x="180.0" y="116.0" text-anchor="middle">4</text><text class="big" x="180.0" y="148.0" text-anchor="middle">7</text><rect class="f4" x="240.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="290.0" y="18.0" text-anchor="middle">resto 2</text><text class="big" x="290.0" y="52.0" text-anchor="middle">−1</text><text class="big" x="290.0" y="84.0" text-anchor="middle">2</text><text class="big" x="290.0" y="116.0" text-anchor="middle">5</text><text class="big" x="290.0" y="148.0" text-anchor="middle">8</text><text class="small" x="180.0" y="182.0" text-anchor="middle">… e così via, in su e in giù</text></svg>
@@ -469,17 +513,19 @@ window.MathJax = {
   <li>siano a due a due <strong>disgiunti</strong>, cioè con intersezione vuota: ogni elemento sta al massimo in uno.</li>
 </ul>
 <p>Su una partizione si può contare sommando, senza togliere niente. E si può ragionare per casi, sapendo di non averne dimenticato nessuno: è quello che si farà nella parte 5.</p>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-7" data-w="3.9"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
 </section>
 
 <section id="connettivi">
 <h2><span class="n">3</span>Proposizioni e connettivi</h2>
 
-<h3><span class="n">3.1</span>Che cosa può essere vero o falso</h3>
+<h3 id="c01-3-1"><span class="n">3.1</span>Che cosa può essere vero o falso</h3>
 <p>Una <strong>proposizione</strong> è una frase che è vera oppure falsa: «7 è primo», «\(2 + 2 = 5\)». Domande e ordini non lo sono.</p>
 <p>«\(x > 3\)» è un caso a parte: finché non si sa chi è \(x\), non è né vera né falsa. Si chiama <strong>predicato</strong>, ed è un test da applicare a un numero alla volta. Ogni predicato ritaglia un insieme, quello dei numeri che superano il test: è il filtro del paragrafo 1.1.</p>
 <p class="idea">Predicati e insiemi sono due modi di dire la stessa cosa. Per questo ogni operazione tra frasi ha una gemella tra gli insiemi.</p>
 
-<h3><span class="n">3.2</span>«Non», «e», «o»</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-1" data-w="1.3"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-3-2"><span class="n">3.2</span>«Non», «e», «o»</h3>
 <p>I tre connettivi di base si definiscono dicendo quando il risultato è vero. V sta per vero, F per falso.</p>
 <div class="scroll">
 <table>
@@ -493,7 +539,8 @@ window.MathJax = {
 <p>I simboli sono \(\neg P\) per «non», \(P \land Q\) per «e», \(P \lor Q\) per «o». Somigliano a quelli degli insiemi, e la somiglianza aiuta: \(\land\) va con \(\cap\), \(\lor\) va con \(\cup\), \(\neg\) va con il complementare.</p>
 <p><strong>La «o» della matematica comprende il caso «entrambi».</strong> Nella lingua comune «caffè o tè?» di solito chiede di scegliere. In matematica «\(x \cdot y = 0\) quando \(x = 0\) o \(y = 0\)» include il caso in cui sono zero tutti e due. È una convenzione, scelta perché corrisponde all'unione.</p>
 
-<h3><span class="n">3.3</span>Negare una «e», negare una «o»</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-2" data-w="4.7"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-3-3"><span class="n">3.3</span>Negare una «e», negare una «o»</h3>
 <p>Qual è il contrario di «\(2 \leq x &lt; 5\)»? La scrittura nasconde una «e»: \(x \geq 2\) <em>e</em> \(x &lt; 5\). Perché sia falsa basta che cada una delle due condizioni.</p>
 <figure>
 <svg viewBox="0 0 360 144" role="img" aria-label="Due linee dei numeri. Sopra, il tratto da 2 compreso a 5 escluso. Sotto, tutto il resto: i numeri minori di 2 e quelli da 5 in su, con 5 compreso."><line class="axis" x1="14.0" y1="44.0" x2="346.0" y2="44.0"/><line class="tick" x1="30.0" y1="40.0" x2="30.0" y2="48.0"/><text class="small" x="30.0" y="64.0" text-anchor="middle">−1</text><line class="tick" x1="63.3" y1="40.0" x2="63.3" y2="48.0"/><text class="small" x="63.3" y="64.0" text-anchor="middle">0</text><line class="tick" x1="96.7" y1="40.0" x2="96.7" y2="48.0"/><text class="small" x="96.7" y="64.0" text-anchor="middle">1</text><line class="tick" x1="130.0" y1="40.0" x2="130.0" y2="48.0"/><text class="small" x="130.0" y="64.0" text-anchor="middle">2</text><line class="tick" x1="163.3" y1="40.0" x2="163.3" y2="48.0"/><text class="small" x="163.3" y="64.0" text-anchor="middle">3</text><line class="tick" x1="196.7" y1="40.0" x2="196.7" y2="48.0"/><text class="small" x="196.7" y="64.0" text-anchor="middle">4</text><line class="tick" x1="230.0" y1="40.0" x2="230.0" y2="48.0"/><text class="small" x="230.0" y="64.0" text-anchor="middle">5</text><line class="tick" x1="263.3" y1="40.0" x2="263.3" y2="48.0"/><text class="small" x="263.3" y="64.0" text-anchor="middle">6</text><line class="tick" x1="296.7" y1="40.0" x2="296.7" y2="48.0"/><text class="small" x="296.7" y="64.0" text-anchor="middle">7</text><line class="tick" x1="330.0" y1="40.0" x2="330.0" y2="48.0"/><text class="small" x="330.0" y="64.0" text-anchor="middle">8</text><line class="band4" x1="130.0" y1="44.0" x2="230.0" y2="44.0"/><circle class="pieno4" cx="130.0" cy="44.0" r="5.0"/><circle class="vuoto4" cx="230.0" cy="44.0" r="5.0"/><text class="" x="180.0" y="24.0" text-anchor="middle">2 ≤ x &lt; 5</text><line class="axis" x1="14.0" y1="116.0" x2="346.0" y2="116.0"/><line class="tick" x1="30.0" y1="112.0" x2="30.0" y2="120.0"/><text class="small" x="30.0" y="136.0" text-anchor="middle">−1</text><line class="tick" x1="63.3" y1="112.0" x2="63.3" y2="120.0"/><text class="small" x="63.3" y="136.0" text-anchor="middle">0</text><line class="tick" x1="96.7" y1="112.0" x2="96.7" y2="120.0"/><text class="small" x="96.7" y="136.0" text-anchor="middle">1</text><line class="tick" x1="130.0" y1="112.0" x2="130.0" y2="120.0"/><text class="small" x="130.0" y="136.0" text-anchor="middle">2</text><line class="tick" x1="163.3" y1="112.0" x2="163.3" y2="120.0"/><text class="small" x="163.3" y="136.0" text-anchor="middle">3</text><line class="tick" x1="196.7" y1="112.0" x2="196.7" y2="120.0"/><text class="small" x="196.7" y="136.0" text-anchor="middle">4</text><line class="tick" x1="230.0" y1="112.0" x2="230.0" y2="120.0"/><text class="small" x="230.0" y="136.0" text-anchor="middle">5</text><line class="tick" x1="263.3" y1="112.0" x2="263.3" y2="120.0"/><text class="small" x="263.3" y="136.0" text-anchor="middle">6</text><line class="tick" x1="296.7" y1="112.0" x2="296.7" y2="120.0"/><text class="small" x="296.7" y="136.0" text-anchor="middle">7</text><line class="tick" x1="330.0" y1="112.0" x2="330.0" y2="120.0"/><text class="small" x="330.0" y="136.0" text-anchor="middle">8</text><line class="band3" x1="16.7" y1="116.0" x2="130.0" y2="116.0"/><line class="band3" x1="230.0" y1="116.0" x2="343.3" y2="116.0"/><circle class="vuoto3" cx="130.0" cy="116.0" r="5.0"/><circle class="pieno3" cx="230.0" cy="116.0" r="5.0"/><text class="" x="180.0" y="96.0" text-anchor="middle">la negazione: x &lt; 2 oppure x ≥ 5</text></svg>
@@ -514,7 +561,8 @@ window.MathJax = {
 
 <p>Con gli intervalli: il complementare di \([2, 5)\) è \((-\infty, 2) \cup [5, +\infty)\). L'unione è la «o». L'intersezione è la «e», e sulla linea è il tratto coperto da entrambi: \([1, 6) \cap (3, 8] = (3, 6)\). Il 3 resta fuori perché manca nel secondo, il 6 perché manca nel primo.</p>
 
-<h3><span class="n">3.4</span>«Se… allora…»</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-3" data-w="14.1"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c01-3-4"><span class="n">3.4</span>«Se… allora…»</h3>
 <p>L'<strong>implicazione</strong> \(P \Rightarrow Q\) si legge «se \(P\), allora \(Q\)». \(P\) è l'ipotesi, \(Q\) la tesi. La sua tabella è quella che a scuola lascia più perplessi:</p>
 <div class="scroll">
 <table>
@@ -540,7 +588,8 @@ window.MathJax = {
 <p>Il contrario di «se piove, vengo» non è «se piove, non vengo». È «piove e non vengo».</p>
 <p>L'implicazione matematica non parla di cause. «Se \(n\) è multiplo di 4 allora è pari» non dice che una cosa produce l'altra, dice solo che la combinazione «vera la prima, falsa la seconda» non capita mai.</p>
 
-<h3><span class="n">3.5</span>Inversa e contronominale</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-4" data-w="14.4"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c01-3-5"><span class="n">3.5</span>Inversa e contronominale</h3>
 <p>Da \(P \Rightarrow Q\) si possono costruire altre due frasi. Una dice la stessa cosa, l'altra no.</p>
 <ul>
   <li><strong>L'inversa</strong>, \(Q \Rightarrow P\): «se \(n\) è pari allora è multiplo di 4». Falsa: 6 è pari e non è multiplo di 4. Nella figura, stare nel cerchio grande non obbliga a stare in quello piccolo.</li>
@@ -558,7 +607,8 @@ window.MathJax = {
 </ul>
 <p>Essere multiplo di 4 è sufficiente per essere pari, ma non necessario. Essere pari è necessario per essere multiplo di 4, ma non sufficiente.</p>
 
-<h3><span class="n">3.6</span>«Se e solo se», e come si perdono le soluzioni</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-5" data-w="5.5"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+<h3 id="c01-3-6"><span class="n">3.6</span>«Se e solo se», e come si perdono le soluzioni</h3>
 <p>Quando valgono sia \(P \Rightarrow Q\) sia \(Q \Rightarrow P\) si scrive \(P \Leftrightarrow Q\), «\(P\) se e solo se \(Q\)». I due cerchi coincidono: \(P\) e \(Q\) sono vere negli stessi casi.</p>
 <p>Risolvere un'equazione è scrivere una catena di frasi su \(x\). Se ogni passaggio è un \(\Leftrightarrow\), l'ultima riga ha le stesse soluzioni della prima. Se un passaggio va in un verso solo, qualcosa cambia.</p>
 <p><strong>Passaggio che aggiunge soluzioni.</strong> Elevando al quadrato:</p>
@@ -569,7 +619,8 @@ window.MathJax = {
 <p>Stavolta vale solo il ritorno: \(x = 5\) risolve l'equazione, ma chi risolve l'equazione non è per forza 5. Il cerchio si è ristretto e \(x = 0\) è rimasto fuori, perché per 0 non si può dividere. Qui il controllo finale non aiuta: non si può controllare una soluzione che non si è trovata.</p>
 <p class="idea">Aggiungere soluzioni si rimedia con un controllo. Perderle no. Per questo non si divide mai per un'espressione che può valere zero senza trattare a parte quel caso.</p>
 
-<h3><span class="n">3.7</span>Frasi composte e tavole di verità</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-6" data-w="10.6"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 2% del capitolo</span></label>
+<h3 id="c01-3-7"><span class="n">3.7</span>Frasi composte e tavole di verità</h3>
 <p>«P o Q e R» è ambigua, come \(2 + 3 \cdot 4\) senza una convenzione. La convenzione è: prima «non», poi «e», poi «o», infine le frecce. Quindi \(P \lor Q \land R\) significa \(P \lor (Q \land R)\). Nel dubbio si mettono le parentesi.</p>
 <p>Per capire quando una frase composta è vera si elencano tutti i casi. Con 2 proposizioni sono 4, con 3 sono 8, con \(n\) sono \(2^n\): è il conteggio dei sottoinsiemi del paragrafo 1.4, con «vero» e «falso» al posto di «dentro» e «fuori».</p>
 <p>Un esempio: \((P \lor Q) \land \neg P\). Si costruisce una colonna per ogni pezzo.</p>
@@ -588,7 +639,8 @@ window.MathJax = {
 <p>In parole: una promessa è mantenuta se la condizione non si verifica, oppure se si fa quanto promesso.</p>
 <p>La «o» che esclude il caso «entrambi» si ottiene con gli altri connettivi: \((P \lor Q) \land \neg(P \land Q)\). In italiano è «o… o…», e tra gli insiemi è la differenza simmetrica.</p>
 
-<h3><span class="n">3.8</span>Come si nasconde un «se… allora» in una frase</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-7" data-w="9.7"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<h3 id="c01-3-8"><span class="n">3.8</span>Come si nasconde un «se… allora» in una frase</h3>
 <p>La stessa implicazione \(P \Rightarrow Q\) si dice in molti modi, e alcuni sembrano dire il contrario. Prendiamo \(P\) = «voto», \(Q\) = «sono maggiorenne».</p>
 <div class="scroll">
 <table>
@@ -604,7 +656,8 @@ window.MathJax = {
 <p>Il caso delicato è «solo se». «Voto <em>se</em> sono maggiorenne» promette il voto a tutti i maggiorenni: \(Q \Rightarrow P\). «Voto <em>solo se</em> sono maggiorenne» promette solo che un minorenne non vota: \(\neg Q \Rightarrow \neg P\), la contronominale di \(P \Rightarrow Q\). Le due insieme fanno «se e solo se».</p>
 <p>«A meno che» introduce l'eccezione: «esco, a meno che non piova» vuol dire «se non piove, esco». Non dice che cosa farò se piove, anche se nella lingua comune di solito lo si sottintende.</p>
 
-<h3><span class="n">3.9</span>Ragionamenti validi e non validi</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-8" data-w="7.2"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<h3 id="c01-3-9"><span class="n">3.9</span>Ragionamenti validi e non validi</h3>
 <p>Un ragionamento è <strong>valido</strong> se non può succedere che le premesse siano vere e la conclusione falsa. Partendo da \(P \Rightarrow Q\) ci sono quattro mosse possibili, e solo due funzionano. Si leggono tutte sui due cerchi, con \(P\) dentro \(Q\).</p>
 <div class="scroll">
 <table>
@@ -622,12 +675,13 @@ window.MathJax = {
   <li>«Ogni pari è multiplo di 4; 6 è pari; quindi 6 è multiplo di 4.» La forma è valida, la conclusione è falsa: la colpa è della prima premessa, che è falsa.</li>
   <li>«Ogni multiplo di 4 è pari; 8 è pari; quindi 8 è multiplo di 4.» Premesse vere, conclusione vera, ragionamento non valido. Con 6 al posto di 8 lo stesso schema porta a una conclusione falsa.</li>
 </ul>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-9" data-w="10.8"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 2% del capitolo</span></label>
 </section>
 
 <section id="quantificatori">
 <h2><span class="n">4</span>«Per ogni» ed «esiste»</h2>
 
-<h3><span class="n">4.1</span>Due modi di chiudere un predicato</h3>
+<h3 id="c01-4-1"><span class="n">4.1</span>Due modi di chiudere un predicato</h3>
 <p>«\(x > 3\)» non è né vera né falsa. Diventa una proposizione se si dice per quali \(x\) la si afferma.</p>
 <ul>
   <li><strong>Per ogni</strong>, simbolo \(\forall\): «per ogni \(x \in \mathbb{N}\), \(x > 3\)». Falsa: 1 non va bene.</li>
@@ -638,7 +692,8 @@ window.MathJax = {
 \[ \exists x \in A,\ P(x) \;\Leftrightarrow\; P(1) \lor P(2) \lor P(3) \]
 <p>«Per ogni» è una lunga «e», «esiste» è una lunga «o». Tutto il resto di questa parte viene da qui.</p>
 
-<h3><span class="n">4.2</span>Un esempio non dimostra, un controesempio smentisce</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-1" data-w="3.7"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-4-2"><span class="n">4.2</span>Un esempio non dimostra, un controesempio smentisce</h3>
 <p>Prendiamo la formula \(n^2 + n + 41\) e proviamo i primi valori.</p>
 <div class="scroll">
 <table>
@@ -658,7 +713,8 @@ window.MathJax = {
 </table>
 </div>
 
-<h3><span class="n">4.3</span>Negare un quantificatore</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-2" data-w="9.0"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<h3 id="c01-4-3"><span class="n">4.3</span>Negare un quantificatore</h3>
 <p>Il contrario di «tutti gli studenti hanno superato l'esame» è ciò che basta a renderla falsa: <em>almeno uno</em> non l'ha superato. «Nessuno l'ha superato» è molto di più.</p>
 <p>È De Morgan applicato alla lunga «e»: negandola diventa una lunga «o», e ogni pezzo si nega.</p>
 <div class="rule-box">
@@ -673,11 +729,13 @@ window.MathJax = {
 </ol>
 <p>Risultato: «c'è uno studente che ha fallito tutte le prove».</p>
 
-<h3><span class="n">4.4</span>«Per ogni» su un insieme vuoto</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-3" data-w="4.1"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-4-4"><span class="n">4.4</span>«Per ogni» su un insieme vuoto</h3>
 <p>«Tutti i numeri dispari multipli di 4 sono maggiori di 100» è vera o falsa? Numeri dispari multipli di 4 non ce ne sono. Usiamo la negazione: la frase è falsa se esiste un numero dispari multiplo di 4 che non è maggiore di 100. Non esiste, quindi la frase non è falsa: è vera.</p>
 <p>Si dice che è vera «a vuoto». È lo stesso ragionamento di \(\varnothing \subseteq B\) e dell'implicazione con ipotesi falsa: non c'è nessuno che possa smentirla. In compenso non dice niente di utile.</p>
 
-<h3><span class="n">4.5</span>L'ordine dei quantificatori conta</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-4" data-w="1.4"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-4-5"><span class="n">4.5</span>L'ordine dei quantificatori conta</h3>
 <p>Confronta due frasi sui numeri interi:</p>
 <ul>
   <li>\(\forall x\ \exists y : y > x\), cioè «per ogni numero ce n'è uno più grande»;</li>
@@ -690,7 +748,8 @@ window.MathJax = {
 </figure>
 <p>La figura mostra anche che i due casi non sono sullo stesso piano: se una riga è piena, ogni colonna ha un punto. Quindi «\(\exists y\ \forall x\)» implica «\(\forall x\ \exists y\)», ma non viceversa.</p>
 
-<h3><span class="n">4.6</span>Quantificatori e connettivi insieme</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-5" data-w="9.5"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 2% del capitolo</span></label>
+<h3 id="c01-4-6"><span class="n">4.6</span>Quantificatori e connettivi insieme</h3>
 <p>«Ogni multiplo di 4 è pari» parla di <em>alcuni</em> numeri, i multipli di 4, ma si può scrivere come una frase su <em>tutti</em>: per ogni \(n\), se è multiplo di 4 allora è pari. Con «esiste» invece il connettivo giusto è «e»: «c'è un numero primo pari» vuol dire che esiste \(n\) primo <em>e</em> pari.</p>
 <div class="scroll">
 <table>
@@ -707,7 +766,8 @@ window.MathJax = {
 </ul>
 <p>Con «esiste» succede il contrario: si distribuisce sulla «o», non sulla «e».</p>
 
-<h3><span class="n">4.7</span>«Esiste un solo», e i «per ogni» sottintesi</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-6" data-w="7.0"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 1% del capitolo</span></label>
+<h3 id="c01-4-7"><span class="n">4.7</span>«Esiste un solo», e i «per ogni» sottintesi</h3>
 <p>\(\exists!\) significa «esiste ed è unico». Sono due affermazioni, da controllare separatamente: ce n'è <em>almeno</em> uno, e ce n'è <em>al massimo</em> uno. Tra i numeri reali \(x^2 = 0\) ha una sola soluzione. \(x^2 = 4\) ne ha due: cade l'unicità. \(x^2 = -1\) non ne ha: cade l'esistenza.</p>
 <p>Per l'unicità il metodo abituale è supporre di averne due e mostrare che coincidono. Se \(3x = 12\) e \(3y = 12\), allora \(3x = 3y\) e dividendo per 3 si ottiene \(x = y\).</p>
 <p>In matematica il «per ogni» spesso non è scritto. «Un multiplo di 4 è pari» parla di tutti i multipli di 4, non di uno. E le uguaglianze con le lettere sono di due tipi, che si scrivono allo stesso modo:</p>
@@ -721,13 +781,14 @@ window.MathJax = {
   <p class="tag">Che cosa resta in sospeso</p>
   <p>Qui «insieme» è rimasto una parola intuitiva: «collezione di oggetti». Per quasi tutto il manuale basta. Se però si permette di formare qualunque collezione, si arriva a contraddizioni. La più famosa è di Bertrand Russell: l'insieme \(R\) di tutti gli insiemi che non contengono se stessi contiene se stesso? Se sì, per definizione non dovrebbe; se no, per definizione dovrebbe. Le regole precise che le evitano, gli assiomi di Zermelo-Fraenkel, sono nel modulo Logica matematica della Parte V.</p>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-7" data-w="5.6"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
 </section>
 
 <section id="dimostrare">
 <h2><span class="n">5</span>Prime dimostrazioni</h2>
 <p>Una dimostrazione è una catena di implicazioni che parte da cose note e arriva alla tesi. La Parte II insegna a scriverne; qui bastano quattro schemi, per riconoscerli quando compaiono. Ognuno viene da una regola delle parti 3 e 4.</p>
 
-<h3><span class="n">5.1</span>Diretta: dall'ipotesi alla tesi</h3>
+<h3 id="c01-5-1"><span class="n">5.1</span>Diretta: dall'ipotesi alla tesi</h3>
 <p><strong>La somma di due numeri dispari è pari.</strong></p>
 <figure>
 <svg viewBox="0 0 360 78" role="img" aria-label="5 e 7 disegnati come coppie di punti più un punto solo. Insieme formano 12 punti, tutti in coppia."><circle class="p1" cx="26.0" cy="40.0" r="6.5"/><circle class="p1" cx="26.0" cy="62.0" r="6.5"/><circle class="p1" cx="48.0" cy="40.0" r="6.5"/><circle class="p1" cx="48.0" cy="62.0" r="6.5"/><circle class="pt3" cx="70.0" cy="40.0" r="6.5"/><text class="t1" x="48.0" y="22.0" text-anchor="middle">5</text><text class="big" x="98.6" y="56.0" text-anchor="middle">+</text><circle class="p2" cx="122.8" cy="40.0" r="6.5"/><circle class="p2" cx="122.8" cy="62.0" r="6.5"/><circle class="p2" cx="144.8" cy="40.0" r="6.5"/><circle class="p2" cx="144.8" cy="62.0" r="6.5"/><circle class="p2" cx="166.8" cy="40.0" r="6.5"/><circle class="p2" cx="166.8" cy="62.0" r="6.5"/><circle class="pt3" cx="188.8" cy="40.0" r="6.5"/><text class="t2" x="155.8" y="22.0" text-anchor="middle">7</text><text class="big" x="215.2" y="56.0" text-anchor="middle">=</text><circle class="p1" cx="241.6" cy="40.0" r="6.5"/><circle class="p1" cx="241.6" cy="62.0" r="6.5"/><circle class="p1" cx="261.4" cy="40.0" r="6.5"/><circle class="p1" cx="261.4" cy="62.0" r="6.5"/><circle class="pt3" cx="281.2" cy="40.0" r="6.5"/><circle class="pt3" cx="281.2" cy="62.0" r="6.5"/><circle class="p2" cx="301.0" cy="40.0" r="6.5"/><circle class="p2" cx="301.0" cy="62.0" r="6.5"/><circle class="p2" cx="320.8" cy="40.0" r="6.5"/><circle class="p2" cx="320.8" cy="62.0" r="6.5"/><circle class="p2" cx="340.6" cy="40.0" r="6.5"/><circle class="p2" cx="340.6" cy="62.0" r="6.5"/><text class="" x="291.1" y="22.0" text-anchor="middle">12</text></svg>
@@ -738,12 +799,14 @@ window.MathJax = {
 <p>È 2 per un intero, quindi è pari.</p>
 <p>Le lettere sono due perché i numeri sono due. Scrivendo \(2a + 1\) per entrambi si dimostrerebbe solo che un dispari sommato <em>a se stesso</em> dà un pari.</p>
 
-<h3><span class="n">5.2</span>Per contronominale: dalla tesi negata all'ipotesi negata</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-1" data-w="7.0"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+<h3 id="c01-5-2"><span class="n">5.2</span>Per contronominale: dalla tesi negata all'ipotesi negata</h3>
 <p><strong>Se \(n^2\) non è multiplo di 3, allora \(n\) non è multiplo di 3.</strong></p>
 <p>Partire da «\(n^2\) non è multiplo di 3» è scomodo: dice che cosa un numero <em>non</em> è. La contronominale parte da un'informazione positiva: se \(n\) è multiplo di 3, allora \(n^2\) è multiplo di 3. Infatti, se \(n = 3k\), si ha \(n^2 = 9k^2 = 3 \cdot (3k^2)\).</p>
 <p>Le due frasi sono equivalenti (3.5), quindi è dimostrata anche la prima. Conviene quando la tesi negata dà più materiale su cui lavorare.</p>
 
-<h3><span class="n">5.3</span>Per assurdo: la negazione porta a una contraddizione</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-2" data-w="2.4"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-5-3"><span class="n">5.3</span>Per assurdo: la negazione porta a una contraddizione</h3>
 <p>Per dimostrare \(P\) si suppone \(\neg P\) e si ragiona correttamente fino a qualcosa di impossibile. Un ragionamento valido non porta dal vero al falso, quindi \(\neg P\) era falsa.</p>
 <p><strong>I numeri primi sono infiniti.</strong> L'idea è di Euclide, e ha più di duemila anni.</p>
 <ol>
@@ -755,7 +818,8 @@ window.MathJax = {
 </ol>
 <p>Non è detto che \(N\) sia primo. Con i primi fino a 13 si ottiene \(2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 =\) \(30\,031 =\) \(59 \cdot 509\). I primi nuovi sono i suoi fattori, 59 e 509.</p>
 
-<h3><span class="n">5.4</span>Per casi: una partizione e un ragionamento per ogni pezzo</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-3" data-w="5.2"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 1% del capitolo</span></label>
+<h3 id="c01-5-4"><span class="n">5.4</span>Per casi: una partizione e un ragionamento per ogni pezzo</h3>
 <p><strong>Per ogni intero \(n\), il numero \(n^2 + n\) è pari.</strong></p>
 <p>Per la distributiva \(n^2 + n = n(n + 1)\). Gli interi si dividono in pari e dispari, e non c'è altro.</p>
 <ul>
@@ -764,17 +828,19 @@ window.MathJax = {
 </ul>
 <p>I due casi coprono tutti gli interi, quindi la frase vale per ogni \(n\). Se un caso manca, la dimostrazione non c'è.</p>
 
-<h3><span class="n">5.5</span>Tre cose che non sono dimostrazioni</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-4" data-w="2.3"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
+<h3 id="c01-5-5"><span class="n">5.5</span>Tre cose che non sono dimostrazioni</h3>
 <ul>
   <li><strong>Molti esempi.</strong> È il caso di \(n^2 + n + 41\).</li>
   <li><strong>Una figura da sola.</strong> Suggerisce l'idea, ma mostra un caso. Vale quando il ragionamento che contiene si può ripetere per tutti gli altri, e quel ragionamento va detto.</li>
   <li><strong>Partire dalla tesi e arrivare a una cosa vera.</strong> Da \(-1 = 1\), elevando al quadrato, si ottiene \(1 = 1\). Il punto di arrivo è vero, quello di partenza no. Una catena di \(\Rightarrow\) si percorre in un verso solo, e quello buono va dalle cose note alla tesi.</li>
 </ul>
 <p>Manca un quinto schema, l'induzione, che serve per frasi del tipo «per ogni \(n\) naturale». È nel Capitolo 20.</p>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-5" data-w="2.3"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · &lt; 1% del capitolo</span></label>
 </section>
 
 <section id="errori">
-<h2><span class="n">6</span>Errori tipici</h2>
+<h2 id="c01-err"><span class="n">6</span>Errori tipici</h2>
 <div class="errors">
   <div class="err">
     <h3>Confondere «appartiene» e «è contenuto»</h3>
@@ -849,13 +915,14 @@ window.MathJax = {
     <p class="why">Come accorgersene: lo stesso metodo «dimostrerebbe» che \(-1 = 1\), elevando al quadrato.</p>
   </div>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c01-err" data-w="9.8"><span>Letti e capiti</span><span class="peso">2% del capitolo</span></label>
 </section>
 
 <section id="esercizi">
 <h2><span class="n">7</span>Esercizi</h2>
 <p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione.</p>
 
-<h3>Livello 1: meccanici</h3>
+<h3 id="c01-es1">Livello 1: meccanici</h3>
 
 <div class="ex">
   <p class="q" data-n="1">Sia \(A\) l'insieme dei divisori positivi di 12 e \(B\) quello dei divisori positivi di 18. Scrivi per elenco \(A \cap B\), \(A \cup B\), \(A \setminus B\), \(B \setminus A\). Che cosa rappresenta il più grande elemento di \(A \cap B\)?</p>
@@ -926,7 +993,8 @@ window.MathJax = {
   </div></details>
 </div>
 
-<h3>Livello 2: di ragionamento</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-es1" data-w="28"><span>Esercizi svolti</span><span class="peso">6% del capitolo</span></label>
+<h3 id="c01-es2">Livello 2: di ragionamento</h3>
 
 <div class="ex">
   <p class="q" data-n="8">In un gruppo di 40 persone 25 parlano inglese, 18 francese, 5 nessuna delle due lingue. Quante le parlano entrambe? Quante parlano solo inglese?</p>
@@ -1013,7 +1081,8 @@ window.MathJax = {
   </div></details>
 </div>
 
-<h3>Livello 3: di sfida</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-es2" data-w="80"><span>Esercizi svolti</span><span class="peso">17% del capitolo</span></label>
+<h3 id="c01-es3">Livello 3: di sfida</h3>
 
 <div class="ex">
   <p class="q" data-n="18">Dimostra che, per \(n\) intero, se \(n^2\) è pari allora \(n\) è pari. Suggerimento: passa alla contronominale.</p>
@@ -1059,6 +1128,7 @@ window.MathJax = {
     <p>Il passaggio «divido i due lati» è un \(\Rightarrow\) solo se il divisore non è zero. È lo stesso errore di \(x^2 = 5x\), ma nascosto da una lettera.</p>
   </div></details>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c01-es3" data-w="70"><span>Esercizi svolti</span><span class="peso">15% del capitolo</span></label>
 </section>
 
 <section id="scheda">
@@ -1096,7 +1166,7 @@ window.MathJax = {
 </section>
 
 <section id="verifica">
-<h2><span class="n">9</span>Verifica finale</h2>
+<h2 id="c01-ver"><span class="n">9</span>Verifica finale</h2>
 <p>Dodici esercizi, a libro chiuso, in 70 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
 <p><strong>Si passa al Capitolo 2 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
 <ol class="exam">
@@ -1114,10 +1184,13 @@ window.MathJax = {
   <li><p>Spiega in poche righe perché la frase «tutti gli elementi dell'insieme vuoto sono verdi» è vera.</p></li>
 </ol>
 <p>Finita la verifica, correggila con le <a href="cap01-soluzioni-verifica.html">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+<label class="fatto"><input type="checkbox" data-sez="c01-ver" data-w="72"><span>Verifica superata, almeno 10 su 12</span><span class="peso">15% del capitolo</span></label>
 </section>
 
 <footer>Manuale di Matematica, Capitolo 1. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
 
 </main>
+<script src="../../comune/programma.js"></script>
+<script src="../../comune/progressi.js"></script>
 </body>
 </html>

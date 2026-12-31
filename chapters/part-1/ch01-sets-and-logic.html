@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-radice="../../" data-cap="c01">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -228,6 +228,37 @@ svg text.ins { fill: var(--ink); }
 td.no { background: var(--f3-fill); font-weight: 700; }
 td.si { background: var(--f4-fill); font-weight: 700; }
 td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
 </style>
 <script>
 window.MathJax = {
@@ -259,6 +290,7 @@ window.MathJax = {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
 </head>
 <body>
+<nav class="avanza"><a href="../../index-en.html">Program</a><span class="binario"><i id="p-cap-barra"></i></span><span id="p-cap" class="cifra"></span></nav>
 <main class="page">
 <p class="eyebrow">Mathematics Manual · Part I · Chapter 1</p>
 <h1>Sets and basic logic</h1>
@@ -303,7 +335,7 @@ window.MathJax = {
 <section id="insiemi">
 <h2><span class="n">1</span>Sets</h2>
 
-<h3><span class="n">1.1</span>A set is determined only by its elements</h3>
+<h3 id="c01-1-1"><span class="n">1.1</span>A set is determined only by its elements</h3>
 <p>A set is a collection of objects, called <strong>elements</strong>, for which it is always clear whether an object is in it or not. “The even numbers” is a set. “The large numbers” is not, until you say how large.</p>
 <p>We write \(3 \in A\) to say that 3 is an element of \(A\), and \(3 \notin A\) to say that it is not.</p>
 <p>A set can answer only one question: “is this element in there?”. It does not remember in what order the elements were listed, or how many times. This is why</p>
@@ -316,7 +348,8 @@ window.MathJax = {
 </ul>
 <p>Here they are the same set: \(3^2 = 9\) is fine, \(4^2 = 16\) is not, and the negatives have the same squares. The second form contains a filter: take a starting set, \(\mathbb{Z}\), and keep the elements that pass the test. Almost all the sets in the manual will arise this way, with an equation or an inequality as the test.</p>
 
-<h3><span class="n">1.2</span>The sets of numbers</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-1" data-w="3.7"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-1-2"><span class="n">1.2</span>The sets of numbers</h3>
 <figure>
 <svg viewBox="0 0 360 200" role="img" aria-label="Four sets one inside another: the naturals N inside the integers Z, inside the rationals Q, inside the reals R. Minus 3 is in Z but not in N, one half in Q but not in Z, the square root of 2 and pi in R but not in Q."><rect class="f0" x="6.0" y="6.0" width="348.0" height="188.0" rx="14"/><rect class="f2" x="20.0" y="40.0" width="250.0" height="140.0" rx="12"/><rect class="f1" x="34.0" y="72.0" width="170.0" height="96.0" rx="10"/><rect class="f4" x="48.0" y="104.0" width="96.0" height="52.0" rx="8"/><text class="big" x="340.0" y="28.0" text-anchor="end">R</text><text class="big" x="258.0" y="62.0" text-anchor="end">Q</text><text class="big" x="194.0" y="94.0" text-anchor="end">Z</text><text class="big" x="136.0" y="124.0" text-anchor="end">N</text><text class="" x="84.0" y="144.0" text-anchor="middle">0, 1, 7</text><text class="" x="174.0" y="136.0" text-anchor="middle">−3</text><text class="" x="174.0" y="156.0" text-anchor="middle">−12</text><text class="" x="237.0" y="104.0" text-anchor="middle">1/2</text><text class="" x="237.0" y="132.0" text-anchor="middle">−0.75</text><text class="" x="312.0" y="92.0" text-anchor="middle">√2</text><text class="" x="312.0" y="124.0" text-anchor="middle">π</text></svg>
 <figcaption>Each set contains the previous one and adds something: the integers add the negatives, the rationals add the fractions, the reals add the decimals that neither end nor repeat.</figcaption>
@@ -324,7 +357,8 @@ window.MathJax = {
 <p>Each enlargement comes from an operation that could not always be done before. In \(\mathbb{N}\) you cannot calculate \(3 - 5\); in \(\mathbb{Z}\) you can. In \(\mathbb{Z}\) you cannot calculate \(1 \div 2\); in \(\mathbb{Q}\) you can. In \(\mathbb{Q}\) there is no number whose square is 2; in \(\mathbb{R}\) there is. Chapter 5 proves that there is none among the fractions.</p>
 <p>In this manual \(0 \in \mathbb{N}\). It is a convention: some texts start the natural numbers from 1.</p>
 
-<h3><span class="n">1.3</span>Subsets, and why the empty set is everywhere</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-2" data-w="3.5"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-1-3"><span class="n">1.3</span>Subsets, and why the empty set is everywhere</h3>
 <p>\(A\) is a <strong>subset</strong> of \(B\), written \(A \subseteq B\), when every element of \(A\) is also an element of \(B\). In the figure, one region entirely inside the other: \(\mathbb{N} \subseteq \mathbb{Z}\).</p>
 <p>The symbols \(\in\) and \(\subseteq\) are not interchangeable. \(\in\) links an element to a set, \(\subseteq\) links two sets:</p>
 \[ 2 \in \{1, 2, 3\} \qquad\qquad \{2\} \subseteq \{1, 2, 3\} \]
@@ -332,7 +366,8 @@ window.MathJax = {
 <p>The <strong>empty set</strong> \(\varnothing\) has no elements. It is a subset of any set \(B\). To see it, ask what it would take to say the opposite: an element of \(\varnothing\) that is not in \(B\). But there is no element in \(\varnothing\), so nobody can play the culprit. The statement \(\varnothing \subseteq B\) cannot be refuted, and in mathematics a statement is either false or true.</p>
 <p>The same argument will come back twice: with implications (3.4) and with “for every” (4.4).</p>
 
-<h3><span class="n">1.4</span>How many subsets there are</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-3" data-w="6.2"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c01-1-4"><span class="n">1.4</span>How many subsets there are</h3>
 <p>To build a subset of \(\{a, b, c\}\), go through the elements and for each one decide: in or out. That makes three decisions with two outcomes.</p>
 <figure>
 <svg viewBox="0 0 360 210" role="img" aria-label="Tree of three yes-or-no choices: is a in? is b in? is c in? The choices produce eight branches, that is, the eight subsets of {a, b, c}, from the whole set to the empty set."><text class="t1" x="8.0" y="62.0" text-anchor="start">a?</text><text class="t1" x="8.0" y="112.0" text-anchor="start">b?</text><text class="t1" x="8.0" y="162.0" text-anchor="start">c?</text><line class="ramo_si" x1="192.0" y1="24.0" x2="112.0" y2="82.0"/><text class="small" x="143.0" y="50.0" text-anchor="middle">yes</text><line class="ramo_no" x1="192.0" y1="24.0" x2="272.0" y2="82.0"/><text class="small" x="241.0" y="50.0" text-anchor="middle">no</text><line class="ramo_si" x1="112.0" y1="82.0" x2="72.0" y2="132.0"/><text class="small" x="83.0" y="104.0" text-anchor="middle">yes</text><line class="ramo_no" x1="112.0" y1="82.0" x2="152.0" y2="132.0"/><text class="small" x="141.0" y="104.0" text-anchor="middle">no</text><line class="ramo_si" x1="272.0" y1="82.0" x2="232.0" y2="132.0"/><text class="small" x="243.0" y="104.0" text-anchor="middle">yes</text><line class="ramo_no" x1="272.0" y1="82.0" x2="312.0" y2="132.0"/><text class="small" x="301.0" y="104.0" text-anchor="middle">no</text><line class="ramo_si" x1="72.0" y1="132.0" x2="52.0" y2="182.0"/><line class="ramo_no" x1="72.0" y1="132.0" x2="92.0" y2="182.0"/><line class="ramo_si" x1="152.0" y1="132.0" x2="132.0" y2="182.0"/><line class="ramo_no" x1="152.0" y1="132.0" x2="172.0" y2="182.0"/><line class="ramo_si" x1="232.0" y1="132.0" x2="212.0" y2="182.0"/><line class="ramo_no" x1="232.0" y1="132.0" x2="252.0" y2="182.0"/><line class="ramo_si" x1="312.0" y1="132.0" x2="292.0" y2="182.0"/><line class="ramo_no" x1="312.0" y1="132.0" x2="332.0" y2="182.0"/><circle class="pt" cx="192.0" cy="24.0" r="3.5"/><circle class="pt" cx="112.0" cy="82.0" r="3.5"/><circle class="pt" cx="272.0" cy="82.0" r="3.5"/><circle class="pt" cx="72.0" cy="132.0" r="3.5"/><circle class="pt" cx="152.0" cy="132.0" r="3.5"/><circle class="pt" cx="232.0" cy="132.0" r="3.5"/><circle class="pt" cx="312.0" cy="132.0" r="3.5"/><circle class="pt" cx="52.0" cy="182.0" r="3.5"/><circle class="pt" cx="92.0" cy="182.0" r="3.5"/><circle class="pt" cx="132.0" cy="182.0" r="3.5"/><circle class="pt" cx="172.0" cy="182.0" r="3.5"/><circle class="pt" cx="212.0" cy="182.0" r="3.5"/><circle class="pt" cx="252.0" cy="182.0" r="3.5"/><circle class="pt" cx="292.0" cy="182.0" r="3.5"/><circle class="pt" cx="332.0" cy="182.0" r="3.5"/><text class="small ins" x="52.0" y="202.0" text-anchor="middle">{a,b,c}</text><text class="small ins" x="92.0" y="202.0" text-anchor="middle">{a,b}</text><text class="small ins" x="132.0" y="202.0" text-anchor="middle">{a,c}</text><text class="small ins" x="172.0" y="202.0" text-anchor="middle">{a}</text><text class="small ins" x="212.0" y="202.0" text-anchor="middle">{b,c}</text><text class="small ins" x="252.0" y="202.0" text-anchor="middle">{b}</text><text class="small ins" x="292.0" y="202.0" text-anchor="middle">{c}</text><text class="small ins" x="332.0" y="202.0" text-anchor="middle">∅</text></svg>
@@ -344,7 +379,8 @@ window.MathJax = {
 </div>
 <p>Check on the extreme case: with \(n = 0\) the rule gives \(2^0 = 1\). Indeed \(\varnothing\) has only one subset, itself. This is one more confirmation that the choice \(2^0 = 1\) made in Chapter 0 is the right one.</p>
 
-<h3><span class="n">1.5</span>Intervals</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-4" data-w="4.8"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c01-1-5"><span class="n">1.5</span>Intervals</h3>
 <p>The subsets of \(\mathbb{R}\) you meet most often are stretches of the line, and they have a notation of their own. A square bracket says that the endpoint is included, a round one that it is excluded.</p>
 <div class="scroll">
 <table>
@@ -360,18 +396,20 @@ window.MathJax = {
 <p>\((2, 5)\) can mean an interval or, later on, a pair of numbers. The context decides.</p>
 <p>Be careful not to think of integers: \((2, 5)\) contains 3 and 4, but also \(2.001\) and \(\pi\). The interval has no first element, because between 2 and any larger number there is always another one.</p>
 
-<h3><span class="n">1.6</span>Sets that contain sets</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-5" data-w="5.0"><span>Studied</span><span class="peso">difficulty 1 out of 3 · 1% of the chapter</span></label>
+<h3 id="c01-1-6"><span class="n">1.6</span>Sets that contain sets</h3>
 <p>The elements of a set can themselves be sets. The most used example is the <strong>power set</strong> \(\mathcal{P}(A)\), whose elements are all the subsets of \(A\):</p>
 \[ \mathcal{P}(\{1, 2\}) = \big\{ \varnothing,\ \{1\},\ \{2\},\ \{1, 2\} \big\} \]
 <p>By section 1.4, if \(A\) has \(n\) elements, \(\mathcal{P}(A)\) has \(2^n\).</p>
 <p>Here the distinction between \(\in\) and \(\subseteq\) really matters: \(\{1\} \subseteq \{1, 2\}\) and \(\{1\} \in \mathcal{P}(\{1, 2\})\) say the same thing in two ways. And \(\{\varnothing\}\) is not empty: it is a box containing an empty box, so it has one element.</p>
 <p>When \(A \subseteq B\) but \(A \neq B\) we say that \(A\) is a <strong>proper</strong> subset, and write \(A \subset B\). Not all books make this distinction: some use \(\subset\) even when the two sets may coincide.</p>
+<label class="fatto"><input type="checkbox" data-sez="c01-1-6" data-w="5.5"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
 </section>
 
 <section id="operazioni">
 <h2><span class="n">2</span>Set operations</h2>
 
-<h3><span class="n">2.1</span>Four ways of combining two sets</h3>
+<h3 id="c01-2-1"><span class="n">2.1</span>Four ways of combining two sets</h3>
 <p>Fix a “universe” set \(U\) that contains everything we are talking about: the rectangle in the figures.</p>
 <figure>
 <svg viewBox="0 0 360 284" role="img" aria-label="Four diagrams with two circles A and B. In green: the union, that is, both circles; the intersection, the common part; the difference A minus B; the complement of A, that is, everything outside A."><rect class="f0" x="6.0" y="6.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 1 0 90.00 90.73A40 40 0 0 1 90.00 25.27Z"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 0 1 90.00 90.73A40 40 0 0 1 90.00 25.27Z"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 1 1 90.00 90.73A40 40 0 0 0 90.00 25.27Z"/><circle class="ca" cx="67.0" cy="58.0" r="40.0"/><circle class="cb" cx="113.0" cy="58.0" r="40.0"/><text class="t1" x="45.0" y="63.0" text-anchor="middle">A</text><text class="t2" x="135.0" y="63.0" text-anchor="middle">B</text><text class="" x="90.0" y="128.0" text-anchor="middle">A ∪ B (union)</text><rect class="f0" x="186.0" y="6.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M270.00 25.27A40 40 0 0 1 270.00 90.73A40 40 0 0 1 270.00 25.27Z"/><circle class="ca" cx="247.0" cy="58.0" r="40.0"/><circle class="cb" cx="293.0" cy="58.0" r="40.0"/><text class="t1" x="225.0" y="63.0" text-anchor="middle">A</text><text class="t2" x="315.0" y="63.0" text-anchor="middle">B</text><text class="" x="270.0" y="128.0" text-anchor="middle">A ∩ B (intersection)</text><rect class="f0" x="6.0" y="148.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M90.00 167.27A40 40 0 1 0 90.00 232.73A40 40 0 0 1 90.00 167.27Z"/><circle class="ca" cx="67.0" cy="200.0" r="40.0"/><circle class="cb" cx="113.0" cy="200.0" r="40.0"/><text class="t1" x="45.0" y="205.0" text-anchor="middle">A</text><text class="t2" x="135.0" y="205.0" text-anchor="middle">B</text><text class="" x="90.0" y="270.0" text-anchor="middle">A ∖ B (difference)</text><rect class="f0" x="186.0" y="148.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M270.00 167.27A40 40 0 1 1 270.00 232.73A40 40 0 0 0 270.00 167.27Z"/><path class="res" fill-rule="evenodd" d="M186 148h168v104h-168ZM270.00 167.27A40 40 0 1 0 270.00 232.73A40 40 0 1 0 270.00 167.27Z"/><circle class="ca" cx="247.0" cy="200.0" r="40.0"/><circle class="cb" cx="293.0" cy="200.0" r="40.0"/><text class="t1" x="225.0" y="205.0" text-anchor="middle">A</text><text class="t2" x="315.0" y="205.0" text-anchor="middle">B</text><text class="" x="270.0" y="270.0" text-anchor="middle">complement of A</text></svg>
@@ -385,7 +423,8 @@ window.MathJax = {
 </ul>
 <p>The bar is the same one used for repeating decimals, but the meaning is unrelated: here it sits over a set, there over digits.</p>
 
-<h3><span class="n">2.2</span>Counting a union</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-1" data-w="4.9"><span>Studied</span><span class="peso">difficulty 1 out of 3 · 1% of the chapter</span></label>
+<h3 id="c01-2-2"><span class="n">2.2</span>Counting a union</h3>
 <p>In a group of 30 people, 18 drink coffee, 14 drink tea, 6 drink both. How many drink at least one of the two?</p>
 <p>\(18 + 14 = 32\) is more than the total: someone has been counted twice. They are the 6 people who are in both groups.</p>
 <figure>
@@ -400,7 +439,8 @@ window.MathJax = {
   <p>The vertical bars indicate the number of elements. The intersection is subtracted because adding \(|A|\) and \(|B|\) counts it twice.</p>
 </div>
 
-<h3><span class="n">2.3</span>How to prove that two sets are equal</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-2" data-w="4.7"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-2-3"><span class="n">2.3</span>How to prove that two sets are equal</h3>
 <p>Are the numbers that are multiples of both 2 and 3 exactly the multiples of 6? A drawing is not enough: the sets are infinite. We need a method.</p>
 <p>Two sets are equal when they have the same elements, that is, when each is contained in the other. So there are two things to show.</p>
 <ul>
@@ -413,7 +453,8 @@ window.MathJax = {
 </div>
 <p>The second half is not a formality. The multiples of both 4 and 6 are <em>not</em> the multiples of 24: 12 is a multiple of both, but not of 24. They are the multiples of 12, that is, of the least common multiple.</p>
 
-<h3><span class="n">2.4</span>Ordered pairs and the Cartesian product</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-3" data-w="4.6"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-2-4"><span class="n">2.4</span>Ordered pairs and the Cartesian product</h3>
 <p>\(\{1, 3\}\) and \(\{3, 1\}\) are the same set. But “row 1, seat 3” and “row 3, seat 1” are two different seats. When order matters we use an <strong>ordered pair</strong>, with round brackets: \((1, 3) \neq (3, 1)\).</p>
 <p>The <strong>Cartesian product</strong> \(A \times B\) is the set of all pairs with the first element taken from \(A\) and the second from \(B\).</p>
 <figure>
@@ -422,7 +463,8 @@ window.MathJax = {
 </figure>
 <p>It is called a “product” because its elements are counted like the cells of a rectangle: \(|A \times B| = |A| \cdot |B|\). If you put the whole number line in place of \(A\) and \(B\), the grid fills up and becomes the coordinate plane: \(\mathbb{R} \times \mathbb{R}\), in Chapter 8.</p>
 
-<h3><span class="n">2.5</span>The rules of calculation</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-4" data-w="4.0"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-2-5"><span class="n">2.5</span>The rules of calculation</h3>
 <p>Union and intersection behave partly like sum and product. The commutative and associative properties hold for both. The distributive one holds <em>in both directions</em>, while with numbers it holds in only one:</p>
 \[ \begin{aligned} A \cap (B \cup C) &= (A \cap B) \cup (A \cap C) \\ A \cup (B \cap C) &= (A \cup B) \cap (A \cup C) \end{aligned} \]
 <p>Let us prove the first, by double inclusion.</p>
@@ -442,7 +484,8 @@ window.MathJax = {
 <figcaption>\(A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)\). It is the union without the common part.</figcaption>
 </figure>
 
-<h3><span class="n">2.6</span>Counting with three sets</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-5" data-w="15.7"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 3% of the chapter</span></label>
+<h3 id="c01-2-6"><span class="n">2.6</span>Counting with three sets</h3>
 <p>A language school has 60 people. 30 study English, 25 French, 20 German. English and French 10, English and German 8, French and German 7. All three languages 3. How many study none of them?</p>
 <p>Three circles divide the plane into 8 zones, as many as the combinations of three yes-or-no answers. Fill them in <strong>starting from the center</strong>, because the figure “English and French: 10” also includes those who study German as well.</p>
 <figure>
@@ -457,7 +500,8 @@ window.MathJax = {
 </div>
 <p><strong>Check:</strong> \(75 - 25 + 3 = 53\).</p>
 
-<h3><span class="n">2.7</span>Partitions</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-6" data-w="12.2"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 3% of the chapter</span></label>
+<h3 id="c01-2-7"><span class="n">2.7</span>Partitions</h3>
 <p>Dividing a set “by type” is an operation that comes back everywhere. Dividing the integers by their remainder on division by 3 gives three sets.</p>
 <figure>
 <svg viewBox="0 0 360 190" role="img" aria-label="Three columns of integers. Remainder 0: minus 3, 0, 3, 6. Remainder 1: minus 2, 1, 4, 7. Remainder 2: minus 1, 2, 5, 8."><rect class="f1" x="20.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="70.0" y="18.0" text-anchor="middle">remainder 0</text><text class="big" x="70.0" y="52.0" text-anchor="middle">−3</text><text class="big" x="70.0" y="84.0" text-anchor="middle">0</text><text class="big" x="70.0" y="116.0" text-anchor="middle">3</text><text class="big" x="70.0" y="148.0" text-anchor="middle">6</text><rect class="f2" x="130.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="180.0" y="18.0" text-anchor="middle">remainder 1</text><text class="big" x="180.0" y="52.0" text-anchor="middle">−2</text><text class="big" x="180.0" y="84.0" text-anchor="middle">1</text><text class="big" x="180.0" y="116.0" text-anchor="middle">4</text><text class="big" x="180.0" y="148.0" text-anchor="middle">7</text><rect class="f4" x="240.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="290.0" y="18.0" text-anchor="middle">remainder 2</text><text class="big" x="290.0" y="52.0" text-anchor="middle">−1</text><text class="big" x="290.0" y="84.0" text-anchor="middle">2</text><text class="big" x="290.0" y="116.0" text-anchor="middle">5</text><text class="big" x="290.0" y="148.0" text-anchor="middle">8</text><text class="small" x="180.0" y="182.0" text-anchor="middle">… and so on, up and down</text></svg>
@@ -469,17 +513,19 @@ window.MathJax = {
   <li>any two of them are <strong>disjoint</strong>, that is, have empty intersection: every element is in at most one.</li>
 </ul>
 <p>On a partition you can count by adding, without subtracting anything. And you can reason by cases, knowing that you have not forgotten any: this is what we will do in part 5.</p>
+<label class="fatto"><input type="checkbox" data-sez="c01-2-7" data-w="3.9"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
 </section>
 
 <section id="connettivi">
 <h2><span class="n">3</span>Propositions and connectives</h2>
 
-<h3><span class="n">3.1</span>What can be true or false</h3>
+<h3 id="c01-3-1"><span class="n">3.1</span>What can be true or false</h3>
 <p>A <strong>proposition</strong> is a sentence that is either true or false: “7 is prime”, “\(2 + 2 = 5\)”. Questions and commands are not propositions.</p>
 <p>“\(x > 3\)” is a case apart: until you know what \(x\) is, it is neither true nor false. It is called a <strong>predicate</strong>, and it is a test to apply to one number at a time. Every predicate cuts out a set, that of the numbers that pass the test: it is the filter of section 1.1.</p>
 <p class="idea">Predicates and sets are two ways of saying the same thing. This is why every operation between sentences has a twin among sets.</p>
 
-<h3><span class="n">3.2</span>“Not”, “and”, “or”</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-1" data-w="1.3"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-3-2"><span class="n">3.2</span>“Not”, “and”, “or”</h3>
 <p>The three basic connectives are defined by saying when the result is true. T stands for true, F for false.</p>
 <div class="scroll">
 <table>
@@ -493,7 +539,8 @@ window.MathJax = {
 <p>The symbols are \(\neg P\) for “not”, \(P \land Q\) for “and”, \(P \lor Q\) for “or”. They look like the ones for sets, and the resemblance helps: \(\land\) goes with \(\cap\), \(\lor\) goes with \(\cup\), \(\neg\) goes with the complement.</p>
 <p><strong>The “or” of mathematics includes the case “both”.</strong> In everyday language “coffee or tea?” usually asks you to choose. In mathematics “\(x \cdot y = 0\) when \(x = 0\) or \(y = 0\)” includes the case where both are zero. It is a convention, chosen because it matches the union.</p>
 
-<h3><span class="n">3.3</span>Negating an “and”, negating an “or”</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-2" data-w="4.7"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-3-3"><span class="n">3.3</span>Negating an “and”, negating an “or”</h3>
 <p>What is the opposite of “\(2 \leq x &lt; 5\)”? The notation hides an “and”: \(x \geq 2\) <em>and</em> \(x &lt; 5\). For it to be false, it is enough that one of the two conditions fails.</p>
 <figure>
 <svg viewBox="0 0 360 144" role="img" aria-label="Two number lines. Above, the stretch from 2 included to 5 excluded. Below, all the rest: the numbers less than 2 and those from 5 up, with 5 included."><line class="axis" x1="14.0" y1="44.0" x2="346.0" y2="44.0"/><line class="tick" x1="30.0" y1="40.0" x2="30.0" y2="48.0"/><text class="small" x="30.0" y="64.0" text-anchor="middle">−1</text><line class="tick" x1="63.3" y1="40.0" x2="63.3" y2="48.0"/><text class="small" x="63.3" y="64.0" text-anchor="middle">0</text><line class="tick" x1="96.7" y1="40.0" x2="96.7" y2="48.0"/><text class="small" x="96.7" y="64.0" text-anchor="middle">1</text><line class="tick" x1="130.0" y1="40.0" x2="130.0" y2="48.0"/><text class="small" x="130.0" y="64.0" text-anchor="middle">2</text><line class="tick" x1="163.3" y1="40.0" x2="163.3" y2="48.0"/><text class="small" x="163.3" y="64.0" text-anchor="middle">3</text><line class="tick" x1="196.7" y1="40.0" x2="196.7" y2="48.0"/><text class="small" x="196.7" y="64.0" text-anchor="middle">4</text><line class="tick" x1="230.0" y1="40.0" x2="230.0" y2="48.0"/><text class="small" x="230.0" y="64.0" text-anchor="middle">5</text><line class="tick" x1="263.3" y1="40.0" x2="263.3" y2="48.0"/><text class="small" x="263.3" y="64.0" text-anchor="middle">6</text><line class="tick" x1="296.7" y1="40.0" x2="296.7" y2="48.0"/><text class="small" x="296.7" y="64.0" text-anchor="middle">7</text><line class="tick" x1="330.0" y1="40.0" x2="330.0" y2="48.0"/><text class="small" x="330.0" y="64.0" text-anchor="middle">8</text><line class="band4" x1="130.0" y1="44.0" x2="230.0" y2="44.0"/><circle class="pieno4" cx="130.0" cy="44.0" r="5.0"/><circle class="vuoto4" cx="230.0" cy="44.0" r="5.0"/><text class="" x="180.0" y="24.0" text-anchor="middle">2 ≤ x &lt; 5</text><line class="axis" x1="14.0" y1="116.0" x2="346.0" y2="116.0"/><line class="tick" x1="30.0" y1="112.0" x2="30.0" y2="120.0"/><text class="small" x="30.0" y="136.0" text-anchor="middle">−1</text><line class="tick" x1="63.3" y1="112.0" x2="63.3" y2="120.0"/><text class="small" x="63.3" y="136.0" text-anchor="middle">0</text><line class="tick" x1="96.7" y1="112.0" x2="96.7" y2="120.0"/><text class="small" x="96.7" y="136.0" text-anchor="middle">1</text><line class="tick" x1="130.0" y1="112.0" x2="130.0" y2="120.0"/><text class="small" x="130.0" y="136.0" text-anchor="middle">2</text><line class="tick" x1="163.3" y1="112.0" x2="163.3" y2="120.0"/><text class="small" x="163.3" y="136.0" text-anchor="middle">3</text><line class="tick" x1="196.7" y1="112.0" x2="196.7" y2="120.0"/><text class="small" x="196.7" y="136.0" text-anchor="middle">4</text><line class="tick" x1="230.0" y1="112.0" x2="230.0" y2="120.0"/><text class="small" x="230.0" y="136.0" text-anchor="middle">5</text><line class="tick" x1="263.3" y1="112.0" x2="263.3" y2="120.0"/><text class="small" x="263.3" y="136.0" text-anchor="middle">6</text><line class="tick" x1="296.7" y1="112.0" x2="296.7" y2="120.0"/><text class="small" x="296.7" y="136.0" text-anchor="middle">7</text><line class="tick" x1="330.0" y1="112.0" x2="330.0" y2="120.0"/><text class="small" x="330.0" y="136.0" text-anchor="middle">8</text><line class="band3" x1="16.7" y1="116.0" x2="130.0" y2="116.0"/><line class="band3" x1="230.0" y1="116.0" x2="343.3" y2="116.0"/><circle class="vuoto3" cx="130.0" cy="116.0" r="5.0"/><circle class="pieno3" cx="230.0" cy="116.0" r="5.0"/><text class="" x="180.0" y="96.0" text-anchor="middle">the negation: x &lt; 2 or x ≥ 5</text></svg>
@@ -514,7 +561,8 @@ window.MathJax = {
 
 <p>With intervals: the complement of \([2, 5)\) is \((-\infty, 2) \cup [5, +\infty)\). The union is the “or”. The intersection is the “and”, and on the line it is the stretch covered by both: \([1, 6) \cap (3, 8] = (3, 6)\). The 3 is left out because it is missing from the second, the 6 because it is missing from the first.</p>
 
-<h3><span class="n">3.4</span>“If… then…”</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-3" data-w="14.1"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 3% of the chapter</span></label>
+<h3 id="c01-3-4"><span class="n">3.4</span>“If… then…”</h3>
 <p>The <strong>implication</strong> \(P \Rightarrow Q\) reads “if \(P\), then \(Q\)”. \(P\) is the hypothesis, \(Q\) the conclusion. Its table is the one that puzzles people most at school:</p>
 <div class="scroll">
 <table>
@@ -540,7 +588,8 @@ window.MathJax = {
 <p>The opposite of “if it rains, I come” is not “if it rains, I do not come”. It is “it rains and I do not come”.</p>
 <p>Mathematical implication does not speak of causes. “If \(n\) is a multiple of 4 then it is even” does not say that one thing produces the other, only that the combination “first true, second false” never happens.</p>
 
-<h3><span class="n">3.5</span>Converse and contrapositive</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-4" data-w="14.4"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 3% of the chapter</span></label>
+<h3 id="c01-3-5"><span class="n">3.5</span>Converse and contrapositive</h3>
 <p>From \(P \Rightarrow Q\) we can build two other sentences. One says the same thing, the other does not.</p>
 <ul>
   <li><strong>The converse</strong>, \(Q \Rightarrow P\): “if \(n\) is even then it is a multiple of 4”. False: 6 is even and is not a multiple of 4. In the figure, being in the large circle does not oblige you to be in the small one.</li>
@@ -558,7 +607,8 @@ window.MathJax = {
 </ul>
 <p>Being a multiple of 4 is sufficient for being even, but not necessary. Being even is necessary for being a multiple of 4, but not sufficient.</p>
 
-<h3><span class="n">3.6</span>“If and only if”, and how solutions get lost</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-5" data-w="5.5"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c01-3-6"><span class="n">3.6</span>“If and only if”, and how solutions get lost</h3>
 <p>When both \(P \Rightarrow Q\) and \(Q \Rightarrow P\) hold, we write \(P \Leftrightarrow Q\), “\(P\) if and only if \(Q\)”. The two circles coincide: \(P\) and \(Q\) are true in the same cases.</p>
 <p>Solving an equation is writing a chain of sentences about \(x\). If every step is a \(\Leftrightarrow\), the last line has the same solutions as the first. If a step goes in one direction only, something changes.</p>
 <p><strong>A step that adds solutions.</strong> Squaring:</p>
@@ -569,7 +619,8 @@ window.MathJax = {
 <p>This time only the way back holds: \(x = 5\) solves the equation, but a number that solves the equation is not necessarily 5. The circle has shrunk and \(x = 0\) was left out, because you cannot divide by 0. Here the final check does not help: you cannot check a solution you have not found.</p>
 <p class="idea">Added solutions can be fixed with a check. Lost ones cannot. This is why you never divide by an expression that may be zero without treating that case separately.</p>
 
-<h3><span class="n">3.7</span>Compound sentences and truth tables</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-6" data-w="10.6"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 2% of the chapter</span></label>
+<h3 id="c01-3-7"><span class="n">3.7</span>Compound sentences and truth tables</h3>
 <p>“P or Q and R” is ambiguous, like \(2 + 3 \cdot 4\) without a convention. The convention is: first “not”, then “and”, then “or”, finally the arrows. So \(P \lor Q \land R\) means \(P \lor (Q \land R)\). When in doubt, use brackets.</p>
 <p>To find out when a compound sentence is true, list all the cases. With 2 propositions there are 4, with 3 there are 8, with \(n\) there are \(2^n\): it is the count of subsets from section 1.4, with “true” and “false” in place of “in” and “out”.</p>
 <p>An example: \((P \lor Q) \land \neg P\). Build a column for each piece.</p>
@@ -588,7 +639,8 @@ window.MathJax = {
 <p>In words: a promise is kept if the condition does not occur, or if you do what you promised.</p>
 <p>The “or” that excludes the case “both” is obtained from the other connectives: \((P \lor Q) \land \neg(P \land Q)\). In words it is “either… or…, but not both”, and among sets it is the symmetric difference.</p>
 
-<h3><span class="n">3.8</span>How an “if… then” hides in a sentence</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-7" data-w="9.7"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c01-3-8"><span class="n">3.8</span>How an “if… then” hides in a sentence</h3>
 <p>The same implication \(P \Rightarrow Q\) can be said in many ways, and some seem to say the opposite. Take \(P\) = “I vote”, \(Q\) = “I am an adult”.</p>
 <div class="scroll">
 <table>
@@ -604,7 +656,8 @@ window.MathJax = {
 <p>The delicate case is “only if”. “I vote <em>if</em> I am an adult” promises the vote of every adult: \(Q \Rightarrow P\). “I vote <em>only if</em> I am an adult” only promises that a minor does not vote: \(\neg Q \Rightarrow \neg P\), the contrapositive of \(P \Rightarrow Q\). The two together make “if and only if”.</p>
 <p>“Unless” introduces the exception: “I go out, unless it rains” means “if it does not rain, I go out”. It does not say what I will do if it rains, even though in everyday language that is usually implied.</p>
 
-<h3><span class="n">3.9</span>Valid and invalid arguments</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-8" data-w="7.2"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c01-3-9"><span class="n">3.9</span>Valid and invalid arguments</h3>
 <p>An argument is <strong>valid</strong> if it cannot happen that the premises are true and the conclusion false. Starting from \(P \Rightarrow Q\) there are four possible moves, and only two work. All of them can be read off the two circles, with \(P\) inside \(Q\).</p>
 <div class="scroll">
 <table>
@@ -622,12 +675,13 @@ window.MathJax = {
   <li>“Every even number is a multiple of 4; 6 is even; so 6 is a multiple of 4.” The form is valid, the conclusion is false: the fault lies with the first premise, which is false.</li>
   <li>“Every multiple of 4 is even; 8 is even; so 8 is a multiple of 4.” True premises, true conclusion, invalid argument. With 6 in place of 8 the same pattern leads to a false conclusion.</li>
 </ul>
+<label class="fatto"><input type="checkbox" data-sez="c01-3-9" data-w="10.8"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 2% of the chapter</span></label>
 </section>
 
 <section id="quantificatori">
 <h2><span class="n">4</span>“For every” and “there exists”</h2>
 
-<h3><span class="n">4.1</span>Two ways to close a predicate</h3>
+<h3 id="c01-4-1"><span class="n">4.1</span>Two ways to close a predicate</h3>
 <p>“\(x > 3\)” is neither true nor false. It becomes a proposition if you say for which \(x\) you are asserting it.</p>
 <ul>
   <li><strong>For every</strong>, symbol \(\forall\): “for every \(x \in \mathbb{N}\), \(x > 3\)”. False: 1 does not work.</li>
@@ -638,7 +692,8 @@ window.MathJax = {
 \[ \exists x \in A,\ P(x) \;\Leftrightarrow\; P(1) \lor P(2) \lor P(3) \]
 <p>“For every” is a long “and”, “there exists” is a long “or”. Everything else in this part follows from here.</p>
 
-<h3><span class="n">4.2</span>One example does not prove, one counterexample refutes</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-1" data-w="3.7"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-4-2"><span class="n">4.2</span>One example does not prove, one counterexample refutes</h3>
 <p>Take the formula \(n^2 + n + 41\) and try the first values.</p>
 <div class="scroll">
 <table>
@@ -658,7 +713,8 @@ window.MathJax = {
 </table>
 </div>
 
-<h3><span class="n">4.3</span>Negating a quantifier</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-2" data-w="9.0"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c01-4-3"><span class="n">4.3</span>Negating a quantifier</h3>
 <p>The opposite of “all the students passed the exam” is whatever is enough to make it false: <em>at least one</em> did not pass. “Nobody passed” is much more than that.</p>
 <p>It is De Morgan applied to the long “and”: negated, it becomes a long “or”, and each piece is negated.</p>
 <div class="rule-box">
@@ -673,11 +729,13 @@ window.MathJax = {
 </ol>
 <p>Result: “there is a student who failed all the tests”.</p>
 
-<h3><span class="n">4.4</span>“For every” on an empty set</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-3" data-w="4.1"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-4-4"><span class="n">4.4</span>“For every” on an empty set</h3>
 <p>“All odd multiples of 4 are greater than 100”: true or false? There are no odd multiples of 4. Let us use the negation: the sentence is false if there exists an odd multiple of 4 that is not greater than 100. None exists, so the sentence is not false: it is true.</p>
 <p>We say it is “vacuously” true. It is the same argument as for \(\varnothing \subseteq B\) and for the implication with a false hypothesis: there is nobody to refute it. On the other hand, it says nothing useful.</p>
 
-<h3><span class="n">4.5</span>The order of quantifiers matters</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-4" data-w="1.4"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-4-5"><span class="n">4.5</span>The order of quantifiers matters</h3>
 <p>Compare two sentences about the integers:</p>
 <ul>
   <li>\(\forall x\ \exists y : y > x\), that is, “for every number there is a larger one”;</li>
@@ -690,7 +748,8 @@ window.MathJax = {
 </figure>
 <p>The figure also shows that the two cases are not on the same footing: if a row is full, every column has a dot. So “\(\exists y\ \forall x\)” implies “\(\forall x\ \exists y\)”, but not the other way round.</p>
 
-<h3><span class="n">4.6</span>Quantifiers and connectives together</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-5" data-w="9.5"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 2% of the chapter</span></label>
+<h3 id="c01-4-6"><span class="n">4.6</span>Quantifiers and connectives together</h3>
 <p>“Every multiple of 4 is even” is about <em>some</em> numbers, the multiples of 4, but it can be written as a sentence about <em>all</em> of them: for every \(n\), if it is a multiple of 4 then it is even. With “there exists”, instead, the right connective is “and”: “there is an even prime number” means that there exists an \(n\) that is prime <em>and</em> even.</p>
 <div class="scroll">
 <table>
@@ -707,7 +766,8 @@ window.MathJax = {
 </ul>
 <p>With “there exists” the opposite happens: it distributes over “or”, not over “and”.</p>
 
-<h3><span class="n">4.7</span>“There exists exactly one”, and unspoken “for every”</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-6" data-w="7.0"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 1% of the chapter</span></label>
+<h3 id="c01-4-7"><span class="n">4.7</span>“There exists exactly one”, and unspoken “for every”</h3>
 <p>\(\exists!\) means “there exists exactly one”. That is two statements, to be checked separately: there is <em>at least</em> one, and there is <em>at most</em> one. Among the real numbers \(x^2 = 0\) has only one solution. \(x^2 = 4\) has two: uniqueness fails. \(x^2 = -1\) has none: existence fails.</p>
 <p>For uniqueness the usual method is to suppose you have two and show that they coincide. If \(3x = 12\) and \(3y = 12\), then \(3x = 3y\), and dividing by 3 gives \(x = y\).</p>
 <p>In mathematics “for every” is often left unwritten. “A multiple of 4 is even” is about all multiples of 4, not about one. And equalities with letters come in two kinds, which are written in the same way:</p>
@@ -721,13 +781,14 @@ window.MathJax = {
   <p class="tag">What is left open</p>
   <p>Here “set” has remained an intuitive word: “a collection of objects”. For almost the whole manual that is enough. But if you allow any collection at all to be formed, you arrive at contradictions. The most famous is Bertrand Russell’s: does the set \(R\) of all sets that do not contain themselves contain itself? If it does, by definition it should not; if it does not, by definition it should. The precise rules that avoid such contradictions, the Zermelo-Fraenkel axioms, are in the Mathematical Logic module of Part V.</p>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c01-4-7" data-w="5.6"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
 </section>
 
 <section id="dimostrare">
 <h2><span class="n">5</span>First proofs</h2>
 <p>A proof is a chain of implications that starts from known things and arrives at the claim. Part II teaches how to write them; here four patterns are enough, so that you recognize them when they appear. Each one comes from a rule in parts 3 and 4.</p>
 
-<h3><span class="n">5.1</span>Direct: from the hypothesis to the conclusion</h3>
+<h3 id="c01-5-1"><span class="n">5.1</span>Direct: from the hypothesis to the conclusion</h3>
 <p><strong>The sum of two odd numbers is even.</strong></p>
 <figure>
 <svg viewBox="0 0 360 78" role="img" aria-label="5 and 7 drawn as pairs of dots plus one single dot. Together they make 12 dots, all in pairs."><circle class="p1" cx="26.0" cy="40.0" r="6.5"/><circle class="p1" cx="26.0" cy="62.0" r="6.5"/><circle class="p1" cx="48.0" cy="40.0" r="6.5"/><circle class="p1" cx="48.0" cy="62.0" r="6.5"/><circle class="pt3" cx="70.0" cy="40.0" r="6.5"/><text class="t1" x="48.0" y="22.0" text-anchor="middle">5</text><text class="big" x="98.6" y="56.0" text-anchor="middle">+</text><circle class="p2" cx="122.8" cy="40.0" r="6.5"/><circle class="p2" cx="122.8" cy="62.0" r="6.5"/><circle class="p2" cx="144.8" cy="40.0" r="6.5"/><circle class="p2" cx="144.8" cy="62.0" r="6.5"/><circle class="p2" cx="166.8" cy="40.0" r="6.5"/><circle class="p2" cx="166.8" cy="62.0" r="6.5"/><circle class="pt3" cx="188.8" cy="40.0" r="6.5"/><text class="t2" x="155.8" y="22.0" text-anchor="middle">7</text><text class="big" x="215.2" y="56.0" text-anchor="middle">=</text><circle class="p1" cx="241.6" cy="40.0" r="6.5"/><circle class="p1" cx="241.6" cy="62.0" r="6.5"/><circle class="p1" cx="261.4" cy="40.0" r="6.5"/><circle class="p1" cx="261.4" cy="62.0" r="6.5"/><circle class="pt3" cx="281.2" cy="40.0" r="6.5"/><circle class="pt3" cx="281.2" cy="62.0" r="6.5"/><circle class="p2" cx="301.0" cy="40.0" r="6.5"/><circle class="p2" cx="301.0" cy="62.0" r="6.5"/><circle class="p2" cx="320.8" cy="40.0" r="6.5"/><circle class="p2" cx="320.8" cy="62.0" r="6.5"/><circle class="p2" cx="340.6" cy="40.0" r="6.5"/><circle class="p2" cx="340.6" cy="62.0" r="6.5"/><text class="" x="291.1" y="22.0" text-anchor="middle">12</text></svg>
@@ -738,12 +799,14 @@ window.MathJax = {
 <p>It is 2 times an integer, so it is even.</p>
 <p>There are two letters because there are two numbers. If you wrote \(2a + 1\) for both, you would only prove that an odd number added <em>to itself</em> gives an even one.</p>
 
-<h3><span class="n">5.2</span>By contrapositive: from the negated conclusion to the negated hypothesis</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-1" data-w="7.0"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c01-5-2"><span class="n">5.2</span>By contrapositive: from the negated conclusion to the negated hypothesis</h3>
 <p><strong>If \(n^2\) is not a multiple of 3, then \(n\) is not a multiple of 3.</strong></p>
 <p>Starting from “\(n^2\) is not a multiple of 3” is awkward: it says what a number is <em>not</em>. The contrapositive starts from positive information: if \(n\) is a multiple of 3, then \(n^2\) is a multiple of 3. Indeed, if \(n = 3k\), then \(n^2 = 9k^2 = 3 \cdot (3k^2)\).</p>
 <p>The two sentences are equivalent (3.5), so the first is proved as well. This is worth doing when the negated conclusion gives more material to work with.</p>
 
-<h3><span class="n">5.3</span>By contradiction: the negation leads to something impossible</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-2" data-w="2.4"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-5-3"><span class="n">5.3</span>By contradiction: the negation leads to something impossible</h3>
 <p>To prove \(P\), suppose \(\neg P\) and reason correctly until you reach something impossible. A valid argument does not lead from true to false, so \(\neg P\) was false.</p>
 <p><strong>There are infinitely many prime numbers.</strong> The idea is Euclid’s, and it is more than two thousand years old.</p>
 <ol>
@@ -755,7 +818,8 @@ window.MathJax = {
 </ol>
 <p>\(N\) itself need not be prime. With the primes up to 13 we get \(2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 =\) \(30{,}031 =\) \(59 \cdot 509\). The new primes are its factors, 59 and 509.</p>
 
-<h3><span class="n">5.4</span>By cases: a partition, and an argument for each piece</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-3" data-w="5.2"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 1% of the chapter</span></label>
+<h3 id="c01-5-4"><span class="n">5.4</span>By cases: a partition, and an argument for each piece</h3>
 <p><strong>For every integer \(n\), the number \(n^2 + n\) is even.</strong></p>
 <p>By the distributive property \(n^2 + n = n(n + 1)\). The integers are divided into even and odd, and there is nothing else.</p>
 <ul>
@@ -764,17 +828,19 @@ window.MathJax = {
 </ul>
 <p>The two cases cover all the integers, so the sentence holds for every \(n\). If a case is missing, there is no proof.</p>
 
-<h3><span class="n">5.5</span>Three things that are not proofs</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-4" data-w="2.3"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c01-5-5"><span class="n">5.5</span>Three things that are not proofs</h3>
 <ul>
   <li><strong>Many examples.</strong> This is the case of \(n^2 + n + 41\).</li>
   <li><strong>A figure on its own.</strong> It suggests the idea, but it shows one case. It counts when the argument it contains can be repeated for all the others, and that argument has to be stated.</li>
   <li><strong>Starting from the claim and arriving at something true.</strong> From \(-1 = 1\), squaring, we get \(1 = 1\). The point of arrival is true, the starting point is not. A chain of \(\Rightarrow\) can be travelled in one direction only, and the right one goes from known things to the claim.</li>
 </ul>
 <p>A fifth pattern is missing, induction, which is needed for sentences like “for every natural \(n\)”. It is in Chapter 20.</p>
+<label class="fatto"><input type="checkbox" data-sez="c01-5-5" data-w="2.3"><span>Studied</span><span class="peso">difficulty 2 out of 3 · &lt; 1% of the chapter</span></label>
 </section>
 
 <section id="errori">
-<h2><span class="n">6</span>Common mistakes</h2>
+<h2 id="c01-err"><span class="n">6</span>Common mistakes</h2>
 <div class="errors">
   <div class="err">
     <h3>Confusing “is an element of” with “is contained in”</h3>
@@ -849,13 +915,14 @@ window.MathJax = {
     <p class="why">How to notice: the same method would “prove” that \(-1 = 1\), by squaring.</p>
   </div>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c01-err" data-w="9.8"><span>Read and understood</span><span class="peso">2% of the chapter</span></label>
 </section>
 
 <section id="esercizi">
 <h2><span class="n">7</span>Exercises</h2>
 <p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution.</p>
 
-<h3>Level 1: mechanical</h3>
+<h3 id="c01-es1">Level 1: mechanical</h3>
 
 <div class="ex">
   <p class="q" data-n="1">Let \(A\) be the set of positive divisors of 12 and \(B\) that of the positive divisors of 18. List the elements of \(A \cap B\), \(A \cup B\), \(A \setminus B\), \(B \setminus A\). What does the largest element of \(A \cap B\) represent?</p>
@@ -926,7 +993,8 @@ window.MathJax = {
   </div></details>
 </div>
 
-<h3>Level 2: reasoning</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-es1" data-w="28"><span>Exercises done</span><span class="peso">6% of the chapter</span></label>
+<h3 id="c01-es2">Level 2: reasoning</h3>
 
 <div class="ex">
   <p class="q" data-n="8">In a group of 40 people 25 speak English, 18 French, 5 neither language. How many speak both? How many speak only English?</p>
@@ -1013,7 +1081,8 @@ window.MathJax = {
   </div></details>
 </div>
 
-<h3>Level 3: challenge</h3>
+<label class="fatto"><input type="checkbox" data-sez="c01-es2" data-w="80"><span>Exercises done</span><span class="peso">17% of the chapter</span></label>
+<h3 id="c01-es3">Level 3: challenge</h3>
 
 <div class="ex">
   <p class="q" data-n="18">Prove that, for \(n\) an integer, if \(n^2\) is even then \(n\) is even. Hint: move to the contrapositive.</p>
@@ -1059,6 +1128,7 @@ window.MathJax = {
     <p>The step “divide both sides” is a \(\Rightarrow\) only if the divisor is not zero. It is the same mistake as in \(x^2 = 5x\), but hidden by a letter.</p>
   </div></details>
 </div>
+<label class="fatto"><input type="checkbox" data-sez="c01-es3" data-w="70"><span>Exercises done</span><span class="peso">15% of the chapter</span></label>
 </section>
 
 <section id="scheda">
@@ -1096,7 +1166,7 @@ window.MathJax = {
 </section>
 
 <section id="verifica">
-<h2><span class="n">9</span>Final test</h2>
+<h2 id="c01-ver"><span class="n">9</span>Final test</h2>
 <p>Twelve exercises, closed book, in 70 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.</p>
 <p><strong>You move on to Chapter 2 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises.</p>
 <ol class="exam">
@@ -1114,10 +1184,13 @@ window.MathJax = {
   <li><p>Explain in a few lines why the sentence “all the elements of the empty set are green” is true.</p></li>
 </ol>
 <p>When you have finished the test, correct it with the <a href="ch01-test-solutions.html">solutions</a>, which are on a separate page. Write down your score and which exercises you got wrong.</p>
+<label class="fatto"><input type="checkbox" data-sez="c01-ver" data-w="72"><span>Test passed, at least 10 out of 12</span><span class="peso">15% of the chapter</span></label>
 </section>
 
 <footer>Mathematics Manual, Chapter 1. The results of theory, exercises and test are checked by a program.</footer>
 
 </main>
+<script src="../../comune/programma.js"></script>
+<script src="../../comune/progressi.js"></script>
 </body>
 </html>
