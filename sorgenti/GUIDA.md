@@ -83,9 +83,9 @@ Notazioni comuni a tutto il manuale:
 ```
 python3 sorgenti/parte-1/capNN/controllo.py
 python3 strumenti/costruisci.py sorgenti/parte-1/capNN
-node strumenti/guarda.js capitoli/parte-1/capNN-....html /tmp/claude-0/s/416817652202/scratchpad/capNN/a
+node strumenti/guarda.js capitoli/parte-1/capNN-....html /tmp/capNN/a
 ```
 
-L'ultimo comando dà un resoconto (formule in errore, elementi che sbordano, scritte che si toccano) e le immagini della pagina, da guardare una per una. Vale anche per la pagina delle soluzioni. Devono risultare: zero formule in errore, larghezza 375 sul telefono, nessuna àncora rotta, nessuna scritta fuori posto. Le formule larghe che scorrono dentro sé stesse si accorciano quando si può.
+L'ultimo comando (che vuole MathJax 3 in locale: `npm install mathjax@3` fuori dalla repo, e la variabile `MATHJAX` con il percorso di `es5/tex-svg.js`) dà un resoconto (formule in errore, elementi che sbordano, scritte che si toccano) e le immagini della pagina, da guardare una per una. Vale anche per la pagina delle soluzioni. Devono risultare: zero formule in errore, larghezza 375 sul telefono, nessuna àncora rotta, nessuna scritta fuori posto. Le formule larghe che scorrono dentro sé stesse si accorciano quando si può.
 
 Poi una rilettura intera del testo, come se si fosse il lettore, cercando: passaggi senza motivo, parole usate prima di essere definite, regole senza origine, numeri diversi tra testo, figura e controllo, risposte alle cinque domande iniziali che non sono dove si dice.

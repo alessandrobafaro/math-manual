@@ -1,6 +1,6 @@
 /* Controlla e fotografa una pagina del manuale, a larghezza computer e telefono.
 
-   Uso: node strumenti/guarda.js PAGINA.html PREFISSO [CARTELLA_DEL_BROWSER]
+   Uso: node strumenti/guarda.js PAGINA.html [PREFISSO]
    Serve Playwright e una copia di MathJax 3 (npm install mathjax@3), indicata nella variabile MATHJAX
    come percorso di es5/tex-svg.js, perché il browser di prova può non raggiungere la rete.
 
@@ -9,7 +9,7 @@
    da leggere nell'ordine sinistra-destra. Poi PREFISSO_tel.png, l'inizio della pagina a 375 pixel, tema scuro. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [pagina, prefisso] = process.argv.slice(2);
-const mj = fs.readFileSync(process.env.MATHJAX || '/tmp/claude-0/s/416817652202/scratchpad/node_modules/mathjax/es5/tex-svg.js');
+const mj = fs.readFileSync(process.env.MATHJAX || require.resolve('mathjax/es5/tex-svg.js'));
 const ALTEZZA = 1500, COLONNE = 3;
 
 async function apri(b, larghezza, tema) {
