@@ -1,0 +1,170 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 2</p>
+<h1>Algebraic expressions</h1>
+
+<p class="lead">There are no new rules in calculating with letters. There is the distributive property, used forwards to multiply and backwards to factor. Almost all the formulas learned by heart at school are rectangles cut into pieces.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>A calculation with numbers answers a single question. A calculation with letters answers all the questions of that kind at once: \(7 \cdot 13 = 91\) holds for 7 and 13, \((a + b)(a - b) = a^2 - b^2\) holds for any pair of numbers.</p>
+<p>What is more, letters let you rewrite. The same quantity can have many forms, and each form shows something different. From \(x^2 - 5x + 6\) you cannot tell for which \(x\) the result is zero. From \((x - 2)(x - 3)\) you read it at once: for 2 and for 3. They are the same polynomial.</p>
+<p>Where it is used later: algebraic fractions (Chapter 3) can be simplified only after factoring; quadratic equations (Chapter 6) are solved by completing the square, section 4.6; the coefficients of section 4.5 come back in combinatorics (Chapter 15); the derivatives of polynomials (Chapter 17) come from \((x + h)^n\).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP0}}">Chapter 0</a> you need the distributive property, the rule of signs, powers and division with remainder. From <a href="{{CAP1}}">Chapter 1</a> you need counterexamples, identities and the first proofs. Then five questions. What counts is the why.</p>
+<ol>
+  <li>Why does \(2x + 3x\) make \(5x\), while \(2x + 3x^2\) cannot be combined?</li>
+  <li>What is missing from \(a^2 + b^2\) to get to \((a + b)^2\)?</li>
+  <li>Why is \(a^2 - b^2\) equal to \((a + b)(a - b)\)?</li>
+  <li>Why is the remainder of the division of \(P(x)\) by \(x - 2\) equal to \(P(2)\)?</li>
+  <li>In synthetic division (Ruffini’s rule), why do you bring down, multiply and add?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 2.2, 4.1, 4.2, 5.4 and 5.5.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#lettere">Letters in place of numbers</a></li>
+  <li><a href="#monomi">Monomials</a></li>
+  <li><a href="#polinomi">Polynomials</a></li>
+  <li><a href="#notevoli">Special products</a></li>
+  <li><a href="#divisione">Dividing polynomials</a></li>
+  <li><a href="#scomposizione">Factoring</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="lettere">
+<h2><span class="n">1</span>Letters in place of numbers</h2>
+
+<h3><span class="n">1.1</span>A trick that always works</h3>
+<p>Think of a number. Double it, add 10, divide by 2, take away the number you thought of. The result is 5.</p>
+<p>It works with 3, with 100 and with \(-7\). To know whether it <em>always</em> works, trying is not enough: examples do not prove (Chapter 1, section 4.2). We need a calculation that does not depend on the number chosen. Call it \(n\) and do the calculation without knowing its value:</p>
+\[ \frac{2n + 10}{2} - n = n + 5 - n = 5 \]
+<p>A single line replaces infinitely many trials. That is the purpose of letters.</p>
+<p>The same letter can play three different roles, and it pays to ask each time which one it is:</p>
+<ul>
+  <li><strong>any number at all</strong>, as in \(2(n + 5) = 2n + 10\): the sentence holds for every \(n\);</li>
+  <li><strong>a number to be found</strong>, as in \(2n + 10 = 16\): it is an equation, and Chapter 4 deals with it;</li>
+  <li><strong>a number that is fixed but not specified</strong>, like \(a\) in “the square of side \(a\)”: it is also called a <em>parameter</em>.</li>
+</ul>
+
+<h3><span class="n">1.2</span>Notation and value</h3>
+<p>The multiplication sign is omitted: \(3ab\) is \(3 \cdot a \cdot b\). The number goes in front. A coefficient of 1 is not written: \(x\) is \(1x\), \(-x\) is \(-1x\).</p>
+<p>The order of operations is still that of Chapter 0. In \(3x^2\) the exponent concerns only \(x\); to raise everything you write \((3x)^2\), which equals \(9x^2\).</p>
+<p>An <strong>algebraic expression</strong> becomes a number when you give the letters a value. The number must be put <strong>in brackets</strong>, because it takes the place of the whole letter, sign included. For \(x = -3\):</p>
+\[ \begin{aligned} x^2 &= (-3)^2 = 9 \\ -x^2 &= -(-3)^2 = -9 \\ 2x^2 - 5x &= 2 \cdot (-3)^2 - 5 \cdot (-3) \\ &= 18 + 15 = 33 \end{aligned} \]
+<p>Without brackets the second line would become \(--3^2\), which means nothing, and the third would lose a sign.</p>
+
+<h3><span class="n">1.3</span>When two expressions are the same thing</h3>
+<p>\(2(x + 1)\) and \(2x + 2\) give the same result for every \(x\): they can be exchanged in any calculation. The whole chapter consists of moving from one expression to another equivalent one.</p>
+<p>How do you check?</p>
+<ul>
+  <li><strong>To refute, one value is enough.</strong> \((x + 1)^2\) and \(x^2 + 1\) are different: with \(x = 1\) they give 4 and 2.</li>
+  <li><strong>To confirm, you need a reason</strong>, that is, a chain of properties. With \(x = 0\) the same two expressions give 1 and 1, but that is a coincidence.</li>
+</ul>
+<p>Trying a number is still an excellent check on your own work, as long as you avoid 0 and 1: with these two values too many different things coincide. Better 2, 3 or 10. In section 5.6 we will see that for polynomials a <em>sufficient</em> number of trials becomes a genuine proof.</p>
+
+<h3><span class="n">1.4</span>From words to formulas</h3>
+<p>The difficulty is the order: in words, the last operation is often named first. “Twice the sum of \(a\) and \(b\)” is a doubling, and what gets doubled is a sum: \(2(a + b)\). “The sum of twice \(a\) and \(b\)” is a sum: \(2a + b\).</p>
+<p>Quantities that are linked are written with the same letter: three consecutive integers are \(n\), \(n + 1\), \(n + 2\).</p>
+<p>The number with tens digit \(d\) and units digit \(u\) is \(10d + u\). It is not \(du\), which would be a product.</p>
+</section>
+
+<section id="monomi">
+<h2><span class="n">2</span>Monomials</h2>
+
+<h3><span class="n">2.1</span>Multiplications only</h3>
+<p>A <strong>monomial</strong> is a product of numbers and letters, with the letters raised to natural exponents: \(5x^2y\), \(-\frac{2}{3}a^3\), \(x\), \(7\).</p>
+<p>In \(5x^2y\) the number 5 is the <strong>coefficient</strong>, \(x^2y\) is the <strong>literal part</strong>. The <strong>degree</strong> counts the letter factors: \(x^2y = x \cdot x \cdot y\) has degree 3. A nonzero number has degree 0, because it has no letters. The monomial 0 is not assigned a degree.</p>
+<p>These are not monomials: \(x + 1\), which is a sum, and \(\frac{1}{x}\), which divides by a letter.</p>
+<p>Degree has a geometric meaning. If \(x\) is a length, \(3x\) is a length, \(3x^2\) an area, \(3x^3\) a volume.</p>
+
+<h3><span class="n">2.2</span>Adding: only pieces of the same shape</h3>
+<p>\(2x + 3x = 5x\) is the distributive property read backwards: \(2x + 3x = (2 + 3)x\). Only common factors can be taken out, so the literal part must be the same.</p>
+<p>Two monomials with the same literal part are called <strong>like terms</strong>. The order of the letters does not matter: \(3xy\) and \(5yx\) are like terms, \(3x^2y\) and \(3xy^2\) are not.</p>
+<div class="rule-box">
+  <p class="tag">Sum</p>
+  <p>Only like terms can be added: add the coefficients, the literal part stays. It is the distributive property, \(ma + na = (m + n)a\).</p>
+</div>
+<p>The sum \(5x^2 + 2x\), instead, stays as it is. It is not a calculation left half done: it is already the result.</p>
+
+<h3><span class="n">2.3</span>Multiplying, raising to a power, dividing</h3>
+<p>In products the monomials do not have to be like terms. The factors can be reordered, and then counted:</p>
+\[ \begin{aligned} & (3x^2y) \cdot (-2xy^3) \\ &= (3 \cdot (-2)) \cdot (x^2 \cdot x) \cdot (y \cdot y^3) \\ &= -6x^3y^4 \end{aligned} \]
+<p>The degrees add up: \(3 + 4 = 7\).</p>
+<p>In a power the exponent touches every factor, coefficient included:</p>
+\[ (-2x^2y)^3 = (-2)^3 \cdot (x^2)^3 \cdot y^3 = -8x^6y^3 \]
+<p>In a division the factors below cancel with as many above:</p>
+\[ \begin{aligned} & (12x^5y^2) \div (-4x^2y) \\ &= \frac{12}{-4} \cdot \frac{x^5}{x^2} \cdot \frac{y^2}{y} = -3x^3y \end{aligned} \]
+<p>The result is a monomial only if there are enough factors of each letter on top. \(x^2 \div x^5\) is \(\frac{1}{x^3}\), an algebraic fraction: the topic of Chapter 3. And the division assumes that \(x\) and \(y\) are different from zero.</p>
+
+<h3><span class="n">2.4</span>Greatest common divisor and least common multiple</h3>
+<p>Letters behave like the prime numbers of Chapter 0. \(12x^3y\) and \(18x^2z\) factor like this:</p>
+\[ \begin{aligned} 12x^3y &= 2^2 \cdot 3 \cdot x^3 \cdot y \\ 18x^2z &= 2 \cdot 3^2 \cdot x^2 \cdot z \end{aligned} \]
+<ul>
+  <li><strong>GCD:</strong> the common factors, with the smaller exponent: \(6x^2\).</li>
+  <li><strong>LCM:</strong> all the factors, with the larger exponent: \(36x^3yz\).</li>
+</ul>
+<p>The GCD is used for taking out common factors (section 6.2), the LCM for adding algebraic fractions (Chapter 3).</p>
+</section>
+
+<section id="polinomi">
+<h2><span class="n">3</span>Polynomials</h2>
+
+<h3><span class="n">3.1</span>What a polynomial is</h3>
+<p>A <strong>polynomial</strong> is a sum of monomials, called <strong>terms</strong>. Differences are included: \(x^2 - 3x\) is \(x^2 + (-3x)\). The sign is part of the term.</p>
+<p>First of all, <strong>reduce</strong> it, that is, add the like terms. Then it pays to order it, from the highest exponent to the lowest:</p>
+\[ 4x - x^3 + 2 + 3x = -x^3 + 7x + 2 \]
+<p>This polynomial has <strong>degree</strong> 3, the highest exponent after reduction. Its <strong>leading coefficient</strong>, the one of the term of highest degree, is \(-1\). The <strong>constant term</strong>, the one without letters, is 2. The term in \(x^2\) is missing: its coefficient is 0, and in some calculations it will have to be written.</p>
+<p>An ordered polynomial resembles a number written in digits:</p>
+\[ \begin{aligned} 352 &= 3 \cdot 10^2 + 5 \cdot 10 + 2 \\ P(x) &= 3 \cdot x^2 + 5 \cdot x + 2 \end{aligned} \]
+<p>The digits are the coefficients, and in place of 10 there is \(x\). This is why column operations work here too, and in fact are simpler: there is no carrying, because no number of \(x\) becomes an \(x^2\) by itself.</p>
+<p>\(P(x)\) reads “P of x” and denotes a polynomial in the letter \(x\). \(P(2)\) is its value for \(x = 2\): here \(3 \cdot 4 + 5 \cdot 2 + 2 = 24\). The brackets do not indicate a product.</p>
+<p>Two reduced polynomials are <strong>equal</strong> when they have the same coefficients. In that case they give the same values for every \(x\). That the reverse also holds cannot be taken for granted, and it is proved in section 5.6.</p>
+<p>With several letters the degree is that of the term of highest degree: \(x^2y + xy + y^2\) has degree 3. If all the terms have the same degree the polynomial is called <strong>homogeneous</strong>: this is the case of \(a^2 + 2ab + b^2\).</p>
+
+<h3><span class="n">3.2</span>Sum and difference</h3>
+<p>Add the like terms. The only thing to watch is a minus in front of brackets, which multiplies <em>all</em> the terms by \(-1\) (Chapter 0, section 1.8):</p>
+\[ \begin{aligned} & (3x^2 - x + 4) - (x^2 - 5x + 1) \\ &= 3x^2 - x + 4 - x^2 + 5x - 1 \\ &= 2x^2 + 4x + 3 \end{aligned} \]
+<p><strong>Check</strong> with \(x = 2\): \(14 - (-5) = 19\), and \(8 + 8 + 3 = 19\).</p>
+<p>The degree can drop, if the highest terms cancel out: \((x^2 + x) - (x^2 - 1) = x + 1\).</p>
+
+<h3><span class="n">3.3</span>Product: every term by every term</h3>
+<p>A monomial times a polynomial is the distributive property: \(2x(x^2 - 3x + 5) = 2x^3 - 6x^2 + 10x\).</p>
+<p>For two polynomials the figure is a rectangle cut in both directions.</p>
+<figure class="narrow">
+<!--FIG:prodotto_area-->
+<figcaption>\((x + 3)(x + 2)\). Two pieces on one side, two on the other: four rectangles.</figcaption>
+</figure>
+\[ \begin{aligned} (x + 3)(x + 2) &= x^2 + 3x + 2x + 6 \\ &= x^2 + 5x + 6 \end{aligned} \]
+<p>The figure holds for positive lengths. The reason that always holds is the distributive property used twice. The first time, \((x + 2)\) is treated as a single number:</p>
+\[ \begin{aligned} (x + 3)(x + 2) &= x(x + 2) + 3(x + 2) \\ &= x^2 + 2x + 3x + 6 \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Product</p>
+  <p>Every term of the first polynomial multiplies every term of the second. With \(m\) and \(n\) terms there are \(m \cdot n\) products to write, before reducing.</p>
+</div>
+<p>Counting the products helps you not to forget any. With many signs a table is convenient, and it is the same rectangle:</p>
+<div class="scroll">
+<table>
+  <tr><th>\((2x - 3)(x^2 + 4x - 1)\)</th><th>\(x^2\)</th><th>\(+4x\)</th><th>\(-1\)</th></tr>
+  <tr><th>\(2x\)</th><td>\(2x^3\)</td><td>\(+8x^2\)</td><td>\(-2x\)</td></tr>
+  <tr><th>\(-3\)</th><td>\(-3x^2\)</td><td>\(-12x\)</td><td>\(+3\)</td></tr>
+</table>
+</div>
+<p>The like terms lie on the diagonals. The result is \(2x^3 + 5x^2 - 14x + 3\).</p>
+
+<h3><span class="n">3.4</span>The degree of a product</h3>
+<p>In a product the highest term arises in only one way: from the highest of the first times the highest of the second. No other product can reach it, so nothing can cancel it.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>For nonzero polynomials, <strong>the degree of the product is the sum of the degrees</strong>.</p>
+</div>
+<p>In the same way the constant term of the product is the product of the constant terms. So the first and last terms can be checked at a glance. In the example above: \(2x \cdot x^2 = 2x^3\) and \(-3 \cdot (-1) = 3\).</p>
+<p>The rule will come back twice: to show that division has only one result (5.3) and to know when a factorization is finished (6.8).</p>
+</section>

@@ -1,0 +1,31 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap02/figure.py",
+  "uscita": "chapters/part-1",
+  "collegamenti": {
+    "SOLUZIONI": "ch02-test-solutions.html",
+    "CAP0": "ch00-basic-arithmetic.html",
+    "CAP1": "ch01-sets-and-logic.html"
+  },
+  "pagine": [
+    {
+      "file": "ch02-algebraic-expressions.html",
+      "titolo": "Chapter 2 Algebraic expressions",
+      "pezzi": [
+        "01-lettere-polinomi.html",
+        "02-notevoli.html",
+        "03-divisione-scomposizione.html",
+        "04-esercizi.html"
+      ],
+      "cerca": "Chapter 2 of a mathematics manual in English: monomials, polynomials, special products, completing the square, polynomial division, synthetic division, factoring. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch02-test-solutions.html",
+      "titolo": "Chapter 2 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 2, algebraic expressions, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

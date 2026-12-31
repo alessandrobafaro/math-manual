@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 2 Algebraic expressions</title>
+<meta name="claude:search" content="Chapter 2 of a mathematics manual in English: monomials, polynomials, special products, completing the square, polynomial division, synthetic division, factoring. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stile comune a tutte le pagine del manuale.
+   Layout: una sola colonna di lettura; ogni figura sta subito dopo la frase che la annuncia.
+   Colori dei pezzi nelle figure: f1 blu, f2 giallo, f3 rosso, f4 verde. Lo stesso oggetto
+   tiene lo stesso colore in tutto il capitolo. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f6f8fc;
+  --paper: #ffffff;
+  --ink: #1b2536;
+  --muted: #566275;
+  --rule: #d3dbe8;
+  --grid: #e1e8f3;
+  --accent: #2446c9;
+  --f1-fill: #cfdcff; --f1-line: #2446c9;
+  --f2-fill: #ffe2a3; --f2-line: #9a6100;
+  --f3-fill: #ffc9c4; --f3-line: #bf3327;
+  --f4-fill: #c5ecd6; --f4-line: #1a7449;
+  --ok: #1a7449;
+  --bad: #bf3327;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+    --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+    --f1-fill: #24356e; --f1-line: #93abff;
+    --f2-fill: #574112; --f2-line: #f0bd55;
+    --f3-fill: #5c2522; --f3-line: #ff9288;
+    --f4-fill: #1b5a3c; --f4-line: #63d39d;
+    --ok: #63d39d; --bad: #ff9288;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+  --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+  --f1-fill: #24356e; --f1-line: #93abff;
+  --f2-fill: #574112; --f2-line: #f0bd55;
+  --f3-fill: #5c2522; --f3-line: #ff9288;
+  --f4-fill: #1b5a3c; --f4-line: #63d39d;
+  --ok: #63d39d; --bad: #ff9288;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.page > *, section > * { margin: 0; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.55rem; font-weight: 700; margin-top: 2.2rem !important;
+  padding-top: 1.4rem; border-top: 1px solid var(--rule);
+}
+h2 .n, h3 .n { color: var(--accent); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1rem !important; }
+h4 { font-size: 1rem; font-weight: 700; }
+.lead { font-size: 1.15rem; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+li > ul, li > ol { margin-top: 0.35rem; }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.3em 0 !important; padding: 0.15em 0; font-size: 1.1em; }
+
+/* Riquadri */
+.note, .rule-box {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.note > *, .rule-box > * { margin: 0; min-width: 0; }
+.rule-box { border-color: var(--accent); }
+.tag {
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.idea { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.08rem; }
+.why { font-size: 0.95rem; color: var(--muted); }
+
+/* Indice del capitolo */
+.toc { font-family: var(--font-ui); columns: 2 14rem; column-gap: 2rem; display: block; padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+/* Figure */
+figure { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin: 0.3rem 0 !important; }
+figure > svg { width: 100%; max-width: 28rem; height: auto; display: block; }
+figure.wide > svg { max-width: 36rem; }
+figure.narrow > svg { max-width: 20rem; }
+figcaption { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); text-align: center; max-width: 34rem; line-height: 1.4; }
+svg text { font-family: var(--font-ui); font-size: 13px; fill: var(--ink); }
+svg text.v { font-family: var(--font-body); font-style: italic; font-size: 15px; }
+svg text.big { font-size: 16px; font-weight: 700; }
+svg text.small { font-size: 11px; fill: var(--muted); }
+svg text.tiny { font-size: 10px; fill: var(--muted); }
+svg text.t1 { fill: var(--f1-line); font-weight: 700; }
+svg text.t2 { fill: var(--f2-line); font-weight: 700; }
+svg text.t3 { fill: var(--f3-line); font-weight: 700; }
+svg text.t4 { fill: var(--f4-line); font-weight: 700; }
+.f0 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1 { fill: var(--f1-fill); stroke: var(--f1-line); stroke-width: 1.4; }
+.f2 { fill: var(--f2-fill); stroke: var(--f2-line); stroke-width: 1.4; }
+.f3 { fill: var(--f3-fill); stroke: var(--f3-line); stroke-width: 1.4; }
+.f4 { fill: var(--f4-fill); stroke: var(--f4-line); stroke-width: 1.4; }
+.hole { fill: none; stroke: var(--f3-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cells { stroke: var(--ink); stroke-width: 0.6; opacity: 0.3; fill: none; }
+.tick { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fracbar { stroke: var(--ink); stroke-width: 1; fill: none; }
+.axis { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.gridline { stroke: var(--grid); stroke-width: 1; fill: none; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.curve { stroke: var(--f1-line); stroke-width: 2.2; fill: none; }
+.arc { stroke: var(--f2-line); stroke-width: 1.6; fill: none; }
+.arc1 { stroke: var(--f1-line); stroke-width: 1.6; fill: none; }
+.arc3 { stroke: var(--f3-line); stroke-width: 1.6; fill: none; }
+.arrowhead { fill: var(--f2-line); }
+.arrowhead1 { fill: var(--f1-line); }
+.arrowhead3 { fill: var(--f3-line); }
+.band { stroke: var(--f2-line); stroke-width: 4; fill: none; }
+.pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.pt1 { fill: var(--f1-line); stroke: var(--paper); stroke-width: 1.5; }
+.pt3 { fill: var(--f3-line); stroke: var(--paper); stroke-width: 1.5; }
+
+/* Passi con numeri e lettere affiancati */
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 0.9rem; }
+.steps > li {
+  counter-increment: s; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+}
+.steps > li > * { margin: 0; }
+.steps .what::before { content: "Step " counter(s) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+.pair > div { min-width: 0; overflow-x: auto; }
+.pair .k { display: block; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+
+/* Tabelle */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0 auto; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+th { background: var(--paper); font-weight: 700; }
+td.hl1 { background: var(--f1-fill); }
+td.hl2 { background: var(--f2-fill); }
+td.hl3 { background: var(--f3-fill); }
+
+/* Errori tipici */
+.errors { display: flex; flex-direction: column; gap: 0.9rem; }
+.err { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.err > * { margin: 0; min-width: 0; }
+.err h3 { margin-top: 0 !important; font-size: 1.05rem; }
+.verdict { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.verdict.no { color: var(--bad); }
+.verdict.yes { color: var(--ok); }
+.err .row { overflow-x: auto; }
+
+/* Esercizi */
+.ex { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex > * { margin: 0; min-width: 0; }
+.ex .q::before { content: attr(data-n) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 1rem; }
+summary { font-family: var(--font-ui); font-weight: 500; cursor: pointer; color: var(--accent); }
+details > div { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.6rem; }
+details > div > * { margin: 0; min-width: 0; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scheda di sintesi */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.sheet > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.sheet > div > * { margin: 0; min-width: 0; }
+.sheet .from { font-size: 0.9rem; color: var(--muted); }
+.sheet .formula { overflow-x: auto; }
+
+/* Verifica */
+.exam { counter-reset: e; list-style: none; padding: 0; gap: 0.9rem; }
+.exam > li { counter-increment: e; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.exam > li > * { margin: 0; min-width: 0; }
+.exam > li::before { content: "Exercise " counter(e); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+footer { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); }
+
+/* Classi usate dal Capitolo 1: diagrammi di Venn, alberi, intervalli */
+.res { fill: var(--f4-fill); stroke: none; }
+.ca, .cb, .cc { fill: none; stroke-width: 1.8; }
+.ca { stroke: var(--f1-line); }
+.cb { stroke: var(--f2-line); }
+.cc { stroke: var(--f4-line); }
+.ramo_si { stroke: var(--f1-line); stroke-width: 1.6; }
+.ramo_no { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.band4 { stroke: var(--f4-line); stroke-width: 4; }
+.band3 { stroke: var(--f3-line); stroke-width: 4; }
+.pieno4 { fill: var(--f4-line); stroke: var(--f4-line); stroke-width: 2; }
+.vuoto4 { fill: var(--bg); stroke: var(--f4-line); stroke-width: 2; }
+.pieno3 { fill: var(--f3-line); stroke: var(--f3-line); stroke-width: 2; }
+.vuoto3 { fill: var(--bg); stroke: var(--f3-line); stroke-width: 2; }
+.grigio { fill: var(--muted); }
+.pt2, .p2 { fill: var(--f2-line); }
+.p1 { fill: var(--f1-line); }
+svg text.ins { fill: var(--ink); }
+td.no { background: var(--f3-fill); font-weight: 700; }
+td.si { background: var(--f4-fill); font-weight: 700; }
+td.l { text-align: left; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        /* Tiene la punteggiatura attaccata alla formula. */
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+          var n = m.nextSibling;
+          var hit = n && n.nodeType === 3 && n.data.match(/^[.,;:?!)»”’]+/);
+          var q = m.previousSibling;
+          var apre = q && q.nodeType === 3 && /[«“(]$/.test(q.data);
+          if (!hit && !apre) return;
+          var s = document.createElement('span');
+          s.style.whiteSpace = 'nowrap';
+          m.parentNode.insertBefore(s, m);
+          if (apre) { s.appendChild(document.createTextNode(q.data.slice(-1))); q.data = q.data.slice(0, -1); }
+          s.appendChild(m);
+          if (hit) { s.appendChild(document.createTextNode(hit[0])); n.data = n.data.slice(hit[0].length); }
+        });
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<main class="page">
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 2</p>
+<h1>Algebraic expressions</h1>
+
+<p class="lead">There are no new rules in calculating with letters. There is the distributive property, used forwards to multiply and backwards to factor. Almost all the formulas learned by heart at school are rectangles cut into pieces.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>A calculation with numbers answers a single question. A calculation with letters answers all the questions of that kind at once: \(7 \cdot 13 = 91\) holds for 7 and 13, \((a + b)(a - b) = a^2 - b^2\) holds for any pair of numbers.</p>
+<p>What is more, letters let you rewrite. The same quantity can have many forms, and each form shows something different. From \(x^2 - 5x + 6\) you cannot tell for which \(x\) the result is zero. From \((x - 2)(x - 3)\) you read it at once: for 2 and for 3. They are the same polynomial.</p>
+<p>Where it is used later: algebraic fractions (Chapter 3) can be simplified only after factoring; quadratic equations (Chapter 6) are solved by completing the square, section 4.6; the coefficients of section 4.5 come back in combinatorics (Chapter 15); the derivatives of polynomials (Chapter 17) come from \((x + h)^n\).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="ch00-basic-arithmetic.html">Chapter 0</a> you need the distributive property, the rule of signs, powers and division with remainder. From <a href="ch01-sets-and-logic.html">Chapter 1</a> you need counterexamples, identities and the first proofs. Then five questions. What counts is the why.</p>
+<ol>
+  <li>Why does \(2x + 3x\) make \(5x\), while \(2x + 3x^2\) cannot be combined?</li>
+  <li>What is missing from \(a^2 + b^2\) to get to \((a + b)^2\)?</li>
+  <li>Why is \(a^2 - b^2\) equal to \((a + b)(a - b)\)?</li>
+  <li>Why is the remainder of the division of \(P(x)\) by \(x - 2\) equal to \(P(2)\)?</li>
+  <li>In synthetic division (Ruffini’s rule), why do you bring down, multiply and add?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 2.2, 4.1, 4.2, 5.4 and 5.5.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#lettere">Letters in place of numbers</a></li>
+  <li><a href="#monomi">Monomials</a></li>
+  <li><a href="#polinomi">Polynomials</a></li>
+  <li><a href="#notevoli">Special products</a></li>
+  <li><a href="#divisione">Dividing polynomials</a></li>
+  <li><a href="#scomposizione">Factoring</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="lettere">
+<h2><span class="n">1</span>Letters in place of numbers</h2>
+
+<h3><span class="n">1.1</span>A trick that always works</h3>
+<p>Think of a number. Double it, add 10, divide by 2, take away the number you thought of. The result is 5.</p>
+<p>It works with 3, with 100 and with \(-7\). To know whether it <em>always</em> works, trying is not enough: examples do not prove (Chapter 1, section 4.2). We need a calculation that does not depend on the number chosen. Call it \(n\) and do the calculation without knowing its value:</p>
+\[ \frac{2n + 10}{2} - n = n + 5 - n = 5 \]
+<p>A single line replaces infinitely many trials. That is the purpose of letters.</p>
+<p>The same letter can play three different roles, and it pays to ask each time which one it is:</p>
+<ul>
+  <li><strong>any number at all</strong>, as in \(2(n + 5) = 2n + 10\): the sentence holds for every \(n\);</li>
+  <li><strong>a number to be found</strong>, as in \(2n + 10 = 16\): it is an equation, and Chapter 4 deals with it;</li>
+  <li><strong>a number that is fixed but not specified</strong>, like \(a\) in “the square of side \(a\)”: it is also called a <em>parameter</em>.</li>
+</ul>
+
+<h3><span class="n">1.2</span>Notation and value</h3>
+<p>The multiplication sign is omitted: \(3ab\) is \(3 \cdot a \cdot b\). The number goes in front. A coefficient of 1 is not written: \(x\) is \(1x\), \(-x\) is \(-1x\).</p>
+<p>The order of operations is still that of Chapter 0. In \(3x^2\) the exponent concerns only \(x\); to raise everything you write \((3x)^2\), which equals \(9x^2\).</p>
+<p>An <strong>algebraic expression</strong> becomes a number when you give the letters a value. The number must be put <strong>in brackets</strong>, because it takes the place of the whole letter, sign included. For \(x = -3\):</p>
+\[ \begin{aligned} x^2 &= (-3)^2 = 9 \\ -x^2 &= -(-3)^2 = -9 \\ 2x^2 - 5x &= 2 \cdot (-3)^2 - 5 \cdot (-3) \\ &= 18 + 15 = 33 \end{aligned} \]
+<p>Without brackets the second line would become \(--3^2\), which means nothing, and the third would lose a sign.</p>
+
+<h3><span class="n">1.3</span>When two expressions are the same thing</h3>
+<p>\(2(x + 1)\) and \(2x + 2\) give the same result for every \(x\): they can be exchanged in any calculation. The whole chapter consists of moving from one expression to another equivalent one.</p>
+<p>How do you check?</p>
+<ul>
+  <li><strong>To refute, one value is enough.</strong> \((x + 1)^2\) and \(x^2 + 1\) are different: with \(x = 1\) they give 4 and 2.</li>
+  <li><strong>To confirm, you need a reason</strong>, that is, a chain of properties. With \(x = 0\) the same two expressions give 1 and 1, but that is a coincidence.</li>
+</ul>
+<p>Trying a number is still an excellent check on your own work, as long as you avoid 0 and 1: with these two values too many different things coincide. Better 2, 3 or 10. In section 5.6 we will see that for polynomials a <em>sufficient</em> number of trials becomes a genuine proof.</p>
+
+<h3><span class="n">1.4</span>From words to formulas</h3>
+<p>The difficulty is the order: in words, the last operation is often named first. “Twice the sum of \(a\) and \(b\)” is a doubling, and what gets doubled is a sum: \(2(a + b)\). “The sum of twice \(a\) and \(b\)” is a sum: \(2a + b\).</p>
+<p>Quantities that are linked are written with the same letter: three consecutive integers are \(n\), \(n + 1\), \(n + 2\).</p>
+<p>The number with tens digit \(d\) and units digit \(u\) is \(10d + u\). It is not \(du\), which would be a product.</p>
+</section>
+
+<section id="monomi">
+<h2><span class="n">2</span>Monomials</h2>
+
+<h3><span class="n">2.1</span>Multiplications only</h3>
+<p>A <strong>monomial</strong> is a product of numbers and letters, with the letters raised to natural exponents: \(5x^2y\), \(-\frac{2}{3}a^3\), \(x\), \(7\).</p>
+<p>In \(5x^2y\) the number 5 is the <strong>coefficient</strong>, \(x^2y\) is the <strong>literal part</strong>. The <strong>degree</strong> counts the letter factors: \(x^2y = x \cdot x \cdot y\) has degree 3. A nonzero number has degree 0, because it has no letters. The monomial 0 is not assigned a degree.</p>
+<p>These are not monomials: \(x + 1\), which is a sum, and \(\frac{1}{x}\), which divides by a letter.</p>
+<p>Degree has a geometric meaning. If \(x\) is a length, \(3x\) is a length, \(3x^2\) an area, \(3x^3\) a volume.</p>
+
+<h3><span class="n">2.2</span>Adding: only pieces of the same shape</h3>
+<p>\(2x + 3x = 5x\) is the distributive property read backwards: \(2x + 3x = (2 + 3)x\). Only common factors can be taken out, so the literal part must be the same.</p>
+<p>Two monomials with the same literal part are called <strong>like terms</strong>. The order of the letters does not matter: \(3xy\) and \(5yx\) are like terms, \(3x^2y\) and \(3xy^2\) are not.</p>
+<div class="rule-box">
+  <p class="tag">Sum</p>
+  <p>Only like terms can be added: add the coefficients, the literal part stays. It is the distributive property, \(ma + na = (m + n)a\).</p>
+</div>
+<p>The sum \(5x^2 + 2x\), instead, stays as it is. It is not a calculation left half done: it is already the result.</p>
+
+<h3><span class="n">2.3</span>Multiplying, raising to a power, dividing</h3>
+<p>In products the monomials do not have to be like terms. The factors can be reordered, and then counted:</p>
+\[ \begin{aligned} & (3x^2y) \cdot (-2xy^3) \\ &= (3 \cdot (-2)) \cdot (x^2 \cdot x) \cdot (y \cdot y^3) \\ &= -6x^3y^4 \end{aligned} \]
+<p>The degrees add up: \(3 + 4 = 7\).</p>
+<p>In a power the exponent touches every factor, coefficient included:</p>
+\[ (-2x^2y)^3 = (-2)^3 \cdot (x^2)^3 \cdot y^3 = -8x^6y^3 \]
+<p>In a division the factors below cancel with as many above:</p>
+\[ \begin{aligned} & (12x^5y^2) \div (-4x^2y) \\ &= \frac{12}{-4} \cdot \frac{x^5}{x^2} \cdot \frac{y^2}{y} = -3x^3y \end{aligned} \]
+<p>The result is a monomial only if there are enough factors of each letter on top. \(x^2 \div x^5\) is \(\frac{1}{x^3}\), an algebraic fraction: the topic of Chapter 3. And the division assumes that \(x\) and \(y\) are different from zero.</p>
+
+<h3><span class="n">2.4</span>Greatest common divisor and least common multiple</h3>
+<p>Letters behave like the prime numbers of Chapter 0. \(12x^3y\) and \(18x^2z\) factor like this:</p>
+\[ \begin{aligned} 12x^3y &= 2^2 \cdot 3 \cdot x^3 \cdot y \\ 18x^2z &= 2 \cdot 3^2 \cdot x^2 \cdot z \end{aligned} \]
+<ul>
+  <li><strong>GCD:</strong> the common factors, with the smaller exponent: \(6x^2\).</li>
+  <li><strong>LCM:</strong> all the factors, with the larger exponent: \(36x^3yz\).</li>
+</ul>
+<p>The GCD is used for taking out common factors (section 6.2), the LCM for adding algebraic fractions (Chapter 3).</p>
+</section>
+
+<section id="polinomi">
+<h2><span class="n">3</span>Polynomials</h2>
+
+<h3><span class="n">3.1</span>What a polynomial is</h3>
+<p>A <strong>polynomial</strong> is a sum of monomials, called <strong>terms</strong>. Differences are included: \(x^2 - 3x\) is \(x^2 + (-3x)\). The sign is part of the term.</p>
+<p>First of all, <strong>reduce</strong> it, that is, add the like terms. Then it pays to order it, from the highest exponent to the lowest:</p>
+\[ 4x - x^3 + 2 + 3x = -x^3 + 7x + 2 \]
+<p>This polynomial has <strong>degree</strong> 3, the highest exponent after reduction. Its <strong>leading coefficient</strong>, the one of the term of highest degree, is \(-1\). The <strong>constant term</strong>, the one without letters, is 2. The term in \(x^2\) is missing: its coefficient is 0, and in some calculations it will have to be written.</p>
+<p>An ordered polynomial resembles a number written in digits:</p>
+\[ \begin{aligned} 352 &= 3 \cdot 10^2 + 5 \cdot 10 + 2 \\ P(x) &= 3 \cdot x^2 + 5 \cdot x + 2 \end{aligned} \]
+<p>The digits are the coefficients, and in place of 10 there is \(x\). This is why column operations work here too, and in fact are simpler: there is no carrying, because no number of \(x\) becomes an \(x^2\) by itself.</p>
+<p>\(P(x)\) reads “P of x” and denotes a polynomial in the letter \(x\). \(P(2)\) is its value for \(x = 2\): here \(3 \cdot 4 + 5 \cdot 2 + 2 = 24\). The brackets do not indicate a product.</p>
+<p>Two reduced polynomials are <strong>equal</strong> when they have the same coefficients. In that case they give the same values for every \(x\). That the reverse also holds cannot be taken for granted, and it is proved in section 5.6.</p>
+<p>With several letters the degree is that of the term of highest degree: \(x^2y + xy + y^2\) has degree 3. If all the terms have the same degree the polynomial is called <strong>homogeneous</strong>: this is the case of \(a^2 + 2ab + b^2\).</p>
+
+<h3><span class="n">3.2</span>Sum and difference</h3>
+<p>Add the like terms. The only thing to watch is a minus in front of brackets, which multiplies <em>all</em> the terms by \(-1\) (Chapter 0, section 1.8):</p>
+\[ \begin{aligned} & (3x^2 - x + 4) - (x^2 - 5x + 1) \\ &= 3x^2 - x + 4 - x^2 + 5x - 1 \\ &= 2x^2 + 4x + 3 \end{aligned} \]
+<p><strong>Check</strong> with \(x = 2\): \(14 - (-5) = 19\), and \(8 + 8 + 3 = 19\).</p>
+<p>The degree can drop, if the highest terms cancel out: \((x^2 + x) - (x^2 - 1) = x + 1\).</p>
+
+<h3><span class="n">3.3</span>Product: every term by every term</h3>
+<p>A monomial times a polynomial is the distributive property: \(2x(x^2 - 3x + 5) =\) \(2x^3 - 6x^2 + 10x\).</p>
+<p>For two polynomials the figure is a rectangle cut in both directions.</p>
+<figure class="narrow">
+<svg viewBox="0 0 236 194" role="img" aria-label="Rectangle with sides x+3 and x+2 divided into four: x squared, 3x, 2x and 6."><rect class="f1" x="44" y="30" width="110" height="110"/><text class="t1" x="99" y="90" text-anchor="middle">x²</text><text x="99" y="21" text-anchor="middle">x</text><rect class="f2" x="154" y="30" width="66" height="110"/><text class="t2" x="187" y="90" text-anchor="middle">3x</text><text x="187" y="21" text-anchor="middle">3</text><text x="30" y="90" text-anchor="middle">x</text><rect class="f2" x="44" y="140" width="110" height="44"/><text class="t2" x="99" y="167" text-anchor="middle">2x</text><rect class="f4" x="154" y="140" width="66" height="44"/><text class="t4" x="187" y="167" text-anchor="middle">6</text><text x="30" y="167" text-anchor="middle">2</text></svg>
+<figcaption>\((x + 3)(x + 2)\). Two pieces on one side, two on the other: four rectangles.</figcaption>
+</figure>
+\[ \begin{aligned} (x + 3)(x + 2) &= x^2 + 3x + 2x + 6 \\ &= x^2 + 5x + 6 \end{aligned} \]
+<p>The figure holds for positive lengths. The reason that always holds is the distributive property used twice. The first time, \((x + 2)\) is treated as a single number:</p>
+\[ \begin{aligned} (x + 3)(x + 2) &= x(x + 2) + 3(x + 2) \\ &= x^2 + 2x + 3x + 6 \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Product</p>
+  <p>Every term of the first polynomial multiplies every term of the second. With \(m\) and \(n\) terms there are \(m \cdot n\) products to write, before reducing.</p>
+</div>
+<p>Counting the products helps you not to forget any. With many signs a table is convenient, and it is the same rectangle:</p>
+<div class="scroll">
+<table>
+  <tr><th>\((2x - 3)(x^2 + 4x - 1)\)</th><th>\(x^2\)</th><th>\(+4x\)</th><th>\(-1\)</th></tr>
+  <tr><th>\(2x\)</th><td>\(2x^3\)</td><td>\(+8x^2\)</td><td>\(-2x\)</td></tr>
+  <tr><th>\(-3\)</th><td>\(-3x^2\)</td><td>\(-12x\)</td><td>\(+3\)</td></tr>
+</table>
+</div>
+<p>The like terms lie on the diagonals. The result is \(2x^3 + 5x^2 - 14x + 3\).</p>
+
+<h3><span class="n">3.4</span>The degree of a product</h3>
+<p>In a product the highest term arises in only one way: from the highest of the first times the highest of the second. No other product can reach it, so nothing can cancel it.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>For nonzero polynomials, <strong>the degree of the product is the sum of the degrees</strong>.</p>
+</div>
+<p>In the same way the constant term of the product is the product of the constant terms. So the first and last terms can be checked at a glance. In the example above: \(2x \cdot x^2 = 2x^3\) and \(-3 \cdot (-1) = 3\).</p>
+<p>The rule will come back twice: to show that division has only one result (5.3) and to know when a factorization is finished (6.8).</p>
+</section>
+
+<section id="notevoli">
+<h2><span class="n">4</span>Special products</h2>
+<p>These are products that come up so often that it pays to recognize them. They add nothing to the rule “every term by every term”: if you forget one, redo the product.</p>
+
+<h3><span class="n">4.1</span>The square of a binomial</h3>
+<figure class="narrow">
+<svg viewBox="0 0 220 200" role="img" aria-label="Square of side a+b divided into a squared, two rectangles ab and b squared."><rect class="f1" x="44" y="30" width="110" height="110"/><text class="t1" x="99" y="90" text-anchor="middle">a²</text><text x="99" y="21" text-anchor="middle">a</text><rect class="f2" x="154" y="30" width="50" height="110"/><text class="t2" x="179" y="90" text-anchor="middle">ab</text><text x="179" y="21" text-anchor="middle">b</text><text x="30" y="90" text-anchor="middle">a</text><rect class="f2" x="44" y="140" width="110" height="50"/><text class="t2" x="99" y="170" text-anchor="middle">ab</text><rect class="f4" x="154" y="140" width="50" height="50"/><text class="t4" x="179" y="170" text-anchor="middle">b²</text><text x="30" y="170" text-anchor="middle">b</text></svg>
+<figcaption>A square of side \(a + b\). The two squares \(a^2\) and \(b^2\) do not fill it: two rectangles \(ab\) are left.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Square of a binomial</p>
+  \[ (a + b)^2 = a^2 + 2ab + b^2 \]
+  <p>By calculation: \((a + b)(a + b) =\) \(a^2 + ab + ba + b^2\).</p>
+</div>
+<p>The term \(2ab\) is called the <strong>double product</strong>. It is exactly what is missing in the most common mistake in algebra, \((a + b)^2 = a^2 + b^2\).</p>
+<p>For \((a - b)^2\) no other formula is needed: it is \((a + (-b))^2\). The double product becomes \(-2ab\) and the last square stays positive.</p>
+\[ (a - b)^2 = a^2 - 2ab + b^2 \]
+<figure class="narrow">
+<svg viewBox="0 0 230 226" role="img" aria-label="Square of side a. At the top left the square of side a minus b. The two strips of width b overlap in the corner of area b squared."><rect class="f1" x="40" y="34" width="112" height="112"/><text class="t1" x="96" y="95" text-anchor="middle">(a − b)²</text><rect class="f2" x="152" y="34" width="48" height="112"/><rect class="f2" x="40" y="146" width="112" height="48"/><rect class="f3" x="152" y="146" width="48" height="48"/><text class="t3" x="176" y="175" text-anchor="middle">b²</text><text x="96" y="24" text-anchor="middle">a − b</text><text x="176" y="24" text-anchor="middle">b</text><text x="210" y="119" text-anchor="start">a</text><path class="tick" d="M40 199 v6 H200 v-6"/><text x="120" y="220" text-anchor="middle">a</text><text class="small" x="176" y="94" text-anchor="middle">strip</text><text class="small" x="96" y="174" text-anchor="middle">strip</text></svg>
+<figcaption>From the square of side \(a\) remove the strip on the right, \(ab\), and the one at the bottom, \(ab\). The corner \(b^2\) is in both: it has been removed twice and has to be put back once.</figcaption>
+</figure>
+<p>It is the same “remove and put back” as in counting a union (Chapter 1, section 2.2).</p>
+<p>In place of \(a\) and \(b\) you can have anything, as long as it is taken as a whole:</p>
+\[ \begin{aligned} (3x - 2y)^2 &= (3x)^2 - 2 \cdot 3x \cdot 2y + (2y)^2 \\ &= 9x^2 - 12xy + 4y^2 \end{aligned} \]
+<p>It works with numbers too: \(98^2 =\) \((100 - 2)^2 =\) \(10{,}000 - 400 + 4 =\) \(9604\).</p>
+<p>Finally \((a - b)^2 = (b - a)^2\): opposite numbers have the same square.</p>
+
+<h3><span class="n">4.2</span>Sum times difference</h3>
+<figure>
+<svg viewBox="0 0 400 166" role="img" aria-label="On the left a square of side a without the corner b squared, cut into two rectangles. On the right the same two rectangles side by side: base a+b, height a−b."><defs><marker id="sd-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="28" y="30" width="116" height="76"/><rect class="f2" x="28" y="106" width="76" height="40"/><rect class="hole" x="104" y="106" width="40" height="40"/><text class="t3" x="124" y="131" text-anchor="middle">b²</text><text x="86" y="21" text-anchor="middle">a</text><text class="small" x="22" y="73" text-anchor="end">a−b</text><text x="18" y="131" text-anchor="middle">b</text><text class="small" x="66" y="163" text-anchor="middle">a−b</text><line class="arc" x1="152" y1="68" x2="188" y2="68" marker-end="url(#sd-1)"/><rect class="f1" x="198" y="30" width="116" height="76"/><rect class="f2" x="314" y="30" width="40" height="76"/><text x="256" y="21" text-anchor="middle">a</text><text x="334" y="21" text-anchor="middle">b</text><text x="360" y="73" text-anchor="start">a − b</text><path class="tick" d="M198 111 v6 H354 v-6"/><text x="276" y="133" text-anchor="middle">a + b</text></svg>
+<figcaption>The square \(a^2\) is missing the corner \(b^2\). The yellow strip, moved to the right, turns the shape into a rectangle: base \(a + b\), height \(a - b\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Sum times difference</p>
+  \[ (a + b)(a - b) = a^2 - b^2 \]
+  <p>By calculation: \(a^2 - ab + ba - b^2\). The two mixed products are opposites and cancel out.</p>
+</div>
+<p>To recognize it, look for one term that keeps its sign and one that changes it. In \((-x + 5)(-x - 5)\) the one that keeps it is \(-x\): the result is \((-x)^2 - 25 = x^2 - 25\).</p>
+<p>With numbers: \(47 \cdot 53 =\) \((50 - 3)(50 + 3) =\) \(2500 - 9 =\) \(2491\).</p>
+
+<h3><span class="n">4.3</span>The square of a trinomial</h3>
+<figure class="narrow">
+<svg viewBox="0 0 240 222" role="img" aria-label="Square of side a+b+c divided into nine: a², b², c² on the diagonal and ab, ac, bc twice each."><rect class="f1" x="44" y="30" width="88" height="88"/><text class="t1" x="88" y="79" text-anchor="middle">a²</text><text x="88" y="21" text-anchor="middle">a</text><rect class="f2" x="132" y="30" width="58" height="88"/><text class="t2" x="161" y="79" text-anchor="middle">ab</text><text x="161" y="21" text-anchor="middle">b</text><rect class="f2" x="190" y="30" width="36" height="88"/><text class="t2" x="208" y="79" text-anchor="middle">ac</text><text x="208" y="21" text-anchor="middle">c</text><text x="30" y="79" text-anchor="middle">a</text><rect class="f2" x="44" y="118" width="88" height="58"/><text class="t2" x="88" y="152" text-anchor="middle">ab</text><rect class="f1" x="132" y="118" width="58" height="58"/><text class="t1" x="161" y="152" text-anchor="middle">b²</text><rect class="f2" x="190" y="118" width="36" height="58"/><text class="t2" x="208" y="152" text-anchor="middle">bc</text><text x="30" y="152" text-anchor="middle">b</text><rect class="f2" x="44" y="176" width="88" height="36"/><text class="t2" x="88" y="199" text-anchor="middle">ac</text><rect class="f2" x="132" y="176" width="58" height="36"/><text class="t2" x="161" y="199" text-anchor="middle">bc</text><rect class="f1" x="190" y="176" width="36" height="36"/><text class="t1" x="208" y="199" text-anchor="middle">c²</text><text x="30" y="199" text-anchor="middle">c</text></svg>
+<figcaption>Three pieces per side, nine rectangles. The squares are on the diagonal; off the diagonal every product appears twice.</figcaption>
+</figure>
+\[ \begin{aligned} (a + b + c)^2 = {} & a^2 + b^2 + c^2 \\ & + 2ab + 2ac + 2bc \end{aligned} \]
+<p>The same grid works for four or more terms: all the squares, plus twice every pair.</p>
+
+<h3><span class="n">4.4</span>The cube of a binomial</h3>
+<p>Multiply once more by \(a + b\):</p>
+\[ \begin{aligned} (a + b)^3 &= (a + b)(a^2 + 2ab + b^2) \\ &= a^3 + 2a^2b + ab^2 \\ &\quad + a^2b + 2ab^2 + b^3 \\ &= a^3 + 3a^2b + 3ab^2 + b^3 \end{aligned} \]
+<p>The 3s have a meaning: a cube of edge \(a + b\), cut once in each direction, gives 8 pieces of four kinds.</p>
+<figure>
+<svg viewBox="0 0 390 298" role="img" aria-label="A cube of edge a+b cut into eight pieces: one a³, three a²b, three ab², one b³."><path class="f4" d="M195 42L220.98 57L195 72L169.02 57Z"/><path class="f4" d="M169.02 119L195 134L195 72L169.02 57Z"/><path class="f4" d="M220.98 119L195 134L195 72L220.98 57Z"/><path class="f2" d="M169.02 57L195 72L141.31 103L115.33 88Z"/><path class="f2" d="M115.33 150L141.31 165L141.31 103L115.33 88Z"/><path class="f2" d="M195 134L141.31 165L141.31 103L195 72Z"/><path class="f2" d="M220.98 57L274.67 88L248.69 103L195 72Z"/><path class="f2" d="M195 134L248.69 165L248.69 103L195 72Z"/><path class="f2" d="M274.67 150L248.69 165L248.69 103L274.67 88Z"/><path class="f1" d="M195 72L248.69 103L195 134L141.31 103Z"/><path class="f1" d="M141.31 165L195 196L195 134L141.31 103Z"/><path class="f1" d="M248.69 165L195 196L195 134L248.69 103Z"/><path class="f3" d="M195 12L220.98 27L195 42L169.02 27Z"/><path class="f3" d="M169.02 57L195 72L195 42L169.02 27Z"/><path class="f3" d="M220.98 57L195 72L195 42L220.98 27Z"/><path class="f4" d="M169.02 27L195 42L141.31 73L115.33 58Z"/><path class="f4" d="M115.33 88L141.31 103L141.31 73L115.33 58Z"/><path class="f4" d="M195 72L141.31 103L141.31 73L195 42Z"/><path class="f4" d="M220.98 27L274.67 58L248.69 73L195 42Z"/><path class="f4" d="M195 72L248.69 103L248.69 73L195 42Z"/><path class="f4" d="M274.67 88L248.69 103L248.69 73L274.67 58Z"/><path class="f2" d="M195 42L248.69 73L195 104L141.31 73Z"/><path class="f2" d="M141.31 103L195 134L195 104L141.31 73Z"/><path class="f2" d="M248.69 103L195 134L195 104L248.69 73Z"/><text x="299" y="64" text-anchor="start">(a + b)³</text><path class="f1" d="M52 191.12L85.29 210.34L52 229.56L18.71 210.34Z"/><path class="f1" d="M18.71 248.78L52 268L52 229.56L18.71 210.34Z"/><path class="f1" d="M85.29 248.78L52 268L52 229.56L85.29 210.34Z"/><text class="t1" x="52" y="290" text-anchor="middle">1 × a³</text><path class="f2" d="M152 210.96L185.29 230.18L152 249.4L118.71 230.18Z"/><path class="f2" d="M118.71 248.78L152 268L152 249.4L118.71 230.18Z"/><path class="f2" d="M185.29 248.78L152 268L152 249.4L185.29 230.18Z"/><text class="t2" x="152" y="290" text-anchor="middle">3 × a²b</text><path class="f4" d="M243.41 220.88L276.7 240.1L260.59 249.4L227.3 230.18Z"/><path class="f4" d="M227.3 248.78L260.59 268L260.59 249.4L227.3 230.18Z"/><path class="f4" d="M276.7 258.7L260.59 268L260.59 249.4L276.7 240.1Z"/><text class="t4" x="252" y="290" text-anchor="middle">3 × ab²</text><path class="f3" d="M342 230.8L358.11 240.1L342 249.4L325.89 240.1Z"/><path class="f3" d="M325.89 258.7L342 268L342 249.4L325.89 240.1Z"/><path class="f3" d="M358.11 258.7L342 268L342 249.4L358.11 240.1Z"/><text class="t3" x="342" y="290" text-anchor="middle">1 × b³</text></svg>
+<figcaption>At the top the whole cube, below it its pieces: one cube \(a^3\), three slabs \(a^2b\), three sticks \(ab^2\), one little cube \(b^3\).</figcaption>
+</figure>
+<p>Why three slabs? Each piece takes, from each of the three directions, either part \(a\) or part \(b\). To get \(a^2b\), the \(b\) has to be taken in only one direction, and there are three possible directions.</p>
+<p>With the difference the signs alternate, because \(-b\) raised to an odd exponent is negative:</p>
+\[ (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3 \]
+
+<h3><span class="n">4.5</span>Higher powers: Pascal’s triangle</h3>
+<p>The coefficients of \((a + b)^2\) are 1, 2, 1. Those of \((a + b)^3\) are 1, 3, 3, 1. For the fourth power, multiply again by \(a + b\). Where can \(a^2b^2\) come from? Only from two places: \(3a^2b \cdot b\) and \(3ab^2 \cdot a\). The coefficient is \(3 + 3 = 6\).</p>
+<p>The same happens for all of them: each coefficient is the sum of its two neighbors in the previous row.</p>
+<figure>
+<svg viewBox="0 0 350 200" role="img" aria-label="Pascal’s triangle down to the row 1 5 10 10 5 1: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1. Highlighted: 3 plus 3 equals 6."><text class="small" x="54" y="29" text-anchor="middle">(a + b)⁰</text><text x="215" y="29" text-anchor="middle">1</text><text class="small" x="54" y="60" text-anchor="middle">(a + b)¹</text><line class="tick" x1="209" y1="33" x2="200" y2="45"/><text x="193" y="60" text-anchor="middle">1</text><line class="tick" x1="221" y1="33" x2="230" y2="45"/><text x="237" y="60" text-anchor="middle">1</text><text class="small" x="54" y="91" text-anchor="middle">(a + b)²</text><line class="tick" x1="187" y1="64" x2="178" y2="76"/><text x="171" y="91" text-anchor="middle">1</text><line class="tick" x1="231" y1="64" x2="222" y2="76"/><line class="tick" x1="199" y1="64" x2="208" y2="76"/><text class="big" x="215" y="91" text-anchor="middle">2</text><line class="tick" x1="243" y1="64" x2="252" y2="76"/><text x="259" y="91" text-anchor="middle">1</text><text class="small" x="54" y="122" text-anchor="middle">(a + b)³</text><line class="tick" x1="165" y1="95" x2="156" y2="107"/><text x="149" y="122" text-anchor="middle">1</text><line class="tick" x1="209" y1="95" x2="200" y2="107"/><line class="tick" x1="177" y1="95" x2="186" y2="107"/><circle class="f1" cx="193" cy="117" r="11"/><text class="big" x="193" y="122" text-anchor="middle">3</text><line class="tick" x1="253" y1="95" x2="244" y2="107"/><line class="tick" x1="221" y1="95" x2="230" y2="107"/><circle class="f1" cx="237" cy="117" r="11"/><text class="big" x="237" y="122" text-anchor="middle">3</text><line class="tick" x1="265" y1="95" x2="274" y2="107"/><text x="281" y="122" text-anchor="middle">1</text><text class="small" x="54" y="153" text-anchor="middle">(a + b)⁴</text><line class="tick" x1="143" y1="126" x2="134" y2="138"/><text x="127" y="153" text-anchor="middle">1</text><line class="tick" x1="187" y1="126" x2="178" y2="138"/><line class="tick" x1="155" y1="126" x2="164" y2="138"/><text class="big" x="171" y="153" text-anchor="middle">4</text><line class="tick" x1="231" y1="126" x2="222" y2="138"/><line class="tick" x1="199" y1="126" x2="208" y2="138"/><circle class="f2" cx="215" cy="148" r="13"/><text class="big" x="215" y="153" text-anchor="middle">6</text><line class="tick" x1="275" y1="126" x2="266" y2="138"/><line class="tick" x1="243" y1="126" x2="252" y2="138"/><text class="big" x="259" y="153" text-anchor="middle">4</text><line class="tick" x1="287" y1="126" x2="296" y2="138"/><text x="303" y="153" text-anchor="middle">1</text><text class="small" x="54" y="184" text-anchor="middle">(a + b)⁵</text><line class="tick" x1="121" y1="157" x2="112" y2="169"/><text x="105" y="184" text-anchor="middle">1</text><line class="tick" x1="165" y1="157" x2="156" y2="169"/><line class="tick" x1="133" y1="157" x2="142" y2="169"/><text class="big" x="149" y="184" text-anchor="middle">5</text><line class="tick" x1="209" y1="157" x2="200" y2="169"/><line class="tick" x1="177" y1="157" x2="186" y2="169"/><text class="big" x="193" y="184" text-anchor="middle">10</text><line class="tick" x1="253" y1="157" x2="244" y2="169"/><line class="tick" x1="221" y1="157" x2="230" y2="169"/><text class="big" x="237" y="184" text-anchor="middle">10</text><line class="tick" x1="297" y1="157" x2="288" y2="169"/><line class="tick" x1="265" y1="157" x2="274" y2="169"/><text class="big" x="281" y="184" text-anchor="middle">5</text><line class="tick" x1="309" y1="157" x2="318" y2="169"/><text x="325" y="184" text-anchor="middle">1</text></svg>
+<figcaption>Each number is the sum of the two above it. At the edges there is only one neighbor, and 1 stays 1. In Italy it is known as Tartaglia’s triangle.</figcaption>
+</figure>
+<p>The letters write themselves: the exponents of \(a\) go down, those of \(b\) go up, and the sum is always \(n\).</p>
+\[ \begin{aligned} (a + b)^4 = {} & a^4 + 4a^3b + 6a^2b^2 \\ & + 4ab^3 + b^4 \end{aligned} \]
+<p>For \((a + b)^{20}\) you would need twenty rows. A direct formula exists, and it comes from counting in how many ways the \(b\)s can be chosen, as with the slabs of the cube: it is the binomial theorem, in Chapter 15.</p>
+
+<h3><span class="n">4.6</span>Completing the square</h3>
+<p>In \(x^2 + 6x\) the letter appears twice. Can it be rewritten so that it appears only once? Cut the rectangle \(6x\) into two equal strips and place them against two sides of the square.</p>
+<figure class="narrow">
+<svg viewBox="0 0 220 198" role="img" aria-label="Square of side x+3: x squared and two strips 3x are colored, the corner of area 9 is dashed."><rect class="f1" x="44" y="30" width="110" height="110"/><text class="t1" x="99" y="90" text-anchor="middle">x²</text><text x="99" y="21" text-anchor="middle">x</text><rect class="f2" x="154" y="30" width="48" height="110"/><text class="t2" x="178" y="90" text-anchor="middle">3x</text><text x="178" y="21" text-anchor="middle">3</text><text x="30" y="90" text-anchor="middle">x</text><rect class="f2" x="44" y="140" width="110" height="48"/><text class="t2" x="99" y="169" text-anchor="middle">3x</text><rect class="hole" x="154" y="140" width="48" height="48"/><text class="t3" x="178" y="169" text-anchor="middle">9</text><text x="30" y="169" text-anchor="middle">3</text></svg>
+<figcaption>\(x^2 + 6x\) fills everything except the dashed corner, a square of side 3.</figcaption>
+</figure>
+<p>The large square is \((x + 3)^2\), and the colored part is the large square without the corner:</p>
+\[ x^2 + 6x = (x + 3)^2 - 9 \]
+<p>The 3 is half of 6, the 9 is the square of that half. In general:</p>
+<div class="rule-box">
+  <p class="tag">Completing the square</p>
+  \[ x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2 \]
+  <p>It is \((x + k)^2 = x^2 + 2kx + k^2\) read backwards, with \(2k = b\).</p>
+</div>
+<p>If there is a constant term, it stays at the end: \(x^2 - 4x + 7 =\) \((x - 2)^2 - 4 + 7 =\) \((x - 2)^2 + 3\).</p>
+<p>In this form you can read something new. A square is never negative, so \((x - 2)^2 + 3\) is at least 3, and it is exactly 3 when \(x = 2\). The original form did not show this.</p>
+<p>The quadratic formula, with its root and its \(\pm\), is this calculation done once and for all with letters. It arrives in Chapter 6.</p>
+
+<h3><span class="n">4.7</span>Difference and sum of cubes</h3>
+<p>\(a^2 - b^2\) contains the factor \(a - b\). The same happens for \(a^3 - b^3\):</p>
+<figure>
+<svg viewBox="0 0 388 120" role="img" aria-label="Two rows of products in columns: a³ + a²b + ab² and below it −a²b − ab² − b³. In the middle they cancel, leaving a³ − b³."><text class="t1" x="20" y="32" text-anchor="start">a · (…)</text><text class="t2" x="20" y="68" text-anchor="start">−b · (…)</text><line class="axis" x1="16" y1="84" x2="372" y2="84"/><text x="20" y="108" text-anchor="start">sum</text><rect class="f3" x="178" y="15" width="56" height="24"/><rect class="f3" x="178" y="51" width="56" height="24"/><rect class="f3" x="242" y="15" width="56" height="24"/><rect class="f3" x="242" y="51" width="56" height="24"/><text x="142" y="32" text-anchor="middle">a³</text><text x="206" y="32" text-anchor="middle">+ a²b</text><text x="270" y="32" text-anchor="middle">+ ab²</text><text x="206" y="68" text-anchor="middle">− a²b</text><text x="270" y="68" text-anchor="middle">− ab²</text><text x="334" y="68" text-anchor="middle">− b³</text><text class="big" x="142" y="108" text-anchor="middle">a³</text><text class="big" x="334" y="108" text-anchor="middle">− b³</text></svg>
+<figcaption>\((a - b)(a^2 + ab + b^2)\). The row multiplied by \(-b\) is the one above shifted by one place and with the sign changed: in the middle, in red, everything cancels.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Difference and sum of cubes</p>
+  \[ \begin{aligned} a^3 - b^3 &= (a - b)(a^2 + ab + b^2) \\ a^3 + b^3 &= (a + b)(a^2 - ab + b^2) \end{aligned} \]
+  <p>The second is the first with \(-b\) in place of \(b\).</p>
+</div>
+<p>The trinomial \(a^2 + ab + b^2\) is not the square of \(a + b\): the mixed product is single, not double.</p>
+<p>The same chain cancellation works with any exponent:</p>
+\[ \begin{aligned} a^n - b^n = (a - b)(& a^{n-1} + a^{n-2}b + \ldots \\ & + ab^{n-2} + b^{n-1}) \end{aligned} \]
+<p>With \(b = 1\) we get a quick way to add up powers: \(x^n - 1 =\) \((x - 1)(x^{n-1} + \ldots + x + 1)\). For \(x = 2\) it says that \(1 + 2 + 4 + \ldots + 2^{n-1} = 2^n - 1\).</p>
+</section>
+
+<section id="divisione">
+<h2><span class="n">5</span>Dividing polynomials</h2>
+
+<h3><span class="n">5.1</span>Dividing by a monomial</h3>
+<p>Dividing is multiplying by the reciprocal, so the distributive property holds: divide each term.</p>
+\[ (6x^3 - 9x^2 + 3x) \div 3x = 2x^2 - 3x + 1 \]
+<p>The last term is 1, not 0: \(3x \div 3x = 1\). <strong>Check:</strong> \(3x(2x^2 - 3x + 1)\) gives back the original polynomial.</p>
+<p>The reverse does not hold. A monomial divided by a sum cannot be split: \(\frac{12}{2 + 4} = 2\), while \(\frac{12}{2} + \frac{12}{4} = 9\).</p>
+
+<h3><span class="n">5.2</span>Division with remainder</h3>
+<p>With integers, \(47 = 7 \cdot 6 + 5\): you remove groups of 7 until what is left is smaller than 7. With polynomials the idea is identical, but “smaller” means <strong>of lower degree</strong>.</p>
+<div class="rule-box">
+  <p class="tag">Division with remainder</p>
+  \[ A(x) = B(x) \cdot Q(x) + R(x) \]
+  <p>\(Q\) is the quotient. The remainder \(R\) is zero or has lower degree than \(B\).</p>
+</div>
+<p>Let us divide \(2x^3 - 3x^2 + 4x + 5\) by \(x^2 - x + 2\). Each step has a single purpose: <strong>eliminate the term of highest degree</strong>.</p>
+<ol>
+  <li>To get \(2x^3\) from \(x^2\), multiply by \(2x\). Subtract \(2x \cdot (x^2 - x + 2) =\) \(2x^3 - 2x^2 + 4x\). That leaves \(-x^2 + 5\).</li>
+  <li>To get \(-x^2\) from \(x^2\), multiply by \(-1\). Subtract \(-1 \cdot (x^2 - x + 2) = -x^2 + x - 2\). That leaves \(-x + 7\).</li>
+  <li>\(-x + 7\) has degree 1, the divisor has degree 2. We cannot go on.</li>
+</ol>
+<p>In columns it is written like this:</p>
+<figure>
+<svg viewBox="0 0 370 146" role="img" aria-label="Column division of 2x³−3x²+4x+5 by x²−x+2: quotient 2x−1, remainder −x+7."><text x="46" y="28" text-anchor="middle">2x³</text><text x="96" y="28" text-anchor="middle">−3x²</text><text x="146" y="28" text-anchor="middle">+4x</text><text x="196" y="28" text-anchor="middle">+5</text><text class="t2" x="46" y="53" text-anchor="middle">−2x³</text><text class="t2" x="96" y="53" text-anchor="middle">+2x²</text><text class="t2" x="146" y="53" text-anchor="middle">−4x</text><line class="tick" x1="22" y1="61" x2="216" y2="61"/><text x="96" y="80" text-anchor="middle">−x²</text><text x="146" y="80" text-anchor="middle">+0x</text><text x="196" y="80" text-anchor="middle">+5</text><text class="t2" x="96" y="105" text-anchor="middle">x²</text><text class="t2" x="146" y="105" text-anchor="middle">−x</text><text class="t2" x="196" y="105" text-anchor="middle">+2</text><line class="tick" x1="72" y1="113" x2="216" y2="113"/><text class="t3" x="146" y="132" text-anchor="middle">−x</text><text class="t3" x="196" y="132" text-anchor="middle">+7</text><line class="axis" x1="230" y1="12" x2="230" y2="72"/><line class="axis" x1="230" y1="40" x2="362" y2="40"/><text class="t1" x="254" y="28" text-anchor="middle">x²</text><text class="t1" x="296" y="28" text-anchor="middle">−x</text><text class="t1" x="338" y="28" text-anchor="middle">+2</text><text class="t4" x="254" y="60" text-anchor="middle">2x</text><text class="t4" x="296" y="60" text-anchor="middle">−1</text><text class="small" x="296" y="84" text-anchor="middle">quotient</text><text class="small" x="230" y="132" text-anchor="start">remainder</text></svg>
+<figcaption>On the right the divisor and, below it, the quotient. The yellow rows are the products with their signs already changed, so you only have to add.</figcaption>
+</figure>
+<p>The quotient is \(2x - 1\), the remainder \(-x + 7\). <strong>Check:</strong></p>
+\[ \begin{aligned} & (x^2 - x + 2)(2x - 1) - x + 7 \\ &= 2x^3 - 3x^2 + 5x - 2 - x + 7 \\ &= 2x^3 - 3x^2 + 4x + 5 \end{aligned} \]
+<p>Two warnings. The dividend must be ordered, and missing terms must be written with coefficient 0, otherwise the columns do not match. And the procedure always ends, because the degree drops at every step.</p>
+
+<h3><span class="n">5.3</span>There is only one result</h3>
+<p>Can two people doing the same division find different quotients, both right? No. Suppose we have two results:</p>
+\[ BQ_1 + R_1 = BQ_2 + R_2 \]
+<p>Moving the terms: \(B(Q_1 - Q_2) = R_2 - R_1\). If \(Q_1\) and \(Q_2\) were different, the left side would be a polynomial of degree at least that of \(B\), because degrees add up in a product (3.4). But on the right the degree is lower than that of \(B\). Contradiction. So \(Q_1 = Q_2\), and consequently \(R_1 = R_2\).</p>
+<p>In practice: <strong>if you find, in any way at all, \(Q\) and \(R\) that satisfy the equality, with \(R\) of low enough degree, they are the right ones.</strong> We will use this shortly.</p>
+
+<h3><span class="n">5.4</span>The remainder theorem</h3>
+<p>The most important case is the first-degree divisor \(x - a\). The remainder must have degree 0 (or be zero): it is a number \(R\).</p>
+\[ P(x) = (x - a) \cdot Q(x) + R \]
+<p>The equality holds for every \(x\). So we can choose the value that makes the quotient disappear, that is \(x = a\):</p>
+\[ P(a) = 0 \cdot Q(a) + R = R \]
+<div class="rule-box">
+  <p class="tag">Remainder theorem</p>
+  <p>The remainder of the division of \(P(x)\) by \(x - a\) is \(P(a)\).</p>
+</div>
+<p>To find the remainder of \(x^3 - 2x + 5\) divided by \(x - 2\) there is no need to divide: \(8 - 4 + 5 = 9\). If the divisor is \(x + 2\), write \(x - (-2)\): the value to substitute is \(-2\), and the remainder is \(-8 + 4 + 5 = 1\).</p>
+<p>A number \(a\) for which \(P(a) = 0\) is called a <strong>root</strong> (or zero) of \(P\). The word is the same as in “square root”, but the meaning is different. For roots the theorem becomes:</p>
+<div class="rule-box">
+  <p class="tag">Factor theorem (Ruffini’s theorem)</p>
+  <p>\(a\) is a root of \(P(x)\) <strong>if and only if</strong> \(P(x)\) is divisible by \(x - a\).</p>
+</div>
+<p>The two directions: if \(P(a) = 0\) the remainder is zero, so \(P(x) = (x - a)Q(x)\). Conversely, if \(P(x) = (x - a)Q(x)\), substituting \(a\) gives zero.</p>
+<p>It is the bridge between two worlds. On one side “for which numbers is it zero?”, on the other “how does it factor?”. They are the same question.</p>
+
+<h3><span class="n">5.5</span>Synthetic division (Ruffini’s rule), and why it works</h3>
+<p>To divide by \(x - a\) there is a shortcut that uses only the coefficients. Let us build it for a polynomial of degree 3, \(c_3x^3 + c_2x^2 + c_1x + c_0\). The quotient has degree 2: call it \(px^2 + qx + r\), with remainder \(s\). Multiply:</p>
+\[ \begin{aligned} & (x - a)(px^2 + qx + r) + s \\ &= px^3 + (q - ap)x^2 \\ &\quad + (r - aq)x + (s - ar) \end{aligned} \]
+<p>To get the original polynomial, just make the coefficients match, one at a time:</p>
+\[ \begin{aligned} p &= c_3 \\ q &= c_2 + a \cdot p \\ r &= c_1 + a \cdot q \\ s &= c_0 + a \cdot r \end{aligned} \]
+<p>By section 5.3 these really are the quotient and the remainder. Every line says the same thing: <strong>take the number just found, multiply it by \(a\), add it to the next coefficient</strong>. The synthetic division scheme is only a convenient way of laying out these calculations.</p>
+<p>Example: \((2x^3 - 7x^2 + 5) \div (x - 3)\). The term in \(x\) is missing, so its coefficient is 0.</p>
+<figure>
+<svg viewBox="0 0 346 152" role="img" aria-label="Synthetic division scheme. Coefficients 2, −7, 0, 5; number 3. Bottom row: 2, −1, −3, remainder −4."><defs><marker id="ruf-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><text class="big" x="96" y="30" text-anchor="middle">2</text><text class="big" x="156" y="30" text-anchor="middle">−7</text><text class="big" x="216" y="30" text-anchor="middle">0</text><text class="big" x="292" y="30" text-anchor="middle">5</text><text class="t2" x="36" y="74" text-anchor="middle">3</text><line class="axis" x1="60" y1="12" x2="60" y2="122"/><line class="axis" x1="254" y1="12" x2="254" y2="122"/><line class="axis" x1="20" y1="90" x2="326" y2="90"/><text class="t2" x="156" y="74" text-anchor="middle">6</text><line class="arc" x1="109" y1="102" x2="141" y2="78" marker-end="url(#ruf-1)"/><text class="small" x="118" y="86" text-anchor="middle">·3</text><text class="t2" x="216" y="74" text-anchor="middle">−3</text><line class="arc" x1="169" y1="102" x2="201" y2="78" marker-end="url(#ruf-1)"/><text class="small" x="178" y="86" text-anchor="middle">·3</text><text class="t2" x="292" y="74" text-anchor="middle">−9</text><line class="arc" x1="229" y1="102" x2="277" y2="78" marker-end="url(#ruf-1)"/><text class="small" x="246" y="84" text-anchor="middle">·3</text><text class="t1" x="96" y="114" text-anchor="middle">2</text><text class="t1" x="156" y="114" text-anchor="middle">−1</text><text class="t1" x="216" y="114" text-anchor="middle">−3</text><text class="t3" x="292" y="114" text-anchor="middle">−4</text><text class="small" x="156" y="142" text-anchor="middle">quotient</text><text class="small" x="292" y="142" text-anchor="middle">remainder</text></svg>
+<figcaption>The 2 comes down. Then, at each arrow, multiply by 3 and add in the column. The last number is the remainder.</figcaption>
+</figure>
+<p>The coefficients of the quotient start one degree lower: \(2x^2 - x - 3\), with remainder \(-4\). <strong>Check</strong> with the remainder theorem: \(P(3) = 54 - 63 + 5 = -4\).</p>
+<p>The rule holds only for divisors of the form \(x - a\). For \(2x - 1\), divide by \(x - \frac{1}{2}\) and then divide the quotient by 2, because \(2x - 1 = 2\left(x - \frac{1}{2}\right)\). The remainder does not change:</p>
+\[ \begin{aligned} P(x) &= \left(x - \tfrac{1}{2}\right) \cdot Q(x) + R \\ &= (2x - 1) \cdot \frac{Q(x)}{2} + R \end{aligned} \]
+
+<h3><span class="n">5.6</span>How many roots a polynomial can have</h3>
+<p>Let \(P\) have degree \(n\), with a root \(a_1\). Then \(P(x) = (x - a_1)Q(x)\), and \(Q\) has degree \(n - 1\).</p>
+<p>If there is another root \(a_2\), different from the first, substituting it gives \(0 = (a_2 - a_1) \cdot Q(a_2)\). The first factor is not zero, so the second is: \(a_2\) is a root of \(Q\). So every new root removes a first-degree factor, and the degree drops by 1. After \(n\) roots what is left is a nonzero number, which is never zero.</p>
+<div class="rule-box">
+  <p class="tag">Theorem</p>
+  <p>A polynomial of degree \(n\) has <strong>at most</strong> \(n\) different roots.</p>
+</div>
+<p>At most, not exactly: \(x^2 + 1\) is always at least 1, so among the real numbers it has no roots.</p>
+<p>This gives the answer to the question left open in sections 1.3 and 3.1. Take two polynomials \(P\) and \(Q\), of degree at most \(n\), that give the same value at \(n + 1\) different numbers. The difference \(P - Q\) is zero at \(n + 1\) points. If it were not the zero polynomial it would have more roots than its degree allows. So \(P - Q = 0\), and the coefficients coincide.</p>
+<div class="rule-box">
+  <p class="tag">Identity principle for polynomials</p>
+  <p>Two polynomials of degree at most \(n\) that coincide for \(n + 1\) values of \(x\) have the same coefficients, and coincide for all other values.</p>
+</div>
+<p>For polynomials, then, a finite number of trials can become a proof. This does not contradict Chapter 1: it is the theorem that guarantees the “for every”, not the examples. In Part IV the same idea will be used to build curves that pass through given points.</p>
+</section>
+
+<section id="scomposizione">
+<h2><span class="n">6</span>Factoring</h2>
+
+<h3><span class="n">6.1</span>Why factor</h3>
+<p>Factoring a polynomial means writing it as a <strong>product</strong> of polynomials of lower degree. It is the calculation of part 3 done backwards: you start from the pieces and look for a rectangle.</p>
+<figure>
+<svg viewBox="0 0 350 132" role="img" aria-label="A square x², five rectangles x and six little squares are reassembled into a rectangle with sides x+3 and x+2."><defs><marker id="ri-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="8" y="34" width="54" height="54"/><text class="t1" x="35" y="66" text-anchor="middle">x²</text><rect class="f2" x="70" y="34" width="17" height="54"/><rect class="f2" x="91" y="34" width="17" height="54"/><rect class="f2" x="112" y="34" width="17" height="54"/><rect class="f2" x="133" y="34" width="17" height="54"/><rect class="f2" x="154" y="34" width="17" height="54"/><rect class="f4" x="8" y="98" width="17" height="17"/><rect class="f4" x="30" y="98" width="17" height="17"/><rect class="f4" x="52" y="98" width="17" height="17"/><rect class="f4" x="74" y="98" width="17" height="17"/><rect class="f4" x="96" y="98" width="17" height="17"/><rect class="f4" x="118" y="98" width="17" height="17"/><line class="arc" x1="179" y1="66" x2="209" y2="66" marker-end="url(#ri-1)"/><rect class="f1" x="237" y="26" width="54" height="54"/><text class="t1" x="264" y="58" text-anchor="middle">x²</text><rect class="f2" x="291" y="26" width="17" height="54"/><rect class="f2" x="308" y="26" width="17" height="54"/><rect class="f2" x="325" y="26" width="17" height="54"/><rect class="f2" x="237" y="80" width="54" height="17"/><rect class="f2" x="237" y="97" width="54" height="17"/><rect class="f4" x="291" y="80" width="17" height="17"/><rect class="f4" x="291" y="97" width="17" height="17"/><rect class="f4" x="308" y="80" width="17" height="17"/><rect class="f4" x="308" y="97" width="17" height="17"/><rect class="f4" x="325" y="80" width="17" height="17"/><rect class="f4" x="325" y="97" width="17" height="17"/><text x="264" y="18" text-anchor="middle">x</text><text x="316.5" y="18" text-anchor="middle">3</text><text x="227" y="58" text-anchor="middle">x</text><text x="227" y="102" text-anchor="middle">2</text></svg>
+<figcaption>The pieces of \(x^2 + 5x + 6\), loose and reassembled: one square of side \(x\), five rectangles with sides 1 and \(x\), six little squares of side 1. The sides of the rectangle are the factors: \((x + 3)(x + 2)\).</figcaption>
+</figure>
+<p>The advantage depends on a property of numbers, the <strong>zero-product property</strong>:</p>
+\[ a \cdot b = 0 \ \Leftrightarrow\ a = 0 \ \lor\ b = 0 \]
+<p>If \(a\) is not zero, you can divide by \(a\) and you find \(b = 0\). The other direction is immediate. It works with 0, not with other numbers: \(a \cdot b = 6\) tells you nothing about \(a\) and \(b\) taken one at a time. This is why in equations we will move everything to one side, until we have zero.</p>
+<p>Multiplying is a procedure, factoring is a search: you have to try. The methods that follow say where to look. In return, checking is always easy: just redo the product.</p>
+
+<h3><span class="n">6.2</span>Taking out a common factor</h3>
+<p>It is the distributive property from right to left. Take out the GCD of the terms (2.4):</p>
+\[ \begin{aligned} & 6x^3y - 9x^2y^2 + 3x^2y \\ &= 3x^2y(2x - 3y + 1) \end{aligned} \]
+<p>Inside the brackets goes the quotient of each term by the factor taken out. A term taken out in full leaves 1, it does not disappear. There are always as many terms inside as there were outside.</p>
+<p>It is the first method to try, always: it makes everything that follows simpler.</p>
+
+<h3><span class="n">6.3</span>Factoring by grouping</h3>
+<p>In \(x^3 - 2x^2 + 3x - 6\) there is no factor common to all the terms. There is one in each half:</p>
+\[ \begin{aligned} & x^3 - 2x^2 + 3x - 6 \\ &= x^2(x - 2) + 3(x - 2) \\ &= (x - 2)(x^2 + 3) \end{aligned} \]
+<p>The second line is not yet a factorization, because the last operation is a sum. It becomes one because the two brackets are <strong>equal</strong>: you take out \((x - 2)\) as if it were a single letter.</p>
+<p>If the brackets come out opposite, take out a minus sign: \(x(x - 2) + 3(2 - x) =\) \(x(x - 2) - 3(x - 2)\). If they come out different, try another grouping or another method.</p>
+
+<h3><span class="n">6.4</span>Recognizing special products</h3>
+<ul>
+  <li><strong>Two terms, difference of squares:</strong> \(4x^2 - 25 = (2x + 5)(2x - 5)\).</li>
+  <li><strong>Two terms, cubes:</strong> \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</li>
+  <li><strong>Three terms, two of them squares:</strong> \(9x^2 + 12x + 4\). The bases are \(3x\) and \(2\). The double product is \(2 \cdot 3x \cdot 2 = 12x\): it matches, so it is \((3x + 2)^2\).</li>
+  <li><strong>Four terms, two of them cubes:</strong> check the two terms with the 3, and it may be the cube of a binomial.</li>
+</ul>
+<p>The check on the mixed term cannot be skipped. \(9x^2 + 10x + 4\) has the same squares, but it is not a square.</p>
+<p>Here too \(a\) and \(b\) can be whole expressions:</p>
+\[ \begin{aligned} (x + 1)^2 - 9 &= (x + 1 + 3)(x + 1 - 3) \\ &= (x + 4)(x - 2) \end{aligned} \]
+
+<h3><span class="n">6.5</span>Quadratic trinomials: sum and product</h3>
+<p>Multiplying \((x + m)(x + n)\) gives \(x^2 + (m + n)x + mn\). Conversely, to factor \(x^2 + sx + p\), look for <strong>two numbers with sum \(s\) and product \(p\)</strong>.</p>
+<p>It pays to start from the product, because there are few possibilities. For \(x^2 + 2x - 15\):</p>
+<ul>
+  <li>the product is negative, so the two numbers have opposite signs;</li>
+  <li>the pairs for 15 are 1 and 15, 3 and 5;</li>
+  <li>the sum 2 is obtained with \(5\) and \(-3\).</li>
+</ul>
+\[ x^2 + 2x - 15 = (x + 5)(x - 3) \]
+<p>If the product is positive the signs are equal, and the sum decides which: \(x^2 - 5x + 6 = (x - 2)(x - 3)\).</p>
+<p><strong>With a coefficient in front of \(x^2\).</strong> For \(ax^2 + bx + c\), look for two numbers with sum \(b\) and product \(a \cdot c\), and use them to split the middle term. In \(2x^2 + 7x + 3\) we need sum 7 and product 6: they are 6 and 1.</p>
+\[ \begin{aligned} 2x^2 + 7x + 3 &= 2x^2 + 6x + x + 3 \\ &= 2x(x + 3) + 1(x + 3) \\ &= (x + 3)(2x + 1) \end{aligned} \]
+<p>Why exactly \(a \cdot c\)? If the factorization is \((mx + n)(px + q)\), the product gives</p>
+\[ mp\,x^2 + (mq + np)x + nq \]
+<p>The two pieces of the middle term are \(mq\) and \(np\). Their product is \(mq \cdot np = mp \cdot nq\), that is \(a \cdot c\).</p>
+<p>If \(a\), \(b\), \(c\) are integers and the two integers do not exist, the trinomial does not factor with rational coefficients. Here we use this without proving it: the reason is in Chapter 6, together with a criterion that needs no trial and error.</p>
+
+<h3><span class="n">6.6</span>Looking for roots</h3>
+<p>By the factor theorem every root gives a factor. But trying all numbers is impossible. Fortunately there are few candidates.</p>
+<p>Take \(P(x) = x^3 - 4x^2 + x + 6\) and suppose that \(r\) is an integer root. Then \(r^3 - 4r^2 + r + 6 = 0\), that is</p>
+\[ r \cdot (r^2 - 4r + 1) = -6 \]
+<p>The bracket is an integer, so \(r\) is a divisor of 6. The argument holds whenever the coefficients are integers:</p>
+<div class="rule-box">
+  <p class="tag">Integer roots</p>
+  <p>If the coefficients are integers, every integer root divides the constant term.</p>
+</div>
+<p>The candidates are \(\pm 1, \pm 2, \pm 3, \pm 6\). \(P(1) = 4\), no. \(P(-1) = -1 - 4 - 1 + 6 = 0\), yes. Divide by \(x + 1\) with synthetic division and you get \(x^2 - 5x + 6\). So</p>
+\[ \begin{aligned} P(x) &= (x + 1)(x^2 - 5x + 6) \\ &= (x + 1)(x - 2)(x - 3) \end{aligned} \]
+<p>If the constant term is zero, first take out \(x\).</p>
+<p><strong>Fractional roots.</strong> If the leading coefficient is not 1 there may be a root \(\frac{m}{n}\), in lowest terms. In that case \(m\) divides the constant term and \(n\) divides the leading coefficient. For degree 3 the reason is this. Substituting into \(c_3x^3 + c_2x^2 + c_1x + c_0\) and multiplying by \(n^3\):</p>
+\[ c_3m^3 + c_2m^2n + c_1mn^2 + c_0n^3 = 0 \]
+<p>The first three terms contain \(m\), so \(m\) also divides \(c_0n^3\). But \(m\) and \(n\) have no prime factors in common, so \(m\) divides \(c_0\). In the same way the last three terms contain \(n\), and \(n\) divides \(c_3\).</p>
+<p>For \(2x^3 + x^2 + x - 1\) the candidates are \(\pm 1\) and \(\pm\frac{1}{2}\). The one that works is \(\frac{1}{2}\): \(\frac{1}{4} + \frac{1}{4} + \frac{1}{2} - 1 = 0\). With synthetic division the quotient is \(2x^2 + 2x + 2\), and the 2 can be moved onto the other factor:</p>
+\[ \begin{aligned} & \left(x - \tfrac{1}{2}\right)(2x^2 + 2x + 2) \\ &= (2x - 1)(x^2 + x + 1) \end{aligned} \]
+
+<h3><span class="n">6.7</span>Two moves that extend the methods</h3>
+<p><strong>Give a piece a name.</strong> \(x^4 - 5x^2 + 4\) contains only \(x^2\) and its square. With \(t = x^2\) it becomes \(t^2 - 5t + 4 = (t - 1)(t - 4)\). Going back to \(x\):</p>
+\[ \begin{aligned} & (x^2 - 1)(x^2 - 4) \\ &= (x + 1)(x - 1)(x + 2)(x - 2) \end{aligned} \]
+<p><strong>Add and subtract.</strong> \(x^4 + x^2 + 1\) would be the square of \(x^2 + 1\) if the middle term were \(2x^2\). Add an \(x^2\) and take it away:</p>
+\[ \begin{aligned} x^4 + x^2 + 1 &= (x^4 + 2x^2 + 1) - x^2 \\ &= (x^2 + 1)^2 - x^2 \\ &= (x^2 + 1 + x)(x^2 + 1 - x) \end{aligned} \]
+<p>It is the same idea as completing the square: add the missing piece and keep track of it.</p>
+
+<h3><span class="n">6.8</span>In what order to try, and when to stop</h3>
+<ol>
+  <li><strong>Common factor</strong>, always first.</li>
+  <li><strong>Count the terms.</strong> Two: difference of squares, cubes. Three: square, sum and product. Four: grouping, cube.</li>
+  <li><strong>Integer or fractional roots</strong>, then synthetic division.</li>
+  <li><strong>Look at each factor again.</strong> \(x^4 - 16 = (x^2 + 4)(x^2 - 4)\) is not finished: \(x^2 - 4\) factors further.</li>
+</ol>
+<p>A polynomial that cannot be factored into factors of lower degree is called <strong>irreducible</strong>. It is the analogue of a prime number. How do you know you have arrived?</p>
+<ul>
+  <li><strong>Degree 1:</strong> always irreducible. The degrees of the factors add up, and 1 is not the sum of two positive degrees.</li>
+  <li><strong>Degree 2:</strong> the only possible factorization is into two factors of degree 1, and a factor of degree 1 always has a root. So without roots it does not factor.</li>
+</ul>
+<p>\(x^2 + 9\) is always at least 9: it has no roots, so it is irreducible over the reals. The sum of two squares is not \((x + 3)^2\) and has no formula. \(x^2 + x + 1\) is irreducible too, and completing the square shows it:</p>
+\[ x^2 + x + 1 = \left(x + \frac{1}{2}\right)^2 + \frac{3}{4} \]
+<p>It is always at least \(\frac{3}{4}\).</p>
+<p>Be careful with degree 4: \(x^4 + x^2 + 1\) has no roots, and yet it factors into two factors of degree 2. The root criterion holds for degrees 2 and 3. In degree 3 one of the factors must have degree 1.</p>
+<div class="note">
+  <p class="tag">What is left open</p>
+  <p>“Irreducible” depends on which numbers are allowed. \(x^2 - 2\) does not factor with rational coefficients, but over the reals it becomes \((x + \sqrt{2})(x - \sqrt{2})\): this is discussed in Chapter 5. With complex numbers \(x^2 + 1\) factors too.</p>
+  <p>We will also use the fact that factorization into irreducibles is unique, apart from order and numerical factors, as for the integers. The proof is in the Algebra 1 module of Part III.</p>
+</div>
+
+<h3><span class="n">6.9</span>GCD and LCM of polynomials</h3>
+<p>After factoring, proceed as with numbers. The irreducible factors play the part of prime numbers.</p>
+\[ \begin{aligned} x^2 - 4 &= (x + 2)(x - 2) \\ x^2 + 4x + 4 &= (x + 2)^2 \end{aligned} \]
+<p>The GCD is \(x + 2\), the LCM is \((x + 2)^2(x - 2)\). It is best to leave them factored. They will be the common denominator of Chapter 3.</p>
+<p>If factoring is hard, Euclid’s algorithm works too (Chapter 0, section 1.12): the reason is identical, with division of polynomials in place of division of integers.</p>
+</section>
+
+<section id="errori">
+<h2><span class="n">7</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Squaring piece by piece</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\((x + 3)^2 = x^2 + 9\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\((x + 3)^2 = x^2 + 6x + 9\)</p>
+    <p class="why">How to notice: with \(x = 1\) the left side is 16, the right side 10. The two rectangles are missing from the square.</p>
+  </div>
+  <div class="err">
+    <h3>Combining unlike terms</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(2x + 3x^2 = 5x^3\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(3x^2 + 2x\) is already the result.</p>
+    <p class="why">How to notice: with \(x = 2\) we have \(4 + 12 = 16\), while \(5 \cdot 8 = 40\).</p>
+  </div>
+  <div class="err">
+    <h3>Changing only the first sign</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(5x - (x^2 - 3x) = 5x - x^2 - 3x\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(5x - (x^2 - 3x) = 5x - x^2 + 3x\)</p>
+    <p class="why">How to notice: there are two terms in the brackets, and two signs must change.</p>
+  </div>
+  <div class="err">
+    <h3>Substituting a negative number without brackets</h3>
+    <p class="verdict no">Wrong</p>
+    <p>For \(x = -3\): \(x^2 - x = -9 - 3 = -12\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\((-3)^2 - (-3) = 9 + 3 = 12\)</p>
+    <p class="why">How to notice: a square cannot give a negative number.</p>
+  </div>
+  <div class="err">
+    <h3>Losing the 1 when taking out a factor</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(5x^2 + 5x + 5 = 5(x^2 + x)\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(5x^2 + 5x + 5 = 5(x^2 + x + 1)\)</p>
+    <p class="why">How to notice: three terms outside, three terms inside. Or redo the product.</p>
+  </div>
+  <div class="err">
+    <h3>Stopping at a sum</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x^2 - 5x + 6 = x(x - 5) + 6\), so it is factored.</p>
+    <p class="verdict yes">Right</p>
+    <p>\(x^2 - 5x + 6 = (x - 2)(x - 3)\)</p>
+    <p class="why">How to notice: the last operation must be a multiplication. In the first case it is a sum, and you cannot read the roots from it.</p>
+  </div>
+  <div class="err">
+    <h3>Getting the sign wrong or forgetting the zero in synthetic division</h3>
+    <p class="verdict no">Wrong</p>
+    <p>For \((x^3 - 7x + 6) \div (x + 3)\) you use \(1, -7, 6\) and the number \(3\).</p>
+    <p class="verdict yes">Right</p>
+    <p>You use \(1, 0, -7, 6\) and the number \(-3\), because \(x + 3 = x - (-3)\).</p>
+    <p class="why">How to notice: the last number must be \(P(-3)\), that is \(-27 + 21 + 6 = 0\). And a polynomial of degree 3 has 4 coefficients.</p>
+  </div>
+  <div class="err">
+    <h3>Cancelling a term</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{x^2 + 6x}{x^2} = 6x\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\dfrac{x^2 + 6x}{x^2} =\) \(\dfrac{x(x + 6)}{x \cdot x} =\) \(\dfrac{x + 6}{x}\), with \(x \neq 0\)</p>
+    <p class="why">Only factors can be cancelled. This is why you factor first: it is the topic of Chapter 3.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Exercises</h2>
+<p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A good check, almost always: substitute \(x = 2\) at the beginning and at the end.</p>
+<h3>Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Calculate \(-x^2 + 3x - y\) for \(x = -2\) and \(y = -5\).</p>
+  <details><summary>Solution</summary><div>
+    <p>\(-(-2)^2 + 3 \cdot (-2) - (-5) =\) \(-4 - 6 + 5 =\) \(-5\).</p>
+    <p>The power comes before the minus: \(-(-2)^2 = -4\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Write as a formula:<br>a) the sum of the squares of two numbers<br>b) the square of their sum<br>c) three consecutive odd numbers<br>d) the number obtained by swapping the digits of \(10d + u\)<br>e) the price \(p\) discounted by 15%, plus €5 for shipping</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(a^2 + b^2\)</p>
+    <p>b) \((a + b)^2\)</p>
+    <p>c) \(2k + 1,\ 2k + 3,\ 2k + 5\)</p>
+    <p>d) \(10u + d\)</p>
+    <p>e) \(0.85p + 5\). The discount applies only to \(p\): \(0.85(p + 5)\) would be something else.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Calculate:<br>a) \(3x^2y - 5x^2y + x^2y\)<br>b) \((-2xy^3)^3\)<br>c) \((12x^4y^3) \div (-4x^2y^3)\)<br>d) the GCD and the LCM of \(8a^3b\) and \(12a^2c\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \((3 - 5 + 1)x^2y = -x^2y\)</p>
+    <p>b) \(-8x^3y^9\)</p>
+    <p>c) \(-3x^2\): the factors \(y\) all cancel.</p>
+    <p>d) GCD \(4a^2\), LCM \(24a^3bc\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Reduce \((x^2 - 3x + 2) - (2x^2 - x - 5) + x(x + 2)\). What degree does the result have?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(x^2 - 3x + 2 - 2x^2 + x + 5 + x^2 + 2x\).</p>
+    <p>The terms in \(x^2\) cancel out, and so do those in \(x\). That leaves 7, which has degree 0: the expression equals 7 for every \(x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Calculate using special products:<br>a) \((5x - 3)^2\)<br>b) \((x^2 + 4)(x^2 - 4)\)<br>c) \((2x + 1)^3\)<br>d) \((x + y - 1)^2\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(25x^2 - 30x + 9\)</p>
+    <p>b) \(x^4 - 16\)</p>
+    <p>c) \(8x^3 + 12x^2 + 6x + 1\)</p>
+    <p>d) \(x^2 + y^2 + 1 + 2xy - 2x - 2y\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Divide \(x^4 - 3x^2 + x + 5\) by \(x^2 + 2x - 1\). Watch the missing term.</p>
+  <details><summary>Solution</summary><div>
+    <p>Write \(x^4 + 0x^3 - 3x^2 + x + 5\).</p>
+    <p>First step, \(x^2\): subtracting \(x^4 + 2x^3 - x^2\) leaves \(-2x^3 - 2x^2 + x + 5\).</p>
+    <p>Second step, \(-2x\): subtracting \(-2x^3 - 4x^2 + 2x\) leaves \(2x^2 - x + 5\).</p>
+    <p>Third step, \(2\): subtracting \(2x^2 + 4x - 2\) leaves \(-5x + 7\).</p>
+    <p>Quotient \(x^2 - 2x + 2\), remainder \(-5x + 7\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Factor. Each part requires a different method.<br>a) \(10a^3b - 15a^2b^2\)<br>b) \(9x^2 - 49\)<br>c) \(x^2 - x - 12\)<br>d) \(x^3 + 5x^2 - 2x - 10\)<br>e) \(16x^2 - 24x + 9\)<br>f) \(27x^3 + 1\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(5a^2b(2a - 3b)\): common factor.</p>
+    <p>b) \((3x + 7)(3x - 7)\): difference of squares.</p>
+    <p>c) \((x - 4)(x + 3)\): sum \(-1\), product \(-12\).</p>
+    <p>d) \(x^2(x + 5) - 2(x + 5) =\) \((x + 5)(x^2 - 2)\): grouping.</p>
+    <p>e) \((4x - 3)^2\): the double product \(2 \cdot 4x \cdot 3 = 24x\) matches.</p>
+    <p>f) \((3x + 1)(9x^2 - 3x + 1)\): sum of cubes.</p>
+  </div></details>
+</div>
+<h3>Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="8">Think of a number. Add 3 and square. Take away the square of the number you thought of. Take away 9. Divide by the number you thought of. What do you get, and why? Is there a number with which the trick does not work?</p>
+  <details><summary>Solution</summary><div>
+    <p>\((n + 3)^2 - n^2 - 9 =\) \(n^2 + 6n + 9 - n^2 - 9 =\) \(6n\). Dividing by \(n\) always gives 6.</p>
+    <p>It does not work with 0, because the last step would be a division by zero.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">\(x^3\) and \(3x^2 - 2x\) give the same result for \(x = 0\), for \(x = 1\) and for \(x = 2\). Are they equal? How many values would have been enough to be sure?</p>
+  <details><summary>Solution</summary><div>
+    <p>No. With \(x = 3\) we get 27 and 21.</p>
+    <p>The difference is \(x^3 - 3x^2 + 2x = x(x - 1)(x - 2)\): it is zero exactly at 0, 1 and 2, and at no other number.</p>
+    <p>The two polynomials have degree at most 3. By the identity principle 4 values are needed.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">A rectangular pool is \(x\) meters wide and \(x + 4\) long. Around it there is a border 2 meters wide. Find the area of the border. It is a figure of degree 2: how come the result has degree 1?</p>
+  <details><summary>Solution</summary><div>
+    <p>With the border the measurements grow by 2 on each side: \((x + 4)(x + 8) - x(x + 4)\).</p>
+    <p>Take out \((x + 4)\): \((x + 4)(x + 8 - x) =\) \(8(x + 4) =\) \(8x + 32\).</p>
+    <p>The two rectangles have the same term \(x^2\), which cancels out. The border is a strip of fixed width: its area grows like a length.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">For which value of \(k\) is the polynomial \(x^3 + kx^2 - 5x + 6\) divisible by \(x - 2\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>There is no need to divide. The remainder is \(P(2) = 8 + 4k - 10 + 6 = 4 + 4k\).</p>
+    <p>It is zero when \(k = -1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">What is the smallest value that \(x^2 - 10x + 32\) can take? For which \(x\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(x^2 - 10x + 32 =\) \((x - 5)^2 - 25 + 32 =\) \((x - 5)^2 + 7\).</p>
+    <p>The square is at least zero, so the minimum is 7, and it occurs for \(x = 5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Two numbers have sum 10 and product 21. What is the sum of their squares? Find it without looking for the two numbers.</p>
+  <details><summary>Solution</summary><div>
+    <p>From \((a + b)^2 = a^2 + 2ab + b^2\) we get \(a^2 + b^2 = (a + b)^2 - 2ab\).</p>
+    <p>\(100 - 42 = 58\).</p>
+    <p>The method also works when the two numbers are not integers and finding them is awkward.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Find the mistakes.<br>a) \(x^4 - 81 = (x^2 + 9)(x^2 - 9)\), and the factorization is finished.<br>b) \(x^2 + 25 = (x + 5)^2\)<br>c) \(x^2 + 3x = 10\), so \(x(x + 3) = 10\), so \(x = 10\) or \(x + 3 = 10\).</p>
+  <details><summary>Solution</summary><div>
+    <p>a) It is not finished: \(x^2 - 9 = (x + 3)(x - 3)\). \(x^2 + 9\), on the other hand, does not factor.</p>
+    <p>b) The double product is missing: \((x + 5)^2 = x^2 + 10x + 25\). \(x^2 + 25\) is irreducible.</p>
+    <p>c) The zero-product property holds only with zero. Write \(x^2 + 3x - 10 = 0\), that is \((x + 5)(x - 2) = 0\): the solutions are \(-5\) and 2.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Factor \(6x^2 - x - 2\), and check.</p>
+  <details><summary>Solution</summary><div>
+    <p>We need two numbers with sum \(-1\) and product \(6 \cdot (-2) = -12\): they are \(-4\) and 3.</p>
+    <p>\(6x^2 - 4x + 3x - 2 =\) \(2x(3x - 2) + 1(3x - 2) =\) \((3x - 2)(2x + 1)\).</p>
+    <p>Check: \(6x^2 + 3x - 4x - 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Factor \(x^3 - 7x + 6\). Which numbers is it worth trying?</p>
+  <details><summary>Solution</summary><div>
+    <p>The divisors of 6, positive and negative. \(P(1) = 1 - 7 + 6 = 0\).</p>
+    <p>Synthetic division with 1 on the coefficients \(1, 0, -7, 6\): we get \(1, 1, -6\), remainder 0.</p>
+    <p>\((x - 1)(x^2 + x - 6) =\) \((x - 1)(x + 3)(x - 2)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Prove that the difference between the squares of two consecutive odd numbers is always a multiple of 8. For example \(49 - 25 = 24\).</p>
+  <details><summary>Solution</summary><div>
+    <p>Two consecutive odd numbers are \(2k + 1\) and \(2k + 3\).</p>
+    <p>Sum times difference: \((2k + 3)^2 - (2k + 1)^2 =\) \((4k + 4) \cdot 2 =\) \(8(k + 1)\).</p>
+    <p>It is 8 times an integer. Notice that here a single letter is needed, because the two numbers are linked.</p>
+  </div></details>
+</div>
+<h3>Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="18">A polynomial leaves remainder 3 when divided by \(x - 1\) and remainder 5 when divided by \(x - 2\). What remainder does it leave when divided by \((x - 1)(x - 2)\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>The divisor has degree 2, so the remainder has the form \(mx + q\):</p>
+    \[ \begin{aligned} P(x) = {} & (x - 1)(x - 2)Q(x) \\ & + mx + q \end{aligned} \]
+    <p>Substituting 1 and 2 makes the first piece disappear. By the remainder theorem \(P(1) = 3\) and \(P(2) = 5\), so \(m + q = 3\) and \(2m + q = 5\).</p>
+    <p>Going from the first to the second adds \(m\) and takes us from 3 to 5: \(m = 2\), and \(q = 1\). The remainder is \(2x + 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Add up the numbers in a row of Pascal’s triangle: 1, 2, 4, 8, 16… Then add them with alternating signs: \(1 - 3 + 3 - 1\), \(1 - 4 + 6 - 4 + 1\)… Explain the two results.</p>
+  <details><summary>Solution</summary><div>
+    <p>The coefficients of \((a + b)^n\) are added up by setting \(a = 1\) and \(b = 1\), because the letters all become 1. The result is \((1 + 1)^n = 2^n\).</p>
+    <p>With \(a = 1\) and \(b = -1\) the signs alternate, and the result is \((1 - 1)^n = 0\), for \(n \geq 1\).</p>
+    <p>\(2^n\) is also the number of subsets of a set with \(n\) elements. This is not a coincidence: Chapter 15 will explain the link.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Show that \(7^n - 1\) is divisible by 6 for every positive integer \(n\). Then find a divisor of \(2^{15} - 1\) without doing any division.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(7^n - 1^n\) contains the factor \(7 - 1 = 6\) (section 4.7), and the other factor is an integer.</p>
+    <p>\(2^{15} = (2^3)^5 = 8^5\), so \(8^5 - 1\) is divisible by \(8 - 1 = 7\). In the same way \(2^{15} = (2^5)^3 = 32^3\) gives the divisor 31.</p>
+    <p>Indeed \(2^{15} - 1 = 32{,}767 = 7 \cdot 31 \cdot 151\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Factor \(x^4 + 4\). Then explain why, for every integer \(n\) greater than 1, the number \(n^4 + 4\) is never prime.</p>
+  <details><summary>Solution</summary><div>
+    <p>To have the square of \(x^2 + 2\), \(4x^2\) is missing. Add it and take it away:</p>
+    \[ \begin{aligned} x^4 + 4 &= (x^2 + 2)^2 - (2x)^2 \\ &= (x^2 + 2x + 2)(x^2 - 2x + 2) \end{aligned} \]
+    <p>With \(n\) an integer the two factors are integers. The smaller one is \(n^2 - 2n + 2 = (n - 1)^2 + 1\), which for \(n > 1\) is at least 2. Neither of them is 1, so the number is not prime.</p>
+    <p>With \(n = 1\) the small factor is 1, and indeed \(1 + 4 = 5\) is prime.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Summary sheet</h2>
+<p>If the line under a rule no longer tells you anything, go back to the section indicated.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(ma + na = (m + n)a\)</div>
+    <p class="from">The distributive property backwards: only equal pieces can be added. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((-2x^2y)^3 = -8x^6y^3\)</div>
+    <p class="from">The exponent touches every factor. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(m \cdot n\) products</div>
+    <p class="from">Every term by every term: a rectangle cut both ways. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">Degree of the product: sum of the degrees</div>
+    <p class="from">The highest term arises in only one way and does not cancel. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\((a \pm b)^2 = a^2 \pm 2ab + b^2\)</div>
+    <p class="from">Two squares and two rectangles \(ab\). (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b)(a - b) = a^2 - b^2\)</div>
+    <p class="from">The mixed products cancel; a strip moves. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b + c)^2\): squares and double products</div>
+    <p class="from">3 by 3 grid. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b)^3 =\) \(a^3 + 3a^2b + 3ab^2 + b^3\)</div>
+    <p class="from">Three slabs and three sticks, one per direction. (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">Pascal’s triangle</div>
+    <p class="from">Each number is the sum of the two above. (4.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + bx =\) \(\left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2\)</div>
+    <p class="from">The rectangle split into two strips, minus the missing corner. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)\)</div>
+    <p class="from">Chain cancellation. (4.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = BQ + R\)</div>
+    <p class="from">\(R\) has lower degree than \(B\). Remove the highest term each time. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">Remainder of \(P(x) \div (x - a)\) equal to \(P(a)\)</div>
+    <p class="from">With \(x = a\) the quotient disappears. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(P(a) = 0 \Leftrightarrow (x - a)\) divides \(P(x)\)</div>
+    <p class="from">Roots and factors are the same information. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">Synthetic division: bring down, multiply, add</div>
+    <p class="from">It comes from matching the coefficients. (5.5)</p>
+  </div>
+  <div>
+    <div class="formula">Degree \(n\): at most \(n\) roots</div>
+    <p class="from">Each root removes a factor. \(n + 1\) values are enough for an identity. (5.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(ab = 0 \Leftrightarrow a = 0\) or \(b = 0\)</div>
+    <p class="from">It is the reason for factoring. It holds only with zero. (6.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + sx + p\): sum \(s\), product \(p\)</div>
+    <p class="from">With \(ax^2\) in front the product becomes \(ac\). (6.5)</p>
+  </div>
+  <div>
+    <div class="formula">Integer roots: divisors of the constant term</div>
+    <p class="from">\(r \cdot (\ldots) = -c_0\), with the bracket an integer. (6.6)</p>
+  </div>
+  <div>
+    <div class="formula">Order: common factor, count the terms, look for roots, check again</div>
+    <p class="from">Degrees 2 and 3: without roots it is irreducible. (6.8)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Final test</h2>
+<p>Twelve exercises, closed book and no calculator, in 90 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 3 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises.</p>
+<ol class="exam">
+  <li><p>Calculate \(2x^2 - x^3 - xy\) for \(x = -3\) and \(y = 2\).</p></li>
+  <li><p>Calculate \((-2a^2b)^3 \div (4a^3b^2)\).</p></li>
+  <li><p>Simplify \((x - 4)^2 - (x + 3)(x - 3)\).</p></li>
+  <li><p>Explain with a drawing why \((a + b)^2\) is not \(a^2 + b^2\). For which values of \(a\) and \(b\) do the two expressions coincide?</p></li>
+  <li><p>Expand \((2x - 1)^3\).</p></li>
+  <li><p>Write \(x^2 + 8x + 10\) as a square plus or minus a number. What is its minimum value?</p></li>
+  <li><p>Find the quotient and remainder of \((x^3 - 2x^2 + 5) \div (x + 1)\). Check the remainder in another way.</p></li>
+  <li><p>For which \(k\) is the polynomial \(x^3 - kx + 2\) divisible by \(x + 2\)? Explain which result you use.</p></li>
+  <li><p>Factor:<br>a) \(12a^3b - 18a^2b^2\)<br>b) \(25x^2 - 16\)<br>c) \(x^2 + 3x - 18\)<br>d) \(x^3 + 3x^2 - 4x - 12\)</p></li>
+  <li><p>Factor \(x^3 - 7x - 6\) and write down its roots.</p></li>
+  <li><p>Prove that the sum of the squares of three consecutive integers, minus 2, is always a multiple of 3.</p></li>
+  <li><p>A friend has checked that \(x^3\) and \(x\) give the same value for \(-1\), 0 and 1, and concludes that they are equal. What is wrong? How many values would have been sufficient, and why?</p></li>
+</ol>
+<p>When you have finished the test, correct it with the <a href="ch02-test-solutions.html">solutions</a>, which are on a separate page. Write down your score and which exercises you got wrong.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 2. The results of theory, exercises and test are checked by a program.</footer>
+
+</main>
+</body>
+</html>

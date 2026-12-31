@@ -1,0 +1,266 @@
+<section id="esercizi">
+<h2><span class="n">7</span>Exercises</h2>
+<p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution.</p>
+
+<h3>Level 1: mechanical</h3>
+
+<div class="ex">
+  <p class="q" data-n="1">Let \(A\) be the set of positive divisors of 12 and \(B\) that of the positive divisors of 18. List the elements of \(A \cap B\), \(A \cup B\), \(A \setminus B\), \(B \setminus A\). What does the largest element of \(A \cap B\) represent?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(A = \{1, 2, 3, 4, 6, 12\}\) and \(B = \{1, 2, 3, 6, 9, 18\}\).</p>
+    <p>\(A \cap B = \{1, 2, 3, 6\}\), \(A \cup B = \{1, 2, 3, 4, 6, 9, 12, 18\}\), \(A \setminus B = \{4, 12\}\), \(B \setminus A = \{9, 18\}\).</p>
+    <p>The intersection contains the common divisors. The largest, 6, is the GCD of 12 and 18.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="2">Let \(A = \{1, \{1\}, 2\}\). Which of these expressions are true?<br>a) \(\{1\} \in A\)<br>b) \(\{1\} \subseteq A\)<br>c) \(\{2\} \in A\)<br>d) \(\{2\} \subseteq A\)<br>e) \(\varnothing \in A\)<br>f) \(\varnothing \subseteq A\)</p>
+  <details><summary>Solution</summary><div>
+    <p>The elements of \(A\) are three: the number 1, the set \(\{1\}\), the number 2.</p>
+    <p>a) True: \(\{1\}\) is in the list. b) Also true, for another reason: the number 1 is an element of \(A\).</p>
+    <p>c) False: the list contains 2, not \(\{2\}\). d) True.</p>
+    <p>e) False: the empty set is not in the list. f) True, as for every set.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="3">Let \(A = (-1, 4]\) and \(B = [2, 6)\), intervals of \(\mathbb{R}\). Find \(A \cap B\), \(A \cup B\), \(A \setminus B\) and \(\overline{A}\).</p>
+  <details><summary>Solution</summary><div>
+    <p>\(A \cap B = [2, 4]\): 2 is included because it is in both, and so is 4.</p>
+    <p>\(A \cup B = (-1, 6)\).</p>
+    <p>\(A \setminus B = (-1, 2)\): here 2 is excluded, precisely because it belongs to \(B\).</p>
+    <p>\(\overline{A} = (-\infty, -1] \cup (4, +\infty)\): under negation, included and excluded endpoints swap.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="4">Which of these are partitions of \(\mathbb{Z}\)? If they are not, say which condition fails.<br>a) the negatives, \(\{0\}\), the positives<br>b) the multiples of 2 and the multiples of 3<br>c) the numbers less than 10 and those greater than 10</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Yes: every integer is in exactly one of the three.</p>
+    <p>b) No, for two reasons. 6 is in both, so they are not disjoint. 1 is in neither, so they do not cover everything.</p>
+    <p>c) No: they are disjoint, but 10 is missing.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="5">Write each sentence in the form “if… then…”.<br>a) I win only if I play.<br>b) One click is enough to buy.<br>c) Every square is a rhombus.<br>d) I stay at home, unless it stops raining.</p>
+  <details><summary>Solution</summary><div>
+    <p>a) If I win, then I played.</p>
+    <p>b) If I click, then I buy.</p>
+    <p>c) If a figure is a square, then it is a rhombus.</p>
+    <p>d) If it does not stop raining, then I stay at home.</p>
+    <p>a) and b) go in opposite directions: playing is necessary for winning, the click is sufficient for buying.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="6">Write the negation of:<br>a) \(x > 3\)<br>b) “\(x = 0\) or \(y = 0\)”<br>c) “all cats are black”<br>d) “there exists an even prime number”<br>e) “if it rains, the match is cancelled”</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(x \leq 3\).</p>
+    <p>b) \(x \neq 0\) and \(y \neq 0\).</p>
+    <p>c) There is at least one cat that is not black.</p>
+    <p>d) No prime number is even. (It is false, because 2 is prime: indeed the original sentence is true.)</p>
+    <p>e) It rains and the match is not cancelled.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="7">Write the converse and the contrapositive of “if \(n\) is a multiple of 10, then it is a multiple of 5”. Which are true?</p>
+  <details><summary>Solution</summary><div>
+    <p>The sentence is true: \(10k = 5 \cdot (2k)\).</p>
+    <p>Converse: “if \(n\) is a multiple of 5, then it is a multiple of 10”. False: 15.</p>
+    <p>Contrapositive: “if \(n\) is not a multiple of 5, then it is not a multiple of 10”. True, because it is equivalent to the original sentence.</p>
+  </div></details>
+</div>
+
+<h3>Level 2: reasoning</h3>
+
+<div class="ex">
+  <p class="q" data-n="8">In a group of 40 people 25 speak English, 18 French, 5 neither language. How many speak both? How many speak only English?</p>
+  <details><summary>Solution</summary><div>
+    <p>At least one language: \(40 - 5 = 35\). From the union formula: \(35 = 25 + 18 - |A \cap B|\), so \(|A \cap B| = 43 - 35 = 8\).</p>
+    <p>English only: \(25 - 8 = 17\). Check: French only 10, and \(17 + 8 + 10 + 5 = 40\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="9">What can you say about \(A\) and \(B\) if \(A \cap B = A\)? And if \(A \cup B = A\)? Use a drawing to help.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(A \cap B = A\) says that if you keep only the elements of \(A\) that are in \(B\), none is lost. So \(A \subseteq B\).</p>
+    <p>\(A \cup B = A\) says that adding the elements of \(B\) to \(A\) brings nothing new. So \(B \subseteq A\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="10">Show that the multiples of both 4 and 6 are exactly the multiples of 12.</p>
+  <details><summary>Solution</summary><div>
+    <p>First inclusion: \(12k = 4 \cdot (3k) = 6 \cdot (2k)\), so every multiple of 12 is a multiple of 4 and of 6.</p>
+    <p>Second inclusion: let \(n\) be a multiple of 4 and of 6. Being a multiple of 6, it is \(n = 6m\). Dividing by 2, \(3m\) must be even, because \(n\) is a multiple of 4. If \(m\) were odd, \(3m\) would be odd, so \(m = 2k\) and \(n = 12k\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="11">Four cards have a number on one side and a color on the other. You see: <strong>8</strong>, <strong>5</strong>, <strong>blue</strong>, <strong>red</strong>. Which cards must you turn over, and only those, to check the rule “if the number is even, the back is blue”?</p>
+  <details><summary>Solution</summary><div>
+    <p>The rule is broken only by a card with an even number and a back that is not blue. Turn over the cards that could be like that: <strong>8</strong> (it might have red behind it) and <strong>red</strong> (it might have an even number behind it).</p>
+    <p>The 5 is not needed: the rule says nothing about odd numbers. Neither is the blue: if there were an odd number behind it, the rule would not be broken. Turning over the blue means checking the converse.</p>
+    <p>It is a variant of a famous experiment by the psychologist Peter Wason (1966). Most people get it wrong, usually by choosing the 8 and the blue.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="12">Is the first condition necessary, sufficient, both or neither, for the second?<br>a) \(n\) is even; \(n\) is a multiple of 6.<br>b) \(x > 0\); \(x^2 > 0\).<br>c) \(x = 0\) or \(y = 0\); \(x \cdot y = 0\).</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Necessary, not sufficient: every multiple of 6 is even, but 2 is even and is not a multiple of 6.</p>
+    <p>b) Sufficient, not necessary: \(x = -1\) also has a positive square.</p>
+    <p>c) Both: if a factor is zero the product is zero, and if neither of them is zero the product is not (contrapositive).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="13">Which arguments are valid?<br>a) If it snows, the school is closed. The school is open. So it is not snowing.<br>b) If it snows, the school is closed. It is not snowing. So the school is open.<br>c) If I study, I pass. If I pass, I celebrate. I did not celebrate. So I did not study.</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Valid: from the negated conclusion we go back to the negated hypothesis.</p>
+    <p>b) Not valid: the school may be closed for another reason, for example because it is Sunday.</p>
+    <p>c) Valid: the two implications in a row give “if I study, I celebrate”, and then we use the contrapositive.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="14">True or false, with \(x\) and \(y\) integers?<br>a) \(\forall x\ \exists y : x + y = 0\)<br>b) \(\exists y\ \forall x : x + y = 0\)<br>c) \(\exists y\ \forall x : x \cdot y = 0\)<br>d) \(\forall x\ \exists y : x \cdot y = 1\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) True: \(y = -x\), which changes with \(x\).</p>
+    <p>b) False: a single \(y\) would have to be the opposite of every number.</p>
+    <p>c) True: \(y = 0\) works for every \(x\).</p>
+    <p>d) False: counterexample \(x = 2\). It would take \(y = \frac{1}{2}\), which is not an integer.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="15">Negate “every customer bought at least one book that costs more than 10 euros”.</p>
+  <details><summary>Solution</summary><div>
+    <p>“There is a customer who did not buy any book costing more than 10 euros.” That is: all the books they bought cost at most 10 euros.</p>
+    <p>A customer who bought nothing falls under the negation: “all the books they bought cost at most 10 euros” is vacuously true.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="16">Compare, with \(x\) real:<br>a) “there exists \(x\) such that \(x &gt; 0\), and there exists \(x\) such that \(x &lt; 0\)”<br>b) “there exists \(x\) such that \(x &gt; 0\) and \(x &lt; 0\)”<br>Are they equivalent? What changes?</p>
+  <details><summary>Solution</summary><div>
+    <p>a) is true: 1 for the first part, \(-1\) for the second. b) is false: no number is both positive and negative.</p>
+    <p>In a) the letter \(x\) appears in two separate sentences and can stand for two different numbers. In b) it must be the same one. “There exists” does not distribute over “and”.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="17">Find the mistake. “I prove that the sum of two odd numbers is a multiple of 4 minus 2. Two odd numbers can be written \(2k + 1\) and \(2k + 1\). The sum is \(4k + 2\), that is \(4(k + 1) - 2\).”</p>
+  <details><summary>Solution</summary><div>
+    <p>The conclusion is false: \(1 + 3 = 4\), which is not a multiple of 4 minus 2.</p>
+    <p>The mistake is using the same letter for two arbitrary numbers: this only proves that an odd number added to itself has that form. We need \(2a + 1\) and \(2b + 1\), and the sum is \(2(a + b + 1)\): even, and nothing more.</p>
+  </div></details>
+</div>
+
+<h3>Level 3: challenge</h3>
+
+<div class="ex">
+  <p class="q" data-n="18">Prove that, for \(n\) an integer, if \(n^2\) is even then \(n\) is even. Hint: move to the contrapositive.</p>
+  <details><summary>Solution</summary><div>
+    <p>The contrapositive is “if \(n\) is odd then \(n^2\) is odd”. An odd number can be written \(n = 2k + 1\).</p>
+    <p>With the distributive property:</p>
+    \[ \begin{aligned} n^2 &= (2k+1)(2k+1) \\ &= 4k^2 + 2k + 2k + 1 \\ &= 2(2k^2 + 2k) + 1 \end{aligned} \]
+    <p>It is an even number plus 1, so it is odd. The contrapositive is true, and so is the original sentence.</p>
+    <p>Starting from “\(n^2\) is even” would have been awkward: from a square it is not easy to get back to \(n\). This result is needed in Chapter 5 for \(\sqrt{2}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="19">How many subsets of \(\{a, b, c, d, e\}\) contain \(a\)? How many contain \(a\) but not \(b\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>The decision about \(a\) is already made: four are left. \(2^4 = 16\), half of the total.</p>
+    <p>If the decisions about \(a\) and \(b\) are already made, three are left: \(2^3 = 8\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="20">On an island every inhabitant either always tells the truth or always lies. You meet Ada and Bea. Ada says: “At least one of the two of us always lies”. Who is who?</p>
+  <details><summary>Solution</summary><div>
+    <p>Suppose Ada lies. Then “at least one of us lies” would be true, precisely because of her. But a liar does not say true things: impossible.</p>
+    <p>So Ada tells the truth, and her sentence is true: at least one of the two lies. It is not Ada, so it is Bea.</p>
+    <p>Puzzles of this kind were made famous by the logician Raymond Smullyan.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="21">Prove by contradiction that there is no positive rational number smaller than all the others. Why does the same argument not work with the positive integers?</p>
+  <details><summary>Solution</summary><div>
+    <p>Suppose there is one, and call it \(r\). Then \(\dfrac{r}{2}\) is rational, is positive and is less than \(r\). But \(r\) was the smallest: contradiction.</p>
+    <p>With integers the step “\(\dfrac{r}{2}\) is still of the right kind” fails: half of 1 is not an integer. Indeed 1 is the smallest positive integer.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="22">Where is the mistake? Let \(a = b\), with \(a\) different from zero. Then \(a^2 = ab\). Subtracting \(b^2\): \(a^2 - b^2 = ab - b^2\), that is \((a + b)(a - b) = b(a - b)\). Dividing: \(a + b = b\). Since \(a = b\), we have \(2b = b\), so \(2 = 1\).</p>
+  <details><summary>Solution</summary><div>
+    <p>That \((a + b)(a - b)\) is \(a^2 - b^2\) can be checked with the distributive property: \(a^2 - ab + ab - b^2\). Up to there everything is right.</p>
+    <p>The mistake is the division by \(a - b\), which is zero because \(a = b\). The line before said \(0 = 0\), which is true; the one after is false.</p>
+    <p>The step “divide both sides” is a \(\Rightarrow\) only if the divisor is not zero. It is the same mistake as in \(x^2 = 5x\), but hidden by a letter.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">8</span>Summary sheet</h2>
+<p>If the line under a rule no longer tells you anything, go back to the section indicated.</p>
+<div class="sheet">
+  <div><div class="formula">\(\{1, 2, 3\} = \{3, 1, 2, 2\}\)</div><p class="from">A set answers only “is it in or not?”. (1.1)</p></div>
+  <div><div class="formula">\(2 \in A \qquad \{2\} \subseteq A\)</div><p class="from">Element inside a set; set inside a set. (1.3)</p></div>
+  <div><div class="formula">\(\varnothing \subseteq B\) always</div><p class="from">In the empty set there is nobody to refute it. (1.3)</p></div>
+  <div><div class="formula">\(n\) elements, \(2^n\) subsets</div><p class="from">One “in or out” choice for each element. (1.4)</p></div>
+  <div><div class="formula">\(|A \cup B| = |A| + |B| - |A \cap B|\)</div><p class="from">The common part was counted twice. (2.2)</p></div>
+  <div><div class="formula">\(A = B\): \(A \subseteq B\) and \(B \subseteq A\)</div><p class="from">Double inclusion: two things to prove. (2.3)</p></div>
+  <div><div class="formula">\(|A \times B| = |A| \cdot |B|\)</div><p class="from">The ordered pairs fill a grid. (2.4)</p></div>
+  <div><div class="formula">“or” includes “both”</div><p class="from">Convention: it matches the union. (3.2)</p></div>
+  <div><div class="formula">\(\neg(P \land Q) = \neg P \lor \neg Q\)</div><p class="from">For an “and” to fall it is enough that one piece falls. (3.3)</p></div>
+  <div><div class="formula">\(\neg(P \lor Q) = \neg P \land \neg Q\)</div><p class="from">For an “or” to fall all the pieces must fall. (3.3)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) false only with \(P\) true, \(Q\) false</div><p class="from">Circle inside a circle; a broken promise. (3.4)</p></div>
+  <div><div class="formula">\(\neg(P \Rightarrow Q) = P \land \neg Q\)</div><p class="from">It is the only case in which the promise is broken. (3.4)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) is equivalent to \(\neg Q \Rightarrow \neg P\)</div><p class="from">Outside the large circle you are also outside the small one. The converse is another matter. (3.5)</p></div>
+  <div><div class="formula">\(P\) sufficient, \(Q\) necessary</div><p class="from">In \(P \Rightarrow Q\): \(P\) is the small circle, \(Q\) the large one. (3.5)</p></div>
+  <div><div class="formula">\(\Rightarrow\) adds solutions, \(\Leftarrow\) loses them</div><p class="from">Squaring; dividing by something that may be zero. (3.6)</p></div>
+  <div><div class="formula">\(\forall\): one counterexample is enough. \(\exists\): one example is enough</div><p class="from">“For every” is a long “and”, “there exists” a long “or”. (4.1, 4.2)</p></div>
+  <div><div class="formula">\(\neg \forall = \exists \neg \qquad \neg \exists = \forall \neg\)</div><p class="from">De Morgan on the long “and” and on the long “or”. (4.3)</p></div>
+  <div><div class="formula">\(\forall x\, \exists y\) is not \(\exists y\, \forall x\)</div><p class="from">One dot per column, or one full row. (4.5)</p></div>
+  <div><div class="formula">\([2, 5)\) is \(2 \leq x &lt; 5\)</div><p class="from">Square: included. Round: excluded. (1.5)</p></div>
+  <div><div class="formula">\(A \setminus B = A \cap \overline{B}\)</div><p class="from">“In A and not in B”. (2.5)</p></div>
+  <div><div class="formula">Three sets: \(+\) singles, \(-\) pairs, \(+\) triple</div><p class="from">Whoever is in all three is counted 3 times and removed 3. (2.6)</p></div>
+  <div><div class="formula">Partition: covers everything, without overlaps</div><p class="from">Every element is in one piece and only one. (2.7)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) is equivalent to \(\neg P \lor Q\)</div><p class="from">The promise is kept if the condition does not occur, or if you do what you promised. (3.7)</p></div>
+  <div><div class="formula">“\(P\) only if \(Q\)” is \(P \Rightarrow Q\)</div><p class="from">Without Q, no P: it is the contrapositive. (3.8)</p></div>
+  <div><div class="formula">Every \(P\) is \(Q\): \(\Rightarrow\). Some \(P\) is \(Q\): \(\land\)</div><p class="from">With “for every” you narrow down with an “if”, with “there exists” you add a request. (4.6)</p></div>
+  <div><div class="formula">\(\exists!\): at least one and at most one</div><p class="from">Existence and uniqueness are proved separately. (4.7)</p></div>
+  <div><div class="formula">Direct, contrapositive, contradiction, cases</div><p class="from">Four patterns, from the rules for “if… then” and from partitions. (part 5)</p></div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">9</span>Final test</h2>
+<p>Twelve exercises, closed book, in 70 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 2 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises.</p>
+<ol class="exam">
+  <li><p>“Every multiple of 6 is a multiple of 3.” Which of these arguments are valid, and why?<br>a) 15 is a multiple of 3, so it is a multiple of 6.<br>b) 20 is not a multiple of 3, so it is not a multiple of 6.</p></li>
+  <li><p>True or false?<br>a) \(0 \in \varnothing\)<br>b) \(\varnothing \subseteq \{0\}\)<br>c) \(\{2\} \in \{1, 2, 3\}\)<br>d) \(\{x \in \mathbb{Z} \mid x^2 = 4\} = \{2, -2\}\)</p></li>
+  <li><p>A set has 6 elements.<br>a) How many subsets does it have?<br>b) How many of these contain a given element? Explain how you counted.</p></li>
+  <li><p>Out of 50 people, 32 have a car license, 15 a motorcycle license, 12 both.<br>a) How many have at least one?<br>b) How many have none?</p></li>
+  <li><p>Let \(A = (-3, 7]\) and \(B = [2, 9)\). Find:<br>a) \(A \cap B\)<br>b) \(\overline{A}\)</p></li>
+  <li><p>Write the negation of “if the light is red, all the cars stop”.</p></li>
+  <li><p>Consider “if \(n\) is a multiple of 9, then it is a multiple of 3”. Write:<br>a) the converse<br>b) the contrapositive<br>For each one say whether it is true, and why.</p></li>
+  <li><p>True or false, and why: “for every integer \(n\), if \(n\) is a multiple of 6 and of 4, then it is a multiple of 24”.</p></li>
+  <li><p>Write the truth table of \(P \Rightarrow Q\) and that of \(\neg P \lor Q\). What do you conclude?</p></li>
+  <li><p>Prove that the sum of a multiple of 6 and a multiple of 4 is always even.</p></li>
+  <li><p>With \(x\) and \(y\) integers, true or false, and why:<br>a) \(\forall x\ \exists y : x + y = 10\)<br>b) \(\exists y\ \forall x : x + y = 10\)</p></li>
+  <li><p>Explain in a few lines why the sentence “all the elements of the empty set are green” is true.</p></li>
+</ol>
+<p>When you have finished the test, correct it with the <a href="{{SOLUZIONI}}">solutions</a>, which are on a separate page. Write down your score and which exercises you got wrong.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 1. The results of theory, exercises and test are checked by a program.</footer>

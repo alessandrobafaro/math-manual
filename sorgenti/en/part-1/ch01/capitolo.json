@@ -1,0 +1,28 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap01/figure.py",
+  "uscita": "chapters/part-1",
+  "collegamenti": {
+    "SOLUZIONI": "ch01-test-solutions.html",
+    "CAP0": "ch00-basic-arithmetic.html"
+  },
+  "pagine": [
+    {
+      "file": "ch01-sets-and-logic.html",
+      "titolo": "Chapter 1 Sets and logic",
+      "pezzi": [
+        "teoria.html",
+        "esercizi.html"
+      ],
+      "cerca": "Chapter 1 of a mathematics manual in English: sets, intervals, set operations, logical connectives, implication, quantifiers, first proofs. A study page with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch01-test-solutions.html",
+      "titolo": "Chapter 1 Test solutions",
+      "pezzi": [
+        "soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 1, sets and basic logic, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

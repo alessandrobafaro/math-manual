@@ -1,0 +1,34 @@
+{
+  "uscita": "capitoli/parte-1",
+  "collegamenti": {
+    "SOLUZIONI": "cap00-soluzioni-verifica.html"
+  },
+  "pagine": [
+    {
+      "file": "cap00-aritmetica-di-base.html",
+      "titolo": "Capitolo 0 Aritmetica di base",
+      "pezzi": [
+        "00-apertura.html",
+        "01-interi.html",
+        "02-frazioni.html",
+        "03-decimali.html",
+        "04-potenze.html",
+        "05-proporzioni.html",
+        "06-percentuali.html",
+        "07-errori.html",
+        "08-esercizi.html",
+        "09-scheda.html",
+        "10-verifica.html"
+      ],
+      "cerca": "Capitolo 0 di un manuale di matematica in italiano: numeri interi, divisibilità, frazioni, decimali, potenze, unità di misura, proporzioni, percentuali. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale."
+    },
+    {
+      "file": "cap00-soluzioni-verifica.html",
+      "titolo": "Capitolo 0 Soluzioni della verifica",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Soluzioni della verifica finale del Capitolo 0, aritmetica di base, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere."
+    }
+  ]
+}

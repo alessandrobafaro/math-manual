@@ -1,0 +1,193 @@
+<section id="divisione">
+<h2><span class="n">5</span>Divisione tra polinomi</h2>
+
+<h3><span class="n">5.1</span>Dividere per un monomio</h3>
+<p>Dividere è moltiplicare per l'inverso, quindi vale la distributiva: si divide ogni termine.</p>
+\[ (6x^3 - 9x^2 + 3x) : 3x = 2x^2 - 3x + 1 \]
+<p>L'ultimo termine è 1, non 0: \(3x : 3x = 1\). <strong>Controllo:</strong> \(3x(2x^2 - 3x + 1)\) ridà il polinomio di partenza.</p>
+<p>Il contrario non vale. Un monomio diviso per una somma non si spezza: \(\frac{12}{2 + 4} = 2\), mentre \(\frac{12}{2} + \frac{12}{4} = 9\).</p>
+
+<h3><span class="n">5.2</span>La divisione con resto</h3>
+<p>Tra interi, \(47 = 7 \cdot 6 + 5\): si tolgono gruppi da 7 finché quello che avanza è più piccolo di 7. Tra polinomi l'idea è identica, ma «più piccolo» significa <strong>di grado minore</strong>.</p>
+<div class="rule-box">
+  <p class="tag">Divisione con resto</p>
+  \[ A(x) = B(x) \cdot Q(x) + R(x) \]
+  <p>\(Q\) è il quoziente. Il resto \(R\) è zero oppure ha grado minore di \(B\).</p>
+</div>
+<p>Dividiamo \(2x^3 - 3x^2 + 4x + 5\) per \(x^2 - x + 2\). Ogni passo ha un solo scopo: <strong>eliminare il termine di grado più alto</strong>.</p>
+<ol>
+  <li>Per ottenere \(2x^3\) da \(x^2\) si moltiplica per \(2x\). Togliamo \(2x \cdot (x^2 - x + 2) = 2x^3 - 2x^2 + 4x\). Resta \(-x^2 + 5\).</li>
+  <li>Per ottenere \(-x^2\) da \(x^2\) si moltiplica per \(-1\). Togliamo \(-1 \cdot (x^2 - x + 2) = -x^2 + x - 2\). Resta \(-x + 7\).</li>
+  <li>\(-x + 7\) ha grado 1, il divisore ha grado 2. Non si può continuare.</li>
+</ol>
+<p>In colonna si scrive così:</p>
+<figure>
+<!--FIG:scala-->
+<figcaption>A destra il divisore e, sotto, il quoziente. Le righe gialle sono i prodotti già cambiati di segno, così basta sommare.</figcaption>
+</figure>
+<p>Il quoziente è \(2x - 1\), il resto \(-x + 7\). <strong>Controllo:</strong></p>
+\[ \begin{aligned} & (x^2 - x + 2)(2x - 1) - x + 7 \\ &= 2x^3 - 3x^2 + 5x - 2 - x + 7 \\ &= 2x^3 - 3x^2 + 4x + 5 \end{aligned} \]
+<p>Due avvertenze. Il dividendo va ordinato, e i termini mancanti vanno scritti con coefficiente 0, altrimenti le colonne non corrispondono. E la procedura finisce sempre, perché a ogni passo il grado scende.</p>
+
+<h3><span class="n">5.3</span>Il risultato è uno solo</h3>
+<p>Due persone che fanno la stessa divisione possono trovare quozienti diversi, entrambi giusti? No. Supponiamo di avere due risultati:</p>
+\[ BQ_1 + R_1 = BQ_2 + R_2 \]
+<p>Spostando i termini: \(B(Q_1 - Q_2) = R_2 - R_1\). Se \(Q_1\) e \(Q_2\) fossero diversi, a sinistra ci sarebbe un polinomio di grado almeno uguale a quello di \(B\), perché nel prodotto i gradi si sommano (3.4). Ma a destra il grado è minore di quello di \(B\). Contraddizione. Quindi \(Q_1 = Q_2\), e di conseguenza \(R_1 = R_2\).</p>
+<p>In pratica: <strong>se in qualunque modo si trovano \(Q\) e \(R\) che soddisfano l'uguaglianza, con \(R\) di grado abbastanza basso, sono quelli giusti.</strong> Lo useremo tra poco.</p>
+
+<h3><span class="n">5.4</span>Il teorema del resto</h3>
+<p>Il caso più importante è il divisore di primo grado \(x - a\). Il resto deve avere grado 0: è un numero \(R\).</p>
+\[ P(x) = (x - a) \cdot Q(x) + R \]
+<p>L'uguaglianza vale per ogni \(x\). Allora si può scegliere il valore che fa sparire il quoziente, cioè \(x = a\):</p>
+\[ P(a) = 0 \cdot Q(a) + R = R \]
+<div class="rule-box">
+  <p class="tag">Teorema del resto</p>
+  <p>Il resto della divisione di \(P(x)\) per \(x - a\) è \(P(a)\).</p>
+</div>
+<p>Per sapere il resto di \(x^3 - 2x + 5\) diviso per \(x - 2\) non serve dividere: \(8 - 4 + 5 = 9\). Se il divisore è \(x + 2\), si scrive \(x - (-2)\): il valore da sostituire è \(-2\), e il resto è \(-8 + 4 + 5 = 1\).</p>
+<p>Un numero \(a\) per cui \(P(a) = 0\) si chiama <strong>radice</strong> (o zero) di \(P\). La parola è la stessa di «radice quadrata», ma il significato è un altro. Per le radici il teorema diventa:</p>
+<div class="rule-box">
+  <p class="tag">Teorema di Ruffini</p>
+  <p>\(a\) è una radice di \(P(x)\) <strong>se e solo se</strong> \(P(x)\) è divisibile per \(x - a\).</p>
+</div>
+<p>I due versi: se \(P(a) = 0\) il resto è zero, quindi \(P(x) = (x - a)Q(x)\). Viceversa, se \(P(x) = (x - a)Q(x)\), sostituendo \(a\) si ottiene zero.</p>
+<p>È il ponte tra due mondi. Da una parte «per quali numeri si annulla?», dall'altra «come si scompone?». Sono la stessa domanda.</p>
+
+<h3><span class="n">5.5</span>La regola di Ruffini, e perché funziona</h3>
+<p>Per dividere per \(x - a\) c'è una scorciatoia con i soli coefficienti. Costruiamola per un polinomio di grado 3, \(c_3x^3 + c_2x^2 + c_1x + c_0\). Il quoziente ha grado 2: chiamiamolo \(px^2 + qx + r\), con resto \(s\). Moltiplichiamo:</p>
+\[ \begin{aligned} & (x - a)(px^2 + qx + r) + s \\ &= px^3 + (q - ap)x^2 \\ &\quad + (r - aq)x + (s - ar) \end{aligned} \]
+<p>Per ottenere il polinomio di partenza basta far coincidere i coefficienti, uno alla volta:</p>
+\[ \begin{aligned} p &= c_3 \\ q &= c_2 + a \cdot p \\ r &= c_1 + a \cdot q \\ s &= c_0 + a \cdot r \end{aligned} \]
+<p>Per il paragrafo 5.3 questi sono proprio quoziente e resto. Ogni riga dice la stessa cosa: <strong>prendi il numero appena trovato, moltiplicalo per \(a\), sommalo al coefficiente successivo</strong>. Lo schema della regola di Ruffini è solo un modo comodo di disporre questi conti.</p>
+<p>Esempio: \((2x^3 - 7x^2 + 5) : (x - 3)\). Il termine in \(x\) manca, quindi il suo coefficiente è 0.</p>
+<figure>
+<!--FIG:ruffini-->
+<figcaption>Il 2 scende. Poi, a ogni freccia, si moltiplica per 3 e si somma in colonna. L'ultimo numero è il resto.</figcaption>
+</figure>
+<p>I coefficienti del quoziente partono da un grado in meno: \(2x^2 - x - 3\), con resto \(-4\). <strong>Controllo</strong> con il teorema del resto: \(P(3) = 54 - 63 + 5 = -4\).</p>
+<p>La regola vale solo per divisori del tipo \(x - a\). Per \(2x - 1\) si divide per \(x - \frac{1}{2}\) e poi si divide il quoziente per 2, perché \(2x - 1 = 2\left(x - \frac{1}{2}\right)\). Il resto non cambia:</p>
+\[ \begin{aligned} P(x) &= \left(x - \tfrac{1}{2}\right) \cdot Q(x) + R \\ &= (2x - 1) \cdot \frac{Q(x)}{2} + R \end{aligned} \]
+
+<h3><span class="n">5.6</span>Quante radici può avere un polinomio</h3>
+<p>Sia \(P\) di grado \(n\), con una radice \(a_1\). Allora \(P(x) = (x - a_1)Q(x)\), e \(Q\) ha grado \(n - 1\).</p>
+<p>Se c'è un'altra radice \(a_2\), diversa dalla prima, sostituendola si ottiene \(0 = (a_2 - a_1) \cdot Q(a_2)\). Il primo fattore non è zero, quindi è zero il secondo: \(a_2\) è radice di \(Q\). Ogni nuova radice toglie dunque un fattore di primo grado, e il grado cala di 1. Dopo \(n\) radici resta un numero diverso da zero, che non si annulla mai.</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Un polinomio di grado \(n\) ha <strong>al massimo</strong> \(n\) radici diverse.</p>
+</div>
+<p>Al massimo, non esattamente: \(x^2 + 1\) vale sempre almeno 1, quindi tra i numeri reali non ha radici.</p>
+<p>Ne segue la risposta alla domanda lasciata aperta nei paragrafi 1.3 e 3.1. Prendiamo due polinomi \(P\) e \(Q\), di grado al massimo \(n\), che danno lo stesso valore in \(n + 1\) numeri diversi. La differenza \(P - Q\) si annulla in \(n + 1\) punti. Se non fosse il polinomio zero avrebbe più radici di quante gliene permette il suo grado. Quindi \(P - Q = 0\), e i coefficienti coincidono.</p>
+<div class="rule-box">
+  <p class="tag">Principio di identità dei polinomi</p>
+  <p>Due polinomi di grado al massimo \(n\) che coincidono per \(n + 1\) valori di \(x\) hanno gli stessi coefficienti, e coincidono per tutti gli altri.</p>
+</div>
+<p>Per i polinomi, quindi, un numero finito di prove può diventare una dimostrazione. Non contraddice il Capitolo 1: il «per ogni» lo garantisce il teorema, non gli esempi. Nella Parte IV la stessa idea servirà a costruire curve che passano per punti assegnati.</p>
+</section>
+
+<section id="scomposizione">
+<h2><span class="n">6</span>Scomposizione</h2>
+
+<h3><span class="n">6.1</span>Perché scomporre</h3>
+<p>Scomporre un polinomio significa scriverlo come <strong>prodotto</strong> di polinomi di grado minore. È il calcolo della parte 3 fatto all'indietro: si parte dai pezzi e si cerca un rettangolo.</p>
+<figure>
+<!--FIG:ricomporre-->
+<figcaption>I pezzi di \(x^2 + 5x + 6\), sciolti e ricomposti: un quadrato di lato \(x\), cinque rettangoli di lati 1 e \(x\), sei quadretti di lato 1. I lati del rettangolo sono i fattori: \((x + 3)(x + 2)\).</figcaption>
+</figure>
+<p>Il vantaggio dipende da una proprietà dei numeri, la <strong>legge di annullamento del prodotto</strong>:</p>
+\[ a \cdot b = 0 \ \Leftrightarrow\ a = 0 \ \lor\ b = 0 \]
+<p>Se \(a\) è diverso da zero, si può dividere per \(a\) e si trova \(b = 0\). L'altro verso è immediato. Con 0 funziona, con altri numeri no: da \(a \cdot b = 6\) non si ricava niente su \(a\) e \(b\) presi uno alla volta. Per questo nelle equazioni si porterà tutto da una parte, fino ad avere zero.</p>
+<p>Moltiplicare è una procedura, scomporre è una ricerca: bisogna provare. I metodi seguenti dicono dove cercare. In compenso il controllo è sempre facile, basta rifare il prodotto.</p>
+
+<h3><span class="n">6.2</span>Raccoglimento totale</h3>
+<p>È la distributiva da destra a sinistra. Si raccoglie il MCD dei termini (2.4):</p>
+\[ \begin{aligned} & 6x^3y - 9x^2y^2 + 3x^2y \\ &= 3x^2y(2x - 3y + 1) \end{aligned} \]
+<p>Dentro la parentesi va il quoziente di ogni termine per il fattore raccolto. Un termine raccolto per intero lascia 1, non sparisce. I termini dentro sono sempre tanti quanti erano fuori.</p>
+<p>È il primo metodo da provare, sempre: rende più semplice tutto ciò che segue.</p>
+
+<h3><span class="n">6.3</span>Raccoglimento parziale</h3>
+<p>In \(x^3 - 2x^2 + 3x - 6\) non c'è un fattore comune a tutti. Ce n'è uno in ogni metà:</p>
+\[ \begin{aligned} & x^3 - 2x^2 + 3x - 6 \\ &= x^2(x - 2) + 3(x - 2) \\ &= (x - 2)(x^2 + 3) \end{aligned} \]
+<p>La seconda riga non è ancora una scomposizione, perché l'ultima operazione è una somma. Lo diventa perché le due parentesi sono <strong>uguali</strong>: si raccoglie \((x - 2)\) come se fosse una lettera sola.</p>
+<p>Se le parentesi vengono opposte, si raccoglie un segno meno: \(x(x - 2) + 3(2 - x) = x(x - 2) - 3(x - 2)\). Se vengono diverse, si prova un altro raggruppamento o un altro metodo.</p>
+
+<h3><span class="n">6.4</span>Riconoscere i prodotti notevoli</h3>
+<ul>
+  <li><strong>Due termini, differenza di quadrati:</strong> \(4x^2 - 25 = (2x + 5)(2x - 5)\).</li>
+  <li><strong>Due termini, cubi:</strong> \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</li>
+  <li><strong>Tre termini, di cui due quadrati:</strong> \(9x^2 + 12x + 4\). Le basi sono \(3x\) e \(2\). Il doppio prodotto è \(2 \cdot 3x \cdot 2 = 12x\): corrisponde, quindi è \((3x + 2)^2\).</li>
+  <li><strong>Quattro termini, di cui due cubi:</strong> si controllano i due termini con il 3, e può essere il cubo di un binomio.</li>
+</ul>
+<p>Il controllo del termine misto non si può saltare. \(9x^2 + 10x + 4\) ha gli stessi quadrati, ma non è un quadrato.</p>
+<p>Anche qui \(a\) e \(b\) possono essere espressioni intere:</p>
+\[ \begin{aligned} (x + 1)^2 - 9 &= (x + 1 + 3)(x + 1 - 3) \\ &= (x + 4)(x - 2) \end{aligned} \]
+
+<h3><span class="n">6.5</span>Trinomi di secondo grado: somma e prodotto</h3>
+<p>Moltiplicando \((x + m)(x + n)\) si ottiene \(x^2 + (m + n)x + mn\). Al contrario, per scomporre \(x^2 + sx + p\) si cercano <strong>due numeri con somma \(s\) e prodotto \(p\)</strong>.</p>
+<p>Conviene partire dal prodotto, perché le possibilità sono poche. Per \(x^2 + 2x - 15\):</p>
+<ul>
+  <li>il prodotto è negativo, quindi i due numeri hanno segni opposti;</li>
+  <li>le coppie per 15 sono 1 e 15, 3 e 5;</li>
+  <li>la somma 2 si ottiene con \(5\) e \(-3\).</li>
+</ul>
+\[ x^2 + 2x - 15 = (x + 5)(x - 3) \]
+<p>Se il prodotto è positivo i segni sono uguali, e li decide la somma: \(x^2 - 5x + 6 = (x - 2)(x - 3)\).</p>
+<p><strong>Con un coefficiente davanti a \(x^2\).</strong> Per \(ax^2 + bx + c\) si cercano due numeri con somma \(b\) e prodotto \(a \cdot c\), e con quelli si spezza il termine centrale. In \(2x^2 + 7x + 3\) servono somma 7 e prodotto 6: sono 6 e 1.</p>
+\[ \begin{aligned} 2x^2 + 7x + 3 &= 2x^2 + 6x + x + 3 \\ &= 2x(x + 3) + 1(x + 3) \\ &= (x + 3)(2x + 1) \end{aligned} \]
+<p>Perché proprio \(a \cdot c\)? Se la scomposizione è \((mx + n)(px + q)\), il prodotto dà</p>
+\[ mp\,x^2 + (mq + np)x + nq \]
+<p>I due pezzi del termine centrale sono \(mq\) e \(np\). Il loro prodotto è \(mq \cdot np = mp \cdot nq\), cioè \(a \cdot c\).</p>
+<p>Se \(a\), \(b\), \(c\) sono interi e i due numeri interi non esistono, il trinomio non si scompone con coefficienti razionali. Qui lo usiamo senza dimostrarlo: il motivo è nel Capitolo 6, insieme a un criterio che non richiede tentativi.</p>
+
+<h3><span class="n">6.6</span>Cercare le radici</h3>
+<p>Per il teorema di Ruffini ogni radice dà un fattore. Ma provare tutti i numeri è impossibile. Per fortuna i candidati sono pochi.</p>
+<p>Prendiamo \(P(x) = x^3 - 4x^2 + x + 6\) e supponiamo che \(r\) sia una radice intera. Allora \(r^3 - 4r^2 + r + 6 = 0\), cioè</p>
+\[ r \cdot (r^2 - 4r + 1) = -6 \]
+<p>La parentesi è un intero, quindi \(r\) è un divisore di 6. Il ragionamento vale ogni volta che i coefficienti sono interi:</p>
+<div class="rule-box">
+  <p class="tag">Radici intere</p>
+  <p>Se i coefficienti sono interi, ogni radice intera divide il termine noto.</p>
+</div>
+<p>I candidati sono \(\pm 1, \pm 2, \pm 3, \pm 6\). \(P(1) = 4\), no. \(P(-1) = -1 - 4 - 1 + 6 = 0\), sì. Si divide per \(x + 1\) con Ruffini e si ottiene \(x^2 - 5x + 6\). Quindi</p>
+\[ \begin{aligned} P(x) &= (x + 1)(x^2 - 5x + 6) \\ &= (x + 1)(x - 2)(x - 3) \end{aligned} \]
+<p>Se il termine noto è zero, prima si raccoglie \(x\).</p>
+<p><strong>Radici frazionarie.</strong> Se il coefficiente direttivo non è 1 può esserci una radice \(\frac{m}{n}\), ridotta ai minimi termini. In quel caso \(m\) divide il termine noto e \(n\) divide il coefficiente direttivo. Per il grado 3 il motivo è questo. Sostituendo in \(c_3x^3 + c_2x^2 + c_1x + c_0\) e moltiplicando per \(n^3\):</p>
+\[ c_3m^3 + c_2m^2n + c_1mn^2 + c_0n^3 = 0 \]
+<p>I primi tre termini contengono \(m\), quindi \(m\) divide anche \(c_0n^3\). Ma \(m\) e \(n\) non hanno fattori primi in comune, quindi \(m\) divide \(c_0\). Allo stesso modo gli ultimi tre termini contengono \(n\), e \(n\) divide \(c_3\).</p>
+<p>Per \(2x^3 + x^2 + x - 1\) i candidati sono \(\pm 1\) e \(\pm\frac{1}{2}\). Funziona \(\frac{1}{2}\): \(\frac{1}{4} + \frac{1}{4} + \frac{1}{2} - 1 = 0\). Con Ruffini il quoziente è \(2x^2 + 2x + 2\), e il 2 si può spostare sull'altro fattore:</p>
+\[ \begin{aligned} & \left(x - \tfrac{1}{2}\right)(2x^2 + 2x + 2) \\ &= (2x - 1)(x^2 + x + 1) \end{aligned} \]
+
+<h3><span class="n">6.7</span>Due mosse che allargano i metodi</h3>
+<p><strong>Dare un nome a un pezzo.</strong> \(x^4 - 5x^2 + 4\) contiene solo \(x^2\) e il suo quadrato. Con \(t = x^2\) diventa \(t^2 - 5t + 4 = (t - 1)(t - 4)\). Tornando a \(x\):</p>
+\[ \begin{aligned} & (x^2 - 1)(x^2 - 4) \\ &= (x + 1)(x - 1)(x + 2)(x - 2) \end{aligned} \]
+<p><strong>Aggiungere e togliere.</strong> \(x^4 + x^2 + 1\) sarebbe il quadrato di \(x^2 + 1\) se al centro ci fosse \(2x^2\). Aggiungiamo un \(x^2\) e togliamolo:</p>
+\[ \begin{aligned} x^4 + x^2 + 1 &= (x^4 + 2x^2 + 1) - x^2 \\ &= (x^2 + 1)^2 - x^2 \\ &= (x^2 + 1 + x)(x^2 + 1 - x) \end{aligned} \]
+<p>È la stessa idea del completamento del quadrato: si aggiunge il pezzo che manca e si tiene il conto.</p>
+
+<h3><span class="n">6.8</span>In che ordine provare, e quando fermarsi</h3>
+<ol>
+  <li><strong>Raccoglimento totale</strong>, sempre per primo.</li>
+  <li><strong>Contare i termini.</strong> Due: differenza di quadrati, cubi. Tre: quadrato, somma e prodotto. Quattro: raccoglimento parziale, cubo.</li>
+  <li><strong>Radici intere o frazionarie</strong>, poi Ruffini.</li>
+  <li><strong>Riguardare ogni fattore.</strong> \(x^4 - 16 = (x^2 + 4)(x^2 - 4)\) non è finito: \(x^2 - 4\) si scompone ancora.</li>
+</ol>
+<p>Un polinomio che non si può scomporre in fattori di grado minore si dice <strong>irriducibile</strong>. È l'analogo di un numero primo. Come si sa di essere arrivati?</p>
+<ul>
+  <li><strong>Grado 1:</strong> sempre irriducibile. I gradi dei fattori si sommano, e 1 non è somma di due gradi positivi.</li>
+  <li><strong>Grado 2:</strong> l'unica scomposizione possibile è in due fattori di grado 1, e un fattore di grado 1 ha sempre una radice. Quindi senza radici non si scompone.</li>
+</ul>
+<p>\(x^2 + 9\) vale sempre almeno 9: non ha radici, quindi è irriducibile tra i reali. La somma di due quadrati non è \((x + 3)^2\) e non ha una formula. Anche \(x^2 + x + 1\) è irriducibile, e lo mostra il completamento del quadrato:</p>
+\[ x^2 + x + 1 = \left(x + \frac{1}{2}\right)^2 + \frac{3}{4} \]
+<p>È sempre almeno \(\frac{3}{4}\).</p>
+<p>Attenzione al grado 4: \(x^4 + x^2 + 1\) non ha radici, eppure si scompone in due fattori di grado 2. Il criterio delle radici vale per i gradi 2 e 3. Nel grado 3 uno dei fattori ha per forza grado 1.</p>
+<div class="note">
+  <p class="tag">Che cosa resta in sospeso</p>
+  <p>«Irriducibile» dipende dai numeri ammessi. \(x^2 - 2\) non si scompone con coefficienti razionali, ma con i reali diventa \((x + \sqrt{2})(x - \sqrt{2})\): se ne parla nel Capitolo 5. Con i numeri complessi si scompone anche \(x^2 + 1\).</p>
+  <p>Useremo anche il fatto che la scomposizione in irriducibili è unica, a parte l'ordine e i fattori numerici, come per i numeri interi. La dimostrazione è nel modulo Algebra 1 della Parte III.</p>
+</div>
+
+<h3><span class="n">6.9</span>MCD e mcm di polinomi</h3>
+<p>Dopo aver scomposto si procede come con i numeri. I fattori irriducibili fanno da numeri primi.</p>
+\[ \begin{aligned} x^2 - 4 &= (x + 2)(x - 2) \\ x^2 + 4x + 4 &= (x + 2)^2 \end{aligned} \]
+<p>Il MCD è \(x + 2\), il mcm è \((x + 2)^2(x - 2)\). Conviene lasciarli scomposti. Saranno il denominatore comune del Capitolo 3.</p>
+<p>Se scomporre è difficile, funziona anche l'algoritmo di Euclide (Capitolo 0, paragrafo 1.12): il motivo è identico, con la divisione tra polinomi al posto di quella tra interi.</p>
+</section>

@@ -1,0 +1,103 @@
+<section id="errori">
+<h2><span class="n">7</span>Errori tipici</h2>
+<p>Per ogni errore c'è anche il modo di accorgersene da soli, senza conoscere il risultato giusto.</p>
+
+<div class="errors">
+  <div class="err">
+    <h3>Sommare numeratori e denominatori</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( \dfrac{1}{2} + \dfrac{1}{3} = \dfrac{2}{5} \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( \dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6} \)</div>
+    <p class="why">Come accorgersene: \(\frac{2}{5}\) è meno di \(\frac{1}{2}\). Una somma di numeri positivi non può essere più piccola di uno degli addendi.</p>
+  </div>
+
+  <div class="err">
+    <h3>Semplificare un addendo invece di un fattore</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( \dfrac{4 + 6}{4} = 1 + 6 = 7 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( \dfrac{4 + 6}{4} = \dfrac{10}{4} = \dfrac{5}{2} \)</div>
+    <p class="why">La linea di frazione divide tutto il numeratore: \(\frac{4 + 6}{4} = \frac{4}{4} + \frac{6}{4}\). Si semplificano solo i fattori, cioè i numeri che moltiplicano tutto il numeratore e tutto il denominatore.</p>
+  </div>
+
+  <div class="err">
+    <h3>Credere che dividere rimpicciolisca sempre</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( 6 : \dfrac{1}{2} = 3 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( 6 : \dfrac{1}{2} = 6 \cdot 2 = 12 \)</div>
+    <p class="why">Come accorgersene: la domanda è «quanti mezzi stanno in 6?». Dodici. Il 3 è la metà di 6, cioè \(6 : 2\).</p>
+  </div>
+
+  <div class="err">
+    <h3>Dimenticare che la potenza viene prima del segno</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( -3^2 = 9 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( -3^2 = -(3^2) = -9 \qquad \text{mentre} \qquad (-3)^2 = 9 \)</div>
+    <p class="why">Senza parentesi l'esponente si applica solo al 3.</p>
+  </div>
+
+  <div class="err">
+    <h3>Distribuire la potenza su una somma</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( (2 + 3)^2 = 2^2 + 3^2 = 13 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( (2 + 3)^2 = 5^2 = 25 \)</div>
+    <p class="why">Come accorgersene: basta provare con due numeri. Le regole delle potenze contano fattori, e in una somma non ci sono fattori da contare.</p>
+  </div>
+
+  <div class="err">
+    <h3>Moltiplicare gli esponenti quando vanno sommati</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( 2^3 \cdot 2^2 = 2^6 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( 2^3 \cdot 2^2 = 2^5 \qquad \text{mentre} \qquad (2^3)^2 = 2^6 \)</div>
+    <p class="why">Nel dubbio si scrivono i fattori e si contano: tre più due fa cinque; due gruppi da tre fa sei.</p>
+  </div>
+
+  <div class="err">
+    <h3>Leggere l'esponente negativo come un segno meno</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( 2^{-3} = -8 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( 2^{-3} = \dfrac{1}{2^3} = \dfrac{1}{8} \)</div>
+    <p class="why">Come accorgersene: nella scala delle potenze di 2 si scende dividendo per 2. Dividendo un numero positivo per 2 non si arriva mai sotto lo zero.</p>
+  </div>
+
+  <div class="err">
+    <h3>Annullare uno sconto con l'aumento opposto</h3>
+    <p>Dopo uno sconto del 20% il prezzo è 68 €. Qual era il prezzo originale?</p>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( 68 \cdot 1{,}20 = 81{,}60 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( 68 : 0{,}80 = 85 \)</div>
+    <p class="why">Come accorgersene: scontando 81,60 del 20% si ottiene 65,28, non 68.</p>
+  </div>
+  <div class="err">
+    <h3>Cambiare solo il primo segno dopo una parentesi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(10 - (4 - 7) = 10 - 4 - 7 = -1\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(10 - (4 - 7) = 10 - 4 + 7 = 13\)</p>
+    <p class="why">Come accorgersene: prima la parentesi, \(4 - 7 = -3\), poi \(10 - (-3) = 13\). Il meno davanti moltiplica <em>tutto</em> il contenuto.</p>
+  </div>
+  <div class="err">
+    <h3>Convertire un'area con il fattore delle lunghezze</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(3 \text{ m}^2 = 300 \text{ cm}^2\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(3 \text{ m}^2 = 3 \cdot 100^2 \text{ cm}^2 = 30\,000 \text{ cm}^2\)</p>
+    <p class="why">Come accorgersene: 300 cm² è un foglio di circa 17 cm per 17. Tre metri quadrati sono un tappeto.</p>
+  </div>
+  <div class="err">
+    <h3>Fare la media di percentuali o velocità senza pesarle</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>200 g al 10% e 300 g al 20% danno il 15%.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{20 + 60}{500} = 16\%\)</p>
+    <p class="why">Come accorgersene: portare il caso all'estremo. Con 1 g al 10% e 1000 g al 20% il risultato deve essere quasi 20%, non 15%.</p>
+  </div>
+</div>
+</section>

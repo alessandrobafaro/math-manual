@@ -1,0 +1,36 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap00/figure.py",
+  "uscita": "chapters/part-1",
+  "collegamenti": {
+    "SOLUZIONI": "ch00-test-solutions.html"
+  },
+  "pagine": [
+    {
+      "file": "ch00-basic-arithmetic.html",
+      "titolo": "Chapter 0 Basic arithmetic",
+      "pezzi": [
+        "00-apertura.html",
+        "01-interi.html",
+        "02-frazioni.html",
+        "03-decimali.html",
+        "04-potenze.html",
+        "05-proporzioni.html",
+        "06-percentuali.html",
+        "07-errori.html",
+        "08-esercizi.html",
+        "09-scheda.html",
+        "10-verifica.html"
+      ],
+      "cerca": "Chapter 0 of a mathematics manual in English: integers, divisibility, fractions, decimals, powers, units of measurement, proportions, percentages. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch00-test-solutions.html",
+      "titolo": "Chapter 0 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 0, basic arithmetic, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

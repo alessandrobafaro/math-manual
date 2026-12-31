@@ -1,0 +1,202 @@
+<section id="interi">
+<h2><span class="n">1</span>Integers</h2>
+
+<h3><span class="n">1.1</span>Adding is moving</h3>
+<p>Let us put the integers \(\ldots, -2, -1, 0, 1, 2, \ldots\) on a line. Adding a positive number means moving right, subtracting it means moving left.</p>
+<figure>
+<!--FIG:linea_somma-->
+<figcaption>From 2, three steps right: \(2 + 3 = 5\). From 2, five steps left: \(2 - 5 = -3\).</figcaption>
+</figure>
+<p>Adding a negative number is moving left: \(2 + (-5)\) and \(2 - 5\) are the same move. So far there is nothing strange about negative numbers: they are the positions to the left of zero.</p>
+
+<h3><span class="n">1.2</span>Subtracting a negative number</h3>
+<p>That leaves the case \(3 - (-2)\). The rule says it equals \(3 + 2 = 5\). Why?</p>
+<p>Subtraction answers a question: <strong>\(a - b\) is the step that takes you from \(b\) to \(a\)</strong>. Indeed \(7 - 4 = 3\) because from 4 to 7 there are 3 steps to the right, and the check is \(4 + 3 = 7\).</p>
+<p>So \(3 - (-2)\) is the step that takes you from \(-2\) to 3.</p>
+<figure>
+<!--FIG:differenza-->
+<figcaption>From \(-2\) to 3 there are 5 steps to the right: \(3 - (-2) = 5\).</figcaption>
+</figure>
+<p><strong>Check:</strong> \(-2 + 5 = 3\).</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  \[ a - (-b) = a + b \]
+  <p>Subtracting \(-b\) and adding \(b\) are the same move.</p>
+</div>
+
+<h3><span class="n">1.3</span>Multiplying is building a rectangle</h3>
+<p>The product \(3 \cdot 4\) is the area of a 3 by 4 rectangle. Two properties come out of this picture.</p>
+<p><strong>Commutative.</strong> Rotating the rectangle does not change its area: \(3 \cdot 4 = 4 \cdot 3\).</p>
+<p><strong>Distributive.</strong> If you cut the rectangle into two pieces, the total area is the sum of the two areas.</p>
+<figure class="narrow">
+<!--FIG:distributiva-->
+<figcaption>\(3 \cdot (4 + 2) = 3 \cdot 4 + 3 \cdot 2\). Both calculations give 18.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Distributive property</p>
+  \[ a \cdot (b + c) = a \cdot b + a \cdot c \]
+  <p>Read from left to right it is “expanding brackets”. Read from right to left it is “taking out a common factor”.</p>
+</div>
+<p>It is the most used property in the whole manual. It is also how we do sums in our heads: \(7 \cdot 13 = 7 \cdot 10 + 7 \cdot 3 = 70 + 21 = 91\).</p>
+
+<h3><span class="n">1.4</span>Why minus times minus is plus</h3>
+<p>A positive times a negative can still be read as repeated addition: \(3 \cdot (-2) = (-2) + (-2) + (-2) = -6\). Three steps of 2 to the left.</p>
+<p>But \((-3) \cdot (-2)\) cannot be read as “add \(-2\) minus three times”. We need another route, and there are two.</p>
+
+<h4>First route: the pattern</h4>
+<p>Keep \(-2\) fixed and let the first factor go down by 1 at a time.</p>
+<div class="scroll">
+<table>
+  <tr><th>Product</th><td>\(3 \cdot (-2)\)</td><td>\(2 \cdot (-2)\)</td><td>\(1 \cdot (-2)\)</td><td>\(0 \cdot (-2)\)</td><td class="hl3">\((-1) \cdot (-2)\)</td><td class="hl3">\((-2) \cdot (-2)\)</td></tr>
+  <tr><th>Result</th><td>\(-6\)</td><td>\(-4\)</td><td>\(-2\)</td><td>\(0\)</td><td class="hl3">?</td><td class="hl3">?</td></tr>
+</table>
+</div>
+<p>Each time the first factor drops by 1, the result rises by 2. If the pattern continues past zero, the two missing results are 2 and 4.</p>
+<figure>
+<!--FIG:meno_per_meno-->
+<figcaption>The products by \(-2\) advance by 2 at each step. Continuing past zero, \((-1) \cdot (-2) = 2\) and \((-2) \cdot (-2) = 4\).</figcaption>
+</figure>
+
+<h4>Second route: the distributive property forces it</h4>
+<p>The pattern suggests the answer. The distributive property makes it compulsory. Let us work out \((-3) \cdot (-2 + 2)\) in two ways.</p>
+<ul>
+  <li>Brackets first: \(-2 + 2 = 0\), so the result is \((-3) \cdot 0 = 0\).</li>
+  <li>With the distributive property: \((-3) \cdot (-2) + (-3) \cdot 2 = (-3) \cdot (-2) - 6\).</li>
+</ul>
+<p>The two ways must give the same number:</p>
+\[ (-3) \cdot (-2) - 6 = 0 \]
+<p>The only number that gives 0 when you take away 6 is 6. So \((-3) \cdot (-2) = 6\).</p>
+<p class="idea">“Minus times minus is plus” is not a convention. It is the only choice that keeps the distributive property true for negative numbers too.</p>
+<div class="rule-box">
+  <p class="tag">Rule of signs</p>
+  <p>Equal signs give a positive product, different signs a negative one. The same holds for division, because dividing is the inverse of multiplying: \((-6) \div (-2) = 3\), since \(3 \cdot (-2) = -6\).</p>
+</div>
+
+<h3><span class="n">1.5</span>The order of operations</h3>
+<p>What is \(2 + 3 \cdot 4\)? It is 14, because the product is done first. This time it <strong>is</strong> a convention: no law forces it, but without an agreement the same expression would give 14 to some people and 20 to others.</p>
+<p>The choice has a practical reason: with products before sums, expressions like \(3x^2 + 2x + 1\) can be written without brackets.</p>
+<div class="rule-box">
+  <p class="tag">Convention</p>
+  <ol>
+    <li>First whatever is inside brackets.</li>
+    <li>Then powers.</li>
+    <li>Then multiplications and divisions, from left to right.</li>
+    <li>Finally additions and subtractions, from left to right.</li>
+  </ol>
+</div>
+<p>“From left to right” matters: \(8 - 3 + 2 = 5 + 2 = 7\), not \(8 - 5 = 3\). And \(12 \div 2 \cdot 3 = 6 \cdot 3 = 18\), not \(12 \div 6 = 2\).</p>
+<p>An example with every level:</p>
+\[ \begin{aligned} 2 + 3 \cdot (7 - 5)^2 &= 2 + 3 \cdot 2^2 \\ &= 2 + 3 \cdot 4 \\ &= 2 + 12 = 14 \end{aligned} \]
+
+<h3><span class="n">1.6</span>Division, divisors, prime numbers</h3>
+<p>Dividing is the inverse operation of multiplying: <strong>\(a \div b\) is the number that, multiplied by \(b\), gives \(a\)</strong>. So \(12 \div 4 = 3\) because \(3 \cdot 4 = 12\).</p>
+<p>This definition shows why <strong>you cannot divide by zero</strong>. \(5 \div 0\) would have to be a number that gives 5 when multiplied by 0. But every number multiplied by 0 gives 0: no number works. With \(0 \div 0\) the problem is the opposite: every number multiplied by 0 gives 0, so all of them would work. In both cases the division has no result.</p>
+<p>A <strong>divisor</strong> of an integer is an integer that divides it with no remainder: the positive divisors of 12 are 1, 2, 3, 4, 6, 12. A <strong>prime number</strong> is an integer greater than 1 whose only positive divisors are 1 and itself: 2, 3, 5, 7, 11, 13 and so on.</p>
+<p>Every integer greater than 1 can be written as a product of primes, and in one way only, apart from the order of the factors. For example \(60 = 2^2 \cdot 3 \cdot 5\). This fact is called the fundamental theorem of arithmetic. Here we use it without proof: the proof is in the Algebra 1 module of Part III.</p>
+
+<h4>Greatest common divisor and least common multiple</h4>
+<p>The greatest common divisor, GCD, of two numbers is the largest integer that divides them both. A rectangle shows it well: the GCD of 18 and 12 is the side of the largest square tile that covers an 18 by 12 floor without cutting.</p>
+<figure class="narrow">
+<!--FIG:mcd_piastrelle-->
+<figcaption>The side 6 fits 3 times into 18 and 2 times into 12. No larger tile fits a whole number of times into both sides: \(\text{GCD}(18, 12) = 6\).</figcaption>
+</figure>
+<p>With factorizations the GCD can be found without trial and error. Write \(12 = 2^2 \cdot 3\) and \(18 = 2 \cdot 3^2\).</p>
+<ul>
+  <li><strong>GCD:</strong> the primes in common, each with the smaller exponent. A common divisor can contain a prime only as many times as the number that has fewer of it. So \(\text{GCD} = 2 \cdot 3 = 6\).</li>
+  <li><strong>LCM</strong>, the least common multiple: all the primes, each with the larger exponent. A common multiple must contain each prime at least as many times as the number that has more of it. So \(\text{LCM} = 2^2 \cdot 3^2 = 36\).</li>
+</ul>
+<p><strong>Check:</strong> \(36 = 12 \cdot 3 = 18 \cdot 2\), and no common multiple is smaller. It is also true that \(\text{GCD} \cdot \text{LCM} = 6 \cdot 36 = 216 = 12 \cdot 18\): between “smaller exponent” and “larger exponent”, every factor of the two numbers is taken exactly once.</p>
+
+<h3><span class="n">1.7</span>Order and absolute value</h3>
+<p>\(a &lt; b\) means that \(a\) lies to the left of \(b\) on the line. So \(-7 &lt; -3\), even though 7 is larger than 3.</p>
+<p>Multiplying by \(-1\) flips the line around zero. What was on the left ends up on the right, and <strong>the direction of the inequality reverses</strong>.</p>
+<figure>
+<!--FIG:specchio-->
+<figcaption>2 lies to the left of 5. After the flip, \(-2\) lies to the right of \(-5\): we go from \(2 &lt; 5\) to \(-2 &gt; -5\).</figcaption>
+</figure>
+<p>This is why, in Chapter 4, multiplying an inequality by a negative number will reverse its direction. Adding a number instead shifts the whole line without flipping it, and the direction stays.</p>
+<p>The <strong>absolute value</strong> \(|a|\) is the distance of \(a\) from zero: \(|5| = 5\) and \(\lvert -5 \rvert = 5\). More generally \(|a - b|\) is the distance between \(a\) and \(b\): between \(-2\) and 3 it is \(\lvert -2 - 3 \rvert = \lvert -5 \rvert = 5\), and swapping the two numbers does not change the result.</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>\(|a| = a\) if \(a \geq 0\), and \(|a| = -a\) if \(a &lt; 0\).</p>
+  <p>In the second case, \(-a\) is a <em>positive</em> number: if \(a = -5\), then \(-a = 5\). A minus sign in front of a letter changes the sign, it does not make things negative.</p>
+</div>
+
+<h3><span class="n">1.8</span>Moving, grouping, removing brackets</h3>
+<p>Addition and multiplication are commutative (order does not matter) and <strong>associative</strong> (grouping does not matter). Subtraction and division are not:</p>
+\[ (8 - 3) - 2 = 3 \qquad 8 - (3 - 2) = 7 \]
+<p>The remedy is to read every subtraction as adding the opposite. \(17 - 28 + 83 - 22\) is the sum of four numbers, \(17\), \(-28\), \(83\), \(-22\), and a sum can be reordered:</p>
+\[ (17 + 83) - (28 + 22) = 100 - 50 = 50 \]
+<p>Each number moves <strong>together with its sign</strong>. This also applies to brackets preceded by a minus.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  \[ a - (b - c) = a - b + c \]
+  <p>A minus in front of brackets is a multiplication by \(-1\). By the distributive property \((-1) \cdot (b - c) = -b + c\): <em>all</em> the signs inside change.</p>
+</div>
+<p><strong>Check:</strong> \(10 - (4 - 7) = 10 - (-3) = 13\), and \(10 - 4 + 7 = 13\).</p>
+<p>Division has a useful property of its own, which we will call the <strong>invariance property</strong>: if you multiply or divide both terms by the same number, the quotient does not change. So \(350 \div 25 = 1400 \div 100 = 14\), multiplying everything by 4. In part 2 the same property will be called “equivalent fractions”.</p>
+
+<h3><span class="n">1.9</span>Division with remainder</h3>
+<p>Division between integers is not always exact. How many groups of 7 are there in 47?</p>
+<figure>
+<!--FIG:resto-->
+<figcaption>Six groups of 7 reach 42. That leaves 5, too few for another group: \(47 = 7 \cdot 6 + 5\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Division with remainder</p>
+  \[ a = b \cdot q + r \qquad \text{with } 0 \leq r &lt; b \]
+  <p>\(q\) is the quotient, \(r\) the remainder. The condition \(r &lt; b\) says that the division is finished: if the remainder were \(b\) or more, another group would fit. This is why \(q\) and \(r\) are determined in one way only.</p>
+</div>
+<p>The remainder is often more interesting than the quotient. If today is Monday, what day will it be in 100 days? Days repeat every 7, and \(100 = 7 \cdot 14 + 2\): 14 whole weeks go by, plus 2 days. Wednesday.</p>
+<p>Remainders also give a way of writing numbers that will be useful in proofs. Dividing by 2, the remainder is 0 or 1: <strong>every even integer can be written as \(2k\), every odd one as \(2k + 1\)</strong>, with \(k\) an integer.</p>
+<p>With negative numbers the remainder must still be at least 0 and less than \(b\). To divide \(-17\) by 5, go down to \(-20\) and come back up by 3: \(-17 = 5 \cdot (-4) + 3\).</p>
+<p>The same expression \(a = b \cdot q + r\) will come back unchanged in Chapter 2, with polynomials in place of numbers.</p>
+
+<h3><span class="n">1.10</span>Divisibility tests, and why they work</h3>
+<p>All the tests come from a single idea: <strong>remove from the number a piece that is certainly divisible, and look at what is left.</strong></p>
+<p><strong>By 2, 5 and 10.</strong> \(3478 = 3470 + 8\). The first piece is a multiple of 10, so it is divisible by 2, by 5 and by 10. The last digit decides.</p>
+<p><strong>By 4.</strong> \(3478 = 3400 + 78\). The first piece is a multiple of 100, and \(100 = 4 \cdot 25\). The last two digits decide: 78 is not divisible by 4, so neither is 3478.</p>
+<p><strong>By 3 and by 9.</strong> 10, 100 and 1000 are 1 more than a multiple of 9: \(10 = 9 + 1\), \(100 = 99 + 1\), \(1000 = 999 + 1\). So</p>
+\[ \begin{aligned} 4572 &= 4 \cdot 1000 + 5 \cdot 100 + 7 \cdot 10 + 2 \\ &= (4 \cdot 999 + 5 \cdot 99 + 7 \cdot 9) \\ &\quad + (4 + 5 + 7 + 2) \end{aligned} \]
+<p>The first bracket is divisible by 9, and therefore by 3 as well. What is left is the sum of the digits: 18. It is divisible by 9, and so is 4572.</p>
+<p><strong>By 11.</strong> The powers of 10 are alternately one unit below and one unit above a multiple of 11: \(10 = 11 - 1\), \(100 = 99 + 1\), \(1000 = 1001 - 1\). So the digits are added with alternating signs, starting from the right with a plus. For 2728: \(8 - 2 + 7 - 2 = 11\), divisible. Indeed \(2728 = 11 \cdot 248\).</p>
+<div class="scroll">
+<table>
+  <tr><th>Divisible by</th><th>if this is divisible by the same number</th></tr>
+  <tr><td>2, 5, 10</td><td>the last digit</td></tr>
+  <tr><td>4, 25</td><td>the number formed by the last two digits</td></tr>
+  <tr><td>3, 9</td><td>the sum of the digits</td></tr>
+  <tr><td>11</td><td>the sum of the digits with alternating signs</td></tr>
+</table>
+</div>
+<p>The tests can be combined only if the two numbers have no prime factors in common. Divisible by 2 and by 3 means divisible by 6. But divisible by 2 and by 4 does not mean divisible by 8: just look at 12.</p>
+
+<h3><span class="n">1.11</span>Recognizing and using prime numbers</h3>
+<p>Is 97 prime? There is no need to try every number up to 96. Divisors come in pairs: if \(97 = a \cdot b\), the two factors cannot both be greater than 10, because the product would exceed 100. So a divisor, if there were one, would be found by 10. And it is enough to try the primes: 2, 3, 5, 7. None of them divides 97, so it is prime.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>To find out whether \(n\) is prime, try the prime numbers whose square does not exceed \(n\). If none of them divides it, \(n\) is prime.</p>
+</div>
+<p>For 221: \(15^2 = 225\) is larger, so try 2, 3, 5, 7, 11, 13. The 13 works: \(221 = 13 \cdot 17\). It is not prime.</p>
+<p><strong>Why is 1 not prime?</strong> It is a choice. If it were, factorization would no longer be unique: \(6 = 2 \cdot 3 = 1 \cdot 2 \cdot 3 = 1 \cdot 1 \cdot 2 \cdot 3\).</p>
+<p>To <strong>factorize</strong> a number, divide by the smallest prime as long as you can, then move on to the next:</p>
+\[ \begin{aligned} 360 &= 2 \cdot 180 = 2^2 \cdot 90 \\ &= 2^3 \cdot 45 = 2^3 \cdot 3^2 \cdot 5 \end{aligned} \]
+<p>The factorization also tells you how many divisors there are. A divisor of 360 is built by choosing how many 2s to take (0, 1, 2 or 3), how many 3s (0, 1 or 2) and how many 5s (0 or 1). The number of choices is \(4 \cdot 3 \cdot 2 = 24\): 360 has 24 positive divisors.</p>
+<p>The prime numbers never end. The proof is short and very beautiful: it is in Chapter 1, section 5.3.</p>
+
+<h3><span class="n">1.12</span>Euclid’s algorithm</h3>
+<p>With large numbers, factorizing into primes is slow. There is a method for the GCD that does not need it, and it is the tile method. Take a 48 by 18 floor and remove the largest possible squares each time.</p>
+<figure>
+<!--FIG:euclide-->
+<figcaption>Two squares of side 18, then one of side 12, then two of side 6, and the rectangle is used up. The last side, 6, is the GCD.</figcaption>
+</figure>
+<p>In numbers, these are divisions with remainder, one after another:</p>
+\[ \begin{aligned} 48 &= 18 \cdot 2 + 12 \\ 18 &= 12 \cdot 1 + 6 \\ 12 &= 6 \cdot 2 + 0 \end{aligned} \]
+<p><strong>Why it works.</strong> A number that divides 48 and 18 also divides \(48 - 18 \cdot 2 = 12\). And a number that divides 18 and 12 also divides \(18 \cdot 2 + 12 = 48\). So the pairs \((48, 18)\) and \((18, 12)\) have the same common divisors, and the same GCD. The numbers get smaller at each step, and when the remainder is 0 the GCD is the other number.</p>
+<div class="rule-box">
+  <p class="tag">Euclid’s algorithm</p>
+  <p>Divide the larger by the smaller. Then divide the smaller by the remainder, and keep going. The last nonzero remainder is the GCD.</p>
+</div>
+<p>With 2024 and 748 five lines are enough: the remainders are 528, 220, 88, 44, 0. The GCD is 44. The LCM follows at once, because GCD times LCM gives the product of the two numbers.</p>
+<p><strong>GCD or LCM, in a word problem?</strong> You need the GCD when things are <em>divided</em> into equal parts that are as large as possible, like the tiles. You need the LCM when two things <em>repeat</em> and have to meet again: two buses that pass every 12 and every 18 minutes coincide every 36 minutes.</p>
+</section>

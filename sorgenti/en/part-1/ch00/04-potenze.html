@@ -1,0 +1,95 @@
+<section id="potenze">
+<h2><span class="n">4</span>Powers</h2>
+
+<h3><span class="n">4.1</span>The rules come from counting factors</h3>
+<p>With a positive integer exponent, \(a^n\) is the product of \(n\) factors equal to \(a\). The laws of exponents are nothing more than ways of counting those factors.</p>
+<p><strong>Product of powers with the same base.</strong> Three factors plus two factors make five factors:</p>
+\[ 2^3 \cdot 2^2 = \underbrace{2 \cdot 2 \cdot 2}_{3 \text{ factors}} \cdot \underbrace{2 \cdot 2}_{2 \text{ factors}} = 2^5 \]
+<p><strong>Power of a power.</strong> Two groups of three factors make six factors:</p>
+\[ (2^3)^2 = \underbrace{2 \cdot 2 \cdot 2}_{3 \text{ factors}} \cdot \underbrace{2 \cdot 2 \cdot 2}_{3 \text{ factors}} = 2^6 \]
+<p><strong>Power of a product.</strong> Reordering the factors, which the commutative property allows:</p>
+\[ \begin{aligned} (2 \cdot 5)^3 &= (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \\ &= (2 \cdot 2 \cdot 2) \cdot (5 \cdot 5 \cdot 5) \\ &= 2^3 \cdot 5^3 \end{aligned} \]
+<p><strong>Quotient of powers with the same base.</strong> Two factors on top cancel with the two below:</p>
+\[ \frac{2^5}{2^2} = \frac{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}{2 \cdot 2} = 2^3 \]
+<div class="rule-box">
+  <p class="tag">Rules</p>
+  \[ a^m \cdot a^n = a^{m+n} \qquad (a^m)^n = a^{m \cdot n} \]
+  \[ (a \cdot b)^n = a^n \cdot b^n \qquad \frac{a^m}{a^n} = a^{m-n} \]
+  <p>The first and the last hold only with the <strong>same base</strong>. There is no rule for \(2^3 \cdot 5^2\): it is \(8 \cdot 25 = 200\) and that is all.</p>
+</div>
+<p>All these rules are about products. <strong>There are none for sums:</strong> \((2 + 3)^2 = 5^2 = 25\), while \(2^2 + 3^2 = 4 + 9 = 13\). A square of side \(2 + 3\) shows the reason: besides the two squares \(2^2\) and \(3^2\) it contains two rectangles \(2 \cdot 3\). Chapter 2 starts from there.</p>
+
+<h3><span class="n">4.2</span>Zero and negative exponents</h3>
+<p>“Multiplying 2 by itself zero times”, or “minus one time”, means nothing. The definition by factors does not reach this far. The meaning of \(2^0\) and \(2^{-1}\) has to be <em>chosen</em>, and it is chosen so that the rules we have just seen keep working.</p>
+<p>Look at the powers of 2 going down. Each step down removes a factor, that is, divides by 2.</p>
+<figure class="narrow">
+<!--FIG:scala_potenze-->
+<figcaption>Continuing the staircase below \(2^1\) with the same move, dividing by 2, we get \(2^0 = 1\), \(2^{-1} = \frac{1}{2}\), \(2^{-2} = \frac{1}{4}\).</figcaption>
+</figure>
+<p>We reach the same conclusion by asking that the rule \(a^m \cdot a^n = a^{m+n}\) stay true.</p>
+<ul>
+  <li><strong>Zero exponent.</strong> We need \(2^3 \cdot 2^0 = 2^{3+0} = 2^3\). So \(2^0\) is a number that gives 8 when multiplied by 8: it can only be 1.</li>
+  <li><strong>Negative exponent.</strong> We need \(2^3 \cdot 2^{-3} = 2^{3-3} = 2^0 = 1\). So \(2^{-3}\) is the number that gives 1 when multiplied by \(2^3\): it is the reciprocal, \(\frac{1}{2^3} = \frac{1}{8}\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  \[ a^0 = 1 \qquad a^{-n} = \frac{1}{a^n} \]
+  <p>For every \(a \neq 0\).</p>
+  <p>A negative exponent does not make the number negative: it indicates the reciprocal.</p>
+</div>
+<p>With this choice the quotient rule always holds, even when there are more factors below than on top: \(\frac{2^2}{2^5} = 2^{2-5} = 2^{-3} = \frac{1}{8}\). <strong>Check:</strong> \(\frac{4}{32} = \frac{1}{8}\).</p>
+<p>A negative exponent flips a fraction over: \(\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^{2} = \frac{9}{4}\).</p>
+<p>The condition \(a \neq 0\) is needed because with base 0 the staircase does not go down: you would have to divide by 0. The case \(0^0\) is a separate one, and we return to it in Chapter 16.</p>
+
+<h3><span class="n">4.3</span>Powers and signs</h3>
+<p>For a negative base the rule of signs is enough: the minus signs pair up two by two.</p>
+<ul>
+  <li>Even exponent, positive result: \((-2)^4 = 16\).</li>
+  <li>Odd exponent, negative result: \((-2)^3 = -8\).</li>
+</ul>
+<p>Watch the brackets. By the order of operations the power comes before the sign, so \(-2^4\) means \(-(2^4) = -16\). On the other hand \((-2)^4 = 16\).</p>
+
+<h3><span class="n">4.4</span>Powers of 10 and scientific notation</h3>
+<p>Powers of 10 count how far the decimal point moves: \(10^3 = 1000\), \(10^{-2} = \frac{1}{100} = 0.01\).</p>
+<p><strong>Scientific notation</strong> writes a number as a number from 1 up to (but not including) 10, times a power of 10. The average distance between the Earth and the Moon, about 384,400 km, becomes \(3.844 \cdot 10^5\) km. A small number like \(0.00025\) becomes \(2.5 \cdot 10^{-4}\).</p>
+<p>The advantage is that in products the laws of exponents do the work:</p>
+\[ \begin{aligned} (3 \cdot 10^4) \cdot (2 \cdot 10^{-7}) &= (3 \cdot 2) \cdot 10^{4 + (-7)} \\ &= 6 \cdot 10^{-3} = 0.006 \end{aligned} \]
+
+<h3><span class="n">4.5</span>Same exponent, different bases</h3>
+<p>The rules in section 4.1 also cover the quotient with the same exponent. Counting the factors:</p>
+\[ \left(\frac{2}{3}\right)^3 = \frac{2}{3} \cdot \frac{2}{3} \cdot \frac{2}{3} = \frac{2^3}{3^3} \]
+<div class="rule-box">
+  <p class="tag">Rules</p>
+  \[ a^n \cdot b^n = (a \cdot b)^n \qquad \frac{a^n}{b^n} = \left(\frac{a}{b}\right)^n \]
+</div>
+<p>Read in this direction, they save work: \(2^7 \cdot 5^7 = 10^7\), and \(15^4 \div 5^4 = 3^4 = 81\).</p>
+<p>If the bases are different but related, bring them to the same base: \(4^3 \cdot 8^2 = (2^2)^3 \cdot (2^3)^2 = 2^6 \cdot 2^6 = 2^{12}\).</p>
+<p>To <strong>compare</strong> two powers, look for a common base or a common exponent. Which is larger, \(2^{30}\) or \(3^{20}\)? Both exponents are multiples of 10: \(2^{30} = (2^3)^{10} = 8^{10}\) and \(3^{20} = (3^2)^{10} = 9^{10}\). The winner is \(3^{20}\).</p>
+<p>Be careful with bases between 0 and 1: there, raising the exponent makes things smaller. \(\left(\frac{1}{2}\right)^3 = \frac{1}{8}\) is less than \(\left(\frac{1}{2}\right)^2 = \frac{1}{4}\), because each extra factor is a number less than 1.</p>
+
+<h3><span class="n">4.6</span>Adding and comparing in scientific notation</h3>
+<p>There is no law of exponents for sums, so you need the same power of 10, which you then take out with the distributive property:</p>
+\[ \begin{aligned} 3 \cdot 10^5 + 4 \cdot 10^4 &= 3 \cdot 10^5 + 0.4 \cdot 10^5 \\ &= 3.4 \cdot 10^5 \end{aligned} \]
+<p>To compare, look at the exponent first. The average distance of the Sun from the Earth is about \(1.496 \cdot 10^8\) km, that of the Moon \(3.844 \cdot 10^5\) km. How many times farther away is the Sun?</p>
+\[ \frac{1.496 \cdot 10^8}{3.844 \cdot 10^5} \approx 0.389 \cdot 10^3 = 389 \]
+<p>About 400 times. The exponent alone already gave the idea: between \(10^5\) and \(10^8\) there are three <strong>orders of magnitude</strong>, that is, three factors of 10.</p>
+
+<h3><span class="n">4.7</span>Changing units of measurement</h3>
+<p>Changing units is multiplying by 1, written in a convenient way. One kilometer and a thousand meters are the same length, so the fraction \(\frac{1000 \text{ m}}{1 \text{ km}}\) equals 1. The same goes for \(\frac{1 \text{ h}}{3600 \text{ s}}\). Units cancel like factors:</p>
+\[ 90\ \frac{\text{km}}{\text{h}} = 90 \cdot \frac{1000 \text{ m}}{3600 \text{ s}} = 25\ \frac{\text{m}}{\text{s}} \]
+<p>Between km/h and m/s the factor is always \(\frac{3600}{1000} = 3.6\): divide to go to m/s, multiply to come back.</p>
+<p><strong>Areas and volumes.</strong> A meter is 10 decimeters, but a <em>square</em> meter is not 10 square decimeters.</p>
+<figure class="narrow">
+<!--FIG:metro_quadrato-->
+<figcaption>A square of side 1 m contains 10 rows of 10 little squares of side 1 dm: \(1 \text{ m}^2 = 100 \text{ dm}^2\).</figcaption>
+</figure>
+<p>The factor has to be applied to every dimension, so it is squared for areas and cubed for volumes:</p>
+<div class="scroll">
+<table>
+  <tr><th>Length</th><td>1 m = 10 dm</td><td>1 m = \(10^2\) cm</td><td>1 km = \(10^3\) m</td></tr>
+  <tr><th>Area</th><td>1 m² = \(10^2\) dm²</td><td>1 m² = \(10^4\) cm²</td><td>1 km² = \(10^6\) m²</td></tr>
+  <tr><th>Volume</th><td>1 m³ = \(10^3\) dm³</td><td>1 m³ = \(10^6\) cm³</td><td>1 km³ = \(10^9\) m³</td></tr>
+</table>
+</div>
+<p>A liter is 1 dm³. So a cubic meter of water is 1000 liters.</p>
+</section>

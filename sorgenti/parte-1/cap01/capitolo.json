@@ -1,0 +1,26 @@
+{
+  "uscita": "capitoli/parte-1",
+  "collegamenti": {
+    "SOLUZIONI": "cap01-soluzioni-verifica.html",
+    "CAP0": "cap00-aritmetica-di-base.html"
+  },
+  "pagine": [
+    {
+      "file": "cap01-insiemi-e-logica.html",
+      "titolo": "Capitolo 1 Insiemi e logica",
+      "cerca": "Capitolo 1 di un manuale di matematica in italiano: insiemi, intervalli, operazioni tra insiemi, connettivi logici, implicazione, quantificatori, prime dimostrazioni. Pagina di studio con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "teoria.html",
+        "esercizi.html"
+      ]
+    },
+    {
+      "file": "cap01-soluzioni-verifica.html",
+      "titolo": "Capitolo 1 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 1, insiemi e logica elementare, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "soluzioni.html"
+      ]
+    }
+  ]
+}

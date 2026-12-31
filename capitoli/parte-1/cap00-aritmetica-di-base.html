@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capitolo 0 Aritmetica di base</title>
+<meta name="claude:search" content="Capitolo 0 di un manuale di matematica in italiano: numeri interi, divisibilità, frazioni, decimali, potenze, unità di misura, proporzioni, percentuali. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stile comune a tutte le pagine del manuale.
+   Layout: una sola colonna di lettura; ogni figura sta subito dopo la frase che la annuncia.
+   Colori dei pezzi nelle figure: f1 blu, f2 giallo, f3 rosso, f4 verde. Lo stesso oggetto
+   tiene lo stesso colore in tutto il capitolo. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f6f8fc;
+  --paper: #ffffff;
+  --ink: #1b2536;
+  --muted: #566275;
+  --rule: #d3dbe8;
+  --grid: #e1e8f3;
+  --accent: #2446c9;
+  --f1-fill: #cfdcff; --f1-line: #2446c9;
+  --f2-fill: #ffe2a3; --f2-line: #9a6100;
+  --f3-fill: #ffc9c4; --f3-line: #bf3327;
+  --f4-fill: #c5ecd6; --f4-line: #1a7449;
+  --ok: #1a7449;
+  --bad: #bf3327;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+    --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+    --f1-fill: #24356e; --f1-line: #93abff;
+    --f2-fill: #574112; --f2-line: #f0bd55;
+    --f3-fill: #5c2522; --f3-line: #ff9288;
+    --f4-fill: #1b5a3c; --f4-line: #63d39d;
+    --ok: #63d39d; --bad: #ff9288;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+  --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+  --f1-fill: #24356e; --f1-line: #93abff;
+  --f2-fill: #574112; --f2-line: #f0bd55;
+  --f3-fill: #5c2522; --f3-line: #ff9288;
+  --f4-fill: #1b5a3c; --f4-line: #63d39d;
+  --ok: #63d39d; --bad: #ff9288;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.page > *, section > * { margin: 0; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.55rem; font-weight: 700; margin-top: 2.2rem !important;
+  padding-top: 1.4rem; border-top: 1px solid var(--rule);
+}
+h2 .n, h3 .n { color: var(--accent); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1rem !important; }
+h4 { font-size: 1rem; font-weight: 700; }
+.lead { font-size: 1.15rem; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+li > ul, li > ol { margin-top: 0.35rem; }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.3em 0 !important; padding: 0.15em 0; font-size: 1.1em; }
+
+/* Riquadri */
+.note, .rule-box {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.note > *, .rule-box > * { margin: 0; min-width: 0; }
+.rule-box { border-color: var(--accent); }
+.tag {
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.idea { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.08rem; }
+.why { font-size: 0.95rem; color: var(--muted); }
+
+/* Indice del capitolo */
+.toc { font-family: var(--font-ui); columns: 2 14rem; column-gap: 2rem; display: block; padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+/* Figure */
+figure { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin: 0.3rem 0 !important; }
+figure > svg { width: 100%; max-width: 28rem; height: auto; display: block; }
+figure.wide > svg { max-width: 36rem; }
+figure.narrow > svg { max-width: 20rem; }
+figcaption { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); text-align: center; max-width: 34rem; line-height: 1.4; }
+svg text { font-family: var(--font-ui); font-size: 13px; fill: var(--ink); }
+svg text.v { font-family: var(--font-body); font-style: italic; font-size: 15px; }
+svg text.big { font-size: 16px; font-weight: 700; }
+svg text.small { font-size: 11px; fill: var(--muted); }
+svg text.tiny { font-size: 10px; fill: var(--muted); }
+svg text.t1 { fill: var(--f1-line); font-weight: 700; }
+svg text.t2 { fill: var(--f2-line); font-weight: 700; }
+svg text.t3 { fill: var(--f3-line); font-weight: 700; }
+svg text.t4 { fill: var(--f4-line); font-weight: 700; }
+.f0 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1 { fill: var(--f1-fill); stroke: var(--f1-line); stroke-width: 1.4; }
+.f2 { fill: var(--f2-fill); stroke: var(--f2-line); stroke-width: 1.4; }
+.f3 { fill: var(--f3-fill); stroke: var(--f3-line); stroke-width: 1.4; }
+.f4 { fill: var(--f4-fill); stroke: var(--f4-line); stroke-width: 1.4; }
+.hole { fill: none; stroke: var(--f3-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cells { stroke: var(--ink); stroke-width: 0.6; opacity: 0.3; fill: none; }
+.tick { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fracbar { stroke: var(--ink); stroke-width: 1; fill: none; }
+.axis { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.gridline { stroke: var(--grid); stroke-width: 1; fill: none; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.curve { stroke: var(--f1-line); stroke-width: 2.2; fill: none; }
+.arc { stroke: var(--f2-line); stroke-width: 1.6; fill: none; }
+.arc1 { stroke: var(--f1-line); stroke-width: 1.6; fill: none; }
+.arc3 { stroke: var(--f3-line); stroke-width: 1.6; fill: none; }
+.arrowhead { fill: var(--f2-line); }
+.arrowhead1 { fill: var(--f1-line); }
+.arrowhead3 { fill: var(--f3-line); }
+.band { stroke: var(--f2-line); stroke-width: 4; fill: none; }
+.pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.pt1 { fill: var(--f1-line); stroke: var(--paper); stroke-width: 1.5; }
+.pt3 { fill: var(--f3-line); stroke: var(--paper); stroke-width: 1.5; }
+
+/* Passi con numeri e lettere affiancati */
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 0.9rem; }
+.steps > li {
+  counter-increment: s; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+}
+.steps > li > * { margin: 0; }
+.steps .what::before { content: "Passo " counter(s) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+.pair > div { min-width: 0; overflow-x: auto; }
+.pair .k { display: block; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+
+/* Tabelle */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0 auto; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+th { background: var(--paper); font-weight: 700; }
+td.hl1 { background: var(--f1-fill); }
+td.hl2 { background: var(--f2-fill); }
+td.hl3 { background: var(--f3-fill); }
+
+/* Errori tipici */
+.errors { display: flex; flex-direction: column; gap: 0.9rem; }
+.err { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.err > * { margin: 0; min-width: 0; }
+.err h3 { margin-top: 0 !important; font-size: 1.05rem; }
+.verdict { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.verdict.no { color: var(--bad); }
+.verdict.yes { color: var(--ok); }
+.err .row { overflow-x: auto; }
+
+/* Esercizi */
+.ex { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex > * { margin: 0; min-width: 0; }
+.ex .q::before { content: attr(data-n) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 1rem; }
+summary { font-family: var(--font-ui); font-weight: 500; cursor: pointer; color: var(--accent); }
+details > div { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.6rem; }
+details > div > * { margin: 0; min-width: 0; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scheda di sintesi */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.sheet > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.sheet > div > * { margin: 0; min-width: 0; }
+.sheet .from { font-size: 0.9rem; color: var(--muted); }
+.sheet .formula { overflow-x: auto; }
+
+/* Verifica */
+.exam { counter-reset: e; list-style: none; padding: 0; gap: 0.9rem; }
+.exam > li { counter-increment: e; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.exam > li > * { margin: 0; min-width: 0; }
+.exam > li::before { content: "Esercizio " counter(e); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+footer { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); }
+
+/* Classi usate dal Capitolo 1: diagrammi di Venn, alberi, intervalli */
+.res { fill: var(--f4-fill); stroke: none; }
+.ca, .cb, .cc { fill: none; stroke-width: 1.8; }
+.ca { stroke: var(--f1-line); }
+.cb { stroke: var(--f2-line); }
+.cc { stroke: var(--f4-line); }
+.ramo_si { stroke: var(--f1-line); stroke-width: 1.6; }
+.ramo_no { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.band4 { stroke: var(--f4-line); stroke-width: 4; }
+.band3 { stroke: var(--f3-line); stroke-width: 4; }
+.pieno4 { fill: var(--f4-line); stroke: var(--f4-line); stroke-width: 2; }
+.vuoto4 { fill: var(--bg); stroke: var(--f4-line); stroke-width: 2; }
+.pieno3 { fill: var(--f3-line); stroke: var(--f3-line); stroke-width: 2; }
+.vuoto3 { fill: var(--bg); stroke: var(--f3-line); stroke-width: 2; }
+.grigio { fill: var(--muted); }
+.pt2, .p2 { fill: var(--f2-line); }
+.p1 { fill: var(--f1-line); }
+svg text.ins { fill: var(--ink); }
+td.no { background: var(--f3-fill); font-weight: 700; }
+td.si { background: var(--f4-fill); font-weight: 700; }
+td.l { text-align: left; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        /* Tiene la punteggiatura attaccata alla formula. */
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+          var n = m.nextSibling;
+          var hit = n && n.nodeType === 3 && n.data.match(/^[.,;:?!)»”’]+/);
+          var q = m.previousSibling;
+          var apre = q && q.nodeType === 3 && /[«“(]$/.test(q.data);
+          if (!hit && !apre) return;
+          var s = document.createElement('span');
+          s.style.whiteSpace = 'nowrap';
+          m.parentNode.insertBefore(s, m);
+          if (apre) { s.appendChild(document.createTextNode(q.data.slice(-1))); q.data = q.data.slice(0, -1); }
+          s.appendChild(m);
+          if (hit) { s.appendChild(document.createTextNode(hit[0])); n.data = n.data.slice(hit[0].length); }
+        });
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<main class="page">
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 0</p>
+<h1>Aritmetica di base</h1>
+
+<p class="lead">Le regole dell'aritmetica le conosci già: meno per meno fa più, per dividere due frazioni si capovolge la seconda, un numero elevato a zero fa uno. Questo capitolo non le ripete. Spiega perché sono vere.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Tutta l'algebra dei prossimi capitoli è aritmetica fatta con le lettere al posto dei numeri. Per sommare \(\frac{a}{b} + \frac{c}{d}\) si usa la stessa regola di \(\frac{1}{2} + \frac{1}{3}\). Per semplificare \(\frac{x^5}{x^2}\) si usa la stessa regola di \(\frac{2^5}{2^2}\).</p>
+<p>Chi ha imparato le regole a memoria con i numeri deve reimpararle a memoria con le lettere, e poi ancora con le funzioni. Chi sa da dove vengono le ricostruisce quando servono, e si accorge da solo quando una «regola» è inventata, come \((a+b)^2 = a^2 + b^2\).</p>
+<p>Tre strumenti tornano in tutto il capitolo, e poi in tutto il manuale:</p>
+<ul>
+  <li><strong>la linea dei numeri</strong>, per vedere somme, sottrazioni e ordine;</li>
+  <li><strong>l'area del rettangolo</strong>, per vedere i prodotti;</li>
+  <li><strong>l'operazione inversa</strong>: «\(a : b\) è il numero che moltiplicato per \(b\) dà \(a\)». Quasi ogni «perché» di questo capitolo si chiude così.</li>
+</ul>
+<p>Dove si usa dopo: la proprietà distributiva e le potenze reggono il Capitolo 2 (calcolo letterale); le frazioni il Capitolo 3; le potenze con esponente negativo preparano i Capitoli 5 e 11; frazioni e percentuali sono la lingua del Capitolo 15 (probabilità).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Nessun capitolo precedente. Al posto delle domande di controllo ci sono cinque domande per decidere quanto ti serve questo capitolo. Conta la spiegazione, non la regola.</p>
+<ol>
+  <li>Perché \((-3) \cdot (-2)\) fa \(+6\) e non \(-6\)?</li>
+  <li>Perché per calcolare \(\frac{3}{4} : \frac{2}{3}\) si capovolge la seconda frazione?</li>
+  <li>Perché \(0{,}999\ldots\) con infiniti 9 è uguale a 1, e non «quasi 1»?</li>
+  <li>Perché \(2^0 = 1\), se «moltiplicare 2 per se stesso zero volte» non significa niente?</li>
+  <li>Un prezzo sale del 20% e poi scende del 20%. Torna quello di prima?</li>
+</ol>
+<p>Se sai spiegarle tutte e cinque, vai alla <a href="#verifica">verifica finale</a>. Altrimenti le risposte sono, nell'ordine, nelle parti 1, 2, 3, 4 e 6.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#interi">Numeri interi</a></li>
+  <li><a href="#frazioni">Frazioni</a></li>
+  <li><a href="#decimali">Numeri decimali</a></li>
+  <li><a href="#potenze">Potenze</a></li>
+  <li><a href="#proporzioni">Rapporti e proporzioni</a></li>
+  <li><a href="#percentuali">Percentuali</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="interi">
+<h2><span class="n">1</span>Numeri interi</h2>
+
+<h3><span class="n">1.1</span>Sommare è spostarsi</h3>
+<p>Mettiamo gli interi \(\ldots, -2, -1, 0, 1, 2, \ldots\) su una linea. Sommare un numero positivo vuol dire spostarsi a destra, sottrarlo vuol dire spostarsi a sinistra.</p>
+<figure>
+<svg viewBox="0 0 360 108" role="img" aria-label="Linea dei numeri da meno 6 a 6. Da 2, tre passi a destra portano a 5; da 2, cinque passi a sinistra portano a meno 3."><defs><marker id="ls-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="ls-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead3" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="12" y1="78" x2="348" y2="78"/><line class="tick" x1="24" y1="73" x2="24" y2="83"/><line class="tick" x1="50" y1="73" x2="50" y2="83"/><line class="tick" x1="76" y1="73" x2="76" y2="83"/><line class="tick" x1="102" y1="73" x2="102" y2="83"/><line class="tick" x1="128" y1="73" x2="128" y2="83"/><line class="tick" x1="154" y1="73" x2="154" y2="83"/><line class="tick" x1="180" y1="73" x2="180" y2="83"/><line class="tick" x1="206" y1="73" x2="206" y2="83"/><line class="tick" x1="232" y1="73" x2="232" y2="83"/><line class="tick" x1="258" y1="73" x2="258" y2="83"/><line class="tick" x1="284" y1="73" x2="284" y2="83"/><line class="tick" x1="310" y1="73" x2="310" y2="83"/><line class="tick" x1="336" y1="73" x2="336" y2="83"/><text class="small" x="24" y="98" text-anchor="middle">−6</text><text class="small" x="50" y="98" text-anchor="middle">−5</text><text class="small" x="76" y="98" text-anchor="middle">−4</text><text class="small" x="102" y="98" text-anchor="middle">−3</text><text class="small" x="128" y="98" text-anchor="middle">−2</text><text class="small" x="154" y="98" text-anchor="middle">−1</text><text class="small" x="180" y="98" text-anchor="middle">0</text><text class="small" x="206" y="98" text-anchor="middle">1</text><text class="small" x="232" y="98" text-anchor="middle">2</text><text class="small" x="258" y="98" text-anchor="middle">3</text><text class="small" x="284" y="98" text-anchor="middle">4</text><text class="small" x="310" y="98" text-anchor="middle">5</text><text class="small" x="336" y="98" text-anchor="middle">6</text><path class="arc" d="M232 70 Q271 36 310 70" marker-end="url(#ls-a)"/><text class="t2" x="271" y="44" text-anchor="middle">+ 3</text><path class="arc3" d="M232 70 Q167 10 102 70" marker-end="url(#ls-b)"/><text class="t3" x="167" y="30" text-anchor="middle">− 5</text><circle class="pt" cx="232" cy="78" r="4.5"/><circle class="pt" cx="310" cy="78" r="4.5"/><circle class="pt" cx="102" cy="78" r="4.5"/></svg>
+<figcaption>Da 2, tre passi a destra: \(2 + 3 = 5\). Da 2, cinque passi a sinistra: \(2 - 5 = -3\).</figcaption>
+</figure>
+<p>Sommare un numero negativo è spostarsi a sinistra: \(2 + (-5)\) e \(2 - 5\) sono lo stesso spostamento. Fin qui i negativi non hanno niente di strano: sono le posizioni a sinistra dello zero.</p>
+
+<h3><span class="n">1.2</span>Sottrarre un numero negativo</h3>
+<p>Resta il caso \(3 - (-2)\). La regola dice che fa \(3 + 2 = 5\). Perché?</p>
+<p>La sottrazione risponde a una domanda: <strong>\(a - b\) è il passo che porta da \(b\) ad \(a\)</strong>. Infatti \(7 - 4 = 3\) perché da 4 a 7 ci sono 3 passi verso destra, e il controllo è \(4 + 3 = 7\).</p>
+<p>Allora \(3 - (-2)\) è il passo che porta da \(-2\) a 3.</p>
+<figure>
+<svg viewBox="0 0 360 102" role="img" aria-label="Linea dei numeri. Per andare da meno 2 a 3 servono 5 passi verso destra."><defs><marker id="df-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="28" y1="72" x2="332" y2="72"/><line class="tick" x1="40" y1="67" x2="40" y2="77"/><line class="tick" x1="71.11" y1="67" x2="71.11" y2="77"/><line class="tick" x1="102.22" y1="67" x2="102.22" y2="77"/><line class="tick" x1="133.33" y1="67" x2="133.33" y2="77"/><line class="tick" x1="164.44" y1="67" x2="164.44" y2="77"/><line class="tick" x1="195.56" y1="67" x2="195.56" y2="77"/><line class="tick" x1="226.67" y1="67" x2="226.67" y2="77"/><line class="tick" x1="257.78" y1="67" x2="257.78" y2="77"/><line class="tick" x1="288.89" y1="67" x2="288.89" y2="77"/><line class="tick" x1="320" y1="67" x2="320" y2="77"/><text class="small" x="40" y="92" text-anchor="middle">−4</text><text class="small" x="71.11" y="92" text-anchor="middle">−3</text><text class="small" x="102.22" y="92" text-anchor="middle">−2</text><text class="small" x="133.33" y="92" text-anchor="middle">−1</text><text class="small" x="164.44" y="92" text-anchor="middle">0</text><text class="small" x="195.56" y="92" text-anchor="middle">1</text><text class="small" x="226.67" y="92" text-anchor="middle">2</text><text class="small" x="257.78" y="92" text-anchor="middle">3</text><text class="small" x="288.89" y="92" text-anchor="middle">4</text><text class="small" x="320" y="92" text-anchor="middle">5</text><path class="arc" d="M102.22 64 Q180 8 257.78 64" marker-end="url(#df-a)"/><text class="t2" x="180" y="28" text-anchor="middle">+ 5</text><circle class="pt3" cx="102.22" cy="72" r="4.5"/><circle class="pt3" cx="257.78" cy="72" r="4.5"/></svg>
+<figcaption>Da \(-2\) a 3 ci sono 5 passi verso destra: \(3 - (-2) = 5\).</figcaption>
+</figure>
+<p><strong>Controllo:</strong> \(-2 + 5 = 3\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ a - (-b) = a + b \]
+  <p>Sottrarre \(-b\) e sommare \(b\) sono lo stesso spostamento.</p>
+</div>
+
+<h3><span class="n">1.3</span>Moltiplicare è costruire un rettangolo</h3>
+<p>Il prodotto \(3 \cdot 4\) è l'area di un rettangolo 3 per 4. Da questa immagine escono due proprietà.</p>
+<p><strong>Commutativa.</strong> Ruotando il rettangolo l'area non cambia: \(3 \cdot 4 = 4 \cdot 3\).</p>
+<p><strong>Distributiva.</strong> Tagliando il rettangolo in due pezzi, l'area totale è la somma delle due aree.</p>
+<figure class="narrow">
+<svg viewBox="0 0 320 166" role="img" aria-label="Un rettangolo alto 3 e largo 4 più 2, diviso in due rettangoli: 3 per 4 e 3 per 2."><rect class="f1" x="70" y="36" width="120" height="90"/><rect class="f2" x="190" y="36" width="60" height="90"/><path class="cells" d="M100 36v90M130 36v90M160 36v90M220 36v90M70 66h180M70 96h180"/><text x="130" y="26" text-anchor="middle">4</text><text x="220" y="26" text-anchor="middle">2</text><text x="56" y="86" text-anchor="middle">3</text><text class="big" x="130" y="87" text-anchor="middle">3 · 4</text><text class="big" x="220" y="87" text-anchor="middle">3 · 2</text><path class="tick" d="M70 132 v6 H250 v-6"/><text x="160" y="154" text-anchor="middle">4 + 2</text></svg>
+<figcaption>\(3 \cdot (4 + 2) = 3 \cdot 4 + 3 \cdot 2\). Entrambi i conti danno 18.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Proprietà distributiva</p>
+  \[ a \cdot (b + c) = a \cdot b + a \cdot c \]
+  <p>Letta da sinistra a destra è «moltiplicare una parentesi». Letta da destra a sinistra è «raccogliere un fattore comune».</p>
+</div>
+<p>È la proprietà più usata di tutto il manuale. È anche il modo in cui si fanno i conti a mente: \(7 \cdot 13 =\) \(7 \cdot 10 + 7 \cdot 3 =\) \(70 + 21 =\) \(91\).</p>
+
+<h3><span class="n">1.4</span>Perché meno per meno fa più</h3>
+<p>Un positivo per un negativo si legge ancora come somma ripetuta: \(3 \cdot (-2) =\) \((-2) + (-2) + (-2) =\) \(-6\). Tre passi da 2 verso sinistra.</p>
+<p>Invece \((-3) \cdot (-2)\) non si può leggere come «sommare \(-2\) per meno tre volte». Serve un'altra strada, e ce ne sono due.</p>
+
+<h4>Prima strada: la regolarità</h4>
+<p>Teniamo fisso \(-2\) e facciamo scendere il primo fattore di 1 alla volta.</p>
+<div class="scroll">
+<table>
+  <tr><th>Prodotto</th><td>\(3 \cdot (-2)\)</td><td>\(2 \cdot (-2)\)</td><td>\(1 \cdot (-2)\)</td><td>\(0 \cdot (-2)\)</td><td class="hl3">\((-1) \cdot (-2)\)</td><td class="hl3">\((-2) \cdot (-2)\)</td></tr>
+  <tr><th>Risultato</th><td>\(-6\)</td><td>\(-4\)</td><td>\(-2\)</td><td>\(0\)</td><td class="hl3">?</td><td class="hl3">?</td></tr>
+</table>
+</div>
+<p>Ogni volta che il primo fattore cala di 1, il risultato sale di 2. Se la regolarità continua oltre lo zero, i due risultati mancanti sono 2 e 4.</p>
+<figure>
+<svg viewBox="0 0 360 126" role="img" aria-label="Linea dei numeri con i prodotti 3 per meno 2, 2 per meno 2, 1 per meno 2, 0 per meno 2, meno 1 per meno 2, meno 2 per meno 2: valgono meno 6, meno 4, meno 2, 0, 2, 4. Ogni volta il risultato aumenta di 2."><defs><marker id="mm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="96" x2="342" y2="96"/><line class="tick" x1="30" y1="91" x2="30" y2="101"/><line class="tick" x1="55" y1="91" x2="55" y2="101"/><line class="tick" x1="80" y1="91" x2="80" y2="101"/><line class="tick" x1="105" y1="91" x2="105" y2="101"/><line class="tick" x1="130" y1="91" x2="130" y2="101"/><line class="tick" x1="155" y1="91" x2="155" y2="101"/><line class="tick" x1="180" y1="91" x2="180" y2="101"/><line class="tick" x1="205" y1="91" x2="205" y2="101"/><line class="tick" x1="230" y1="91" x2="230" y2="101"/><line class="tick" x1="255" y1="91" x2="255" y2="101"/><line class="tick" x1="280" y1="91" x2="280" y2="101"/><line class="tick" x1="305" y1="91" x2="305" y2="101"/><line class="tick" x1="330" y1="91" x2="330" y2="101"/><text class="small" x="30" y="116" text-anchor="middle">−7</text><text class="small" x="55" y="116" text-anchor="middle">−6</text><text class="small" x="80" y="116" text-anchor="middle">−5</text><text class="small" x="105" y="116" text-anchor="middle">−4</text><text class="small" x="130" y="116" text-anchor="middle">−3</text><text class="small" x="155" y="116" text-anchor="middle">−2</text><text class="small" x="180" y="116" text-anchor="middle">−1</text><text class="small" x="205" y="116" text-anchor="middle">0</text><text class="small" x="230" y="116" text-anchor="middle">1</text><text class="small" x="255" y="116" text-anchor="middle">2</text><text class="small" x="280" y="116" text-anchor="middle">3</text><text class="small" x="305" y="116" text-anchor="middle">4</text><text class="small" x="330" y="116" text-anchor="middle">5</text><text class="t1" x="55" y="46" text-anchor="middle">3·(−2)</text><circle class="pt" cx="55" cy="96" r="4.5"/><text class="t1" x="105" y="26" text-anchor="middle">2·(−2)</text><circle class="pt" cx="105" cy="96" r="4.5"/><text class="t1" x="155" y="46" text-anchor="middle">1·(−2)</text><circle class="pt" cx="155" cy="96" r="4.5"/><text x="205" y="26" text-anchor="middle">0·(−2)</text><circle class="pt" cx="205" cy="96" r="4.5"/><text class="t3" x="255" y="46" text-anchor="middle">(−1)·(−2)</text><circle class="pt3" cx="255" cy="96" r="4.5"/><text class="t3" x="305" y="26" text-anchor="middle">(−2)·(−2)</text><circle class="pt3" cx="305" cy="96" r="4.5"/><path class="arc" d="M57 88 Q80 62 103 88" marker-end="url(#mm-a)"/><text class="tiny" x="80" y="68" text-anchor="middle">+2</text><path class="arc" d="M107 88 Q130 62 153 88" marker-end="url(#mm-a)"/><text class="tiny" x="130" y="68" text-anchor="middle">+2</text><path class="arc" d="M157 88 Q180 62 203 88" marker-end="url(#mm-a)"/><text class="tiny" x="180" y="68" text-anchor="middle">+2</text><path class="arc" d="M207 88 Q230 62 253 88" marker-end="url(#mm-a)"/><text class="tiny" x="230" y="68" text-anchor="middle">+2</text><path class="arc" d="M257 88 Q280 62 303 88" marker-end="url(#mm-a)"/><text class="tiny" x="280" y="68" text-anchor="middle">+2</text></svg>
+<figcaption>I prodotti per \(-2\) avanzano di 2 a ogni passo. Proseguendo oltre lo zero, \((-1) \cdot (-2) = 2\) e \((-2) \cdot (-2) = 4\).</figcaption>
+</figure>
+
+<h4>Seconda strada: lo impone la distributiva</h4>
+<p>La regolarità suggerisce la risposta. La distributiva la rende obbligata. Calcoliamo \((-3) \cdot (-2 + 2)\) in due modi.</p>
+<ul>
+  <li>Prima la parentesi: \(-2 + 2 = 0\), quindi il risultato è \((-3) \cdot 0 = 0\).</li>
+  <li>Con la distributiva: \((-3) \cdot (-2) + (-3) \cdot 2 =\) \((-3) \cdot (-2) - 6\).</li>
+</ul>
+<p>I due modi devono dare lo stesso numero:</p>
+\[ (-3) \cdot (-2) - 6 = 0 \]
+<p>L'unico numero che, tolto 6, dà 0 è 6. Quindi \((-3) \cdot (-2) = 6\).</p>
+<p class="idea">«Meno per meno fa più» non è una convenzione. È l'unica scelta che lascia vera la proprietà distributiva anche per i numeri negativi.</p>
+<div class="rule-box">
+  <p class="tag">Regola dei segni</p>
+  <p>Segni uguali danno un prodotto positivo, segni diversi un prodotto negativo. Vale anche per la divisione, perché dividere è l'inverso di moltiplicare: \((-6) : (-2) = 3\), dato che \(3 \cdot (-2) = -6\).</p>
+</div>
+
+<h3><span class="n">1.5</span>L'ordine delle operazioni</h3>
+<p>Quanto fa \(2 + 3 \cdot 4\)? Fa 14, perché si calcola prima il prodotto. Questa volta <strong>è</strong> una convenzione: nessuna legge la impone, ma senza un accordo la stessa scrittura darebbe 14 a qualcuno e 20 a qualcun altro.</p>
+<p>La scelta ha un motivo pratico: con il prodotto prima della somma, espressioni come \(3x^2 + 2x + 1\) si scrivono senza parentesi.</p>
+<div class="rule-box">
+  <p class="tag">Convenzione</p>
+  <ol>
+    <li>Prima il contenuto delle parentesi.</li>
+    <li>Poi le potenze.</li>
+    <li>Poi moltiplicazioni e divisioni, da sinistra a destra.</li>
+    <li>Infine addizioni e sottrazioni, da sinistra a destra.</li>
+  </ol>
+</div>
+<p>«Da sinistra a destra» conta: \(8 - 3 + 2 = 5 + 2 = 7\), non \(8 - 5 = 3\). E \(12 : 2 \cdot 3 = 6 \cdot 3 = 18\), non \(12 : 6 = 2\).</p>
+<p>Un esempio con tutti i livelli:</p>
+\[ \begin{aligned} 2 + 3 \cdot (7 - 5)^2 &= 2 + 3 \cdot 2^2 \\ &= 2 + 3 \cdot 4 \\ &= 2 + 12 = 14 \end{aligned} \]
+
+<h3><span class="n">1.6</span>Divisione, divisori, numeri primi</h3>
+<p>Dividere è l'operazione inversa di moltiplicare: <strong>\(a : b\) è il numero che moltiplicato per \(b\) dà \(a\)</strong>. Così \(12 : 4 = 3\) perché \(3 \cdot 4 = 12\).</p>
+<p>Da questa definizione si capisce perché <strong>non si divide per zero</strong>. \(5 : 0\) dovrebbe essere un numero che moltiplicato per 0 dà 5. Ma ogni numero moltiplicato per 0 dà 0: nessun numero va bene. Con \(0 : 0\) il problema è opposto: ogni numero moltiplicato per 0 dà 0, quindi andrebbero bene tutti. In entrambi i casi la divisione non ha un risultato.</p>
+<p>Un <strong>divisore</strong> di un intero è un intero che lo divide senza resto: i divisori positivi di 12 sono 1, 2, 3, 4, 6, 12. Un <strong>numero primo</strong> è un intero maggiore di 1 che ha come divisori positivi solo 1 e se stesso: 2, 3, 5, 7, 11, 13 e così via.</p>
+<p>Ogni intero maggiore di 1 si scrive come prodotto di primi, e in un modo solo, a parte l'ordine dei fattori. Per esempio \(60 = 2^2 \cdot 3 \cdot 5\). Questo fatto si chiama teorema fondamentale dell'aritmetica. Qui lo usiamo senza dimostrarlo: la dimostrazione è nel modulo Algebra 1 della Parte III.</p>
+
+<h4>Massimo comune divisore e minimo comune multiplo</h4>
+<p>Il massimo comune divisore, MCD, di due numeri è il più grande intero che li divide entrambi. Si vede bene con un rettangolo: il MCD di 18 e 12 è il lato della piastrella quadrata più grande che ricopre un pavimento 18 per 12 senza tagli.</p>
+<figure class="narrow">
+<svg viewBox="0 0 320 214" role="img" aria-label="Un rettangolo 18 per 12 ricoperto esattamente da sei piastrelle quadrate di lato 6."><rect class="f1" x="40" y="32" width="84" height="84"/><rect class="f1" x="40" y="116" width="84" height="84"/><rect class="f1" x="124" y="32" width="84" height="84"/><rect class="f1" x="124" y="116" width="84" height="84"/><rect class="f1" x="208" y="32" width="84" height="84"/><rect class="f1" x="208" y="116" width="84" height="84"/><path class="cells" d="M54 32v168M68 32v168M82 32v168M96 32v168M110 32v168M138 32v168M152 32v168M166 32v168M180 32v168M194 32v168M222 32v168M236 32v168M250 32v168M264 32v168M278 32v168M40 46h252M40 60h252M40 74h252M40 88h252M40 102h252M40 130h252M40 144h252M40 158h252M40 172h252M40 186h252"/><text x="166" y="22" text-anchor="middle">18</text><text x="24" y="121" text-anchor="middle">12</text><text class="big" x="82" y="80" text-anchor="middle">6 × 6</text></svg>
+<figcaption>Il lato 6 sta 3 volte in 18 e 2 volte in 12. Nessuna piastrella più grande entra un numero intero di volte in entrambi i lati: \(\text{MCD}(18, 12) = 6\).</figcaption>
+</figure>
+<p>Con le fattorizzazioni il MCD si calcola senza tentativi. Scriviamo \(12 = 2^2 \cdot 3\) e \(18 = 2 \cdot 3^2\).</p>
+<ul>
+  <li><strong>MCD:</strong> i primi comuni, ciascuno con l'esponente più piccolo. Un divisore comune può contenere un primo solo tante volte quante lo contiene il numero che ne ha meno. Quindi \(\text{MCD} = 2 \cdot 3 = 6\).</li>
+  <li><strong>mcm</strong>, il minimo comune multiplo: tutti i primi, ciascuno con l'esponente più grande. Un multiplo comune deve contenere ogni primo almeno tante volte quante lo contiene il numero che ne ha di più. Quindi \(\text{mcm} = 2^2 \cdot 3^2 = 36\).</li>
+</ul>
+<p><strong>Controllo:</strong> \(36 = 12 \cdot 3 = 18 \cdot 2\), e nessun multiplo comune è più piccolo. Vale anche \(\text{MCD} \cdot \text{mcm} =\) \(6 \cdot 36 =\) \(216 =\) \(12 \cdot 18\): tra «esponente più piccolo» ed «esponente più grande» ogni fattore dei due numeri viene preso esattamente una volta.</p>
+
+<h3><span class="n">1.7</span>Ordine e valore assoluto</h3>
+<p>\(a &lt; b\) significa che \(a\) sta a sinistra di \(b\) sulla linea. Quindi \(-7 &lt; -3\), anche se 7 è più grande di 3.</p>
+<p>Moltiplicare per \(-1\) ribalta la linea intorno allo zero. Quello che stava a sinistra finisce a destra, e <strong>il verso della disuguaglianza si inverte</strong>.</p>
+<figure>
+<svg viewBox="0 0 360 100" role="img" aria-label="Linea dei numeri ribaltata intorno allo zero: 2 va in meno 2 e 5 va in meno 5. 2 sta a sinistra di 5, ma meno 2 sta a destra di meno 5."><defs><marker id="sp-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="sp-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead3" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="12" y1="74" x2="348" y2="74"/><line class="tick" x1="24" y1="69" x2="24" y2="79"/><line class="tick" x1="50" y1="69" x2="50" y2="79"/><line class="tick" x1="76" y1="69" x2="76" y2="79"/><line class="tick" x1="102" y1="69" x2="102" y2="79"/><line class="tick" x1="128" y1="69" x2="128" y2="79"/><line class="tick" x1="154" y1="69" x2="154" y2="79"/><line class="tick" x1="180" y1="69" x2="180" y2="79"/><line class="tick" x1="206" y1="69" x2="206" y2="79"/><line class="tick" x1="232" y1="69" x2="232" y2="79"/><line class="tick" x1="258" y1="69" x2="258" y2="79"/><line class="tick" x1="284" y1="69" x2="284" y2="79"/><line class="tick" x1="310" y1="69" x2="310" y2="79"/><line class="tick" x1="336" y1="69" x2="336" y2="79"/><text class="small" x="24" y="94" text-anchor="middle">−6</text><text class="small" x="50" y="94" text-anchor="middle">−5</text><text class="small" x="76" y="94" text-anchor="middle">−4</text><text class="small" x="102" y="94" text-anchor="middle">−3</text><text class="small" x="128" y="94" text-anchor="middle">−2</text><text class="small" x="154" y="94" text-anchor="middle">−1</text><text class="small" x="180" y="94" text-anchor="middle">0</text><text class="small" x="206" y="94" text-anchor="middle">1</text><text class="small" x="232" y="94" text-anchor="middle">2</text><text class="small" x="258" y="94" text-anchor="middle">3</text><text class="small" x="284" y="94" text-anchor="middle">4</text><text class="small" x="310" y="94" text-anchor="middle">5</text><text class="small" x="336" y="94" text-anchor="middle">6</text><path class="arc" d="M232 66 Q180 16 128 66" marker-end="url(#sp-1)"/><path class="arc3" d="M310 66 Q180 -46 50 66" marker-end="url(#sp-2)"/><line class="guide" x1="180" y1="12" x2="180" y2="74"/><circle class="pt1" cx="232" cy="74" r="4.5"/><circle class="pt1" cx="128" cy="74" r="4.5"/><circle class="pt3" cx="310" cy="74" r="4.5"/><circle class="pt3" cx="50" cy="74" r="4.5"/></svg>
+<figcaption>2 sta a sinistra di 5. Dopo il ribaltamento \(-2\) sta a destra di \(-5\): da \(2 &lt; 5\) si passa a \(-2 &gt; -5\).</figcaption>
+</figure>
+<p>È il motivo per cui nel Capitolo 4, nelle disequazioni, moltiplicare per un numero negativo cambierà il verso. Sommare un numero invece sposta tutta la linea senza ribaltarla, e il verso resta.</p>
+<p>Il <strong>valore assoluto</strong> \(|a|\) è la distanza di \(a\) dallo zero: \(|5| = 5\) e \(\lvert -5 \rvert = 5\). Più in generale \(|a - b|\) è la distanza tra \(a\) e \(b\): tra \(-2\) e 3 è \(\lvert -2 - 3 \rvert = \lvert -5 \rvert = 5\), e scambiando i due numeri il risultato non cambia.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>\(|a| = a\) se \(a \geq 0\), e \(|a| = -a\) se \(a &lt; 0\).</p>
+  <p>La scritta \(-a\) nel secondo caso è un numero <em>positivo</em>: se \(a = -5\), allora \(-a = 5\). Il segno meno davanti a una lettera cambia il segno, non rende negativi.</p>
+</div>
+
+<h3><span class="n">1.8</span>Spostare, raggruppare, togliere le parentesi</h3>
+<p>Addizione e moltiplicazione sono commutative (l'ordine non conta) e <strong>associative</strong> (non conta come si raggruppa). Sottrazione e divisione no:</p>
+\[ (8 - 3) - 2 = 3 \qquad 8 - (3 - 2) = 7 \]
+<p>Il rimedio è leggere ogni sottrazione come somma dell'opposto. \(17 - 28 + 83 - 22\) è la somma di quattro numeri, \(17\), \(-28\), \(83\), \(-22\), e in una somma si può riordinare:</p>
+\[ (17 + 83) - (28 + 22) = 100 - 50 = 50 \]
+<p>Ogni numero si sposta <strong>insieme al suo segno</strong>. Questo vale anche per le parentesi precedute da un meno.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ a - (b - c) = a - b + c \]
+  <p>Il meno davanti a una parentesi è una moltiplicazione per \(-1\). Per la distributiva \((-1) \cdot (b - c) = -b + c\): cambiano <em>tutti</em> i segni dentro.</p>
+</div>
+<p><strong>Controllo:</strong> \(10 - (4 - 7) = 10 - (-3) = 13\), e \(10 - 4 + 7 = 13\).</p>
+<p>Per la divisione c'è una proprietà utile, detta <strong>invariantiva</strong>: moltiplicando o dividendo tutti e due i termini per lo stesso numero, il quoziente non cambia. Così \(350 : 25 = 1400 : 100 = 14\), moltiplicando tutto per 4. Nella parte 2 la stessa proprietà si chiamerà «frazioni equivalenti».</p>
+
+<h3><span class="n">1.9</span>Divisione con resto</h3>
+<p>Non sempre la divisione tra interi è esatta. Quanti gruppi da 7 stanno in 47?</p>
+<figure>
+<svg viewBox="0 0 360 82" role="img" aria-label="Una barra di 47 caselle: 6 gruppi da 7 e un avanzo di 5."><rect class="f1" x="24" y="26" width="46.2" height="30"/><rect class="f1" x="70.2" y="26" width="46.2" height="30"/><rect class="f1" x="116.4" y="26" width="46.2" height="30"/><rect class="f1" x="162.6" y="26" width="46.2" height="30"/><rect class="f1" x="208.8" y="26" width="46.2" height="30"/><rect class="f1" x="255" y="26" width="46.2" height="30"/><rect class="f2" x="301.2" y="26" width="33" height="30"/><path class="cells" d="M30.6 26v30M37.2 26v30M43.8 26v30M50.4 26v30M57.0 26v30M63.6 26v30M76.8 26v30M83.4 26v30M90.0 26v30M96.6 26v30M103.2 26v30M109.8 26v30M123.0 26v30M129.6 26v30M136.2 26v30M142.8 26v30M149.4 26v30M156.0 26v30M169.2 26v30M175.8 26v30M182.4 26v30M189.0 26v30M195.6 26v30M202.2 26v30M215.4 26v30M222.0 26v30M228.6 26v30M235.2 26v30M241.8 26v30M248.4 26v30M261.6 26v30M268.2 26v30M274.8 26v30M281.4 26v30M288.0 26v30M294.6 26v30M307.8 26v30M314.4 26v30M321.0 26v30M327.6 26v30"/><text class="t1" x="47.1" y="18" text-anchor="middle">7</text><text class="t1" x="93.3" y="18" text-anchor="middle">7</text><text class="t1" x="139.5" y="18" text-anchor="middle">7</text><text class="t1" x="185.7" y="18" text-anchor="middle">7</text><text class="t1" x="231.9" y="18" text-anchor="middle">7</text><text class="t1" x="278.1" y="18" text-anchor="middle">7</text><text class="t2" x="317.7" y="18" text-anchor="middle">5</text><text class="small" x="24" y="74" text-anchor="middle">0</text><text class="small" x="301.2" y="74" text-anchor="middle">42</text><text class="small" x="334.2" y="74" text-anchor="middle">47</text></svg>
+<figcaption>Sei gruppi da 7 arrivano a 42. Ne restano 5, troppo pochi per un altro gruppo: \(47 = 7 \cdot 6 + 5\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Divisione con resto</p>
+  \[ a = b \cdot q + r \qquad \text{con } 0 \leq r &lt; b \]
+  <p>\(q\) è il quoziente, \(r\) il resto. La condizione \(r &lt; b\) dice che la divisione è finita: se il resto fosse \(b\) o più, ci starebbe un altro gruppo. Per questo \(q\) e \(r\) sono determinati in un modo solo.</p>
+</div>
+<p>Il resto spesso interessa più del quoziente. Se oggi è lunedì, che giorno sarà tra 100 giorni? I giorni si ripetono ogni 7, e \(100 = 7 \cdot 14 + 2\): passano 14 settimane intere e 2 giorni. Mercoledì.</p>
+<p>I resti danno anche un modo di scrivere i numeri che servirà nelle dimostrazioni. Dividendo per 2 il resto è 0 oppure 1: <strong>ogni intero pari si scrive \(2k\), ogni dispari \(2k + 1\)</strong>, con \(k\) intero.</p>
+<p>Con i negativi il resto deve restare tra 0 e \(b\). Per dividere \(-17\) per 5 si scende fino a \(-20\) e si risale di 3: \(-17 = 5 \cdot (-4) + 3\).</p>
+<p>La stessa scrittura \(a = b \cdot q + r\) tornerà identica nel Capitolo 2, con i polinomi al posto dei numeri.</p>
+
+<h3><span class="n">1.10</span>I criteri di divisibilità e il loro perché</h3>
+<p>Tutti i criteri nascono da una sola idea: <strong>si toglie dal numero un pezzo che è divisibile di sicuro e si guarda che cosa resta.</strong></p>
+<p><strong>Per 2, 5 e 10.</strong> \(3478 = 3470 + 8\). Il primo pezzo è un multiplo di 10, quindi è divisibile per 2, per 5 e per 10. Decide l'ultima cifra.</p>
+<p><strong>Per 4.</strong> \(3478 = 3400 + 78\). Il primo pezzo è un multiplo di 100, e \(100 = 4 \cdot 25\). Decidono le ultime due cifre: 78 non è divisibile per 4, quindi 3478 nemmeno.</p>
+<p><strong>Per 3 e per 9.</strong> 10, 100 e 1000 superano di 1 un multiplo di 9: \(10 = 9 + 1\), \(100 = 99 + 1\), \(1000 = 999 + 1\). Allora</p>
+\[ \begin{aligned} 4572 &= 4 \cdot 1000 + 5 \cdot 100 + 7 \cdot 10 + 2 \\ &= (4 \cdot 999 + 5 \cdot 99 + 7 \cdot 9) \\ &\quad + (4 + 5 + 7 + 2) \end{aligned} \]
+<p>La prima parentesi è divisibile per 9, e quindi anche per 3. Resta la somma delle cifre: 18. È divisibile per 9, e lo è anche 4572.</p>
+<p><strong>Per 11.</strong> Le potenze di 10 sono alternativamente sopra e sotto un multiplo di 11 di una unità: \(10 = 11 - 1\), \(100 = 99 + 1\), \(1000 = 1001 - 1\). Quindi le cifre si sommano a segni alterni, partendo da destra con il più. Per 2728: \(8 - 2 + 7 - 2 = 11\), divisibile. Infatti \(2728 = 11 \cdot 248\).</p>
+<div class="scroll">
+<table>
+  <tr><th>Divisibile per</th><th>se è divisibile per lo stesso numero</th></tr>
+  <tr><td>2, 5, 10</td><td>l'ultima cifra</td></tr>
+  <tr><td>4, 25</td><td>il numero formato dalle ultime due cifre</td></tr>
+  <tr><td>3, 9</td><td>la somma delle cifre</td></tr>
+  <tr><td>11</td><td>la somma delle cifre a segni alterni</td></tr>
+</table>
+</div>
+<p>I criteri si combinano solo se i due numeri non hanno fattori primi in comune. Divisibile per 2 e per 3 vuol dire divisibile per 6. Ma divisibile per 2 e per 4 non vuol dire divisibile per 8: basta guardare 12.</p>
+
+<h3><span class="n">1.11</span>Riconoscere e usare i numeri primi</h3>
+<p>97 è primo? Non serve provare tutti i numeri fino a 96. I divisori vanno a coppie: se \(97 = a \cdot b\), i due fattori non possono essere tutti e due maggiori di 10, perché il prodotto supererebbe 100. Quindi un eventuale divisore si troverebbe entro 10. E basta provare i primi: 2, 3, 5, 7. Nessuno divide 97, che è primo.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Per sapere se \(n\) è primo si provano i numeri primi il cui quadrato non supera \(n\). Se nessuno lo divide, \(n\) è primo.</p>
+</div>
+<p>Per 221: \(15^2 = 225\) lo supera, quindi si provano 2, 3, 5, 7, 11, 13. Il 13 funziona: \(221 = 13 \cdot 17\). Non è primo.</p>
+<p><strong>Perché 1 non è primo?</strong> È una scelta. Se lo fosse, la scomposizione non sarebbe più unica: \(6 = 2 \cdot 3 = 1 \cdot 2 \cdot 3 = 1 \cdot 1 \cdot 2 \cdot 3\).</p>
+<p>Per <strong>scomporre</strong> un numero si divide per il primo più piccolo finché si può, poi si passa al successivo:</p>
+\[ \begin{aligned} 360 &= 2 \cdot 180 = 2^2 \cdot 90 \\ &= 2^3 \cdot 45 = 2^3 \cdot 3^2 \cdot 5 \end{aligned} \]
+<p>La scomposizione dice anche quanti divisori ci sono. Un divisore di 360 si costruisce scegliendo quanti 2 prendere (0, 1, 2 o 3), quanti 3 (0, 1 o 2) e quanti 5 (0 o 1). Le scelte sono \(4 \cdot 3 \cdot 2 = 24\): 360 ha 24 divisori positivi.</p>
+<p>I numeri primi non finiscono mai. La dimostrazione è breve e molto bella: è nel Capitolo 1, al paragrafo 5.3.</p>
+
+<h3><span class="n">1.12</span>L'algoritmo di Euclide</h3>
+<p>Con numeri grandi la scomposizione in primi è lenta. C'è un metodo per il MCD che non la richiede, ed è quello delle piastrelle. Prendiamo un pavimento 48 per 18 e togliamo ogni volta i quadrati più grandi possibili.</p>
+<figure>
+<svg viewBox="0 0 350 146" role="img" aria-label="Un rettangolo 48 per 18 riempito con due quadrati di lato 18, uno di lato 12 e due di lato 6."><rect class="f1" x="26" y="22" width="115.2" height="115.2"/><text class="big" x="83.6" y="84.6" text-anchor="middle">18</text><rect class="f1" x="141.2" y="22" width="115.2" height="115.2"/><text class="big" x="198.8" y="84.6" text-anchor="middle">18</text><rect class="f2" x="256.4" y="22" width="76.8" height="76.8"/><text class="big" x="294.8" y="65.4" text-anchor="middle">12</text><rect class="f4" x="256.4" y="98.8" width="38.4" height="38.4"/><text class="big" x="275.6" y="123" text-anchor="middle">6</text><rect class="f4" x="294.8" y="98.8" width="38.4" height="38.4"/><text class="big" x="314" y="123" text-anchor="middle">6</text><text x="179.6" y="15" text-anchor="middle">48</text><text x="12" y="84.6" text-anchor="middle">18</text></svg>
+<figcaption>Due quadrati di lato 18, poi uno di lato 12, poi due di lato 6, e il rettangolo è finito. L'ultimo lato, 6, è il MCD.</figcaption>
+</figure>
+<p>In numeri sono divisioni con resto, una dopo l'altra:</p>
+\[ \begin{aligned} 48 &= 18 \cdot 2 + 12 \\ 18 &= 12 \cdot 1 + 6 \\ 12 &= 6 \cdot 2 + 0 \end{aligned} \]
+<p><strong>Perché funziona.</strong> Un numero che divide 48 e 18 divide anche \(48 - 18 \cdot 2 = 12\). E un numero che divide 18 e 12 divide anche \(18 \cdot 2 + 12 = 48\). Quindi le coppie \((48, 18)\) e \((18, 12)\) hanno gli stessi divisori comuni, e lo stesso MCD. A ogni passo i numeri calano, e quando il resto è 0 il MCD è l'altro numero.</p>
+<div class="rule-box">
+  <p class="tag">Algoritmo di Euclide</p>
+  <p>Si divide il maggiore per il minore. Poi si divide il minore per il resto, e si continua. L'ultimo resto diverso da zero è il MCD.</p>
+</div>
+<p>Con 2024 e 748 bastano cinque righe: i resti sono 528, 220, 88, 44, 0. Il MCD è 44. Il mcm si ricava subito, perché MCD per mcm dà il prodotto dei due numeri.</p>
+<p><strong>MCD o mcm, in un problema?</strong> Il MCD serve quando si <em>divide</em> in parti uguali e le più grandi possibile, come le piastrelle. Il mcm serve quando due cose si <em>ripetono</em> e devono ritrovarsi: due autobus che passano ogni 12 e ogni 18 minuti coincidono ogni 36 minuti.</p>
+</section>
+
+<section id="frazioni">
+<h2><span class="n">2</span>Frazioni</h2>
+
+<h3><span class="n">2.1</span>Tre modi di leggere una frazione</h3>
+<p>La frazione \(\frac{3}{4}\) è tre cose insieme, e conviene saper passare dall'una all'altra.</p>
+<ul>
+  <li><strong>Una parte.</strong> Divido l'unità in 4 parti uguali e ne prendo 3. Il numero sotto, il denominatore, dice quanto è grande ogni parte. Il numero sopra, il numeratore, dice quante ne prendo.</li>
+  <li><strong>Un punto</strong> sulla linea dei numeri, tra 0 e 1.</li>
+  <li><strong>Una divisione:</strong> \(\frac{3}{4} = 3 : 4\).</li>
+</ul>
+<figure>
+<svg viewBox="0 0 360 156" role="img" aria-label="Una barra divisa in 4 parti uguali con 3 parti colorate, e sotto la linea dei numeri da 0 a 1 con il punto tre quarti allineato alla fine della parte colorata."><rect class="f1" x="40" y="24" width="70" height="34"/><rect class="f1" x="110" y="24" width="70" height="34"/><rect class="f1" x="180" y="24" width="70" height="34"/><rect class="f0" x="250" y="24" width="70" height="34"/><line class="axis" x1="28" y1="112" x2="332" y2="112"/><line class="tick" x1="40" y1="107" x2="40" y2="117"/><line class="tick" x1="110" y1="107" x2="110" y2="117"/><line class="tick" x1="180" y1="107" x2="180" y2="117"/><line class="tick" x1="250" y1="107" x2="250" y2="117"/><line class="tick" x1="320" y1="107" x2="320" y2="117"/><text x="40" y="136" text-anchor="middle">0</text><text x="320" y="136" text-anchor="middle">1</text><text x="110" y="130" text-anchor="middle">1</text><line class="fracbar" x1="102" y1="134" x2="118" y2="134"/><text x="110" y="147" text-anchor="middle">4</text><text x="180" y="130" text-anchor="middle">2</text><line class="fracbar" x1="172" y1="134" x2="188" y2="134"/><text x="180" y="147" text-anchor="middle">4</text><text class="t1" x="250" y="130" text-anchor="middle">3</text><line class="fracbar" x1="242" y1="134" x2="258" y2="134"/><text class="t1" x="250" y="147" text-anchor="middle">4</text><line class="guide" x1="250" y1="58" x2="250" y2="106"/><circle class="pt1" cx="250" cy="112" r="4.5"/></svg>
+<figcaption>Tre parti su quattro, e lo stesso numero come punto della linea.</figcaption>
+</figure>
+<p>La terza lettura è la meno ovvia. Viene dalla definizione di divisione: \(3 : 4\) è il numero che moltiplicato per 4 dà 3. E quattro volte tre quarti fa dodici quarti, cioè 3 interi. Quindi \(\frac{3}{4}\) è proprio \(3 : 4\).</p>
+<p>Per lo stesso motivo il denominatore non può essere 0: sarebbe una divisione per zero.</p>
+
+<h3><span class="n">2.2</span>Frazioni equivalenti</h3>
+<p>Se taglio ogni parte in due, le parti raddoppiano e raddoppiano anche quelle prese. La quantità non cambia.</p>
+<figure>
+<svg viewBox="0 0 360 136" role="img" aria-label="Tre barre uguali: una divisa in 2 parti con 1 colorata, una in 4 con 2 colorate, una in 6 con 3 colorate. La parte colorata è la stessa."><rect class="f1" x="60" y="14" width="135" height="28"/><rect class="f0" x="195" y="14" width="135" height="28"/><text x="30" y="23" text-anchor="middle">1</text><line class="fracbar" x1="22" y1="27" x2="38" y2="27"/><text x="30" y="40" text-anchor="middle">2</text><rect class="f1" x="60" y="54" width="67.5" height="28"/><rect class="f1" x="127.5" y="54" width="67.5" height="28"/><rect class="f0" x="195" y="54" width="67.5" height="28"/><rect class="f0" x="262.5" y="54" width="67.5" height="28"/><text x="30" y="63" text-anchor="middle">2</text><line class="fracbar" x1="22" y1="67" x2="38" y2="67"/><text x="30" y="80" text-anchor="middle">4</text><rect class="f1" x="60" y="94" width="45" height="28"/><rect class="f1" x="105" y="94" width="45" height="28"/><rect class="f1" x="150" y="94" width="45" height="28"/><rect class="f0" x="195" y="94" width="45" height="28"/><rect class="f0" x="240" y="94" width="45" height="28"/><rect class="f0" x="285" y="94" width="45" height="28"/><text x="30" y="103" text-anchor="middle">3</text><line class="fracbar" x1="22" y1="107" x2="38" y2="107"/><text x="30" y="120" text-anchor="middle">6</text><line class="guide" x1="195" y1="6" x2="195" y2="130"/></svg>
+<figcaption>\(\frac{1}{2} = \frac{2}{4} = \frac{3}{6}\): tre nomi dello stesso numero.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \frac{a}{b} = \frac{a \cdot k}{b \cdot k} \qquad \text{per ogni } k \neq 0 \]
+  <p>Moltiplicare sopra e sotto per lo stesso numero cambia il nome della frazione, non il suo valore. Letta al contrario è la <strong>semplificazione</strong>: si divide sopra e sotto per un divisore comune.</p>
+</div>
+<p>Dividendo per il MCD si arriva in un passo alla frazione ridotta ai minimi termini: \(\frac{12}{18} = \frac{12 : 6}{18 : 6} = \frac{2}{3}\).</p>
+<p>Il segno meno può stare sopra, sotto o davanti: \(\frac{-2}{3} = \frac{2}{-3} = -\frac{2}{3}\). È la regola dei segni della divisione.</p>
+
+<h3><span class="n">2.3</span>Sommare: perché serve lo stesso denominatore</h3>
+<p>Quanto fa \(\frac{1}{2} + \frac{1}{3}\)? La tentazione è sommare sopra e sotto e scrivere \(\frac{2}{5}\). Ma \(\frac{2}{5}\) è meno di \(\frac{1}{2}\): avremmo aggiunto qualcosa a un mezzo e ottenuto meno di un mezzo.</p>
+<p>Il denominatore dice che tipo di parte sto contando, il numeratore quante. Sommare un mezzo e un terzo è come sommare un metro e un centimetro: prima servono parti della stessa misura.</p>
+<figure>
+<svg viewBox="0 0 360 146" role="img" aria-label="Un mezzo e un terzo ridisegnati in sesti: un mezzo è 3 sesti, un terzo è 2 sesti. Insieme fanno 5 sesti."><rect class="f1" x="64" y="14" width="135" height="28"/><rect class="f0" x="199" y="14" width="135" height="28"/><path class="cells" d="M109.0 14v28M154.0 14v28M199.0 14v28M244.0 14v28M289.0 14v28"/><rect class="f2" x="64" y="54" width="90" height="28"/><rect class="f0" x="154" y="54" width="90" height="28"/><rect class="f0" x="244" y="54" width="90" height="28"/><path class="cells" d="M109.0 54v28M154.0 54v28M199.0 54v28M244.0 54v28M289.0 54v28"/><rect class="f1" x="64" y="104" width="45" height="28"/><rect class="f1" x="109" y="104" width="45" height="28"/><rect class="f1" x="154" y="104" width="45" height="28"/><rect class="f2" x="199" y="104" width="45" height="28"/><rect class="f2" x="244" y="104" width="45" height="28"/><rect class="f0" x="289" y="104" width="45" height="28"/><text x="36" y="23" text-anchor="middle">1</text><line class="fracbar" x1="28" y1="27" x2="44" y2="27"/><text x="36" y="40" text-anchor="middle">2</text><text x="36" y="63" text-anchor="middle">1</text><line class="fracbar" x1="28" y1="67" x2="44" y2="67"/><text x="36" y="80" text-anchor="middle">3</text><text x="36" y="113" text-anchor="middle">5</text><line class="fracbar" x1="28" y1="117" x2="44" y2="117"/><text x="36" y="130" text-anchor="middle">6</text><text x="14" y="72" text-anchor="middle">+</text><text x="14" y="122" text-anchor="middle">=</text></svg>
+<figcaption>Ritagliando tutto in sesti, un mezzo diventa 3 sesti e un terzo diventa 2 sesti. Ora si contano: 5 sesti.</figcaption>
+</figure>
+\[ \frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6} \]
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \frac{a}{b} + \frac{c}{d} = \frac{a \cdot d + c \cdot b}{b \cdot d} \]
+  <p>Si riscrivono le due frazioni con lo stesso denominatore, poi si sommano i numeratori. Il denominatore comune \(b \cdot d\) funziona sempre. Il mcm di \(b\) e \(d\) dà numeri più piccoli.</p>
+</div>
+<p>Un esempio in cui il mcm conviene. Per \(\frac{5}{12} + \frac{7}{18}\) il prodotto dei denominatori è 216, il mcm è 36:</p>
+\[ \frac{5}{12} + \frac{7}{18} = \frac{15}{36} + \frac{14}{36} = \frac{29}{36} \]
+<p>Lo stesso metodo serve per <strong>confrontare</strong> due frazioni. Tra \(\frac{5}{8}\) e \(\frac{7}{12}\) è più grande la prima, perché in ventiquattresimi sono \(\frac{15}{24}\) e \(\frac{14}{24}\).</p>
+
+<h3><span class="n">2.4</span>Moltiplicare: un'area</h3>
+<p>\(\frac{2}{3} \cdot \frac{4}{5}\) significa «i due terzi di quattro quinti». Prendiamo un quadrato di area 1.</p>
+<figure class="narrow">
+<svg viewBox="0 0 340 212" role="img" aria-label="Un quadrato diviso in 5 colonne e 3 righe, 15 caselle. Quattro colonne sono colorate: sono i quattro quinti. Di queste, le due righe in alto, 8 caselle, sono i due terzi dei quattro quinti."><rect class="f1" x="90" y="48" width="40" height="50"/><rect class="f1" x="130" y="48" width="40" height="50"/><rect class="f1" x="170" y="48" width="40" height="50"/><rect class="f1" x="210" y="48" width="40" height="50"/><rect class="f0" x="250" y="48" width="40" height="50"/><rect class="f1" x="90" y="98" width="40" height="50"/><rect class="f1" x="130" y="98" width="40" height="50"/><rect class="f1" x="170" y="98" width="40" height="50"/><rect class="f1" x="210" y="98" width="40" height="50"/><rect class="f0" x="250" y="98" width="40" height="50"/><rect class="f2" x="90" y="148" width="40" height="50"/><rect class="f2" x="130" y="148" width="40" height="50"/><rect class="f2" x="170" y="148" width="40" height="50"/><rect class="f2" x="210" y="148" width="40" height="50"/><rect class="f0" x="250" y="148" width="40" height="50"/><path class="tick" d="M90 44 v-6 H250 v6"/><text x="170" y="12" text-anchor="middle">4</text><line class="fracbar" x1="162" y1="16" x2="178" y2="16"/><text x="170" y="29" text-anchor="middle">5</text><path class="tick" d="M84 48 h-6 V148 h6"/><text x="62" y="94" text-anchor="middle">2</text><line class="fracbar" x1="54" y1="98" x2="70" y2="98"/><text x="62" y="111" text-anchor="middle">3</text></svg>
+<figcaption>Le quattro colonne colorate sono i \(\frac{4}{5}\) del quadrato. Le due righe in alto, in blu, sono i \(\frac{2}{3}\) di quella parte: 8 caselle su 15.</figcaption>
+</figure>
+<p>Il quadrato è diviso in \(3 \cdot 5 = 15\) caselle: i denominatori si moltiplicano. Quelle blu sono \(2 \cdot 4 = 8\): i numeratori si moltiplicano.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d} \]
+</div>
+<p>Nota che \(\frac{8}{15}\) è meno di \(\frac{4}{5}\): <strong>moltiplicare per un numero minore di 1 rimpicciolisce</strong>. «Moltiplicare» non vuol dire «aumentare».</p>
+<p>Conviene semplificare prima di moltiplicare: \(\frac{3}{4} \cdot \frac{8}{9} = \frac{3 \cdot 8}{4 \cdot 9}\). Il 3 sopra e il 9 sotto si dividono per 3, l'8 sopra e il 4 sotto si dividono per 4. Resta \(\frac{1 \cdot 2}{1 \cdot 3} = \frac{2}{3}\).</p>
+
+<h3><span class="n">2.5</span>Dividere: perché si capovolge</h3>
+<p>Una divisione chiede quante volte il secondo numero sta nel primo. Quante volte \(\frac{2}{3}\) sta in 2?</p>
+<figure>
+<svg viewBox="0 0 360 108" role="img" aria-label="Una barra lunga 2, divisa in 6 terzi. I terzi sono raggruppati a due a due: tre gruppi da due terzi."><rect class="f1" x="30" y="44" width="50" height="34"/><rect class="f1" x="80" y="44" width="50" height="34"/><rect class="f2" x="130" y="44" width="50" height="34"/><rect class="f2" x="180" y="44" width="50" height="34"/><rect class="f3" x="230" y="44" width="50" height="34"/><rect class="f3" x="280" y="44" width="50" height="34"/><line class="outline" x1="180" y1="40" x2="180" y2="82"/><path class="tick" d="M33 38 v-6 H127 v6"/><text x="80" y="10" text-anchor="middle">2</text><line class="fracbar" x1="72" y1="14" x2="88" y2="14"/><text x="80" y="27" text-anchor="middle">3</text><path class="tick" d="M133 38 v-6 H227 v6"/><text x="180" y="10" text-anchor="middle">2</text><line class="fracbar" x1="172" y1="14" x2="188" y2="14"/><text x="180" y="27" text-anchor="middle">3</text><path class="tick" d="M233 38 v-6 H327 v6"/><text x="280" y="10" text-anchor="middle">2</text><line class="fracbar" x1="272" y1="14" x2="288" y2="14"/><text x="280" y="27" text-anchor="middle">3</text><text x="30" y="100" text-anchor="middle">0</text><text x="180" y="100" text-anchor="middle">1</text><text x="330" y="100" text-anchor="middle">2</text></svg>
+<figcaption>2 unità sono 6 terzi. Raggruppati a due a due formano 3 pezzi da \(\frac{2}{3}\): \(2 : \frac{2}{3} = 3\).</figcaption>
+</figure>
+<p>La figura mostra anche che cosa fa la regola «capovolgi e moltiplica». \(2 \cdot \frac{3}{2}\) vuol dire: moltiplica per 3, cioè conta quanti terzi ci sono; poi dividi per 2, cioè raggruppali a due a due.</p>
+<p>Per vedere che funziona sempre serve l'<strong>inverso</strong> di una frazione, cioè la frazione capovolta. Il prodotto di una frazione per il suo inverso è 1: \(\frac{2}{3} \cdot \frac{3}{2} = \frac{6}{6} = 1\).</p>
+<p>Ora prendiamo \(\frac{3}{4} : \frac{2}{3}\). Per definizione è il numero che moltiplicato per \(\frac{2}{3}\) dà \(\frac{3}{4}\). Il candidato della regola è \(\frac{3}{4} \cdot \frac{3}{2}\). Verifichiamo che moltiplicato per \(\frac{2}{3}\) dà davvero \(\frac{3}{4}\):</p>
+\[ \begin{aligned} \left(\frac{3}{4} \cdot \frac{3}{2}\right) \cdot \frac{2}{3} &= \frac{3}{4} \cdot \left(\frac{3}{2} \cdot \frac{2}{3}\right) \\ &= \frac{3}{4} \cdot 1 = \frac{3}{4} \end{aligned} \]
+<p>Funziona, e lo stesso conto funziona con qualsiasi frazione al posto di queste due.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \frac{a}{b} : \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c} \]
+  <p>Dividere per una frazione è moltiplicare per il suo inverso, perché l'inverso è ciò che «annulla» la frazione riportandola a 1.</p>
+</div>
+<p>Nell'esempio: \(\frac{3}{4} : \frac{2}{3} = \frac{3}{4} \cdot \frac{3}{2} = \frac{9}{8}\). Il risultato è più grande di \(\frac{3}{4}\): <strong>dividere per un numero minore di 1 ingrandisce</strong>.</p>
+
+<h3><span class="n">2.6</span>Frazioni maggiori di 1, negative, e confronto</h3>
+<p>\(\frac{17}{5}\) è una divisione con resto: \(17 = 5 \cdot 3 + 2\), quindi \(\frac{17}{5} = 3 + \frac{2}{5}\). Sta tra 3 e 4. Per i negativi si ragiona allo stesso modo: \(-\frac{7}{3}\) sta tra \(-3\) e \(-2\).</p>
+<p>Per confrontare due frazioni con denominatori positivi si può saltare il denominatore comune. \(\frac{5}{8}\) e \(\frac{7}{12}\) diventano \(\frac{5 \cdot 12}{8 \cdot 12}\) e \(\frac{7 \cdot 8}{12 \cdot 8}\): basta confrontare i numeratori, 60 e 56.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \frac{a}{b} &lt; \frac{c}{d} \quad \text{quando} \quad a \cdot d &lt; b \cdot c \]
+  <p>I denominatori \(b\) e \(d\) devono essere positivi.</p>
+</div>
+<p>Con lo stesso numeratore è più grande la frazione con il denominatore <em>più piccolo</em>, perché le parti sono più grandi: \(\frac{3}{7} &gt; \frac{3}{8}\).</p>
+<p>Tra due frazioni diverse ce n'è sempre un'altra, per esempio la media. Tra \(\frac{1}{2}\) e \(\frac{2}{3}\) c'è \(\left(\frac{1}{2} + \frac{2}{3}\right) : 2 = \frac{7}{12}\). Si può ripetere all'infinito: a differenza degli interi, una frazione non ha una «successiva».</p>
+
+<h3><span class="n">2.7</span>Frazione di una quantità, in avanti e all'indietro</h3>
+<p>I \(\frac{3}{5}\) di 40 sono un prodotto: \(\frac{3}{5} \cdot 40 = 24\). La domanda inversa è: 24 è i \(\frac{3}{5}\) di quale numero? È una divisione:</p>
+\[ 24 : \frac{3}{5} = 24 \cdot \frac{5}{3} = 40 \]
+<p>Il capovolgimento ha un senso preciso. 24 è fatto di 3 parti, quindi una parte è \(24 : 3 = 8\), e l'intero ne ha 5: \(8 \cdot 5 = 40\).</p>
+<p>Il caso insidioso è quello delle frazioni prese una dopo l'altra. Spendo \(\frac{1}{3}\) dei soldi, poi \(\frac{1}{4}\) <em>di quello che resta</em>, e mi rimangono 60 €. Quanto avevo?</p>
+<figure>
+<svg viewBox="0 0 360 94" role="img" aria-label="Una barra divisa in sesti. Due sesti sono la prima spesa, un sesto è la seconda, cioè un quarto dei quattro sesti rimasti. Restano tre sesti, che valgono 60 euro."><rect class="f3" x="24" y="24" width="104" height="34"/><rect class="f2" x="128" y="24" width="52" height="34"/><rect class="f1" x="180" y="24" width="156" height="34"/><path class="cells" d="M76.0 24v34M128.0 24v34M180.0 24v34M232.0 24v34M284.0 24v34"/><text class="t3" x="76" y="46" text-anchor="middle">1ª spesa</text><text class="t2" x="154" y="46" text-anchor="middle">2ª</text><text class="t1" x="258" y="46" text-anchor="middle">60 €</text><path class="tick" d="M128 64 v6 H336 v-6"/><text class="small" x="232" y="86" text-anchor="middle">resto dopo la 1ª spesa: 2/3</text><text class="small" x="76" y="86" text-anchor="middle">1/3</text></svg>
+<figcaption>La seconda spesa è un quarto dei \(\frac{2}{3}\) rimasti, non un quarto del totale. Alla fine resta metà della barra.</figcaption>
+</figure>
+<p>Dopo la prima spesa resta \(\frac{2}{3}\). Dopo la seconda restano i \(\frac{3}{4}\) di quello: \(\frac{3}{4} \cdot \frac{2}{3} = \frac{1}{2}\). Se metà è 60, il totale era 120 €.</p>
+<p><strong>Controllo:</strong> \(120 - 40 = 80\), poi \(80 - 20 = 60\).</p>
+
+<h3><span class="n">2.8</span>Frazioni a più piani ed espressioni</h3>
+<p>La linea di frazione è una divisione, e fa anche da parentesi: raccoglie tutto quello che sta sopra e tutto quello che sta sotto.</p>
+\[ \frac{\frac{1}{2} + \frac{1}{3}}{\frac{3}{4}} = \left(\frac{1}{2} + \frac{1}{3}\right) : \frac{3}{4} = \frac{5}{6} \cdot \frac{4}{3} = \frac{10}{9} \]
+<p>Conta quale linea è la principale, cioè la più lunga. I due casi sono diversi:</p>
+\[ \frac{\;\frac{2}{3}\;}{5} = \frac{2}{3} : 5 = \frac{2}{15} \]
+\[ \frac{2}{\;\frac{3}{5}\;} = 2 : \frac{3}{5} = \frac{10}{3} \]
+<p>Nelle espressioni lunghe si riscrive ogni volta tutta la riga, sciogliendo un livello alla volta:</p>
+\[ \begin{aligned} & \left[ \left(\frac{3}{2} - \frac{2}{3}\right)^2 : \frac{5}{6} + \frac{1}{6} \right] \cdot \left(-\frac{3}{2}\right) \\ &= \left[ \left(\frac{5}{6}\right)^2 : \frac{5}{6} + \frac{1}{6} \right] \cdot \left(-\frac{3}{2}\right) \\ &= \left[ \frac{5}{6} + \frac{1}{6} \right] \cdot \left(-\frac{3}{2}\right) = -\frac{3}{2} \end{aligned} \]
+<p>Nel secondo passaggio non serve calcolare \(\frac{25}{36}\): un numero al quadrato, diviso per se stesso, ridà il numero. Prima di fare un conto conviene guardare se si semplifica.</p>
+</section>
+
+<section id="decimali">
+<h2><span class="n">3</span>Numeri decimali</h2>
+
+<h3><span class="n">3.1</span>Un decimale è una frazione con denominatore 10, 100, 1000…</h3>
+<p>Nella scrittura \(0{,}37\) ogni posto vale un decimo del posto alla sua sinistra: 3 decimi e 7 centesimi.</p>
+\[ 0{,}37 = \frac{3}{10} + \frac{7}{100} = \frac{37}{100} \]
+<figure>
+<svg viewBox="0 0 360 146" role="img" aria-label="In alto la linea da 0 a 1 divisa in decimi. Il tratto tra 0,3 e 0,4 è ingrandito in basso e diviso in centesimi: il punto 0,37 è il settimo centesimo dopo 0,3."><line class="axis" x1="18" y1="34" x2="342" y2="34"/><line class="tick" x1="30" y1="29" x2="30" y2="39"/><line class="tick" x1="60" y1="29" x2="60" y2="39"/><line class="tick" x1="90" y1="29" x2="90" y2="39"/><line class="tick" x1="120" y1="29" x2="120" y2="39"/><line class="tick" x1="150" y1="29" x2="150" y2="39"/><line class="tick" x1="180" y1="29" x2="180" y2="39"/><line class="tick" x1="210" y1="29" x2="210" y2="39"/><line class="tick" x1="240" y1="29" x2="240" y2="39"/><line class="tick" x1="270" y1="29" x2="270" y2="39"/><line class="tick" x1="300" y1="29" x2="300" y2="39"/><line class="tick" x1="330" y1="29" x2="330" y2="39"/><text class="small" x="30" y="52" text-anchor="middle">0</text><text class="small" x="60" y="52" text-anchor="middle">0,1</text><text class="small" x="90" y="52" text-anchor="middle">0,2</text><text class="small" x="120" y="52" text-anchor="middle">0,3</text><text class="small" x="150" y="52" text-anchor="middle">0,4</text><text class="small" x="180" y="52" text-anchor="middle">0,5</text><text class="small" x="210" y="52" text-anchor="middle">0,6</text><text class="small" x="240" y="52" text-anchor="middle">0,7</text><text class="small" x="270" y="52" text-anchor="middle">0,8</text><text class="small" x="300" y="52" text-anchor="middle">0,9</text><text class="small" x="330" y="52" text-anchor="middle">1</text><line class="band" x1="120" y1="34" x2="150" y2="34"/><line class="guide" x1="120" y1="60" x2="30" y2="110"/><line class="guide" x1="150" y1="60" x2="330" y2="110"/><line class="axis" x1="18" y1="118" x2="342" y2="118"/><line class="tick" x1="30" y1="113" x2="30" y2="123"/><line class="tick" x1="60" y1="113" x2="60" y2="123"/><line class="tick" x1="90" y1="113" x2="90" y2="123"/><line class="tick" x1="120" y1="113" x2="120" y2="123"/><line class="tick" x1="150" y1="113" x2="150" y2="123"/><line class="tick" x1="180" y1="113" x2="180" y2="123"/><line class="tick" x1="210" y1="113" x2="210" y2="123"/><line class="tick" x1="240" y1="113" x2="240" y2="123"/><line class="tick" x1="270" y1="113" x2="270" y2="123"/><line class="tick" x1="300" y1="113" x2="300" y2="123"/><line class="tick" x1="330" y1="113" x2="330" y2="123"/><text class="small" x="30" y="136" text-anchor="middle">0,30</text><text class="small" x="60" y="136" text-anchor="middle">0,31</text><text class="small" x="90" y="136" text-anchor="middle">0,32</text><text class="small" x="120" y="136" text-anchor="middle">0,33</text><text class="small" x="150" y="136" text-anchor="middle">0,34</text><text class="small" x="180" y="136" text-anchor="middle">0,35</text><text class="small" x="210" y="136" text-anchor="middle">0,36</text><text class="small" x="240" y="136" text-anchor="middle">0,37</text><text class="small" x="270" y="136" text-anchor="middle">0,38</text><text class="small" x="300" y="136" text-anchor="middle">0,39</text><text class="small" x="330" y="136" text-anchor="middle">0,40</text><circle class="pt3" cx="240" cy="118" r="4.5"/><text class="t3" x="240" y="104" text-anchor="middle">0,37</text></svg>
+<figcaption>Ingrandendo il tratto tra 0,3 e 0,4 e dividendolo in dieci parti si trovano i centesimi. Ogni cifra in più è un ingrandimento in più.</figcaption>
+</figure>
+<p>Letti come frazioni, i conti con la virgola smettono di essere regole a parte.</p>
+<p><strong>Perché nel prodotto si sommano le cifre decimali.</strong> \(0{,}3 \cdot 0{,}12\) è un prodotto di frazioni:</p>
+\[ 0{,}3 \cdot 0{,}12 = \frac{3}{10} \cdot \frac{12}{100} = \frac{36}{1000} = 0{,}036 \]
+<p>Una cifra decimale più due cifre decimali ne danno tre, perché \(10 \cdot 100 = 1000\).</p>
+<p><strong>Perché moltiplicando per 10 la virgola si sposta.</strong> Ogni cifra passa in un posto che vale dieci volte tanto: \(0{,}37 \cdot 10 = 3{,}7\).</p>
+
+<h3><span class="n">3.2</span>Da frazione a decimale: finito o periodico</h3>
+<p>Per scrivere una frazione come decimale si fa la divisione: \(\frac{3}{8} = 3 : 8 = 0{,}375\). Ma \(\frac{1}{3} = 0{,}333\ldots\) non finisce mai. Da che cosa dipende?</p>
+
+<h4>Quando finisce</h4>
+<p>Un decimale finito è una frazione con denominatore 10, 100, 1000 e così via. Queste potenze di 10 hanno solo i fattori primi 2 e 5, perché \(10 = 2 \cdot 5\).</p>
+<ul>
+  <li>\(\frac{3}{8}\): il denominatore è \(8 = 2^3\). Moltiplicando sopra e sotto per \(5^3 = 125\) diventa \(\frac{375}{1000}\). Finisce.</li>
+  <li>\(\frac{1}{3}\): tutte le frazioni equivalenti hanno un denominatore multiplo di 3. Nessun multiplo di 3 è una potenza di 10. Non finisce.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Una frazione <strong>ridotta ai minimi termini</strong> è un decimale finito esattamente quando il suo denominatore ha come fattori primi solo 2 e 5.</p>
+</div>
+<p>«Ridotta ai minimi termini» è necessario: \(\frac{9}{15}\) ha un 3 nel denominatore, ma vale \(\frac{3}{5} = 0{,}6\).</p>
+
+<h4>Quando non finisce, si ripete</h4>
+<p>Facciamo la divisione \(1 : 7\) guardando i resti. A ogni passo si moltiplica il resto per 10 e si divide per 7.</p>
+<div class="scroll">
+<table>
+  <tr><th>Resto</th><td class="hl2">1</td><td>3</td><td>2</td><td>6</td><td>4</td><td>5</td><td class="hl2">1</td></tr>
+  <tr><th>Resto per 10</th><td>10</td><td>30</td><td>20</td><td>60</td><td>40</td><td>50</td><td>10</td></tr>
+  <tr><th>Cifra</th><td>1</td><td>4</td><td>2</td><td>8</td><td>5</td><td>7</td><td>1</td></tr>
+</table>
+</div>
+<p>Il resto può valere solo 1, 2, 3, 4, 5 o 6. Se fosse 0 la divisione sarebbe finita. Con sei valori possibili, entro sei passi un resto deve ripresentarsi. Da quel momento tutto ricomincia uguale, perché ogni passo dipende solo dal resto.</p>
+<figure class="narrow">
+<svg viewBox="0 0 360 212" role="img" aria-label="Il ciclo dei resti nella divisione 1 diviso 7: dal resto 1 si passa a 3, poi 2, 6, 4, 5 e di nuovo 1. Sulle frecce le cifre del quoziente: 1, 4, 2, 8, 5, 7."><defs><marker id="rc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="arc" x1="196.45" y1="47.5" x2="222.44" y2="62.5" marker-end="url(#rc-a)"/><text class="t2 big" x="217.94" y="45.28" text-anchor="middle">1</text><line class="arc" x1="238.89" y1="91" x2="238.89" y2="121" marker-end="url(#rc-a)"/><text class="t2 big" x="255.89" y="111" text-anchor="middle">4</text><line class="arc" x1="222.44" y1="149.5" x2="196.45" y2="164.5" marker-end="url(#rc-a)"/><text class="t2 big" x="217.94" y="176.72" text-anchor="middle">2</text><line class="arc" x1="163.55" y1="164.5" x2="137.56" y2="149.5" marker-end="url(#rc-a)"/><text class="t2 big" x="142.06" y="176.72" text-anchor="middle">8</text><line class="arc" x1="121.11" y1="121" x2="121.11" y2="91" marker-end="url(#rc-a)"/><text class="t2 big" x="104.11" y="111" text-anchor="middle">5</text><line class="arc" x1="137.56" y1="62.5" x2="163.55" y2="47.5" marker-end="url(#rc-a)"/><text class="t2 big" x="142.06" y="45.28" text-anchor="middle">7</text><circle class="f2" cx="180" cy="38" r="15"/><text x="180" y="43" text-anchor="middle">1</text><circle class="f1" cx="238.89" cy="72" r="15"/><text x="238.89" y="77" text-anchor="middle">3</text><circle class="f1" cx="238.89" cy="140" r="15"/><text x="238.89" y="145" text-anchor="middle">2</text><circle class="f1" cx="180" cy="174" r="15"/><text x="180" y="179" text-anchor="middle">6</text><circle class="f1" cx="121.11" cy="140" r="15"/><text x="121.11" y="145" text-anchor="middle">4</text><circle class="f1" cx="121.11" cy="72" r="15"/><text x="121.11" y="77" text-anchor="middle">5</text></svg>
+<figcaption>I resti di \(1 : 7\) girano in tondo. Nei cerchi i resti, sulle frecce le cifre che producono: \(\frac{1}{7} = 0{,}142857\,142857\ldots\)</figcaption>
+</figure>
+<p>Il gruppo di cifre che si ripete si chiama <strong>periodo</strong> e si scrive con una barra sopra: \(\frac{1}{7} = 0{,}\overline{142857}\) e \(\frac{1}{3} = 0{,}\overline{3}\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Ogni frazione è un decimale finito oppure periodico. Il periodo ha meno cifre del denominatore, perché i resti possibili sono meno del denominatore.</p>
+</div>
+
+<h3><span class="n">3.3</span>Da periodico a frazione, e perché 0,999… = 1</h3>
+<p>Il percorso inverso sfrutta il fatto che spostando la virgola di un periodo la coda non cambia. Chiamiamo \(x = 0{,}777\ldots\)</p>
+\[ 10x = 7{,}777\ldots \]
+<p>Sottraendo \(x\) da \(10x\) le code dopo la virgola sono identiche e si cancellano:</p>
+\[ 10x - x = 7{,}777\ldots - 0{,}777\ldots = 7 \]
+<p>Quindi \(9x = 7\), cioè \(x = \frac{7}{9}\). <strong>Controllo:</strong> \(7 : 9 = 0{,}777\ldots\)</p>
+<p>Con un periodo di due cifre si moltiplica per 100. Per \(x = 0{,}272727\ldots\) si ha \(100x = 27{,}2727\ldots\), quindi \(99x = 27\) e \(x = \frac{27}{99} = \frac{3}{11}\).</p>
+
+<h4>Il caso 0,999…</h4>
+<p>Lo stesso conto con \(x = 0{,}999\ldots\) dà \(10x = 9{,}999\ldots\), poi \(9x = 9\), quindi \(x = 1\).</p>
+<p>Non «quasi 1»: \(0{,}999\ldots\) e 1 sono due scritture dello stesso numero, come \(\frac{1}{2}\) e \(\frac{2}{4}\). Altri due modi di convincersene:</p>
+<ul>
+  <li>\(\frac{1}{3} = 0{,}333\ldots\) Moltiplicando per 3 i due lati: \(1 = 0{,}999\ldots\)</li>
+  <li>Due numeri diversi hanno sempre un numero in mezzo, per esempio la loro media. Tra \(0{,}999\ldots\) e 1 non c'è spazio per nessun numero.</li>
+</ul>
+<div class="note">
+  <p class="tag">Che cosa resta in sospeso</p>
+  <p>Questi conti trattano una scrittura con infinite cifre come un numero su cui si può operare normalmente. È lecito, ma il motivo preciso richiede il concetto di limite, che arriva nel Capitolo 16. Lì si vedrà che \(0{,}999\ldots\) è <em>per definizione</em> il numero a cui si avvicinano 0,9, poi 0,99, poi 0,999, e quel numero è 1.</p>
+</div>
+<p>Esistono anche decimali con infinite cifre che non si ripetono mai, come \(\sqrt{2} = 1{,}41421\ldots\) Per la regola di prima non possono essere frazioni: sono i numeri irrazionali del Capitolo 5.</p>
+
+<h3><span class="n">3.4</span>Confrontare e dividere con la virgola</h3>
+<p>\(0{,}7\) è maggiore di \(0{,}65\), anche se 65 è maggiore di 7: sono 70 centesimi contro 65. Si confrontano le cifre posto per posto, da sinistra. Gli zeri aggiunti in fondo non cambiano il valore: \(0{,}7 = 0{,}70\).</p>
+<p>Per dividere per un decimale si usa la proprietà invariantiva del paragrafo 1.8: si moltiplicano tutti e due i termini per 10, 100 o 1000, finché il divisore diventa intero.</p>
+\[ 7{,}2 : 0{,}15 = 720 : 15 = 48 \]
+<p>La virgola si sposta della stessa quantità in tutti e due i numeri, perché tutti e due sono stati moltiplicati per 100.</p>
+
+<h3><span class="n">3.5</span>Arrotondare e stimare</h3>
+<p>Arrotondare ai centesimi vuol dire scegliere il centesimo più vicino. Si guarda la prima cifra che si toglie: da 0 a 4 si lascia, da 5 a 9 si aumenta di 1 l'ultima cifra tenuta. Così \(3{,}14159\) diventa \(3{,}14\), e \(2{,}718\) diventa \(2{,}72\). L'errore è al massimo mezzo centesimo. Per il 5 esatto, che sta a metà strada, si va in su per convenzione.</p>
+<p>Il simbolo \(\approx\) significa «circa uguale». Con l'uguale \(\frac{1}{3} = 0{,}33\) è falso.</p>
+<p><strong>Si arrotonda alla fine, non a metà del conto.</strong> Per calcolare \(\frac{1}{3} \cdot 300\) si ottiene 100. Con \(0{,}33 \cdot 300\) si ottiene 99: l'errore di un terzo di centesimo è stato moltiplicato per 300.</p>
+<p>Arrotondare serve anche a <strong>stimare</strong>, cioè a sapere prima quanto dovrebbe venire. \(48{,}7 \cdot 21{,}3\) è circa \(50 \cdot 20 = 1000\). Il valore esatto è \(1037{,}31\). Se la calcolatrice dà \(103{,}731\), c'è una virgola sbagliata. È il controllo più economico che esista.</p>
+
+<h3><span class="n">3.6</span>La regola generale per i periodici</h3>
+<p>Il metodo del paragrafo 3.3 si adatta quando prima del periodo ci sono altre cifre. Prendiamo \(x = 0{,}41666\ldots\) Servono due multipli di \(x\) con la stessa coda:</p>
+\[ \begin{aligned} 1000x &= 416{,}666\ldots \\ 100x &= 41{,}666\ldots \end{aligned} \]
+<p>Sottraendo: \(900x = 416 - 41 = 375\), quindi \(x = \frac{375}{900} = \frac{5}{12}\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p><strong>Sopra:</strong> il numero scritto senza virgola fino alla fine del primo periodo, meno la parte che precede il periodo. <strong>Sotto:</strong> tanti 9 quante sono le cifre del periodo, poi tanti 0 quante sono le cifre tra la virgola e il periodo.</p>
+  <p>I 9 e gli 0 vengono dalla sottrazione: \(1000 - 100 = 900\).</p>
+</div>
+<p>Con una parte intera e un periodo di due cifre:</p>
+\[ 2{,}1\overline{36} = \frac{2136 - 21}{990} = \frac{2115}{990} = \frac{47}{22} \]
+<p>Insieme al paragrafo 3.2 questo chiude il cerchio: <strong>i decimali finiti o periodici sono esattamente le frazioni.</strong></p>
+</section>
+
+<section id="potenze">
+<h2><span class="n">4</span>Potenze</h2>
+
+<h3><span class="n">4.1</span>Le regole si ottengono contando i fattori</h3>
+<p>Con esponente intero positivo, \(a^n\) è il prodotto di \(n\) fattori uguali ad \(a\). Le proprietà delle potenze non sono altro che modi di contare quei fattori.</p>
+<p><strong>Prodotto di potenze con la stessa base.</strong> Tre fattori più due fattori fanno cinque fattori:</p>
+\[ 2^3 \cdot 2^2 = \underbrace{2 \cdot 2 \cdot 2}_{3 \text{ fattori}} \cdot \underbrace{2 \cdot 2}_{2 \text{ fattori}} = 2^5 \]
+<p><strong>Potenza di una potenza.</strong> Due gruppi da tre fattori fanno sei fattori:</p>
+\[ (2^3)^2 = \underbrace{2 \cdot 2 \cdot 2}_{3 \text{ fattori}} \cdot \underbrace{2 \cdot 2 \cdot 2}_{3 \text{ fattori}} = 2^6 \]
+<p><strong>Potenza di un prodotto.</strong> Riordinando i fattori, cosa che la proprietà commutativa permette:</p>
+\[ \begin{aligned} (2 \cdot 5)^3 &= (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \\ &= (2 \cdot 2 \cdot 2) \cdot (5 \cdot 5 \cdot 5) \\ &= 2^3 \cdot 5^3 \end{aligned} \]
+<p><strong>Quoziente di potenze con la stessa base.</strong> Due fattori sopra si semplificano con i due sotto:</p>
+\[ \frac{2^5}{2^2} = \frac{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}{2 \cdot 2} = 2^3 \]
+<div class="rule-box">
+  <p class="tag">Regole</p>
+  \[ a^m \cdot a^n = a^{m+n} \qquad (a^m)^n = a^{m \cdot n} \]
+  \[ (a \cdot b)^n = a^n \cdot b^n \qquad \frac{a^m}{a^n} = a^{m-n} \]
+  <p>La prima e l'ultima valgono solo con la <strong>stessa base</strong>. Per \(2^3 \cdot 5^2\) non c'è nessuna regola: fa \(8 \cdot 25 = 200\) e basta.</p>
+</div>
+<p>Tutte queste regole riguardano prodotti. <strong>Per le somme non ce n'è nessuna:</strong> \((2 + 3)^2 = 5^2 = 25\), mentre \(2^2 + 3^2 = 4 + 9 = 13\). Il motivo si vede con un quadrato di lato \(2 + 3\): oltre ai due quadrati \(2^2\) e \(3^2\) contiene due rettangoli \(2 \cdot 3\). Il Capitolo 2 parte da lì.</p>
+
+<h3><span class="n">4.2</span>Esponente zero ed esponente negativo</h3>
+<p>«Moltiplicare 2 per se stesso zero volte» o «meno una volta» non significa niente. La definizione con i fattori qui non arriva. Il significato di \(2^0\) e di \(2^{-1}\) va <em>scelto</em>, e si sceglie in modo che le regole appena viste continuino a valere.</p>
+<p>Guardiamo le potenze di 2 in discesa. Ogni gradino in giù toglie un fattore, cioè divide per 2.</p>
+<figure class="narrow">
+<svg viewBox="0 0 320 244" role="img" aria-label="Una scala di potenze di 2: 2 alla terza uguale 8, 2 alla seconda uguale 4, 2 alla prima uguale 2, 2 alla zero uguale 1, 2 alla meno 1 uguale un mezzo, 2 alla meno 2 uguale un quarto. Ogni gradino in discesa divide per 2."><defs><marker id="sp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="90" y="10" width="120" height="28"/><text x="150" y="29" text-anchor="middle">2<tspan dy="-6" font-size="10">3</tspan><tspan dy="6"> = 8</tspan></text><path class="arc" d="M214 26 Q238 43 214 60" marker-end="url(#sp-a)"/><text class="t2" x="244" y="48" text-anchor="start">: 2</text><rect class="f1" x="90" y="48" width="120" height="28"/><text x="150" y="67" text-anchor="middle">2<tspan dy="-6" font-size="10">2</tspan><tspan dy="6"> = 4</tspan></text><path class="arc" d="M214 64 Q238 81 214 98" marker-end="url(#sp-a)"/><text class="t2" x="244" y="86" text-anchor="start">: 2</text><rect class="f1" x="90" y="86" width="120" height="28"/><text x="150" y="105" text-anchor="middle">2<tspan dy="-6" font-size="10">1</tspan><tspan dy="6"> = 2</tspan></text><path class="arc" d="M214 102 Q238 119 214 136" marker-end="url(#sp-a)"/><text class="t2" x="244" y="124" text-anchor="start">: 2</text><rect class="f2" x="90" y="124" width="120" height="28"/><text x="150" y="143" text-anchor="middle">2<tspan dy="-6" font-size="10">0</tspan><tspan dy="6"> = 1</tspan></text><path class="arc" d="M214 140 Q238 157 214 174" marker-end="url(#sp-a)"/><text class="t2" x="244" y="162" text-anchor="start">: 2</text><rect class="f2" x="90" y="162" width="120" height="28"/><text x="150" y="181" text-anchor="middle">2<tspan dy="-6" font-size="10">−1</tspan><tspan dy="6"> = 1/2</tspan></text><path class="arc" d="M214 178 Q238 195 214 212" marker-end="url(#sp-a)"/><text class="t2" x="244" y="200" text-anchor="start">: 2</text><rect class="f2" x="90" y="200" width="120" height="28"/><text x="150" y="219" text-anchor="middle">2<tspan dy="-6" font-size="10">−2</tspan><tspan dy="6"> = 1/4</tspan></text></svg>
+<figcaption>Proseguendo la scala sotto \(2^1\) con la stessa mossa, dividere per 2, si ottengono \(2^0 = 1\), \(2^{-1} = \frac{1}{2}\), \(2^{-2} = \frac{1}{4}\).</figcaption>
+</figure>
+<p>La stessa conclusione si ottiene chiedendo che resti vera la regola \(a^m \cdot a^n = a^{m+n}\).</p>
+<ul>
+  <li><strong>Esponente zero.</strong> Deve valere \(2^3 \cdot 2^0 = 2^{3+0} = 2^3\). Quindi \(2^0\) è un numero che moltiplicato per 8 dà 8: può essere solo 1.</li>
+  <li><strong>Esponente negativo.</strong> Deve valere \(2^3 \cdot 2^{-3} = 2^{3-3} = 2^0 = 1\). Quindi \(2^{-3}\) è il numero che moltiplicato per \(2^3\) dà 1: è l'inverso, \(\frac{1}{2^3} = \frac{1}{8}\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  \[ a^0 = 1 \qquad a^{-n} = \frac{1}{a^n} \]
+  <p>Per ogni \(a \neq 0\).</p>
+  <p>Un esponente negativo non rende negativo il numero: indica l'inverso.</p>
+</div>
+<p>Con questa scelta la regola del quoziente vale sempre, anche quando sotto ci sono più fattori che sopra: \(\frac{2^2}{2^5} = 2^{2-5} = 2^{-3} = \frac{1}{8}\). <strong>Controllo:</strong> \(\frac{4}{32} = \frac{1}{8}\).</p>
+<p>Per una frazione, l'esponente negativo la capovolge: \(\left(\frac{2}{3}\right)^{-2} =\) \(\left(\frac{3}{2}\right)^{2} =\) \(\frac{9}{4}\).</p>
+<p>La condizione \(a \neq 0\) serve perché con base 0 la scala non scende: bisognerebbe dividere per 0. Il caso \(0^0\) è a parte e se ne riparla nel Capitolo 16.</p>
+
+<h3><span class="n">4.3</span>Potenze e segni</h3>
+<p>Per una base negativa basta la regola dei segni: i segni meno si accoppiano a due a due.</p>
+<ul>
+  <li>Esponente pari, risultato positivo: \((-2)^4 = 16\).</li>
+  <li>Esponente dispari, risultato negativo: \((-2)^3 = -8\).</li>
+</ul>
+<p>Attenzione alle parentesi. Per l'ordine delle operazioni la potenza viene prima del segno, quindi \(-2^4\) significa \(-(2^4) = -16\). Invece \((-2)^4 = 16\).</p>
+
+<h3><span class="n">4.4</span>Potenze di 10 e notazione scientifica</h3>
+<p>Le potenze di 10 contano gli spostamenti della virgola: \(10^3 = 1000\), \(10^{-2} = \frac{1}{100} = 0{,}01\).</p>
+<p>La <strong>notazione scientifica</strong> scrive un numero come prodotto di un numero tra 1 e 10 per una potenza di 10. La distanza media tra la Terra e la Luna, circa 384 400 km, diventa \(3{,}844 \cdot 10^5\) km. Un numero piccolo come \(0{,}00025\) diventa \(2{,}5 \cdot 10^{-4}\).</p>
+<p>Il vantaggio è che nei prodotti lavorano le regole delle potenze:</p>
+\[ \begin{aligned} (3 \cdot 10^4) \cdot (2 \cdot 10^{-7}) &= (3 \cdot 2) \cdot 10^{4 + (-7)} \\ &= 6 \cdot 10^{-3} = 0{,}006 \end{aligned} \]
+
+<h3><span class="n">4.5</span>Stesso esponente, basi diverse</h3>
+<p>Le regole del paragrafo 4.1 comprendono anche il quoziente con lo stesso esponente. Contando i fattori:</p>
+\[ \left(\frac{2}{3}\right)^3 = \frac{2}{3} \cdot \frac{2}{3} \cdot \frac{2}{3} = \frac{2^3}{3^3} \]
+<div class="rule-box">
+  <p class="tag">Regole</p>
+  \[ a^n \cdot b^n = (a \cdot b)^n \qquad \frac{a^n}{b^n} = \left(\frac{a}{b}\right)^n \]
+</div>
+<p>Lette in questo verso, fanno risparmiare conti: \(2^7 \cdot 5^7 = 10^7\), e \(15^4 : 5^4 = 3^4 = 81\).</p>
+<p>Se le basi sono diverse ma parenti, si riportano alla stessa base: \(4^3 \cdot 8^2 =\) \((2^2)^3 \cdot (2^3)^2 =\) \(2^6 \cdot 2^6 =\) \(2^{12}\).</p>
+<p>Per <strong>confrontare</strong> due potenze si cerca una base o un esponente comune. È più grande \(2^{30}\) o \(3^{20}\)? Tutti e due gli esponenti sono multipli di 10: \(2^{30} = (2^3)^{10} = 8^{10}\) e \(3^{20} = (3^2)^{10} = 9^{10}\). Vince \(3^{20}\).</p>
+<p>Attenzione alle basi tra 0 e 1: lì alzare l'esponente rimpicciolisce. \(\left(\frac{1}{2}\right)^3 = \frac{1}{8}\) è minore di \(\left(\frac{1}{2}\right)^2 = \frac{1}{4}\), perché ogni fattore in più è un numero minore di 1.</p>
+
+<h3><span class="n">4.6</span>Sommare e confrontare in notazione scientifica</h3>
+<p>Per le somme non c'è una regola delle potenze, quindi serve la stessa potenza di 10, che poi si raccoglie con la distributiva:</p>
+\[ \begin{aligned} 3 \cdot 10^5 + 4 \cdot 10^4 &= 3 \cdot 10^5 + 0{,}4 \cdot 10^5 \\ &= 3{,}4 \cdot 10^5 \end{aligned} \]
+<p>Per i confronti si guarda prima l'esponente. La distanza media del Sole dalla Terra è circa \(1{,}496 \cdot 10^8\) km, quella della Luna \(3{,}844 \cdot 10^5\) km. Quante volte è più lontano il Sole?</p>
+\[ \frac{1{,}496 \cdot 10^8}{3{,}844 \cdot 10^5} \approx 0{,}389 \cdot 10^3 = 389 \]
+<p>Circa 400 volte. L'esponente da solo dava già l'idea: tra \(10^5\) e \(10^8\) ci sono tre <strong>ordini di grandezza</strong>, cioè tre fattori 10.</p>
+
+<h3><span class="n">4.7</span>Cambiare unità di misura</h3>
+<p>Cambiare unità è moltiplicare per 1, scritto in modo conveniente. Un chilometro e mille metri sono la stessa lunghezza, quindi la frazione \(\frac{1000 \text{ m}}{1 \text{ km}}\) vale 1. Lo stesso per \(\frac{1 \text{ h}}{3600 \text{ s}}\). Le unità si semplificano come fattori:</p>
+\[ 90\ \frac{\text{km}}{\text{h}} = 90 \cdot \frac{1000 \text{ m}}{3600 \text{ s}} = 25\ \frac{\text{m}}{\text{s}} \]
+<p>Tra km/h e m/s il fattore è sempre \(\frac{3600}{1000} = 3{,}6\): si divide per passare a m/s, si moltiplica per tornare indietro.</p>
+<p><strong>Aree e volumi.</strong> Un metro è 10 decimetri, ma un metro <em>quadrato</em> non è 10 decimetri quadrati.</p>
+<figure class="narrow">
+<svg viewBox="0 0 320 208" role="img" aria-label="Un quadrato di un metro di lato diviso in 10 file da 10 quadretti di un decimetro di lato: 100 quadretti."><rect class="f1" x="80" y="24" width="160" height="160"/><rect class="f2" x="80" y="168" width="160" height="16"/><rect class="f3" x="80" y="168" width="16" height="16"/><path class="cells" d="M96 24v160M80 40h160M112 24v160M80 56h160M128 24v160M80 72h160M144 24v160M80 88h160M160 24v160M80 104h160M176 24v160M80 120h160M192 24v160M80 136h160M208 24v160M80 152h160M224 24v160M80 168h160"/><text x="160" y="16" text-anchor="middle">1 m = 10 dm</text><text x="50" y="109" text-anchor="middle">1 m</text><text class="t3" x="88" y="201" text-anchor="middle">1 dm²</text><text class="t2" x="192" y="201" text-anchor="middle">una fila: 10 dm²</text></svg>
+<figcaption>Un quadrato di lato 1 m contiene 10 file da 10 quadretti di lato 1 dm: \(1 \text{ m}^2 = 100 \text{ dm}^2\).</figcaption>
+</figure>
+<p>Il fattore va applicato a ogni dimensione, quindi si eleva al quadrato per le aree e al cubo per i volumi:</p>
+<div class="scroll">
+<table>
+  <tr><th>Lunghezza</th><td>1 m = 10 dm</td><td>1 m = \(10^2\) cm</td><td>1 km = \(10^3\) m</td></tr>
+  <tr><th>Area</th><td>1 m² = \(10^2\) dm²</td><td>1 m² = \(10^4\) cm²</td><td>1 km² = \(10^6\) m²</td></tr>
+  <tr><th>Volume</th><td>1 m³ = \(10^3\) dm³</td><td>1 m³ = \(10^6\) cm³</td><td>1 km³ = \(10^9\) m³</td></tr>
+</table>
+</div>
+<p>Un litro è 1 dm³. Quindi un metro cubo d'acqua sono 1000 litri.</p>
+</section>
+
+<section id="proporzioni">
+<h2><span class="n">5</span>Rapporti e proporzioni</h2>
+
+<h3><span class="n">5.1</span>Proporzionalità diretta</h3>
+<p>Una ricetta usa 300 g di farina ogni 2 uova. Il <strong>rapporto</strong> tra le due quantità è la frazione \(\frac{300}{2} = 150\): servono 150 g di farina per ogni uovo.</p>
+<p>Due grandezze sono <strong>direttamente proporzionali</strong> quando il loro rapporto resta sempre lo stesso. Se una raddoppia, raddoppia anche l'altra.</p>
+<figure>
+<svg viewBox="0 0 360 128" role="img" aria-label="Due linee parallele allineate: sopra le uova da 0 a 6, sotto i grammi di farina da 0 a 900. 1 uovo corrisponde a 150 grammi, 2 uova a 300, 5 uova a 750."><line class="axis" x1="58" y1="40" x2="342" y2="40"/><line class="tick" x1="70" y1="35" x2="70" y2="45"/><line class="tick" x1="113.33" y1="35" x2="113.33" y2="45"/><line class="tick" x1="156.67" y1="35" x2="156.67" y2="45"/><line class="tick" x1="200" y1="35" x2="200" y2="45"/><line class="tick" x1="243.33" y1="35" x2="243.33" y2="45"/><line class="tick" x1="286.67" y1="35" x2="286.67" y2="45"/><line class="tick" x1="330" y1="35" x2="330" y2="45"/><text class="small" x="70" y="28" text-anchor="middle">0</text><text class="small" x="113.33" y="28" text-anchor="middle">1</text><text class="small" x="156.67" y="28" text-anchor="middle">2</text><text class="small" x="200" y="28" text-anchor="middle">3</text><text class="small" x="243.33" y="28" text-anchor="middle">4</text><text class="small" x="286.67" y="28" text-anchor="middle">5</text><text class="small" x="330" y="28" text-anchor="middle">6</text><line class="axis" x1="58" y1="96" x2="342" y2="96"/><line class="tick" x1="70" y1="91" x2="70" y2="101"/><line class="tick" x1="113.33" y1="91" x2="113.33" y2="101"/><line class="tick" x1="156.67" y1="91" x2="156.67" y2="101"/><line class="tick" x1="200" y1="91" x2="200" y2="101"/><line class="tick" x1="243.33" y1="91" x2="243.33" y2="101"/><line class="tick" x1="286.67" y1="91" x2="286.67" y2="101"/><line class="tick" x1="330" y1="91" x2="330" y2="101"/><text class="small" x="70" y="116" text-anchor="middle">0</text><text class="small" x="113.33" y="116" text-anchor="middle">150</text><text class="small" x="156.67" y="116" text-anchor="middle">300</text><text class="small" x="200" y="116" text-anchor="middle">450</text><text class="small" x="243.33" y="116" text-anchor="middle">600</text><text class="small" x="286.67" y="116" text-anchor="middle">750</text><text class="small" x="330" y="116" text-anchor="middle">900</text><text class="small" x="8" y="44" text-anchor="start">uova</text><text class="small" x="8" y="100" text-anchor="start">farina (g)</text><line class="guide" x1="113.33" y1="40" x2="113.33" y2="96"/><circle class="pt1" cx="113.33" cy="40" r="4.5"/><circle class="pt1" cx="113.33" cy="96" r="4.5"/><line class="guide" x1="156.67" y1="40" x2="156.67" y2="96"/><circle class="pt1" cx="156.67" cy="40" r="4.5"/><circle class="pt1" cx="156.67" cy="96" r="4.5"/><line class="guide" x1="286.67" y1="40" x2="286.67" y2="96"/><circle class="pt1" cx="286.67" cy="40" r="4.5"/><circle class="pt1" cx="286.67" cy="96" r="4.5"/></svg>
+<figcaption>Le due scale sono allineate: a ogni numero di uova corrisponde la farina che sta esattamente sotto. Per passare da sopra a sotto si moltiplica sempre per 150.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Proporzionalità diretta</p>
+  \[ \frac{y}{x} = k \qquad \Leftrightarrow \qquad y = k \cdot x \]
+  <p>Il numero \(k\) è il valore di \(y\) quando \(x\) vale 1.</p>
+</div>
+<p>Per 5 uova servono \(150 \cdot 5 = 750\) g di farina. Il metodo è sempre questo: trovare il valore per una unità, poi moltiplicare.</p>
+
+<h3><span class="n">5.2</span>Le proporzioni e il prodotto in croce</h3>
+<p>Una <strong>proporzione</strong> è un'uguaglianza tra due rapporti. Lo stesso problema si scrive</p>
+\[ \frac{x}{5} = \frac{300}{2} \]
+<p>A scuola si risolve con «il prodotto dei medi è uguale al prodotto degli estremi», o prodotto in croce: \(2 \cdot x = 300 \cdot 5\). Perché è lecito?</p>
+<p>Prendiamo una proporzione qualsiasi \(\frac{a}{b} = \frac{c}{d}\) e moltiplichiamo i due lati per \(b \cdot d\), il prodotto dei due denominatori.</p>
+<ul>
+  <li>A sinistra: \(\frac{a}{b} \cdot b \cdot d = a \cdot d\), perché \(b\) si semplifica.</li>
+  <li>A destra: \(\frac{c}{d} \cdot b \cdot d = c \cdot b\), perché \(d\) si semplifica.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \frac{a}{b} = \frac{c}{d} \quad \text{equivale a} \quad a \cdot d = b \cdot c \]
+  <p>Il prodotto in croce è solo «moltiplicare i due lati per i due denominatori» fatto in un colpo.</p>
+</div>
+<p>Nell'esempio: \(2x = 1500\), quindi \(x = 750\). Lo stesso risultato di prima.</p>
+
+<h3><span class="n">5.3</span>Proporzionalità inversa</h3>
+<p>Due pompe uguali svuotano una vasca in 12 ore. Con tre pompe ci vuole meno tempo, non di più: qui la proporzionalità diretta darebbe una risposta assurda.</p>
+<p>Il lavoro totale è sempre lo stesso: \(2 \cdot 12 = 24\) ore di una pompa sola. Con 3 pompe bastano \(24 : 3 = 8\) ore, con 4 pompe \(24 : 4 = 6\) ore.</p>
+<figure>
+<svg viewBox="0 0 360 156" role="img" aria-label="Quattro rettangoli in scala, tutti di area 24: 2 per 12, 3 per 8, 4 per 6, 6 per 4. Quando la base cresce, l'altezza cala."><rect class="f1" x="50" y="20" width="18" height="108"/><path class="cells" d="M59 20v108M50 119h18M50 110h18M50 101h18M50 92h18M50 83h18M50 74h18M50 65h18M50 56h18M50 47h18M50 38h18M50 29h18"/><text x="59" y="146" text-anchor="middle">2 × 12</text><rect class="f1" x="108" y="56" width="27" height="72"/><path class="cells" d="M117 56v72M126 56v72M108 119h27M108 110h27M108 101h27M108 92h27M108 83h27M108 74h27M108 65h27"/><text x="121.5" y="146" text-anchor="middle">3 × 8</text><rect class="f1" x="175" y="74" width="36" height="54"/><path class="cells" d="M184 74v54M193 74v54M202 74v54M175 119h36M175 110h36M175 101h36M175 92h36M175 83h36"/><text x="193" y="146" text-anchor="middle">4 × 6</text><rect class="f1" x="251" y="92" width="54" height="36"/><path class="cells" d="M260 92v36M269 92v36M278 92v36M287 92v36M296 92v36M251 119h54M251 110h54M251 101h54"/><text x="278" y="146" text-anchor="middle">6 × 4</text></svg>
+<figcaption>Base: numero di pompe. Altezza: ore necessarie. L'area è il lavoro totale e vale sempre 24. Se la base cresce, l'altezza deve calare.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Proporzionalità inversa</p>
+  \[ x \cdot y = k \qquad \Leftrightarrow \qquad y = \frac{k}{x} \]
+  <p>Resta costante il prodotto, non il rapporto. Se una grandezza raddoppia, l'altra si dimezza.</p>
+</div>
+<p>Prima di impostare una proporzione conviene chiedersi: se una grandezza raddoppia, l'altra raddoppia, si dimezza, o nessuna delle due? Solo nel primo caso la proporzionalità è diretta. L'altezza di una persona, per esempio, non è proporzionale alla sua età in nessuno dei due sensi.</p>
+
+<h3><span class="n">5.4</span>Riscrivere una proporzione e dividere in parti proporzionali</h3>
+<p>Poiché \(\frac{a}{b} = \frac{c}{d}\) equivale a \(ad = bc\), ogni altra disposizione che dà gli stessi due prodotti è ancora una proporzione vera. Da \(\frac{2}{3} = \frac{10}{15}\) si ottengono, scambiando i posti, \(\frac{3}{2} = \frac{15}{10}\) e \(\frac{2}{10} = \frac{3}{15}\). Il controllo è sempre lo stesso: i prodotti in croce sono 30 e 30.</p>
+<p>C'è poi una proprietà meno prevedibile. Se due rapporti sono uguali a \(k\), anche il rapporto delle somme vale \(k\). Infatti \(a = kb\) e \(c = kd\), quindi \(a + c = k(b + d)\):</p>
+\[ \frac{a}{b} = \frac{c}{d} = \frac{a + c}{b + d} \]
+<p>Non è l'errore «sommare sopra e sotto» della parte 2: qui non si sta sommando niente, si dice che tre rapporti sono <em>uguali</em>, e vale solo se lo erano già i primi due.</p>
+<p>Serve per <strong>dividere in parti proporzionali</strong>. Tre persone hanno investito 2, 3 e 5 quote, e devono dividersi 1200 €.</p>
+<figure>
+<svg viewBox="0 0 360 96" role="img" aria-label="Una barra di 10 quote uguali divisa in gruppi da 2, 3 e 5: 240, 360 e 600 euro."><rect class="f1" x="24" y="26" width="31.2" height="34"/><rect class="f1" x="55.2" y="26" width="31.2" height="34"/><text class="t1" x="55.2" y="17" text-anchor="middle">2 quote</text><path class="tick" d="M26 64 v6 H84.4 v-6"/><text x="55.2" y="88" text-anchor="middle">240 €</text><rect class="f2" x="86.4" y="26" width="31.2" height="34"/><rect class="f2" x="117.6" y="26" width="31.2" height="34"/><rect class="f2" x="148.8" y="26" width="31.2" height="34"/><text class="t2" x="133.2" y="17" text-anchor="middle">3 quote</text><path class="tick" d="M88.4 64 v6 H178 v-6"/><text x="133.2" y="88" text-anchor="middle">360 €</text><rect class="f4" x="180" y="26" width="31.2" height="34"/><rect class="f4" x="211.2" y="26" width="31.2" height="34"/><rect class="f4" x="242.4" y="26" width="31.2" height="34"/><rect class="f4" x="273.6" y="26" width="31.2" height="34"/><rect class="f4" x="304.8" y="26" width="31.2" height="34"/><text class="t4" x="258" y="17" text-anchor="middle">5 quote</text><path class="tick" d="M182 64 v6 H334 v-6"/><text x="258" y="88" text-anchor="middle">600 €</text></svg>
+<figcaption>In tutto le quote sono \(2 + 3 + 5 = 10\). Ognuna vale \(1200 : 10 = 120\) €.</figcaption>
+</figure>
+<p>Le parti sono \(2 \cdot 120 = 240\), \(3 \cdot 120 = 360\) e \(5 \cdot 120 = 600\) €. <strong>Controllo:</strong> la somma è 1200.</p>
+
+<h3><span class="n">5.5</span>Scale e velocità: due rapporti che ingannano</h3>
+<p>Una mappa in <strong>scala</strong> \(1 : 25\,000\) dice che 1 cm sulla carta vale 25 000 cm nella realtà, cioè 250 m. Quattro centimetri sono 1 km.</p>
+<p>Le aree però non seguono lo stesso rapporto. Un quadretto di 1 cm² è 250 m per 250 m, cioè 62&nbsp;500&nbsp;m². Se le lunghezze si moltiplicano per \(k\), le aree si moltiplicano per \(k^2\): un ingrandimento di una foto al doppio ha quattro volte la superficie.</p>
+<p>La <strong>velocità media</strong> è spazio totale diviso tempo totale. Vado in un paese a 60 km a 30 km/h e torno a 60 km/h. La media non è 45:</p>
+<ul>
+  <li>andata: \(60 : 30 = 2\) ore; ritorno: \(60 : 60 = 1\) ora;</li>
+  <li>in tutto 120 km in 3 ore: \(120 : 3 = 40\) km/h.</li>
+</ul>
+<p>Il tratto lento dura di più, quindi pesa di più. Fare la media dei due valori sarebbe giusto solo se i due <em>tempi</em> fossero uguali.</p>
+
+<h3><span class="n">5.6</span>Più di due grandezze</h3>
+<p>6 operai, lavorando 8 ore al giorno per 10 giorni, posano 240 m di tubo. Quanti giorni servono a 8 operai che lavorano 6 ore al giorno per posarne 360?</p>
+<p>A scuola si imposta con frecce in su e in giù. È più sicuro passare dall'unità, come nel paragrafo 5.1. L'unità giusta è l'ora di lavoro di un operaio.</p>
+<ul>
+  <li>Ore di lavoro nel primo caso: \(6 \cdot 8 \cdot 10 = 480\). Metri per ora: \(240 : 480 = 0{,}5\).</li>
+  <li>Per 360 m servono \(360 : 0{,}5 = 720\) ore di lavoro.</li>
+  <li>8 operai per 6 ore ne fanno 48 al giorno: \(720 : 48 = 15\) giorni.</li>
+</ul>
+</section>
+
+<section id="percentuali">
+<h2><span class="n">6</span>Percentuali</h2>
+
+<h3><span class="n">6.1</span>Una percentuale è una frazione con denominatore 100</h3>
+<p>Il simbolo % significa «diviso 100». Quindi \(37\% = \frac{37}{100} = 0{,}37\): tre scritture dello stesso numero.</p>
+<figure class="narrow">
+<svg viewBox="0 0 360 190" role="img" aria-label="Un quadrato diviso in 100 caselle, 37 delle quali colorate: tre colonne intere e 7 caselle della quarta."><rect class="f1" x="95" y="10" width="17" height="17"/><rect class="f1" x="95" y="27" width="17" height="17"/><rect class="f1" x="95" y="44" width="17" height="17"/><rect class="f1" x="95" y="61" width="17" height="17"/><rect class="f1" x="95" y="78" width="17" height="17"/><rect class="f1" x="95" y="95" width="17" height="17"/><rect class="f1" x="95" y="112" width="17" height="17"/><rect class="f1" x="95" y="129" width="17" height="17"/><rect class="f1" x="95" y="146" width="17" height="17"/><rect class="f1" x="95" y="163" width="17" height="17"/><rect class="f1" x="112" y="10" width="17" height="17"/><rect class="f1" x="112" y="27" width="17" height="17"/><rect class="f1" x="112" y="44" width="17" height="17"/><rect class="f1" x="112" y="61" width="17" height="17"/><rect class="f1" x="112" y="78" width="17" height="17"/><rect class="f1" x="112" y="95" width="17" height="17"/><rect class="f1" x="112" y="112" width="17" height="17"/><rect class="f1" x="112" y="129" width="17" height="17"/><rect class="f1" x="112" y="146" width="17" height="17"/><rect class="f1" x="112" y="163" width="17" height="17"/><rect class="f1" x="129" y="10" width="17" height="17"/><rect class="f1" x="129" y="27" width="17" height="17"/><rect class="f1" x="129" y="44" width="17" height="17"/><rect class="f1" x="129" y="61" width="17" height="17"/><rect class="f1" x="129" y="78" width="17" height="17"/><rect class="f1" x="129" y="95" width="17" height="17"/><rect class="f1" x="129" y="112" width="17" height="17"/><rect class="f1" x="129" y="129" width="17" height="17"/><rect class="f1" x="129" y="146" width="17" height="17"/><rect class="f1" x="129" y="163" width="17" height="17"/><rect class="f1" x="146" y="10" width="17" height="17"/><rect class="f1" x="146" y="27" width="17" height="17"/><rect class="f1" x="146" y="44" width="17" height="17"/><rect class="f1" x="146" y="61" width="17" height="17"/><rect class="f1" x="146" y="78" width="17" height="17"/><rect class="f1" x="146" y="95" width="17" height="17"/><rect class="f1" x="146" y="112" width="17" height="17"/><rect class="f0" x="146" y="129" width="17" height="17"/><rect class="f0" x="146" y="146" width="17" height="17"/><rect class="f0" x="146" y="163" width="17" height="17"/><rect class="f0" x="163" y="10" width="17" height="17"/><rect class="f0" x="163" y="27" width="17" height="17"/><rect class="f0" x="163" y="44" width="17" height="17"/><rect class="f0" x="163" y="61" width="17" height="17"/><rect class="f0" x="163" y="78" width="17" height="17"/><rect class="f0" x="163" y="95" width="17" height="17"/><rect class="f0" x="163" y="112" width="17" height="17"/><rect class="f0" x="163" y="129" width="17" height="17"/><rect class="f0" x="163" y="146" width="17" height="17"/><rect class="f0" x="163" y="163" width="17" height="17"/><rect class="f0" x="180" y="10" width="17" height="17"/><rect class="f0" x="180" y="27" width="17" height="17"/><rect class="f0" x="180" y="44" width="17" height="17"/><rect class="f0" x="180" y="61" width="17" height="17"/><rect class="f0" x="180" y="78" width="17" height="17"/><rect class="f0" x="180" y="95" width="17" height="17"/><rect class="f0" x="180" y="112" width="17" height="17"/><rect class="f0" x="180" y="129" width="17" height="17"/><rect class="f0" x="180" y="146" width="17" height="17"/><rect class="f0" x="180" y="163" width="17" height="17"/><rect class="f0" x="197" y="10" width="17" height="17"/><rect class="f0" x="197" y="27" width="17" height="17"/><rect class="f0" x="197" y="44" width="17" height="17"/><rect class="f0" x="197" y="61" width="17" height="17"/><rect class="f0" x="197" y="78" width="17" height="17"/><rect class="f0" x="197" y="95" width="17" height="17"/><rect class="f0" x="197" y="112" width="17" height="17"/><rect class="f0" x="197" y="129" width="17" height="17"/><rect class="f0" x="197" y="146" width="17" height="17"/><rect class="f0" x="197" y="163" width="17" height="17"/><rect class="f0" x="214" y="10" width="17" height="17"/><rect class="f0" x="214" y="27" width="17" height="17"/><rect class="f0" x="214" y="44" width="17" height="17"/><rect class="f0" x="214" y="61" width="17" height="17"/><rect class="f0" x="214" y="78" width="17" height="17"/><rect class="f0" x="214" y="95" width="17" height="17"/><rect class="f0" x="214" y="112" width="17" height="17"/><rect class="f0" x="214" y="129" width="17" height="17"/><rect class="f0" x="214" y="146" width="17" height="17"/><rect class="f0" x="214" y="163" width="17" height="17"/><rect class="f0" x="231" y="10" width="17" height="17"/><rect class="f0" x="231" y="27" width="17" height="17"/><rect class="f0" x="231" y="44" width="17" height="17"/><rect class="f0" x="231" y="61" width="17" height="17"/><rect class="f0" x="231" y="78" width="17" height="17"/><rect class="f0" x="231" y="95" width="17" height="17"/><rect class="f0" x="231" y="112" width="17" height="17"/><rect class="f0" x="231" y="129" width="17" height="17"/><rect class="f0" x="231" y="146" width="17" height="17"/><rect class="f0" x="231" y="163" width="17" height="17"/><rect class="f0" x="248" y="10" width="17" height="17"/><rect class="f0" x="248" y="27" width="17" height="17"/><rect class="f0" x="248" y="44" width="17" height="17"/><rect class="f0" x="248" y="61" width="17" height="17"/><rect class="f0" x="248" y="78" width="17" height="17"/><rect class="f0" x="248" y="95" width="17" height="17"/><rect class="f0" x="248" y="112" width="17" height="17"/><rect class="f0" x="248" y="129" width="17" height="17"/><rect class="f0" x="248" y="146" width="17" height="17"/><rect class="f0" x="248" y="163" width="17" height="17"/></svg>
+<figcaption>37 caselle su 100: il 37%, cioè 3 decimi e 7 centesimi, cioè 0,37.</figcaption>
+</figure>
+<p>«Il 37% di 250» è un prodotto, come «i due terzi di quattro quinti» nella parte 2: \(0{,}37 \cdot 250 = 92{,}5\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \text{parte} = \text{tasso} \cdot \text{totale} \]
+  <p>Il tasso è la percentuale scritta come numero: 0,15 per il 15%. Ogni problema di percentuale chiede uno dei tre termini conoscendo gli altri due.</p>
+</div>
+<ul>
+  <li><strong>La parte:</strong> il 15% di 80 è \(0{,}15 \cdot 80 = 12\).</li>
+  <li><strong>Il tasso:</strong> 12 su 80 è \(\frac{12}{80} = 0{,}15\), cioè il 15%.</li>
+  <li><strong>Il totale:</strong> se 12 è il 15% di un numero, quel numero è \(12 : 0{,}15 = 80\).</li>
+</ul>
+
+<h3><span class="n">6.2</span>Aumenti e sconti sono moltiplicazioni</h3>
+<p>Un prezzo \(p\) aumenta del 20%. Il nuovo prezzo è il vecchio più il 20% del vecchio:</p>
+\[ p + 0{,}20 \cdot p = (1 + 0{,}20) \cdot p = 1{,}20 \cdot p \]
+<p>Il passaggio centrale è la proprietà distributiva letta al contrario: si raccoglie \(p\). Allo stesso modo uno sconto del 20% dà \(p - 0{,}20 \cdot p = 0{,}80 \cdot p\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Aumentare del \(t\%\) significa moltiplicare per \(1 + \frac{t}{100}\). Diminuire del \(t\%\) significa moltiplicare per \(1 - \frac{t}{100}\).</p>
+</div>
+<p>Con questa regola si risponde alla quinta domanda iniziale. Un prezzo di 100 sale del 20% e poi scende del 20%.</p>
+<figure>
+<svg viewBox="0 0 360 162" role="img" aria-label="Tre barre in scala. La prima vale 100. La seconda vale 120: 100 più un pezzo di 20. La terza vale 96: dalla barra di 120 è stato tolto un pezzo di 24."><text class="small" x="24" y="16" text-anchor="start">Prezzo iniziale</text><rect class="f0" x="24" y="22" width="220" height="26"/><text class="big" x="304" y="41" text-anchor="start">100</text><text class="small" x="24" y="68" text-anchor="start">Dopo l'aumento del 20%</text><rect class="f0" x="24" y="74" width="220" height="26"/><rect class="f1" x="244" y="74" width="44" height="26"/><text class="t1" x="266" y="92" text-anchor="middle">+20</text><text class="big" x="304" y="93" text-anchor="start">120</text><text class="small" x="24" y="120" text-anchor="start">Dopo lo sconto del 20%</text><rect class="f0" x="24" y="126" width="211.2" height="26"/><rect class="hole" x="235.2" y="126" width="52.8" height="26"/><text class="t3" x="261.6" y="144" text-anchor="middle">−24</text><text class="big" x="304" y="145" text-anchor="start">96</text><line class="guide" x1="244" y1="18" x2="244" y2="158"/></svg>
+<figcaption>Il secondo 20% si calcola su 120, non su 100: toglie 24, più dei 20 che erano stati aggiunti.</figcaption>
+</figure>
+\[ 100 \cdot 1{,}20 \cdot 0{,}80 = 100 \cdot 0{,}96 = 96 \]
+<p>Il prezzo finale è 96, non 100. In un colpo solo: \(1{,}20 \cdot 0{,}80 = 0{,}96\), cioè una diminuzione complessiva del 4%. Vale per qualsiasi prezzo di partenza e in qualsiasi ordine, perché il prodotto è commutativo.</p>
+
+<h3><span class="n">6.3</span>Tornare indietro</h3>
+<p>Dopo uno sconto del 20% un oggetto costa 68 €. Quanto costava prima?</p>
+<p>Aggiungere il 20% a 68 è sbagliato, per lo stesso motivo di prima: il 20% era stato calcolato sul prezzo originale, non su 68. Se \(p\) è il prezzo originale:</p>
+\[ \begin{aligned} 0{,}80 \cdot p &= 68 \\ p &= 68 : 0{,}80 = 85 \end{aligned} \]
+<p><strong>Controllo:</strong> il 20% di 85 è 17, e \(85 - 17 = 68\).</p>
+<p class="idea">Per annullare un aumento o uno sconto non si applica la percentuale opposta: si divide per lo stesso fattore.</p>
+
+<h3><span class="n">6.4</span>Percentuali ripetute e punti percentuali</h3>
+<p><strong>Variazioni ripetute.</strong> Un capitale che cresce del 5% all'anno per 3 anni viene moltiplicato tre volte per 1,05:</p>
+\[ 1{,}05^3 = 1{,}157625 \]
+<p>L'aumento complessivo è del 15,76% circa, non del 15%: ogni anno il 5% si calcola su una cifra più alta. È una potenza, e nel Capitolo 11 diventerà la funzione esponenziale.</p>
+<p><strong>Punti percentuali.</strong> Se un tasso passa dal 10% al 12%, è salito di 2 <em>punti percentuali</em>. Ma rispetto a prima è aumentato del 20%, perché \(\frac{12}{10} = 1{,}20\). Sono due misure diverse della stessa variazione, e nei giornali vengono spesso confuse.</p>
+
+<h3><span class="n">6.5</span>Calcolare una variazione percentuale</h3>
+<p>Un prezzo passa da 80 a 92 €. Di quanto è aumentato, in percentuale? Il fattore è \(\frac{92}{80} = 1{,}15\), cioè \(1 + 0{,}15\): più 15%.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \frac{\text{nuovo} - \text{vecchio}}{\text{vecchio}} = \frac{\text{nuovo}}{\text{vecchio}} - 1 \]
+  <p>Sotto c'è sempre il valore <strong>di partenza</strong>.</p>
+</div>
+<p>Per questo il percorso inverso dà un altro numero: da 92 a 80 il fattore è \(\frac{80}{92} \approx 0{,}87\), circa meno 13%.</p>
+<p>Un aumento può superare il 100%: raddoppiare è \(+100\%\), triplicare è \(+200\%\). Una diminuzione no, se la quantità non può diventare negativa: \(-100\%\) significa già zero.</p>
+
+<h3><span class="n">6.6</span>IVA, percentuali di percentuali, miscugli</h3>
+<p><strong>Togliere l'IVA.</strong> Uno scontrino di 61 € comprende l'IVA al 22%. Il prezzo senza IVA è stato moltiplicato per 1,22, quindi \(61 : 1{,}22 = 50\) €. L'IVA è 11 €. Il 22% di 61 darebbe 13,42 €: è l'errore del paragrafo 6.3, con un altro vestito.</p>
+<p><strong>Percentuale di una percentuale.</strong> Il 40% dei clienti compra online, e il 30% di questi usa il telefono. Sul totale sono \(0{,}30 \cdot 0{,}40 = 0{,}12\), il 12%. «Di» è ancora una moltiplicazione.</p>
+<p><strong>Miscugli.</strong> 200 g di una soluzione con il 10% di sale e 300 g di una con il 20%. La percentuale finale non è 15%, perché le quantità sono diverse. Si contano i grammi di sale:</p>
+\[ \begin{aligned} \frac{0{,}10 \cdot 200 + 0{,}20 \cdot 300}{200 + 300} &= \frac{20 + 60}{500} \\ &= 0{,}16 \end{aligned} \]
+<p>Il risultato, 16%, è più vicino al 20% perché di quella soluzione ce n'è di più. È una <strong>media pesata</strong>, lo stesso meccanismo della velocità media.</p>
+
+<h3><span class="n">6.7</span>Interesse semplice e interesse composto</h3>
+<p>1000 € rendono il 4% all'anno. Ci sono due accordi possibili.</p>
+<ul>
+  <li><strong>Interesse semplice:</strong> ogni anno si ricevono 40 €, sempre calcolati sui 1000 iniziali. Dopo \(n\) anni: \(1000 \cdot (1 + 0{,}04 \cdot n)\).</li>
+  <li><strong>Interesse composto:</strong> gli interessi si aggiungono al capitale e l'anno dopo fruttano anche loro. Dopo \(n\) anni: \(1000 \cdot 1{,}04^n\).</li>
+</ul>
+<figure>
+<svg viewBox="0 0 360 220" role="img" aria-label="Capitale in euro negli anni. Con l'interesse semplice da 1000 a 2200 in 30 anni, su una linea retta. Con quello composto da 1000 a circa 3243, su una curva che sale sempre più in fretta."><line class="gridline" x1="46" y1="162.86" x2="346" y2="162.86"/><line class="gridline" x1="46" y1="139.71" x2="346" y2="139.71"/><line class="gridline" x1="46" y1="116.57" x2="346" y2="116.57"/><line class="gridline" x1="46" y1="93.43" x2="346" y2="93.43"/><line class="gridline" x1="46" y1="70.29" x2="346" y2="70.29"/><line class="gridline" x1="46" y1="47.14" x2="346" y2="47.14"/><line class="gridline" x1="46" y1="24" x2="346" y2="24"/><text class="small" x="40" y="190" text-anchor="end">0</text><text class="small" x="40" y="166.86" text-anchor="end">500</text><text class="small" x="40" y="143.71" text-anchor="end">1000</text><text class="small" x="40" y="120.57" text-anchor="end">1500</text><text class="small" x="40" y="97.43" text-anchor="end">2000</text><text class="small" x="40" y="74.29" text-anchor="end">2500</text><text class="small" x="40" y="51.14" text-anchor="end">3000</text><text class="small" x="40" y="28" text-anchor="end">3500</text><line class="axis" x1="46" y1="186" x2="346" y2="186"/><text class="small" x="46" y="202" text-anchor="middle">0</text><text class="small" x="96" y="202" text-anchor="middle">5</text><text class="small" x="146" y="202" text-anchor="middle">10</text><text class="small" x="196" y="202" text-anchor="middle">15</text><text class="small" x="246" y="202" text-anchor="middle">20</text><text class="small" x="296" y="202" text-anchor="middle">25</text><text class="small" x="346" y="202" text-anchor="middle">30</text><circle class="pt1" cx="46" cy="139.71" r="2.8"/><circle class="pt1" cx="56" cy="137.86" r="2.8"/><circle class="pt1" cx="66" cy="136.01" r="2.8"/><circle class="pt1" cx="76" cy="134.16" r="2.8"/><circle class="pt1" cx="86" cy="132.31" r="2.8"/><circle class="pt1" cx="96" cy="130.46" r="2.8"/><circle class="pt1" cx="106" cy="128.61" r="2.8"/><circle class="pt1" cx="116" cy="126.75" r="2.8"/><circle class="pt1" cx="126" cy="124.9" r="2.8"/><circle class="pt1" cx="136" cy="123.05" r="2.8"/><circle class="pt1" cx="146" cy="121.2" r="2.8"/><circle class="pt1" cx="156" cy="119.35" r="2.8"/><circle class="pt1" cx="166" cy="117.5" r="2.8"/><circle class="pt1" cx="176" cy="115.65" r="2.8"/><circle class="pt1" cx="186" cy="113.79" r="2.8"/><circle class="pt1" cx="196" cy="111.94" r="2.8"/><circle class="pt1" cx="206" cy="110.09" r="2.8"/><circle class="pt1" cx="216" cy="108.24" r="2.8"/><circle class="pt1" cx="226" cy="106.39" r="2.8"/><circle class="pt1" cx="236" cy="104.54" r="2.8"/><circle class="pt1" cx="246" cy="102.69" r="2.8"/><circle class="pt1" cx="256" cy="100.83" r="2.8"/><circle class="pt1" cx="266" cy="98.98" r="2.8"/><circle class="pt1" cx="276" cy="97.13" r="2.8"/><circle class="pt1" cx="286" cy="95.28" r="2.8"/><circle class="pt1" cx="296" cy="93.43" r="2.8"/><circle class="pt1" cx="306" cy="91.58" r="2.8"/><circle class="pt1" cx="316" cy="89.73" r="2.8"/><circle class="pt1" cx="326" cy="87.87" r="2.8"/><circle class="pt1" cx="336" cy="86.02" r="2.8"/><circle class="pt1" cx="346" cy="84.17" r="2.8"/><circle class="pt2" cx="46" cy="139.71" r="2.8"/><circle class="pt2" cx="56" cy="137.86" r="2.8"/><circle class="pt2" cx="66" cy="135.94" r="2.8"/><circle class="pt2" cx="76" cy="133.93" r="2.8"/><circle class="pt2" cx="86" cy="131.85" r="2.8"/><circle class="pt2" cx="96" cy="129.69" r="2.8"/><circle class="pt2" cx="106" cy="127.43" r="2.8"/><circle class="pt2" cx="116" cy="125.09" r="2.8"/><circle class="pt2" cx="126" cy="122.65" r="2.8"/><circle class="pt2" cx="136" cy="120.12" r="2.8"/><circle class="pt2" cx="146" cy="117.49" r="2.8"/><circle class="pt2" cx="156" cy="114.75" r="2.8"/><circle class="pt2" cx="166" cy="111.9" r="2.8"/><circle class="pt2" cx="176" cy="108.93" r="2.8"/><circle class="pt2" cx="186" cy="105.85" r="2.8"/><circle class="pt2" cx="196" cy="102.64" r="2.8"/><circle class="pt2" cx="206" cy="99.31" r="2.8"/><circle class="pt2" cx="216" cy="95.84" r="2.8"/><circle class="pt2" cx="226" cy="92.23" r="2.8"/><circle class="pt2" cx="236" cy="88.48" r="2.8"/><circle class="pt2" cx="246" cy="84.58" r="2.8"/><circle class="pt2" cx="256" cy="80.53" r="2.8"/><circle class="pt2" cx="266" cy="76.31" r="2.8"/><circle class="pt2" cx="276" cy="71.92" r="2.8"/><circle class="pt2" cx="286" cy="67.36" r="2.8"/><circle class="pt2" cx="296" cy="62.61" r="2.8"/><circle class="pt2" cx="306" cy="57.67" r="2.8"/><circle class="pt2" cx="316" cy="52.54" r="2.8"/><circle class="pt2" cx="326" cy="47.2" r="2.8"/><circle class="pt2" cx="336" cy="41.65" r="2.8"/><circle class="pt2" cx="346" cy="35.88" r="2.8"/><text class="t2" x="276" y="57.92" text-anchor="end">composto</text><text class="t1" x="286" y="117.28" text-anchor="start">semplice</text><text class="small" x="346" y="216" text-anchor="end">anni</text></svg>
+<figcaption>Un punto per ogni anno, da 0 a 30. In blu l'interesse semplice, che cresce di 40 € all'anno. In giallo quello composto, che ogni anno cresce più dell'anno prima.</figcaption>
+</figure>
+<p>Dopo 10 anni la differenza è piccola: 1400 € contro 1480,24 €. Dopo 30 anni è grande: 2200 € contro 3243,40 €. Uno cresce per <em>somme</em> ripetute, l'altro per <em>prodotti</em> ripetuti. È la differenza tra crescita lineare (Capitolo 8) e crescita esponenziale (Capitolo 11).</p>
+</section>
+
+<section id="errori">
+<h2><span class="n">7</span>Errori tipici</h2>
+<p>Per ogni errore c'è anche il modo di accorgersene da soli, senza conoscere il risultato giusto.</p>
+
+<div class="errors">
+  <div class="err">
+    <h3>Sommare numeratori e denominatori</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( \dfrac{1}{2} + \dfrac{1}{3} = \dfrac{2}{5} \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( \dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6} \)</div>
+    <p class="why">Come accorgersene: \(\frac{2}{5}\) è meno di \(\frac{1}{2}\). Una somma di numeri positivi non può essere più piccola di uno degli addendi.</p>
+  </div>
+
+  <div class="err">
+    <h3>Semplificare un addendo invece di un fattore</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( \dfrac{4 + 6}{4} = 1 + 6 = 7 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( \dfrac{4 + 6}{4} = \dfrac{10}{4} = \dfrac{5}{2} \)</div>
+    <p class="why">La linea di frazione divide tutto il numeratore: \(\frac{4 + 6}{4} = \frac{4}{4} + \frac{6}{4}\). Si semplificano solo i fattori, cioè i numeri che moltiplicano tutto il numeratore e tutto il denominatore.</p>
+  </div>
+
+  <div class="err">
+    <h3>Credere che dividere rimpicciolisca sempre</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( 6 : \dfrac{1}{2} = 3 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( 6 : \dfrac{1}{2} = 6 \cdot 2 = 12 \)</div>
+    <p class="why">Come accorgersene: la domanda è «quanti mezzi stanno in 6?». Dodici. Il 3 è la metà di 6, cioè \(6 : 2\).</p>
+  </div>
+
+  <div class="err">
+    <h3>Dimenticare che la potenza viene prima del segno</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( -3^2 = 9 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\(-3^2 =\) \(-(3^2) =\) \(-9 \qquad \text{mentre} \qquad (-3)^2 =\) \(9\)</div>
+    <p class="why">Senza parentesi l'esponente si applica solo al 3.</p>
+  </div>
+
+  <div class="err">
+    <h3>Distribuire la potenza su una somma</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( (2 + 3)^2 = 2^2 + 3^2 = 13 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( (2 + 3)^2 = 5^2 = 25 \)</div>
+    <p class="why">Come accorgersene: basta provare con due numeri. Le regole delle potenze contano fattori, e in una somma non ci sono fattori da contare.</p>
+  </div>
+
+  <div class="err">
+    <h3>Moltiplicare gli esponenti quando vanno sommati</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( 2^3 \cdot 2^2 = 2^6 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\(2^3 \cdot 2^2 =\) \(2^5 \qquad \text{mentre} \qquad (2^3)^2 =\) \(2^6\)</div>
+    <p class="why">Nel dubbio si scrivono i fattori e si contano: tre più due fa cinque; due gruppi da tre fa sei.</p>
+  </div>
+
+  <div class="err">
+    <h3>Leggere l'esponente negativo come un segno meno</h3>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( 2^{-3} = -8 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( 2^{-3} = \dfrac{1}{2^3} = \dfrac{1}{8} \)</div>
+    <p class="why">Come accorgersene: nella scala delle potenze di 2 si scende dividendo per 2. Dividendo un numero positivo per 2 non si arriva mai sotto lo zero.</p>
+  </div>
+
+  <div class="err">
+    <h3>Annullare uno sconto con l'aumento opposto</h3>
+    <p>Dopo uno sconto del 20% il prezzo è 68 €. Qual era il prezzo originale?</p>
+    <p class="verdict no">Sbagliato</p>
+    <div class="row">\( 68 \cdot 1{,}20 = 81{,}60 \)</div>
+    <p class="verdict yes">Corretto</p>
+    <div class="row">\( 68 : 0{,}80 = 85 \)</div>
+    <p class="why">Come accorgersene: scontando 81,60 del 20% si ottiene 65,28, non 68.</p>
+  </div>
+  <div class="err">
+    <h3>Cambiare solo il primo segno dopo una parentesi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(10 - (4 - 7) = 10 - 4 - 7 = -1\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(10 - (4 - 7) = 10 - 4 + 7 = 13\)</p>
+    <p class="why">Come accorgersene: prima la parentesi, \(4 - 7 = -3\), poi \(10 - (-3) = 13\). Il meno davanti moltiplica <em>tutto</em> il contenuto.</p>
+  </div>
+  <div class="err">
+    <h3>Convertire un'area con il fattore delle lunghezze</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(3 \text{ m}^2 = 300 \text{ cm}^2\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(3 \text{ m}^2 =\) \(3 \cdot 100^2 \text{ cm}^2 =\) \(30\,000 \text{ cm}^2\)</p>
+    <p class="why">Come accorgersene: 300 cm² è un foglio di circa 17 cm per 17. Tre metri quadrati sono un tappeto.</p>
+  </div>
+  <div class="err">
+    <h3>Fare la media di percentuali o velocità senza pesarle</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>200 g al 10% e 300 g al 20% danno il 15%.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{20 + 60}{500} = 16\%\)</p>
+    <p class="why">Come accorgersene: portare il caso all'estremo. Con 1 g al 10% e 1000 g al 20% il risultato deve essere quasi 20%, non 15%.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Gli errori vanno nel quaderno degli errori, con la causa.</p>
+
+<h3>Livello 1: meccanici</h3>
+
+<div class="ex">
+  <p class="q" data-n="1">Calcola: a) \(-7 + 4\) &nbsp; b) \(5 - (-3)\) &nbsp; c) \((-4) \cdot (-6)\) &nbsp; d) \((-2) \cdot 5 - (-3) \cdot (-1)\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Da \(-7\), quattro passi a destra: \(-3\).</p>
+    <p>b) Sottrarre \(-3\) è sommare 3: \(5 + 3 = 8\).</p>
+    <p>c) Segni uguali, prodotto positivo: \(24\).</p>
+    <p>d) Prima i prodotti: \((-2) \cdot 5 = -10\) e \((-3) \cdot (-1) = 3\). Poi \(-10 - 3 = -13\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="2">Calcola \(3 + 2 \cdot (8 - 5)^2 - 12 : 4\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Parentesi: \(8 - 5 = 3\). Potenza: \(3^2 = 9\). Prodotto e divisione: \(2 \cdot 9 = 18\) e \(12 : 4 = 3\).</p>
+    <p>Infine \(3 + 18 - 3 = 18\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="3">Riduci ai minimi termini: a) \(\dfrac{84}{126}\), scomponendo in fattori primi &nbsp; b) \(\dfrac{391}{299}\), con l'algoritmo di Euclide. Perché nel secondo caso conviene cambiare metodo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(84 = 2^2 \cdot 3 \cdot 7\) e \(126 = 2 \cdot 3^2 \cdot 7\). Il MCD è \(2 \cdot 3 \cdot 7 = 42\), e \(\dfrac{84}{126} = \dfrac{2}{3}\).</p>
+    <p>b) \(391 = 299 \cdot 1 + 92\), poi \(299 = 92 \cdot 3 + 23\), poi \(92 = 23 \cdot 4\). Il MCD è 23, e \(\dfrac{391}{299} = \dfrac{17}{13}\).</p>
+    <p>391 e 299 non sono divisibili per 2, 3, 5 o 7: \(391 = 17 \cdot 23\) e \(299 = 13 \cdot 23\). Scomponendo si procede per tentativi, con Euclide no.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="4">Calcola: a) \(\dfrac{3}{4} + \dfrac{5}{6} - \dfrac{1}{3}\) &nbsp; b) \(\dfrac{5}{6} : \dfrac{10}{9}\) &nbsp; c) \(\dfrac{\,1 - \frac{1}{3}\,}{1 + \frac{1}{3}}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Il mcm di 4, 6 e 3 è 12: \(\dfrac{9}{12} + \dfrac{10}{12} - \dfrac{4}{12} =\) \(\dfrac{15}{12} =\) \(\dfrac{5}{4}\).</p>
+    <p>b) \(\dfrac{5}{6} \cdot \dfrac{9}{10}\). Il 5 con il 10 e il 9 con il 6: \(\dfrac{1 \cdot 3}{2 \cdot 2} = \dfrac{3}{4}\).</p>
+    <p>c) La linea lunga è la divisione principale: \(\dfrac{2}{3} : \dfrac{4}{3} = \dfrac{2}{3} \cdot \dfrac{3}{4} = \dfrac{1}{2}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="5">a) Scrivi \(\dfrac{7}{20}\) come decimale.<br>b) Scrivi \(0{,}125\) come frazione ridotta.<br>c) Scrivi \(0{,}1\overline{6} = 0{,}1666\ldots\) come frazione ridotta: la prima cifra non fa parte del periodo.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Moltiplicando sopra e sotto per 5: \(\dfrac{35}{100} = 0{,}35\).</p>
+    <p>b) \(\dfrac{125}{1000} = \dfrac{1}{8}\).</p>
+    <p>c) Servono due multipli di \(x\) con la stessa coda: \(100x = 16{,}666\ldots\) e \(10x = 1{,}666\ldots\) Sottraendo, \(90x = 15\) e \(x = \dfrac{15}{90} = \dfrac{1}{6}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="6">Calcola: a) \(3^4 \cdot 3^{-2}\) &nbsp; b) \((2^3)^2 : 2^5\) &nbsp; c) \(5^0 + 2^{-2}\) &nbsp; d) \((-2)^5\) &nbsp; e) \(\left(\dfrac{3}{2}\right)^{-2}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(3^{4-2} = 3^2 = 9\).</p>
+    <p>b) \(2^6 : 2^5 = 2^1 = 2\).</p>
+    <p>c) \(1 + \dfrac{1}{4} = \dfrac{5}{4}\).</p>
+    <p>d) Esponente dispari, risultato negativo: \(-32\).</p>
+    <p>e) L'esponente negativo capovolge la frazione: \(\left(\dfrac{2}{3}\right)^2 = \dfrac{4}{9}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="7">a) Calcola \((4 \cdot 10^5) \cdot (3 \cdot 10^{-2})\) e scrivi il risultato in notazione scientifica.<br>b) Scrivi \(0{,}00056\) in notazione scientifica.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(12 \cdot 10^{5-2} = 12 \cdot 10^3\). Ma 12 non è tra 1 e 10: \(12 = 1{,}2 \cdot 10\), quindi \(1{,}2 \cdot 10^4\).</p>
+    <p>b) La virgola si sposta di 4 posti verso destra: \(5{,}6 \cdot 10^{-4}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="8">a) Quanto è il 35% di 240?<br>b) 18 è quale percentuale di 72?<br>c) Un prezzo di 60 € aumenta del 15%. Qual è il nuovo prezzo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(0{,}35 \cdot 240 = 84\).</p>
+    <p>b) \(\dfrac{18}{72} = \dfrac{1}{4} = 0{,}25\), cioè il 25%.</p>
+    <p>c) \(60 \cdot 1{,}15 = 69\) €.</p>
+  </div></details>
+</div>
+
+<h3>Livello 2: di ragionamento</h3>
+
+<div class="ex">
+  <p class="q" data-n="9">Sai che \(a &lt; b\). Che cosa puoi dire di \(-a\) e \(-b\)? E di \(|a|\) e \(|b|\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Cambiare segno ribalta la linea: \(-a &gt; -b\), sempre.</p>
+    <p>Sui valori assoluti non si può dire niente. Con \(1 &lt; 2\) si ha \(|1| &lt; |2|\). Con \(-5 &lt; 2\) si ha \(\lvert -5 \rvert &gt; |2|\). La posizione sulla linea e la distanza dallo zero sono due informazioni diverse.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="10">Senza fare i calcoli, metti in ordine dal più piccolo al più grande: \(\dfrac{5}{9}\), \(\dfrac{5}{9} \cdot \dfrac{7}{8}\), \(\dfrac{5}{9} : \dfrac{7}{8}\). Spiega.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\dfrac{7}{8}\) è minore di 1. Moltiplicare per un numero minore di 1 rimpicciolisce, dividere per un numero minore di 1 ingrandisce.</p>
+    <p>Quindi \(\dfrac{5}{9} \cdot \dfrac{7}{8} \;&lt;\; \dfrac{5}{9} \;&lt;\; \dfrac{5}{9} : \dfrac{7}{8}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="11">Usa la proprietà distributiva per calcolare a mente \(19 \cdot 21\) e \(6 \cdot 98\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(19 \cdot 21 =\) \(19 \cdot (20 + 1) =\) \(380 + 19 =\) \(399\).</p>
+    <p>\(6 \cdot 98 =\) \(6 \cdot (100 - 2) =\) \(600 - 12 =\) \(588\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="12">Quali di queste frazioni sono decimali finiti? \(\dfrac{7}{40}\), \(\dfrac{5}{12}\), \(\dfrac{9}{15}\), \(\dfrac{3}{14}\). Rispondi senza fare le divisioni.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si guarda il denominatore della frazione ridotta.</p>
+    <p>\(\dfrac{7}{40}\): \(40 = 2^3 \cdot 5\), solo 2 e 5. Finito: vale 0,175.</p>
+    <p>\(\dfrac{5}{12}\): \(12 = 2^2 \cdot 3\), c'è un 3. Periodico: \(0{,}41\overline{6}\).</p>
+    <p>\(\dfrac{9}{15}\): non è ridotta. Vale \(\dfrac{3}{5}\), denominatore 5. Finito: 0,6.</p>
+    <p>\(\dfrac{3}{14}\): \(14 = 2 \cdot 7\), c'è un 7. Periodico.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="13">Un numero intero diviso per 12 dà resto 7.<br>a) Che resto dà diviso per 4?<br>b) E diviso per 5?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Il numero è \(12q + 7\). 12 è un multiplo di 4, e \(7 = 4 + 3\): \(12q + 7 = 4 \cdot (3q + 1) + 3\). Il resto è 3.</p>
+    <p>b) Non si può sapere. 7 e 19 danno entrambi resto 7 nella divisione per 12, ma divisi per 5 danno resto 2 e resto 4. Il primo ragionamento funziona perché 4 divide 12, e 5 no.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="14">In ciascun problema serve il MCD o il mcm? Decidi e risolvi.<br>a) 72 penne e 108 matite vanno divise in confezioni tutte uguali, più numerose possibile, senza avanzi.<br>b) Due fari lampeggiano ogni 8 e ogni 12 secondi, e ora hanno lampeggiato insieme. Tra quanto lampeggeranno di nuovo insieme?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Il numero di confezioni deve dividere 72 e 108 ed essere il più grande possibile: MCD, cioè 36. Ogni confezione ha 2 penne e 3 matite.</p>
+    <p>b) Il tempo cercato è un multiplo di 8 e di 12, il più piccolo: mcm, cioè 24 secondi.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="15">«Ho speso prima \(\frac{1}{3}\) e poi \(\frac{1}{4}\) dei miei soldi, quindi in tutto \(\frac{7}{12}\).» In quale caso il conto è giusto, e in quale no?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>È giusto se le due frazioni si riferiscono alla stessa quantità, i soldi iniziali: \(\dfrac{1}{3} + \dfrac{1}{4} = \dfrac{7}{12}\).</p>
+    <p>È sbagliato se il quarto è di quello che restava. Restavano i \(\dfrac{2}{3}\), e la seconda spesa è \(\dfrac{1}{4} \cdot \dfrac{2}{3} = \dfrac{1}{6}\) del totale. In tutto \(\dfrac{1}{3} + \dfrac{1}{6} = \dfrac{1}{2}\).</p>
+    <p>Si possono sommare solo frazioni dello stesso intero.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="16">Un rettangolo misura 2,3 m per 4,1 m, con i lati arrotondati al decimetro. La calcolatrice dà un'area di 9,43 m². Quante di quelle cifre sono affidabili?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il lato «2,3» può valere da 2,25 a 2,35, il lato «4,1» da 4,05 a 4,15.</p>
+    <p>L'area sta quindi tra \(2{,}25 \cdot 4{,}05 = 9{,}1125\) e \(2{,}35 \cdot 4{,}15 = 9{,}7525\). È certa solo la prima cifra: «circa 9,4 m²» è già una stima, e il 3 finale non dice niente.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="17">Una pizza di 30 cm di diametro costa 6 €, una di 40 cm costa 9 €, a parità di spessore. Quale conviene?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I diametri stanno nel rapporto \(\dfrac{40}{30} = \dfrac{4}{3}\). Le aree stanno nel rapporto al quadrato: \(\left(\dfrac{4}{3}\right)^2 = \dfrac{16}{9} \approx 1{,}78\).</p>
+    <p>Il prezzo è moltiplicato solo per \(\dfrac{9}{6} = 1{,}5\). Conviene la grande: il 78% di pizza in più per il 50% di prezzo in più. Non serve la formula dell'area del cerchio.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="18">Un'auto viaggia a 40 km/h e poi a 120 km/h. Qual è la velocità media se tiene ciascuna velocità: a) per metà del <em>tempo</em> &nbsp; b) per metà della <em>strada</em>?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) In 2 ore, una per velocità, percorre \(40 + 120 = 160\) km: la media è 80 km/h.</p>
+    <p>b) Con 120 km per tratto impiega \(120 : 40 = 3\) ore e \(120 : 120 = 1\) ora: 240 km in 4 ore, 60 km/h.</p>
+    <p>Nel secondo caso il tratto lento dura il triplo, e pesa il triplo nella media.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="19">Su un tetto di 80 m² cadono 5 mm di pioggia. Quanti litri d'acqua sono?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Serve una sola unità. 5 mm sono \(5 \cdot 10^{-3}\) m. Il volume è \(80 \cdot 5 \cdot 10^{-3} = 0{,}4\) m³.</p>
+    <p>Un metro cubo sono 1000 litri: 400 litri.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="20">Verifica che \(2^{-1} + 2^{-1} = 1\). Poi spiega perché \(2^n + 2^n = 2^{n+1}\) per ogni esponente \(n\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\dfrac{1}{2} + \dfrac{1}{2} = 1\), e \(1 = 2^0 = 2^{-1+1}\).</p>
+    <p>In generale sommare un numero a se stesso è moltiplicarlo per 2: \(2^n + 2^n = 2 \cdot 2^n = 2^1 \cdot 2^n = 2^{n+1}\).</p>
+    <p>Qui una somma si è trasformata in una potenza solo perché i due addendi erano uguali.</p>
+  </div></details>
+</div>
+
+<h3>Livello 3: di sfida</h3>
+
+<div class="ex">
+  <p class="q" data-n="21">Un negozio aumenta tutti i prezzi del 25%. Di quale percentuale deve poi scontarli per tornare ai prezzi di prima?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>L'aumento moltiplica per 1,25. Lo sconto deve moltiplicare per un numero \(k\) tale che \(1{,}25 \cdot k = 1\).</p>
+    <p>\(k = 1 : 1{,}25 = 0{,}80\). Serve uno sconto del 20%, non del 25%.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="22">100 kg di angurie sono fatti per il 99% di acqua. Al sole ne evapora una parte, e alla fine l'acqua è il 98%. Quanto pesano adesso?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Conviene seguire quello che non cambia: la parte secca. All'inizio è l'1% di 100 kg, cioè 1 kg.</p>
+    <p>Alla fine quel chilo è il 2% del peso. Il peso totale è \(1 : 0{,}02 = 50\) kg.</p>
+    <p>La percentuale di acqua è calata di un solo punto, ma il peso si è dimezzato: è cambiato il totale su cui la percentuale è calcolata.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="23">Perché il prodotto di tre interi consecutivi è sempre divisibile per 6?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per esempio \(4 \cdot 5 \cdot 6 = 120\) e \(7 \cdot 8 \cdot 9 = 504\).</p>
+    <p>I multipli di 2 si incontrano ogni 2 interi: tra tre consecutivi ce n'è almeno uno. I multipli di 3 ogni 3 interi: ce n'è esattamente uno. Quindi il prodotto è divisibile per 2 e per 3.</p>
+    <p>2 e 3 non hanno fattori in comune, quindi è divisibile per \(2 \cdot 3 = 6\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="24">Sommare sopra e sotto è sbagliato come somma, ma dà qualcosa. Con \(\frac{1}{2}\) e \(\frac{3}{4}\) dà \(\frac{4}{6}\), che sta in mezzo. Mostra che succede sempre: se \(\frac{a}{b} &lt; \frac{c}{d}\), con termini positivi, allora \(\frac{a}{b} &lt; \frac{a + c}{b + d}\). Che significato ha questo numero?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>L'ipotesi equivale a \(ad &lt; bc\). La tesi, con i prodotti in croce, è \(a(b + d) &lt; b(a + c)\), cioè \(ab + ad &lt; ab + bc\). Togliendo \(ab\) dai due lati resta \(ad &lt; bc\), che è vera.</p>
+    <p>Allo stesso modo si mostra che è minore di \(\frac{c}{d}\).</p>
+    <p>È una media pesata. Se in una partita segno 1 tiro su 2 e in un'altra 3 su 4, in tutto ho segnato 4 su 6. È la percentuale complessiva, che deve stare tra le due.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="25">a) Verifica che \(\dfrac{1}{2} - \dfrac{1}{3} = \dfrac{1}{2 \cdot 3}\) e che \(\dfrac{1}{3} - \dfrac{1}{4} = \dfrac{1}{3 \cdot 4}\).<br>b) Spiega perché \(\dfrac{1}{n} - \dfrac{1}{n+1} = \dfrac{1}{n(n+1)}\) per ogni intero positivo \(n\).<br>c) Usa questo fatto per calcolare \(\dfrac{1}{1 \cdot 2} + \dfrac{1}{2 \cdot 3} + \dfrac{1}{3 \cdot 4} + \ldots + \dfrac{1}{9 \cdot 10}\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(\dfrac{3}{6} - \dfrac{2}{6} = \dfrac{1}{6}\) e \(\dfrac{4}{12} - \dfrac{3}{12} = \dfrac{1}{12}\).</p>
+    <p>b) Con il denominatore comune \(n(n+1)\): \(\dfrac{n + 1}{n(n+1)} - \dfrac{n}{n(n+1)} =\) \(\dfrac{1}{n(n+1)}\).</p>
+    <p>c) Ogni addendo si riscrive come differenza:</p>
+    \[ \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \left(\frac{1}{3} - \frac{1}{4}\right) + \ldots + \left(\frac{1}{9} - \frac{1}{10}\right) \]
+    <p>Ogni frazione sottratta viene subito riaggiunta, tranne l'ultima. Restano il primo e l'ultimo termine: \(1 - \dfrac{1}{10} = \dfrac{9}{10}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="26">Qual è l'ultima cifra di \(7^{2026}\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>L'ultima cifra di un prodotto dipende solo dalle ultime cifre dei fattori. Le ultime cifre di \(7^1, 7^2, 7^3, 7^4\) sono 7, 9, 3, 1. Dopo l'1 il ciclo ricomincia, perché moltiplicare per 7 un numero che finisce per 1 dà un numero che finisce per 7.</p>
+    <p>Il ciclo è lungo 4, e \(2026 = 4 \cdot 506 + 2\). Dopo 506 giri completi restano 2 passi: l'ultima cifra è quella di \(7^2\), cioè 9.</p>
+    <p>È lo stesso meccanismo dei resti nella divisione \(1 : 7\): pochi valori possibili, quindi un ciclo.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="27">Un foglio di carta è spesso 0,1 mm. A ogni piega lo spessore raddoppia.<br>a) Quanto è spesso dopo 10 pieghe?<br>b) Se si potesse continuare, dopo quante pieghe lo spessore supererebbe la distanza tra la Terra e la Luna, \(3{,}844 \cdot 10^5\) km? Suggerimento: \(2^{10} = 1024\), poco più di \(10^3\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(0{,}1 \cdot 2^{10} = 102{,}4\) mm, circa 10 cm.</p>
+    <p>b) Portiamo la distanza in millimetri. Un chilometro è \(10^6\) mm, quindi la distanza è \(3{,}844 \cdot 10^{11}\) mm. Serve \(0{,}1 \cdot 2^n\) maggiore di \(3{,}844 \cdot 10^{11}\), cioè \(2^n\) maggiore di \(3{,}844 \cdot 10^{12}\).</p>
+    <p>Con il suggerimento: \(2^{40} = (2^{10})^4\) è poco più di \((10^3)^4 = 10^{12}\). Il valore esatto è circa \(1{,}1 \cdot 10^{12}\): non basta. Raddoppiando: \(2^{41}\) è circa \(2{,}2 \cdot 10^{12}\), ancora no. \(2^{42}\) è circa \(4{,}4 \cdot 10^{12}\): basta.</p>
+    <p>Servono 42 pieghe.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Scheda di sintesi</h2>
+<p>Ogni regola è accompagnata dalla riga che ricorda da dove viene. Se la riga non ti dice più niente, torna al paragrafo indicato.</p>
+
+<div class="sheet">
+  <div>
+    <div class="formula">\( a - (-b) = a + b \)</div>
+    <p class="from">\(a - b\) è il passo da \(b\) ad \(a\) sulla linea dei numeri. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\( a(b + c) = ab + ac \)</div>
+    <p class="from">Un rettangolo tagliato in due: l'area totale è la somma delle aree. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\( (-a) \cdot (-b) = a \cdot b \)</div>
+    <p class="from">È l'unico valore compatibile con la distributiva. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Parentesi, potenze, \(\cdot\) e \(:\), \(+\) e \(-\)</div>
+    <p class="from">Convenzione, da sinistra a destra a parità di livello. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\( a : 0 \) non esiste</div>
+    <p class="from">Nessun numero moltiplicato per 0 dà \(a\). (1.6)</p>
+  </div>
+  <div>
+    <div class="formula">MCD: esponenti minimi. mcm: esponenti massimi</div>
+    <p class="from">Dalla scomposizione in fattori primi. \(\text{MCD} \cdot \text{mcm} = a \cdot b\). (1.6)</p>
+  </div>
+  <div>
+    <div class="formula">\( \dfrac{a}{b} = \dfrac{a \cdot k}{b \cdot k} \)</div>
+    <p class="from">Tagliare ogni parte in \(k\) pezzi non cambia la quantità. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\( \dfrac{a}{b} + \dfrac{c}{d} = \dfrac{ad + cb}{bd} \)</div>
+    <p class="from">Si sommano solo parti della stessa misura. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\( \dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{ac}{bd} \)</div>
+    <p class="from">Area di un rettangolo dentro il quadrato unitario. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">\( \dfrac{a}{b} : \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c} \)</div>
+    <p class="from">Moltiplicato per \(\frac{c}{d}\) deve ridare \(\frac{a}{b}\), e \(\frac{d}{c} \cdot \frac{c}{d} = 1\). (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">Decimale finito: denominatore con soli 2 e 5</div>
+    <p class="from">Le potenze di 10 hanno solo i fattori 2 e 5. Frazione ridotta. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Ogni frazione è un decimale finito o periodico</div>
+    <p class="from">I resti possibili sono pochi, quindi si ripetono. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">\( 0{,}\overline{7} = \dfrac{7}{9} \qquad 0{,}\overline{9} = 1 \)</div>
+    <p class="from">\(10x - x\) cancella la coda periodica. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">\( a^m \cdot a^n = a^{m+n} \qquad (a^m)^n = a^{mn} \)</div>
+    <p class="from">Si contano i fattori. Solo con la stessa base. (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\( (ab)^n = a^n b^n \qquad \dfrac{a^m}{a^n} = a^{m-n} \)</div>
+    <p class="from">Si riordinano o si semplificano i fattori. Nessuna regola per \((a + b)^n\). (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\( a^0 = 1 \qquad a^{-n} = \dfrac{1}{a^n} \)</div>
+    <p class="from">Scendendo di un gradino si divide per \(a\). Con \(a \neq 0\). (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\( -2^4 = -16 \qquad (-2)^4 = 16 \)</div>
+    <p class="from">La potenza viene prima del segno. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">Diretta: \( \dfrac{y}{x} = k \). Inversa: \( x \cdot y = k \)</div>
+    <p class="from">Resta costante il rapporto, oppure il prodotto. (5.1, 5.3)</p>
+  </div>
+  <div>
+    <div class="formula">\( \dfrac{a}{b} = \dfrac{c}{d} \) equivale a \( ad = bc \)</div>
+    <p class="from">Si moltiplicano i due lati per \(bd\). (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">parte = tasso \(\cdot\) totale</div>
+    <p class="from">\(t\% = \frac{t}{100}\), e «di» significa «per». (6.1)</p>
+  </div>
+  <div>
+    <div class="formula">\( +t\% \): per \( 1 + \tfrac{t}{100} \). \( -t\% \): per \( 1 - \tfrac{t}{100} \)</div>
+    <p class="from">Si raccoglie il prezzo: \(p + \frac{t}{100}p\). Per tornare indietro si divide. (6.2, 6.3)</p>
+  </div>
+  <div>
+    <div class="formula">\( a &lt; b \) dà \( -a &gt; -b \)</div>
+    <p class="from">Cambiare segno ribalta la linea dei numeri. (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(|a - b|\)</div>
+    <p class="from">Distanza tra \(a\) e \(b\) sulla linea. (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">\( a - (b - c) = a - b + c \)</div>
+    <p class="from">Il meno moltiplica tutta la parentesi per \(-1\). (1.8)</p>
+  </div>
+  <div>
+    <div class="formula">\( a = bq + r \), con \( 0 \leq r &lt; b \)</div>
+    <p class="from">Si tolgono gruppi interi finché non ne entra più nessuno. (1.9)</p>
+  </div>
+  <div>
+    <div class="formula">Divisibile per 3 o 9: somma delle cifre</div>
+    <p class="from">\(10 = 9 + 1\), \(100 = 99 + 1\): resta una unità per ogni cifra. (1.10)</p>
+  </div>
+  <div>
+    <div class="formula">\(n\) primo: provare i primi \(p\) con \(p^2 \leq n\)</div>
+    <p class="from">I divisori vanno a coppie, e uno dei due è piccolo. (1.11)</p>
+  </div>
+  <div>
+    <div class="formula">Euclide: MCD = ultimo resto non nullo</div>
+    <p class="from">Dividendo e resto hanno gli stessi divisori comuni. (1.12)</p>
+  </div>
+  <div>
+    <div class="formula">Parte \(= \dfrac{a}{b} \cdot\) totale. Totale = parte \(: \dfrac{a}{b}\)</div>
+    <p class="from">Una frazione del resto non è una frazione del totale. (2.7)</p>
+  </div>
+  <div>
+    <div class="formula">Decimali finiti o periodici = frazioni</div>
+    <p class="from">I 9 e gli 0 sotto vengono da \(1000x - 100x\). (3.6)</p>
+  </div>
+  <div>
+    <div class="formula">\( \dfrac{a^n}{b^n} = \left(\dfrac{a}{b}\right)^n \)</div>
+    <p class="from">Si accoppiano i fattori uno sopra e uno sotto. (4.5)</p>
+  </div>
+  <div>
+    <div class="formula">Lunghezze per \(k\), aree per \(k^2\), volumi per \(k^3\)</div>
+    <p class="from">Il fattore agisce su ogni dimensione. (4.7, 5.5)</p>
+  </div>
+  <div>
+    <div class="formula">variazione \(= \dfrac{\text{nuovo}}{\text{vecchio}} - 1\)</div>
+    <p class="from">Sotto c'è sempre il valore di partenza. (6.5)</p>
+  </div>
+  <div>
+    <div class="formula">Semplice: \(C(1 + tn)\). Composto: \(C(1 + t)^n\)</div>
+    <p class="from">Somme ripetute, oppure prodotti ripetuti. (6.7)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Verifica finale</h2>
+<p>Dodici esercizi, da fare a libro chiuso, senza calcolatrice, in 75 minuti. Scrivi tutti i passaggi: negli esercizi 2, 7 e 12 la spiegazione è la risposta.</p>
+<p>Ogni esercizio vale 1 punto. Dove ci sono due richieste, mezzo punto ciascuna. <strong>Si passa al Capitolo 1 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+
+<ol class="exam">
+  <li><p>Calcola \((-3) \cdot (-5) - \left[ 1 - (3 - 7)^2 : 8 \right]\).</p></li>
+  <li><p>Un intero diviso per 6 dà resto 5. a) È pari o dispari? b) Che resto dà diviso per 3? Spiega.</p></li>
+  <li><p>Scomponi in fattori primi 90 e 126. Trova il loro MCD e il loro mcm.</p></li>
+  <li><p>Calcola \(\left(\dfrac{7}{12} - \dfrac{3}{8} + \dfrac{1}{6}\right) : \left(-\dfrac{9}{10}\right)\) e riduci il risultato ai minimi termini.</p></li>
+  <li><p>Converti: a) 108 km/h in m/s &nbsp; b) 0,6 m² in cm²</p></li>
+  <li><p>Scrivi come frazione ridotta ai minimi termini: a) \(0{,}84\) &nbsp; b) \(0{,}\overline{36}\)</p></li>
+  <li><p>Quali tra \(\dfrac{11}{25}\), \(\dfrac{7}{30}\), \(\dfrac{21}{56}\) sono decimali finiti? Rispondi senza fare le divisioni e spiega perché.</p></li>
+  <li><p>Calcola: a) \((3^2 \cdot 3^{-5}) : 3^{-4}\) &nbsp; b) \((-2)^4 - 2^4 + \left(\dfrac{1}{2}\right)^{-3}\)</p></li>
+  <li><p>Calcola \(\dfrac{(6 \cdot 10^{-3}) \cdot (5 \cdot 10^{8})}{2 \cdot 10^{2}}\) e scrivi il risultato in notazione scientifica.</p></li>
+  <li><p>Otto operai finiscono un lavoro in 15 giorni. Quanti giorni servono a dodici operai, se lavorano tutti allo stesso ritmo? Di' anche che tipo di proporzionalità è.</p></li>
+  <li><p>Un prezzo aumenta del 30% e poi diminuisce del 30%. a) Qual è la variazione percentuale complessiva? b) Dopo le due variazioni il prezzo è 182 €. Qual era il prezzo iniziale?</p></li>
+  <li><p>Spiega in poche righe perché \(2^{-3} = \dfrac{1}{8}\). «Perché la regola dice così» non vale come risposta.</p></li>
+</ol>
+
+<p>Finita la verifica, correggila con le <a href="cap00-soluzioni-verifica.html">soluzioni della verifica</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato: lo segno nel registro dei progressi e regolo il passo del Capitolo 1.</p>
+</section>
+
+<footer>
+  Manuale di Matematica, Capitolo 0. I risultati numerici di teoria, esercizi e verifica sono controllati dal programma <code>sorgenti/parte-1/cap00/controllo.py</code>. Le figure sono generate dai numeri che rappresentano.
+</footer>
+
+</main>
+</body>
+</html>

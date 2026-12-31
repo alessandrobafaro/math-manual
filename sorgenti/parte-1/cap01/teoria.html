@@ -1,0 +1,590 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 1</p>
+<h1>Insiemi e logica elementare</h1>
+
+<p class="lead">A scuola insiemi e connettivi si presentano di solito come due liste di simboli. Sono lo stesso argomento visto da due lati: «e» è un'intersezione, «o» è un'unione, «se… allora» è un cerchio dentro un altro.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Dal prossimo capitolo in poi quasi ogni frase del manuale avrà una di queste forme: «se… allora…», «per ogni…», «esiste…». Se si fraintende la forma, il contenuto non si salva.</p>
+<p>Un esempio. Risolvendo \(x^2 = 5x\) viene spontaneo dividere i due lati per \(x\) e concludere \(x = 5\). Una soluzione è sparita: anche \(x = 0\) funziona. Non è un errore di calcolo, è un errore di logica: si è scambiato un «se» per un «se e solo se». La parte 3 spiega il meccanismo.</p>
+<p>Dove si usa dopo: le equivalenze reggono tutte le equazioni (Capitoli 4, 6, 11, 12); gli insiemi di numeri danno le soluzioni delle disequazioni; le coppie ordinate sono i punti del piano cartesiano (Capitolo 8); il conteggio torna in probabilità (Capitolo 15); «per ogni… esiste…» è la definizione di limite (Capitolo 16). La Parte II riprende la logica in modo più formale, per dimostrare.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Il <a href="{{CAP0}}">Capitolo 0</a>: servono i numeri primi, i multipli e i divisori, la linea dei numeri. Poi cinque domande per capire quanto ti serve questo capitolo. Conta il perché.</p>
+<ol>
+  <li>Perché l'insieme vuoto è contenuto in ogni insieme?</li>
+  <li>Perché un insieme di 3 elementi ha proprio 8 sottoinsiemi?</li>
+  <li>Qual è il contrario di «\(x\) è almeno 2 e meno di 5»?</li>
+  <li>Perché in matematica «se 3 è multiplo di 4, allora 3 è pari» è considerata vera?</li>
+  <li>Qual è il contrario di «tutti gli studenti hanno superato l'esame»? Non è «nessuno l'ha superato».</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.3, 1.4, 3.3, 3.4 e 4.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#insiemi">Insiemi</a></li>
+  <li><a href="#operazioni">Operazioni tra insiemi</a></li>
+  <li><a href="#connettivi">Proposizioni e connettivi</a></li>
+  <li><a href="#quantificatori">«Per ogni» ed «esiste»</a></li>
+  <li><a href="#dimostrare">Prime dimostrazioni</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="insiemi">
+<h2><span class="n">1</span>Insiemi</h2>
+
+<h3><span class="n">1.1</span>Un insieme è deciso solo dai suoi elementi</h3>
+<p>Un insieme è una collezione di oggetti, detti <strong>elementi</strong>, per cui è sempre chiaro se un oggetto c'è o non c'è. «I numeri pari» è un insieme. «I numeri grandi» no, finché non si dice quanto grandi.</p>
+<p>Si scrive \(3 \in A\) per dire che 3 è un elemento di \(A\), e \(3 \notin A\) per dire che non lo è.</p>
+<p>Un insieme sa rispondere a una sola domanda: «questo elemento c'è?». Non ricorda in che ordine gli elementi sono stati elencati, né quante volte. Per questo</p>
+\[ \{1, 2, 3\} = \{3, 1, 2, 2\} \]
+<p>Le due scritture danno la stessa risposta per qualunque oggetto. Quando l'ordine conta serve un altro strumento, la coppia ordinata (paragrafo 2.4).</p>
+<p>Ci sono due modi di descrivere un insieme:</p>
+<ul>
+  <li><strong>per elenco:</strong> \(\{-3, -2, -1, 0, 1, 2, 3\}\);</li>
+  <li><strong>per proprietà:</strong> \(\{x \in \mathbb{Z} \mid x^2 &lt; 10\}\), che si legge «gli \(x\) interi tali che \(x^2\) è minore di 10».</li>
+</ul>
+<p>Qui sono lo stesso insieme: \(3^2 = 9\) va bene, \(4^2 = 16\) no, e i negativi hanno gli stessi quadrati. La seconda scrittura contiene un filtro: si prende un insieme di partenza, \(\mathbb{Z}\), e si tengono gli elementi che superano il test. Quasi tutti gli insiemi del manuale nasceranno così, con un'equazione o una disequazione come test.</p>
+
+<h3><span class="n">1.2</span>Gli insiemi di numeri</h3>
+<figure>
+<!--FIG:insiemi_numerici-->
+<figcaption>Ogni insieme contiene il precedente e aggiunge qualcosa: gli interi i negativi, i razionali le frazioni, i reali i decimali che non finiscono e non si ripetono.</figcaption>
+</figure>
+<p>Ogni allargamento nasce da un'operazione che prima non si poteva sempre fare. In \(\mathbb{N}\) non si può calcolare \(3 - 5\); in \(\mathbb{Z}\) sì. In \(\mathbb{Z}\) non si può calcolare \(1 : 2\); in \(\mathbb{Q}\) sì. In \(\mathbb{Q}\) non c'è nessun numero il cui quadrato è 2; in \(\mathbb{R}\) sì. Il Capitolo 5 dimostra che tra le frazioni non c'è.</p>
+<p>In questo manuale \(0 \in \mathbb{N}\). È una convenzione: alcuni testi fanno partire i naturali da 1.</p>
+
+<h3><span class="n">1.3</span>Sottoinsiemi, e perché il vuoto sta dappertutto</h3>
+<p>\(A\) è un <strong>sottoinsieme</strong> di \(B\), e si scrive \(A \subseteq B\), quando ogni elemento di \(A\) è anche elemento di \(B\). Nella figura, un'area tutta dentro l'altra: \(\mathbb{N} \subseteq \mathbb{Z}\).</p>
+<p>I simboli \(\in\) e \(\subseteq\) non sono intercambiabili. \(\in\) collega un elemento a un insieme, \(\subseteq\) collega due insiemi:</p>
+\[ 2 \in \{1, 2, 3\} \qquad\qquad \{2\} \subseteq \{1, 2, 3\} \]
+<p>Un insieme è come una scatola: 2 è un oggetto nella scatola, \(\{2\}\) è una scatola più piccola con una parte del contenuto.</p>
+<p>L'<strong>insieme vuoto</strong> \(\varnothing\) non ha elementi. È sottoinsieme di qualunque insieme \(B\). Per vederlo conviene chiedersi che cosa servirebbe per dire il contrario: un elemento di \(\varnothing\) che non sta in \(B\). Ma in \(\varnothing\) non c'è nessun elemento, quindi nessuno può fare da colpevole. L'affermazione \(\varnothing \subseteq B\) non può essere smentita, e in matematica un'affermazione o è falsa o è vera.</p>
+<p>Lo stesso ragionamento tornerà due volte: con le implicazioni (3.4) e con «per ogni» (4.4).</p>
+
+<h3><span class="n">1.4</span>Quanti sottoinsiemi ci sono</h3>
+<p>Per costruire un sottoinsieme di \(\{a, b, c\}\) si passano in rassegna gli elementi e per ciascuno si decide: dentro o fuori. Sono tre decisioni con due esiti.</p>
+<figure>
+<!--FIG:albero-->
+<figcaption>Ogni decisione raddoppia i rami: 2, poi 4, poi 8. Il primo sottoinsieme è l'insieme intero (sempre sì), l'ultimo è il vuoto (sempre no).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Un insieme con \(n\) elementi ha \(2^n\) sottoinsiemi, contando anche il vuoto e l'insieme stesso.</p>
+</div>
+<p>Controllo sul caso estremo: con \(n = 0\) la regola dà \(2^0 = 1\). Infatti \(\varnothing\) ha un solo sottoinsieme, se stesso. È un'altra conferma che la scelta \(2^0 = 1\) del Capitolo 0 è quella giusta.</p>
+
+<h3><span class="n">1.5</span>Intervalli</h3>
+<p>I sottoinsiemi di \(\mathbb{R}\) che si incontrano più spesso sono tratti di retta, e hanno una scrittura propria. La parentesi quadra dice che l'estremo è compreso, la tonda che è escluso.</p>
+<div class="scroll">
+<table>
+  <tr><th>Scrittura</th><th>Significato</th></tr>
+  <tr><td>\([2, 5]\)</td><td>\(2 \leq x \leq 5\)</td></tr>
+  <tr><td>\([2, 5)\)</td><td>\(2 \leq x &lt; 5\)</td></tr>
+  <tr><td>\((2, 5)\)</td><td>\(2 &lt; x &lt; 5\)</td></tr>
+  <tr><td>\([2, +\infty)\)</td><td>\(x \geq 2\)</td></tr>
+  <tr><td>\((-\infty, 5)\)</td><td>\(x &lt; 5\)</td></tr>
+</table>
+</div>
+<p>Il simbolo \(\infty\) non è un numero: dice solo che da quella parte il tratto non finisce. Per questo ha sempre la parentesi tonda. In molti libri italiani l'estremo escluso si scrive con la quadra girata: \([2, 5[\). È lo stesso insieme.</p>
+<p>\((2, 5)\) può indicare un intervallo o, più avanti, una coppia di numeri. Lo decide il contesto.</p>
+<p>Attenzione a non pensare agli interi: in \((2, 5)\) ci sono 3 e 4, ma anche \(2{,}001\) e \(\pi\). L'intervallo non ha un primo elemento, perché tra 2 e qualunque numero più grande ce n'è sempre un altro.</p>
+
+<h3><span class="n">1.6</span>Insiemi che contengono insiemi</h3>
+<p>Gli elementi di un insieme possono essere a loro volta insiemi. L'esempio più usato è l'<strong>insieme delle parti</strong> \(\mathcal{P}(A)\), che ha come elementi tutti i sottoinsiemi di \(A\):</p>
+\[ \mathcal{P}(\{1, 2\}) = \big\{ \varnothing,\ \{1\},\ \{2\},\ \{1, 2\} \big\} \]
+<p>Per il paragrafo 1.4, se \(A\) ha \(n\) elementi \(\mathcal{P}(A)\) ne ha \(2^n\).</p>
+<p>Qui la distinzione tra \(\in\) e \(\subseteq\) serve davvero: \(\{1\} \subseteq \{1, 2\}\) e \(\{1\} \in \mathcal{P}(\{1, 2\})\) dicono la stessa cosa in due modi. E \(\{\varnothing\}\) non è vuoto: è una scatola che contiene una scatola vuota, quindi ha un elemento.</p>
+<p>Quando \(A \subseteq B\) ma \(A \neq B\) si dice che \(A\) è un sottoinsieme <strong>proprio</strong>, e si scrive \(A \subset B\). Non tutti i libri fanno questa distinzione: alcuni usano \(\subset\) anche quando i due insiemi possono coincidere.</p>
+</section>
+
+<section id="operazioni">
+<h2><span class="n">2</span>Operazioni tra insiemi</h2>
+
+<h3><span class="n">2.1</span>Quattro modi di combinare due insiemi</h3>
+<p>Fissiamo un insieme «ambiente» \(U\), che contiene tutto ciò di cui si sta parlando: il rettangolo delle figure.</p>
+<figure>
+<!--FIG:operazioni-->
+<figcaption>In verde il risultato di ogni operazione. \(A\) è il cerchio blu, \(B\) quello giallo.</figcaption>
+</figure>
+<ul>
+  <li><strong>Unione</strong> \(A \cup B\): gli elementi che stanno in \(A\) <em>o</em> in \(B\), compresi quelli che stanno in entrambi.</li>
+  <li><strong>Intersezione</strong> \(A \cap B\): gli elementi che stanno in \(A\) <em>e</em> in \(B\).</li>
+  <li><strong>Differenza</strong> \(A \setminus B\): gli elementi di \(A\) che <em>non</em> stanno in \(B\).</li>
+  <li><strong>Complementare</strong> \(\overline{A}\): gli elementi di \(U\) che <em>non</em> stanno in \(A\). Dipende da \(U\): il complementare dei pari è formato dai dispari se \(U = \mathbb{Z}\), ma contiene anche \(\frac{1}{2}\) se \(U = \mathbb{Q}\).</li>
+</ul>
+<p>La sbarra è la stessa usata per i decimali periodici, ma il significato non c'entra: qui sta sopra un insieme, là sopra delle cifre.</p>
+
+<h3><span class="n">2.2</span>Contare un'unione</h3>
+<p>In un gruppo di 30 persone 18 bevono caffè, 14 bevono tè, 6 bevono entrambi. Quante bevono almeno una delle due cose?</p>
+<p>\(18 + 14 = 32\) è più del totale: qualcuno è stato contato due volte. Sono i 6 che stanno in entrambi i gruppi.</p>
+<figure>
+<!--FIG:conteggio-->
+<figcaption>Si parte dal centro: 6 in comune. Poi \(18 - 6 = 12\) solo caffè e \(14 - 6 = 8\) solo tè. Fuori restano 4 persone.</figcaption>
+</figure>
+\[ 18 + 14 - 6 = 26 \]
+<p><strong>Controllo:</strong> \(12 + 6 + 8 = 26\), e \(26 + 4 = 30\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ |A \cup B| = |A| + |B| - |A \cap B| \]
+  <p>Le sbarrette indicano il numero di elementi. Si toglie l'intersezione perché sommando \(|A|\) e \(|B|\) la si conta due volte.</p>
+</div>
+
+<h3><span class="n">2.3</span>Come si dimostra che due insiemi sono uguali</h3>
+<p>I numeri multipli sia di 2 sia di 3 sono esattamente i multipli di 6? Un disegno non basta: gli insiemi sono infiniti. Serve un metodo.</p>
+<p>Due insiemi sono uguali quando hanno gli stessi elementi, cioè quando ciascuno è contenuto nell'altro. Quindi le cose da mostrare sono due.</p>
+<ul>
+  <li><strong>Ogni multiplo di 6 è multiplo di 2 e di 3.</strong> Un multiplo di 6 è \(6k\), con \(k\) intero. E \(6k = 2 \cdot (3k) = 3 \cdot (2k)\).</li>
+  <li><strong>Ogni multiplo di 2 e di 3 è multiplo di 6.</strong> Sia \(n = 3m\), con \(n\) pari. Se \(m\) fosse dispari, \(3m\) sarebbe un prodotto di due dispari, quindi dispari. Allora \(m\) è pari: \(m = 2k\), e \(n = 3 \cdot 2k = 6k\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Doppia inclusione</p>
+  <p>\(A = B\) significa \(A \subseteq B\) e \(B \subseteq A\). Per dimostrare l'uguaglianza si dimostrano le due inclusioni, una alla volta.</p>
+</div>
+<p>La seconda metà non è una formalità. I multipli sia di 4 sia di 6 <em>non</em> sono i multipli di 24: 12 è multiplo di entrambi, ma non di 24. Sono i multipli di 12, cioè del minimo comune multiplo.</p>
+
+<h3><span class="n">2.4</span>Coppie ordinate e prodotto cartesiano</h3>
+<p>\(\{1, 3\}\) e \(\{3, 1\}\) sono lo stesso insieme. Ma «riga 1, posto 3» e «riga 3, posto 1» sono due posti diversi. Quando l'ordine conta si usa la <strong>coppia ordinata</strong>, con le parentesi tonde: \((1, 3) \neq (3, 1)\).</p>
+<p>Il <strong>prodotto cartesiano</strong> \(A \times B\) è l'insieme di tutte le coppie con il primo elemento preso da \(A\) e il secondo da \(B\).</p>
+<figure>
+<!--FIG:cartesiano-->
+<figcaption>\(A = \{1, 2, 3, 4\}\) e \(B = \{1, 2, 3\}\). Le coppie formano una griglia di \(4 \cdot 3 = 12\) punti.</figcaption>
+</figure>
+<p>Si chiama «prodotto» perché gli elementi si contano come le caselle di un rettangolo: \(|A \times B| = |A| \cdot |B|\). Se al posto di \(A\) e \(B\) si mette tutta la linea dei numeri, la griglia si riempie e diventa il piano cartesiano: \(\mathbb{R} \times \mathbb{R}\), nel Capitolo 8.</p>
+
+<h3><span class="n">2.5</span>Le regole di calcolo</h3>
+<p>Unione e intersezione si comportano in parte come somma e prodotto. Le proprietà commutativa e associativa valgono per tutte e due. La distributiva vale <em>in entrambi i versi</em>, mentre con i numeri vale in uno solo:</p>
+\[ \begin{aligned} A \cap (B \cup C) &= (A \cap B) \cup (A \cap C) \\ A \cup (B \cap C) &= (A \cup B) \cap (A \cup C) \end{aligned} \]
+<p>Dimostriamo la prima, con la doppia inclusione.</p>
+<ul>
+  <li>Se \(x\) sta a sinistra, sta in \(A\) e in almeno uno tra \(B\) e \(C\). Se sta in \(B\), sta in \(A \cap B\); se sta in \(C\), sta in \(A \cap C\). In ogni caso sta a destra.</li>
+  <li>Se \(x\) sta a destra, sta in \(A \cap B\) oppure in \(A \cap C\). In tutti e due i casi sta in \(A\), e sta in \(B\) o in \(C\). Quindi sta a sinistra.</li>
+</ul>
+<p>Altre differenze rispetto ai numeri:</p>
+<ul>
+  <li>\(A \cup A = A\) e \(A \cap A = A\): ripetere non aggiunge niente.</li>
+  <li>\(A \cup (A \cap B) = A\): si aggiunge ad \(A\) una parte che aveva già.</li>
+  <li>\(A \setminus B\) e \(B \setminus A\) sono in genere diversi, anzi non hanno mai elementi in comune. La differenza si riscrive con le altre operazioni: \(A \setminus B = A \cap \overline{B}\).</li>
+</ul>
+<p>Unendo le due differenze si ottiene la <strong>differenza simmetrica</strong> \(A \mathbin{\triangle} B\): gli elementi che stanno in uno solo dei due insiemi.</p>
+<figure class="narrow">
+<!--FIG:simmetrica-->
+<figcaption>\(A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)\). È l'unione senza la parte comune.</figcaption>
+</figure>
+
+<h3><span class="n">2.6</span>Contare con tre insiemi</h3>
+<p>In una scuola di lingue ci sono 60 persone. Studiano inglese in 30, francese in 25, tedesco in 20. Inglese e francese 10, inglese e tedesco 8, francese e tedesco 7. Tutte e tre le lingue 3. Quante non ne studiano nessuna?</p>
+<p>Tre cerchi dividono il piano in 8 zone, quante sono le combinazioni di tre risposte sì o no. Si riempiono <strong>partendo dal centro</strong>, perché i dati «inglese e francese: 10» comprendono anche chi studia pure tedesco.</p>
+<figure>
+<!--FIG:tre_insiemi-->
+<figcaption>Centro: 3. Solo inglese e francese: \(10 - 3 = 7\). Solo inglese: \(30 - 7 - 5 - 3 = 15\). Le altre zone allo stesso modo.</figcaption>
+</figure>
+<p>Dentro i cerchi ci sono \(15 + 11 + 8 + 7 + 5 + 4 + 3 = 53\) persone. Fuori ne restano 7.</p>
+<p>La formula segue lo stesso ragionamento di prima. Sommando i tre gruppi, chi studia due lingue è contato due volte: si tolgono le tre intersezioni a coppie. Ma chi ne studia tre è stato contato 3 volte e poi tolto 3 volte: va rimesso.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \begin{aligned} |A \cup B \cup C| = {} & |A| + |B| + |C| \\ & - |A \cap B| - |A \cap C| \\ & - |B \cap C| + |A \cap B \cap C| \end{aligned} \]
+</div>
+<p><strong>Controllo:</strong> \(75 - 25 + 3 = 53\).</p>
+
+<h3><span class="n">2.7</span>Partizioni</h3>
+<p>Dividere un insieme «per tipo» è un'operazione che torna ovunque. Dividendo gli interi secondo il resto nella divisione per 3 si ottengono tre insiemi.</p>
+<figure>
+<!--FIG:partizione-->
+<figcaption>Ogni intero sta in una colonna, e in una sola. Scendendo di una riga si aggiunge 3, e il resto non cambia.</figcaption>
+</figure>
+<p>Una <strong>partizione</strong> di un insieme è una divisione in sottoinsiemi, nessuno dei quali vuoto, fatta in modo che:</p>
+<ul>
+  <li>insieme coprano tutto: ogni elemento sta in almeno uno;</li>
+  <li>siano a due a due <strong>disgiunti</strong>, cioè con intersezione vuota: ogni elemento sta al massimo in uno.</li>
+</ul>
+<p>Su una partizione si può contare sommando, senza togliere niente. E si può ragionare per casi, sapendo di non averne dimenticato nessuno: è quello che si farà nella parte 5.</p>
+</section>
+
+<section id="connettivi">
+<h2><span class="n">3</span>Proposizioni e connettivi</h2>
+
+<h3><span class="n">3.1</span>Che cosa può essere vero o falso</h3>
+<p>Una <strong>proposizione</strong> è una frase che è vera oppure falsa: «7 è primo», «\(2 + 2 = 5\)». Domande e ordini non lo sono.</p>
+<p>«\(x > 3\)» è un caso a parte: finché non si sa chi è \(x\), non è né vera né falsa. Si chiama <strong>predicato</strong>, ed è un test da applicare a un numero alla volta. Ogni predicato ritaglia un insieme, quello dei numeri che superano il test: è il filtro del paragrafo 1.1.</p>
+<p class="idea">Predicati e insiemi sono due modi di dire la stessa cosa. Per questo ogni operazione tra frasi ha una gemella tra gli insiemi.</p>
+
+<h3><span class="n">3.2</span>«Non», «e», «o»</h3>
+<p>I tre connettivi di base si definiscono dicendo quando il risultato è vero. V sta per vero, F per falso.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>non \(P\)</th><th>\(P\) e \(Q\)</th><th>\(P\) o \(Q\)</th></tr>
+  <tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+  <tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td></tr>
+  <tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td></tr>
+  <tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td></tr>
+</table>
+</div>
+<p>I simboli sono \(\neg P\) per «non», \(P \land Q\) per «e», \(P \lor Q\) per «o». Somigliano a quelli degli insiemi, e la somiglianza aiuta: \(\land\) va con \(\cap\), \(\lor\) va con \(\cup\), \(\neg\) va con il complementare.</p>
+<p><strong>La «o» della matematica comprende il caso «entrambi».</strong> Nella lingua comune «caffè o tè?» di solito chiede di scegliere. In matematica «\(x \cdot y = 0\) quando \(x = 0\) o \(y = 0\)» include il caso in cui sono zero tutti e due. È una convenzione, scelta perché corrisponde all'unione.</p>
+
+<h3><span class="n">3.3</span>Negare una «e», negare una «o»</h3>
+<p>Qual è il contrario di «\(2 \leq x &lt; 5\)»? La scrittura nasconde una «e»: \(x \geq 2\) <em>e</em> \(x &lt; 5\). Perché sia falsa basta che cada una delle due condizioni.</p>
+<figure>
+<!--FIG:negazione-->
+<figcaption>Il contrario di «sta nel tratto» è «sta fuori»: a sinistra <em>oppure</em> a destra. Il pallino pieno indica un estremo compreso, quello vuoto un estremo escluso; nella negazione si scambiano.</figcaption>
+</figure>
+<p>La «e» è diventata una «o», e ognuna delle due condizioni si è negata. Con la «o» succede l'inverso: il contrario di «piove o fa freddo» è «non piove <em>e</em> non fa freddo». Sono le <strong>leggi di De Morgan</strong>, e si vedono anche con i cerchi.</p>
+<figure>
+<!--FIG:de_morgan-->
+<figcaption>A sinistra: per stare fuori dall'unione bisogna stare fuori da tutti e due i cerchi. A destra: per stare fuori dall'intersezione basta stare fuori da uno.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Leggi di De Morgan</p>
+  \[ \begin{aligned} \neg(P \land Q) &= \neg P \lor \neg Q \\ \neg(P \lor Q) &= \neg P \land \neg Q \end{aligned} \]
+  \[ \begin{aligned} \overline{A \cap B} &= \overline{A} \cup \overline{B} \\ \overline{A \cup B} &= \overline{A} \cap \overline{B} \end{aligned} \]
+  <p>Negando si scambiano «e» e «o», e si nega ogni pezzo. L'uguale tra proposizioni qui significa «vere negli stessi casi».</p>
+</div>
+<p>Attenzione ai simboli di ordine: il contrario di \(x &lt; 5\) è \(x \geq 5\), non \(x > 5\). Il caso \(x = 5\) deve finire da qualche parte.</p>
+
+<p>Con gli intervalli: il complementare di \([2, 5)\) è \((-\infty, 2) \cup [5, +\infty)\). L'unione è la «o». L'intersezione è la «e», e sulla linea è il tratto coperto da entrambi: \([1, 6) \cap (3, 8] = (3, 6)\). Il 3 resta fuori perché manca nel secondo, il 6 perché manca nel primo.</p>
+
+<h3><span class="n">3.4</span>«Se… allora…»</h3>
+<p>L'<strong>implicazione</strong> \(P \Rightarrow Q\) si legge «se \(P\), allora \(Q\)». \(P\) è l'ipotesi, \(Q\) la tesi. La sua tabella è quella che a scuola lascia più perplessi:</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>\(P \Rightarrow Q\)</th><th>Esempio: \(P\) «\(n\) è multiplo di 4», \(Q\) «\(n\) è pari»</th></tr>
+  <tr><td>V</td><td>V</td><td>V</td><td class="l">\(n = 8\)</td></tr>
+  <tr><td>V</td><td>F</td><td class="no">F</td><td class="l">nessun numero: sarebbe la smentita</td></tr>
+  <tr><td>F</td><td>V</td><td>V</td><td class="l">\(n = 6\)</td></tr>
+  <tr><td>F</td><td>F</td><td>V</td><td class="l">\(n = 3\)</td></tr>
+</table>
+</div>
+<p>Perché le ultime due righe valgono V? Perché da un'ipotesi falsa si dovrebbe poter dedurre qualunque cosa?</p>
+<p>La risposta sta nella frase che vogliamo poter dire: «<strong>per ogni</strong> intero \(n\), se \(n\) è multiplo di 4 allora \(n\) è pari». Questa frase è vera, su questo siamo tutti d'accordo. Ma «per ogni» comprende anche \(n = 3\) e \(n = 6\). Se per \(n = 3\) l'implicazione fosse falsa, la frase generale avrebbe un'eccezione e sarebbe falsa anche lei. Quindi le righe F-V e F-F <em>devono</em> valere V.</p>
+<figure>
+<!--FIG:implicazione-->
+<figcaption>«Se è multiplo di 4 allora è pari» dice che il cerchio blu sta dentro quello giallo. I numeri 6 e 3 stanno fuori dal cerchio blu e non danno nessun fastidio. L'unica smentita sarebbe un numero blu fuori dal giallo.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Implicazione</p>
+  <p>\(P \Rightarrow Q\) è falsa in un caso solo: \(P\) vera e \(Q\) falsa. Tra insiemi, è l'inclusione: chi soddisfa \(P\) è contenuto in chi soddisfa \(Q\).</p>
+</div>
+<p>È come una promessa: «se piove, ti vengo a prendere». L'ho violata solo se piove e non vengo. Se non piove non ho violato niente, qualunque cosa io faccia. Da qui la negazione:</p>
+\[ \neg(P \Rightarrow Q) = P \land \neg Q \]
+<p>Il contrario di «se piove, vengo» non è «se piove, non vengo». È «piove e non vengo».</p>
+<p>L'implicazione matematica non parla di cause. «Se \(n\) è multiplo di 4 allora è pari» non dice che una cosa produce l'altra, dice solo che la combinazione «vera la prima, falsa la seconda» non capita mai.</p>
+
+<h3><span class="n">3.5</span>Inversa e contronominale</h3>
+<p>Da \(P \Rightarrow Q\) si possono costruire altre due frasi. Una dice la stessa cosa, l'altra no.</p>
+<ul>
+  <li><strong>L'inversa</strong>, \(Q \Rightarrow P\): «se \(n\) è pari allora è multiplo di 4». Falsa: 6 è pari e non è multiplo di 4. Nella figura, stare nel cerchio grande non obbliga a stare in quello piccolo.</li>
+  <li><strong>La contronominale</strong>, \(\neg Q \Rightarrow \neg P\): «se \(n\) non è pari allora non è multiplo di 4». Vera: chi sta fuori dal cerchio grande sta per forza fuori anche da quello piccolo.</li>
+</ul>
+<p>La contronominale è <em>sempre</em> equivalente all'implicazione di partenza. È falsa quando \(\neg Q\) è vera e \(\neg P\) è falsa, cioè quando \(Q\) è falsa e \(P\) è vera: lo stesso identico caso.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>\(P \Rightarrow Q\) equivale a \(\neg Q \Rightarrow \neg P\). Non dice niente su \(Q \Rightarrow P\), che va verificata a parte.</p>
+</div>
+<p>La stessa relazione si esprime con due parole che conviene tradurre in cerchi:</p>
+<ul>
+  <li>\(P\) è <strong>sufficiente</strong> per \(Q\): stare nel cerchio piccolo basta per stare in quello grande.</li>
+  <li>\(Q\) è <strong>necessaria</strong> per \(P\): senza stare nel cerchio grande non si può stare in quello piccolo.</li>
+</ul>
+<p>Essere multiplo di 4 è sufficiente per essere pari, ma non necessario. Essere pari è necessario per essere multiplo di 4, ma non sufficiente.</p>
+
+<h3><span class="n">3.6</span>«Se e solo se», e come si perdono le soluzioni</h3>
+<p>Quando valgono sia \(P \Rightarrow Q\) sia \(Q \Rightarrow P\) si scrive \(P \Leftrightarrow Q\), «\(P\) se e solo se \(Q\)». I due cerchi coincidono: \(P\) e \(Q\) sono vere negli stessi casi.</p>
+<p>Risolvere un'equazione è scrivere una catena di frasi su \(x\). Se ogni passaggio è un \(\Leftrightarrow\), l'ultima riga ha le stesse soluzioni della prima. Se un passaggio va in un verso solo, qualcosa cambia.</p>
+<p><strong>Passaggio che aggiunge soluzioni.</strong> Elevando al quadrato:</p>
+\[ x = 3 \;\Rightarrow\; x^2 = 9 \]
+<p>Il ritorno non vale: \(x^2 = 9\) è vera anche per \(x = -3\). Il cerchio si è allargato ed è entrato un numero che prima non c'era. Dopo un passaggio così bisogna controllare le soluzioni nell'equazione di partenza.</p>
+<p><strong>Passaggio che perde soluzioni.</strong> Dividendo per \(x\):</p>
+\[ x^2 = 5x \;\Leftarrow\; x = 5 \]
+<p>Stavolta vale solo il ritorno: \(x = 5\) risolve l'equazione, ma chi risolve l'equazione non è per forza 5. Il cerchio si è ristretto e \(x = 0\) è rimasto fuori, perché per 0 non si può dividere. Qui il controllo finale non aiuta: non si può controllare una soluzione che non si è trovata.</p>
+<p class="idea">Aggiungere soluzioni si rimedia con un controllo. Perderle no. Per questo non si divide mai per un'espressione che può valere zero senza trattare a parte quel caso.</p>
+
+<h3><span class="n">3.7</span>Frasi composte e tavole di verità</h3>
+<p>«P o Q e R» è ambigua, come \(2 + 3 \cdot 4\) senza una convenzione. La convenzione è: prima «non», poi «e», poi «o», infine le frecce. Quindi \(P \lor Q \land R\) significa \(P \lor (Q \land R)\). Nel dubbio si mettono le parentesi.</p>
+<p>Per capire quando una frase composta è vera si elencano tutti i casi. Con 2 proposizioni sono 4, con 3 sono 8, con \(n\) sono \(2^n\): è il conteggio dei sottoinsiemi del paragrafo 1.4, con «vero» e «falso» al posto di «dentro» e «fuori».</p>
+<p>Un esempio: \((P \lor Q) \land \neg P\). Si costruisce una colonna per ogni pezzo.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>\(P \lor Q\)</th><th>\(\neg P\)</th><th>\((P \lor Q) \land \neg P\)</th></tr>
+  <tr><td>V</td><td>V</td><td>V</td><td>F</td><td>F</td></tr>
+  <tr><td>V</td><td>F</td><td>V</td><td>F</td><td>F</td></tr>
+  <tr><td>F</td><td>V</td><td>V</td><td>V</td><td class="si">V</td></tr>
+  <tr><td>F</td><td>F</td><td>F</td><td>V</td><td>F</td></tr>
+</table>
+</div>
+<p>È vera in un caso solo, e in quel caso \(Q\) è vera. Quindi l'implicazione \((P \lor Q) \land \neg P \Rightarrow Q\) è vera in tutte e quattro le righe. Una frase vera in ogni caso si chiama <strong>tautologia</strong>: è vera per la sua forma, qualunque cosa dicano \(P\) e \(Q\). Una frase falsa in ogni caso, come \(P \land \neg P\), è una <strong>contraddizione</strong>.</p>
+<p>Due frasi con la stessa tavola sono <strong>equivalenti</strong> e si possono scambiare. La più utile, oltre a De Morgan, è</p>
+\[ (P \Rightarrow Q) \;\Leftrightarrow\; (\neg P \lor Q) \]
+<p>In parole: una promessa è mantenuta se la condizione non si verifica, oppure se si fa quanto promesso.</p>
+<p>La «o» che esclude il caso «entrambi» si ottiene con gli altri connettivi: \((P \lor Q) \land \neg(P \land Q)\). In italiano è «o… o…», e tra gli insiemi è la differenza simmetrica.</p>
+
+<h3><span class="n">3.8</span>Come si nasconde un «se… allora» in una frase</h3>
+<p>La stessa implicazione \(P \Rightarrow Q\) si dice in molti modi, e alcuni sembrano dire il contrario. Prendiamo \(P\) = «voto», \(Q\) = «sono maggiorenne».</p>
+<div class="scroll">
+<table>
+  <tr><th>Frase</th><th>Forma</th></tr>
+  <tr><td class="l">Se voto, sono maggiorenne</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">Voto <strong>solo se</strong> sono maggiorenne</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">Per votare <strong>occorre</strong> essere maggiorenni</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l"><strong>Ogni</strong> votante è maggiorenne</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">Sono maggiorenne <strong>se</strong> voto</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">Per votare <strong>basta</strong> essere maggiorenni</td><td>\(Q \Rightarrow P\)</td></tr>
+</table>
+</div>
+<p>Il caso delicato è «solo se». «Voto <em>se</em> sono maggiorenne» promette il voto a tutti i maggiorenni: \(Q \Rightarrow P\). «Voto <em>solo se</em> sono maggiorenne» promette solo che un minorenne non vota: \(\neg Q \Rightarrow \neg P\), la contronominale di \(P \Rightarrow Q\). Le due insieme fanno «se e solo se».</p>
+<p>«A meno che» introduce l'eccezione: «esco, a meno che non piova» vuol dire «se non piove, esco». Non dice che cosa farò se piove, anche se nella lingua comune di solito lo si sottintende.</p>
+
+<h3><span class="n">3.9</span>Ragionamenti validi e non validi</h3>
+<p>Un ragionamento è <strong>valido</strong> se non può succedere che le premesse siano vere e la conclusione falsa. Partendo da \(P \Rightarrow Q\) ci sono quattro mosse possibili, e solo due funzionano. Si leggono tutte sui due cerchi, con \(P\) dentro \(Q\).</p>
+<div class="scroll">
+<table>
+  <tr><th>So che</th><th>Concludo</th><th>Valido?</th><th>Perché</th></tr>
+  <tr><td>\(P\)</td><td>\(Q\)</td><td class="si">sì</td><td class="l">chi è nel piccolo è nel grande</td></tr>
+  <tr><td>\(\neg Q\)</td><td>\(\neg P\)</td><td class="si">sì</td><td class="l">chi è fuori dal grande è fuori dal piccolo</td></tr>
+  <tr><td>\(Q\)</td><td>\(P\)</td><td class="no">no</td><td class="l">chi è nel grande può essere fuori dal piccolo</td></tr>
+  <tr><td>\(\neg P\)</td><td>\(\neg Q\)</td><td class="no">no</td><td class="l">chi è fuori dal piccolo può essere nel grande</td></tr>
+</table>
+</div>
+<p>Le prime due hanno un nome latino, <em>modus ponens</em> e <em>modus tollens</em>. Le ultime due sono gli errori più comuni, anche fuori dalla matematica.</p>
+<p>Le implicazioni si possono anche mettere in fila: da \(P \Rightarrow Q\) e \(Q \Rightarrow R\) segue \(P \Rightarrow R\). Sono tre cerchi uno dentro l'altro. Ogni catena di passaggi in una dimostrazione funziona così.</p>
+<p><strong>Valido non vuol dire vero.</strong> Sono due domande separate:</p>
+<ul>
+  <li>«Ogni pari è multiplo di 4; 6 è pari; quindi 6 è multiplo di 4.» La forma è valida, la conclusione è falsa: la colpa è della prima premessa, che è falsa.</li>
+  <li>«Ogni multiplo di 4 è pari; 8 è pari; quindi 8 è multiplo di 4.» Premesse vere, conclusione vera, ragionamento non valido. Con 6 al posto di 8 lo stesso schema porta a una conclusione falsa.</li>
+</ul>
+</section>
+
+<section id="quantificatori">
+<h2><span class="n">4</span>«Per ogni» ed «esiste»</h2>
+
+<h3><span class="n">4.1</span>Due modi di chiudere un predicato</h3>
+<p>«\(x > 3\)» non è né vera né falsa. Diventa una proposizione se si dice per quali \(x\) la si afferma.</p>
+<ul>
+  <li><strong>Per ogni</strong>, simbolo \(\forall\): «per ogni \(x \in \mathbb{N}\), \(x > 3\)». Falsa: 1 non va bene.</li>
+  <li><strong>Esiste</strong>, simbolo \(\exists\): «esiste \(x \in \mathbb{N}\) tale che \(x > 3\)». Vera: 4 va bene. «Esiste» significa «ce n'è almeno uno»; possono essere molti.</li>
+</ul>
+<p>Su un insieme finito non sono niente di nuovo. Se \(A = \{1, 2, 3\}\) e \(P(x)\) è un predicato:</p>
+\[ \forall x \in A,\ P(x) \;\Leftrightarrow\; P(1) \land P(2) \land P(3) \]
+\[ \exists x \in A,\ P(x) \;\Leftrightarrow\; P(1) \lor P(2) \lor P(3) \]
+<p>«Per ogni» è una lunga «e», «esiste» è una lunga «o». Tutto il resto di questa parte viene da qui.</p>
+
+<h3><span class="n">4.2</span>Un esempio non dimostra, un controesempio smentisce</h3>
+<p>Prendiamo la formula \(n^2 + n + 41\) e proviamo i primi valori.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(n\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>…</td><td>39</td></tr>
+  <tr><th>\(n^2 + n + 41\)</th><td>41</td><td>43</td><td>47</td><td>53</td><td>…</td><td>1601</td></tr>
+</table>
+</div>
+<p>Sono tutti primi, compresi quelli nascosti dai puntini: quaranta casi su quaranta. Verrebbe da dire «per ogni \(n\) naturale, \(n^2 + n + 41\) è primo». Invece con \(n = 40\):</p>
+\[ \begin{aligned} 40^2 + 40 + 41 &= 40 \cdot (40 + 1) + 41 \\ &= 40 \cdot 41 + 41 \\ &= 41 \cdot 41 \end{aligned} \]
+<p>Non è primo. La formula è di Eulero, ed è un buon antidoto contro la fiducia negli esempi.</p>
+<p>Una lunga «e» è vera solo se sono veri tutti i pezzi, ed è falsa appena ne cade uno. Una lunga «o» funziona al contrario.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>Per mostrare che è vera</th><th>Per mostrare che è falsa</th></tr>
+  <tr><th>\(\forall\)</th><td class="l">un ragionamento che valga per tutti</td><td class="l">basta un <strong>controesempio</strong></td></tr>
+  <tr><th>\(\exists\)</th><td class="l">basta un esempio</td><td class="l">un ragionamento che li escluda tutti</td></tr>
+</table>
+</div>
+
+<h3><span class="n">4.3</span>Negare un quantificatore</h3>
+<p>Il contrario di «tutti gli studenti hanno superato l'esame» è ciò che basta a renderla falsa: <em>almeno uno</em> non l'ha superato. «Nessuno l'ha superato» è molto di più.</p>
+<p>È De Morgan applicato alla lunga «e»: negandola diventa una lunga «o», e ogni pezzo si nega.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \begin{aligned} \neg\big(\forall x,\ P(x)\big) &= \exists x,\ \neg P(x) \\ \neg\big(\exists x,\ P(x)\big) &= \forall x,\ \neg P(x) \end{aligned} \]
+  <p>Negando si scambiano «per ogni» ed «esiste», e la negazione passa a quello che segue.</p>
+</div>
+<p>Con frasi annidate si procede da sinistra, un quantificatore alla volta. Neghiamo «ogni studente ha superato almeno una prova»:</p>
+<ol>
+  <li>«Ogni studente…» diventa «c'è uno studente per cui non è vero che ha superato almeno una prova».</li>
+  <li>«Non è vero che ne ha superata almeno una» diventa «le ha fallite tutte».</li>
+</ol>
+<p>Risultato: «c'è uno studente che ha fallito tutte le prove».</p>
+
+<h3><span class="n">4.4</span>«Per ogni» su un insieme vuoto</h3>
+<p>«Tutti i numeri dispari multipli di 4 sono maggiori di 100» è vera o falsa? Numeri dispari multipli di 4 non ce ne sono. Usiamo la negazione: la frase è falsa se esiste un numero dispari multiplo di 4 che non è maggiore di 100. Non esiste, quindi la frase non è falsa: è vera.</p>
+<p>Si dice che è vera «a vuoto». È lo stesso ragionamento di \(\varnothing \subseteq B\) e dell'implicazione con ipotesi falsa: non c'è nessuno che possa smentirla. In compenso non dice niente di utile.</p>
+
+<h3><span class="n">4.5</span>L'ordine dei quantificatori conta</h3>
+<p>Confronta due frasi sui numeri interi:</p>
+<ul>
+  <li>\(\forall x\ \exists y : y > x\), cioè «per ogni numero ce n'è uno più grande»;</li>
+  <li>\(\exists y\ \forall x : y > x\), cioè «c'è un numero più grande di tutti».</li>
+</ul>
+<p>Le parole sono le stesse, ma la prima è vera (basta \(y = x + 1\)) e la seconda è falsa. Nella prima \(y\) si sceglie <em>dopo</em> aver visto \(x\), e può cambiare con \(x\). Nella seconda \(y\) si sceglie <em>prima</em>, e deve andare bene per tutti.</p>
+<figure>
+<!--FIG:quantificatori-->
+<figcaption>Un punto in \((x, y)\) significa «per questa coppia la frase è vera». A sinistra ogni \(x\) trova il suo \(y\), ma \(y\) diversi. A destra un solo \(y\) va bene per tutti gli \(x\).</figcaption>
+</figure>
+<p>La figura mostra anche che i due casi non sono sullo stesso piano: se una riga è piena, ogni colonna ha un punto. Quindi «\(\exists y\ \forall x\)» implica «\(\forall x\ \exists y\)», ma non viceversa.</p>
+
+<h3><span class="n">4.6</span>Quantificatori e connettivi insieme</h3>
+<p>«Ogni multiplo di 4 è pari» parla di <em>alcuni</em> numeri, i multipli di 4, ma si può scrivere come una frase su <em>tutti</em>: per ogni \(n\), se è multiplo di 4 allora è pari. Con «esiste» invece il connettivo giusto è «e»: «c'è un numero primo pari» vuol dire che esiste \(n\) primo <em>e</em> pari.</p>
+<div class="scroll">
+<table>
+  <tr><th>Frase</th><th>Per esteso</th><th>Negazione</th></tr>
+  <tr><td class="l">Ogni \(P\) è \(Q\)</td><td>\(\forall x\ (P(x) \Rightarrow Q(x))\)</td><td>\(\exists x\ (P(x) \land \neg Q(x))\)</td></tr>
+  <tr><td class="l">Qualche \(P\) è \(Q\)</td><td>\(\exists x\ (P(x) \land Q(x))\)</td><td>\(\forall x\ (P(x) \Rightarrow \neg Q(x))\)</td></tr>
+</table>
+</div>
+<p>La prima riga mette insieme due regole già viste: negando, «per ogni» diventa «esiste» (4.3) e «se… allora» diventa «e non» (3.4).</p>
+<p>«Per ogni», che è una lunga «e», si può distribuire su una «e». Su una «o» no:</p>
+<ul>
+  <li>«ogni intero è pari o dispari» è vera;</li>
+  <li>«ogni intero è pari, oppure ogni intero è dispari» è falsa.</li>
+</ul>
+<p>Con «esiste» succede il contrario: si distribuisce sulla «o», non sulla «e».</p>
+
+<h3><span class="n">4.7</span>«Esiste un solo», e i «per ogni» sottintesi</h3>
+<p>\(\exists!\) significa «esiste ed è unico». Sono due affermazioni, da controllare separatamente: ce n'è <em>almeno</em> uno, e ce n'è <em>al massimo</em> uno. Tra i numeri reali \(x^2 = 0\) ha una sola soluzione. \(x^2 = 4\) ne ha due: cade l'unicità. \(x^2 = -1\) non ne ha: cade l'esistenza.</p>
+<p>Per l'unicità il metodo abituale è supporre di averne due e mostrare che coincidono. Se \(3x = 12\) e \(3y = 12\), allora \(3x = 3y\) e dividendo per 3 si ottiene \(x = y\).</p>
+<p>In matematica il «per ogni» spesso non è scritto. «Un multiplo di 4 è pari» parla di tutti i multipli di 4, non di uno. E le uguaglianze con le lettere sono di due tipi, che si scrivono allo stesso modo:</p>
+<ul>
+  <li>\(2(x + 1) = 2x + 2\) è vera <em>per ogni</em> \(x\): è un'<strong>identità</strong>, una regola di calcolo;</li>
+  <li>\(x + 1 = 3\) è un predicato, vero solo per \(x = 2\): è un'<strong>equazione</strong>, una domanda.</li>
+</ul>
+<p>I Capitoli 2 e 3 si occupano delle prime, il Capitolo 4 delle seconde.</p>
+
+<div class="note">
+  <p class="tag">Che cosa resta in sospeso</p>
+  <p>Qui «insieme» è rimasto una parola intuitiva: «collezione di oggetti». Per quasi tutto il manuale basta. Se però si permette di formare qualunque collezione, si arriva a contraddizioni. La più famosa è di Bertrand Russell: l'insieme \(R\) di tutti gli insiemi che non contengono se stessi contiene se stesso? Se sì, per definizione non dovrebbe; se no, per definizione dovrebbe. Le regole precise che le evitano, gli assiomi di Zermelo-Fraenkel, sono nel modulo Logica matematica della Parte V.</p>
+</div>
+</section>
+
+<section id="dimostrare">
+<h2><span class="n">5</span>Prime dimostrazioni</h2>
+<p>Una dimostrazione è una catena di implicazioni che parte da cose note e arriva alla tesi. La Parte II insegna a scriverne; qui bastano quattro schemi, per riconoscerli quando compaiono. Ognuno viene da una regola delle parti 3 e 4.</p>
+
+<h3><span class="n">5.1</span>Diretta: dall'ipotesi alla tesi</h3>
+<p><strong>La somma di due numeri dispari è pari.</strong></p>
+<figure>
+<!--FIG:dispari-->
+<figcaption>Un numero dispari è fatto di coppie più un punto solo. Mettendone insieme due, i punti soli formano una coppia: \(5 + 7 = 12\).</figcaption>
+</figure>
+<p>La figura mostra l'idea con 5 e 7. Per tutti i dispari servono le lettere. Due dispari si scrivono \(2a + 1\) e \(2b + 1\), con \(a\) e \(b\) interi. La somma è</p>
+\[ \begin{aligned} (2a + 1) + (2b + 1) &= 2a + 2b + 2 \\ &= 2(a + b + 1) \end{aligned} \]
+<p>È 2 per un intero, quindi è pari.</p>
+<p>Le lettere sono due perché i numeri sono due. Scrivendo \(2a + 1\) per entrambi si dimostrerebbe solo che un dispari sommato <em>a se stesso</em> dà un pari.</p>
+
+<h3><span class="n">5.2</span>Per contronominale: dalla tesi negata all'ipotesi negata</h3>
+<p><strong>Se \(n^2\) non è multiplo di 3, allora \(n\) non è multiplo di 3.</strong></p>
+<p>Partire da «\(n^2\) non è multiplo di 3» è scomodo: dice che cosa un numero <em>non</em> è. La contronominale parte da un'informazione positiva: se \(n\) è multiplo di 3, allora \(n^2\) è multiplo di 3. Infatti, se \(n = 3k\), si ha \(n^2 = 9k^2 = 3 \cdot (3k^2)\).</p>
+<p>Le due frasi sono equivalenti (3.5), quindi è dimostrata anche la prima. Conviene quando la tesi negata dà più materiale su cui lavorare.</p>
+
+<h3><span class="n">5.3</span>Per assurdo: la negazione porta a una contraddizione</h3>
+<p>Per dimostrare \(P\) si suppone \(\neg P\) e si ragiona correttamente fino a qualcosa di impossibile. Un ragionamento valido non porta dal vero al falso, quindi \(\neg P\) era falsa.</p>
+<p><strong>I numeri primi sono infiniti.</strong> L'idea è di Euclide, e ha più di duemila anni.</p>
+<ol>
+  <li>Supponiamo che siano finiti. Allora si possono elencare tutti: \(p_1, p_2, \ldots, p_n\).</li>
+  <li>Moltiplichiamoli e aggiungiamo 1: \(N = p_1 \cdot p_2 \cdot \ldots \cdot p_n + 1\).</li>
+  <li>Dividendo \(N\) per uno qualunque dei primi dell'elenco il resto è 1. Quindi nessuno di loro divide \(N\).</li>
+  <li>Ma \(N\) è maggiore di 1, e ogni intero maggiore di 1 è prodotto di primi (Capitolo 0, paragrafo 1.6). Quindi c'è un primo che lo divide.</li>
+  <li>Quel primo non è nell'elenco, che però doveva contenerli tutti. Contraddizione.</li>
+</ol>
+<p>Non è detto che \(N\) sia primo. Con i primi fino a 13 si ottiene \(2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30\,031 = 59 \cdot 509\). I primi nuovi sono i suoi fattori, 59 e 509.</p>
+
+<h3><span class="n">5.4</span>Per casi: una partizione e un ragionamento per ogni pezzo</h3>
+<p><strong>Per ogni intero \(n\), il numero \(n^2 + n\) è pari.</strong></p>
+<p>Per la distributiva \(n^2 + n = n(n + 1)\). Gli interi si dividono in pari e dispari, e non c'è altro.</p>
+<ul>
+  <li>Se \(n\) è pari, il primo fattore è pari, e il prodotto pure.</li>
+  <li>Se \(n\) è dispari, \(n + 1\) è pari, e il prodotto pure.</li>
+</ul>
+<p>I due casi coprono tutti gli interi, quindi la frase vale per ogni \(n\). Se un caso manca, la dimostrazione non c'è.</p>
+
+<h3><span class="n">5.5</span>Tre cose che non sono dimostrazioni</h3>
+<ul>
+  <li><strong>Molti esempi.</strong> È il caso di \(n^2 + n + 41\).</li>
+  <li><strong>Una figura da sola.</strong> Suggerisce l'idea, ma mostra un caso. Vale quando il ragionamento che contiene si può ripetere per tutti gli altri, e quel ragionamento va detto.</li>
+  <li><strong>Partire dalla tesi e arrivare a una cosa vera.</strong> Da \(-1 = 1\), elevando al quadrato, si ottiene \(1 = 1\). Il punto di arrivo è vero, quello di partenza no. Una catena di \(\Rightarrow\) si percorre in un verso solo, e quello buono va dalle cose note alla tesi.</li>
+</ul>
+<p>Manca un quinto schema, l'induzione, che serve per frasi del tipo «per ogni \(n\) naturale». È nel Capitolo 20.</p>
+</section>
+
+<section id="errori">
+<h2><span class="n">6</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Confondere «appartiene» e «è contenuto»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\{1\} \in \{1, 2\}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(1 \in \{1, 2\}\) &nbsp; e &nbsp; \(\{1\} \subseteq \{1, 2\}\)</p>
+    <p class="why">Come accorgersene: gli elementi di \(\{1, 2\}\) sono scritti tra le graffe, e sono 1 e 2. La scritta \(\{1\}\) nell'elenco non c'è.</p>
+  </div>
+  <div class="err">
+    <h3>Scambiare l'insieme vuoto con zero</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\varnothing = \{0\}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\{0\}\) ha un elemento, il numero 0. \(\varnothing\) non ne ha nessuno.</p>
+    <p class="why">Conta nelle equazioni: «la soluzione è 0» e «non ci sono soluzioni» sono due risposte diverse.</p>
+  </div>
+  <div class="err">
+    <h3>Sommare due gruppi che si sovrappongono</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>18 bevono caffè e 14 tè, quindi 32 bevono qualcosa.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Si tolgono i 6 contati due volte: \(18 + 14 - 6 = 26\).</p>
+    <p class="why">Come accorgersene: chiedersi sempre se un elemento può stare in entrambi i gruppi. Si sommano senza correzioni solo i gruppi che non hanno niente in comune.</p>
+  </div>
+  <div class="err">
+    <h3>Negare senza scambiare «e» con «o»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Il contrario di «\(x \geq 2\) e \(x &lt; 5\)» è «\(x &lt; 2\) e \(x \geq 5\)».</p>
+    <p class="verdict yes">Corretto</p>
+    <p>«\(x &lt; 2\) <strong>o</strong> \(x \geq 5\)».</p>
+    <p class="why">Come accorgersene: nessun numero è insieme minore di 2 e almeno 5. Una frase e la sua negazione devono spartirsi tutti i numeri, senza lasciarne fuori nessuno.</p>
+  </div>
+  <div class="err">
+    <h3>Usare l'inversa come se fosse gratis</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«Se piove la strada è bagnata. La strada è bagnata, quindi ha piovuto.»</p>
+    <p class="verdict yes">Corretto</p>
+    <p>«La strada non è bagnata, quindi non ha piovuto.» È la contronominale.</p>
+    <p class="why">Come accorgersene: cercare un altro modo di ottenere la tesi. Potrebbe essere passato chi lava le strade.</p>
+  </div>
+  <div class="err">
+    <h3>Negare «tutti» con «nessuno»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Il contrario di «tutti i cigni sono bianchi» è «nessun cigno è bianco».</p>
+    <p class="verdict yes">Corretto</p>
+    <p>«C'è almeno un cigno che non è bianco.»</p>
+    <p class="why">Come accorgersene: con cigni bianchi e cigni neri sarebbero false entrambe le frasi. Una frase e la sua negazione non possono essere false insieme.</p>
+  </div>
+  <div class="err">
+    <h3>Concludere da molti esempi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«L'ho provato con dieci numeri e funziona sempre, quindi è vero.»</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Gli esempi servono a farsi un'idea o a trovare un controesempio. Per un «per ogni» serve un ragionamento.</p>
+    <p class="why">\(n^2 + n + 41\) dà un numero primo per 40 valori di fila, e al quarantunesimo smette.</p>
+  </div>
+  <div class="err">
+    <h3>Leggere «solo se» come «se»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«Passo solo se studio» vuol dire: se studio, passo.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Vuol dire: se passo, ho studiato. Studiare è necessario, non è detto che basti.</p>
+    <p class="why">Come accorgersene: chiedersi che cosa smentirebbe la frase. Qui è chi passa senza aver studiato, non chi studia e non passa.</p>
+  </div>
+  <div class="err">
+    <h3>Dimostrare partendo dalla tesi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«Voglio dimostrare \(A\). Da \(A\) ricavo \(1 = 1\), che è vero. Quindi \(A\) è vera.»</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Si parte da cose note e si arriva ad \(A\). Oppure si controlla che ogni passaggio sia un \(\Leftrightarrow\).</p>
+    <p class="why">Come accorgersene: lo stesso metodo «dimostrerebbe» che \(-1 = 1\), elevando al quadrato.</p>
+  </div>
+</div>
+</section>

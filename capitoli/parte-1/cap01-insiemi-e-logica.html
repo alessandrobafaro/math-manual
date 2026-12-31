@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capitolo 1 Insiemi e logica</title>
+<meta name="claude:search" content="Capitolo 1 di un manuale di matematica in italiano: insiemi, intervalli, operazioni tra insiemi, connettivi logici, implicazione, quantificatori, prime dimostrazioni. Pagina di studio con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stile comune a tutte le pagine del manuale.
+   Layout: una sola colonna di lettura; ogni figura sta subito dopo la frase che la annuncia.
+   Colori dei pezzi nelle figure: f1 blu, f2 giallo, f3 rosso, f4 verde. Lo stesso oggetto
+   tiene lo stesso colore in tutto il capitolo. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f6f8fc;
+  --paper: #ffffff;
+  --ink: #1b2536;
+  --muted: #566275;
+  --rule: #d3dbe8;
+  --grid: #e1e8f3;
+  --accent: #2446c9;
+  --f1-fill: #cfdcff; --f1-line: #2446c9;
+  --f2-fill: #ffe2a3; --f2-line: #9a6100;
+  --f3-fill: #ffc9c4; --f3-line: #bf3327;
+  --f4-fill: #c5ecd6; --f4-line: #1a7449;
+  --ok: #1a7449;
+  --bad: #bf3327;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+    --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+    --f1-fill: #24356e; --f1-line: #93abff;
+    --f2-fill: #574112; --f2-line: #f0bd55;
+    --f3-fill: #5c2522; --f3-line: #ff9288;
+    --f4-fill: #1b5a3c; --f4-line: #63d39d;
+    --ok: #63d39d; --bad: #ff9288;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+  --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+  --f1-fill: #24356e; --f1-line: #93abff;
+  --f2-fill: #574112; --f2-line: #f0bd55;
+  --f3-fill: #5c2522; --f3-line: #ff9288;
+  --f4-fill: #1b5a3c; --f4-line: #63d39d;
+  --ok: #63d39d; --bad: #ff9288;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.page > *, section > * { margin: 0; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.55rem; font-weight: 700; margin-top: 2.2rem !important;
+  padding-top: 1.4rem; border-top: 1px solid var(--rule);
+}
+h2 .n, h3 .n { color: var(--accent); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1rem !important; }
+h4 { font-size: 1rem; font-weight: 700; }
+.lead { font-size: 1.15rem; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+li > ul, li > ol { margin-top: 0.35rem; }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.3em 0 !important; padding: 0.15em 0; font-size: 1.1em; }
+
+/* Riquadri */
+.note, .rule-box {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.note > *, .rule-box > * { margin: 0; min-width: 0; }
+.rule-box { border-color: var(--accent); }
+.tag {
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.idea { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.08rem; }
+.why { font-size: 0.95rem; color: var(--muted); }
+
+/* Indice del capitolo */
+.toc { font-family: var(--font-ui); columns: 2 14rem; column-gap: 2rem; display: block; padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+/* Figure */
+figure { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin: 0.3rem 0 !important; }
+figure > svg { width: 100%; max-width: 28rem; height: auto; display: block; }
+figure.wide > svg { max-width: 36rem; }
+figure.narrow > svg { max-width: 20rem; }
+figcaption { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); text-align: center; max-width: 34rem; line-height: 1.4; }
+svg text { font-family: var(--font-ui); font-size: 13px; fill: var(--ink); }
+svg text.v { font-family: var(--font-body); font-style: italic; font-size: 15px; }
+svg text.big { font-size: 16px; font-weight: 700; }
+svg text.small { font-size: 11px; fill: var(--muted); }
+svg text.tiny { font-size: 10px; fill: var(--muted); }
+svg text.t1 { fill: var(--f1-line); font-weight: 700; }
+svg text.t2 { fill: var(--f2-line); font-weight: 700; }
+svg text.t3 { fill: var(--f3-line); font-weight: 700; }
+svg text.t4 { fill: var(--f4-line); font-weight: 700; }
+.f0 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1 { fill: var(--f1-fill); stroke: var(--f1-line); stroke-width: 1.4; }
+.f2 { fill: var(--f2-fill); stroke: var(--f2-line); stroke-width: 1.4; }
+.f3 { fill: var(--f3-fill); stroke: var(--f3-line); stroke-width: 1.4; }
+.f4 { fill: var(--f4-fill); stroke: var(--f4-line); stroke-width: 1.4; }
+.hole { fill: none; stroke: var(--f3-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cells { stroke: var(--ink); stroke-width: 0.6; opacity: 0.3; fill: none; }
+.tick { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fracbar { stroke: var(--ink); stroke-width: 1; fill: none; }
+.axis { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.gridline { stroke: var(--grid); stroke-width: 1; fill: none; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.curve { stroke: var(--f1-line); stroke-width: 2.2; fill: none; }
+.arc { stroke: var(--f2-line); stroke-width: 1.6; fill: none; }
+.arc1 { stroke: var(--f1-line); stroke-width: 1.6; fill: none; }
+.arc3 { stroke: var(--f3-line); stroke-width: 1.6; fill: none; }
+.arrowhead { fill: var(--f2-line); }
+.arrowhead1 { fill: var(--f1-line); }
+.arrowhead3 { fill: var(--f3-line); }
+.band { stroke: var(--f2-line); stroke-width: 4; fill: none; }
+.pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.pt1 { fill: var(--f1-line); stroke: var(--paper); stroke-width: 1.5; }
+.pt3 { fill: var(--f3-line); stroke: var(--paper); stroke-width: 1.5; }
+
+/* Passi con numeri e lettere affiancati */
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 0.9rem; }
+.steps > li {
+  counter-increment: s; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+}
+.steps > li > * { margin: 0; }
+.steps .what::before { content: "Passo " counter(s) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+.pair > div { min-width: 0; overflow-x: auto; }
+.pair .k { display: block; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+
+/* Tabelle */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0 auto; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+th { background: var(--paper); font-weight: 700; }
+td.hl1 { background: var(--f1-fill); }
+td.hl2 { background: var(--f2-fill); }
+td.hl3 { background: var(--f3-fill); }
+
+/* Errori tipici */
+.errors { display: flex; flex-direction: column; gap: 0.9rem; }
+.err { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.err > * { margin: 0; min-width: 0; }
+.err h3 { margin-top: 0 !important; font-size: 1.05rem; }
+.verdict { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.verdict.no { color: var(--bad); }
+.verdict.yes { color: var(--ok); }
+.err .row { overflow-x: auto; }
+
+/* Esercizi */
+.ex { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex > * { margin: 0; min-width: 0; }
+.ex .q::before { content: attr(data-n) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 1rem; }
+summary { font-family: var(--font-ui); font-weight: 500; cursor: pointer; color: var(--accent); }
+details > div { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.6rem; }
+details > div > * { margin: 0; min-width: 0; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scheda di sintesi */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.sheet > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.sheet > div > * { margin: 0; min-width: 0; }
+.sheet .from { font-size: 0.9rem; color: var(--muted); }
+.sheet .formula { overflow-x: auto; }
+
+/* Verifica */
+.exam { counter-reset: e; list-style: none; padding: 0; gap: 0.9rem; }
+.exam > li { counter-increment: e; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.exam > li > * { margin: 0; min-width: 0; }
+.exam > li::before { content: "Esercizio " counter(e); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+footer { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); }
+
+/* Classi usate dal Capitolo 1: diagrammi di Venn, alberi, intervalli */
+.res { fill: var(--f4-fill); stroke: none; }
+.ca, .cb, .cc { fill: none; stroke-width: 1.8; }
+.ca { stroke: var(--f1-line); }
+.cb { stroke: var(--f2-line); }
+.cc { stroke: var(--f4-line); }
+.ramo_si { stroke: var(--f1-line); stroke-width: 1.6; }
+.ramo_no { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.band4 { stroke: var(--f4-line); stroke-width: 4; }
+.band3 { stroke: var(--f3-line); stroke-width: 4; }
+.pieno4 { fill: var(--f4-line); stroke: var(--f4-line); stroke-width: 2; }
+.vuoto4 { fill: var(--bg); stroke: var(--f4-line); stroke-width: 2; }
+.pieno3 { fill: var(--f3-line); stroke: var(--f3-line); stroke-width: 2; }
+.vuoto3 { fill: var(--bg); stroke: var(--f3-line); stroke-width: 2; }
+.grigio { fill: var(--muted); }
+.pt2, .p2 { fill: var(--f2-line); }
+.p1 { fill: var(--f1-line); }
+svg text.ins { fill: var(--ink); }
+td.no { background: var(--f3-fill); font-weight: 700; }
+td.si { background: var(--f4-fill); font-weight: 700; }
+td.l { text-align: left; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        /* Tiene la punteggiatura attaccata alla formula. */
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+          var n = m.nextSibling;
+          var hit = n && n.nodeType === 3 && n.data.match(/^[.,;:?!)»”’]+/);
+          var q = m.previousSibling;
+          var apre = q && q.nodeType === 3 && /[«“(]$/.test(q.data);
+          if (!hit && !apre) return;
+          var s = document.createElement('span');
+          s.style.whiteSpace = 'nowrap';
+          m.parentNode.insertBefore(s, m);
+          if (apre) { s.appendChild(document.createTextNode(q.data.slice(-1))); q.data = q.data.slice(0, -1); }
+          s.appendChild(m);
+          if (hit) { s.appendChild(document.createTextNode(hit[0])); n.data = n.data.slice(hit[0].length); }
+        });
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<main class="page">
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 1</p>
+<h1>Insiemi e logica elementare</h1>
+
+<p class="lead">A scuola insiemi e connettivi si presentano di solito come due liste di simboli. Sono lo stesso argomento visto da due lati: «e» è un'intersezione, «o» è un'unione, «se… allora» è un cerchio dentro un altro.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Dal prossimo capitolo in poi quasi ogni frase del manuale avrà una di queste forme: «se… allora…», «per ogni…», «esiste…». Se si fraintende la forma, il contenuto non si salva.</p>
+<p>Un esempio. Risolvendo \(x^2 = 5x\) viene spontaneo dividere i due lati per \(x\) e concludere \(x = 5\). Una soluzione è sparita: anche \(x = 0\) funziona. Non è un errore di calcolo, è un errore di logica: si è scambiato un «se» per un «se e solo se». La parte 3 spiega il meccanismo.</p>
+<p>Dove si usa dopo: le equivalenze reggono tutte le equazioni (Capitoli 4, 6, 11, 12); gli insiemi di numeri danno le soluzioni delle disequazioni; le coppie ordinate sono i punti del piano cartesiano (Capitolo 8); il conteggio torna in probabilità (Capitolo 15); «per ogni… esiste…» è la definizione di limite (Capitolo 16). La Parte II riprende la logica in modo più formale, per dimostrare.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Il <a href="cap00-aritmetica-di-base.html">Capitolo 0</a>: servono i numeri primi, i multipli e i divisori, la linea dei numeri. Poi cinque domande per capire quanto ti serve questo capitolo. Conta il perché.</p>
+<ol>
+  <li>Perché l'insieme vuoto è contenuto in ogni insieme?</li>
+  <li>Perché un insieme di 3 elementi ha proprio 8 sottoinsiemi?</li>
+  <li>Qual è il contrario di «\(x\) è almeno 2 e meno di 5»?</li>
+  <li>Perché in matematica «se 3 è multiplo di 4, allora 3 è pari» è considerata vera?</li>
+  <li>Qual è il contrario di «tutti gli studenti hanno superato l'esame»? Non è «nessuno l'ha superato».</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.3, 1.4, 3.3, 3.4 e 4.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#insiemi">Insiemi</a></li>
+  <li><a href="#operazioni">Operazioni tra insiemi</a></li>
+  <li><a href="#connettivi">Proposizioni e connettivi</a></li>
+  <li><a href="#quantificatori">«Per ogni» ed «esiste»</a></li>
+  <li><a href="#dimostrare">Prime dimostrazioni</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="insiemi">
+<h2><span class="n">1</span>Insiemi</h2>
+
+<h3><span class="n">1.1</span>Un insieme è deciso solo dai suoi elementi</h3>
+<p>Un insieme è una collezione di oggetti, detti <strong>elementi</strong>, per cui è sempre chiaro se un oggetto c'è o non c'è. «I numeri pari» è un insieme. «I numeri grandi» no, finché non si dice quanto grandi.</p>
+<p>Si scrive \(3 \in A\) per dire che 3 è un elemento di \(A\), e \(3 \notin A\) per dire che non lo è.</p>
+<p>Un insieme sa rispondere a una sola domanda: «questo elemento c'è?». Non ricorda in che ordine gli elementi sono stati elencati, né quante volte. Per questo</p>
+\[ \{1, 2, 3\} = \{3, 1, 2, 2\} \]
+<p>Le due scritture danno la stessa risposta per qualunque oggetto. Quando l'ordine conta serve un altro strumento, la coppia ordinata (paragrafo 2.4).</p>
+<p>Ci sono due modi di descrivere un insieme:</p>
+<ul>
+  <li><strong>per elenco:</strong> \(\{-3, -2, -1, 0, 1, 2, 3\}\);</li>
+  <li><strong>per proprietà:</strong> \(\{x \in \mathbb{Z} \mid x^2 &lt; 10\}\), che si legge «gli \(x\) interi tali che \(x^2\) è minore di 10».</li>
+</ul>
+<p>Qui sono lo stesso insieme: \(3^2 = 9\) va bene, \(4^2 = 16\) no, e i negativi hanno gli stessi quadrati. La seconda scrittura contiene un filtro: si prende un insieme di partenza, \(\mathbb{Z}\), e si tengono gli elementi che superano il test. Quasi tutti gli insiemi del manuale nasceranno così, con un'equazione o una disequazione come test.</p>
+
+<h3><span class="n">1.2</span>Gli insiemi di numeri</h3>
+<figure>
+<svg viewBox="0 0 360 200" role="img" aria-label="Quattro insiemi uno dentro l'altro: i naturali N dentro gli interi Z, dentro i razionali Q, dentro i reali R. Meno 3 sta in Z ma non in N, un mezzo in Q ma non in Z, radice di 2 e pi greco in R ma non in Q."><rect class="f0" x="6.0" y="6.0" width="348.0" height="188.0" rx="14"/><rect class="f2" x="20.0" y="40.0" width="250.0" height="140.0" rx="12"/><rect class="f1" x="34.0" y="72.0" width="170.0" height="96.0" rx="10"/><rect class="f4" x="48.0" y="104.0" width="96.0" height="52.0" rx="8"/><text class="big" x="340.0" y="28.0" text-anchor="end">R</text><text class="big" x="258.0" y="62.0" text-anchor="end">Q</text><text class="big" x="194.0" y="94.0" text-anchor="end">Z</text><text class="big" x="136.0" y="124.0" text-anchor="end">N</text><text class="" x="84.0" y="144.0" text-anchor="middle">0, 1, 7</text><text class="" x="174.0" y="136.0" text-anchor="middle">−3</text><text class="" x="174.0" y="156.0" text-anchor="middle">−12</text><text class="" x="237.0" y="104.0" text-anchor="middle">1/2</text><text class="" x="237.0" y="132.0" text-anchor="middle">−0,75</text><text class="" x="312.0" y="92.0" text-anchor="middle">√2</text><text class="" x="312.0" y="124.0" text-anchor="middle">π</text></svg>
+<figcaption>Ogni insieme contiene il precedente e aggiunge qualcosa: gli interi i negativi, i razionali le frazioni, i reali i decimali che non finiscono e non si ripetono.</figcaption>
+</figure>
+<p>Ogni allargamento nasce da un'operazione che prima non si poteva sempre fare. In \(\mathbb{N}\) non si può calcolare \(3 - 5\); in \(\mathbb{Z}\) sì. In \(\mathbb{Z}\) non si può calcolare \(1 : 2\); in \(\mathbb{Q}\) sì. In \(\mathbb{Q}\) non c'è nessun numero il cui quadrato è 2; in \(\mathbb{R}\) sì. Il Capitolo 5 dimostra che tra le frazioni non c'è.</p>
+<p>In questo manuale \(0 \in \mathbb{N}\). È una convenzione: alcuni testi fanno partire i naturali da 1.</p>
+
+<h3><span class="n">1.3</span>Sottoinsiemi, e perché il vuoto sta dappertutto</h3>
+<p>\(A\) è un <strong>sottoinsieme</strong> di \(B\), e si scrive \(A \subseteq B\), quando ogni elemento di \(A\) è anche elemento di \(B\). Nella figura, un'area tutta dentro l'altra: \(\mathbb{N} \subseteq \mathbb{Z}\).</p>
+<p>I simboli \(\in\) e \(\subseteq\) non sono intercambiabili. \(\in\) collega un elemento a un insieme, \(\subseteq\) collega due insiemi:</p>
+\[ 2 \in \{1, 2, 3\} \qquad\qquad \{2\} \subseteq \{1, 2, 3\} \]
+<p>Un insieme è come una scatola: 2 è un oggetto nella scatola, \(\{2\}\) è una scatola più piccola con una parte del contenuto.</p>
+<p>L'<strong>insieme vuoto</strong> \(\varnothing\) non ha elementi. È sottoinsieme di qualunque insieme \(B\). Per vederlo conviene chiedersi che cosa servirebbe per dire il contrario: un elemento di \(\varnothing\) che non sta in \(B\). Ma in \(\varnothing\) non c'è nessun elemento, quindi nessuno può fare da colpevole. L'affermazione \(\varnothing \subseteq B\) non può essere smentita, e in matematica un'affermazione o è falsa o è vera.</p>
+<p>Lo stesso ragionamento tornerà due volte: con le implicazioni (3.4) e con «per ogni» (4.4).</p>
+
+<h3><span class="n">1.4</span>Quanti sottoinsiemi ci sono</h3>
+<p>Per costruire un sottoinsieme di \(\{a, b, c\}\) si passano in rassegna gli elementi e per ciascuno si decide: dentro o fuori. Sono tre decisioni con due esiti.</p>
+<figure>
+<svg viewBox="0 0 360 210" role="img" aria-label="Albero di tre scelte sì o no: a c'è? b c'è? c c'è? Le scelte producono otto rami, cioè gli otto sottoinsiemi di {a, b, c}, dall'insieme intero fino all'insieme vuoto."><text class="t1" x="8.0" y="62.0" text-anchor="start">a?</text><text class="t1" x="8.0" y="112.0" text-anchor="start">b?</text><text class="t1" x="8.0" y="162.0" text-anchor="start">c?</text><line class="ramo_si" x1="192.0" y1="24.0" x2="112.0" y2="82.0"/><text class="small" x="143.0" y="50.0" text-anchor="middle">sì</text><line class="ramo_no" x1="192.0" y1="24.0" x2="272.0" y2="82.0"/><text class="small" x="241.0" y="50.0" text-anchor="middle">no</text><line class="ramo_si" x1="112.0" y1="82.0" x2="72.0" y2="132.0"/><text class="small" x="83.0" y="104.0" text-anchor="middle">sì</text><line class="ramo_no" x1="112.0" y1="82.0" x2="152.0" y2="132.0"/><text class="small" x="141.0" y="104.0" text-anchor="middle">no</text><line class="ramo_si" x1="272.0" y1="82.0" x2="232.0" y2="132.0"/><text class="small" x="243.0" y="104.0" text-anchor="middle">sì</text><line class="ramo_no" x1="272.0" y1="82.0" x2="312.0" y2="132.0"/><text class="small" x="301.0" y="104.0" text-anchor="middle">no</text><line class="ramo_si" x1="72.0" y1="132.0" x2="52.0" y2="182.0"/><line class="ramo_no" x1="72.0" y1="132.0" x2="92.0" y2="182.0"/><line class="ramo_si" x1="152.0" y1="132.0" x2="132.0" y2="182.0"/><line class="ramo_no" x1="152.0" y1="132.0" x2="172.0" y2="182.0"/><line class="ramo_si" x1="232.0" y1="132.0" x2="212.0" y2="182.0"/><line class="ramo_no" x1="232.0" y1="132.0" x2="252.0" y2="182.0"/><line class="ramo_si" x1="312.0" y1="132.0" x2="292.0" y2="182.0"/><line class="ramo_no" x1="312.0" y1="132.0" x2="332.0" y2="182.0"/><circle class="pt" cx="192.0" cy="24.0" r="3.5"/><circle class="pt" cx="112.0" cy="82.0" r="3.5"/><circle class="pt" cx="272.0" cy="82.0" r="3.5"/><circle class="pt" cx="72.0" cy="132.0" r="3.5"/><circle class="pt" cx="152.0" cy="132.0" r="3.5"/><circle class="pt" cx="232.0" cy="132.0" r="3.5"/><circle class="pt" cx="312.0" cy="132.0" r="3.5"/><circle class="pt" cx="52.0" cy="182.0" r="3.5"/><circle class="pt" cx="92.0" cy="182.0" r="3.5"/><circle class="pt" cx="132.0" cy="182.0" r="3.5"/><circle class="pt" cx="172.0" cy="182.0" r="3.5"/><circle class="pt" cx="212.0" cy="182.0" r="3.5"/><circle class="pt" cx="252.0" cy="182.0" r="3.5"/><circle class="pt" cx="292.0" cy="182.0" r="3.5"/><circle class="pt" cx="332.0" cy="182.0" r="3.5"/><text class="small ins" x="52.0" y="202.0" text-anchor="middle">{a,b,c}</text><text class="small ins" x="92.0" y="202.0" text-anchor="middle">{a,b}</text><text class="small ins" x="132.0" y="202.0" text-anchor="middle">{a,c}</text><text class="small ins" x="172.0" y="202.0" text-anchor="middle">{a}</text><text class="small ins" x="212.0" y="202.0" text-anchor="middle">{b,c}</text><text class="small ins" x="252.0" y="202.0" text-anchor="middle">{b}</text><text class="small ins" x="292.0" y="202.0" text-anchor="middle">{c}</text><text class="small ins" x="332.0" y="202.0" text-anchor="middle">∅</text></svg>
+<figcaption>Ogni decisione raddoppia i rami: 2, poi 4, poi 8. Il primo sottoinsieme è l'insieme intero (sempre sì), l'ultimo è il vuoto (sempre no).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Un insieme con \(n\) elementi ha \(2^n\) sottoinsiemi, contando anche il vuoto e l'insieme stesso.</p>
+</div>
+<p>Controllo sul caso estremo: con \(n = 0\) la regola dà \(2^0 = 1\). Infatti \(\varnothing\) ha un solo sottoinsieme, se stesso. È un'altra conferma che la scelta \(2^0 = 1\) del Capitolo 0 è quella giusta.</p>
+
+<h3><span class="n">1.5</span>Intervalli</h3>
+<p>I sottoinsiemi di \(\mathbb{R}\) che si incontrano più spesso sono tratti di retta, e hanno una scrittura propria. La parentesi quadra dice che l'estremo è compreso, la tonda che è escluso.</p>
+<div class="scroll">
+<table>
+  <tr><th>Scrittura</th><th>Significato</th></tr>
+  <tr><td>\([2, 5]\)</td><td>\(2 \leq x \leq 5\)</td></tr>
+  <tr><td>\([2, 5)\)</td><td>\(2 \leq x &lt; 5\)</td></tr>
+  <tr><td>\((2, 5)\)</td><td>\(2 &lt; x &lt; 5\)</td></tr>
+  <tr><td>\([2, +\infty)\)</td><td>\(x \geq 2\)</td></tr>
+  <tr><td>\((-\infty, 5)\)</td><td>\(x &lt; 5\)</td></tr>
+</table>
+</div>
+<p>Il simbolo \(\infty\) non è un numero: dice solo che da quella parte il tratto non finisce. Per questo ha sempre la parentesi tonda. In molti libri italiani l'estremo escluso si scrive con la quadra girata: \([2, 5[\). È lo stesso insieme.</p>
+<p>\((2, 5)\) può indicare un intervallo o, più avanti, una coppia di numeri. Lo decide il contesto.</p>
+<p>Attenzione a non pensare agli interi: in \((2, 5)\) ci sono 3 e 4, ma anche \(2{,}001\) e \(\pi\). L'intervallo non ha un primo elemento, perché tra 2 e qualunque numero più grande ce n'è sempre un altro.</p>
+
+<h3><span class="n">1.6</span>Insiemi che contengono insiemi</h3>
+<p>Gli elementi di un insieme possono essere a loro volta insiemi. L'esempio più usato è l'<strong>insieme delle parti</strong> \(\mathcal{P}(A)\), che ha come elementi tutti i sottoinsiemi di \(A\):</p>
+\[ \mathcal{P}(\{1, 2\}) = \big\{ \varnothing,\ \{1\},\ \{2\},\ \{1, 2\} \big\} \]
+<p>Per il paragrafo 1.4, se \(A\) ha \(n\) elementi \(\mathcal{P}(A)\) ne ha \(2^n\).</p>
+<p>Qui la distinzione tra \(\in\) e \(\subseteq\) serve davvero: \(\{1\} \subseteq \{1, 2\}\) e \(\{1\} \in \mathcal{P}(\{1, 2\})\) dicono la stessa cosa in due modi. E \(\{\varnothing\}\) non è vuoto: è una scatola che contiene una scatola vuota, quindi ha un elemento.</p>
+<p>Quando \(A \subseteq B\) ma \(A \neq B\) si dice che \(A\) è un sottoinsieme <strong>proprio</strong>, e si scrive \(A \subset B\). Non tutti i libri fanno questa distinzione: alcuni usano \(\subset\) anche quando i due insiemi possono coincidere.</p>
+</section>
+
+<section id="operazioni">
+<h2><span class="n">2</span>Operazioni tra insiemi</h2>
+
+<h3><span class="n">2.1</span>Quattro modi di combinare due insiemi</h3>
+<p>Fissiamo un insieme «ambiente» \(U\), che contiene tutto ciò di cui si sta parlando: il rettangolo delle figure.</p>
+<figure>
+<svg viewBox="0 0 360 284" role="img" aria-label="Quattro diagrammi con due cerchi A e B. In verde: l'unione, cioè tutti e due i cerchi; l'intersezione, la parte comune; la differenza A meno B; il complementare di A, cioè tutto ciò che sta fuori da A."><rect class="f0" x="6.0" y="6.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 1 0 90.00 90.73A40 40 0 0 1 90.00 25.27Z"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 0 1 90.00 90.73A40 40 0 0 1 90.00 25.27Z"/><path class="res" fill-rule="evenodd" d="M90.00 25.27A40 40 0 1 1 90.00 90.73A40 40 0 0 0 90.00 25.27Z"/><circle class="ca" cx="67.0" cy="58.0" r="40.0"/><circle class="cb" cx="113.0" cy="58.0" r="40.0"/><text class="t1" x="45.0" y="63.0" text-anchor="middle">A</text><text class="t2" x="135.0" y="63.0" text-anchor="middle">B</text><text class="" x="90.0" y="128.0" text-anchor="middle">A ∪ B (unione)</text><rect class="f0" x="186.0" y="6.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M270.00 25.27A40 40 0 0 1 270.00 90.73A40 40 0 0 1 270.00 25.27Z"/><circle class="ca" cx="247.0" cy="58.0" r="40.0"/><circle class="cb" cx="293.0" cy="58.0" r="40.0"/><text class="t1" x="225.0" y="63.0" text-anchor="middle">A</text><text class="t2" x="315.0" y="63.0" text-anchor="middle">B</text><text class="" x="270.0" y="128.0" text-anchor="middle">A ∩ B (intersezione)</text><rect class="f0" x="6.0" y="148.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M90.00 167.27A40 40 0 1 0 90.00 232.73A40 40 0 0 1 90.00 167.27Z"/><circle class="ca" cx="67.0" cy="200.0" r="40.0"/><circle class="cb" cx="113.0" cy="200.0" r="40.0"/><text class="t1" x="45.0" y="205.0" text-anchor="middle">A</text><text class="t2" x="135.0" y="205.0" text-anchor="middle">B</text><text class="" x="90.0" y="270.0" text-anchor="middle">A ∖ B (differenza)</text><rect class="f0" x="186.0" y="148.0" width="168.0" height="104.0" rx="0"/><path class="res" fill-rule="evenodd" d="M270.00 167.27A40 40 0 1 1 270.00 232.73A40 40 0 0 0 270.00 167.27Z"/><path class="res" fill-rule="evenodd" d="M186 148h168v104h-168ZM270.00 167.27A40 40 0 1 0 270.00 232.73A40 40 0 1 0 270.00 167.27Z"/><circle class="ca" cx="247.0" cy="200.0" r="40.0"/><circle class="cb" cx="293.0" cy="200.0" r="40.0"/><text class="t1" x="225.0" y="205.0" text-anchor="middle">A</text><text class="t2" x="315.0" y="205.0" text-anchor="middle">B</text><text class="" x="270.0" y="270.0" text-anchor="middle">complementare di A</text></svg>
+<figcaption>In verde il risultato di ogni operazione. \(A\) è il cerchio blu, \(B\) quello giallo.</figcaption>
+</figure>
+<ul>
+  <li><strong>Unione</strong> \(A \cup B\): gli elementi che stanno in \(A\) <em>o</em> in \(B\), compresi quelli che stanno in entrambi.</li>
+  <li><strong>Intersezione</strong> \(A \cap B\): gli elementi che stanno in \(A\) <em>e</em> in \(B\).</li>
+  <li><strong>Differenza</strong> \(A \setminus B\): gli elementi di \(A\) che <em>non</em> stanno in \(B\).</li>
+  <li><strong>Complementare</strong> \(\overline{A}\): gli elementi di \(U\) che <em>non</em> stanno in \(A\). Dipende da \(U\): il complementare dei pari è formato dai dispari se \(U = \mathbb{Z}\), ma contiene anche \(\frac{1}{2}\) se \(U = \mathbb{Q}\).</li>
+</ul>
+<p>La sbarra è la stessa usata per i decimali periodici, ma il significato non c'entra: qui sta sopra un insieme, là sopra delle cifre.</p>
+
+<h3><span class="n">2.2</span>Contare un'unione</h3>
+<p>In un gruppo di 30 persone 18 bevono caffè, 14 bevono tè, 6 bevono entrambi. Quante bevono almeno una delle due cose?</p>
+<p>\(18 + 14 = 32\) è più del totale: qualcuno è stato contato due volte. Sono i 6 che stanno in entrambi i gruppi.</p>
+<figure>
+<svg viewBox="0 0 360 184" role="img" aria-label="Diagramma con due cerchi. Solo caffè 12, entrambi 6, solo tè 8, fuori dai cerchi 4. Totale 30."><rect class="f0" x="20.0" y="26.0" width="320.0" height="150.0" rx="0"/><circle class="ca" cx="143.0" cy="101.0" r="62.0"/><circle class="cb" cx="217.0" cy="101.0" r="62.0"/><path class="res" d="M180.00 51.25A62 62 0 0 1 180.00 150.75A62 62 0 0 1 180.00 51.25Z"/><circle class="ca" cx="143.0" cy="101.0" r="62.0"/><circle class="cb" cx="217.0" cy="101.0" r="62.0"/><text class="t1" x="143.0" y="18.0" text-anchor="middle">caffè: 18</text><text class="t2" x="217.0" y="18.0" text-anchor="middle">tè: 14</text><text class="big" x="117.0" y="107.0" text-anchor="middle">12</text><text class="big" x="180.0" y="107.0" text-anchor="middle">6</text><text class="big" x="243.0" y="107.0" text-anchor="middle">8</text><text class="big" x="320.0" y="166.0" text-anchor="middle">4</text></svg>
+<figcaption>Si parte dal centro: 6 in comune. Poi \(18 - 6 = 12\) solo caffè e \(14 - 6 = 8\) solo tè. Fuori restano 4 persone.</figcaption>
+</figure>
+\[ 18 + 14 - 6 = 26 \]
+<p><strong>Controllo:</strong> \(12 + 6 + 8 = 26\), e \(26 + 4 = 30\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ |A \cup B| = |A| + |B| - |A \cap B| \]
+  <p>Le sbarrette indicano il numero di elementi. Si toglie l'intersezione perché sommando \(|A|\) e \(|B|\) la si conta due volte.</p>
+</div>
+
+<h3><span class="n">2.3</span>Come si dimostra che due insiemi sono uguali</h3>
+<p>I numeri multipli sia di 2 sia di 3 sono esattamente i multipli di 6? Un disegno non basta: gli insiemi sono infiniti. Serve un metodo.</p>
+<p>Due insiemi sono uguali quando hanno gli stessi elementi, cioè quando ciascuno è contenuto nell'altro. Quindi le cose da mostrare sono due.</p>
+<ul>
+  <li><strong>Ogni multiplo di 6 è multiplo di 2 e di 3.</strong> Un multiplo di 6 è \(6k\), con \(k\) intero. E \(6k = 2 \cdot (3k) = 3 \cdot (2k)\).</li>
+  <li><strong>Ogni multiplo di 2 e di 3 è multiplo di 6.</strong> Sia \(n = 3m\), con \(n\) pari. Se \(m\) fosse dispari, \(3m\) sarebbe un prodotto di due dispari, quindi dispari. Allora \(m\) è pari: \(m = 2k\), e \(n = 3 \cdot 2k = 6k\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Doppia inclusione</p>
+  <p>\(A = B\) significa \(A \subseteq B\) e \(B \subseteq A\). Per dimostrare l'uguaglianza si dimostrano le due inclusioni, una alla volta.</p>
+</div>
+<p>La seconda metà non è una formalità. I multipli sia di 4 sia di 6 <em>non</em> sono i multipli di 24: 12 è multiplo di entrambi, ma non di 24. Sono i multipli di 12, cioè del minimo comune multiplo.</p>
+
+<h3><span class="n">2.4</span>Coppie ordinate e prodotto cartesiano</h3>
+<p>\(\{1, 3\}\) e \(\{3, 1\}\) sono lo stesso insieme. Ma «riga 1, posto 3» e «riga 3, posto 1» sono due posti diversi. Quando l'ordine conta si usa la <strong>coppia ordinata</strong>, con le parentesi tonde: \((1, 3) \neq (3, 1)\).</p>
+<p>Il <strong>prodotto cartesiano</strong> \(A \times B\) è l'insieme di tutte le coppie con il primo elemento preso da \(A\) e il secondo da \(B\).</p>
+<figure>
+<svg viewBox="0 0 330 182" role="img" aria-label="Griglia di 4 per 3 punti: ogni punto è una coppia con il primo elemento in A e il secondo in B. I punti (1, 3) e (3, 1) sono diversi."><line class="axis" x1="44.0" y1="156.0" x2="284.0" y2="156.0"/><line class="axis" x1="44.0" y1="156.0" x2="44.0" y2="18.0"/><text class="t1" x="78.0" y="174.0" text-anchor="middle">1</text><text class="t2" x="32.0" y="137.0" text-anchor="middle">1</text><circle class="pt" cx="78.0" cy="132.0" r="4.0"/><text class="t2" x="32.0" y="93.0" text-anchor="middle">2</text><circle class="pt" cx="78.0" cy="88.0" r="4.0"/><text class="t2" x="32.0" y="49.0" text-anchor="middle">3</text><circle class="pt3" cx="78.0" cy="44.0" r="5.5"/><text class="t3" x="89.0" y="37.0" text-anchor="start">(1, 3)</text><text class="t1" x="134.0" y="174.0" text-anchor="middle">2</text><circle class="pt" cx="134.0" cy="132.0" r="4.0"/><circle class="pt" cx="134.0" cy="88.0" r="4.0"/><circle class="pt" cx="134.0" cy="44.0" r="4.0"/><text class="t1" x="190.0" y="174.0" text-anchor="middle">3</text><circle class="pt3" cx="190.0" cy="132.0" r="5.5"/><text class="t3" x="201.0" y="125.0" text-anchor="start">(3, 1)</text><circle class="pt" cx="190.0" cy="88.0" r="4.0"/><circle class="pt" cx="190.0" cy="44.0" r="4.0"/><text class="t1" x="246.0" y="174.0" text-anchor="middle">4</text><circle class="pt" cx="246.0" cy="132.0" r="4.0"/><circle class="pt" cx="246.0" cy="88.0" r="4.0"/><circle class="pt" cx="246.0" cy="44.0" r="4.0"/><text class="big t1" x="300.0" y="174.0" text-anchor="start">A</text><text class="big t2" x="32.0" y="14.0" text-anchor="middle">B</text></svg>
+<figcaption>\(A = \{1, 2, 3, 4\}\) e \(B = \{1, 2, 3\}\). Le coppie formano una griglia di \(4 \cdot 3 = 12\) punti.</figcaption>
+</figure>
+<p>Si chiama «prodotto» perché gli elementi si contano come le caselle di un rettangolo: \(|A \times B| = |A| \cdot |B|\). Se al posto di \(A\) e \(B\) si mette tutta la linea dei numeri, la griglia si riempie e diventa il piano cartesiano: \(\mathbb{R} \times \mathbb{R}\), nel Capitolo 8.</p>
+
+<h3><span class="n">2.5</span>Le regole di calcolo</h3>
+<p>Unione e intersezione si comportano in parte come somma e prodotto. Le proprietà commutativa e associativa valgono per tutte e due. La distributiva vale <em>in entrambi i versi</em>, mentre con i numeri vale in uno solo:</p>
+\[ \begin{aligned} A \cap (B \cup C) &= (A \cap B) \cup (A \cap C) \\ A \cup (B \cap C) &= (A \cup B) \cap (A \cup C) \end{aligned} \]
+<p>Dimostriamo la prima, con la doppia inclusione.</p>
+<ul>
+  <li>Se \(x\) sta a sinistra, sta in \(A\) e in almeno uno tra \(B\) e \(C\). Se sta in \(B\), sta in \(A \cap B\); se sta in \(C\), sta in \(A \cap C\). In ogni caso sta a destra.</li>
+  <li>Se \(x\) sta a destra, sta in \(A \cap B\) oppure in \(A \cap C\). In tutti e due i casi sta in \(A\), e sta in \(B\) o in \(C\). Quindi sta a sinistra.</li>
+</ul>
+<p>Altre differenze rispetto ai numeri:</p>
+<ul>
+  <li>\(A \cup A = A\) e \(A \cap A = A\): ripetere non aggiunge niente.</li>
+  <li>\(A \cup (A \cap B) = A\): si aggiunge ad \(A\) una parte che aveva già.</li>
+  <li>\(A \setminus B\) e \(B \setminus A\) sono in genere diversi, anzi non hanno mai elementi in comune. La differenza si riscrive con le altre operazioni: \(A \setminus B = A \cap \overline{B}\).</li>
+</ul>
+<p>Unendo le due differenze si ottiene la <strong>differenza simmetrica</strong> \(A \mathbin{\triangle} B\): gli elementi che stanno in uno solo dei due insiemi.</p>
+<figure class="narrow">
+<svg viewBox="0 0 240 124" role="img" aria-label="Due cerchi A e B. In verde le due parti che stanno in un cerchio solo; la parte comune è bianca."><rect class="f0" x="26.0" y="8.0" width="188.0" height="108.0" rx="0"/><path class="res" fill-rule="evenodd" d="M120.00 27.53A42 42 0 1 0 120.00 96.47A42 42 0 0 1 120.00 27.53Z"/><path class="res" fill-rule="evenodd" d="M120.00 27.53A42 42 0 1 1 120.00 96.47A42 42 0 0 0 120.00 27.53Z"/><circle class="ca" cx="96.0" cy="62.0" r="42.0"/><circle class="cb" cx="144.0" cy="62.0" r="42.0"/><text class="t1" x="72.9" y="67.0" text-anchor="middle">A</text><text class="t2" x="167.1" y="67.0" text-anchor="middle">B</text></svg>
+<figcaption>\(A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)\). È l'unione senza la parte comune.</figcaption>
+</figure>
+
+<h3><span class="n">2.6</span>Contare con tre insiemi</h3>
+<p>In una scuola di lingue ci sono 60 persone. Studiano inglese in 30, francese in 25, tedesco in 20. Inglese e francese 10, inglese e tedesco 8, francese e tedesco 7. Tutte e tre le lingue 3. Quante non ne studiano nessuna?</p>
+<p>Tre cerchi dividono il piano in 8 zone, quante sono le combinazioni di tre risposte sì o no. Si riempiono <strong>partendo dal centro</strong>, perché i dati «inglese e francese: 10» comprendono anche chi studia pure tedesco.</p>
+<figure>
+<svg viewBox="0 0 360 242" role="img" aria-label="Tre cerchi che si intersecano. Solo inglese 15, solo francese 11, solo tedesco 8, inglese e francese 7, inglese e tedesco 5, francese e tedesco 4, tutte e tre 3, nessuna 7."><rect class="f0" x="20.0" y="26.0" width="320.0" height="210.0" rx="0"/><circle class="ca" cx="142.0" cy="94.0" r="62.0"/><circle class="cb" cx="218.0" cy="94.0" r="62.0"/><circle class="cc" cx="180.0" cy="160.0" r="62.0"/><text class="t1" x="108.0" y="18.0" text-anchor="middle">inglese: 30</text><text class="t2" x="252.0" y="18.0" text-anchor="middle">francese: 25</text><text class="t4" x="250.0" y="200.0" text-anchor="start">tedesco: 20</text><text class="big" x="114.0" y="91.0" text-anchor="middle">15</text><text class="big" x="246.0" y="91.0" text-anchor="middle">11</text><text class="big" x="180.0" y="203.0" text-anchor="middle">8</text><text class="big" x="180.0" y="77.0" text-anchor="middle">7</text><text class="big" x="140.0" y="143.0" text-anchor="middle">5</text><text class="big" x="220.0" y="143.0" text-anchor="middle">4</text><text class="big" x="180.0" y="124.0" text-anchor="middle">3</text><text class="big" x="44.0" y="222.0" text-anchor="middle">7</text></svg>
+<figcaption>Centro: 3. Solo inglese e francese: \(10 - 3 = 7\). Solo inglese: \(30 - 7 - 5 - 3 = 15\). Le altre zone allo stesso modo.</figcaption>
+</figure>
+<p>Dentro i cerchi ci sono \(15 + 11 + 8 + 7 + 5 + 4 + 3 = 53\) persone. Fuori ne restano 7.</p>
+<p>La formula segue lo stesso ragionamento di prima. Sommando i tre gruppi, chi studia due lingue è contato due volte: si tolgono le tre intersezioni a coppie. Ma chi ne studia tre è stato contato 3 volte e poi tolto 3 volte: va rimesso.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \begin{aligned} |A \cup B \cup C| = {} & |A| + |B| + |C| \\ & - |A \cap B| - |A \cap C| \\ & - |B \cap C| + |A \cap B \cap C| \end{aligned} \]
+</div>
+<p><strong>Controllo:</strong> \(75 - 25 + 3 = 53\).</p>
+
+<h3><span class="n">2.7</span>Partizioni</h3>
+<p>Dividere un insieme «per tipo» è un'operazione che torna ovunque. Dividendo gli interi secondo il resto nella divisione per 3 si ottengono tre insiemi.</p>
+<figure>
+<svg viewBox="0 0 360 190" role="img" aria-label="Tre colonne di interi. Resto 0: meno 3, 0, 3, 6. Resto 1: meno 2, 1, 4, 7. Resto 2: meno 1, 2, 5, 8."><rect class="f1" x="20.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="70.0" y="18.0" text-anchor="middle">resto 0</text><text class="big" x="70.0" y="52.0" text-anchor="middle">−3</text><text class="big" x="70.0" y="84.0" text-anchor="middle">0</text><text class="big" x="70.0" y="116.0" text-anchor="middle">3</text><text class="big" x="70.0" y="148.0" text-anchor="middle">6</text><rect class="f2" x="130.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="180.0" y="18.0" text-anchor="middle">resto 1</text><text class="big" x="180.0" y="52.0" text-anchor="middle">−2</text><text class="big" x="180.0" y="84.0" text-anchor="middle">1</text><text class="big" x="180.0" y="116.0" text-anchor="middle">4</text><text class="big" x="180.0" y="148.0" text-anchor="middle">7</text><rect class="f4" x="240.0" y="26.0" width="100.0" height="136.0" rx="8"/><text class="" x="290.0" y="18.0" text-anchor="middle">resto 2</text><text class="big" x="290.0" y="52.0" text-anchor="middle">−1</text><text class="big" x="290.0" y="84.0" text-anchor="middle">2</text><text class="big" x="290.0" y="116.0" text-anchor="middle">5</text><text class="big" x="290.0" y="148.0" text-anchor="middle">8</text><text class="small" x="180.0" y="182.0" text-anchor="middle">… e così via, in su e in giù</text></svg>
+<figcaption>Ogni intero sta in una colonna, e in una sola. Scendendo di una riga si aggiunge 3, e il resto non cambia.</figcaption>
+</figure>
+<p>Una <strong>partizione</strong> di un insieme è una divisione in sottoinsiemi, nessuno dei quali vuoto, fatta in modo che:</p>
+<ul>
+  <li>insieme coprano tutto: ogni elemento sta in almeno uno;</li>
+  <li>siano a due a due <strong>disgiunti</strong>, cioè con intersezione vuota: ogni elemento sta al massimo in uno.</li>
+</ul>
+<p>Su una partizione si può contare sommando, senza togliere niente. E si può ragionare per casi, sapendo di non averne dimenticato nessuno: è quello che si farà nella parte 5.</p>
+</section>
+
+<section id="connettivi">
+<h2><span class="n">3</span>Proposizioni e connettivi</h2>
+
+<h3><span class="n">3.1</span>Che cosa può essere vero o falso</h3>
+<p>Una <strong>proposizione</strong> è una frase che è vera oppure falsa: «7 è primo», «\(2 + 2 = 5\)». Domande e ordini non lo sono.</p>
+<p>«\(x > 3\)» è un caso a parte: finché non si sa chi è \(x\), non è né vera né falsa. Si chiama <strong>predicato</strong>, ed è un test da applicare a un numero alla volta. Ogni predicato ritaglia un insieme, quello dei numeri che superano il test: è il filtro del paragrafo 1.1.</p>
+<p class="idea">Predicati e insiemi sono due modi di dire la stessa cosa. Per questo ogni operazione tra frasi ha una gemella tra gli insiemi.</p>
+
+<h3><span class="n">3.2</span>«Non», «e», «o»</h3>
+<p>I tre connettivi di base si definiscono dicendo quando il risultato è vero. V sta per vero, F per falso.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>non \(P\)</th><th>\(P\) e \(Q\)</th><th>\(P\) o \(Q\)</th></tr>
+  <tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+  <tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td></tr>
+  <tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td></tr>
+  <tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td></tr>
+</table>
+</div>
+<p>I simboli sono \(\neg P\) per «non», \(P \land Q\) per «e», \(P \lor Q\) per «o». Somigliano a quelli degli insiemi, e la somiglianza aiuta: \(\land\) va con \(\cap\), \(\lor\) va con \(\cup\), \(\neg\) va con il complementare.</p>
+<p><strong>La «o» della matematica comprende il caso «entrambi».</strong> Nella lingua comune «caffè o tè?» di solito chiede di scegliere. In matematica «\(x \cdot y = 0\) quando \(x = 0\) o \(y = 0\)» include il caso in cui sono zero tutti e due. È una convenzione, scelta perché corrisponde all'unione.</p>
+
+<h3><span class="n">3.3</span>Negare una «e», negare una «o»</h3>
+<p>Qual è il contrario di «\(2 \leq x &lt; 5\)»? La scrittura nasconde una «e»: \(x \geq 2\) <em>e</em> \(x &lt; 5\). Perché sia falsa basta che cada una delle due condizioni.</p>
+<figure>
+<svg viewBox="0 0 360 144" role="img" aria-label="Due linee dei numeri. Sopra, il tratto da 2 compreso a 5 escluso. Sotto, tutto il resto: i numeri minori di 2 e quelli da 5 in su, con 5 compreso."><line class="axis" x1="14.0" y1="44.0" x2="346.0" y2="44.0"/><line class="tick" x1="30.0" y1="40.0" x2="30.0" y2="48.0"/><text class="small" x="30.0" y="64.0" text-anchor="middle">−1</text><line class="tick" x1="63.3" y1="40.0" x2="63.3" y2="48.0"/><text class="small" x="63.3" y="64.0" text-anchor="middle">0</text><line class="tick" x1="96.7" y1="40.0" x2="96.7" y2="48.0"/><text class="small" x="96.7" y="64.0" text-anchor="middle">1</text><line class="tick" x1="130.0" y1="40.0" x2="130.0" y2="48.0"/><text class="small" x="130.0" y="64.0" text-anchor="middle">2</text><line class="tick" x1="163.3" y1="40.0" x2="163.3" y2="48.0"/><text class="small" x="163.3" y="64.0" text-anchor="middle">3</text><line class="tick" x1="196.7" y1="40.0" x2="196.7" y2="48.0"/><text class="small" x="196.7" y="64.0" text-anchor="middle">4</text><line class="tick" x1="230.0" y1="40.0" x2="230.0" y2="48.0"/><text class="small" x="230.0" y="64.0" text-anchor="middle">5</text><line class="tick" x1="263.3" y1="40.0" x2="263.3" y2="48.0"/><text class="small" x="263.3" y="64.0" text-anchor="middle">6</text><line class="tick" x1="296.7" y1="40.0" x2="296.7" y2="48.0"/><text class="small" x="296.7" y="64.0" text-anchor="middle">7</text><line class="tick" x1="330.0" y1="40.0" x2="330.0" y2="48.0"/><text class="small" x="330.0" y="64.0" text-anchor="middle">8</text><line class="band4" x1="130.0" y1="44.0" x2="230.0" y2="44.0"/><circle class="pieno4" cx="130.0" cy="44.0" r="5.0"/><circle class="vuoto4" cx="230.0" cy="44.0" r="5.0"/><text class="" x="180.0" y="24.0" text-anchor="middle">2 ≤ x &lt; 5</text><line class="axis" x1="14.0" y1="116.0" x2="346.0" y2="116.0"/><line class="tick" x1="30.0" y1="112.0" x2="30.0" y2="120.0"/><text class="small" x="30.0" y="136.0" text-anchor="middle">−1</text><line class="tick" x1="63.3" y1="112.0" x2="63.3" y2="120.0"/><text class="small" x="63.3" y="136.0" text-anchor="middle">0</text><line class="tick" x1="96.7" y1="112.0" x2="96.7" y2="120.0"/><text class="small" x="96.7" y="136.0" text-anchor="middle">1</text><line class="tick" x1="130.0" y1="112.0" x2="130.0" y2="120.0"/><text class="small" x="130.0" y="136.0" text-anchor="middle">2</text><line class="tick" x1="163.3" y1="112.0" x2="163.3" y2="120.0"/><text class="small" x="163.3" y="136.0" text-anchor="middle">3</text><line class="tick" x1="196.7" y1="112.0" x2="196.7" y2="120.0"/><text class="small" x="196.7" y="136.0" text-anchor="middle">4</text><line class="tick" x1="230.0" y1="112.0" x2="230.0" y2="120.0"/><text class="small" x="230.0" y="136.0" text-anchor="middle">5</text><line class="tick" x1="263.3" y1="112.0" x2="263.3" y2="120.0"/><text class="small" x="263.3" y="136.0" text-anchor="middle">6</text><line class="tick" x1="296.7" y1="112.0" x2="296.7" y2="120.0"/><text class="small" x="296.7" y="136.0" text-anchor="middle">7</text><line class="tick" x1="330.0" y1="112.0" x2="330.0" y2="120.0"/><text class="small" x="330.0" y="136.0" text-anchor="middle">8</text><line class="band3" x1="16.7" y1="116.0" x2="130.0" y2="116.0"/><line class="band3" x1="230.0" y1="116.0" x2="343.3" y2="116.0"/><circle class="vuoto3" cx="130.0" cy="116.0" r="5.0"/><circle class="pieno3" cx="230.0" cy="116.0" r="5.0"/><text class="" x="180.0" y="96.0" text-anchor="middle">la negazione: x &lt; 2 oppure x ≥ 5</text></svg>
+<figcaption>Il contrario di «sta nel tratto» è «sta fuori»: a sinistra <em>oppure</em> a destra. Il pallino pieno indica un estremo compreso, quello vuoto un estremo escluso; nella negazione si scambiano.</figcaption>
+</figure>
+<p>La «e» è diventata una «o», e ognuna delle due condizioni si è negata. Con la «o» succede l'inverso: il contrario di «piove o fa freddo» è «non piove <em>e</em> non fa freddo». Sono le <strong>leggi di De Morgan</strong>, e si vedono anche con i cerchi.</p>
+<figure>
+<svg viewBox="0 0 360 162" role="img" aria-label="Due diagrammi. A sinistra è verde solo ciò che sta fuori da entrambi i cerchi: il complementare dell'unione. A destra è verde tutto tranne la parte comune: il complementare dell'intersezione."><rect class="f0" x="6.0" y="6.0" width="168.0" height="110.0" rx="0"/><path class="res" fill-rule="evenodd" d="M6 6h168v110h-168ZM90.00 28.27A40 40 0 1 0 90.00 93.73A40 40 0 1 0 90.00 28.27Z"/><circle class="ca" cx="67.0" cy="61.0" r="40.0"/><circle class="cb" cx="113.0" cy="61.0" r="40.0"/><text class="t1" x="45.0" y="66.0" text-anchor="middle">A</text><text class="t2" x="135.0" y="66.0" text-anchor="middle">B</text><rect class="f0" x="186.0" y="6.0" width="168.0" height="110.0" rx="0"/><path class="res" fill-rule="evenodd" d="M270.00 28.27A40 40 0 1 0 270.00 93.73A40 40 0 0 1 270.00 28.27Z"/><path class="res" fill-rule="evenodd" d="M270.00 28.27A40 40 0 1 1 270.00 93.73A40 40 0 0 0 270.00 28.27Z"/><path class="res" fill-rule="evenodd" d="M186 6h168v110h-168ZM270.00 28.27A40 40 0 1 0 270.00 93.73A40 40 0 1 0 270.00 28.27Z"/><circle class="ca" cx="247.0" cy="61.0" r="40.0"/><circle class="cb" cx="293.0" cy="61.0" r="40.0"/><text class="t1" x="225.0" y="66.0" text-anchor="middle">A</text><text class="t2" x="315.0" y="66.0" text-anchor="middle">B</text><text class="" x="90.0" y="136.0" text-anchor="middle">fuori da A ∪ B</text><text class="small" x="90.0" y="154.0" text-anchor="middle">= fuori da A e fuori da B</text><text class="" x="270.0" y="136.0" text-anchor="middle">fuori da A ∩ B</text><text class="small" x="270.0" y="154.0" text-anchor="middle">= fuori da A o fuori da B</text></svg>
+<figcaption>A sinistra: per stare fuori dall'unione bisogna stare fuori da tutti e due i cerchi. A destra: per stare fuori dall'intersezione basta stare fuori da uno.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Leggi di De Morgan</p>
+  \[ \begin{aligned} \neg(P \land Q) &= \neg P \lor \neg Q \\ \neg(P \lor Q) &= \neg P \land \neg Q \end{aligned} \]
+  \[ \begin{aligned} \overline{A \cap B} &= \overline{A} \cup \overline{B} \\ \overline{A \cup B} &= \overline{A} \cap \overline{B} \end{aligned} \]
+  <p>Negando si scambiano «e» e «o», e si nega ogni pezzo. L'uguale tra proposizioni qui significa «vere negli stessi casi».</p>
+</div>
+<p>Attenzione ai simboli di ordine: il contrario di \(x &lt; 5\) è \(x \geq 5\), non \(x > 5\). Il caso \(x = 5\) deve finire da qualche parte.</p>
+
+<p>Con gli intervalli: il complementare di \([2, 5)\) è \((-\infty, 2) \cup [5, +\infty)\). L'unione è la «o». L'intersezione è la «e», e sulla linea è il tratto coperto da entrambi: \([1, 6) \cap (3, 8] = (3, 6)\). Il 3 resta fuori perché manca nel secondo, il 6 perché manca nel primo.</p>
+
+<h3><span class="n">3.4</span>«Se… allora…»</h3>
+<p>L'<strong>implicazione</strong> \(P \Rightarrow Q\) si legge «se \(P\), allora \(Q\)». \(P\) è l'ipotesi, \(Q\) la tesi. La sua tabella è quella che a scuola lascia più perplessi:</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>\(P \Rightarrow Q\)</th><th>Esempio: \(P\) «\(n\) è multiplo di 4», \(Q\) «\(n\) è pari»</th></tr>
+  <tr><td>V</td><td>V</td><td>V</td><td class="l">\(n = 8\)</td></tr>
+  <tr><td>V</td><td>F</td><td class="no">F</td><td class="l">nessun numero: sarebbe la smentita</td></tr>
+  <tr><td>F</td><td>V</td><td>V</td><td class="l">\(n = 6\)</td></tr>
+  <tr><td>F</td><td>F</td><td>V</td><td class="l">\(n = 3\)</td></tr>
+</table>
+</div>
+<p>Perché le ultime due righe valgono V? Perché da un'ipotesi falsa si dovrebbe poter dedurre qualunque cosa?</p>
+<p>La risposta sta nella frase che vogliamo poter dire: «<strong>per ogni</strong> intero \(n\), se \(n\) è multiplo di 4 allora \(n\) è pari». Questa frase è vera, su questo siamo tutti d'accordo. Ma «per ogni» comprende anche \(n = 3\) e \(n = 6\). Se per \(n = 3\) l'implicazione fosse falsa, la frase generale avrebbe un'eccezione e sarebbe falsa anche lei. Quindi le righe F-V e F-F <em>devono</em> valere V.</p>
+<figure>
+<svg viewBox="0 0 360 208" role="img" aria-label="Il cerchio dei multipli di 4 sta tutto dentro il cerchio dei numeri pari. Dentro entrambi: 4, 8, 12. Solo nei pari: 2, 6, 10. Fuori: 3, 5, 7, 9. Nessun numero è multiplo di 4 senza essere pari."><rect class="f0" x="6.0" y="6.0" width="348.0" height="196.0" rx="0"/><circle class="f2" cx="150.0" cy="104.0" r="88.0"/><circle class="f1" cx="126.0" cy="118.0" r="56.0"/><text class="t2" x="150.0" y="34.0" text-anchor="middle">pari</text><text class="t1" x="126.0" y="94.0" text-anchor="middle">multipli di 4</text><text class="" x="106.0" y="124.0" text-anchor="middle">4</text><text class="" x="146.0" y="124.0" text-anchor="middle">8</text><text class="" x="126.0" y="152.0" text-anchor="middle">12</text><text class="" x="204.0" y="78.0" text-anchor="middle">2</text><text class="" x="214.0" y="114.0" text-anchor="middle">6</text><text class="" x="202.0" y="150.0" text-anchor="middle">10</text><text class="" x="268.0" y="60.0" text-anchor="middle">3</text><text class="" x="310.0" y="96.0" text-anchor="middle">5</text><text class="" x="272.0" y="128.0" text-anchor="middle">7</text><text class="" x="316.0" y="168.0" text-anchor="middle">9</text><text class="small" x="292.0" y="28.0" text-anchor="middle">né l'uno né l'altro</text></svg>
+<figcaption>«Se è multiplo di 4 allora è pari» dice che il cerchio blu sta dentro quello giallo. I numeri 6 e 3 stanno fuori dal cerchio blu e non danno nessun fastidio. L'unica smentita sarebbe un numero blu fuori dal giallo.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Implicazione</p>
+  <p>\(P \Rightarrow Q\) è falsa in un caso solo: \(P\) vera e \(Q\) falsa. Tra insiemi, è l'inclusione: chi soddisfa \(P\) è contenuto in chi soddisfa \(Q\).</p>
+</div>
+<p>È come una promessa: «se piove, ti vengo a prendere». L'ho violata solo se piove e non vengo. Se non piove non ho violato niente, qualunque cosa io faccia. Da qui la negazione:</p>
+\[ \neg(P \Rightarrow Q) = P \land \neg Q \]
+<p>Il contrario di «se piove, vengo» non è «se piove, non vengo». È «piove e non vengo».</p>
+<p>L'implicazione matematica non parla di cause. «Se \(n\) è multiplo di 4 allora è pari» non dice che una cosa produce l'altra, dice solo che la combinazione «vera la prima, falsa la seconda» non capita mai.</p>
+
+<h3><span class="n">3.5</span>Inversa e contronominale</h3>
+<p>Da \(P \Rightarrow Q\) si possono costruire altre due frasi. Una dice la stessa cosa, l'altra no.</p>
+<ul>
+  <li><strong>L'inversa</strong>, \(Q \Rightarrow P\): «se \(n\) è pari allora è multiplo di 4». Falsa: 6 è pari e non è multiplo di 4. Nella figura, stare nel cerchio grande non obbliga a stare in quello piccolo.</li>
+  <li><strong>La contronominale</strong>, \(\neg Q \Rightarrow \neg P\): «se \(n\) non è pari allora non è multiplo di 4». Vera: chi sta fuori dal cerchio grande sta per forza fuori anche da quello piccolo.</li>
+</ul>
+<p>La contronominale è <em>sempre</em> equivalente all'implicazione di partenza. È falsa quando \(\neg Q\) è vera e \(\neg P\) è falsa, cioè quando \(Q\) è falsa e \(P\) è vera: lo stesso identico caso.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>\(P \Rightarrow Q\) equivale a \(\neg Q \Rightarrow \neg P\). Non dice niente su \(Q \Rightarrow P\), che va verificata a parte.</p>
+</div>
+<p>La stessa relazione si esprime con due parole che conviene tradurre in cerchi:</p>
+<ul>
+  <li>\(P\) è <strong>sufficiente</strong> per \(Q\): stare nel cerchio piccolo basta per stare in quello grande.</li>
+  <li>\(Q\) è <strong>necessaria</strong> per \(P\): senza stare nel cerchio grande non si può stare in quello piccolo.</li>
+</ul>
+<p>Essere multiplo di 4 è sufficiente per essere pari, ma non necessario. Essere pari è necessario per essere multiplo di 4, ma non sufficiente.</p>
+
+<h3><span class="n">3.6</span>«Se e solo se», e come si perdono le soluzioni</h3>
+<p>Quando valgono sia \(P \Rightarrow Q\) sia \(Q \Rightarrow P\) si scrive \(P \Leftrightarrow Q\), «\(P\) se e solo se \(Q\)». I due cerchi coincidono: \(P\) e \(Q\) sono vere negli stessi casi.</p>
+<p>Risolvere un'equazione è scrivere una catena di frasi su \(x\). Se ogni passaggio è un \(\Leftrightarrow\), l'ultima riga ha le stesse soluzioni della prima. Se un passaggio va in un verso solo, qualcosa cambia.</p>
+<p><strong>Passaggio che aggiunge soluzioni.</strong> Elevando al quadrato:</p>
+\[ x = 3 \;\Rightarrow\; x^2 = 9 \]
+<p>Il ritorno non vale: \(x^2 = 9\) è vera anche per \(x = -3\). Il cerchio si è allargato ed è entrato un numero che prima non c'era. Dopo un passaggio così bisogna controllare le soluzioni nell'equazione di partenza.</p>
+<p><strong>Passaggio che perde soluzioni.</strong> Dividendo per \(x\):</p>
+\[ x^2 = 5x \;\Leftarrow\; x = 5 \]
+<p>Stavolta vale solo il ritorno: \(x = 5\) risolve l'equazione, ma chi risolve l'equazione non è per forza 5. Il cerchio si è ristretto e \(x = 0\) è rimasto fuori, perché per 0 non si può dividere. Qui il controllo finale non aiuta: non si può controllare una soluzione che non si è trovata.</p>
+<p class="idea">Aggiungere soluzioni si rimedia con un controllo. Perderle no. Per questo non si divide mai per un'espressione che può valere zero senza trattare a parte quel caso.</p>
+
+<h3><span class="n">3.7</span>Frasi composte e tavole di verità</h3>
+<p>«P o Q e R» è ambigua, come \(2 + 3 \cdot 4\) senza una convenzione. La convenzione è: prima «non», poi «e», poi «o», infine le frecce. Quindi \(P \lor Q \land R\) significa \(P \lor (Q \land R)\). Nel dubbio si mettono le parentesi.</p>
+<p>Per capire quando una frase composta è vera si elencano tutti i casi. Con 2 proposizioni sono 4, con 3 sono 8, con \(n\) sono \(2^n\): è il conteggio dei sottoinsiemi del paragrafo 1.4, con «vero» e «falso» al posto di «dentro» e «fuori».</p>
+<p>Un esempio: \((P \lor Q) \land \neg P\). Si costruisce una colonna per ogni pezzo.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>\(P \lor Q\)</th><th>\(\neg P\)</th><th>\((P \lor Q) \land \neg P\)</th></tr>
+  <tr><td>V</td><td>V</td><td>V</td><td>F</td><td>F</td></tr>
+  <tr><td>V</td><td>F</td><td>V</td><td>F</td><td>F</td></tr>
+  <tr><td>F</td><td>V</td><td>V</td><td>V</td><td class="si">V</td></tr>
+  <tr><td>F</td><td>F</td><td>F</td><td>V</td><td>F</td></tr>
+</table>
+</div>
+<p>È vera in un caso solo, e in quel caso \(Q\) è vera. Quindi l'implicazione \((P \lor Q) \land \neg P \Rightarrow Q\) è vera in tutte e quattro le righe. Una frase vera in ogni caso si chiama <strong>tautologia</strong>: è vera per la sua forma, qualunque cosa dicano \(P\) e \(Q\). Una frase falsa in ogni caso, come \(P \land \neg P\), è una <strong>contraddizione</strong>.</p>
+<p>Due frasi con la stessa tavola sono <strong>equivalenti</strong> e si possono scambiare. La più utile, oltre a De Morgan, è</p>
+\[ (P \Rightarrow Q) \;\Leftrightarrow\; (\neg P \lor Q) \]
+<p>In parole: una promessa è mantenuta se la condizione non si verifica, oppure se si fa quanto promesso.</p>
+<p>La «o» che esclude il caso «entrambi» si ottiene con gli altri connettivi: \((P \lor Q) \land \neg(P \land Q)\). In italiano è «o… o…», e tra gli insiemi è la differenza simmetrica.</p>
+
+<h3><span class="n">3.8</span>Come si nasconde un «se… allora» in una frase</h3>
+<p>La stessa implicazione \(P \Rightarrow Q\) si dice in molti modi, e alcuni sembrano dire il contrario. Prendiamo \(P\) = «voto», \(Q\) = «sono maggiorenne».</p>
+<div class="scroll">
+<table>
+  <tr><th>Frase</th><th>Forma</th></tr>
+  <tr><td class="l">Se voto, sono maggiorenne</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">Voto <strong>solo se</strong> sono maggiorenne</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">Per votare <strong>occorre</strong> essere maggiorenni</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l"><strong>Ogni</strong> votante è maggiorenne</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">Sono maggiorenne <strong>se</strong> voto</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">Per votare <strong>basta</strong> essere maggiorenni</td><td>\(Q \Rightarrow P\)</td></tr>
+</table>
+</div>
+<p>Il caso delicato è «solo se». «Voto <em>se</em> sono maggiorenne» promette il voto a tutti i maggiorenni: \(Q \Rightarrow P\). «Voto <em>solo se</em> sono maggiorenne» promette solo che un minorenne non vota: \(\neg Q \Rightarrow \neg P\), la contronominale di \(P \Rightarrow Q\). Le due insieme fanno «se e solo se».</p>
+<p>«A meno che» introduce l'eccezione: «esco, a meno che non piova» vuol dire «se non piove, esco». Non dice che cosa farò se piove, anche se nella lingua comune di solito lo si sottintende.</p>
+
+<h3><span class="n">3.9</span>Ragionamenti validi e non validi</h3>
+<p>Un ragionamento è <strong>valido</strong> se non può succedere che le premesse siano vere e la conclusione falsa. Partendo da \(P \Rightarrow Q\) ci sono quattro mosse possibili, e solo due funzionano. Si leggono tutte sui due cerchi, con \(P\) dentro \(Q\).</p>
+<div class="scroll">
+<table>
+  <tr><th>So che</th><th>Concludo</th><th>Valido?</th><th>Perché</th></tr>
+  <tr><td>\(P\)</td><td>\(Q\)</td><td class="si">sì</td><td class="l">chi è nel piccolo è nel grande</td></tr>
+  <tr><td>\(\neg Q\)</td><td>\(\neg P\)</td><td class="si">sì</td><td class="l">chi è fuori dal grande è fuori dal piccolo</td></tr>
+  <tr><td>\(Q\)</td><td>\(P\)</td><td class="no">no</td><td class="l">chi è nel grande può essere fuori dal piccolo</td></tr>
+  <tr><td>\(\neg P\)</td><td>\(\neg Q\)</td><td class="no">no</td><td class="l">chi è fuori dal piccolo può essere nel grande</td></tr>
+</table>
+</div>
+<p>Le prime due hanno un nome latino, <em>modus ponens</em> e <em>modus tollens</em>. Le ultime due sono gli errori più comuni, anche fuori dalla matematica.</p>
+<p>Le implicazioni si possono anche mettere in fila: da \(P \Rightarrow Q\) e \(Q \Rightarrow R\) segue \(P \Rightarrow R\). Sono tre cerchi uno dentro l'altro. Ogni catena di passaggi in una dimostrazione funziona così.</p>
+<p><strong>Valido non vuol dire vero.</strong> Sono due domande separate:</p>
+<ul>
+  <li>«Ogni pari è multiplo di 4; 6 è pari; quindi 6 è multiplo di 4.» La forma è valida, la conclusione è falsa: la colpa è della prima premessa, che è falsa.</li>
+  <li>«Ogni multiplo di 4 è pari; 8 è pari; quindi 8 è multiplo di 4.» Premesse vere, conclusione vera, ragionamento non valido. Con 6 al posto di 8 lo stesso schema porta a una conclusione falsa.</li>
+</ul>
+</section>
+
+<section id="quantificatori">
+<h2><span class="n">4</span>«Per ogni» ed «esiste»</h2>
+
+<h3><span class="n">4.1</span>Due modi di chiudere un predicato</h3>
+<p>«\(x > 3\)» non è né vera né falsa. Diventa una proposizione se si dice per quali \(x\) la si afferma.</p>
+<ul>
+  <li><strong>Per ogni</strong>, simbolo \(\forall\): «per ogni \(x \in \mathbb{N}\), \(x > 3\)». Falsa: 1 non va bene.</li>
+  <li><strong>Esiste</strong>, simbolo \(\exists\): «esiste \(x \in \mathbb{N}\) tale che \(x > 3\)». Vera: 4 va bene. «Esiste» significa «ce n'è almeno uno»; possono essere molti.</li>
+</ul>
+<p>Su un insieme finito non sono niente di nuovo. Se \(A = \{1, 2, 3\}\) e \(P(x)\) è un predicato:</p>
+\[ \forall x \in A,\ P(x) \;\Leftrightarrow\; P(1) \land P(2) \land P(3) \]
+\[ \exists x \in A,\ P(x) \;\Leftrightarrow\; P(1) \lor P(2) \lor P(3) \]
+<p>«Per ogni» è una lunga «e», «esiste» è una lunga «o». Tutto il resto di questa parte viene da qui.</p>
+
+<h3><span class="n">4.2</span>Un esempio non dimostra, un controesempio smentisce</h3>
+<p>Prendiamo la formula \(n^2 + n + 41\) e proviamo i primi valori.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(n\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>…</td><td>39</td></tr>
+  <tr><th>\(n^2 + n + 41\)</th><td>41</td><td>43</td><td>47</td><td>53</td><td>…</td><td>1601</td></tr>
+</table>
+</div>
+<p>Sono tutti primi, compresi quelli nascosti dai puntini: quaranta casi su quaranta. Verrebbe da dire «per ogni \(n\) naturale, \(n^2 + n + 41\) è primo». Invece con \(n = 40\):</p>
+\[ \begin{aligned} 40^2 + 40 + 41 &= 40 \cdot (40 + 1) + 41 \\ &= 40 \cdot 41 + 41 \\ &= 41 \cdot 41 \end{aligned} \]
+<p>Non è primo. La formula è di Eulero, ed è un buon antidoto contro la fiducia negli esempi.</p>
+<p>Una lunga «e» è vera solo se sono veri tutti i pezzi, ed è falsa appena ne cade uno. Una lunga «o» funziona al contrario.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>Per mostrare che è vera</th><th>Per mostrare che è falsa</th></tr>
+  <tr><th>\(\forall\)</th><td class="l">un ragionamento che valga per tutti</td><td class="l">basta un <strong>controesempio</strong></td></tr>
+  <tr><th>\(\exists\)</th><td class="l">basta un esempio</td><td class="l">un ragionamento che li escluda tutti</td></tr>
+</table>
+</div>
+
+<h3><span class="n">4.3</span>Negare un quantificatore</h3>
+<p>Il contrario di «tutti gli studenti hanno superato l'esame» è ciò che basta a renderla falsa: <em>almeno uno</em> non l'ha superato. «Nessuno l'ha superato» è molto di più.</p>
+<p>È De Morgan applicato alla lunga «e»: negandola diventa una lunga «o», e ogni pezzo si nega.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \begin{aligned} \neg\big(\forall x,\ P(x)\big) &= \exists x,\ \neg P(x) \\ \neg\big(\exists x,\ P(x)\big) &= \forall x,\ \neg P(x) \end{aligned} \]
+  <p>Negando si scambiano «per ogni» ed «esiste», e la negazione passa a quello che segue.</p>
+</div>
+<p>Con frasi annidate si procede da sinistra, un quantificatore alla volta. Neghiamo «ogni studente ha superato almeno una prova»:</p>
+<ol>
+  <li>«Ogni studente…» diventa «c'è uno studente per cui non è vero che ha superato almeno una prova».</li>
+  <li>«Non è vero che ne ha superata almeno una» diventa «le ha fallite tutte».</li>
+</ol>
+<p>Risultato: «c'è uno studente che ha fallito tutte le prove».</p>
+
+<h3><span class="n">4.4</span>«Per ogni» su un insieme vuoto</h3>
+<p>«Tutti i numeri dispari multipli di 4 sono maggiori di 100» è vera o falsa? Numeri dispari multipli di 4 non ce ne sono. Usiamo la negazione: la frase è falsa se esiste un numero dispari multiplo di 4 che non è maggiore di 100. Non esiste, quindi la frase non è falsa: è vera.</p>
+<p>Si dice che è vera «a vuoto». È lo stesso ragionamento di \(\varnothing \subseteq B\) e dell'implicazione con ipotesi falsa: non c'è nessuno che possa smentirla. In compenso non dice niente di utile.</p>
+
+<h3><span class="n">4.5</span>L'ordine dei quantificatori conta</h3>
+<p>Confronta due frasi sui numeri interi:</p>
+<ul>
+  <li>\(\forall x\ \exists y : y > x\), cioè «per ogni numero ce n'è uno più grande»;</li>
+  <li>\(\exists y\ \forall x : y > x\), cioè «c'è un numero più grande di tutti».</li>
+</ul>
+<p>Le parole sono le stesse, ma la prima è vera (basta \(y = x + 1\)) e la seconda è falsa. Nella prima \(y\) si sceglie <em>dopo</em> aver visto \(x\), e può cambiare con \(x\). Nella seconda \(y\) si sceglie <em>prima</em>, e deve andare bene per tutti.</p>
+<figure>
+<svg viewBox="0 0 360 188" role="img" aria-label="Due griglie quattro per quattro. A sinistra ogni colonna ha un punto, in righe diverse. A destra tutti i punti stanno sulla stessa riga, che è piena."><defs><marker id="q-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="grigio" d="M0 0L10 5L0 10z"/></marker></defs><text class="" x="90.0" y="16.0" text-anchor="middle">per ogni x esiste y</text><rect class="f0" x="34.0" y="114.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="34.0" y="86.0" width="28.0" height="28.0" rx="0"/><circle class="pt3" cx="48.0" cy="100.0" r="6.0"/><rect class="f0" x="34.0" y="58.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="34.0" y="30.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="62.0" y="114.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="62.0" y="86.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="62.0" y="58.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="62.0" y="30.0" width="28.0" height="28.0" rx="0"/><circle class="pt3" cx="76.0" cy="44.0" r="6.0"/><rect class="f0" x="90.0" y="114.0" width="28.0" height="28.0" rx="0"/><circle class="pt3" cx="104.0" cy="128.0" r="6.0"/><rect class="f0" x="90.0" y="86.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="90.0" y="58.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="90.0" y="30.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="118.0" y="114.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="118.0" y="86.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="118.0" y="58.0" width="28.0" height="28.0" rx="0"/><circle class="pt3" cx="132.0" cy="72.0" r="6.0"/><rect class="f0" x="118.0" y="30.0" width="28.0" height="28.0" rx="0"/><line class="tick" x1="34" y1="156" x2="146" y2="156" marker-end="url(#q-p)"/><text class="v" x="156.0" y="160.0" text-anchor="middle">x</text><line class="tick" x1="24" y1="142" x2="24" y2="32" marker-end="url(#q-p)"/><text class="v" x="14.0" y="40.0" text-anchor="middle">y</text><text class="small" x="90.0" y="180.0" text-anchor="middle">ogni colonna ha un punto</text><text class="" x="270.0" y="16.0" text-anchor="middle">esiste y per ogni x</text><rect class="f0" x="214.0" y="114.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="214.0" y="86.0" width="28.0" height="28.0" rx="0"/><rect class="f4" x="214.0" y="58.0" width="28.0" height="28.0" rx="0"/><circle class="pt3" cx="228.0" cy="72.0" r="6.0"/><rect class="f0" x="214.0" y="30.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="242.0" y="114.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="242.0" y="86.0" width="28.0" height="28.0" rx="0"/><rect class="f4" x="242.0" y="58.0" width="28.0" height="28.0" rx="0"/><circle class="pt3" cx="256.0" cy="72.0" r="6.0"/><rect class="f0" x="242.0" y="30.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="270.0" y="114.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="270.0" y="86.0" width="28.0" height="28.0" rx="0"/><rect class="f4" x="270.0" y="58.0" width="28.0" height="28.0" rx="0"/><circle class="pt3" cx="284.0" cy="72.0" r="6.0"/><rect class="f0" x="270.0" y="30.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="298.0" y="114.0" width="28.0" height="28.0" rx="0"/><rect class="f0" x="298.0" y="86.0" width="28.0" height="28.0" rx="0"/><rect class="f4" x="298.0" y="58.0" width="28.0" height="28.0" rx="0"/><circle class="pt3" cx="312.0" cy="72.0" r="6.0"/><rect class="f0" x="298.0" y="30.0" width="28.0" height="28.0" rx="0"/><line class="tick" x1="214" y1="156" x2="326" y2="156" marker-end="url(#q-p)"/><text class="v" x="336.0" y="160.0" text-anchor="middle">x</text><line class="tick" x1="204" y1="142" x2="204" y2="32" marker-end="url(#q-p)"/><text class="v" x="194.0" y="40.0" text-anchor="middle">y</text><text class="small" x="270.0" y="180.0" text-anchor="middle">una riga è piena</text></svg>
+<figcaption>Un punto in \((x, y)\) significa «per questa coppia la frase è vera». A sinistra ogni \(x\) trova il suo \(y\), ma \(y\) diversi. A destra un solo \(y\) va bene per tutti gli \(x\).</figcaption>
+</figure>
+<p>La figura mostra anche che i due casi non sono sullo stesso piano: se una riga è piena, ogni colonna ha un punto. Quindi «\(\exists y\ \forall x\)» implica «\(\forall x\ \exists y\)», ma non viceversa.</p>
+
+<h3><span class="n">4.6</span>Quantificatori e connettivi insieme</h3>
+<p>«Ogni multiplo di 4 è pari» parla di <em>alcuni</em> numeri, i multipli di 4, ma si può scrivere come una frase su <em>tutti</em>: per ogni \(n\), se è multiplo di 4 allora è pari. Con «esiste» invece il connettivo giusto è «e»: «c'è un numero primo pari» vuol dire che esiste \(n\) primo <em>e</em> pari.</p>
+<div class="scroll">
+<table>
+  <tr><th>Frase</th><th>Per esteso</th><th>Negazione</th></tr>
+  <tr><td class="l">Ogni \(P\) è \(Q\)</td><td>\(\forall x\ (P(x) \Rightarrow Q(x))\)</td><td>\(\exists x\ (P(x) \land \neg Q(x))\)</td></tr>
+  <tr><td class="l">Qualche \(P\) è \(Q\)</td><td>\(\exists x\ (P(x) \land Q(x))\)</td><td>\(\forall x\ (P(x) \Rightarrow \neg Q(x))\)</td></tr>
+</table>
+</div>
+<p>La prima riga mette insieme due regole già viste: negando, «per ogni» diventa «esiste» (4.3) e «se… allora» diventa «e non» (3.4).</p>
+<p>«Per ogni», che è una lunga «e», si può distribuire su una «e». Su una «o» no:</p>
+<ul>
+  <li>«ogni intero è pari o dispari» è vera;</li>
+  <li>«ogni intero è pari, oppure ogni intero è dispari» è falsa.</li>
+</ul>
+<p>Con «esiste» succede il contrario: si distribuisce sulla «o», non sulla «e».</p>
+
+<h3><span class="n">4.7</span>«Esiste un solo», e i «per ogni» sottintesi</h3>
+<p>\(\exists!\) significa «esiste ed è unico». Sono due affermazioni, da controllare separatamente: ce n'è <em>almeno</em> uno, e ce n'è <em>al massimo</em> uno. Tra i numeri reali \(x^2 = 0\) ha una sola soluzione. \(x^2 = 4\) ne ha due: cade l'unicità. \(x^2 = -1\) non ne ha: cade l'esistenza.</p>
+<p>Per l'unicità il metodo abituale è supporre di averne due e mostrare che coincidono. Se \(3x = 12\) e \(3y = 12\), allora \(3x = 3y\) e dividendo per 3 si ottiene \(x = y\).</p>
+<p>In matematica il «per ogni» spesso non è scritto. «Un multiplo di 4 è pari» parla di tutti i multipli di 4, non di uno. E le uguaglianze con le lettere sono di due tipi, che si scrivono allo stesso modo:</p>
+<ul>
+  <li>\(2(x + 1) = 2x + 2\) è vera <em>per ogni</em> \(x\): è un'<strong>identità</strong>, una regola di calcolo;</li>
+  <li>\(x + 1 = 3\) è un predicato, vero solo per \(x = 2\): è un'<strong>equazione</strong>, una domanda.</li>
+</ul>
+<p>I Capitoli 2 e 3 si occupano delle prime, il Capitolo 4 delle seconde.</p>
+
+<div class="note">
+  <p class="tag">Che cosa resta in sospeso</p>
+  <p>Qui «insieme» è rimasto una parola intuitiva: «collezione di oggetti». Per quasi tutto il manuale basta. Se però si permette di formare qualunque collezione, si arriva a contraddizioni. La più famosa è di Bertrand Russell: l'insieme \(R\) di tutti gli insiemi che non contengono se stessi contiene se stesso? Se sì, per definizione non dovrebbe; se no, per definizione dovrebbe. Le regole precise che le evitano, gli assiomi di Zermelo-Fraenkel, sono nel modulo Logica matematica della Parte V.</p>
+</div>
+</section>
+
+<section id="dimostrare">
+<h2><span class="n">5</span>Prime dimostrazioni</h2>
+<p>Una dimostrazione è una catena di implicazioni che parte da cose note e arriva alla tesi. La Parte II insegna a scriverne; qui bastano quattro schemi, per riconoscerli quando compaiono. Ognuno viene da una regola delle parti 3 e 4.</p>
+
+<h3><span class="n">5.1</span>Diretta: dall'ipotesi alla tesi</h3>
+<p><strong>La somma di due numeri dispari è pari.</strong></p>
+<figure>
+<svg viewBox="0 0 360 78" role="img" aria-label="5 e 7 disegnati come coppie di punti più un punto solo. Insieme formano 12 punti, tutti in coppia."><circle class="p1" cx="26.0" cy="40.0" r="6.5"/><circle class="p1" cx="26.0" cy="62.0" r="6.5"/><circle class="p1" cx="48.0" cy="40.0" r="6.5"/><circle class="p1" cx="48.0" cy="62.0" r="6.5"/><circle class="pt3" cx="70.0" cy="40.0" r="6.5"/><text class="t1" x="48.0" y="22.0" text-anchor="middle">5</text><text class="big" x="98.6" y="56.0" text-anchor="middle">+</text><circle class="p2" cx="122.8" cy="40.0" r="6.5"/><circle class="p2" cx="122.8" cy="62.0" r="6.5"/><circle class="p2" cx="144.8" cy="40.0" r="6.5"/><circle class="p2" cx="144.8" cy="62.0" r="6.5"/><circle class="p2" cx="166.8" cy="40.0" r="6.5"/><circle class="p2" cx="166.8" cy="62.0" r="6.5"/><circle class="pt3" cx="188.8" cy="40.0" r="6.5"/><text class="t2" x="155.8" y="22.0" text-anchor="middle">7</text><text class="big" x="215.2" y="56.0" text-anchor="middle">=</text><circle class="p1" cx="241.6" cy="40.0" r="6.5"/><circle class="p1" cx="241.6" cy="62.0" r="6.5"/><circle class="p1" cx="261.4" cy="40.0" r="6.5"/><circle class="p1" cx="261.4" cy="62.0" r="6.5"/><circle class="pt3" cx="281.2" cy="40.0" r="6.5"/><circle class="pt3" cx="281.2" cy="62.0" r="6.5"/><circle class="p2" cx="301.0" cy="40.0" r="6.5"/><circle class="p2" cx="301.0" cy="62.0" r="6.5"/><circle class="p2" cx="320.8" cy="40.0" r="6.5"/><circle class="p2" cx="320.8" cy="62.0" r="6.5"/><circle class="p2" cx="340.6" cy="40.0" r="6.5"/><circle class="p2" cx="340.6" cy="62.0" r="6.5"/><text class="" x="291.1" y="22.0" text-anchor="middle">12</text></svg>
+<figcaption>Un numero dispari è fatto di coppie più un punto solo. Mettendone insieme due, i punti soli formano una coppia: \(5 + 7 = 12\).</figcaption>
+</figure>
+<p>La figura mostra l'idea con 5 e 7. Per tutti i dispari servono le lettere. Due dispari si scrivono \(2a + 1\) e \(2b + 1\), con \(a\) e \(b\) interi. La somma è</p>
+\[ \begin{aligned} (2a + 1) + (2b + 1) &= 2a + 2b + 2 \\ &= 2(a + b + 1) \end{aligned} \]
+<p>È 2 per un intero, quindi è pari.</p>
+<p>Le lettere sono due perché i numeri sono due. Scrivendo \(2a + 1\) per entrambi si dimostrerebbe solo che un dispari sommato <em>a se stesso</em> dà un pari.</p>
+
+<h3><span class="n">5.2</span>Per contronominale: dalla tesi negata all'ipotesi negata</h3>
+<p><strong>Se \(n^2\) non è multiplo di 3, allora \(n\) non è multiplo di 3.</strong></p>
+<p>Partire da «\(n^2\) non è multiplo di 3» è scomodo: dice che cosa un numero <em>non</em> è. La contronominale parte da un'informazione positiva: se \(n\) è multiplo di 3, allora \(n^2\) è multiplo di 3. Infatti, se \(n = 3k\), si ha \(n^2 = 9k^2 = 3 \cdot (3k^2)\).</p>
+<p>Le due frasi sono equivalenti (3.5), quindi è dimostrata anche la prima. Conviene quando la tesi negata dà più materiale su cui lavorare.</p>
+
+<h3><span class="n">5.3</span>Per assurdo: la negazione porta a una contraddizione</h3>
+<p>Per dimostrare \(P\) si suppone \(\neg P\) e si ragiona correttamente fino a qualcosa di impossibile. Un ragionamento valido non porta dal vero al falso, quindi \(\neg P\) era falsa.</p>
+<p><strong>I numeri primi sono infiniti.</strong> L'idea è di Euclide, e ha più di duemila anni.</p>
+<ol>
+  <li>Supponiamo che siano finiti. Allora si possono elencare tutti: \(p_1, p_2, \ldots, p_n\).</li>
+  <li>Moltiplichiamoli e aggiungiamo 1: \(N = p_1 \cdot p_2 \cdot \ldots \cdot p_n + 1\).</li>
+  <li>Dividendo \(N\) per uno qualunque dei primi dell'elenco il resto è 1. Quindi nessuno di loro divide \(N\).</li>
+  <li>Ma \(N\) è maggiore di 1, e ogni intero maggiore di 1 è prodotto di primi (Capitolo 0, paragrafo 1.6). Quindi c'è un primo che lo divide.</li>
+  <li>Quel primo non è nell'elenco, che però doveva contenerli tutti. Contraddizione.</li>
+</ol>
+<p>Non è detto che \(N\) sia primo. Con i primi fino a 13 si ottiene \(2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 =\) \(30\,031 =\) \(59 \cdot 509\). I primi nuovi sono i suoi fattori, 59 e 509.</p>
+
+<h3><span class="n">5.4</span>Per casi: una partizione e un ragionamento per ogni pezzo</h3>
+<p><strong>Per ogni intero \(n\), il numero \(n^2 + n\) è pari.</strong></p>
+<p>Per la distributiva \(n^2 + n = n(n + 1)\). Gli interi si dividono in pari e dispari, e non c'è altro.</p>
+<ul>
+  <li>Se \(n\) è pari, il primo fattore è pari, e il prodotto pure.</li>
+  <li>Se \(n\) è dispari, \(n + 1\) è pari, e il prodotto pure.</li>
+</ul>
+<p>I due casi coprono tutti gli interi, quindi la frase vale per ogni \(n\). Se un caso manca, la dimostrazione non c'è.</p>
+
+<h3><span class="n">5.5</span>Tre cose che non sono dimostrazioni</h3>
+<ul>
+  <li><strong>Molti esempi.</strong> È il caso di \(n^2 + n + 41\).</li>
+  <li><strong>Una figura da sola.</strong> Suggerisce l'idea, ma mostra un caso. Vale quando il ragionamento che contiene si può ripetere per tutti gli altri, e quel ragionamento va detto.</li>
+  <li><strong>Partire dalla tesi e arrivare a una cosa vera.</strong> Da \(-1 = 1\), elevando al quadrato, si ottiene \(1 = 1\). Il punto di arrivo è vero, quello di partenza no. Una catena di \(\Rightarrow\) si percorre in un verso solo, e quello buono va dalle cose note alla tesi.</li>
+</ul>
+<p>Manca un quinto schema, l'induzione, che serve per frasi del tipo «per ogni \(n\) naturale». È nel Capitolo 20.</p>
+</section>
+
+<section id="errori">
+<h2><span class="n">6</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Confondere «appartiene» e «è contenuto»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\{1\} \in \{1, 2\}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(1 \in \{1, 2\}\) &nbsp; e &nbsp; \(\{1\} \subseteq \{1, 2\}\)</p>
+    <p class="why">Come accorgersene: gli elementi di \(\{1, 2\}\) sono scritti tra le graffe, e sono 1 e 2. La scritta \(\{1\}\) nell'elenco non c'è.</p>
+  </div>
+  <div class="err">
+    <h3>Scambiare l'insieme vuoto con zero</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\varnothing = \{0\}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\{0\}\) ha un elemento, il numero 0. \(\varnothing\) non ne ha nessuno.</p>
+    <p class="why">Conta nelle equazioni: «la soluzione è 0» e «non ci sono soluzioni» sono due risposte diverse.</p>
+  </div>
+  <div class="err">
+    <h3>Sommare due gruppi che si sovrappongono</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>18 bevono caffè e 14 tè, quindi 32 bevono qualcosa.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Si tolgono i 6 contati due volte: \(18 + 14 - 6 = 26\).</p>
+    <p class="why">Come accorgersene: chiedersi sempre se un elemento può stare in entrambi i gruppi. Si sommano senza correzioni solo i gruppi che non hanno niente in comune.</p>
+  </div>
+  <div class="err">
+    <h3>Negare senza scambiare «e» con «o»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Il contrario di «\(x \geq 2\) e \(x &lt; 5\)» è «\(x &lt; 2\) e \(x \geq 5\)».</p>
+    <p class="verdict yes">Corretto</p>
+    <p>«\(x &lt; 2\) <strong>o</strong> \(x \geq 5\)».</p>
+    <p class="why">Come accorgersene: nessun numero è insieme minore di 2 e almeno 5. Una frase e la sua negazione devono spartirsi tutti i numeri, senza lasciarne fuori nessuno.</p>
+  </div>
+  <div class="err">
+    <h3>Usare l'inversa come se fosse gratis</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«Se piove la strada è bagnata. La strada è bagnata, quindi ha piovuto.»</p>
+    <p class="verdict yes">Corretto</p>
+    <p>«La strada non è bagnata, quindi non ha piovuto.» È la contronominale.</p>
+    <p class="why">Come accorgersene: cercare un altro modo di ottenere la tesi. Potrebbe essere passato chi lava le strade.</p>
+  </div>
+  <div class="err">
+    <h3>Negare «tutti» con «nessuno»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Il contrario di «tutti i cigni sono bianchi» è «nessun cigno è bianco».</p>
+    <p class="verdict yes">Corretto</p>
+    <p>«C'è almeno un cigno che non è bianco.»</p>
+    <p class="why">Come accorgersene: con cigni bianchi e cigni neri sarebbero false entrambe le frasi. Una frase e la sua negazione non possono essere false insieme.</p>
+  </div>
+  <div class="err">
+    <h3>Concludere da molti esempi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«L'ho provato con dieci numeri e funziona sempre, quindi è vero.»</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Gli esempi servono a farsi un'idea o a trovare un controesempio. Per un «per ogni» serve un ragionamento.</p>
+    <p class="why">\(n^2 + n + 41\) dà un numero primo per 40 valori di fila, e al quarantunesimo smette.</p>
+  </div>
+  <div class="err">
+    <h3>Leggere «solo se» come «se»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«Passo solo se studio» vuol dire: se studio, passo.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Vuol dire: se passo, ho studiato. Studiare è necessario, non è detto che basti.</p>
+    <p class="why">Come accorgersene: chiedersi che cosa smentirebbe la frase. Qui è chi passa senza aver studiato, non chi studia e non passa.</p>
+  </div>
+  <div class="err">
+    <h3>Dimostrare partendo dalla tesi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«Voglio dimostrare \(A\). Da \(A\) ricavo \(1 = 1\), che è vero. Quindi \(A\) è vera.»</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Si parte da cose note e si arriva ad \(A\). Oppure si controlla che ogni passaggio sia un \(\Leftrightarrow\).</p>
+    <p class="why">Come accorgersene: lo stesso metodo «dimostrerebbe» che \(-1 = 1\), elevando al quadrato.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">7</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione.</p>
+
+<h3>Livello 1: meccanici</h3>
+
+<div class="ex">
+  <p class="q" data-n="1">Sia \(A\) l'insieme dei divisori positivi di 12 e \(B\) quello dei divisori positivi di 18. Scrivi per elenco \(A \cap B\), \(A \cup B\), \(A \setminus B\), \(B \setminus A\). Che cosa rappresenta il più grande elemento di \(A \cap B\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(A = \{1, 2, 3, 4, 6, 12\}\) e \(B = \{1, 2, 3, 6, 9, 18\}\).</p>
+    <p>\(A \cap B = \{1, 2, 3, 6\}\), \(A \cup B =\) \(\{1, 2, 3, 4, 6, 9, 12, 18\}\), \(A \setminus B = \{4, 12\}\), \(B \setminus A = \{9, 18\}\).</p>
+    <p>L'intersezione contiene i divisori comuni. Il più grande, 6, è il MCD di 12 e 18.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="2">Sia \(A = \{1, \{1\}, 2\}\). Quali di queste scritture sono vere?<br>a) \(\{1\} \in A\)<br>b) \(\{1\} \subseteq A\)<br>c) \(\{2\} \in A\)<br>d) \(\{2\} \subseteq A\)<br>e) \(\varnothing \in A\)<br>f) \(\varnothing \subseteq A\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Gli elementi di \(A\) sono tre: il numero 1, l'insieme \(\{1\}\), il numero 2.</p>
+    <p>a) Vera: \(\{1\}\) è nell'elenco. b) Vera anche questa, per un altro motivo: il numero 1 è un elemento di \(A\).</p>
+    <p>c) Falsa: nell'elenco c'è 2, non \(\{2\}\). d) Vera.</p>
+    <p>e) Falsa: il vuoto non è nell'elenco. f) Vera, come per ogni insieme.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="3">Siano \(A = (-1, 4]\) e \(B = [2, 6)\), intervalli di \(\mathbb{R}\). Trova \(A \cap B\), \(A \cup B\), \(A \setminus B\) e \(\overline{A}\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(A \cap B = [2, 4]\): 2 è compreso perché sta in tutti e due, 4 pure.</p>
+    <p>\(A \cup B = (-1, 6)\).</p>
+    <p>\(A \setminus B = (-1, 2)\): qui 2 è escluso, proprio perché appartiene a \(B\).</p>
+    <p>\(\overline{A} = (-\infty, -1] \cup (4, +\infty)\): negando, estremo compreso ed escluso si scambiano.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="4">Quali di queste sono partizioni di \(\mathbb{Z}\)? Se non lo sono, di' quale condizione manca.<br>a) i negativi, \(\{0\}\), i positivi<br>b) i multipli di 2 e i multipli di 3<br>c) i numeri minori di 10 e quelli maggiori di 10</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Sì: ogni intero sta in uno e in uno solo dei tre.</p>
+    <p>b) No, per due motivi. 6 sta in entrambi, quindi non sono disgiunti. 1 non sta in nessuno dei due, quindi non coprono tutto.</p>
+    <p>c) No: sono disgiunti, ma manca 10.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="5">Scrivi ogni frase nella forma «se… allora…».<br>a) Vinco solo se gioco.<br>b) Basta un clic per comprare.<br>c) Ogni quadrato è un rombo.<br>d) Resto a casa, a meno che non smetta di piovere.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Se vinco, allora ho giocato.</p>
+    <p>b) Se faccio clic, allora compro.</p>
+    <p>c) Se una figura è un quadrato, allora è un rombo.</p>
+    <p>d) Se non smette di piovere, allora resto a casa.</p>
+    <p>a) e b) hanno il verso opposto: giocare è necessario per vincere, il clic è sufficiente per comprare.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="6">Scrivi la negazione di:<br>a) \(x > 3\)<br>b) «\(x = 0\) o \(y = 0\)»<br>c) «tutti i gatti sono neri»<br>d) «esiste un numero primo pari»<br>e) «se piove, la partita è annullata»</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(x \leq 3\).</p>
+    <p>b) \(x \neq 0\) e \(y \neq 0\).</p>
+    <p>c) C'è almeno un gatto che non è nero.</p>
+    <p>d) Nessun numero primo è pari. (È falsa, perché 2 è primo: infatti la frase di partenza è vera.)</p>
+    <p>e) Piove e la partita non è annullata.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="7">Scrivi l'inversa e la contronominale di «se \(n\) è multiplo di 10, allora è multiplo di 5». Quali sono vere?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La frase è vera: \(10k = 5 \cdot (2k)\).</p>
+    <p>Inversa: «se \(n\) è multiplo di 5, allora è multiplo di 10». Falsa: 15.</p>
+    <p>Contronominale: «se \(n\) non è multiplo di 5, allora non è multiplo di 10». Vera, perché equivale alla frase di partenza.</p>
+  </div></details>
+</div>
+
+<h3>Livello 2: di ragionamento</h3>
+
+<div class="ex">
+  <p class="q" data-n="8">In un gruppo di 40 persone 25 parlano inglese, 18 francese, 5 nessuna delle due lingue. Quante le parlano entrambe? Quante parlano solo inglese?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Almeno una lingua: \(40 - 5 = 35\). Dalla formula dell'unione: \(35 = 25 + 18 - |A \cap B|\), quindi \(|A \cap B| = 43 - 35 = 8\).</p>
+    <p>Solo inglese: \(25 - 8 = 17\). Controllo: solo francese 10, e \(17 + 8 + 10 + 5 = 40\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="9">Che cosa si può dire di \(A\) e \(B\) se \(A \cap B = A\)? E se \(A \cup B = A\)? Aiutati con un disegno.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(A \cap B = A\) dice che tenendo solo gli elementi di \(A\) che stanno in \(B\) non se ne perde nessuno. Quindi \(A \subseteq B\).</p>
+    <p>\(A \cup B = A\) dice che aggiungendo ad \(A\) gli elementi di \(B\) non arriva niente di nuovo. Quindi \(B \subseteq A\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="10">Mostra che i multipli sia di 4 sia di 6 sono esattamente i multipli di 12.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Prima inclusione: \(12k = 4 \cdot (3k) = 6 \cdot (2k)\), quindi ogni multiplo di 12 è multiplo di 4 e di 6.</p>
+    <p>Seconda inclusione: sia \(n\) multiplo di 4 e di 6. Essendo multiplo di 6 è \(n = 6m\). Dividendo per 2, \(3m\) deve essere pari, perché \(n\) è multiplo di 4. Se \(m\) fosse dispari \(3m\) sarebbe dispari, quindi \(m = 2k\) e \(n = 12k\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="11">Quattro carte hanno un numero su una faccia e un colore sull'altra. Vedi: <strong>8</strong>, <strong>5</strong>, <strong>blu</strong>, <strong>rosso</strong>. Quali carte devi girare, e solo quelle, per controllare la regola «se il numero è pari, il retro è blu»?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La regola è violata solo da una carta con numero pari e retro non blu. Si girano le carte che potrebbero essere così: <strong>8</strong> (potrebbe avere dietro il rosso) e <strong>rosso</strong> (potrebbe avere dietro un pari).</p>
+    <p>Il 5 non serve: la regola non parla dei dispari. Il blu nemmeno: se dietro ci fosse un dispari, la regola non sarebbe violata. Girare il blu significa controllare l'inversa.</p>
+    <p>È una variante di un celebre esperimento dello psicologo Peter Wason (1966). La maggior parte delle persone sbaglia, di solito scegliendo l'8 e il blu.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="12">La prima condizione è necessaria, sufficiente, entrambe le cose o nessuna delle due, per la seconda?<br>a) \(n\) è pari; \(n\) è multiplo di 6.<br>b) \(x > 0\); \(x^2 > 0\).<br>c) \(x = 0\) o \(y = 0\); \(x \cdot y = 0\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Necessaria, non sufficiente: ogni multiplo di 6 è pari, ma 2 è pari e non è multiplo di 6.</p>
+    <p>b) Sufficiente, non necessaria: anche \(x = -1\) ha quadrato positivo.</p>
+    <p>c) Entrambe: se un fattore è zero il prodotto è zero, e se nessuno dei due è zero il prodotto non lo è (contronominale).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="13">Quali ragionamenti sono validi?<br>a) Se nevica, la scuola è chiusa. La scuola è aperta. Quindi non nevica.<br>b) Se nevica, la scuola è chiusa. Non nevica. Quindi la scuola è aperta.<br>c) Se studio, passo. Se passo, festeggio. Non ho festeggiato. Quindi non ho studiato.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Valido: dalla tesi negata si risale all'ipotesi negata.</p>
+    <p>b) Non valido: la scuola può essere chiusa per un altro motivo, per esempio perché è domenica.</p>
+    <p>c) Valido: le due implicazioni in fila danno «se studio, festeggio», e poi si usa la contronominale.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="14">Vero o falso, con \(x\) e \(y\) interi?<br>a) \(\forall x\ \exists y : x + y = 0\)<br>b) \(\exists y\ \forall x : x + y = 0\)<br>c) \(\exists y\ \forall x : x \cdot y = 0\)<br>d) \(\forall x\ \exists y : x \cdot y = 1\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Vero: \(y = -x\), che cambia con \(x\).</p>
+    <p>b) Falso: un solo \(y\) dovrebbe essere l'opposto di tutti i numeri.</p>
+    <p>c) Vero: \(y = 0\) va bene per ogni \(x\).</p>
+    <p>d) Falso: controesempio \(x = 2\). Servirebbe \(y = \frac{1}{2}\), che non è intero.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="15">Nega «ogni cliente ha comprato almeno un libro che costa più di 10 euro».</p>
+  <details><summary>Soluzione</summary><div>
+    <p>«C'è un cliente che non ha comprato nessun libro da più di 10 euro.» Cioè: tutti i libri che ha comprato costano al massimo 10 euro.</p>
+    <p>Il cliente che non ha comprato niente rientra nella negazione: «tutti i libri che ha comprato costano al massimo 10 euro» è vera a vuoto.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="16">Confronta, con \(x\) reale:<br>a) «esiste \(x\) tale che \(x &gt; 0\), ed esiste \(x\) tale che \(x &lt; 0\)»<br>b) «esiste \(x\) tale che \(x &gt; 0\) e \(x &lt; 0\)»<br>Sono equivalenti? Che cosa cambia?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) è vera: 1 per la prima parte, \(-1\) per la seconda. b) è falsa: nessun numero è insieme positivo e negativo.</p>
+    <p>In a) la lettera \(x\) compare in due frasi separate e può indicare due numeri diversi. In b) deve essere lo stesso. «Esiste» non si distribuisce sulla «e».</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="17">Trova l'errore. «Dimostro che la somma di due dispari è un multiplo di 4 meno 2. Due dispari si scrivono \(2k + 1\) e \(2k + 1\). La somma è \(4k + 2\), cioè \(4(k + 1) - 2\).»</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La conclusione è falsa: \(1 + 3 = 4\), che non è un multiplo di 4 meno 2.</p>
+    <p>L'errore è usare la stessa lettera per due numeri qualsiasi: così si è dimostrato solo che un dispari sommato a se stesso ha quella forma. Servono \(2a + 1\) e \(2b + 1\), e la somma è \(2(a + b + 1)\): pari, e niente di più.</p>
+  </div></details>
+</div>
+
+<h3>Livello 3: di sfida</h3>
+
+<div class="ex">
+  <p class="q" data-n="18">Dimostra che, per \(n\) intero, se \(n^2\) è pari allora \(n\) è pari. Suggerimento: passa alla contronominale.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La contronominale è «se \(n\) è dispari allora \(n^2\) è dispari». Un dispari si scrive \(n = 2k + 1\).</p>
+    <p>Con la distributiva:</p>
+    \[ \begin{aligned} n^2 &= (2k+1)(2k+1) \\ &= 4k^2 + 2k + 2k + 1 \\ &= 2(2k^2 + 2k) + 1 \end{aligned} \]
+    <p>È un pari più 1, quindi è dispari. La contronominale è vera, e con lei la frase di partenza.</p>
+    <p>Partire da «\(n^2\) è pari» sarebbe stato scomodo: da un quadrato non si risale facilmente a \(n\). Questo risultato serve nel Capitolo 5 per \(\sqrt{2}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="19">Quanti sottoinsiemi di \(\{a, b, c, d, e\}\) contengono \(a\)? Quanti contengono \(a\) ma non \(b\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La decisione su \(a\) è già presa: ne restano quattro. \(2^4 = 16\), la metà del totale.</p>
+    <p>Se sono già prese le decisioni su \(a\) e su \(b\) ne restano tre: \(2^3 = 8\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="20">Su un'isola ogni abitante o dice sempre la verità o mente sempre. Incontri Ada e Bice. Ada dice: «Almeno una di noi due mente sempre». Chi è chi?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Supponiamo che Ada menta. Allora «almeno una di noi mente» sarebbe vera, proprio grazie a lei. Ma una bugiarda non dice cose vere: impossibile.</p>
+    <p>Quindi Ada dice la verità, e la sua frase è vera: almeno una delle due mente. Non è Ada, dunque è Bice.</p>
+    <p>Gli indovinelli di questo tipo sono stati resi famosi dal logico Raymond Smullyan.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="21">Dimostra per assurdo che non esiste un numero razionale positivo più piccolo di tutti gli altri. Perché lo stesso ragionamento non funziona con gli interi positivi?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Supponiamo che esista, e chiamiamolo \(r\). Allora \(\dfrac{r}{2}\) è razionale, è positivo ed è minore di \(r\). Ma \(r\) era il più piccolo: contraddizione.</p>
+    <p>Con gli interi il passaggio «\(\dfrac{r}{2}\) è ancora del tipo giusto» cade: metà di 1 non è un intero. Infatti 1 è il più piccolo intero positivo.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="22">Dov'è l'errore? Sia \(a = b\), con \(a\) diverso da zero. Allora \(a^2 = ab\). Togliendo \(b^2\): \(a^2 - b^2 = ab - b^2\), cioè \((a + b)(a - b) = b(a - b)\). Dividendo: \(a + b = b\). Poiché \(a = b\), si ha \(2b = b\), quindi \(2 = 1\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Che \((a + b)(a - b)\) sia \(a^2 - b^2\) si controlla con la distributiva: \(a^2 - ab + ab - b^2\). Fin lì è tutto giusto.</p>
+    <p>L'errore è la divisione per \(a - b\), che vale zero perché \(a = b\). La riga prima diceva \(0 = 0\), vera; quella dopo è falsa.</p>
+    <p>Il passaggio «divido i due lati» è un \(\Rightarrow\) solo se il divisore non è zero. È lo stesso errore di \(x^2 = 5x\), ma nascosto da una lettera.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">8</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div><div class="formula">\(\{1, 2, 3\} = \{3, 1, 2, 2\}\)</div><p class="from">Un insieme risponde solo a «c'è o non c'è?». (1.1)</p></div>
+  <div><div class="formula">\(2 \in A \qquad \{2\} \subseteq A\)</div><p class="from">Elemento dentro un insieme; insieme dentro un insieme. (1.3)</p></div>
+  <div><div class="formula">\(\varnothing \subseteq B\) sempre</div><p class="from">Nel vuoto non c'è nessuno che possa smentirlo. (1.3)</p></div>
+  <div><div class="formula">\(n\) elementi, \(2^n\) sottoinsiemi</div><p class="from">Una scelta «dentro o fuori» per ogni elemento. (1.4)</p></div>
+  <div><div class="formula">\(|A \cup B| = |A| + |B| - |A \cap B|\)</div><p class="from">La parte comune è stata contata due volte. (2.2)</p></div>
+  <div><div class="formula">\(A = B\): \(A \subseteq B\) e \(B \subseteq A\)</div><p class="from">Doppia inclusione: due cose da dimostrare. (2.3)</p></div>
+  <div><div class="formula">\(|A \times B| = |A| \cdot |B|\)</div><p class="from">Le coppie ordinate riempiono una griglia. (2.4)</p></div>
+  <div><div class="formula">«o» comprende «entrambi»</div><p class="from">Convenzione: corrisponde all'unione. (3.2)</p></div>
+  <div><div class="formula">\(\neg(P \land Q) = \neg P \lor \neg Q\)</div><p class="from">Perché una «e» cada basta che cada un pezzo. (3.3)</p></div>
+  <div><div class="formula">\(\neg(P \lor Q) = \neg P \land \neg Q\)</div><p class="from">Perché una «o» cada devono cadere tutti i pezzi. (3.3)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) falsa solo con \(P\) vera, \(Q\) falsa</div><p class="from">Cerchio dentro cerchio; una promessa violata. (3.4)</p></div>
+  <div><div class="formula">\(\neg(P \Rightarrow Q) = P \land \neg Q\)</div><p class="from">È l'unico caso in cui la promessa è violata. (3.4)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) equivale a \(\neg Q \Rightarrow \neg P\)</div><p class="from">Fuori dal cerchio grande si è fuori anche dal piccolo. L'inversa è un'altra cosa. (3.5)</p></div>
+  <div><div class="formula">\(P\) sufficiente, \(Q\) necessaria</div><p class="from">In \(P \Rightarrow Q\): \(P\) è il cerchio piccolo, \(Q\) il grande. (3.5)</p></div>
+  <div><div class="formula">\(\Rightarrow\) aggiunge soluzioni, \(\Leftarrow\) le perde</div><p class="from">Elevare al quadrato; dividere per qualcosa che può essere zero. (3.6)</p></div>
+  <div><div class="formula">\(\forall\): basta un controesempio. \(\exists\): basta un esempio</div><p class="from">«Per ogni» è una lunga «e», «esiste» una lunga «o». (4.1, 4.2)</p></div>
+  <div><div class="formula">\(\neg \forall = \exists \neg \qquad \neg \exists = \forall \neg\)</div><p class="from">De Morgan sulla lunga «e» e sulla lunga «o». (4.3)</p></div>
+  <div><div class="formula">\(\forall x\, \exists y\) non è \(\exists y\, \forall x\)</div><p class="from">Un punto per colonna, oppure una riga piena. (4.5)</p></div>
+  <div><div class="formula">\([2, 5)\) è \(2 \leq x &lt; 5\)</div><p class="from">Quadra: compreso. Tonda: escluso. (1.5)</p></div>
+  <div><div class="formula">\(A \setminus B = A \cap \overline{B}\)</div><p class="from">«In A e non in B». (2.5)</p></div>
+  <div><div class="formula">Tre insiemi: \(+\) singoli, \(-\) coppie, \(+\) terna</div><p class="from">Chi sta in tutti e tre è contato 3 volte e tolto 3. (2.6)</p></div>
+  <div><div class="formula">Partizione: copre tutto, senza sovrapposizioni</div><p class="from">Ogni elemento sta in un pezzo e in uno solo. (2.7)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) equivale a \(\neg P \lor Q\)</div><p class="from">La promessa è mantenuta se la condizione non si verifica, o se si fa quanto promesso. (3.7)</p></div>
+  <div><div class="formula">«\(P\) solo se \(Q\)» è \(P \Rightarrow Q\)</div><p class="from">Senza Q niente P: è la contronominale. (3.8)</p></div>
+  <div><div class="formula">Ogni \(P\) è \(Q\): \(\Rightarrow\). Qualche \(P\) è \(Q\): \(\land\)</div><p class="from">Con «per ogni» si restringe con un «se», con «esiste» si aggiunge una richiesta. (4.6)</p></div>
+  <div><div class="formula">\(\exists!\): almeno uno e al massimo uno</div><p class="from">Esistenza e unicità si dimostrano a parte. (4.7)</p></div>
+  <div><div class="formula">Diretta, contronominale, assurdo, casi</div><p class="from">Quattro schemi, dalle regole di «se… allora» e dalle partizioni. (parte 5)</p></div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">9</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso, in 70 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 2 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>«Ogni multiplo di 6 è multiplo di 3.» Quali di questi ragionamenti sono validi, e perché?<br>a) 15 è multiplo di 3, quindi è multiplo di 6.<br>b) 20 non è multiplo di 3, quindi non è multiplo di 6.</p></li>
+  <li><p>Vero o falso?<br>a) \(0 \in \varnothing\)<br>b) \(\varnothing \subseteq \{0\}\)<br>c) \(\{2\} \in \{1, 2, 3\}\)<br>d) \(\{x \in \mathbb{Z} \mid x^2 = 4\} = \{2, -2\}\)</p></li>
+  <li><p>Un insieme ha 6 elementi.<br>a) Quanti sottoinsiemi ha?<br>b) Quanti di questi contengono un elemento fissato? Spiega come hai contato.</p></li>
+  <li><p>Su 50 persone, 32 hanno la patente dell'auto, 15 quella della moto, 12 entrambe.<br>a) Quante ne hanno almeno una?<br>b) Quante nessuna?</p></li>
+  <li><p>Siano \(A = (-3, 7]\) e \(B = [2, 9)\). Trova:<br>a) \(A \cap B\)<br>b) \(\overline{A}\)</p></li>
+  <li><p>Scrivi la negazione di «se il semaforo è rosso, tutte le auto si fermano».</p></li>
+  <li><p>Considera «se \(n\) è multiplo di 9, allora è multiplo di 3». Scrivi:<br>a) l'inversa<br>b) la contronominale<br>Per ciascuna di' se è vera e perché.</p></li>
+  <li><p>Vero o falso, e perché: «per ogni intero \(n\), se \(n\) è multiplo di 6 e di 4, allora è multiplo di 24».</p></li>
+  <li><p>Scrivi la tabella di verità di \(P \Rightarrow Q\) e quella di \(\neg P \lor Q\). Che cosa concludi?</p></li>
+  <li><p>Dimostra che la somma di un multiplo di 6 e di un multiplo di 4 è sempre pari.</p></li>
+  <li><p>Con \(x\) e \(y\) interi, vero o falso, e perché:<br>a) \(\forall x\ \exists y : x + y = 10\)<br>b) \(\exists y\ \forall x : x + y = 10\)</p></li>
+  <li><p>Spiega in poche righe perché la frase «tutti gli elementi dell'insieme vuoto sono verdi» è vera.</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="cap01-soluzioni-verifica.html">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 1. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
+
+</main>
+</body>
+</html>

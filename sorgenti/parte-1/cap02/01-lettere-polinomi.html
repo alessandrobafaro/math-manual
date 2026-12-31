@@ -1,0 +1,170 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 2</p>
+<h1>Calcolo letterale</h1>
+
+<p class="lead">Nel calcolo letterale non ci sono regole nuove. C'è la proprietà distributiva, usata in avanti per moltiplicare e all'indietro per scomporre. Quasi tutte le formule imparate a memoria a scuola sono rettangoli tagliati a pezzi.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Un conto con i numeri risponde a una domanda sola. Un conto con le lettere risponde a tutte le domande di quel tipo insieme: \(7 \cdot 13 = 91\) vale per 7 e 13, \((a + b)(a - b) = a^2 - b^2\) vale per qualunque coppia di numeri.</p>
+<p>In più, le lettere permettono di riscrivere. La stessa quantità può avere molte forme, e ogni forma mostra una cosa diversa. Da \(x^2 - 5x + 6\) non si capisce per quali \(x\) il risultato è zero. Da \((x - 2)(x - 3)\) si legge subito: per 2 e per 3. Sono lo stesso polinomio.</p>
+<p>Dove si usa dopo: le frazioni algebriche (Capitolo 3) si semplificano solo dopo aver scomposto; le equazioni di secondo grado (Capitolo 6) si risolvono con il completamento del quadrato, paragrafo 4.6; i coefficienti del paragrafo 4.5 tornano nel calcolo combinatorio (Capitolo 15); le derivate dei polinomi (Capitolo 17) nascono da \((x + h)^n\).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP0}}">Capitolo 0</a> servono la distributiva, la regola dei segni, le potenze e la divisione con resto. Dal <a href="{{CAP1}}">Capitolo 1</a> servono il controesempio, l'identità e le prime dimostrazioni. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché \(2x + 3x\) fa \(5x\), mentre \(2x + 3x^2\) non si può unire?</li>
+  <li>Che cosa manca in \(a^2 + b^2\) per arrivare a \((a + b)^2\)?</li>
+  <li>Perché \(a^2 - b^2\) è uguale a \((a + b)(a - b)\)?</li>
+  <li>Perché il resto della divisione di \(P(x)\) per \(x - 2\) è \(P(2)\)?</li>
+  <li>Nella regola di Ruffini, perché si scende, si moltiplica e si somma?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 2.2, 4.1, 4.2, 5.4 e 5.5.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#lettere">Lettere al posto dei numeri</a></li>
+  <li><a href="#monomi">Monomi</a></li>
+  <li><a href="#polinomi">Polinomi</a></li>
+  <li><a href="#notevoli">Prodotti notevoli</a></li>
+  <li><a href="#divisione">Divisione tra polinomi</a></li>
+  <li><a href="#scomposizione">Scomposizione</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="lettere">
+<h2><span class="n">1</span>Lettere al posto dei numeri</h2>
+
+<h3><span class="n">1.1</span>Un trucco che funziona sempre</h3>
+<p>Pensa un numero. Raddoppialo, aggiungi 10, dividi per 2, togli il numero che avevi pensato. Il risultato è 5.</p>
+<p>Funziona con 3, con 100 e con \(-7\). Per sapere se funziona <em>sempre</em> non basta provare: gli esempi non dimostrano (Capitolo 1, paragrafo 4.2). Serve un calcolo che non dipenda dal numero scelto. Lo chiamiamo \(n\) e facciamo i conti senza sapere quanto vale:</p>
+\[ \frac{2n + 10}{2} - n = n + 5 - n = 5 \]
+<p>Una riga sola sostituisce infinite prove. È lo scopo delle lettere.</p>
+<p>La stessa lettera può avere tre ruoli diversi, e conviene chiedersi ogni volta qual è:</p>
+<ul>
+  <li><strong>un numero qualunque</strong>, come in \(2(n + 5) = 2n + 10\): la frase vale per ogni \(n\);</li>
+  <li><strong>un numero da trovare</strong>, come in \(2n + 10 = 16\): è un'equazione, e se ne occupa il Capitolo 4;</li>
+  <li><strong>un numero fissato ma non precisato</strong>, come \(a\) in «il quadrato di lato \(a\)»: si chiama anche <em>parametro</em>.</li>
+</ul>
+
+<h3><span class="n">1.2</span>Scrittura e valore</h3>
+<p>Il segno di moltiplicazione si omette: \(3ab\) è \(3 \cdot a \cdot b\). Il numero va davanti. Il coefficiente 1 non si scrive: \(x\) è \(1x\), \(-x\) è \(-1x\).</p>
+<p>L'ordine delle operazioni resta quello del Capitolo 0. In \(3x^2\) l'esponente riguarda solo \(x\); per elevare tutto si scrive \((3x)^2\), che vale \(9x^2\).</p>
+<p>Un'<strong>espressione letterale</strong> diventa un numero quando si dà un valore alle lettere. Il numero va messo <strong>tra parentesi</strong>, perché prende il posto della lettera tutto intero, segno compreso. Per \(x = -3\):</p>
+\[ \begin{aligned} x^2 &= (-3)^2 = 9 \\ -x^2 &= -(-3)^2 = -9 \\ 2x^2 - 5x &= 2 \cdot (-3)^2 - 5 \cdot (-3) \\ &= 18 + 15 = 33 \end{aligned} \]
+<p>Senza parentesi la seconda riga diventerebbe \(--3^2\), che non significa niente, e la terza perderebbe un segno.</p>
+
+<h3><span class="n">1.3</span>Quando due scritture sono la stessa cosa</h3>
+<p>\(2(x + 1)\) e \(2x + 2\) danno lo stesso risultato per ogni \(x\): si possono scambiare in qualunque calcolo. Tutto il capitolo consiste nel passare da una scrittura a un'altra equivalente.</p>
+<p>Come si controlla?</p>
+<ul>
+  <li><strong>Per smentire basta un valore.</strong> \((x + 1)^2\) e \(x^2 + 1\) sono diverse: con \(x = 1\) danno 4 e 2.</li>
+  <li><strong>Per confermare serve un motivo</strong>, cioè una catena di proprietà. Con \(x = 0\) le stesse due espressioni danno 1 e 1, ma è un caso.</li>
+</ul>
+<p>Provare un numero resta un ottimo controllo dei propri conti, se si evitano 0 e 1: con questi due valori troppe cose diverse coincidono. Meglio 2, 3 o 10. Nel paragrafo 5.6 si vedrà che per i polinomi un numero <em>sufficiente</em> di prove diventa una vera dimostrazione.</p>
+
+<h3><span class="n">1.4</span>Dalle parole alle formule</h3>
+<p>La difficoltà è l'ordine: in italiano l'ultima operazione è spesso la prima parola. «Il doppio della somma di \(a\) e \(b\)» è un doppio, e quello che si raddoppia è una somma: \(2(a + b)\). «La somma del doppio di \(a\) e di \(b\)» è una somma: \(2a + b\).</p>
+<p>Quantità legate tra loro si scrivono con la stessa lettera: tre interi consecutivi sono \(n\), \(n + 1\), \(n + 2\).</p>
+<p>Il numero con decine \(d\) e unità \(u\) è \(10d + u\). Non è \(du\), che sarebbe un prodotto.</p>
+</section>
+
+<section id="monomi">
+<h2><span class="n">2</span>Monomi</h2>
+
+<h3><span class="n">2.1</span>Solo moltiplicazioni</h3>
+<p>Un <strong>monomio</strong> è un prodotto di numeri e lettere, con le lettere elevate a esponenti naturali: \(5x^2y\), \(-\frac{2}{3}a^3\), \(x\), \(7\).</p>
+<p>In \(5x^2y\) il numero 5 è il <strong>coefficiente</strong>, \(x^2y\) è la <strong>parte letterale</strong>. Il <strong>grado</strong> conta i fattori letterali: \(x^2y = x \cdot x \cdot y\) ha grado 3. Un numero diverso da zero ha grado 0, perché non ha lettere. Al monomio 0 non si assegna un grado.</p>
+<p>Non sono monomi \(x + 1\), che è una somma, e \(\frac{1}{x}\), che divide per una lettera.</p>
+<p>Il grado ha un significato geometrico. Se \(x\) è una lunghezza, \(3x\) è una lunghezza, \(3x^2\) un'area, \(3x^3\) un volume.</p>
+
+<h3><span class="n">2.2</span>Sommare: solo pezzi della stessa forma</h3>
+<p>\(2x + 3x = 5x\) è la distributiva letta all'indietro: \(2x + 3x = (2 + 3)x\). Si possono raccogliere solo fattori comuni, quindi la parte letterale deve essere la stessa.</p>
+<p>Due monomi con la stessa parte letterale si dicono <strong>simili</strong>. L'ordine delle lettere non conta: \(3xy\) e \(5yx\) sono simili, \(3x^2y\) e \(3xy^2\) no.</p>
+<div class="rule-box">
+  <p class="tag">Somma</p>
+  <p>Si sommano solo i monomi simili: si sommano i coefficienti, la parte letterale resta. È la distributiva, \(ma + na = (m + n)a\).</p>
+</div>
+<p>La somma \(5x^2 + 2x\) invece resta com'è. Non è un conto lasciato a metà: è già il risultato.</p>
+
+<h3><span class="n">2.3</span>Moltiplicare, elevare, dividere</h3>
+<p>Nei prodotti non serve che i monomi siano simili. Si possono riordinare i fattori, e poi si contano:</p>
+\[ \begin{aligned} & (3x^2y) \cdot (-2xy^3) \\ &= (3 \cdot (-2)) \cdot (x^2 \cdot x) \cdot (y \cdot y^3) \\ &= -6x^3y^4 \end{aligned} \]
+<p>I gradi si sommano: \(3 + 4 = 7\).</p>
+<p>In una potenza l'esponente tocca ogni fattore, coefficiente compreso:</p>
+\[ (-2x^2y)^3 = (-2)^3 \cdot (x^2)^3 \cdot y^3 = -8x^6y^3 \]
+<p>Nella divisione i fattori di sotto si cancellano con altrettanti di sopra:</p>
+\[ \begin{aligned} & (12x^5y^2) : (-4x^2y) \\ &= \frac{12}{-4} \cdot \frac{x^5}{x^2} \cdot \frac{y^2}{y} = -3x^3y \end{aligned} \]
+<p>Il risultato è un monomio solo se sopra ci sono abbastanza fattori di ogni lettera. \(x^2 : x^5\) è \(\frac{1}{x^3}\), una frazione algebrica: argomento del Capitolo 3. E la divisione presuppone \(x\) e \(y\) diversi da zero.</p>
+
+<h3><span class="n">2.4</span>Massimo comune divisore e minimo comune multiplo</h3>
+<p>Le lettere si comportano come i numeri primi del Capitolo 0. \(12x^3y\) e \(18x^2z\) si scompongono così:</p>
+\[ \begin{aligned} 12x^3y &= 2^2 \cdot 3 \cdot x^3 \cdot y \\ 18x^2z &= 2 \cdot 3^2 \cdot x^2 \cdot z \end{aligned} \]
+<ul>
+  <li><strong>MCD:</strong> i fattori comuni, con l'esponente più piccolo: \(6x^2\).</li>
+  <li><strong>mcm:</strong> tutti i fattori, con l'esponente più grande: \(36x^3yz\).</li>
+</ul>
+<p>Il MCD serve per raccogliere (paragrafo 6.2), il mcm per sommare le frazioni algebriche (Capitolo 3).</p>
+</section>
+
+<section id="polinomi">
+<h2><span class="n">3</span>Polinomi</h2>
+
+<h3><span class="n">3.1</span>Che cos'è un polinomio</h3>
+<p>Un <strong>polinomio</strong> è una somma di monomi, detti <strong>termini</strong>. Le differenze sono comprese: \(x^2 - 3x\) è \(x^2 + (-3x)\). Il segno fa parte del termine.</p>
+<p>Prima di tutto si <strong>riduce</strong>, cioè si sommano i termini simili. Poi conviene ordinarlo, dall'esponente più alto al più basso:</p>
+\[ 4x - x^3 + 2 + 3x = -x^3 + 7x + 2 \]
+<p>Questo polinomio ha <strong>grado</strong> 3, l'esponente più alto dopo la riduzione. Il suo <strong>coefficiente direttivo</strong>, quello del termine di grado massimo, è \(-1\). Il <strong>termine noto</strong>, quello senza lettere, è 2. Manca il termine in \(x^2\): il suo coefficiente è 0, e in alcuni calcoli bisognerà scriverlo.</p>
+<p>Un polinomio ordinato somiglia a un numero scritto in cifre:</p>
+\[ \begin{aligned} 352 &= 3 \cdot 10^2 + 5 \cdot 10 + 2 \\ P(x) &= 3 \cdot x^2 + 5 \cdot x + 2 \end{aligned} \]
+<p>Le cifre sono i coefficienti, e al posto di 10 c'è \(x\). Per questo le operazioni in colonna funzionano anche qui, anzi sono più semplici: non ci sono riporti, perché nessun numero di \(x\) diventa da solo un \(x^2\).</p>
+<p>\(P(x)\) si legge «P di x» e indica un polinomio nella lettera \(x\). \(P(2)\) è il suo valore per \(x = 2\): qui \(3 \cdot 4 + 5 \cdot 2 + 2 = 24\). Le parentesi non indicano un prodotto.</p>
+<p>Due polinomi ridotti sono <strong>uguali</strong> quando hanno gli stessi coefficienti. In quel caso danno gli stessi valori per ogni \(x\). Che valga anche il contrario non è scontato, e si dimostra nel paragrafo 5.6.</p>
+<p>Con più lettere il grado è quello del termine di grado più alto: \(x^2y + xy + y^2\) ha grado 3. Se tutti i termini hanno lo stesso grado il polinomio si dice <strong>omogeneo</strong>: è il caso di \(a^2 + 2ab + b^2\).</p>
+
+<h3><span class="n">3.2</span>Somma e differenza</h3>
+<p>Si sommano i termini simili. L'unica attenzione è per il meno davanti a una parentesi, che moltiplica per \(-1\) <em>tutti</em> i termini (Capitolo 0, paragrafo 1.8):</p>
+\[ \begin{aligned} & (3x^2 - x + 4) - (x^2 - 5x + 1) \\ &= 3x^2 - x + 4 - x^2 + 5x - 1 \\ &= 2x^2 + 4x + 3 \end{aligned} \]
+<p><strong>Controllo</strong> con \(x = 2\): \(14 - (-5) = 19\), e \(8 + 8 + 3 = 19\).</p>
+<p>Il grado può scendere, se i termini più alti si annullano: \((x^2 + x) - (x^2 - 1) = x + 1\).</p>
+
+<h3><span class="n">3.3</span>Prodotto: ogni termine per ogni termine</h3>
+<p>Un monomio per un polinomio è la distributiva: \(2x(x^2 - 3x + 5) = 2x^3 - 6x^2 + 10x\).</p>
+<p>Per due polinomi la figura è un rettangolo tagliato in entrambe le direzioni.</p>
+<figure class="narrow">
+<!--FIG:prodotto_area-->
+<figcaption>\((x + 3)(x + 2)\). Due pezzi in un lato, due nell'altro: quattro rettangoli.</figcaption>
+</figure>
+\[ \begin{aligned} (x + 3)(x + 2) &= x^2 + 3x + 2x + 6 \\ &= x^2 + 5x + 6 \end{aligned} \]
+<p>La figura vale per lunghezze positive. Il motivo che vale sempre è la distributiva usata due volte. La prima volta \((x + 2)\) si tratta come un numero solo:</p>
+\[ \begin{aligned} (x + 3)(x + 2) &= x(x + 2) + 3(x + 2) \\ &= x^2 + 2x + 3x + 6 \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Prodotto</p>
+  <p>Ogni termine del primo polinomio moltiplica ogni termine del secondo. Con \(m\) e \(n\) termini i prodotti da scrivere sono \(m \cdot n\), prima di ridurre.</p>
+</div>
+<p>Contare i prodotti serve a non dimenticarne. Con molti segni conviene una tabella, che è lo stesso rettangolo:</p>
+<div class="scroll">
+<table>
+  <tr><th>\((2x - 3)(x^2 + 4x - 1)\)</th><th>\(x^2\)</th><th>\(+4x\)</th><th>\(-1\)</th></tr>
+  <tr><th>\(2x\)</th><td>\(2x^3\)</td><td>\(+8x^2\)</td><td>\(-2x\)</td></tr>
+  <tr><th>\(-3\)</th><td>\(-3x^2\)</td><td>\(-12x\)</td><td>\(+3\)</td></tr>
+</table>
+</div>
+<p>I termini simili stanno sulle diagonali. Il risultato è \(2x^3 + 5x^2 - 14x + 3\).</p>
+
+<h3><span class="n">3.4</span>Il grado del prodotto</h3>
+<p>Nel prodotto il termine più alto nasce in un modo solo: dal più alto del primo per il più alto del secondo. Nessun altro prodotto può raggiungerlo, quindi niente può cancellarlo.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Per polinomi diversi da zero, <strong>il grado del prodotto è la somma dei gradi</strong>.</p>
+</div>
+<p>Allo stesso modo il termine noto del prodotto è il prodotto dei termini noti. Primo e ultimo termine si controllano quindi a colpo d'occhio. Nell'esempio sopra: \(2x \cdot x^2 = 2x^3\) e \(-3 \cdot (-1) = 3\).</p>
+<p>La regola tornerà due volte: per mostrare che la divisione ha un solo risultato (5.3) e per sapere quando una scomposizione è finita (6.8).</p>
+</section>

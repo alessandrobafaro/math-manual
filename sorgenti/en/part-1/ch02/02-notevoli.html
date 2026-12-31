@@ -1,0 +1,105 @@
+<section id="notevoli">
+<h2><span class="n">4</span>Special products</h2>
+<p>These are products that come up so often that it pays to recognize them. They add nothing to the rule “every term by every term”: if you forget one, redo the product.</p>
+
+<h3><span class="n">4.1</span>The square of a binomial</h3>
+<figure class="narrow">
+<!--FIG:quadrato_somma-->
+<figcaption>A square of side \(a + b\). The two squares \(a^2\) and \(b^2\) do not fill it: two rectangles \(ab\) are left.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Square of a binomial</p>
+  \[ (a + b)^2 = a^2 + 2ab + b^2 \]
+  <p>By calculation: \((a + b)(a + b) = a^2 + ab + ba + b^2\).</p>
+</div>
+<p>The term \(2ab\) is called the <strong>double product</strong>. It is exactly what is missing in the most common mistake in algebra, \((a + b)^2 = a^2 + b^2\).</p>
+<p>For \((a - b)^2\) no other formula is needed: it is \((a + (-b))^2\). The double product becomes \(-2ab\) and the last square stays positive.</p>
+\[ (a - b)^2 = a^2 - 2ab + b^2 \]
+<figure class="narrow">
+<!--FIG:quadrato_differenza-->
+<figcaption>From the square of side \(a\) remove the strip on the right, \(ab\), and the one at the bottom, \(ab\). The corner \(b^2\) is in both: it has been removed twice and has to be put back once.</figcaption>
+</figure>
+<p>It is the same “remove and put back” as in counting a union (Chapter 1, section 2.2).</p>
+<p>In place of \(a\) and \(b\) you can have anything, as long as it is taken as a whole:</p>
+\[ \begin{aligned} (3x - 2y)^2 &= (3x)^2 - 2 \cdot 3x \cdot 2y + (2y)^2 \\ &= 9x^2 - 12xy + 4y^2 \end{aligned} \]
+<p>It works with numbers too: \(98^2 = (100 - 2)^2 = 10{,}000 - 400 + 4 = 9604\).</p>
+<p>Finally \((a - b)^2 = (b - a)^2\): opposite numbers have the same square.</p>
+
+<h3><span class="n">4.2</span>Sum times difference</h3>
+<figure>
+<!--FIG:somma_differenza-->
+<figcaption>The square \(a^2\) is missing the corner \(b^2\). The yellow strip, moved to the right, turns the shape into a rectangle: base \(a + b\), height \(a - b\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Sum times difference</p>
+  \[ (a + b)(a - b) = a^2 - b^2 \]
+  <p>By calculation: \(a^2 - ab + ba - b^2\). The two mixed products are opposites and cancel out.</p>
+</div>
+<p>To recognize it, look for one term that keeps its sign and one that changes it. In \((-x + 5)(-x - 5)\) the one that keeps it is \(-x\): the result is \((-x)^2 - 25 = x^2 - 25\).</p>
+<p>With numbers: \(47 \cdot 53 = (50 - 3)(50 + 3) = 2500 - 9 = 2491\).</p>
+
+<h3><span class="n">4.3</span>The square of a trinomial</h3>
+<figure class="narrow">
+<!--FIG:quadrato_trinomio-->
+<figcaption>Three pieces per side, nine rectangles. The squares are on the diagonal; off the diagonal every product appears twice.</figcaption>
+</figure>
+\[ \begin{aligned} (a + b + c)^2 = {} & a^2 + b^2 + c^2 \\ & + 2ab + 2ac + 2bc \end{aligned} \]
+<p>The same grid works for four or more terms: all the squares, plus twice every pair.</p>
+
+<h3><span class="n">4.4</span>The cube of a binomial</h3>
+<p>Multiply once more by \(a + b\):</p>
+\[ \begin{aligned} (a + b)^3 &= (a + b)(a^2 + 2ab + b^2) \\ &= a^3 + 2a^2b + ab^2 \\ &\quad + a^2b + 2ab^2 + b^3 \\ &= a^3 + 3a^2b + 3ab^2 + b^3 \end{aligned} \]
+<p>The 3s have a meaning: a cube of edge \(a + b\), cut once in each direction, gives 8 pieces of four kinds.</p>
+<figure>
+<!--FIG:cubo-->
+<figcaption>At the top the whole cube, below it its pieces: one cube \(a^3\), three slabs \(a^2b\), three sticks \(ab^2\), one little cube \(b^3\).</figcaption>
+</figure>
+<p>Why three slabs? Each piece takes, from each of the three directions, either part \(a\) or part \(b\). To get \(a^2b\), the \(b\) has to be taken in only one direction, and there are three possible directions.</p>
+<p>With the difference the signs alternate, because \(-b\) raised to an odd exponent is negative:</p>
+\[ (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3 \]
+
+<h3><span class="n">4.5</span>Higher powers: Pascal’s triangle</h3>
+<p>The coefficients of \((a + b)^2\) are 1, 2, 1. Those of \((a + b)^3\) are 1, 3, 3, 1. For the fourth power, multiply again by \(a + b\). Where can \(a^2b^2\) come from? Only from two places: \(3a^2b \cdot b\) and \(3ab^2 \cdot a\). The coefficient is \(3 + 3 = 6\).</p>
+<p>The same happens for all of them: each coefficient is the sum of its two neighbors in the previous row.</p>
+<figure>
+<!--FIG:tartaglia-->
+<figcaption>Each number is the sum of the two above it. At the edges there is only one neighbor, and 1 stays 1. In Italy it is known as Tartaglia’s triangle.</figcaption>
+</figure>
+<p>The letters write themselves: the exponents of \(a\) go down, those of \(b\) go up, and the sum is always \(n\).</p>
+\[ \begin{aligned} (a + b)^4 = {} & a^4 + 4a^3b + 6a^2b^2 \\ & + 4ab^3 + b^4 \end{aligned} \]
+<p>For \((a + b)^{20}\) you would need twenty rows. A direct formula exists, and it comes from counting in how many ways the \(b\)s can be chosen, as with the slabs of the cube: it is the binomial theorem, in Chapter 15.</p>
+
+<h3><span class="n">4.6</span>Completing the square</h3>
+<p>In \(x^2 + 6x\) the letter appears twice. Can it be rewritten so that it appears only once? Cut the rectangle \(6x\) into two equal strips and place them against two sides of the square.</p>
+<figure class="narrow">
+<!--FIG:completa-->
+<figcaption>\(x^2 + 6x\) fills everything except the dashed corner, a square of side 3.</figcaption>
+</figure>
+<p>The large square is \((x + 3)^2\), and the colored part is the large square without the corner:</p>
+\[ x^2 + 6x = (x + 3)^2 - 9 \]
+<p>The 3 is half of 6, the 9 is the square of that half. In general:</p>
+<div class="rule-box">
+  <p class="tag">Completing the square</p>
+  \[ x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2 \]
+  <p>It is \((x + k)^2 = x^2 + 2kx + k^2\) read backwards, with \(2k = b\).</p>
+</div>
+<p>If there is a constant term, it stays at the end: \(x^2 - 4x + 7 = (x - 2)^2 - 4 + 7 = (x - 2)^2 + 3\).</p>
+<p>In this form you can read something new. A square is never negative, so \((x - 2)^2 + 3\) is at least 3, and it is exactly 3 when \(x = 2\). The original form did not show this.</p>
+<p>The quadratic formula, with its root and its \(\pm\), is this calculation done once and for all with letters. It arrives in Chapter 6.</p>
+
+<h3><span class="n">4.7</span>Difference and sum of cubes</h3>
+<p>\(a^2 - b^2\) contains the factor \(a - b\). The same happens for \(a^3 - b^3\):</p>
+<figure>
+<!--FIG:catena-->
+<figcaption>\((a - b)(a^2 + ab + b^2)\). The row multiplied by \(-b\) is the one above shifted by one place and with the sign changed: in the middle, in red, everything cancels.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Difference and sum of cubes</p>
+  \[ \begin{aligned} a^3 - b^3 &= (a - b)(a^2 + ab + b^2) \\ a^3 + b^3 &= (a + b)(a^2 - ab + b^2) \end{aligned} \]
+  <p>The second is the first with \(-b\) in place of \(b\).</p>
+</div>
+<p>The trinomial \(a^2 + ab + b^2\) is not the square of \(a + b\): the mixed product is single, not double.</p>
+<p>The same chain cancellation works with any exponent:</p>
+\[ \begin{aligned} a^n - b^n = (a - b)(& a^{n-1} + a^{n-2}b + \ldots \\ & + ab^{n-2} + b^{n-1}) \end{aligned} \]
+<p>With \(b = 1\) we get a quick way to add up powers: \(x^n - 1 = (x - 1)(x^{n-1} + \ldots + x + 1)\). For \(x = 2\) it says that \(1 + 2 + 4 + \ldots + 2^{n-1} = 2^n - 1\).</p>
+</section>

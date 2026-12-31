@@ -1,0 +1,697 @@
+1	Mathematics Manual · Part I · Chapter 0
+2	Basic arithmetic
+3	You already know the rules of arithmetic: minus times minus is plus, to divide two fractions you flip the second one, a number raised to the power zero is one. This chapter does not repeat them. It explains why they are true.
+4	What it is for
+5	All the algebra in the next chapters is arithmetic done with letters in place of numbers. To add $1$ you use the same rule as for $2$. To simplify $3$ you use the same rule as for $4$.
+6	People who learned the rules by heart with numbers have to learn them by heart again with letters, and then once more with functions. People who know where the rules come from rebuild them when needed, and notice by themselves when a “rule” is made up, like $1$.
+7	Three tools come back throughout the chapter, and then throughout the manual:
+8	**the number line**, to see sums, differences and order;
+9	**the area of a rectangle**, to see products;
+10	**the inverse operation**: “$1$ is the number that, multiplied by $2$, gives $3$”. Almost every “why” in this chapter ends this way.
+11	Where it is used later: the distributive property and powers support Chapter 2 (algebraic expressions); fractions support Chapter 3; powers with negative exponents prepare Chapters 5 and 11; fractions and percentages are the language of Chapter 15 (probability).
+12	Prerequisites
+13	No earlier chapter. Instead of the usual check questions, here are five questions to decide how much you need this chapter. What counts is the explanation, not the rule.
+14	Why is $1$ equal to $2$ and not $3$?
+15	Why do you flip the second fraction to work out $1$?
+16	Why is $1$, with infinitely many 9s, equal to 1 and not “almost 1”?
+17	Why is $1$, if “multiplying 2 by itself zero times” means nothing?
+18	A price goes up by 20% and then down by 20%. Does it return to where it was?
+19	If you can explain all five, go to the [[final test]]. Otherwise the answers are, in order, in parts 1, 2, 3, 4 and 6.
+20	In this chapter
+21	[[Integers]]
+22	[[Fractions]]
+23	[[Decimals]]
+24	[[Powers]]
+25	[[Ratios and proportions]]
+26	[[Percentages]]
+27	[[Common mistakes]]
+28	[[Exercises]]
+29	[[Summary sheet]]
+30	[[Final test]]
+31	#Integers
+32	#Adding is moving
+33	Let us put the integers $1$ on a line. Adding a positive number means moving right, subtracting it means moving left.
+34	From 2, three steps right: $1$. From 2, five steps left: $2$.
+35	Adding a negative number is moving left: $1$ and $2$ are the same move. So far there is nothing strange about negative numbers: they are the positions to the left of zero.
+36	#Subtracting a negative number
+37	That leaves the case $1$. The rule says it equals $2$. Why?
+38	Subtraction answers a question: **$1$ is the step that takes you from $2$ to $3$**. Indeed $4$ because from 4 to 7 there are 3 steps to the right, and the check is $5$.
+39	So $1$ is the step that takes you from $2$ to 3.
+40	From $1$ to 3 there are 5 steps to the right: $2$.
+41	**Check:** $1$.
+42	Rule
+43	Subtracting $1$ and adding $2$ are the same move.
+44	#Multiplying is building a rectangle
+45	The product $1$ is the area of a 3 by 4 rectangle. Two properties come out of this picture.
+46	**Commutative.** Rotating the rectangle does not change its area: $1$.
+47	**Distributive.** If you cut the rectangle into two pieces, the total area is the sum of the two areas.
+48	$1$. Both calculations give 18.
+49	Distributive property
+50	Read from left to right it is “expanding brackets”. Read from right to left it is “taking out a common factor”.
+51	It is the most used property in the whole manual. It is also how we do sums in our heads: $1$.
+52	#Why minus times minus is plus
+53	A positive times a negative can still be read as repeated addition: $1$. Three steps of 2 to the left.
+54	But $1$ cannot be read as “add $2$ minus three times”. We need another route, and there are two.
+55	First route: the pattern
+56	Keep $1$ fixed and let the first factor go down by 1 at a time.
+57	Product
+58	Result
+59	Each time the first factor drops by 1, the result rises by 2. If the pattern continues past zero, the two missing results are 2 and 4.
+60	The products by $1$ advance by 2 at each step. Continuing past zero, $2$ and $3$.
+61	Second route: the distributive property forces it
+62	The pattern suggests the answer. The distributive property makes it compulsory. Let us work out $1$ in two ways.
+63	Brackets first: $1$, so the result is $2$.
+64	With the distributive property: $1$.
+65	The two ways must give the same number:
+66	The only number that gives 0 when you take away 6 is 6. So $1$.
+67	“Minus times minus is plus” is not a convention. It is the only choice that keeps the distributive property true for negative numbers too.
+68	Rule of signs
+69	Equal signs give a positive product, different signs a negative one. The same holds for division, because dividing is the inverse of multiplying: $1$, since $2$.
+70	#The order of operations
+71	What is $1$? It is 14, because the product is done first. This time it **is** a convention: no law forces it, but without an agreement the same expression would give 14 to some people and 20 to others.
+72	The choice has a practical reason: with products before sums, expressions like $1$ can be written without brackets.
+73	Convention
+74	First whatever is inside brackets.
+75	Then powers.
+76	Then multiplications and divisions, from left to right.
+77	Finally additions and subtractions, from left to right.
+78	“From left to right” matters: $1$, not $2$. And $3$, not $4$.
+79	An example with every level:
+80	#Division, divisors, prime numbers
+81	Dividing is the inverse operation of multiplying: **$1$ is the number that, multiplied by $2$, gives $3$**. So $4$ because $5$.
+82	This definition shows why **you cannot divide by zero**. $1$ would have to be a number that gives 5 when multiplied by 0. But every number multiplied by 0 gives 0: no number works. With $2$ the problem is the opposite: every number multiplied by 0 gives 0, so all of them would work. In both cases the division has no result.
+83	A **divisor** of an integer is an integer that divides it with no remainder: the positive divisors of 12 are 1, 2, 3, 4, 6, 12. A **prime number** is an integer greater than 1 whose only positive divisors are 1 and itself: 2, 3, 5, 7, 11, 13 and so on.
+84	Every integer greater than 1 can be written as a product of primes, and in one way only, apart from the order of the factors. For example $1$. This fact is called the fundamental theorem of arithmetic. Here we use it without proof: the proof is in the Algebra 1 module of Part III.
+85	Greatest common divisor and least common multiple
+86	The greatest common divisor, GCD, of two numbers is the largest integer that divides them both. A rectangle shows it well: the GCD of 18 and 12 is the side of the largest square tile that covers an 18 by 12 floor without cutting.
+87	The side 6 fits 3 times into 18 and 2 times into 12. No larger tile fits a whole number of times into both sides: $1$.
+88	With factorizations the GCD can be found without trial and error. Write $1$ and $2$.
+89	**GCD:** the primes in common, each with the smaller exponent. A common divisor can contain a prime only as many times as the number that has fewer of it. So $1$.
+90	**LCM**, the least common multiple: all the primes, each with the larger exponent. A common multiple must contain each prime at least as many times as the number that has more of it. So $1$.
+91	**Check:** $1$, and no common multiple is smaller. It is also true that $2$: between “smaller exponent” and “larger exponent”, every factor of the two numbers is taken exactly once.
+92	#Order and absolute value
+93	$1$ means that $2$ lies to the left of $3$ on the line. So $4$, even though 7 is larger than 3.
+94	Multiplying by $1$ flips the line around zero. What was on the left ends up on the right, and **the direction of the inequality reverses**.
+95	2 lies to the left of 5. After the flip, $1$ lies to the right of $2$: we go from $3$ to $4$.
+96	This is why, in Chapter 4, multiplying an inequality by a negative number will reverse its direction. Adding a number instead shifts the whole line without flipping it, and the direction stays.
+97	The **absolute value** $1$ is the distance of $2$ from zero: $3$ and $4$. More generally $5$ is the distance between $6$ and $7$: between $8$ and 3 it is $9$, and swapping the two numbers does not change the result.
+98	Definition
+99	$1$ if $2$, and $3$ if $4$.
+100	In the second case, $1$ is a __positive__ number: if $2$, then $3$. A minus sign in front of a letter changes the sign, it does not make things negative.
+101	#Moving, grouping, removing brackets
+102	Addition and multiplication are commutative (order does not matter) and **associative** (grouping does not matter). Subtraction and division are not:
+103	The remedy is to read every subtraction as adding the opposite. $1$ is the sum of four numbers, $2$, $3$, $4$, $5$, and a sum can be reordered:
+104	Each number moves **together with its sign**. This also applies to brackets preceded by a minus.
+105	A minus in front of brackets is a multiplication by $1$. By the distributive property $2$: __all__ the signs inside change.
+106	**Check:** $1$, and $2$.
+107	Division has a useful property of its own, which we will call the **invariance property**: if you multiply or divide both terms by the same number, the quotient does not change. So $1$, multiplying everything by 4. In part 2 the same property will be called “equivalent fractions”.
+108	#Division with remainder
+109	Division between integers is not always exact. How many groups of 7 are there in 47?
+110	Six groups of 7 reach 42. That leaves 5, too few for another group: $1$.
+111	Division with remainder
+112	$1$ is the quotient, $2$ the remainder. The condition $3$ says that the division is finished: if the remainder were $4$ or more, another group would fit. This is why $5$ and $6$ are determined in one way only.
+113	The remainder is often more interesting than the quotient. If today is Monday, what day will it be in 100 days? Days repeat every 7, and $1$: 14 whole weeks go by, plus 2 days. Wednesday.
+114	Remainders also give a way of writing numbers that will be useful in proofs. Dividing by 2, the remainder is 0 or 1: **every even integer can be written as $1$, every odd one as $2$**, with $3$ an integer.
+115	With negative numbers the remainder must still be at least 0 and less than $1$. To divide $2$ by 5, go down to $3$ and come back up by 3: $4$.
+116	The same expression $1$ will come back unchanged in Chapter 2, with polynomials in place of numbers.
+117	#Divisibility tests, and why they work
+118	All the tests come from a single idea: **remove from the number a piece that is certainly divisible, and look at what is left.**
+119	**By 2, 5 and 10.** $1$. The first piece is a multiple of 10, so it is divisible by 2, by 5 and by 10. The last digit decides.
+120	**By 4.** $1$. The first piece is a multiple of 100, and $2$. The last two digits decide: 78 is not divisible by 4, so neither is 3478.
+121	**By 3 and by 9.** 10, 100 and 1000 are 1 more than a multiple of 9: $1$, $2$, $3$. So
+122	The first bracket is divisible by 9, and therefore by 3 as well. What is left is the sum of the digits: 18. It is divisible by 9, and so is 4572.
+123	**By 11.** The powers of 10 are alternately one unit below and one unit above a multiple of 11: $1$, $2$, $3$. So the digits are added with alternating signs, starting from the right with a plus. For 2728: $4$, divisible. Indeed $5$.
+124	Divisible by
+125	if this is divisible by the same number
+126	the last digit
+127	the number formed by the last two digits
+128	the sum of the digits
+129	the sum of the digits with alternating signs
+130	The tests can be combined only if the two numbers have no prime factors in common. Divisible by 2 and by 3 means divisible by 6. But divisible by 2 and by 4 does not mean divisible by 8: just look at 12.
+131	#Recognizing and using prime numbers
+132	Is 97 prime? There is no need to try every number up to 96. Divisors come in pairs: if $1$, the two factors cannot both be greater than 10, because the product would exceed 100. So a divisor, if there were one, would be found by 10. And it is enough to try the primes: 2, 3, 5, 7. None of them divides 97, so it is prime.
+133	To find out whether $1$ is prime, try the prime numbers whose square does not exceed $2$. If none of them divides it, $3$ is prime.
+134	For 221: $1$ is larger, so try 2, 3, 5, 7, 11, 13. The 13 works: $2$. It is not prime.
+135	**Why is 1 not prime?** It is a choice. If it were, factorization would no longer be unique: $1$.
+136	To **factorize** a number, divide by the smallest prime as long as you can, then move on to the next:
+137	The factorization also tells you how many divisors there are. A divisor of 360 is built by choosing how many 2s to take (0, 1, 2 or 3), how many 3s (0, 1 or 2) and how many 5s (0 or 1). The number of choices is $1$: 360 has 24 positive divisors.
+138	The prime numbers never end. The proof is short and very beautiful: it is in Chapter 1, section 5.3.
+139	#Euclid’s algorithm
+140	With large numbers, factorizing into primes is slow. There is a method for the GCD that does not need it, and it is the tile method. Take a 48 by 18 floor and remove the largest possible squares each time.
+141	Two squares of side 18, then one of side 12, then two of side 6, and the rectangle is used up. The last side, 6, is the GCD.
+142	In numbers, these are divisions with remainder, one after another:
+143	**Why it works.** A number that divides 48 and 18 also divides $1$. And a number that divides 18 and 12 also divides $2$. So the pairs $3$ and $4$ have the same common divisors, and the same GCD. The numbers get smaller at each step, and when the remainder is 0 the GCD is the other number.
+144	Euclid’s algorithm
+145	Divide the larger by the smaller. Then divide the smaller by the remainder, and keep going. The last nonzero remainder is the GCD.
+146	With 2024 and 748 five lines are enough: the remainders are 528, 220, 88, 44, 0. The GCD is 44. The LCM follows at once, because GCD times LCM gives the product of the two numbers.
+147	**GCD or LCM, in a word problem?** You need the GCD when things are __divided__ into equal parts that are as large as possible, like the tiles. You need the LCM when two things __repeat__ and have to meet again: two buses that pass every 12 and every 18 minutes coincide every 36 minutes.
+148	#Fractions
+149	#Three ways to read a fraction
+150	The fraction $1$ is three things at once, and it pays to be able to move from one to another.
+151	**A part.** Divide the unit into 4 equal parts and take 3. The number below, the denominator, says how big each part is. The number above, the numerator, says how many you take.
+152	**A point** on the number line, between 0 and 1.
+153	**A division:** $1$.
+154	Three parts out of four, and the same number as a point on the line.
+155	The third reading is the least obvious. It comes from the definition of division: $1$ is the number that gives 3 when multiplied by 4. And four times three quarters makes twelve quarters, that is 3 wholes. So $2$ is exactly $3$.
+156	For the same reason the denominator cannot be 0: it would be a division by zero.
+157	#Equivalent fractions
+158	If you cut every part in two, there are twice as many parts, and twice as many are taken. The quantity does not change.
+159	$1$: three names for the same number.
+160	Multiplying top and bottom by the same number changes the fraction’s name, not its value. Read backwards, this is **simplifying**: dividing top and bottom by a common divisor.
+161	Dividing by the GCD takes you to lowest terms in one step: $1$.
+162	The minus sign can go on top, below or in front: $1$. It is the rule of signs for division.
+163	#Adding: why you need the same denominator
+164	What is $1$? It is tempting to add tops and bottoms and write $2$. But $3$ is less than $4$: we would have added something to one half and got less than one half.
+165	The denominator says what kind of part you are counting, the numerator how many. Adding a half and a third is like adding a meter and a centimeter: first you need parts of the same size.
+166	If you cut everything into sixths, a half becomes 3 sixths and a third becomes 2 sixths. Now you can count: 5 sixths.
+167	Rewrite the two fractions with the same denominator, then add the numerators. The common denominator $1$ always works. The LCM of $2$ and $3$ gives smaller numbers.
+168	An example where the LCM pays off. For $1$ the product of the denominators is 216, the LCM is 36:
+169	The same method lets you **compare** two fractions. Between $1$ and $2$ the first is larger, because in twenty-fourths they are $3$ and $4$.
+170	#Multiplying: an area
+171	$1$ means “two thirds of four fifths”. Take a square of area 1.
+172	The four colored columns are $1$ of the square. The top two rows, in blue, are $2$ of that part: 8 cells out of 15.
+173	The square is divided into $1$ cells: the denominators are multiplied. The blue ones are $2$: the numerators are multiplied.
+174	Notice that $1$ is less than $2$: **multiplying by a number less than 1 makes things smaller**. “Multiply” does not mean “increase”.
+175	It pays to simplify before multiplying: $1$. The 3 on top and the 9 below are both divided by 3, the 8 on top and the 4 below are both divided by 4. That leaves $2$.
+176	#Dividing: why you flip
+177	A division asks how many times the second number fits into the first. How many times does $1$ fit into 2?
+178	2 units are 6 thirds. Grouped two by two they make 3 pieces of $1$: $2$.
+179	The figure also shows what the rule “flip and multiply” does. $1$ means: multiply by 3, that is, count how many thirds there are; then divide by 2, that is, group them in pairs.
+180	To see that it always works we need the **reciprocal** of a fraction, that is, the fraction flipped over. The product of a fraction and its reciprocal is 1: $1$.
+181	Now take $1$. By definition it is the number that gives $3$ when multiplied by $2$. The rule’s candidate is $4$. Let us check that multiplying it by $5$ really gives $6$:
+182	It works, and the same calculation works with any fractions in place of these two.
+183	Dividing by a fraction is multiplying by its reciprocal, because the reciprocal is what “cancels” the fraction, bringing it back to 1.
+184	In the example: $1$. The result is larger than $2$: **dividing by a number less than 1 makes things larger**.
+185	#Fractions greater than 1, negative fractions, and comparison
+186	$1$ is a division with remainder: $2$, so $3$. It lies between 3 and 4. Negative fractions work the same way: $4$ lies between $5$ and $6$.
+187	To compare two fractions with positive denominators you can skip the common denominator. $1$ and $2$ become $3$ and $4$: it is enough to compare the numerators, 60 and 56.
+188	The denominators $1$ and $2$ must be positive.
+189	With equal numerators, the larger fraction is the one with the __smaller__ denominator, because the parts are bigger: $1$.
+190	Between two different fractions there is always another one, for example their average. Between $1$ and $2$ there is $3$. This can be repeated forever: unlike integers, a fraction has no “next” one.
+191	#A fraction of a quantity, forwards and backwards
+192	$1$ of 40 is a product: $2$. The inverse question is: 24 is $3$ of what number? It is a division:
+193	The flip has a precise meaning. 24 is made of 3 parts, so one part is $1$, and the whole has 5 of them: $2$.
+194	The tricky case is fractions taken one after another. I spend $1$ of my money, then $2$ __of what is left__, and I still have €60. How much did I have?
+195	The second purchase is a quarter of the remaining $1$, not a quarter of the total. In the end half of the bar is left.
+196	After the first purchase $1$ is left. After the second, $2$ of that is left: $3$. If half is 60, the total was €120.
+197	**Check:** $1$, then $2$.
+198	#Stacked fractions and expressions
+199	The fraction bar is a division, and it also acts as brackets: it gathers everything above and everything below.
+200	What matters is which bar is the main one, that is, the longest. The two cases are different:
+201	In long expressions, rewrite the whole line each time, resolving one level at a time:
+202	In the second step there is no need to work out $1$: a number squared, divided by itself, gives the number back. Before calculating, it pays to check whether something simplifies.
+203	#Decimals
+204	#A decimal is a fraction with denominator 10, 100, 1000…
+205	In $1$ each place is worth one tenth of the place to its left: 3 tenths and 7 hundredths.
+206	Zoom in on the stretch between 0.3 and 0.4, divide it into ten parts, and you find the hundredths. Each extra digit is one more zoom.
+207	Read as fractions, calculations with decimals stop being separate rules.
+208	**Why you add up the decimal places in a product.** $1$ is a product of fractions:
+209	One decimal place plus two decimal places give three, because $1$.
+210	**Why the decimal point moves when you multiply by 10.** Each digit moves to a place worth ten times as much: $1$.
+211	#From fraction to decimal: terminating or repeating
+212	To write a fraction as a decimal, do the division: $1$. But $2$ never ends. What does it depend on?
+213	When it ends
+214	A terminating decimal is a fraction with denominator 10, 100, 1000 and so on. These powers of 10 have only the prime factors 2 and 5, because $1$.
+215	$1$: the denominator is $2$. Multiplying top and bottom by $3$ turns it into $4$. It ends.
+216	$1$: all the equivalent fractions have a denominator that is a multiple of 3. No multiple of 3 is a power of 10. It does not end.
+217	A fraction **in lowest terms** is a terminating decimal exactly when its denominator has only 2 and 5 as prime factors.
+218	“In lowest terms” is necessary: $1$ has a 3 in the denominator, but it equals $2$.
+219	When it does not end, it repeats
+220	Let us do the division $1$ and watch the remainders. At each step, multiply the remainder by 10 and divide by 7.
+221	Remainder
+222	Remainder times 10
+223	Digit
+224	The remainder can only be 1, 2, 3, 4, 5 or 6. If it were 0 the division would be over. With six possible values, within six steps a remainder must come up again. From then on everything repeats, because each step depends only on the remainder.
+225	The remainders of $1$ go round in a circle. In the circles are the remainders, on the arrows the digits they produce: $2$
+226	The group of digits that repeats is called the **repeating block** and is written with a bar on top: $1$ and $2$.
+227	Every fraction is either a terminating or a repeating decimal. The repeating block has fewer digits than the denominator’s value, because there are fewer possible remainders than that value.
+228	#From repeating decimal to fraction, and why 0.999… = 1
+229	The reverse journey uses the fact that shifting the decimal point by one block does not change the tail. Call $1$
+230	Subtract $1$ from $2$: the tails after the decimal point are identical and cancel out:
+231	So $1$, that is $2$. **Check:** $3$
+232	With a two-digit block, multiply by 100. For $1$ we have $2$, so $3$ and $4$.
+233	The case of 0.999…
+234	The same calculation with $1$ gives $2$, then $3$, so $4$.
+235	Not “almost 1”: $1$ and 1 are two ways of writing the same number, like $2$ and $3$. Two more ways to convince yourself:
+236	$1$ Multiplying both sides by 3: $2$
+237	Two different numbers always have a number between them, for example their average. Between $1$ and 1 there is no room for any number.
+238	What is left open
+239	These calculations treat an expression with infinitely many digits as a number you can operate on normally. This is legitimate, but the precise reason requires the concept of limit, which arrives in Chapter 16. There you will see that $1$ is __by definition__ the number approached by 0.9, then 0.99, then 0.999, and that number is 1.
+240	There are also decimals with infinitely many digits that never repeat, such as $1$ By the previous rule they cannot be fractions: they are the irrational numbers of Chapter 5.
+241	#Comparing and dividing decimals
+242	$1$ is greater than $2$, even though 65 is greater than 7: it is 70 hundredths against 65. Compare the digits place by place, from the left. Zeros added at the end do not change the value: $3$.
+243	To divide by a decimal, use the invariance property of section 1.8: multiply both terms by 10, 100 or 1000 until the divisor becomes an integer.
+244	The decimal point moves by the same amount in both numbers, because both have been multiplied by 100.
+245	#Rounding and estimating
+246	Rounding to hundredths means choosing the nearest hundredth. Look at the first digit you drop: from 0 to 4 leave things as they are, from 5 to 9 increase the last digit you keep by 1. So $1$ becomes $2$, and $3$ becomes $4$. The error is at most half a hundredth. An exact 5, which is halfway, is rounded up by convention.
+247	The symbol $1$ means “approximately equal to”. With an equals sign, $2$ is false.
+248	**Round at the end, not halfway through.** Working out $1$ gives 100. With $2$ you get 99: the error of a third of a hundredth has been multiplied by 300.
+249	Rounding is also useful for **estimating**, that is, knowing beforehand roughly what should come out. $1$ is about $2$. The exact value is $3$. If the calculator says $4$, a decimal point is in the wrong place. It is the cheapest check there is.
+250	#The general rule for repeating decimals
+251	The method of section 3.3 can be adapted when other digits come before the repeating block. Take $1$ We need two multiples of $2$ with the same tail:
+252	Subtracting: $1$, so $2$.
+253	**On top:** the number written without the decimal point up to the end of the first block, minus the part that comes before the block. **Below:** as many 9s as there are digits in the block, then as many 0s as there are digits between the decimal point and the block.
+254	The 9s and the 0s come from the subtraction: $1$.
+255	With a whole part and a two-digit block:
+256	Together with section 3.2, this closes the circle: **the terminating or repeating decimals are exactly the fractions.**
+257	#Powers
+258	#The rules come from counting factors
+259	With a positive integer exponent, $1$ is the product of $2$ factors equal to $3$. The laws of exponents are nothing more than ways of counting those factors.
+260	**Product of powers with the same base.** Three factors plus two factors make five factors:
+261	**Power of a power.** Two groups of three factors make six factors:
+262	**Power of a product.** Reordering the factors, which the commutative property allows:
+263	**Quotient of powers with the same base.** Two factors on top cancel with the two below:
+264	Rules
+265	The first and the last hold only with the **same base**. There is no rule for $1$: it is $2$ and that is all.
+266	All these rules are about products. **There are none for sums:** $1$, while $2$. A square of side $3$ shows the reason: besides the two squares $4$ and $5$ it contains two rectangles $6$. Chapter 2 starts from there.
+267	#Zero and negative exponents
+268	“Multiplying 2 by itself zero times”, or “minus one time”, means nothing. The definition by factors does not reach this far. The meaning of $1$ and $2$ has to be __chosen__, and it is chosen so that the rules we have just seen keep working.
+269	Look at the powers of 2 going down. Each step down removes a factor, that is, divides by 2.
+270	Continuing the staircase below $1$ with the same move, dividing by 2, we get $2$, $3$, $4$.
+271	We reach the same conclusion by asking that the rule $1$ stay true.
+272	**Zero exponent.** We need $1$. So $2$ is a number that gives 8 when multiplied by 8: it can only be 1.
+273	**Negative exponent.** We need $1$. So $2$ is the number that gives 1 when multiplied by $3$: it is the reciprocal, $4$.
+274	For every $1$.
+275	A negative exponent does not make the number negative: it indicates the reciprocal.
+276	With this choice the quotient rule always holds, even when there are more factors below than on top: $1$. **Check:** $2$.
+277	A negative exponent flips a fraction over: $1$.
+278	The condition $1$ is needed because with base 0 the staircase does not go down: you would have to divide by 0. The case $2$ is a separate one, and we return to it in Chapter 16.
+279	#Powers and signs
+280	For a negative base the rule of signs is enough: the minus signs pair up two by two.
+281	Even exponent, positive result: $1$.
+282	Odd exponent, negative result: $1$.
+283	Watch the brackets. By the order of operations the power comes before the sign, so $1$ means $2$. On the other hand $3$.
+284	#Powers of 10 and scientific notation
+285	Powers of 10 count how far the decimal point moves: $1$, $2$.
+286	**Scientific notation** writes a number as a number from 1 up to (but not including) 10, times a power of 10. The average distance between the Earth and the Moon, about 384,400 km, becomes $1$ km. A small number like $2$ becomes $3$.
+287	The advantage is that in products the laws of exponents do the work:
+288	#Same exponent, different bases
+289	The rules in section 4.1 also cover the quotient with the same exponent. Counting the factors:
+290	Read in this direction, they save work: $1$, and $2$.
+291	If the bases are different but related, bring them to the same base: $1$.
+292	To **compare** two powers, look for a common base or a common exponent. Which is larger, $1$ or $2$? Both exponents are multiples of 10: $3$ and $4$. The winner is $5$.
+293	Be careful with bases between 0 and 1: there, raising the exponent makes things smaller. $1$ is less than $2$, because each extra factor is a number less than 1.
+294	#Adding and comparing in scientific notation
+295	There is no law of exponents for sums, so you need the same power of 10, which you then take out with the distributive property:
+296	To compare, look at the exponent first. The average distance of the Sun from the Earth is about $1$ km, that of the Moon $2$ km. How many times farther away is the Sun?
+297	About 400 times. The exponent alone already gave the idea: between $1$ and $2$ there are three **orders of magnitude**, that is, three factors of 10.
+298	#Changing units of measurement
+299	Changing units is multiplying by 1, written in a convenient way. One kilometer and a thousand meters are the same length, so the fraction $1$ equals 1. The same goes for $2$. Units cancel like factors:
+300	Between km/h and m/s the factor is always $1$: divide to go to m/s, multiply to come back.
+301	**Areas and volumes.** A meter is 10 decimeters, but a __square__ meter is not 10 square decimeters.
+302	A square of side 1 m contains 10 rows of 10 little squares of side 1 dm: $1$.
+303	The factor has to be applied to every dimension, so it is squared for areas and cubed for volumes:
+304	Length
+305	1 m = 10 dm
+306	1 m = $1$ cm
+307	1 km = $1$ m
+308	Area
+309	1 m² = $1$ dm²
+310	1 m² = $1$ cm²
+311	1 km² = $1$ m²
+312	Volume
+313	1 m³ = $1$ dm³
+314	1 m³ = $1$ cm³
+315	1 km³ = $1$ m³
+316	A liter is 1 dm³. So a cubic meter of water is 1000 liters.
+317	#Ratios and proportions
+318	#Direct proportionality
+319	A recipe uses 300 g of flour for every 2 eggs. The **ratio** between the two quantities is the fraction $1$: you need 150 g of flour per egg.
+320	Two quantities are **directly proportional** when their ratio always stays the same. If one doubles, so does the other.
+321	The two scales are aligned: each number of eggs matches the flour exactly below it. To go from top to bottom you always multiply by 150.
+322	Direct proportionality
+323	The number $1$ is the value of $2$ when $3$ is 1.
+324	For 5 eggs you need $1$ g of flour. The method is always this one: find the value for one unit, then multiply.
+325	#Proportions and cross multiplication
+326	A **proportion** is an equality between two ratios. The same problem can be written
+327	At school it is solved with “the product of the means equals the product of the extremes”, or cross multiplication: $1$. Why is this allowed?
+328	Take any proportion $1$ and multiply both sides by $2$, the product of the two denominators.
+329	On the left: $1$, because $2$ cancels.
+330	On the right: $1$, because $2$ cancels.
+331	Cross multiplication is just “multiplying both sides by both denominators” done in one go.
+332	In the example: $1$, so $2$. The same result as before.
+333	#Inverse proportionality
+334	Two identical pumps empty a tank in 12 hours. With three pumps it takes less time, not more: here direct proportionality would give an absurd answer.
+335	The total work is always the same: $1$ hours for a single pump. With 3 pumps, $2$ hours are enough; with 4 pumps, $3$ hours.
+336	Base: number of pumps. Height: hours needed. The area is the total work and is always 24. If the base grows, the height must shrink.
+337	Inverse proportionality
+338	What stays constant is the product, not the ratio. If one quantity doubles, the other halves.
+339	Before setting up a proportion it pays to ask: if one quantity doubles, does the other double, halve, or neither? Only in the first case is the proportionality direct. A person’s height, for example, is not proportional to their age in either sense.
+340	#Rewriting a proportion and dividing into proportional parts
+341	Since $1$ is equivalent to $2$, any other arrangement that gives the same two products is still a true proportion. From $3$, swapping places, we get $4$ and $5$. The check is always the same: the cross products are 30 and 30.
+342	Then there is a less predictable property. If two ratios are equal to $1$, the ratio of the sums is also $2$. Indeed $3$ and $4$, so $5$:
+343	This is not the “add tops and bottoms” mistake of part 2: here nothing is being added, we are saying that three ratios are __equal__, and it holds only if the first two already were.
+344	It is useful for **dividing into proportional parts**. Three people invested 2, 3 and 5 shares, and have to divide €1200.
+345	In all there are $1$ shares. Each one is worth $2$ euros.
+346	The parts are $1$, $2$ and $3$ euros. **Check:** the sum is 1200.
+347	#Scales and speeds: two ratios that mislead
+348	A map with a **scale** of $1$ says that 1 cm on paper stands for 25,000 cm in reality, that is 250 m. Four centimeters are 1 km.
+349	Areas, however, do not follow the same ratio. A 1 cm² square is 250 m by 250 m, that is 62,500&nbsp;m². If lengths are multiplied by $1$, areas are multiplied by $2$: a photo enlarged to double size has four times the surface.
+350	**Average speed** is total distance divided by total time. I go to a town 60 km away at 30 km/h and come back at 60 km/h. The average is not 45:
+351	outward: $1$ hours; return: $2$ hour;
+352	in all 120 km in 3 hours: $1$ km/h.
+353	The slow stretch lasts longer, so it weighs more. Averaging the two values would be right only if the two __times__ were equal.
+354	#More than two quantities
+355	6 workers, working 8 hours a day for 10 days, lay 240 m of pipe. How many days do 8 workers working 6 hours a day need to lay 360 m?
+356	At school this is set up with arrows pointing up and down. It is safer to go through the unit, as in section 5.1. The right unit is one hour of work by one worker.
+357	Hours of work in the first case: $1$. Meters per hour: $2$.
+358	For 360 m you need $1$ hours of work.
+359	8 workers for 6 hours make 48 hours a day: $1$ days.
+360	#Percentages
+361	#A percentage is a fraction with denominator 100
+362	The symbol % means “divided by 100”. So $1$: three ways of writing the same number.
+363	37 cells out of 100: 37%, that is 3 tenths and 7 hundredths, that is 0.37.
+364	“37% of 250” is a product, like “two thirds of four fifths” in part 2: $1$.
+365	The rate is the percentage written as a number: 0.15 for 15%. Every percentage problem asks for one of the three terms, given the other two.
+366	**The part:** 15% of 80 is $1$.
+367	**The rate:** 12 out of 80 is $1$, that is 15%.
+368	**The whole:** if 12 is 15% of a number, that number is $1$.
+369	#Increases and discounts are multiplications
+370	A price $1$ goes up by 20%. The new price is the old one plus 20% of the old one:
+371	The middle step is the distributive property read backwards: $1$ is taken out. In the same way, a 20% discount gives $2$.
+372	Increasing by $1$ means multiplying by $2$. Decreasing by $3$ means multiplying by $4$.
+373	This rule answers the fifth question at the start. A price of 100 goes up by 20% and then down by 20%.
+374	The second 20% is calculated on 120, not on 100: it takes away 24, more than the 20 that had been added.
+375	The final price is 96, not 100. In one go: $1$, that is an overall decrease of 4%. It holds for any starting price and in either order, because multiplication is commutative.
+376	#Going back
+377	After a 20% discount an item costs €68. What did it cost before?
+378	Adding 20% to 68 is wrong, for the same reason as before: the 20% was calculated on the original price, not on 68. If $1$ is the original price:
+379	**Check:** 20% of 85 is 17, and $1$.
+380	To undo an increase or a discount you do not apply the opposite percentage: you divide by the same factor.
+381	#Repeated percentages and percentage points
+382	**Repeated changes.** A sum of money that grows by 5% a year for 3 years is multiplied by 1.05 three times:
+383	The overall increase is about 15.76%, not 15%: each year the 5% is calculated on a larger amount. It is a power, and in Chapter 11 it will become the exponential function.
+384	**Percentage points.** If a rate goes from 10% to 12%, it has risen by 2 __percentage points__. But compared with before it has increased by 20%, because $1$. These are two different measures of the same change, and newspapers often confuse them.
+385	#Calculating a percentage change
+386	A price goes from €80 to €92. By how much has it increased, as a percentage? The factor is $1$, that is $2$: plus 15%.
+387	The **starting** value always goes below.
+388	This is why the reverse trip gives a different number: from 92 to 80 the factor is $1$, about minus 13%.
+389	An increase can exceed 100%: doubling is $1$, tripling is $2$. A decrease cannot, if the quantity cannot become negative: $3$ already means zero.
+390	#VAT, percentages of percentages, mixtures
+391	**Removing VAT.** A receipt for €61 includes VAT at 22%. The price without VAT was multiplied by 1.22, so it is $1$ euros. The VAT is €11. 22% of 61 would give €13.42: it is the mistake of section 6.3, in different clothes.
+392	**A percentage of a percentage.** 40% of customers buy online, and 30% of these use their phone. Out of all customers they are $1$, 12%. “Of” is once again a multiplication.
+393	**Mixtures.** 200 g of a solution with 10% salt and 300 g of one with 20%. The final percentage is not 15%, because the quantities are different. Count the grams of salt:
+394	The result, 16%, is closer to 20% because there is more of that solution. It is a **weighted average**, the same mechanism as average speed.
+395	#Simple interest and compound interest
+396	€1000 earns 4% a year. There are two possible agreements.
+397	**Simple interest:** each year you receive €40, always calculated on the initial 1000. After $1$ years: $2$.
+398	**Compound interest:** the interest is added to the capital, and the next year it earns interest too. After $1$ years: $2$.
+399	One dot for each year, from 0 to 30. In blue the simple interest, which grows by €40 a year. In yellow the compound interest, which each year grows by more than the year before.
+400	After 10 years the difference is small: €1400 against €1480.24. After 30 years it is large: €2200 against €3243.40. One grows by repeated __sums__, the other by repeated __products__. It is the difference between linear growth (Chapter 8) and exponential growth (Chapter 11).
+401	#Common mistakes
+402	For each mistake there is also a way to notice it by yourself, without knowing the right result.
+403	Adding numerators and denominators
+404	Wrong
+405	Right
+406	How to notice: $1$ is less than $2$. A sum of positive numbers cannot be smaller than one of its terms.
+407	Cancelling a term instead of a factor
+408	The fraction bar divides the whole numerator: $1$. Only factors can be cancelled, that is, numbers that multiply the whole numerator and the whole denominator.
+409	Believing that division always makes things smaller
+410	How to notice: the question is “how many halves are there in 6?”. Twelve. 3 is half of 6, that is $1$.
+411	Forgetting that the power comes before the sign
+412	Without brackets the exponent applies only to the 3.
+413	Distributing a power over a sum
+414	How to notice: just try it with two numbers. The laws of exponents count factors, and a sum has no factors to count.
+415	Multiplying exponents when they should be added
+416	When in doubt, write out the factors and count them: three plus two makes five; two groups of three make six.
+417	Reading a negative exponent as a minus sign
+418	How to notice: on the staircase of powers of 2 you go down by dividing by 2. Dividing a positive number by 2 never takes you below zero.
+419	Undoing a discount with the opposite increase
+420	After a 20% discount the price is €68. What was the original price?
+421	How to notice: a 20% discount on 81.60 gives 65.28, not 68.
+422	Changing only the first sign after brackets
+423	How to notice: brackets first, $1$, then $2$. The minus in front multiplies __everything__ inside.
+424	Converting an area with the factor for lengths
+425	How to notice: 300 cm² is a sheet about 17 cm by 17. Three square meters is a rug.
+426	Averaging percentages or speeds without weighting them
+427	200 g at 10% and 300 g at 20% give 15%.
+428	How to notice: take the case to the extreme. With 1 g at 10% and 1000 g at 20% the result must be almost 20%, not 15%.
+429	#Exercises
+430	Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. Mistakes go into your error notebook, with their cause.
+431	Level 1: mechanical
+432	Calculate: a) $1$ &nbsp; b) $2$ &nbsp; c) $3$ &nbsp; d) $4$
+433	Solution
+434	a) From $1$, four steps right: $2$.
+435	b) Subtracting $1$ is adding 3: $2$.
+436	c) Equal signs, positive product: $1$.
+437	d) Products first: $1$ and $2$. Then $3$.
+438	Calculate $1$.
+439	Brackets: $1$. Power: $2$. Product and division: $3$ and $4$.
+440	Finally $1$.
+441	Reduce to lowest terms: a) $1$, by factorizing into primes &nbsp; b) $2$, with Euclid’s algorithm. Why is it worth changing method in the second case?
+442	a) $1$ and $2$. The GCD is $3$, and $4$.
+443	b) $1$, then $2$, then $3$. The GCD is 23, and $4$.
+444	391 and 299 are not divisible by 2, 3, 5 or 7: $1$ and $2$. Factorizing goes by trial and error, Euclid does not.
+445	Calculate: a) $1$ &nbsp; b) $2$ &nbsp; c) $3$
+446	a) The LCM of 4, 6 and 3 is 12: $1$.
+447	b) $1$. Cancel the 5 with the 10 and the 9 with the 6: $2$.
+448	c) The long bar is the main division: $1$.
+449	a) Write $1$ as a decimal.|b) Write $2$ as a fraction in lowest terms.|c) Write $3$ as a fraction in lowest terms: the first digit is not part of the repeating block.
+450	a) Multiplying top and bottom by 5: $1$.
+451	b) $1$.
+452	c) We need two multiples of $1$ with the same tail: $2$ and $3$ Subtracting, $4$ and $5$.
+453	Calculate: a) $1$ &nbsp; b) $2$ &nbsp; c) $3$ &nbsp; d) $4$ &nbsp; e) $5$
+454	a) $1$.
+455	b) $1$.
+456	c) $1$.
+457	d) Odd exponent, negative result: $1$.
+458	e) The negative exponent flips the fraction: $1$.
+459	a) Calculate $1$ and write the result in scientific notation.|b) Write $2$ in scientific notation.
+460	a) $1$. But 12 is not between 1 and 10: $2$, so $3$.
+461	b) The decimal point moves 4 places to the right: $1$.
+462	a) What is 35% of 240?|b) 18 is what percentage of 72?|c) A price of €60 goes up by 15%. What is the new price?
+463	a) $1$.
+464	b) $1$, that is 25%.
+465	c) $1$ euros.
+466	Level 2: reasoning
+467	You know that $1$. What can you say about $2$ and $3$? And about $4$ and $5$?
+468	Changing sign flips the line: $1$, always.
+469	About the absolute values you can say nothing. With $1$ we have $2$. With $3$ we have $4$. Position on the line and distance from zero are two different pieces of information.
+470	Without calculating, put these in order from smallest to largest: $1$, $2$, $3$. Explain.
+471	$1$ is less than 1. Multiplying by a number less than 1 makes things smaller, dividing by a number less than 1 makes them larger.
+472	So $1$.
+473	Use the distributive property to work out $1$ and $2$ in your head.
+474	Which of these fractions are terminating decimals? $1$, $2$, $3$, $4$. Answer without doing the divisions.
+475	Look at the denominator of the fraction in lowest terms.
+476	$1$: $2$, only 2s and 5s. Terminating: it equals 0.175.
+477	$1$: $2$, there is a 3. Repeating: $3$.
+478	$1$: not in lowest terms. It equals $2$, denominator 5. Terminating: 0.6.
+479	$1$: $2$, there is a 7. Repeating.
+480	An integer divided by 12 leaves remainder 7.|a) What remainder does it leave when divided by 4?|b) And by 5?
+481	a) The number is $1$. 12 is a multiple of 4, and $2$: $3$. The remainder is 3.
+482	b) You cannot know. 7 and 19 both leave remainder 7 when divided by 12, but divided by 5 they leave 2 and 4. The first argument works because 4 divides 12, and 5 does not.
+483	Does each problem need the GCD or the LCM? Decide and solve.|a) 72 pens and 108 pencils are to be divided into identical packs, as many packs as possible, with nothing left over.|b) Two lighthouses flash every 8 and every 12 seconds, and they have just flashed together. How long until they flash together again?
+484	a) The number of packs must divide 72 and 108 and be as large as possible: GCD, that is 36. Each pack has 2 pens and 3 pencils.
+485	b) The time we want is a multiple of 8 and of 12, the smallest one: LCM, that is 24 seconds.
+486	“I spent first $1$ and then $2$ of my money, so $3$ in all.” In which case is the calculation right, and in which is it not?
+487	It is right if both fractions refer to the same quantity, the initial money: $1$.
+488	It is wrong if the quarter is of what was left. What was left was $1$, and the second purchase is $2$ of the total. In all $3$.
+489	You can only add fractions of the same whole.
+490	A rectangle measures 2.3 m by 4.1 m, with the sides rounded to the decimeter. The calculator gives an area of 9.43 m². How many of those digits are reliable?
+491	The side “2.3” can be anything from 2.25 to 2.35, the side “4.1” from 4.05 to 4.15.
+492	So the area lies between $1$ and $2$. Only the first digit is certain: “about 9.4 m²” is already an estimate, and the final 3 says nothing.
+493	A pizza 30 cm in diameter costs €6, one 40 cm in diameter costs €9, with the same thickness. Which is the better deal?
+494	The diameters are in the ratio $1$. The areas are in the squared ratio: $2$.
+495	The price is multiplied only by $1$. The large one is the better deal: 78% more pizza for 50% more money. You do not need the formula for the area of a circle.
+496	A car travels at 40 km/h and then at 120 km/h. What is its average speed if it keeps each speed: a) for half of the __time__ &nbsp; b) for half of the __distance__?
+497	a) In 2 hours, one at each speed, it covers $1$ km: the average is 80 km/h.
+498	b) With 120 km per stretch it takes $1$ hours and $2$ hour: 240 km in 4 hours, 60 km/h.
+499	In the second case the slow stretch lasts three times as long, and weighs three times as much in the average.
+500	5 mm of rain fall on an 80 m² roof. How many liters of water is that?
+501	We need a single unit. 5 mm is $1$ m. The volume is $2$ m³.
+502	A cubic meter is 1000 liters: 400 liters.
+503	Check that $1$. Then explain why $2$ for every exponent $3$.
+504	$1$, and $2$.
+505	In general, adding a number to itself is multiplying it by 2: $1$.
+506	Here a sum turned into a power only because the two terms were equal.
+507	Level 3: challenge
+508	A shop raises all its prices by 25%. By what percentage must it then discount them to return to the earlier prices?
+509	The increase multiplies by 1.25. The discount must multiply by a number $1$ such that $2$.
+510	$1$. A 20% discount is needed, not 25%.
+511	100 kg of watermelons are 99% water. Some of it evaporates in the sun, and in the end water is 98%. How much do they weigh now?
+512	It pays to follow what does not change: the dry part. At the start it is 1% of 100 kg, that is 1 kg.
+513	At the end that kilogram is 2% of the weight. The total weight is $1$ kg.
+514	The percentage of water has dropped by only one point, but the weight has halved: what changed is the total on which the percentage is calculated.
+515	Why is the product of three consecutive integers always divisible by 6?
+516	For example $1$ and $2$.
+517	Multiples of 2 come up every 2 integers: among three consecutive ones there is at least one. Multiples of 3 come up every 3 integers: there is exactly one. So the product is divisible by 2 and by 3.
+518	2 and 3 have no factors in common, so it is divisible by $1$.
+519	Adding tops and bottoms is wrong as a sum, but it does give something. With $1$ and $2$ it gives $3$, which lies in between. Show that this always happens: if $4$, with positive terms, then $5$. What does this number mean?
+520	The hypothesis is equivalent to $1$. The claim, by cross multiplication, is $2$, that is $3$. Taking $4$ away from both sides leaves $5$, which is true.
+521	In the same way you can show that it is less than $1$.
+522	It is a weighted average. If I score 1 shot out of 2 in one game and 3 out of 4 in another, in all I have scored 4 out of 6. It is the overall percentage, which must lie between the two.
+523	a) Check that $1$ and that $2$.|b) Explain why $3$ for every positive integer $4$.|c) Use this fact to calculate $5$.
+524	a) $1$ and $2$.
+525	b) With the common denominator $1$: $2$.
+526	c) Each term can be rewritten as a difference:
+527	Every fraction that is subtracted is immediately added back, except the last. The first and last terms remain: $1$.
+528	What is the last digit of $1$?
+529	The last digit of a product depends only on the last digits of the factors. The last digits of $1$ are 7, 9, 3, 1. After the 1 the cycle starts again, because multiplying a number ending in 1 by 7 gives a number ending in 7.
+530	The cycle has length 4, and $1$. After 506 full rounds 2 steps remain: the last digit is that of $2$, that is 9.
+531	It is the same mechanism as the remainders in the division $1$: few possible values, hence a cycle.
+532	A sheet of paper is 0.1 mm thick. Each fold doubles the thickness.|a) How thick is it after 10 folds?|b) If you could keep going, after how many folds would the thickness exceed the distance between the Earth and the Moon, $1$ km? Hint: $2$, a little more than $3$.
+533	a) $1$ mm, about 10 cm.
+534	b) Convert the distance to millimeters. A kilometer is $1$ mm, so the distance is $2$ mm. We need $3$ greater than $4$, that is $5$ greater than $6$.
+535	With the hint: $1$ is a little more than $2$. The exact value is about $3$: not enough. Doubling: $4$ is about $5$, still not enough. $6$ is about $7$: enough.
+536	It takes 42 folds.
+537	#Summary sheet
+538	Each rule comes with a line that recalls where it comes from. If the line no longer tells you anything, go back to the section indicated.
+539	$1$ is the step from $2$ to $3$ on the number line. (1.2)
+540	A rectangle cut in two: the total area is the sum of the areas. (1.3)
+541	It is the only value compatible with the distributive property. (1.4)
+542	Brackets, powers, $1$ and $2$, $3$ and $4$
+543	A convention, from left to right within the same level. (1.5)
+544	$1$ does not exist
+545	No number multiplied by 0 gives $1$. (1.6)
+546	GCD: smallest exponents. LCM: largest exponents
+547	From the prime factorization. $1$. (1.6)
+548	Cutting each part into $1$ pieces does not change the quantity. (2.2)
+549	Only parts of the same size can be added. (2.3)
+550	The area of a rectangle inside the unit square. (2.4)
+551	Multiplied by $1$ it must give back $2$, and $3$. (2.5)
+552	Terminating decimal: only 2s and 5s in the denominator
+553	Powers of 10 have only the factors 2 and 5. Fraction in lowest terms. (3.2)
+554	Every fraction is a terminating or repeating decimal
+555	There are few possible remainders, so they repeat. (3.2)
+556	$1$ cancels the repeating tail. (3.3)
+557	Count the factors. Only with the same base. (4.1)
+558	Factors are reordered or cancelled. No rule for $1$. (4.1)
+559	Going down one step divides by $1$. With $2$. (4.2)
+560	The power comes before the sign. (4.3)
+561	Direct: $1$. Inverse: $2$
+562	The ratio stays constant, or the product does. (5.1, 5.3)
+563	$1$ is equivalent to $2$
+564	Multiply both sides by $1$. (5.2)
+565	part = rate $1$ whole
+566	$1$, and “of” means “times”. (6.1)
+567	$1$: times $2$. $3$: times $4$
+568	Take out the price: $1$. To go back, divide. (6.2, 6.3)
+569	$1$ gives $2$
+570	Changing sign flips the number line. (1.7)
+571	Distance between $1$ and $2$ on the line. (1.7)
+572	The minus multiplies the whole bracket by $1$. (1.8)
+573	$1$, with $2$
+574	Remove whole groups until no more fit. (1.9)
+575	Divisible by 3 or 9: sum of the digits
+576	$1$, $2$: one unit is left for each count in the digit. (1.10)
+577	$1$ prime: try the primes $2$ with $3$
+578	Divisors come in pairs, and one of the two is small. (1.11)
+579	Euclid: GCD = last nonzero remainder
+580	Going from dividend and divisor to divisor and remainder keeps the common divisors. (1.12)
+581	Part $1$ whole. Whole = part $2$
+582	A fraction of what is left is not a fraction of the total. (2.7)
+583	Terminating or repeating decimals = fractions
+584	The 9s and 0s below come from $1$. (3.6)
+585	Factors are paired, one above and one below. (4.5)
+586	Lengths times $1$, areas times $2$, volumes times $3$
+587	The factor acts on every dimension. (4.7, 5.5)
+588	change $1$
+589	The starting value always goes below. (6.5)
+590	Simple: $1$. Compound: $2$
+591	Repeated sums, or repeated products. (6.7)
+592	#Final test
+593	Twelve exercises, closed book, no calculator, in 75 minutes. Write down every step: in exercises 2, 7 and 12 the explanation is the answer.
+594	Each exercise is worth 1 point. Where there are two requests, half a point each. **You move on to Chapter 1 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises.
+595	Calculate $1$.
+596	An integer divided by 6 leaves remainder 5. a) Is it even or odd? b) What remainder does it leave when divided by 3? Explain.
+597	Factorize 90 and 126 into primes. Find their GCD and their LCM.
+598	Calculate $1$ and reduce the result to lowest terms.
+599	Convert: a) 108 km/h to m/s &nbsp; b) 0.6 m² to cm²
+600	Write as a fraction in lowest terms: a) $1$ &nbsp; b) $2$
+601	Which of $1$, $2$, $3$ are terminating decimals? Answer without doing the divisions and explain why.
+602	Calculate: a) $1$ &nbsp; b) $2$
+603	Calculate $1$ and write the result in scientific notation.
+604	Eight workers finish a job in 15 days. How many days do twelve workers need, if they all work at the same pace? Also say what kind of proportionality it is.
+605	A price goes up by 30% and then down by 30%. a) What is the overall percentage change? b) After the two changes the price is €182. What was the initial price?
+606	Explain in a few lines why $1$. “Because the rule says so” does not count as an answer.
+607	When you have finished the test, correct it with the [[test solutions]], which are on a separate page. Write down your score and which exercises you got wrong before starting Chapter 1.
+608	Mathematics Manual, Chapter 0. The numerical results of theory, exercises and test are checked by the program <code>sorgenti/parte-1/cap00/controllo.py</code>. The figures are generated from the numbers they represent.
+609	Final test solutions
+610	To be opened only after finishing the test. For each exercise you will find the full solution and the section of the chapter to review if you got it wrong.
+611	How to mark
+612	1 point per exercise; half a point for each of the two requests, where there are two. A right result with a wrong step does not count. In exercises 2, 7 and 12 the explanation is what counts.
+613	Threshold: 10 points out of 12. Write every wrong exercise in your error notebook, with its cause: carelessness, forgotten rule, rule not understood.
+614	Inside the square brackets, first the round ones: $1$, then the power: $2$, then the division: $3$. That leaves $4$.
+615	Outside: $1$, and $2$.
+616	To review: 1.2, 1.4 and 1.5.
+617	The number is $1$, with $2$ an integer.
+618	a) $1$: odd.
+619	b) $1$: the remainder is 2.
+620	To review: 1.9. Trying 5, 11, 17 finds the answer but does not explain it: you need the expression $1$, which covers them all.
+621	$1$ and $2$.
+622	GCD: $1$. LCM: $2$.
+623	Check: $1$.
+624	To review: 1.6.
+625	The LCM of 12, 8 and 6 is 24: $1$.
+626	To review: 2.3, 2.4 and 2.5. Half a point if the result is right but not in lowest terms.
+627	a) $1$ m/s.
+628	b) $1$, so $2$ cm².
+629	To review: 4.7. If you answered 60 cm², you used the factor for lengths.
+630	a) $1$. Dividing top and bottom by 4: $2$.
+631	b) Let $1$ Then $2$ and $3$. So $4$.
+632	To review: 3.1 and 3.3.
+633	Look at the denominator of the fraction in lowest terms: the decimal terminates when it contains only the factors 2 and 5, because only then can the fraction be rewritten with a power of 10 below.
+634	$1$: $2$. Terminating. (It equals 0.44.)
+635	$1$: it is in lowest terms, and $2$ contains a 3. Repeating.
+636	$1$: not in lowest terms. It equals $2$, and $3$. Terminating. (It equals 0.375.)
+637	To review: 3.2. The full point requires having reduced $1$ before judging.
+638	a) $1$. Then $2$.
+639	b) $1$, $2$, $3$. So $4$.
+640	To review: 4.1, 4.2 and 4.3.
+641	On top: $1$ and $2$, so $3$.
+642	Dividing: $1$ and $2$, so $3$.
+643	In scientific notation: $1$.
+644	To review: 4.4. Half a point if the result is $1$ or 15,000.
+645	More workers, fewer days: inverse proportionality. The total work is $1$ days for one worker.
+646	With 12 workers: $1$ days.
+647	To review: 5.3. The answer 22.5 days comes from a direct proportion: it is the mistake to avoid.
+648	a) The two changes multiply by $1$. The price drops by 9%.
+649	b) $1$, so $2$ euros.
+650	Check: $1$ and $2$.
+651	To review: 6.2 and 6.3.
+652	Two explanations are fine, and either one alone is enough.
+653	**With the staircase.** Going down by one in the exponent divides by 2: $1$, $2$, $3$, $4$, $5$.
+654	**With the product rule.** For $1$ to stay true we need $2$. So $3$ is the number that gives 1 when multiplied by 8, that is $4$.
+655	To review: 4.2. The point is given if the answer explains that the value is a choice made to preserve the rules, not a consequence of the definition by factors.
+656	Mathematics Manual, Chapter 0, final test solutions. Results checked by the program <code>sorgenti/parte-1/cap00/controllo.py</code>.
+F1	Number line from minus 6 to 6. From 2, three steps right lead to 5; from 2, five steps left lead to minus 3.
+F2	Number line. To go from minus 2 to 3 takes 5 steps to the right.
+F3	A rectangle 3 high and 4 plus 2 wide, divided into two rectangles: 3 by 4 and 3 by 2.
+F4	Number line with the products 3 times minus 2, 2 times minus 2, 1 times minus 2, 0 times minus 2, minus 1 times minus 2, minus 2 times minus 2: they equal minus 6, minus 4, minus 2, 0, 2, 4. The result goes up by 2 each time.
+F5	An 18 by 12 rectangle covered exactly by six square tiles of side 6.
+F6	Number line flipped around zero: 2 goes to minus 2 and 5 goes to minus 5. 2 lies to the left of 5, but minus 2 lies to the right of minus 5.
+F7	A bar of 47 cells: 6 groups of 7 and 5 left over.
+F8	A 48 by 18 rectangle filled with two squares of side 18, one of side 12 and two of side 6.
+F9	A bar divided into 4 equal parts with 3 parts colored, and below it the number line from 0 to 1 with the point three quarters aligned with the end of the colored part.
+F10	Three equal bars: one divided into 2 parts with 1 colored, one into 4 with 2 colored, one into 6 with 3 colored. The colored part is the same.
+F11	A half and a third redrawn in sixths: a half is 3 sixths, a third is 2 sixths. Together they make 5 sixths.
+F12	A square divided into 5 columns and 3 rows, 15 cells. Four columns are colored: they are the four fifths. Of these, the top two rows, 8 cells, are two thirds of the four fifths.
+F13	A bar of length 2, divided into 6 thirds. The thirds are grouped two by two: three groups of two thirds.
+F14	A bar divided into sixths. Two sixths are the first purchase, one sixth is the second, that is a quarter of the four sixths left. Three sixths remain, worth 60 euros.
+F15	1st purchase
+F16	2nd
+F17	left after the 1st: 2/3
+F18	At the top, the line from 0 to 1 divided into tenths. The stretch between 0.3 and 0.4 is enlarged below and divided into hundredths: the point 0.37 is the seventh hundredth after 0.3.
+F19	The cycle of remainders in the division 1 divided by 7: from remainder 1 we go to 3, then 2, 6, 4, 5 and back to 1. On the arrows, the digits of the quotient: 1, 4, 2, 8, 5, 7.
+F20	A staircase of powers of 2: 2 to the third equals 8, 2 squared equals 4, 2 to the first equals 2, 2 to the zero equals 1, 2 to the minus 1 equals one half, 2 to the minus 2 equals one quarter. Each step down divides by 2.
+F21	A square of side one meter divided into 10 rows of 10 little squares of side one decimeter: 100 little squares.
+F22	1 m = 10 dm
+F23	1 dm²
+F24	one row: 10 dm²
+F25	Two aligned parallel lines: eggs from 0 to 6 above, grams of flour from 0 to 900 below. 1 egg matches 150 grams, 2 eggs 300, 5 eggs 750.
+F26	eggs
+F27	flour (g)
+F28	Four rectangles to scale, all of area 24: 2 by 12, 3 by 8, 4 by 6, 6 by 4. As the base grows, the height shrinks.
+F29	A bar of 10 equal shares divided into groups of 2, 3 and 5: 240, 360 and 600 euros.
+F30	2 shares
+F31	3 shares
+F32	5 shares
+F33	A square divided into 100 cells, 37 of them colored: three whole columns and 7 cells of the fourth.
+F34	Three bars to scale. The first is 100. The second is 120: 100 plus a piece of 20. The third is 96: a piece of 24 has been removed from the bar of 120.
+F35	Initial price
+F36	After the 20% increase
+F37	After the 20% discount
+F38	Capital in euros over the years. With simple interest from 1000 to 2200 in 30 years, along a straight line. With compound interest from 1000 to about 3243, along a curve that rises faster and faster.
+F39	compound
+F40	simple
+F41	years

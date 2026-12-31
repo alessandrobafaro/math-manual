@@ -1,0 +1,361 @@
+<section id="errori">
+<h2><span class="n">7</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Squaring piece by piece</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\((x + 3)^2 = x^2 + 9\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\((x + 3)^2 = x^2 + 6x + 9\)</p>
+    <p class="why">How to notice: with \(x = 1\) the left side is 16, the right side 10. The two rectangles are missing from the square.</p>
+  </div>
+  <div class="err">
+    <h3>Combining unlike terms</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(2x + 3x^2 = 5x^3\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(3x^2 + 2x\) is already the result.</p>
+    <p class="why">How to notice: with \(x = 2\) we have \(4 + 12 = 16\), while \(5 \cdot 8 = 40\).</p>
+  </div>
+  <div class="err">
+    <h3>Changing only the first sign</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(5x - (x^2 - 3x) = 5x - x^2 - 3x\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(5x - (x^2 - 3x) = 5x - x^2 + 3x\)</p>
+    <p class="why">How to notice: there are two terms in the brackets, and two signs must change.</p>
+  </div>
+  <div class="err">
+    <h3>Substituting a negative number without brackets</h3>
+    <p class="verdict no">Wrong</p>
+    <p>For \(x = -3\): \(x^2 - x = -9 - 3 = -12\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\((-3)^2 - (-3) = 9 + 3 = 12\)</p>
+    <p class="why">How to notice: a square cannot give a negative number.</p>
+  </div>
+  <div class="err">
+    <h3>Losing the 1 when taking out a factor</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(5x^2 + 5x + 5 = 5(x^2 + x)\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(5x^2 + 5x + 5 = 5(x^2 + x + 1)\)</p>
+    <p class="why">How to notice: three terms outside, three terms inside. Or redo the product.</p>
+  </div>
+  <div class="err">
+    <h3>Stopping at a sum</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x^2 - 5x + 6 = x(x - 5) + 6\), so it is factored.</p>
+    <p class="verdict yes">Right</p>
+    <p>\(x^2 - 5x + 6 = (x - 2)(x - 3)\)</p>
+    <p class="why">How to notice: the last operation must be a multiplication. In the first case it is a sum, and you cannot read the roots from it.</p>
+  </div>
+  <div class="err">
+    <h3>Getting the sign wrong or forgetting the zero in synthetic division</h3>
+    <p class="verdict no">Wrong</p>
+    <p>For \((x^3 - 7x + 6) \div (x + 3)\) you use \(1, -7, 6\) and the number \(3\).</p>
+    <p class="verdict yes">Right</p>
+    <p>You use \(1, 0, -7, 6\) and the number \(-3\), because \(x + 3 = x - (-3)\).</p>
+    <p class="why">How to notice: the last number must be \(P(-3)\), that is \(-27 + 21 + 6 = 0\). And a polynomial of degree 3 has 4 coefficients.</p>
+  </div>
+  <div class="err">
+    <h3>Cancelling a term</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{x^2 + 6x}{x^2} = 6x\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\dfrac{x^2 + 6x}{x^2} = \dfrac{x(x + 6)}{x \cdot x} = \dfrac{x + 6}{x}\), with \(x \neq 0\)</p>
+    <p class="why">Only factors can be cancelled. This is why you factor first: it is the topic of Chapter 3.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Exercises</h2>
+<p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A good check, almost always: substitute \(x = 2\) at the beginning and at the end.</p>
+<h3>Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Calculate \(-x^2 + 3x - y\) for \(x = -2\) and \(y = -5\).</p>
+  <details><summary>Solution</summary><div>
+    <p>\(-(-2)^2 + 3 \cdot (-2) - (-5) = -4 - 6 + 5 = -5\).</p>
+    <p>The power comes before the minus: \(-(-2)^2 = -4\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Write as a formula:<br>a) the sum of the squares of two numbers<br>b) the square of their sum<br>c) three consecutive odd numbers<br>d) the number obtained by swapping the digits of \(10d + u\)<br>e) the price \(p\) discounted by 15%, plus €5 for shipping</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(a^2 + b^2\)</p>
+    <p>b) \((a + b)^2\)</p>
+    <p>c) \(2k + 1,\ 2k + 3,\ 2k + 5\)</p>
+    <p>d) \(10u + d\)</p>
+    <p>e) \(0.85p + 5\). The discount applies only to \(p\): \(0.85(p + 5)\) would be something else.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Calculate:<br>a) \(3x^2y - 5x^2y + x^2y\)<br>b) \((-2xy^3)^3\)<br>c) \((12x^4y^3) \div (-4x^2y^3)\)<br>d) the GCD and the LCM of \(8a^3b\) and \(12a^2c\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \((3 - 5 + 1)x^2y = -x^2y\)</p>
+    <p>b) \(-8x^3y^9\)</p>
+    <p>c) \(-3x^2\): the factors \(y\) all cancel.</p>
+    <p>d) GCD \(4a^2\), LCM \(24a^3bc\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Reduce \((x^2 - 3x + 2) - (2x^2 - x - 5) + x(x + 2)\). What degree does the result have?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(x^2 - 3x + 2 - 2x^2 + x + 5 + x^2 + 2x\).</p>
+    <p>The terms in \(x^2\) cancel out, and so do those in \(x\). That leaves 7, which has degree 0: the expression equals 7 for every \(x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Calculate using special products:<br>a) \((5x - 3)^2\)<br>b) \((x^2 + 4)(x^2 - 4)\)<br>c) \((2x + 1)^3\)<br>d) \((x + y - 1)^2\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(25x^2 - 30x + 9\)</p>
+    <p>b) \(x^4 - 16\)</p>
+    <p>c) \(8x^3 + 12x^2 + 6x + 1\)</p>
+    <p>d) \(x^2 + y^2 + 1 + 2xy - 2x - 2y\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Divide \(x^4 - 3x^2 + x + 5\) by \(x^2 + 2x - 1\). Watch the missing term.</p>
+  <details><summary>Solution</summary><div>
+    <p>Write \(x^4 + 0x^3 - 3x^2 + x + 5\).</p>
+    <p>First step, \(x^2\): subtracting \(x^4 + 2x^3 - x^2\) leaves \(-2x^3 - 2x^2 + x + 5\).</p>
+    <p>Second step, \(-2x\): subtracting \(-2x^3 - 4x^2 + 2x\) leaves \(2x^2 - x + 5\).</p>
+    <p>Third step, \(2\): subtracting \(2x^2 + 4x - 2\) leaves \(-5x + 7\).</p>
+    <p>Quotient \(x^2 - 2x + 2\), remainder \(-5x + 7\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Factor. Each part requires a different method.<br>a) \(10a^3b - 15a^2b^2\)<br>b) \(9x^2 - 49\)<br>c) \(x^2 - x - 12\)<br>d) \(x^3 + 5x^2 - 2x - 10\)<br>e) \(16x^2 - 24x + 9\)<br>f) \(27x^3 + 1\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(5a^2b(2a - 3b)\): common factor.</p>
+    <p>b) \((3x + 7)(3x - 7)\): difference of squares.</p>
+    <p>c) \((x - 4)(x + 3)\): sum \(-1\), product \(-12\).</p>
+    <p>d) \(x^2(x + 5) - 2(x + 5) = (x + 5)(x^2 - 2)\): grouping.</p>
+    <p>e) \((4x - 3)^2\): the double product \(2 \cdot 4x \cdot 3 = 24x\) matches.</p>
+    <p>f) \((3x + 1)(9x^2 - 3x + 1)\): sum of cubes.</p>
+  </div></details>
+</div>
+<h3>Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="8">Think of a number. Add 3 and square. Take away the square of the number you thought of. Take away 9. Divide by the number you thought of. What do you get, and why? Is there a number with which the trick does not work?</p>
+  <details><summary>Solution</summary><div>
+    <p>\((n + 3)^2 - n^2 - 9 = n^2 + 6n + 9 - n^2 - 9 = 6n\). Dividing by \(n\) always gives 6.</p>
+    <p>It does not work with 0, because the last step would be a division by zero.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">\(x^3\) and \(3x^2 - 2x\) give the same result for \(x = 0\), for \(x = 1\) and for \(x = 2\). Are they equal? How many values would have been enough to be sure?</p>
+  <details><summary>Solution</summary><div>
+    <p>No. With \(x = 3\) we get 27 and 21.</p>
+    <p>The difference is \(x^3 - 3x^2 + 2x = x(x - 1)(x - 2)\): it is zero exactly at 0, 1 and 2, and at no other number.</p>
+    <p>The two polynomials have degree at most 3. By the identity principle 4 values are needed.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">A rectangular pool is \(x\) meters wide and \(x + 4\) long. Around it there is a border 2 meters wide. Find the area of the border. It is a figure of degree 2: how come the result has degree 1?</p>
+  <details><summary>Solution</summary><div>
+    <p>With the border the measurements grow by 2 on each side: \((x + 4)(x + 8) - x(x + 4)\).</p>
+    <p>Take out \((x + 4)\): \((x + 4)(x + 8 - x) = 8(x + 4) = 8x + 32\).</p>
+    <p>The two rectangles have the same term \(x^2\), which cancels out. The border is a strip of fixed width: its area grows like a length.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">For which value of \(k\) is the polynomial \(x^3 + kx^2 - 5x + 6\) divisible by \(x - 2\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>There is no need to divide. The remainder is \(P(2) = 8 + 4k - 10 + 6 = 4 + 4k\).</p>
+    <p>It is zero when \(k = -1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">What is the smallest value that \(x^2 - 10x + 32\) can take? For which \(x\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(x^2 - 10x + 32 = (x - 5)^2 - 25 + 32 = (x - 5)^2 + 7\).</p>
+    <p>The square is at least zero, so the minimum is 7, and it occurs for \(x = 5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Two numbers have sum 10 and product 21. What is the sum of their squares? Find it without looking for the two numbers.</p>
+  <details><summary>Solution</summary><div>
+    <p>From \((a + b)^2 = a^2 + 2ab + b^2\) we get \(a^2 + b^2 = (a + b)^2 - 2ab\).</p>
+    <p>\(100 - 42 = 58\).</p>
+    <p>The method also works when the two numbers are not integers and finding them is awkward.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Find the mistakes.<br>a) \(x^4 - 81 = (x^2 + 9)(x^2 - 9)\), and the factorization is finished.<br>b) \(x^2 + 25 = (x + 5)^2\)<br>c) \(x^2 + 3x = 10\), so \(x(x + 3) = 10\), so \(x = 10\) or \(x + 3 = 10\).</p>
+  <details><summary>Solution</summary><div>
+    <p>a) It is not finished: \(x^2 - 9 = (x + 3)(x - 3)\). \(x^2 + 9\), on the other hand, does not factor.</p>
+    <p>b) The double product is missing: \((x + 5)^2 = x^2 + 10x + 25\). \(x^2 + 25\) is irreducible.</p>
+    <p>c) The zero-product property holds only with zero. Write \(x^2 + 3x - 10 = 0\), that is \((x + 5)(x - 2) = 0\): the solutions are \(-5\) and 2.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Factor \(6x^2 - x - 2\), and check.</p>
+  <details><summary>Solution</summary><div>
+    <p>We need two numbers with sum \(-1\) and product \(6 \cdot (-2) = -12\): they are \(-4\) and 3.</p>
+    <p>\(6x^2 - 4x + 3x - 2 = 2x(3x - 2) + 1(3x - 2) = (3x - 2)(2x + 1)\).</p>
+    <p>Check: \(6x^2 + 3x - 4x - 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Factor \(x^3 - 7x + 6\). Which numbers is it worth trying?</p>
+  <details><summary>Solution</summary><div>
+    <p>The divisors of 6, positive and negative. \(P(1) = 1 - 7 + 6 = 0\).</p>
+    <p>Synthetic division with 1 on the coefficients \(1, 0, -7, 6\): we get \(1, 1, -6\), remainder 0.</p>
+    <p>\((x - 1)(x^2 + x - 6) = (x - 1)(x + 3)(x - 2)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Prove that the difference between the squares of two consecutive odd numbers is always a multiple of 8. For example \(49 - 25 = 24\).</p>
+  <details><summary>Solution</summary><div>
+    <p>Two consecutive odd numbers are \(2k + 1\) and \(2k + 3\).</p>
+    <p>Sum times difference: \((2k + 3)^2 - (2k + 1)^2 = (4k + 4) \cdot 2 = 8(k + 1)\).</p>
+    <p>It is 8 times an integer. Notice that here a single letter is needed, because the two numbers are linked.</p>
+  </div></details>
+</div>
+<h3>Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="18">A polynomial leaves remainder 3 when divided by \(x - 1\) and remainder 5 when divided by \(x - 2\). What remainder does it leave when divided by \((x - 1)(x - 2)\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>The divisor has degree 2, so the remainder has the form \(mx + q\):</p>
+    \[ \begin{aligned} P(x) = {} & (x - 1)(x - 2)Q(x) \\ & + mx + q \end{aligned} \]
+    <p>Substituting 1 and 2 makes the first piece disappear. By the remainder theorem \(P(1) = 3\) and \(P(2) = 5\), so \(m + q = 3\) and \(2m + q = 5\).</p>
+    <p>Going from the first to the second adds \(m\) and takes us from 3 to 5: \(m = 2\), and \(q = 1\). The remainder is \(2x + 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Add up the numbers in a row of Pascal’s triangle: 1, 2, 4, 8, 16… Then add them with alternating signs: \(1 - 3 + 3 - 1\), \(1 - 4 + 6 - 4 + 1\)… Explain the two results.</p>
+  <details><summary>Solution</summary><div>
+    <p>The coefficients of \((a + b)^n\) are added up by setting \(a = 1\) and \(b = 1\), because the letters all become 1. The result is \((1 + 1)^n = 2^n\).</p>
+    <p>With \(a = 1\) and \(b = -1\) the signs alternate, and the result is \((1 - 1)^n = 0\), for \(n \geq 1\).</p>
+    <p>\(2^n\) is also the number of subsets of a set with \(n\) elements. This is not a coincidence: Chapter 15 will explain the link.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Show that \(7^n - 1\) is divisible by 6 for every positive integer \(n\). Then find a divisor of \(2^{15} - 1\) without doing any division.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(7^n - 1^n\) contains the factor \(7 - 1 = 6\) (section 4.7), and the other factor is an integer.</p>
+    <p>\(2^{15} = (2^3)^5 = 8^5\), so \(8^5 - 1\) is divisible by \(8 - 1 = 7\). In the same way \(2^{15} = (2^5)^3 = 32^3\) gives the divisor 31.</p>
+    <p>Indeed \(2^{15} - 1 = 32{,}767 = 7 \cdot 31 \cdot 151\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Factor \(x^4 + 4\). Then explain why, for every integer \(n\) greater than 1, the number \(n^4 + 4\) is never prime.</p>
+  <details><summary>Solution</summary><div>
+    <p>To have the square of \(x^2 + 2\), \(4x^2\) is missing. Add it and take it away:</p>
+    \[ \begin{aligned} x^4 + 4 &= (x^2 + 2)^2 - (2x)^2 \\ &= (x^2 + 2x + 2)(x^2 - 2x + 2) \end{aligned} \]
+    <p>With \(n\) an integer the two factors are integers. The smaller one is \(n^2 - 2n + 2 = (n - 1)^2 + 1\), which for \(n > 1\) is at least 2. Neither of them is 1, so the number is not prime.</p>
+    <p>With \(n = 1\) the small factor is 1, and indeed \(1 + 4 = 5\) is prime.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Summary sheet</h2>
+<p>If the line under a rule no longer tells you anything, go back to the section indicated.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(ma + na = (m + n)a\)</div>
+    <p class="from">The distributive property backwards: only equal pieces can be added. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((-2x^2y)^3 = -8x^6y^3\)</div>
+    <p class="from">The exponent touches every factor. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(m \cdot n\) products</div>
+    <p class="from">Every term by every term: a rectangle cut both ways. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">Degree of the product: sum of the degrees</div>
+    <p class="from">The highest term arises in only one way and does not cancel. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\((a \pm b)^2 = a^2 \pm 2ab + b^2\)</div>
+    <p class="from">Two squares and two rectangles \(ab\). (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b)(a - b) = a^2 - b^2\)</div>
+    <p class="from">The mixed products cancel; a strip moves. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b + c)^2\): squares and double products</div>
+    <p class="from">3 by 3 grid. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\)</div>
+    <p class="from">Three slabs and three sticks, one per direction. (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">Pascal’s triangle</div>
+    <p class="from">Each number is the sum of the two above. (4.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2\)</div>
+    <p class="from">The rectangle split into two strips, minus the missing corner. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)\)</div>
+    <p class="from">Chain cancellation. (4.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = BQ + R\)</div>
+    <p class="from">\(R\) has lower degree than \(B\). Remove the highest term each time. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">Remainder of \(P(x) \div (x - a)\) equal to \(P(a)\)</div>
+    <p class="from">With \(x = a\) the quotient disappears. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(P(a) = 0 \Leftrightarrow (x - a)\) divides \(P(x)\)</div>
+    <p class="from">Roots and factors are the same information. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">Synthetic division: bring down, multiply, add</div>
+    <p class="from">It comes from matching the coefficients. (5.5)</p>
+  </div>
+  <div>
+    <div class="formula">Degree \(n\): at most \(n\) roots</div>
+    <p class="from">Each root removes a factor. \(n + 1\) values are enough for an identity. (5.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(ab = 0 \Leftrightarrow a = 0\) or \(b = 0\)</div>
+    <p class="from">It is the reason for factoring. It holds only with zero. (6.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + sx + p\): sum \(s\), product \(p\)</div>
+    <p class="from">With \(ax^2\) in front the product becomes \(ac\). (6.5)</p>
+  </div>
+  <div>
+    <div class="formula">Integer roots: divisors of the constant term</div>
+    <p class="from">\(r \cdot (\ldots) = -c_0\), with the bracket an integer. (6.6)</p>
+  </div>
+  <div>
+    <div class="formula">Order: common factor, count the terms, look for roots, check again</div>
+    <p class="from">Degrees 2 and 3: without roots it is irreducible. (6.8)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Final test</h2>
+<p>Twelve exercises, closed book and no calculator, in 90 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 3 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises.</p>
+<ol class="exam">
+  <li><p>Calculate \(2x^2 - x^3 - xy\) for \(x = -3\) and \(y = 2\).</p></li>
+  <li><p>Calculate \((-2a^2b)^3 \div (4a^3b^2)\).</p></li>
+  <li><p>Simplify \((x - 4)^2 - (x + 3)(x - 3)\).</p></li>
+  <li><p>Explain with a drawing why \((a + b)^2\) is not \(a^2 + b^2\). For which values of \(a\) and \(b\) do the two expressions coincide?</p></li>
+  <li><p>Expand \((2x - 1)^3\).</p></li>
+  <li><p>Write \(x^2 + 8x + 10\) as a square plus or minus a number. What is its minimum value?</p></li>
+  <li><p>Find the quotient and remainder of \((x^3 - 2x^2 + 5) \div (x + 1)\). Check the remainder in another way.</p></li>
+  <li><p>For which \(k\) is the polynomial \(x^3 - kx + 2\) divisible by \(x + 2\)? Explain which result you use.</p></li>
+  <li><p>Factor:<br>a) \(12a^3b - 18a^2b^2\)<br>b) \(25x^2 - 16\)<br>c) \(x^2 + 3x - 18\)<br>d) \(x^3 + 3x^2 - 4x - 12\)</p></li>
+  <li><p>Factor \(x^3 - 7x - 6\) and write down its roots.</p></li>
+  <li><p>Prove that the sum of the squares of three consecutive integers, minus 2, is always a multiple of 3.</p></li>
+  <li><p>A friend has checked that \(x^3\) and \(x\) give the same value for \(-1\), 0 and 1, and concludes that they are equal. What is wrong? How many values would have been sufficient, and why?</p></li>
+</ol>
+<p>When you have finished the test, correct it with the <a href="{{SOLUZIONI}}">solutions</a>, which are on a separate page. Write down your score and which exercises you got wrong.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 2. The results of theory, exercises and test are checked by a program.</footer>

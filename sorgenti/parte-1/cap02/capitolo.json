@@ -1,0 +1,29 @@
+{
+  "uscita": "capitoli/parte-1",
+  "collegamenti": {
+    "SOLUZIONI": "cap02-soluzioni-verifica.html",
+    "CAP0": "cap00-aritmetica-di-base.html",
+    "CAP1": "cap01-insiemi-e-logica.html"
+  },
+  "pagine": [
+    {
+      "file": "cap02-calcolo-letterale.html",
+      "titolo": "Capitolo 2 Calcolo letterale",
+      "cerca": "Capitolo 2 di un manuale di matematica in italiano: monomi, polinomi, prodotti notevoli, completamento del quadrato, divisione tra polinomi, regola di Ruffini, scomposizione. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-lettere-polinomi.html",
+        "02-notevoli.html",
+        "03-divisione-scomposizione.html",
+        "04-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap02-soluzioni-verifica.html",
+      "titolo": "Capitolo 2 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 2, calcolo letterale, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ]
+}

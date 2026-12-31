@@ -1,0 +1,493 @@
+1	Mathematics Manual · Part I · Chapter 2
+2	Algebraic expressions
+3	There are no new rules in calculating with letters. There is the distributive property, used forwards to multiply and backwards to factor. Almost all the formulas learned by heart at school are rectangles cut into pieces.
+4	What it is for
+5	A calculation with numbers answers a single question. A calculation with letters answers all the questions of that kind at once: $1$ holds for 7 and 13, $2$ holds for any pair of numbers.
+6	What is more, letters let you rewrite. The same quantity can have many forms, and each form shows something different. From $1$ you cannot tell for which $2$ the result is zero. From $3$ you read it at once: for 2 and for 3. They are the same polynomial.
+7	Where it is used later: algebraic fractions (Chapter 3) can be simplified only after factoring; quadratic equations (Chapter 6) are solved by completing the square, section 4.6; the coefficients of section 4.5 come back in combinatorics (Chapter 15); the derivatives of polynomials (Chapter 17) come from $1$.
+8	Prerequisites
+9	From [[Chapter 0]] you need the distributive property, the rule of signs, powers and division with remainder. From [[Chapter 1]] you need counterexamples, identities and the first proofs. Then five questions. What counts is the why.
+10	Why does $1$ make $2$, while $3$ cannot be combined?
+11	What is missing from $1$ to get to $2$?
+12	Why is $1$ equal to $2$?
+13	Why is the remainder of the division of $1$ by $2$ equal to $3$?
+14	In synthetic division (Ruffini’s rule), why do you bring down, multiply and add?
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 2.2, 4.1, 4.2, 5.4 and 5.5.
+16	In this chapter
+17	[[Letters in place of numbers]]
+18	[[Monomials]]
+19	[[Polynomials]]
+20	[[Special products]]
+21	[[Dividing polynomials]]
+22	[[Factoring]]
+23	[[Common mistakes]]
+24	[[Exercises]]
+25	[[Summary sheet]]
+26	[[Final test]]
+27	#Letters in place of numbers
+28	#A trick that always works
+29	Think of a number. Double it, add 10, divide by 2, take away the number you thought of. The result is 5.
+30	It works with 3, with 100 and with $1$. To know whether it __always__ works, trying is not enough: examples do not prove (Chapter 1, section 4.2). We need a calculation that does not depend on the number chosen. Call it $2$ and do the calculation without knowing its value:
+31	A single line replaces infinitely many trials. That is the purpose of letters.
+32	The same letter can play three different roles, and it pays to ask each time which one it is:
+33	**any number at all**, as in $1$: the sentence holds for every $2$;
+34	**a number to be found**, as in $1$: it is an equation, and Chapter 4 deals with it;
+35	**a number that is fixed but not specified**, like $1$ in “the square of side $2$”: it is also called a __parameter__.
+36	#Notation and value
+37	The multiplication sign is omitted: $1$ is $2$. The number goes in front. A coefficient of 1 is not written: $3$ is $4$, $5$ is $6$.
+38	The order of operations is still that of Chapter 0. In $1$ the exponent concerns only $2$; to raise everything you write $3$, which equals $4$.
+39	An **algebraic expression** becomes a number when you give the letters a value. The number must be put **in brackets**, because it takes the place of the whole letter, sign included. For $1$:
+40	Without brackets the second line would become $1$, which means nothing, and the third would lose a sign.
+41	#When two expressions are the same thing
+42	$1$ and $2$ give the same result for every $3$: they can be exchanged in any calculation. The whole chapter consists of moving from one expression to another equivalent one.
+43	How do you check?
+44	**To refute, one value is enough.** $1$ and $2$ are different: with $3$ they give 4 and 2.
+45	**To confirm, you need a reason**, that is, a chain of properties. With $1$ the same two expressions give 1 and 1, but that is a coincidence.
+46	Trying a number is still an excellent check on your own work, as long as you avoid 0 and 1: with these two values too many different things coincide. Better 2, 3 or 10. In section 5.6 we will see that for polynomials a __sufficient__ number of trials becomes a genuine proof.
+47	#From words to formulas
+48	The difficulty is the order: in words, the last operation is often named first. “Twice the sum of $1$ and $2$” is a doubling, and what gets doubled is a sum: $3$. “The sum of twice $4$ and $5$” is a sum: $6$.
+49	Quantities that are linked are written with the same letter: three consecutive integers are $1$, $2$, $3$.
+50	The number with tens digit $1$ and units digit $2$ is $3$. It is not $4$, which would be a product.
+51	#Monomials
+52	#Multiplications only
+53	A **monomial** is a product of numbers and letters, with the letters raised to natural exponents: $1$, $2$, $3$, $4$.
+54	In $1$ the number 5 is the **coefficient**, $2$ is the **literal part**. The **degree** counts the letter factors: $3$ has degree 3. A nonzero number has degree 0, because it has no letters. The monomial 0 is not assigned a degree.
+55	These are not monomials: $1$, which is a sum, and $2$, which divides by a letter.
+56	Degree has a geometric meaning. If $1$ is a length, $2$ is a length, $3$ an area, $4$ a volume.
+57	#Adding: only pieces of the same shape
+58	$1$ is the distributive property read backwards: $2$. Only common factors can be taken out, so the literal part must be the same.
+59	Two monomials with the same literal part are called **like terms**. The order of the letters does not matter: $1$ and $2$ are like terms, $3$ and $4$ are not.
+60	Sum
+61	Only like terms can be added: add the coefficients, the literal part stays. It is the distributive property, $1$.
+62	The sum $1$, instead, stays as it is. It is not a calculation left half done: it is already the result.
+63	#Multiplying, raising to a power, dividing
+64	In products the monomials do not have to be like terms. The factors can be reordered, and then counted:
+65	The degrees add up: $1$.
+66	In a power the exponent touches every factor, coefficient included:
+67	In a division the factors below cancel with as many above:
+68	The result is a monomial only if there are enough factors of each letter on top. $1$ is $2$, an algebraic fraction: the topic of Chapter 3. And the division assumes that $3$ and $4$ are different from zero.
+69	#Greatest common divisor and least common multiple
+70	Letters behave like the prime numbers of Chapter 0. $1$ and $2$ factor like this:
+71	**GCD:** the common factors, with the smaller exponent: $1$.
+72	**LCM:** all the factors, with the larger exponent: $1$.
+73	The GCD is used for taking out common factors (section 6.2), the LCM for adding algebraic fractions (Chapter 3).
+74	#Polynomials
+75	#What a polynomial is
+76	A **polynomial** is a sum of monomials, called **terms**. Differences are included: $1$ is $2$. The sign is part of the term.
+77	First of all, **reduce** it, that is, add the like terms. Then it pays to order it, from the highest exponent to the lowest:
+78	This polynomial has **degree** 3, the highest exponent after reduction. Its **leading coefficient**, the one of the term of highest degree, is $1$. The **constant term**, the one without letters, is 2. The term in $2$ is missing: its coefficient is 0, and in some calculations it will have to be written.
+79	An ordered polynomial resembles a number written in digits:
+80	The digits are the coefficients, and in place of 10 there is $1$. This is why column operations work here too, and in fact are simpler: there is no carrying, because no number of $2$ becomes an $3$ by itself.
+81	$1$ reads “P of x” and denotes a polynomial in the letter $2$. $3$ is its value for $4$: here $5$. The brackets do not indicate a product.
+82	Two reduced polynomials are **equal** when they have the same coefficients. In that case they give the same values for every $1$. That the reverse also holds cannot be taken for granted, and it is proved in section 5.6.
+83	With several letters the degree is that of the term of highest degree: $1$ has degree 3. If all the terms have the same degree the polynomial is called **homogeneous**: this is the case of $2$.
+84	#Sum and difference
+85	Add the like terms. The only thing to watch is a minus in front of brackets, which multiplies __all__ the terms by $1$ (Chapter 0, section 1.8):
+86	**Check** with $1$: $2$, and $3$.
+87	The degree can drop, if the highest terms cancel out: $1$.
+88	#Product: every term by every term
+89	A monomial times a polynomial is the distributive property: $1$.
+90	For two polynomials the figure is a rectangle cut in both directions.
+91	$1$. Two pieces on one side, two on the other: four rectangles.
+92	The figure holds for positive lengths. The reason that always holds is the distributive property used twice. The first time, $1$ is treated as a single number:
+93	Product
+94	Every term of the first polynomial multiplies every term of the second. With $1$ and $2$ terms there are $3$ products to write, before reducing.
+95	Counting the products helps you not to forget any. With many signs a table is convenient, and it is the same rectangle:
+96	The like terms lie on the diagonals. The result is $1$.
+97	#The degree of a product
+98	In a product the highest term arises in only one way: from the highest of the first times the highest of the second. No other product can reach it, so nothing can cancel it.
+99	Rule
+100	For nonzero polynomials, **the degree of the product is the sum of the degrees**.
+101	In the same way the constant term of the product is the product of the constant terms. So the first and last terms can be checked at a glance. In the example above: $1$ and $2$.
+102	The rule will come back twice: to show that division has only one result (5.3) and to know when a factorization is finished (6.8).
+103	#Special products
+104	These are products that come up so often that it pays to recognize them. They add nothing to the rule “every term by every term”: if you forget one, redo the product.
+105	#The square of a binomial
+106	A square of side $1$. The two squares $2$ and $3$ do not fill it: two rectangles $4$ are left.
+107	Square of a binomial
+108	By calculation: $1$.
+109	The term $1$ is called the **double product**. It is exactly what is missing in the most common mistake in algebra, $2$.
+110	For $1$ no other formula is needed: it is $2$. The double product becomes $3$ and the last square stays positive.
+111	From the square of side $1$ remove the strip on the right, $2$, and the one at the bottom, $3$. The corner $4$ is in both: it has been removed twice and has to be put back once.
+112	It is the same “remove and put back” as in counting a union (Chapter 1, section 2.2).
+113	In place of $1$ and $2$ you can have anything, as long as it is taken as a whole:
+114	It works with numbers too: $1$.
+115	Finally $1$: opposite numbers have the same square.
+116	#Sum times difference
+117	The square $1$ is missing the corner $2$. The yellow strip, moved to the right, turns the shape into a rectangle: base $3$, height $4$.
+118	Sum times difference
+119	By calculation: $1$. The two mixed products are opposites and cancel out.
+120	To recognize it, look for one term that keeps its sign and one that changes it. In $1$ the one that keeps it is $2$: the result is $3$.
+121	With numbers: $1$.
+122	#The square of a trinomial
+123	Three pieces per side, nine rectangles. The squares are on the diagonal; off the diagonal every product appears twice.
+124	The same grid works for four or more terms: all the squares, plus twice every pair.
+125	#The cube of a binomial
+126	Multiply once more by $1$:
+127	The 3s have a meaning: a cube of edge $1$, cut once in each direction, gives 8 pieces of four kinds.
+128	At the top the whole cube, below it its pieces: one cube $1$, three slabs $2$, three sticks $3$, one little cube $4$.
+129	Why three slabs? Each piece takes, from each of the three directions, either part $1$ or part $2$. To get $3$, the $4$ has to be taken in only one direction, and there are three possible directions.
+130	With the difference the signs alternate, because $1$ raised to an odd exponent is negative:
+131	#Higher powers: Pascal’s triangle
+132	The coefficients of $1$ are 1, 2, 1. Those of $2$ are 1, 3, 3, 1. For the fourth power, multiply again by $3$. Where can $4$ come from? Only from two places: $5$ and $6$. The coefficient is $7$.
+133	The same happens for all of them: each coefficient is the sum of its two neighbors in the previous row.
+134	Each number is the sum of the two above it. At the edges there is only one neighbor, and 1 stays 1. In Italy it is known as Tartaglia’s triangle.
+135	The letters write themselves: the exponents of $1$ go down, those of $2$ go up, and the sum is always $3$.
+136	For $1$ you would need twenty rows. A direct formula exists, and it comes from counting in how many ways the $2$s can be chosen, as with the slabs of the cube: it is the binomial theorem, in Chapter 15.
+137	#Completing the square
+138	In $1$ the letter appears twice. Can it be rewritten so that it appears only once? Cut the rectangle $2$ into two equal strips and place them against two sides of the square.
+139	$1$ fills everything except the dashed corner, a square of side 3.
+140	The large square is $1$, and the colored part is the large square without the corner:
+141	The 3 is half of 6, the 9 is the square of that half. In general:
+142	Completing the square
+143	It is $1$ read backwards, with $2$.
+144	If there is a constant term, it stays at the end: $1$.
+145	In this form you can read something new. A square is never negative, so $1$ is at least 3, and it is exactly 3 when $2$. The original form did not show this.
+146	The quadratic formula, with its root and its $1$, is this calculation done once and for all with letters. It arrives in Chapter 6.
+147	#Difference and sum of cubes
+148	$1$ contains the factor $2$. The same happens for $3$:
+149	$1$. The row multiplied by $2$ is the one above shifted by one place and with the sign changed: in the middle, in red, everything cancels.
+150	Difference and sum of cubes
+151	The second is the first with $1$ in place of $2$.
+152	The trinomial $1$ is not the square of $2$: the mixed product is single, not double.
+153	The same chain cancellation works with any exponent:
+154	With $1$ we get a quick way to add up powers: $2$. For $3$ it says that $4$.
+155	#Dividing polynomials
+156	#Dividing by a monomial
+157	Dividing is multiplying by the reciprocal, so the distributive property holds: divide each term.
+158	The last term is 1, not 0: $1$. **Check:** $2$ gives back the original polynomial.
+159	The reverse does not hold. A monomial divided by a sum cannot be split: $1$, while $2$.
+160	#Division with remainder
+161	With integers, $1$: you remove groups of 7 until what is left is smaller than 7. With polynomials the idea is identical, but “smaller” means **of lower degree**.
+162	Division with remainder
+163	$1$ is the quotient. The remainder $2$ is zero or has lower degree than $3$.
+164	Let us divide $1$ by $2$. Each step has a single purpose: **eliminate the term of highest degree**.
+165	To get $1$ from $2$, multiply by $3$. Subtract $4$. That leaves $5$.
+166	To get $1$ from $2$, multiply by $3$. Subtract $4$. That leaves $5$.
+167	$1$ has degree 1, the divisor has degree 2. We cannot go on.
+168	In columns it is written like this:
+169	On the right the divisor and, below it, the quotient. The yellow rows are the products with their signs already changed, so you only have to add.
+170	The quotient is $1$, the remainder $2$. **Check:**
+171	Two warnings. The dividend must be ordered, and missing terms must be written with coefficient 0, otherwise the columns do not match. And the procedure always ends, because the degree drops at every step.
+172	#There is only one result
+173	Can two people doing the same division find different quotients, both right? No. Suppose we have two results:
+174	Moving the terms: $1$. If $2$ and $3$ were different, the left side would be a polynomial of degree at least that of $4$, because degrees add up in a product (3.4). But on the right the degree is lower than that of $5$. Contradiction. So $6$, and consequently $7$.
+175	In practice: **if you find, in any way at all, $1$ and $2$ that satisfy the equality, with $3$ of low enough degree, they are the right ones.** We will use this shortly.
+176	#The remainder theorem
+177	The most important case is the first-degree divisor $1$. The remainder must have degree 0 (or be zero): it is a number $2$.
+178	The equality holds for every $1$. So we can choose the value that makes the quotient disappear, that is $2$:
+179	Remainder theorem
+180	The remainder of the division of $1$ by $2$ is $3$.
+181	To find the remainder of $1$ divided by $2$ there is no need to divide: $3$. If the divisor is $4$, write $5$: the value to substitute is $6$, and the remainder is $7$.
+182	A number $1$ for which $2$ is called a **root** (or zero) of $3$. The word is the same as in “square root”, but the meaning is different. For roots the theorem becomes:
+183	Factor theorem (Ruffini’s theorem)
+184	$1$ is a root of $2$ **if and only if** $3$ is divisible by $4$.
+185	The two directions: if $1$ the remainder is zero, so $2$. Conversely, if $3$, substituting $4$ gives zero.
+186	It is the bridge between two worlds. On one side “for which numbers is it zero?”, on the other “how does it factor?”. They are the same question.
+187	#Synthetic division (Ruffini’s rule), and why it works
+188	To divide by $1$ there is a shortcut that uses only the coefficients. Let us build it for a polynomial of degree 3, $2$. The quotient has degree 2: call it $3$, with remainder $4$. Multiply:
+189	To get the original polynomial, just make the coefficients match, one at a time:
+190	By section 5.3 these really are the quotient and the remainder. Every line says the same thing: **take the number just found, multiply it by $1$, add it to the next coefficient**. The synthetic division scheme is only a convenient way of laying out these calculations.
+191	Example: $1$. The term in $2$ is missing, so its coefficient is 0.
+192	The 2 comes down. Then, at each arrow, multiply by 3 and add in the column. The last number is the remainder.
+193	The coefficients of the quotient start one degree lower: $1$, with remainder $2$. **Check** with the remainder theorem: $3$.
+194	The rule holds only for divisors of the form $1$. For $2$, divide by $3$ and then divide the quotient by 2, because $4$. The remainder does not change:
+195	#How many roots a polynomial can have
+196	Let $1$ have degree $2$, with a root $3$. Then $4$, and $5$ has degree $6$.
+197	If there is another root $1$, different from the first, substituting it gives $2$. The first factor is not zero, so the second is: $3$ is a root of $4$. So every new root removes a first-degree factor, and the degree drops by 1. After $5$ roots what is left is a nonzero number, which is never zero.
+198	Theorem
+199	A polynomial of degree $1$ has **at most** $2$ different roots.
+200	At most, not exactly: $1$ is always at least 1, so among the real numbers it has no roots.
+201	This gives the answer to the question left open in sections 1.3 and 3.1. Take two polynomials $1$ and $2$, of degree at most $3$, that give the same value at $4$ different numbers. The difference $5$ is zero at $6$ points. If it were not the zero polynomial it would have more roots than its degree allows. So $7$, and the coefficients coincide.
+202	Identity principle for polynomials
+203	Two polynomials of degree at most $1$ that coincide for $2$ values of $3$ have the same coefficients, and coincide for all other values.
+204	For polynomials, then, a finite number of trials can become a proof. This does not contradict Chapter 1: it is the theorem that guarantees the “for every”, not the examples. In Part IV the same idea will be used to build curves that pass through given points.
+205	#Factoring
+206	#Why factor
+207	Factoring a polynomial means writing it as a **product** of polynomials of lower degree. It is the calculation of part 3 done backwards: you start from the pieces and look for a rectangle.
+208	The pieces of $1$, loose and reassembled: one square of side $2$, five rectangles with sides 1 and $3$, six little squares of side 1. The sides of the rectangle are the factors: $4$.
+209	The advantage depends on a property of numbers, the **zero-product property**:
+210	If $1$ is not zero, you can divide by $2$ and you find $3$. The other direction is immediate. It works with 0, not with other numbers: $4$ tells you nothing about $5$ and $6$ taken one at a time. This is why in equations we will move everything to one side, until we have zero.
+211	Multiplying is a procedure, factoring is a search: you have to try. The methods that follow say where to look. In return, checking is always easy: just redo the product.
+212	#Taking out a common factor
+213	It is the distributive property from right to left. Take out the GCD of the terms (2.4):
+214	Inside the brackets goes the quotient of each term by the factor taken out. A term taken out in full leaves 1, it does not disappear. There are always as many terms inside as there were outside.
+215	It is the first method to try, always: it makes everything that follows simpler.
+216	#Factoring by grouping
+217	In $1$ there is no factor common to all the terms. There is one in each half:
+218	The second line is not yet a factorization, because the last operation is a sum. It becomes one because the two brackets are **equal**: you take out $1$ as if it were a single letter.
+219	If the brackets come out opposite, take out a minus sign: $1$. If they come out different, try another grouping or another method.
+220	#Recognizing special products
+221	**Two terms, difference of squares:** $1$.
+222	**Two terms, cubes:** $1$.
+223	**Three terms, two of them squares:** $1$. The bases are $2$ and $3$. The double product is $4$: it matches, so it is $5$.
+224	**Four terms, two of them cubes:** check the two terms with the 3, and it may be the cube of a binomial.
+225	The check on the mixed term cannot be skipped. $1$ has the same squares, but it is not a square.
+226	Here too $1$ and $2$ can be whole expressions:
+227	#Quadratic trinomials: sum and product
+228	Multiplying $1$ gives $2$. Conversely, to factor $3$, look for **two numbers with sum $4$ and product $5$**.
+229	It pays to start from the product, because there are few possibilities. For $1$:
+230	the product is negative, so the two numbers have opposite signs;
+231	the pairs for 15 are 1 and 15, 3 and 5;
+232	the sum 2 is obtained with $1$ and $2$.
+233	If the product is positive the signs are equal, and the sum decides which: $1$.
+234	**With a coefficient in front of $1$.** For $2$, look for two numbers with sum $3$ and product $4$, and use them to split the middle term. In $5$ we need sum 7 and product 6: they are 6 and 1.
+235	Why exactly $1$? If the factorization is $2$, the product gives
+236	The two pieces of the middle term are $1$ and $2$. Their product is $3$, that is $4$.
+237	If $1$, $2$, $3$ are integers and the two integers do not exist, the trinomial does not factor with rational coefficients. Here we use this without proving it: the reason is in Chapter 6, together with a criterion that needs no trial and error.
+238	#Looking for roots
+239	By the factor theorem every root gives a factor. But trying all numbers is impossible. Fortunately there are few candidates.
+240	Take $1$ and suppose that $2$ is an integer root. Then $3$, that is
+241	The bracket is an integer, so $1$ is a divisor of 6. The argument holds whenever the coefficients are integers:
+242	Integer roots
+243	If the coefficients are integers, every integer root divides the constant term.
+244	The candidates are $1$. $2$, no. $3$, yes. Divide by $4$ with synthetic division and you get $5$. So
+245	If the constant term is zero, first take out $1$.
+246	**Fractional roots.** If the leading coefficient is not 1 there may be a root $1$, in lowest terms. In that case $2$ divides the constant term and $3$ divides the leading coefficient. For degree 3 the reason is this. Substituting into $4$ and multiplying by $5$:
+247	The first three terms contain $1$, so $2$ also divides $3$. But $4$ and $5$ have no prime factors in common, so $6$ divides $7$. In the same way the last three terms contain $8$, and $9$ divides $10$.
+248	For $1$ the candidates are $2$ and $3$. The one that works is $4$: $5$. With synthetic division the quotient is $6$, and the 2 can be moved onto the other factor:
+249	#Two moves that extend the methods
+250	**Give a piece a name.** $1$ contains only $2$ and its square. With $3$ it becomes $4$. Going back to $5$:
+251	**Add and subtract.** $1$ would be the square of $2$ if the middle term were $3$. Add an $4$ and take it away:
+252	It is the same idea as completing the square: add the missing piece and keep track of it.
+253	#In what order to try, and when to stop
+254	**Common factor**, always first.
+255	**Count the terms.** Two: difference of squares, cubes. Three: square, sum and product. Four: grouping, cube.
+256	**Integer or fractional roots**, then synthetic division.
+257	**Look at each factor again.** $1$ is not finished: $2$ factors further.
+258	A polynomial that cannot be factored into factors of lower degree is called **irreducible**. It is the analogue of a prime number. How do you know you have arrived?
+259	**Degree 1:** always irreducible. The degrees of the factors add up, and 1 is not the sum of two positive degrees.
+260	**Degree 2:** the only possible factorization is into two factors of degree 1, and a factor of degree 1 always has a root. So without roots it does not factor.
+261	$1$ is always at least 9: it has no roots, so it is irreducible over the reals. The sum of two squares is not $2$ and has no formula. $3$ is irreducible too, and completing the square shows it:
+262	It is always at least $1$.
+263	Be careful with degree 4: $1$ has no roots, and yet it factors into two factors of degree 2. The root criterion holds for degrees 2 and 3. In degree 3 one of the factors must have degree 1.
+264	What is left open
+265	“Irreducible” depends on which numbers are allowed. $1$ does not factor with rational coefficients, but over the reals it becomes $2$: this is discussed in Chapter 5. With complex numbers $3$ factors too.
+266	We will also use the fact that factorization into irreducibles is unique, apart from order and numerical factors, as for the integers. The proof is in the Algebra 1 module of Part III.
+267	#GCD and LCM of polynomials
+268	After factoring, proceed as with numbers. The irreducible factors play the part of prime numbers.
+269	The GCD is $1$, the LCM is $2$. It is best to leave them factored. They will be the common denominator of Chapter 3.
+270	If factoring is hard, Euclid’s algorithm works too (Chapter 0, section 1.12): the reason is identical, with division of polynomials in place of division of integers.
+271	#Common mistakes
+272	Squaring piece by piece
+273	Wrong
+274	Right
+275	How to notice: with $1$ the left side is 16, the right side 10. The two rectangles are missing from the square.
+276	Combining unlike terms
+277	$1$ is already the result.
+278	How to notice: with $1$ we have $2$, while $3$.
+279	Changing only the first sign
+280	How to notice: there are two terms in the brackets, and two signs must change.
+281	Substituting a negative number without brackets
+282	For $1$: $2$
+283	How to notice: a square cannot give a negative number.
+284	Losing the 1 when taking out a factor
+285	How to notice: three terms outside, three terms inside. Or redo the product.
+286	Stopping at a sum
+287	$1$, so it is factored.
+288	How to notice: the last operation must be a multiplication. In the first case it is a sum, and you cannot read the roots from it.
+289	Getting the sign wrong or forgetting the zero in synthetic division
+290	For $1$ you use $2$ and the number $3$.
+291	You use $1$ and the number $2$, because $3$.
+292	How to notice: the last number must be $1$, that is $2$. And a polynomial of degree 3 has 4 coefficients.
+293	Cancelling a term
+294	$1$, with $2$
+295	Only factors can be cancelled. This is why you factor first: it is the topic of Chapter 3.
+296	#Exercises
+297	Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A good check, almost always: substitute $1$ at the beginning and at the end.
+298	Level 1: mechanical
+299	Calculate $1$ for $2$ and $3$.
+300	Solution
+301	The power comes before the minus: $1$.
+302	Write as a formula:|a) the sum of the squares of two numbers|b) the square of their sum|c) three consecutive odd numbers|d) the number obtained by swapping the digits of $1$|e) the price $2$ discounted by 15%, plus €5 for shipping
+303	a) $1$
+304	b) $1$
+305	c) $1$
+306	d) $1$
+307	e) $1$. The discount applies only to $2$: $3$ would be something else.
+308	Calculate:|a) $1$|b) $2$|c) $3$|d) the GCD and the LCM of $4$ and $5$
+309	a) $1$
+310	b) $1$
+311	c) $1$: the factors $2$ all cancel.
+312	d) GCD $1$, LCM $2$.
+313	Reduce $1$. What degree does the result have?
+314	The terms in $1$ cancel out, and so do those in $2$. That leaves 7, which has degree 0: the expression equals 7 for every $3$.
+315	Calculate using special products:|a) $1$|b) $2$|c) $3$|d) $4$
+316	a) $1$
+317	b) $1$
+318	c) $1$
+319	d) $1$
+320	Divide $1$ by $2$. Watch the missing term.
+321	Write $1$.
+322	First step, $1$: subtracting $2$ leaves $3$.
+323	Second step, $1$: subtracting $2$ leaves $3$.
+324	Third step, $1$: subtracting $2$ leaves $3$.
+325	Quotient $1$, remainder $2$.
+326	Factor. Each part requires a different method.|a) $1$|b) $2$|c) $3$|d) $4$|e) $5$|f) $6$
+327	a) $1$: common factor.
+328	b) $1$: difference of squares.
+329	c) $1$: sum $2$, product $3$.
+330	d) $1$: grouping.
+331	e) $1$: the double product $2$ matches.
+332	f) $1$: sum of cubes.
+333	Level 2: reasoning
+334	Think of a number. Add 3 and square. Take away the square of the number you thought of. Take away 9. Divide by the number you thought of. What do you get, and why? Is there a number with which the trick does not work?
+335	$1$. Dividing by $2$ always gives 6.
+336	It does not work with 0, because the last step would be a division by zero.
+337	$1$ and $2$ give the same result for $3$, for $4$ and for $5$. Are they equal? How many values would have been enough to be sure?
+338	No. With $1$ we get 27 and 21.
+339	The difference is $1$: it is zero exactly at 0, 1 and 2, and at no other number.
+340	The two polynomials have degree at most 3. By the identity principle 4 values are needed.
+341	A rectangular pool is $1$ meters wide and $2$ long. Around it there is a border 2 meters wide. Find the area of the border. It is a figure of degree 2: how come the result has degree 1?
+342	With the border the measurements grow by 2 on each side: $1$.
+343	Take out $1$: $2$.
+344	The two rectangles have the same term $1$, which cancels out. The border is a strip of fixed width: its area grows like a length.
+345	For which value of $1$ is the polynomial $2$ divisible by $3$?
+346	There is no need to divide. The remainder is $1$.
+347	It is zero when $1$.
+348	What is the smallest value that $1$ can take? For which $2$?
+349	The square is at least zero, so the minimum is 7, and it occurs for $1$.
+350	Two numbers have sum 10 and product 21. What is the sum of their squares? Find it without looking for the two numbers.
+351	From $1$ we get $2$.
+352	The method also works when the two numbers are not integers and finding them is awkward.
+353	Find the mistakes.|a) $1$, and the factorization is finished.|b) $2$|c) $3$, so $4$, so $5$ or $6$.
+354	a) It is not finished: $1$. $2$, on the other hand, does not factor.
+355	b) The double product is missing: $1$. $2$ is irreducible.
+356	c) The zero-product property holds only with zero. Write $1$, that is $2$: the solutions are $3$ and 2.
+357	Factor $1$, and check.
+358	We need two numbers with sum $1$ and product $2$: they are $3$ and 3.
+359	Check: $1$.
+360	Factor $1$. Which numbers is it worth trying?
+361	The divisors of 6, positive and negative. $1$.
+362	Synthetic division with 1 on the coefficients $1$: we get $2$, remainder 0.
+363	Prove that the difference between the squares of two consecutive odd numbers is always a multiple of 8. For example $1$.
+364	Two consecutive odd numbers are $1$ and $2$.
+365	Sum times difference: $1$.
+366	It is 8 times an integer. Notice that here a single letter is needed, because the two numbers are linked.
+367	Level 3: challenge
+368	A polynomial leaves remainder 3 when divided by $1$ and remainder 5 when divided by $2$. What remainder does it leave when divided by $3$?
+369	The divisor has degree 2, so the remainder has the form $1$:
+370	Substituting 1 and 2 makes the first piece disappear. By the remainder theorem $1$ and $2$, so $3$ and $4$.
+371	Going from the first to the second adds $1$ and takes us from 3 to 5: $2$, and $3$. The remainder is $4$.
+372	Add up the numbers in a row of Pascal’s triangle: 1, 2, 4, 8, 16… Then add them with alternating signs: $1$, $2$… Explain the two results.
+373	The coefficients of $1$ are added up by setting $2$ and $3$, because the letters all become 1. The result is $4$.
+374	With $1$ and $2$ the signs alternate, and the result is $3$, for $4$.
+375	$1$ is also the number of subsets of a set with $2$ elements. This is not a coincidence: Chapter 15 will explain the link.
+376	Show that $1$ is divisible by 6 for every positive integer $2$. Then find a divisor of $3$ without doing any division.
+377	$1$ contains the factor $2$ (section 4.7), and the other factor is an integer.
+378	$1$, so $2$ is divisible by $3$. In the same way $4$ gives the divisor 31.
+379	Indeed $1$.
+380	Factor $1$. Then explain why, for every integer $2$ greater than 1, the number $3$ is never prime.
+381	To have the square of $1$, $2$ is missing. Add it and take it away:
+382	With $1$ an integer the two factors are integers. The smaller one is $2$, which for $3$ is at least 2. Neither of them is 1, so the number is not prime.
+383	With $1$ the small factor is 1, and indeed $2$ is prime.
+384	#Summary sheet
+385	If the line under a rule no longer tells you anything, go back to the section indicated.
+386	The distributive property backwards: only equal pieces can be added. (2.2)
+387	The exponent touches every factor. (2.3)
+388	$1$ products
+389	Every term by every term: a rectangle cut both ways. (3.3)
+390	Degree of the product: sum of the degrees
+391	The highest term arises in only one way and does not cancel. (3.4)
+392	Two squares and two rectangles $1$. (4.1)
+393	The mixed products cancel; a strip moves. (4.2)
+394	$1$: squares and double products
+395	3 by 3 grid. (4.3)
+396	Three slabs and three sticks, one per direction. (4.4)
+397	Pascal’s triangle
+398	Each number is the sum of the two above. (4.5)
+399	The rectangle split into two strips, minus the missing corner. (4.6)
+400	Chain cancellation. (4.7)
+401	$1$ has lower degree than $2$. Remove the highest term each time. (5.2)
+402	Remainder of $1$ equal to $2$
+403	With $1$ the quotient disappears. (5.4)
+404	$1$ divides $2$
+405	Roots and factors are the same information. (5.4)
+406	Synthetic division: bring down, multiply, add
+407	It comes from matching the coefficients. (5.5)
+408	Degree $1$: at most $2$ roots
+409	Each root removes a factor. $1$ values are enough for an identity. (5.6)
+410	$1$ or $2$
+411	It is the reason for factoring. It holds only with zero. (6.1)
+412	$1$: sum $2$, product $3$
+413	With $1$ in front the product becomes $2$. (6.5)
+414	Integer roots: divisors of the constant term
+415	$1$, with the bracket an integer. (6.6)
+416	Order: common factor, count the terms, look for roots, check again
+417	Degrees 2 and 3: without roots it is irreducible. (6.8)
+418	#Final test
+419	Twelve exercises, closed book and no calculator, in 90 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.
+420	**You move on to Chapter 3 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises.
+421	Calculate $1$ for $2$ and $3$.
+422	Calculate $1$.
+423	Simplify $1$.
+424	Explain with a drawing why $1$ is not $2$. For which values of $3$ and $4$ do the two expressions coincide?
+425	Expand $1$.
+426	Write $1$ as a square plus or minus a number. What is its minimum value?
+427	Find the quotient and remainder of $1$. Check the remainder in another way.
+428	For which $1$ is the polynomial $2$ divisible by $3$? Explain which result you use.
+429	Factor:|a) $1$|b) $2$|c) $3$|d) $4$
+430	Factor $1$ and write down its roots.
+431	Prove that the sum of the squares of three consecutive integers, minus 2, is always a multiple of 3.
+432	A friend has checked that $1$ and $2$ give the same value for $3$, 0 and 1, and concludes that they are equal. What is wrong? How many values would have been sufficient, and why?
+433	When you have finished the test, correct it with the [[solutions]], which are on a separate page. Write down your score and which exercises you got wrong.
+434	Mathematics Manual, Chapter 2. The results of theory, exercises and test are checked by a program.
+435	Final test solutions
+436	To be opened only after finishing the test. For each exercise you will find the solution and the section to review if you got it wrong.
+437	How to mark
+438	1 point per exercise, divided equally among the requests. Where a reason is asked for, no reason means no point. Threshold: 10 out of 12.
+439	To review: 1.2. If you found another number, check the signs one at a time: here they are all in the brackets.
+440	To review: 2.3.
+441	To review: 3.2, 4.1 and 4.2. If you found $1$, you changed only one sign.
+442	The drawing is a square of side $1$ divided into four: two squares, $2$ and $3$, and two rectangles $4$. $5$ forgets the rectangles.
+443	They coincide when $1$, that is, when at least one of the two is zero.
+444	To review: 4.1 and 6.1. Half a point for the drawing, half for the values.
+445	To review: 4.4.
+446	The minimum is $1$, for $2$, because the square is at least zero.
+447	To review: 4.6.
+448	Synthetic division with $1$ on the coefficients $2$: we get $3$, remainder 2.
+449	Quotient $1$, remainder 2.
+450	Check: $1$.
+451	To review: 5.4 and 5.5. Half a point for the division, half for the check.
+452	The remainder of the division by $1$ is $2$.
+453	It is zero for $1$.
+454	To review: 5.4. The reason to write down is the remainder theorem.
+455	a) $1$
+456	b) $1$
+457	c) $1$
+458	d) $1$
+459	To review: 6.2, 6.4, 6.5 and 6.3, in order. In d) the final step is compulsory.
+460	Candidates: the divisors of 6. $1$.
+461	Dividing by $1$: $2$.
+462	$1$. The roots are $2$, $3$ and 3.
+463	To review: 6.6 and 5.4.
+464	Calling the middle number $1$: $2$.
+465	Taking away 2 leaves $1$, which is 3 times an integer.
+466	Starting from $1$ you get $2$: that is just as good.
+467	To review: 1.4 and 4.1. Numerical examples only: zero points.
+468	With $1$ we get 8 and 2: they are not equal. Three trials are not enough.
+469	The difference $1$ has degree 3 and can have up to 3 roots, which are exactly $2$, 0 and 1. With 4 values the difference would have more roots than its degree, so it would be zero.
+470	To review: 1.3 and 5.6. Half a point for the counterexample, half for the 4 with its reason.
+471	Mathematics Manual, Chapter 2, final test solutions. Results checked by a program.
+F1	Rectangle with sides x+3 and x+2 divided into four: x squared, 3x, 2x and 6.
+F2	Square of side a+b divided into a squared, two rectangles ab and b squared.
+F3	ab
+F4	Square of side a. At the top left the square of side a minus b. The two strips of width b overlap in the corner of area b squared.
+F5	strip
+F6	On the left a square of side a without the corner b squared, cut into two rectangles. On the right the same two rectangles side by side: base a+b, height a−b.
+F7	Square of side a+b+c divided into nine: a², b², c² on the diagonal and ab, ac, bc twice each.
+F8	ac
+F9	bc
+F10	A cube of edge a+b cut into eight pieces: one a³, three a²b, three ab², one b³.
+F11	3 × ab²
+F12	Pascal’s triangle down to the row 1 5 10 10 5 1: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1. Highlighted: 3 plus 3 equals 6.
+F13	Square of side x+3: x squared and two strips 3x are colored, the corner of area 9 is dashed.
+F14	Two rows of products in columns: a³ + a²b + ab² and below it −a²b − ab² − b³. In the middle they cancel, leaving a³ − b³.
+F15	sum
+F16	+ ab²
+F17	− ab²
+F18	Column division of 2x³−3x²+4x+5 by x²−x+2: quotient 2x−1, remainder −x+7.
+F19	quotient
+F20	remainder
+F21	Synthetic division scheme. Coefficients 2, −7, 0, 5; number 3. Bottom row: 2, −1, −3, remainder −4.
+F22	A square x², five rectangles x and six little squares are reassembled into a rectangle with sides x+3 and x+2.

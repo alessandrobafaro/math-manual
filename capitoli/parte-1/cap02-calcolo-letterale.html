@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capitolo 2 Calcolo letterale</title>
+<meta name="claude:search" content="Capitolo 2 di un manuale di matematica in italiano: monomi, polinomi, prodotti notevoli, completamento del quadrato, divisione tra polinomi, regola di Ruffini, scomposizione. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stile comune a tutte le pagine del manuale.
+   Layout: una sola colonna di lettura; ogni figura sta subito dopo la frase che la annuncia.
+   Colori dei pezzi nelle figure: f1 blu, f2 giallo, f3 rosso, f4 verde. Lo stesso oggetto
+   tiene lo stesso colore in tutto il capitolo. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f6f8fc;
+  --paper: #ffffff;
+  --ink: #1b2536;
+  --muted: #566275;
+  --rule: #d3dbe8;
+  --grid: #e1e8f3;
+  --accent: #2446c9;
+  --f1-fill: #cfdcff; --f1-line: #2446c9;
+  --f2-fill: #ffe2a3; --f2-line: #9a6100;
+  --f3-fill: #ffc9c4; --f3-line: #bf3327;
+  --f4-fill: #c5ecd6; --f4-line: #1a7449;
+  --ok: #1a7449;
+  --bad: #bf3327;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+    --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+    --f1-fill: #24356e; --f1-line: #93abff;
+    --f2-fill: #574112; --f2-line: #f0bd55;
+    --f3-fill: #5c2522; --f3-line: #ff9288;
+    --f4-fill: #1b5a3c; --f4-line: #63d39d;
+    --ok: #63d39d; --bad: #ff9288;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+  --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+  --f1-fill: #24356e; --f1-line: #93abff;
+  --f2-fill: #574112; --f2-line: #f0bd55;
+  --f3-fill: #5c2522; --f3-line: #ff9288;
+  --f4-fill: #1b5a3c; --f4-line: #63d39d;
+  --ok: #63d39d; --bad: #ff9288;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.page > *, section > * { margin: 0; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.55rem; font-weight: 700; margin-top: 2.2rem !important;
+  padding-top: 1.4rem; border-top: 1px solid var(--rule);
+}
+h2 .n, h3 .n { color: var(--accent); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1rem !important; }
+h4 { font-size: 1rem; font-weight: 700; }
+.lead { font-size: 1.15rem; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+li > ul, li > ol { margin-top: 0.35rem; }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.3em 0 !important; padding: 0.15em 0; font-size: 1.1em; }
+
+/* Riquadri */
+.note, .rule-box {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.note > *, .rule-box > * { margin: 0; min-width: 0; }
+.rule-box { border-color: var(--accent); }
+.tag {
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.idea { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.08rem; }
+.why { font-size: 0.95rem; color: var(--muted); }
+
+/* Indice del capitolo */
+.toc { font-family: var(--font-ui); columns: 2 14rem; column-gap: 2rem; display: block; padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+/* Figure */
+figure { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin: 0.3rem 0 !important; }
+figure > svg { width: 100%; max-width: 28rem; height: auto; display: block; }
+figure.wide > svg { max-width: 36rem; }
+figure.narrow > svg { max-width: 20rem; }
+figcaption { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); text-align: center; max-width: 34rem; line-height: 1.4; }
+svg text { font-family: var(--font-ui); font-size: 13px; fill: var(--ink); }
+svg text.v { font-family: var(--font-body); font-style: italic; font-size: 15px; }
+svg text.big { font-size: 16px; font-weight: 700; }
+svg text.small { font-size: 11px; fill: var(--muted); }
+svg text.tiny { font-size: 10px; fill: var(--muted); }
+svg text.t1 { fill: var(--f1-line); font-weight: 700; }
+svg text.t2 { fill: var(--f2-line); font-weight: 700; }
+svg text.t3 { fill: var(--f3-line); font-weight: 700; }
+svg text.t4 { fill: var(--f4-line); font-weight: 700; }
+.f0 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1 { fill: var(--f1-fill); stroke: var(--f1-line); stroke-width: 1.4; }
+.f2 { fill: var(--f2-fill); stroke: var(--f2-line); stroke-width: 1.4; }
+.f3 { fill: var(--f3-fill); stroke: var(--f3-line); stroke-width: 1.4; }
+.f4 { fill: var(--f4-fill); stroke: var(--f4-line); stroke-width: 1.4; }
+.hole { fill: none; stroke: var(--f3-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cells { stroke: var(--ink); stroke-width: 0.6; opacity: 0.3; fill: none; }
+.tick { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fracbar { stroke: var(--ink); stroke-width: 1; fill: none; }
+.axis { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.gridline { stroke: var(--grid); stroke-width: 1; fill: none; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.curve { stroke: var(--f1-line); stroke-width: 2.2; fill: none; }
+.arc { stroke: var(--f2-line); stroke-width: 1.6; fill: none; }
+.arc1 { stroke: var(--f1-line); stroke-width: 1.6; fill: none; }
+.arc3 { stroke: var(--f3-line); stroke-width: 1.6; fill: none; }
+.arrowhead { fill: var(--f2-line); }
+.arrowhead1 { fill: var(--f1-line); }
+.arrowhead3 { fill: var(--f3-line); }
+.band { stroke: var(--f2-line); stroke-width: 4; fill: none; }
+.pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.pt1 { fill: var(--f1-line); stroke: var(--paper); stroke-width: 1.5; }
+.pt3 { fill: var(--f3-line); stroke: var(--paper); stroke-width: 1.5; }
+
+/* Passi con numeri e lettere affiancati */
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 0.9rem; }
+.steps > li {
+  counter-increment: s; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+}
+.steps > li > * { margin: 0; }
+.steps .what::before { content: "Passo " counter(s) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+.pair > div { min-width: 0; overflow-x: auto; }
+.pair .k { display: block; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+
+/* Tabelle */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0 auto; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+th { background: var(--paper); font-weight: 700; }
+td.hl1 { background: var(--f1-fill); }
+td.hl2 { background: var(--f2-fill); }
+td.hl3 { background: var(--f3-fill); }
+
+/* Errori tipici */
+.errors { display: flex; flex-direction: column; gap: 0.9rem; }
+.err { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.err > * { margin: 0; min-width: 0; }
+.err h3 { margin-top: 0 !important; font-size: 1.05rem; }
+.verdict { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.verdict.no { color: var(--bad); }
+.verdict.yes { color: var(--ok); }
+.err .row { overflow-x: auto; }
+
+/* Esercizi */
+.ex { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex > * { margin: 0; min-width: 0; }
+.ex .q::before { content: attr(data-n) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 1rem; }
+summary { font-family: var(--font-ui); font-weight: 500; cursor: pointer; color: var(--accent); }
+details > div { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.6rem; }
+details > div > * { margin: 0; min-width: 0; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scheda di sintesi */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.sheet > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.sheet > div > * { margin: 0; min-width: 0; }
+.sheet .from { font-size: 0.9rem; color: var(--muted); }
+.sheet .formula { overflow-x: auto; }
+
+/* Verifica */
+.exam { counter-reset: e; list-style: none; padding: 0; gap: 0.9rem; }
+.exam > li { counter-increment: e; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.exam > li > * { margin: 0; min-width: 0; }
+.exam > li::before { content: "Esercizio " counter(e); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+footer { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); }
+
+/* Classi usate dal Capitolo 1: diagrammi di Venn, alberi, intervalli */
+.res { fill: var(--f4-fill); stroke: none; }
+.ca, .cb, .cc { fill: none; stroke-width: 1.8; }
+.ca { stroke: var(--f1-line); }
+.cb { stroke: var(--f2-line); }
+.cc { stroke: var(--f4-line); }
+.ramo_si { stroke: var(--f1-line); stroke-width: 1.6; }
+.ramo_no { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.band4 { stroke: var(--f4-line); stroke-width: 4; }
+.band3 { stroke: var(--f3-line); stroke-width: 4; }
+.pieno4 { fill: var(--f4-line); stroke: var(--f4-line); stroke-width: 2; }
+.vuoto4 { fill: var(--bg); stroke: var(--f4-line); stroke-width: 2; }
+.pieno3 { fill: var(--f3-line); stroke: var(--f3-line); stroke-width: 2; }
+.vuoto3 { fill: var(--bg); stroke: var(--f3-line); stroke-width: 2; }
+.grigio { fill: var(--muted); }
+.pt2, .p2 { fill: var(--f2-line); }
+.p1 { fill: var(--f1-line); }
+svg text.ins { fill: var(--ink); }
+td.no { background: var(--f3-fill); font-weight: 700; }
+td.si { background: var(--f4-fill); font-weight: 700; }
+td.l { text-align: left; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        /* Tiene la punteggiatura attaccata alla formula. */
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+          var n = m.nextSibling;
+          var hit = n && n.nodeType === 3 && n.data.match(/^[.,;:?!)»”’]+/);
+          var q = m.previousSibling;
+          var apre = q && q.nodeType === 3 && /[«“(]$/.test(q.data);
+          if (!hit && !apre) return;
+          var s = document.createElement('span');
+          s.style.whiteSpace = 'nowrap';
+          m.parentNode.insertBefore(s, m);
+          if (apre) { s.appendChild(document.createTextNode(q.data.slice(-1))); q.data = q.data.slice(0, -1); }
+          s.appendChild(m);
+          if (hit) { s.appendChild(document.createTextNode(hit[0])); n.data = n.data.slice(hit[0].length); }
+        });
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<main class="page">
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 2</p>
+<h1>Calcolo letterale</h1>
+
+<p class="lead">Nel calcolo letterale non ci sono regole nuove. C'è la proprietà distributiva, usata in avanti per moltiplicare e all'indietro per scomporre. Quasi tutte le formule imparate a memoria a scuola sono rettangoli tagliati a pezzi.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Un conto con i numeri risponde a una domanda sola. Un conto con le lettere risponde a tutte le domande di quel tipo insieme: \(7 \cdot 13 = 91\) vale per 7 e 13, \((a + b)(a - b) = a^2 - b^2\) vale per qualunque coppia di numeri.</p>
+<p>In più, le lettere permettono di riscrivere. La stessa quantità può avere molte forme, e ogni forma mostra una cosa diversa. Da \(x^2 - 5x + 6\) non si capisce per quali \(x\) il risultato è zero. Da \((x - 2)(x - 3)\) si legge subito: per 2 e per 3. Sono lo stesso polinomio.</p>
+<p>Dove si usa dopo: le frazioni algebriche (Capitolo 3) si semplificano solo dopo aver scomposto; le equazioni di secondo grado (Capitolo 6) si risolvono con il completamento del quadrato, paragrafo 4.6; i coefficienti del paragrafo 4.5 tornano nel calcolo combinatorio (Capitolo 15); le derivate dei polinomi (Capitolo 17) nascono da \((x + h)^n\).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="cap00-aritmetica-di-base.html">Capitolo 0</a> servono la distributiva, la regola dei segni, le potenze e la divisione con resto. Dal <a href="cap01-insiemi-e-logica.html">Capitolo 1</a> servono il controesempio, l'identità e le prime dimostrazioni. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché \(2x + 3x\) fa \(5x\), mentre \(2x + 3x^2\) non si può unire?</li>
+  <li>Che cosa manca in \(a^2 + b^2\) per arrivare a \((a + b)^2\)?</li>
+  <li>Perché \(a^2 - b^2\) è uguale a \((a + b)(a - b)\)?</li>
+  <li>Perché il resto della divisione di \(P(x)\) per \(x - 2\) è \(P(2)\)?</li>
+  <li>Nella regola di Ruffini, perché si scende, si moltiplica e si somma?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 2.2, 4.1, 4.2, 5.4 e 5.5.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#lettere">Lettere al posto dei numeri</a></li>
+  <li><a href="#monomi">Monomi</a></li>
+  <li><a href="#polinomi">Polinomi</a></li>
+  <li><a href="#notevoli">Prodotti notevoli</a></li>
+  <li><a href="#divisione">Divisione tra polinomi</a></li>
+  <li><a href="#scomposizione">Scomposizione</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="lettere">
+<h2><span class="n">1</span>Lettere al posto dei numeri</h2>
+
+<h3><span class="n">1.1</span>Un trucco che funziona sempre</h3>
+<p>Pensa un numero. Raddoppialo, aggiungi 10, dividi per 2, togli il numero che avevi pensato. Il risultato è 5.</p>
+<p>Funziona con 3, con 100 e con \(-7\). Per sapere se funziona <em>sempre</em> non basta provare: gli esempi non dimostrano (Capitolo 1, paragrafo 4.2). Serve un calcolo che non dipenda dal numero scelto. Lo chiamiamo \(n\) e facciamo i conti senza sapere quanto vale:</p>
+\[ \frac{2n + 10}{2} - n = n + 5 - n = 5 \]
+<p>Una riga sola sostituisce infinite prove. È lo scopo delle lettere.</p>
+<p>La stessa lettera può avere tre ruoli diversi, e conviene chiedersi ogni volta qual è:</p>
+<ul>
+  <li><strong>un numero qualunque</strong>, come in \(2(n + 5) = 2n + 10\): la frase vale per ogni \(n\);</li>
+  <li><strong>un numero da trovare</strong>, come in \(2n + 10 = 16\): è un'equazione, e se ne occupa il Capitolo 4;</li>
+  <li><strong>un numero fissato ma non precisato</strong>, come \(a\) in «il quadrato di lato \(a\)»: si chiama anche <em>parametro</em>.</li>
+</ul>
+
+<h3><span class="n">1.2</span>Scrittura e valore</h3>
+<p>Il segno di moltiplicazione si omette: \(3ab\) è \(3 \cdot a \cdot b\). Il numero va davanti. Il coefficiente 1 non si scrive: \(x\) è \(1x\), \(-x\) è \(-1x\).</p>
+<p>L'ordine delle operazioni resta quello del Capitolo 0. In \(3x^2\) l'esponente riguarda solo \(x\); per elevare tutto si scrive \((3x)^2\), che vale \(9x^2\).</p>
+<p>Un'<strong>espressione letterale</strong> diventa un numero quando si dà un valore alle lettere. Il numero va messo <strong>tra parentesi</strong>, perché prende il posto della lettera tutto intero, segno compreso. Per \(x = -3\):</p>
+\[ \begin{aligned} x^2 &= (-3)^2 = 9 \\ -x^2 &= -(-3)^2 = -9 \\ 2x^2 - 5x &= 2 \cdot (-3)^2 - 5 \cdot (-3) \\ &= 18 + 15 = 33 \end{aligned} \]
+<p>Senza parentesi la seconda riga diventerebbe \(--3^2\), che non significa niente, e la terza perderebbe un segno.</p>
+
+<h3><span class="n">1.3</span>Quando due scritture sono la stessa cosa</h3>
+<p>\(2(x + 1)\) e \(2x + 2\) danno lo stesso risultato per ogni \(x\): si possono scambiare in qualunque calcolo. Tutto il capitolo consiste nel passare da una scrittura a un'altra equivalente.</p>
+<p>Come si controlla?</p>
+<ul>
+  <li><strong>Per smentire basta un valore.</strong> \((x + 1)^2\) e \(x^2 + 1\) sono diverse: con \(x = 1\) danno 4 e 2.</li>
+  <li><strong>Per confermare serve un motivo</strong>, cioè una catena di proprietà. Con \(x = 0\) le stesse due espressioni danno 1 e 1, ma è un caso.</li>
+</ul>
+<p>Provare un numero resta un ottimo controllo dei propri conti, se si evitano 0 e 1: con questi due valori troppe cose diverse coincidono. Meglio 2, 3 o 10. Nel paragrafo 5.6 si vedrà che per i polinomi un numero <em>sufficiente</em> di prove diventa una vera dimostrazione.</p>
+
+<h3><span class="n">1.4</span>Dalle parole alle formule</h3>
+<p>La difficoltà è l'ordine: in italiano l'ultima operazione è spesso la prima parola. «Il doppio della somma di \(a\) e \(b\)» è un doppio, e quello che si raddoppia è una somma: \(2(a + b)\). «La somma del doppio di \(a\) e di \(b\)» è una somma: \(2a + b\).</p>
+<p>Quantità legate tra loro si scrivono con la stessa lettera: tre interi consecutivi sono \(n\), \(n + 1\), \(n + 2\).</p>
+<p>Il numero con decine \(d\) e unità \(u\) è \(10d + u\). Non è \(du\), che sarebbe un prodotto.</p>
+</section>
+
+<section id="monomi">
+<h2><span class="n">2</span>Monomi</h2>
+
+<h3><span class="n">2.1</span>Solo moltiplicazioni</h3>
+<p>Un <strong>monomio</strong> è un prodotto di numeri e lettere, con le lettere elevate a esponenti naturali: \(5x^2y\), \(-\frac{2}{3}a^3\), \(x\), \(7\).</p>
+<p>In \(5x^2y\) il numero 5 è il <strong>coefficiente</strong>, \(x^2y\) è la <strong>parte letterale</strong>. Il <strong>grado</strong> conta i fattori letterali: \(x^2y = x \cdot x \cdot y\) ha grado 3. Un numero diverso da zero ha grado 0, perché non ha lettere. Al monomio 0 non si assegna un grado.</p>
+<p>Non sono monomi \(x + 1\), che è una somma, e \(\frac{1}{x}\), che divide per una lettera.</p>
+<p>Il grado ha un significato geometrico. Se \(x\) è una lunghezza, \(3x\) è una lunghezza, \(3x^2\) un'area, \(3x^3\) un volume.</p>
+
+<h3><span class="n">2.2</span>Sommare: solo pezzi della stessa forma</h3>
+<p>\(2x + 3x = 5x\) è la distributiva letta all'indietro: \(2x + 3x = (2 + 3)x\). Si possono raccogliere solo fattori comuni, quindi la parte letterale deve essere la stessa.</p>
+<p>Due monomi con la stessa parte letterale si dicono <strong>simili</strong>. L'ordine delle lettere non conta: \(3xy\) e \(5yx\) sono simili, \(3x^2y\) e \(3xy^2\) no.</p>
+<div class="rule-box">
+  <p class="tag">Somma</p>
+  <p>Si sommano solo i monomi simili: si sommano i coefficienti, la parte letterale resta. È la distributiva, \(ma + na = (m + n)a\).</p>
+</div>
+<p>La somma \(5x^2 + 2x\) invece resta com'è. Non è un conto lasciato a metà: è già il risultato.</p>
+
+<h3><span class="n">2.3</span>Moltiplicare, elevare, dividere</h3>
+<p>Nei prodotti non serve che i monomi siano simili. Si possono riordinare i fattori, e poi si contano:</p>
+\[ \begin{aligned} & (3x^2y) \cdot (-2xy^3) \\ &= (3 \cdot (-2)) \cdot (x^2 \cdot x) \cdot (y \cdot y^3) \\ &= -6x^3y^4 \end{aligned} \]
+<p>I gradi si sommano: \(3 + 4 = 7\).</p>
+<p>In una potenza l'esponente tocca ogni fattore, coefficiente compreso:</p>
+\[ (-2x^2y)^3 = (-2)^3 \cdot (x^2)^3 \cdot y^3 = -8x^6y^3 \]
+<p>Nella divisione i fattori di sotto si cancellano con altrettanti di sopra:</p>
+\[ \begin{aligned} & (12x^5y^2) : (-4x^2y) \\ &= \frac{12}{-4} \cdot \frac{x^5}{x^2} \cdot \frac{y^2}{y} = -3x^3y \end{aligned} \]
+<p>Il risultato è un monomio solo se sopra ci sono abbastanza fattori di ogni lettera. \(x^2 : x^5\) è \(\frac{1}{x^3}\), una frazione algebrica: argomento del Capitolo 3. E la divisione presuppone \(x\) e \(y\) diversi da zero.</p>
+
+<h3><span class="n">2.4</span>Massimo comune divisore e minimo comune multiplo</h3>
+<p>Le lettere si comportano come i numeri primi del Capitolo 0. \(12x^3y\) e \(18x^2z\) si scompongono così:</p>
+\[ \begin{aligned} 12x^3y &= 2^2 \cdot 3 \cdot x^3 \cdot y \\ 18x^2z &= 2 \cdot 3^2 \cdot x^2 \cdot z \end{aligned} \]
+<ul>
+  <li><strong>MCD:</strong> i fattori comuni, con l'esponente più piccolo: \(6x^2\).</li>
+  <li><strong>mcm:</strong> tutti i fattori, con l'esponente più grande: \(36x^3yz\).</li>
+</ul>
+<p>Il MCD serve per raccogliere (paragrafo 6.2), il mcm per sommare le frazioni algebriche (Capitolo 3).</p>
+</section>
+
+<section id="polinomi">
+<h2><span class="n">3</span>Polinomi</h2>
+
+<h3><span class="n">3.1</span>Che cos'è un polinomio</h3>
+<p>Un <strong>polinomio</strong> è una somma di monomi, detti <strong>termini</strong>. Le differenze sono comprese: \(x^2 - 3x\) è \(x^2 + (-3x)\). Il segno fa parte del termine.</p>
+<p>Prima di tutto si <strong>riduce</strong>, cioè si sommano i termini simili. Poi conviene ordinarlo, dall'esponente più alto al più basso:</p>
+\[ 4x - x^3 + 2 + 3x = -x^3 + 7x + 2 \]
+<p>Questo polinomio ha <strong>grado</strong> 3, l'esponente più alto dopo la riduzione. Il suo <strong>coefficiente direttivo</strong>, quello del termine di grado massimo, è \(-1\). Il <strong>termine noto</strong>, quello senza lettere, è 2. Manca il termine in \(x^2\): il suo coefficiente è 0, e in alcuni calcoli bisognerà scriverlo.</p>
+<p>Un polinomio ordinato somiglia a un numero scritto in cifre:</p>
+\[ \begin{aligned} 352 &= 3 \cdot 10^2 + 5 \cdot 10 + 2 \\ P(x) &= 3 \cdot x^2 + 5 \cdot x + 2 \end{aligned} \]
+<p>Le cifre sono i coefficienti, e al posto di 10 c'è \(x\). Per questo le operazioni in colonna funzionano anche qui, anzi sono più semplici: non ci sono riporti, perché nessun numero di \(x\) diventa da solo un \(x^2\).</p>
+<p>\(P(x)\) si legge «P di x» e indica un polinomio nella lettera \(x\). \(P(2)\) è il suo valore per \(x = 2\): qui \(3 \cdot 4 + 5 \cdot 2 + 2 = 24\). Le parentesi non indicano un prodotto.</p>
+<p>Due polinomi ridotti sono <strong>uguali</strong> quando hanno gli stessi coefficienti. In quel caso danno gli stessi valori per ogni \(x\). Che valga anche il contrario non è scontato, e si dimostra nel paragrafo 5.6.</p>
+<p>Con più lettere il grado è quello del termine di grado più alto: \(x^2y + xy + y^2\) ha grado 3. Se tutti i termini hanno lo stesso grado il polinomio si dice <strong>omogeneo</strong>: è il caso di \(a^2 + 2ab + b^2\).</p>
+
+<h3><span class="n">3.2</span>Somma e differenza</h3>
+<p>Si sommano i termini simili. L'unica attenzione è per il meno davanti a una parentesi, che moltiplica per \(-1\) <em>tutti</em> i termini (Capitolo 0, paragrafo 1.8):</p>
+\[ \begin{aligned} & (3x^2 - x + 4) - (x^2 - 5x + 1) \\ &= 3x^2 - x + 4 - x^2 + 5x - 1 \\ &= 2x^2 + 4x + 3 \end{aligned} \]
+<p><strong>Controllo</strong> con \(x = 2\): \(14 - (-5) = 19\), e \(8 + 8 + 3 = 19\).</p>
+<p>Il grado può scendere, se i termini più alti si annullano: \((x^2 + x) - (x^2 - 1) = x + 1\).</p>
+
+<h3><span class="n">3.3</span>Prodotto: ogni termine per ogni termine</h3>
+<p>Un monomio per un polinomio è la distributiva: \(2x(x^2 - 3x + 5) =\) \(2x^3 - 6x^2 + 10x\).</p>
+<p>Per due polinomi la figura è un rettangolo tagliato in entrambe le direzioni.</p>
+<figure class="narrow">
+<svg viewBox="0 0 236 194" role="img" aria-label="Rettangolo di lati x+3 e x+2 diviso in quattro: x al quadrato, 3x, 2x e 6."><rect class="f1" x="44" y="30" width="110" height="110"/><text class="t1" x="99" y="90" text-anchor="middle">x²</text><text x="99" y="21" text-anchor="middle">x</text><rect class="f2" x="154" y="30" width="66" height="110"/><text class="t2" x="187" y="90" text-anchor="middle">3x</text><text x="187" y="21" text-anchor="middle">3</text><text x="30" y="90" text-anchor="middle">x</text><rect class="f2" x="44" y="140" width="110" height="44"/><text class="t2" x="99" y="167" text-anchor="middle">2x</text><rect class="f4" x="154" y="140" width="66" height="44"/><text class="t4" x="187" y="167" text-anchor="middle">6</text><text x="30" y="167" text-anchor="middle">2</text></svg>
+<figcaption>\((x + 3)(x + 2)\). Due pezzi in un lato, due nell'altro: quattro rettangoli.</figcaption>
+</figure>
+\[ \begin{aligned} (x + 3)(x + 2) &= x^2 + 3x + 2x + 6 \\ &= x^2 + 5x + 6 \end{aligned} \]
+<p>La figura vale per lunghezze positive. Il motivo che vale sempre è la distributiva usata due volte. La prima volta \((x + 2)\) si tratta come un numero solo:</p>
+\[ \begin{aligned} (x + 3)(x + 2) &= x(x + 2) + 3(x + 2) \\ &= x^2 + 2x + 3x + 6 \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Prodotto</p>
+  <p>Ogni termine del primo polinomio moltiplica ogni termine del secondo. Con \(m\) e \(n\) termini i prodotti da scrivere sono \(m \cdot n\), prima di ridurre.</p>
+</div>
+<p>Contare i prodotti serve a non dimenticarne. Con molti segni conviene una tabella, che è lo stesso rettangolo:</p>
+<div class="scroll">
+<table>
+  <tr><th>\((2x - 3)(x^2 + 4x - 1)\)</th><th>\(x^2\)</th><th>\(+4x\)</th><th>\(-1\)</th></tr>
+  <tr><th>\(2x\)</th><td>\(2x^3\)</td><td>\(+8x^2\)</td><td>\(-2x\)</td></tr>
+  <tr><th>\(-3\)</th><td>\(-3x^2\)</td><td>\(-12x\)</td><td>\(+3\)</td></tr>
+</table>
+</div>
+<p>I termini simili stanno sulle diagonali. Il risultato è \(2x^3 + 5x^2 - 14x + 3\).</p>
+
+<h3><span class="n">3.4</span>Il grado del prodotto</h3>
+<p>Nel prodotto il termine più alto nasce in un modo solo: dal più alto del primo per il più alto del secondo. Nessun altro prodotto può raggiungerlo, quindi niente può cancellarlo.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Per polinomi diversi da zero, <strong>il grado del prodotto è la somma dei gradi</strong>.</p>
+</div>
+<p>Allo stesso modo il termine noto del prodotto è il prodotto dei termini noti. Primo e ultimo termine si controllano quindi a colpo d'occhio. Nell'esempio sopra: \(2x \cdot x^2 = 2x^3\) e \(-3 \cdot (-1) = 3\).</p>
+<p>La regola tornerà due volte: per mostrare che la divisione ha un solo risultato (5.3) e per sapere quando una scomposizione è finita (6.8).</p>
+</section>
+
+<section id="notevoli">
+<h2><span class="n">4</span>Prodotti notevoli</h2>
+<p>Sono prodotti che capitano così spesso che conviene riconoscerli. Non aggiungono niente alla regola «ogni termine per ogni termine»: se se ne dimentica uno, si rifà il prodotto.</p>
+
+<h3><span class="n">4.1</span>Il quadrato di un binomio</h3>
+<figure class="narrow">
+<svg viewBox="0 0 220 200" role="img" aria-label="Quadrato di lato a+b diviso in a al quadrato, due rettangoli ab e b al quadrato."><rect class="f1" x="44" y="30" width="110" height="110"/><text class="t1" x="99" y="90" text-anchor="middle">a²</text><text x="99" y="21" text-anchor="middle">a</text><rect class="f2" x="154" y="30" width="50" height="110"/><text class="t2" x="179" y="90" text-anchor="middle">ab</text><text x="179" y="21" text-anchor="middle">b</text><text x="30" y="90" text-anchor="middle">a</text><rect class="f2" x="44" y="140" width="110" height="50"/><text class="t2" x="99" y="170" text-anchor="middle">ab</text><rect class="f4" x="154" y="140" width="50" height="50"/><text class="t4" x="179" y="170" text-anchor="middle">b²</text><text x="30" y="170" text-anchor="middle">b</text></svg>
+<figcaption>Un quadrato di lato \(a + b\). I due quadrati \(a^2\) e \(b^2\) non lo riempiono: restano due rettangoli \(ab\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Quadrato di un binomio</p>
+  \[ (a + b)^2 = a^2 + 2ab + b^2 \]
+  <p>In calcolo: \((a + b)(a + b) =\) \(a^2 + ab + ba + b^2\).</p>
+</div>
+<p>Il termine \(2ab\) si chiama <strong>doppio prodotto</strong>. È proprio ciò che manca nell'errore più comune dell'algebra, \((a + b)^2 = a^2 + b^2\).</p>
+<p>Per \((a - b)^2\) non serve un'altra formula: è \((a + (-b))^2\). Il doppio prodotto diventa \(-2ab\) e l'ultimo quadrato resta positivo.</p>
+\[ (a - b)^2 = a^2 - 2ab + b^2 \]
+<figure class="narrow">
+<svg viewBox="0 0 230 226" role="img" aria-label="Quadrato di lato a. In alto a sinistra il quadrato di lato a meno b. Le due strisce larghe b si sovrappongono nell'angolo di area b al quadrato."><rect class="f1" x="40" y="34" width="112" height="112"/><text class="t1" x="96" y="95" text-anchor="middle">(a − b)²</text><rect class="f2" x="152" y="34" width="48" height="112"/><rect class="f2" x="40" y="146" width="112" height="48"/><rect class="f3" x="152" y="146" width="48" height="48"/><text class="t3" x="176" y="175" text-anchor="middle">b²</text><text x="96" y="24" text-anchor="middle">a − b</text><text x="176" y="24" text-anchor="middle">b</text><text x="210" y="119" text-anchor="start">a</text><path class="tick" d="M40 199 v6 H200 v-6"/><text x="120" y="220" text-anchor="middle">a</text><text class="small" x="176" y="94" text-anchor="middle">striscia</text><text class="small" x="96" y="174" text-anchor="middle">striscia</text></svg>
+<figcaption>Dal quadrato di lato \(a\) si toglie la striscia di destra, \(ab\), e quella in basso, \(ab\). L'angolo \(b^2\) sta in entrambe: è stato tolto due volte e va rimesso una volta.</figcaption>
+</figure>
+<p>È lo stesso «tolgo e rimetto» del conteggio di un'unione (Capitolo 1, paragrafo 2.2).</p>
+<p>Al posto di \(a\) e \(b\) può stare qualunque cosa, purché si prenda intera:</p>
+\[ \begin{aligned} (3x - 2y)^2 &= (3x)^2 - 2 \cdot 3x \cdot 2y + (2y)^2 \\ &= 9x^2 - 12xy + 4y^2 \end{aligned} \]
+<p>Funziona anche con i numeri: \(98^2 =\) \((100 - 2)^2 =\) \(10\,000 - 400 + 4 =\) \(9604\).</p>
+<p>Infine \((a - b)^2 = (b - a)^2\): numeri opposti hanno lo stesso quadrato.</p>
+
+<h3><span class="n">4.2</span>Somma per differenza</h3>
+<figure>
+<svg viewBox="0 0 400 166" role="img" aria-label="A sinistra un quadrato di lato a senza l'angolo b al quadrato, tagliato in due rettangoli. A destra gli stessi due rettangoli affiancati: base a+b, altezza a−b."><defs><marker id="sd-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="28" y="30" width="116" height="76"/><rect class="f2" x="28" y="106" width="76" height="40"/><rect class="hole" x="104" y="106" width="40" height="40"/><text class="t3" x="124" y="131" text-anchor="middle">b²</text><text x="86" y="21" text-anchor="middle">a</text><text class="small" x="22" y="73" text-anchor="end">a−b</text><text x="18" y="131" text-anchor="middle">b</text><text class="small" x="66" y="163" text-anchor="middle">a−b</text><line class="arc" x1="152" y1="68" x2="188" y2="68" marker-end="url(#sd-1)"/><rect class="f1" x="198" y="30" width="116" height="76"/><rect class="f2" x="314" y="30" width="40" height="76"/><text x="256" y="21" text-anchor="middle">a</text><text x="334" y="21" text-anchor="middle">b</text><text x="360" y="73" text-anchor="start">a − b</text><path class="tick" d="M198 111 v6 H354 v-6"/><text x="276" y="133" text-anchor="middle">a + b</text></svg>
+<figcaption>Al quadrato \(a^2\) manca l'angolo \(b^2\). La striscia gialla, spostata a destra, trasforma la forma in un rettangolo: base \(a + b\), altezza \(a - b\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Somma per differenza</p>
+  \[ (a + b)(a - b) = a^2 - b^2 \]
+  <p>In calcolo: \(a^2 - ab + ba - b^2\). I due prodotti misti sono opposti e si cancellano.</p>
+</div>
+<p>Per riconoscerlo si cerca un termine che conserva il segno e uno che lo cambia. In \((-x + 5)(-x - 5)\) quello che lo conserva è \(-x\): il risultato è \((-x)^2 - 25 = x^2 - 25\).</p>
+<p>Con i numeri: \(47 \cdot 53 =\) \((50 - 3)(50 + 3) =\) \(2500 - 9 =\) \(2491\).</p>
+
+<h3><span class="n">4.3</span>Il quadrato di un trinomio</h3>
+<figure class="narrow">
+<svg viewBox="0 0 240 222" role="img" aria-label="Quadrato di lato a+b+c diviso in nove: a², b², c² sulla diagonale e due volte ab, ac, bc."><rect class="f1" x="44" y="30" width="88" height="88"/><text class="t1" x="88" y="79" text-anchor="middle">a²</text><text x="88" y="21" text-anchor="middle">a</text><rect class="f2" x="132" y="30" width="58" height="88"/><text class="t2" x="161" y="79" text-anchor="middle">ab</text><text x="161" y="21" text-anchor="middle">b</text><rect class="f2" x="190" y="30" width="36" height="88"/><text class="t2" x="208" y="79" text-anchor="middle">ac</text><text x="208" y="21" text-anchor="middle">c</text><text x="30" y="79" text-anchor="middle">a</text><rect class="f2" x="44" y="118" width="88" height="58"/><text class="t2" x="88" y="152" text-anchor="middle">ab</text><rect class="f1" x="132" y="118" width="58" height="58"/><text class="t1" x="161" y="152" text-anchor="middle">b²</text><rect class="f2" x="190" y="118" width="36" height="58"/><text class="t2" x="208" y="152" text-anchor="middle">bc</text><text x="30" y="152" text-anchor="middle">b</text><rect class="f2" x="44" y="176" width="88" height="36"/><text class="t2" x="88" y="199" text-anchor="middle">ac</text><rect class="f2" x="132" y="176" width="58" height="36"/><text class="t2" x="161" y="199" text-anchor="middle">bc</text><rect class="f1" x="190" y="176" width="36" height="36"/><text class="t1" x="208" y="199" text-anchor="middle">c²</text><text x="30" y="199" text-anchor="middle">c</text></svg>
+<figcaption>Tre pezzi per lato, nove rettangoli. Sulla diagonale i quadrati; fuori dalla diagonale ogni prodotto compare due volte.</figcaption>
+</figure>
+\[ \begin{aligned} (a + b + c)^2 = {} & a^2 + b^2 + c^2 \\ & + 2ab + 2ac + 2bc \end{aligned} \]
+<p>La stessa griglia vale per quattro o più termini: tutti i quadrati, più il doppio di ogni coppia.</p>
+
+<h3><span class="n">4.4</span>Il cubo di un binomio</h3>
+<p>Si moltiplica ancora una volta per \(a + b\):</p>
+\[ \begin{aligned} (a + b)^3 &= (a + b)(a^2 + 2ab + b^2) \\ &= a^3 + 2a^2b + ab^2 \\ &\quad + a^2b + 2ab^2 + b^3 \\ &= a^3 + 3a^2b + 3ab^2 + b^3 \end{aligned} \]
+<p>I 3 hanno un significato: un cubo di spigolo \(a + b\), tagliato una volta in ogni direzione, dà 8 pezzi di quattro tipi.</p>
+<figure>
+<svg viewBox="0 0 390 298" role="img" aria-label="Un cubo di spigolo a+b tagliato in otto pezzi: uno a³, tre a²b, tre ab², uno b³."><path class="f4" d="M195 42L220.98 57L195 72L169.02 57Z"/><path class="f4" d="M169.02 119L195 134L195 72L169.02 57Z"/><path class="f4" d="M220.98 119L195 134L195 72L220.98 57Z"/><path class="f2" d="M169.02 57L195 72L141.31 103L115.33 88Z"/><path class="f2" d="M115.33 150L141.31 165L141.31 103L115.33 88Z"/><path class="f2" d="M195 134L141.31 165L141.31 103L195 72Z"/><path class="f2" d="M220.98 57L274.67 88L248.69 103L195 72Z"/><path class="f2" d="M195 134L248.69 165L248.69 103L195 72Z"/><path class="f2" d="M274.67 150L248.69 165L248.69 103L274.67 88Z"/><path class="f1" d="M195 72L248.69 103L195 134L141.31 103Z"/><path class="f1" d="M141.31 165L195 196L195 134L141.31 103Z"/><path class="f1" d="M248.69 165L195 196L195 134L248.69 103Z"/><path class="f3" d="M195 12L220.98 27L195 42L169.02 27Z"/><path class="f3" d="M169.02 57L195 72L195 42L169.02 27Z"/><path class="f3" d="M220.98 57L195 72L195 42L220.98 27Z"/><path class="f4" d="M169.02 27L195 42L141.31 73L115.33 58Z"/><path class="f4" d="M115.33 88L141.31 103L141.31 73L115.33 58Z"/><path class="f4" d="M195 72L141.31 103L141.31 73L195 42Z"/><path class="f4" d="M220.98 27L274.67 58L248.69 73L195 42Z"/><path class="f4" d="M195 72L248.69 103L248.69 73L195 42Z"/><path class="f4" d="M274.67 88L248.69 103L248.69 73L274.67 58Z"/><path class="f2" d="M195 42L248.69 73L195 104L141.31 73Z"/><path class="f2" d="M141.31 103L195 134L195 104L141.31 73Z"/><path class="f2" d="M248.69 103L195 134L195 104L248.69 73Z"/><text x="299" y="64" text-anchor="start">(a + b)³</text><path class="f1" d="M52 191.12L85.29 210.34L52 229.56L18.71 210.34Z"/><path class="f1" d="M18.71 248.78L52 268L52 229.56L18.71 210.34Z"/><path class="f1" d="M85.29 248.78L52 268L52 229.56L85.29 210.34Z"/><text class="t1" x="52" y="290" text-anchor="middle">1 × a³</text><path class="f2" d="M152 210.96L185.29 230.18L152 249.4L118.71 230.18Z"/><path class="f2" d="M118.71 248.78L152 268L152 249.4L118.71 230.18Z"/><path class="f2" d="M185.29 248.78L152 268L152 249.4L185.29 230.18Z"/><text class="t2" x="152" y="290" text-anchor="middle">3 × a²b</text><path class="f4" d="M243.41 220.88L276.7 240.1L260.59 249.4L227.3 230.18Z"/><path class="f4" d="M227.3 248.78L260.59 268L260.59 249.4L227.3 230.18Z"/><path class="f4" d="M276.7 258.7L260.59 268L260.59 249.4L276.7 240.1Z"/><text class="t4" x="252" y="290" text-anchor="middle">3 × ab²</text><path class="f3" d="M342 230.8L358.11 240.1L342 249.4L325.89 240.1Z"/><path class="f3" d="M325.89 258.7L342 268L342 249.4L325.89 240.1Z"/><path class="f3" d="M358.11 258.7L342 268L342 249.4L358.11 240.1Z"/><text class="t3" x="342" y="290" text-anchor="middle">1 × b³</text></svg>
+<figcaption>In alto il cubo intero, sotto i suoi pezzi: un cubo \(a^3\), tre lastre \(a^2b\), tre bastoncini \(ab^2\), un cubetto \(b^3\).</figcaption>
+</figure>
+<p>Perché tre lastre? Ogni pezzo prende da ciascuna delle tre direzioni la parte \(a\) o la parte \(b\). Per avere \(a^2b\) la \(b\) va presa in una sola direzione, e le direzioni possibili sono tre.</p>
+<p>Con la differenza i segni si alternano, perché \(-b\) elevato a esponente dispari è negativo:</p>
+\[ (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3 \]
+
+<h3><span class="n">4.5</span>Le potenze successive: il triangolo di Tartaglia</h3>
+<p>I coefficienti di \((a + b)^2\) sono 1, 2, 1. Quelli di \((a + b)^3\) sono 1, 3, 3, 1. Per la quarta potenza si moltiplica di nuovo per \(a + b\). Da dove può arrivare \(a^2b^2\)? Solo da due posti: \(3a^2b \cdot b\) e \(3ab^2 \cdot a\). Il coefficiente è \(3 + 3 = 6\).</p>
+<p>Succede così per tutti: ogni coefficiente è la somma dei due vicini della riga precedente.</p>
+<figure>
+<svg viewBox="0 0 350 200" role="img" aria-label="Triangolo di Tartaglia fino alla quinta riga: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1. Evidenziato 3 più 3 uguale 6."><text class="small" x="54" y="29" text-anchor="middle">(a + b)⁰</text><text x="215" y="29" text-anchor="middle">1</text><text class="small" x="54" y="60" text-anchor="middle">(a + b)¹</text><line class="tick" x1="209" y1="33" x2="200" y2="45"/><text x="193" y="60" text-anchor="middle">1</text><line class="tick" x1="221" y1="33" x2="230" y2="45"/><text x="237" y="60" text-anchor="middle">1</text><text class="small" x="54" y="91" text-anchor="middle">(a + b)²</text><line class="tick" x1="187" y1="64" x2="178" y2="76"/><text x="171" y="91" text-anchor="middle">1</text><line class="tick" x1="231" y1="64" x2="222" y2="76"/><line class="tick" x1="199" y1="64" x2="208" y2="76"/><text class="big" x="215" y="91" text-anchor="middle">2</text><line class="tick" x1="243" y1="64" x2="252" y2="76"/><text x="259" y="91" text-anchor="middle">1</text><text class="small" x="54" y="122" text-anchor="middle">(a + b)³</text><line class="tick" x1="165" y1="95" x2="156" y2="107"/><text x="149" y="122" text-anchor="middle">1</text><line class="tick" x1="209" y1="95" x2="200" y2="107"/><line class="tick" x1="177" y1="95" x2="186" y2="107"/><circle class="f1" cx="193" cy="117" r="11"/><text class="big" x="193" y="122" text-anchor="middle">3</text><line class="tick" x1="253" y1="95" x2="244" y2="107"/><line class="tick" x1="221" y1="95" x2="230" y2="107"/><circle class="f1" cx="237" cy="117" r="11"/><text class="big" x="237" y="122" text-anchor="middle">3</text><line class="tick" x1="265" y1="95" x2="274" y2="107"/><text x="281" y="122" text-anchor="middle">1</text><text class="small" x="54" y="153" text-anchor="middle">(a + b)⁴</text><line class="tick" x1="143" y1="126" x2="134" y2="138"/><text x="127" y="153" text-anchor="middle">1</text><line class="tick" x1="187" y1="126" x2="178" y2="138"/><line class="tick" x1="155" y1="126" x2="164" y2="138"/><text class="big" x="171" y="153" text-anchor="middle">4</text><line class="tick" x1="231" y1="126" x2="222" y2="138"/><line class="tick" x1="199" y1="126" x2="208" y2="138"/><circle class="f2" cx="215" cy="148" r="13"/><text class="big" x="215" y="153" text-anchor="middle">6</text><line class="tick" x1="275" y1="126" x2="266" y2="138"/><line class="tick" x1="243" y1="126" x2="252" y2="138"/><text class="big" x="259" y="153" text-anchor="middle">4</text><line class="tick" x1="287" y1="126" x2="296" y2="138"/><text x="303" y="153" text-anchor="middle">1</text><text class="small" x="54" y="184" text-anchor="middle">(a + b)⁵</text><line class="tick" x1="121" y1="157" x2="112" y2="169"/><text x="105" y="184" text-anchor="middle">1</text><line class="tick" x1="165" y1="157" x2="156" y2="169"/><line class="tick" x1="133" y1="157" x2="142" y2="169"/><text class="big" x="149" y="184" text-anchor="middle">5</text><line class="tick" x1="209" y1="157" x2="200" y2="169"/><line class="tick" x1="177" y1="157" x2="186" y2="169"/><text class="big" x="193" y="184" text-anchor="middle">10</text><line class="tick" x1="253" y1="157" x2="244" y2="169"/><line class="tick" x1="221" y1="157" x2="230" y2="169"/><text class="big" x="237" y="184" text-anchor="middle">10</text><line class="tick" x1="297" y1="157" x2="288" y2="169"/><line class="tick" x1="265" y1="157" x2="274" y2="169"/><text class="big" x="281" y="184" text-anchor="middle">5</text><line class="tick" x1="309" y1="157" x2="318" y2="169"/><text x="325" y="184" text-anchor="middle">1</text></svg>
+<figcaption>Ogni numero è la somma dei due che ha sopra. Ai bordi c'è un vicino solo, e resta 1.</figcaption>
+</figure>
+<p>Le lettere si scrivono senza pensarci: gli esponenti di \(a\) scendono, quelli di \(b\) salgono, e la somma è sempre \(n\).</p>
+\[ \begin{aligned} (a + b)^4 = {} & a^4 + 4a^3b + 6a^2b^2 \\ & + 4ab^3 + b^4 \end{aligned} \]
+<p>Per \((a + b)^{20}\) servirebbero venti righe. Una formula diretta esiste, e si ottiene contando in quanti modi si scelgono le \(b\), come con le lastre del cubo: è il binomio di Newton, nel Capitolo 15.</p>
+
+<h3><span class="n">4.6</span>Completare il quadrato</h3>
+<p>In \(x^2 + 6x\) la lettera compare due volte. Si può riscrivere in modo che compaia una volta sola? Si taglia il rettangolo \(6x\) in due strisce uguali e le si appoggia su due lati del quadrato.</p>
+<figure class="narrow">
+<svg viewBox="0 0 220 198" role="img" aria-label="Quadrato di lato x+3: x al quadrato e due strisce 3x sono colorati, l'angolo di area 9 è tratteggiato."><rect class="f1" x="44" y="30" width="110" height="110"/><text class="t1" x="99" y="90" text-anchor="middle">x²</text><text x="99" y="21" text-anchor="middle">x</text><rect class="f2" x="154" y="30" width="48" height="110"/><text class="t2" x="178" y="90" text-anchor="middle">3x</text><text x="178" y="21" text-anchor="middle">3</text><text x="30" y="90" text-anchor="middle">x</text><rect class="f2" x="44" y="140" width="110" height="48"/><text class="t2" x="99" y="169" text-anchor="middle">3x</text><rect class="hole" x="154" y="140" width="48" height="48"/><text class="t3" x="178" y="169" text-anchor="middle">9</text><text x="30" y="169" text-anchor="middle">3</text></svg>
+<figcaption>\(x^2 + 6x\) riempie tutto tranne l'angolo tratteggiato, un quadrato di lato 3.</figcaption>
+</figure>
+<p>Il quadrato grande è \((x + 3)^2\), e la parte colorata è il quadrato grande senza l'angolo:</p>
+\[ x^2 + 6x = (x + 3)^2 - 9 \]
+<p>Il 3 è la metà di 6, il 9 è il quadrato di quella metà. In generale:</p>
+<div class="rule-box">
+  <p class="tag">Completamento del quadrato</p>
+  \[ x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2 \]
+  <p>È \((x + k)^2 = x^2 + 2kx + k^2\) letto al contrario, con \(2k = b\).</p>
+</div>
+<p>Se c'è un termine noto, resta in fondo: \(x^2 - 4x + 7 =\) \((x - 2)^2 - 4 + 7 =\) \((x - 2)^2 + 3\).</p>
+<p>In questa forma si legge una cosa nuova. Un quadrato non è mai negativo, quindi \((x - 2)^2 + 3\) vale almeno 3, e vale proprio 3 quando \(x = 2\). Dalla forma di partenza non si vedeva.</p>
+<p>La formula di secondo grado, con la sua radice e il suo \(\pm\), è questo calcolo fatto una volta per tutte con le lettere. Arriva nel Capitolo 6.</p>
+
+<h3><span class="n">4.7</span>Differenza e somma di cubi</h3>
+<p>\(a^2 - b^2\) contiene il fattore \(a - b\). Succede lo stesso per \(a^3 - b^3\):</p>
+<figure>
+<svg viewBox="0 0 388 120" role="img" aria-label="Due righe di prodotti incolonnati: a³ + a²b + ab² e sotto −a²b − ab² − b³. Al centro si cancellano, resta a³ − b³."><text class="t1" x="20" y="32" text-anchor="start">a · (…)</text><text class="t2" x="20" y="68" text-anchor="start">−b · (…)</text><line class="axis" x1="16" y1="84" x2="372" y2="84"/><text x="20" y="108" text-anchor="start">somma</text><rect class="f3" x="178" y="15" width="56" height="24"/><rect class="f3" x="178" y="51" width="56" height="24"/><rect class="f3" x="242" y="15" width="56" height="24"/><rect class="f3" x="242" y="51" width="56" height="24"/><text x="142" y="32" text-anchor="middle">a³</text><text x="206" y="32" text-anchor="middle">+ a²b</text><text x="270" y="32" text-anchor="middle">+ ab²</text><text x="206" y="68" text-anchor="middle">− a²b</text><text x="270" y="68" text-anchor="middle">− ab²</text><text x="334" y="68" text-anchor="middle">− b³</text><text class="big" x="142" y="108" text-anchor="middle">a³</text><text class="big" x="334" y="108" text-anchor="middle">− b³</text></svg>
+<figcaption>\((a - b)(a^2 + ab + b^2)\). La riga moltiplicata per \(-b\) è quella sopra spostata di un posto e cambiata di segno: al centro, in rosso, tutto si cancella.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Differenza e somma di cubi</p>
+  \[ \begin{aligned} a^3 - b^3 &= (a - b)(a^2 + ab + b^2) \\ a^3 + b^3 &= (a + b)(a^2 - ab + b^2) \end{aligned} \]
+  <p>La seconda è la prima con \(-b\) al posto di \(b\).</p>
+</div>
+<p>Il trinomio \(a^2 + ab + b^2\) non è il quadrato di \(a + b\): il prodotto è semplice, non doppio.</p>
+<p>La stessa cancellazione a catena funziona con qualunque esponente:</p>
+\[ \begin{aligned} a^n - b^n = (a - b)(& a^{n-1} + a^{n-2}b + \ldots \\ & + ab^{n-2} + b^{n-1}) \end{aligned} \]
+<p>Con \(b = 1\) si ottiene un modo rapido per sommare le potenze: \(x^n - 1 =\) \((x - 1)(x^{n-1} + \ldots + x + 1)\). Per \(x = 2\) dice che \(1 + 2 + 4 + \ldots + 2^{n-1} = 2^n - 1\).</p>
+</section>
+
+<section id="divisione">
+<h2><span class="n">5</span>Divisione tra polinomi</h2>
+
+<h3><span class="n">5.1</span>Dividere per un monomio</h3>
+<p>Dividere è moltiplicare per l'inverso, quindi vale la distributiva: si divide ogni termine.</p>
+\[ (6x^3 - 9x^2 + 3x) : 3x = 2x^2 - 3x + 1 \]
+<p>L'ultimo termine è 1, non 0: \(3x : 3x = 1\). <strong>Controllo:</strong> \(3x(2x^2 - 3x + 1)\) ridà il polinomio di partenza.</p>
+<p>Il contrario non vale. Un monomio diviso per una somma non si spezza: \(\frac{12}{2 + 4} = 2\), mentre \(\frac{12}{2} + \frac{12}{4} = 9\).</p>
+
+<h3><span class="n">5.2</span>La divisione con resto</h3>
+<p>Tra interi, \(47 = 7 \cdot 6 + 5\): si tolgono gruppi da 7 finché quello che avanza è più piccolo di 7. Tra polinomi l'idea è identica, ma «più piccolo» significa <strong>di grado minore</strong>.</p>
+<div class="rule-box">
+  <p class="tag">Divisione con resto</p>
+  \[ A(x) = B(x) \cdot Q(x) + R(x) \]
+  <p>\(Q\) è il quoziente. Il resto \(R\) è zero oppure ha grado minore di \(B\).</p>
+</div>
+<p>Dividiamo \(2x^3 - 3x^2 + 4x + 5\) per \(x^2 - x + 2\). Ogni passo ha un solo scopo: <strong>eliminare il termine di grado più alto</strong>.</p>
+<ol>
+  <li>Per ottenere \(2x^3\) da \(x^2\) si moltiplica per \(2x\). Togliamo \(2x \cdot (x^2 - x + 2) =\) \(2x^3 - 2x^2 + 4x\). Resta \(-x^2 + 5\).</li>
+  <li>Per ottenere \(-x^2\) da \(x^2\) si moltiplica per \(-1\). Togliamo \(-1 \cdot (x^2 - x + 2) = -x^2 + x - 2\). Resta \(-x + 7\).</li>
+  <li>\(-x + 7\) ha grado 1, il divisore ha grado 2. Non si può continuare.</li>
+</ol>
+<p>In colonna si scrive così:</p>
+<figure>
+<svg viewBox="0 0 370 146" role="img" aria-label="Divisione in colonna di 2x³−3x²+4x+5 per x²−x+2: quoziente 2x−1, resto −x+7."><text x="46" y="28" text-anchor="middle">2x³</text><text x="96" y="28" text-anchor="middle">−3x²</text><text x="146" y="28" text-anchor="middle">+4x</text><text x="196" y="28" text-anchor="middle">+5</text><text class="t2" x="46" y="53" text-anchor="middle">−2x³</text><text class="t2" x="96" y="53" text-anchor="middle">+2x²</text><text class="t2" x="146" y="53" text-anchor="middle">−4x</text><line class="tick" x1="22" y1="61" x2="216" y2="61"/><text x="96" y="80" text-anchor="middle">−x²</text><text x="146" y="80" text-anchor="middle">+0x</text><text x="196" y="80" text-anchor="middle">+5</text><text class="t2" x="96" y="105" text-anchor="middle">x²</text><text class="t2" x="146" y="105" text-anchor="middle">−x</text><text class="t2" x="196" y="105" text-anchor="middle">+2</text><line class="tick" x1="72" y1="113" x2="216" y2="113"/><text class="t3" x="146" y="132" text-anchor="middle">−x</text><text class="t3" x="196" y="132" text-anchor="middle">+7</text><line class="axis" x1="230" y1="12" x2="230" y2="72"/><line class="axis" x1="230" y1="40" x2="362" y2="40"/><text class="t1" x="254" y="28" text-anchor="middle">x²</text><text class="t1" x="296" y="28" text-anchor="middle">−x</text><text class="t1" x="338" y="28" text-anchor="middle">+2</text><text class="t4" x="254" y="60" text-anchor="middle">2x</text><text class="t4" x="296" y="60" text-anchor="middle">−1</text><text class="small" x="296" y="84" text-anchor="middle">quoziente</text><text class="small" x="230" y="132" text-anchor="start">resto</text></svg>
+<figcaption>A destra il divisore e, sotto, il quoziente. Le righe gialle sono i prodotti già cambiati di segno, così basta sommare.</figcaption>
+</figure>
+<p>Il quoziente è \(2x - 1\), il resto \(-x + 7\). <strong>Controllo:</strong></p>
+\[ \begin{aligned} & (x^2 - x + 2)(2x - 1) - x + 7 \\ &= 2x^3 - 3x^2 + 5x - 2 - x + 7 \\ &= 2x^3 - 3x^2 + 4x + 5 \end{aligned} \]
+<p>Due avvertenze. Il dividendo va ordinato, e i termini mancanti vanno scritti con coefficiente 0, altrimenti le colonne non corrispondono. E la procedura finisce sempre, perché a ogni passo il grado scende.</p>
+
+<h3><span class="n">5.3</span>Il risultato è uno solo</h3>
+<p>Due persone che fanno la stessa divisione possono trovare quozienti diversi, entrambi giusti? No. Supponiamo di avere due risultati:</p>
+\[ BQ_1 + R_1 = BQ_2 + R_2 \]
+<p>Spostando i termini: \(B(Q_1 - Q_2) = R_2 - R_1\). Se \(Q_1\) e \(Q_2\) fossero diversi, a sinistra ci sarebbe un polinomio di grado almeno uguale a quello di \(B\), perché nel prodotto i gradi si sommano (3.4). Ma a destra il grado è minore di quello di \(B\). Contraddizione. Quindi \(Q_1 = Q_2\), e di conseguenza \(R_1 = R_2\).</p>
+<p>In pratica: <strong>se in qualunque modo si trovano \(Q\) e \(R\) che soddisfano l'uguaglianza, con \(R\) di grado abbastanza basso, sono quelli giusti.</strong> Lo useremo tra poco.</p>
+
+<h3><span class="n">5.4</span>Il teorema del resto</h3>
+<p>Il caso più importante è il divisore di primo grado \(x - a\). Il resto deve avere grado 0: è un numero \(R\).</p>
+\[ P(x) = (x - a) \cdot Q(x) + R \]
+<p>L'uguaglianza vale per ogni \(x\). Allora si può scegliere il valore che fa sparire il quoziente, cioè \(x = a\):</p>
+\[ P(a) = 0 \cdot Q(a) + R = R \]
+<div class="rule-box">
+  <p class="tag">Teorema del resto</p>
+  <p>Il resto della divisione di \(P(x)\) per \(x - a\) è \(P(a)\).</p>
+</div>
+<p>Per sapere il resto di \(x^3 - 2x + 5\) diviso per \(x - 2\) non serve dividere: \(8 - 4 + 5 = 9\). Se il divisore è \(x + 2\), si scrive \(x - (-2)\): il valore da sostituire è \(-2\), e il resto è \(-8 + 4 + 5 = 1\).</p>
+<p>Un numero \(a\) per cui \(P(a) = 0\) si chiama <strong>radice</strong> (o zero) di \(P\). La parola è la stessa di «radice quadrata», ma il significato è un altro. Per le radici il teorema diventa:</p>
+<div class="rule-box">
+  <p class="tag">Teorema di Ruffini</p>
+  <p>\(a\) è una radice di \(P(x)\) <strong>se e solo se</strong> \(P(x)\) è divisibile per \(x - a\).</p>
+</div>
+<p>I due versi: se \(P(a) = 0\) il resto è zero, quindi \(P(x) = (x - a)Q(x)\). Viceversa, se \(P(x) = (x - a)Q(x)\), sostituendo \(a\) si ottiene zero.</p>
+<p>È il ponte tra due mondi. Da una parte «per quali numeri si annulla?», dall'altra «come si scompone?». Sono la stessa domanda.</p>
+
+<h3><span class="n">5.5</span>La regola di Ruffini, e perché funziona</h3>
+<p>Per dividere per \(x - a\) c'è una scorciatoia con i soli coefficienti. Costruiamola per un polinomio di grado 3, \(c_3x^3 + c_2x^2 + c_1x + c_0\). Il quoziente ha grado 2: chiamiamolo \(px^2 + qx + r\), con resto \(s\). Moltiplichiamo:</p>
+\[ \begin{aligned} & (x - a)(px^2 + qx + r) + s \\ &= px^3 + (q - ap)x^2 \\ &\quad + (r - aq)x + (s - ar) \end{aligned} \]
+<p>Per ottenere il polinomio di partenza basta far coincidere i coefficienti, uno alla volta:</p>
+\[ \begin{aligned} p &= c_3 \\ q &= c_2 + a \cdot p \\ r &= c_1 + a \cdot q \\ s &= c_0 + a \cdot r \end{aligned} \]
+<p>Per il paragrafo 5.3 questi sono proprio quoziente e resto. Ogni riga dice la stessa cosa: <strong>prendi il numero appena trovato, moltiplicalo per \(a\), sommalo al coefficiente successivo</strong>. Lo schema della regola di Ruffini è solo un modo comodo di disporre questi conti.</p>
+<p>Esempio: \((2x^3 - 7x^2 + 5) : (x - 3)\). Il termine in \(x\) manca, quindi il suo coefficiente è 0.</p>
+<figure>
+<svg viewBox="0 0 346 152" role="img" aria-label="Schema di Ruffini. Coefficienti 2, −7, 0, 5; numero 3. Riga sotto: 2, −1, −3, resto −4."><defs><marker id="ruf-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><text class="big" x="96" y="30" text-anchor="middle">2</text><text class="big" x="156" y="30" text-anchor="middle">−7</text><text class="big" x="216" y="30" text-anchor="middle">0</text><text class="big" x="292" y="30" text-anchor="middle">5</text><text class="t2" x="36" y="74" text-anchor="middle">3</text><line class="axis" x1="60" y1="12" x2="60" y2="122"/><line class="axis" x1="254" y1="12" x2="254" y2="122"/><line class="axis" x1="20" y1="90" x2="326" y2="90"/><text class="t2" x="156" y="74" text-anchor="middle">6</text><line class="arc" x1="109" y1="102" x2="141" y2="78" marker-end="url(#ruf-1)"/><text class="small" x="118" y="86" text-anchor="middle">·3</text><text class="t2" x="216" y="74" text-anchor="middle">−3</text><line class="arc" x1="169" y1="102" x2="201" y2="78" marker-end="url(#ruf-1)"/><text class="small" x="178" y="86" text-anchor="middle">·3</text><text class="t2" x="292" y="74" text-anchor="middle">−9</text><line class="arc" x1="229" y1="102" x2="277" y2="78" marker-end="url(#ruf-1)"/><text class="small" x="246" y="84" text-anchor="middle">·3</text><text class="t1" x="96" y="114" text-anchor="middle">2</text><text class="t1" x="156" y="114" text-anchor="middle">−1</text><text class="t1" x="216" y="114" text-anchor="middle">−3</text><text class="t3" x="292" y="114" text-anchor="middle">−4</text><text class="small" x="156" y="142" text-anchor="middle">quoziente</text><text class="small" x="292" y="142" text-anchor="middle">resto</text></svg>
+<figcaption>Il 2 scende. Poi, a ogni freccia, si moltiplica per 3 e si somma in colonna. L'ultimo numero è il resto.</figcaption>
+</figure>
+<p>I coefficienti del quoziente partono da un grado in meno: \(2x^2 - x - 3\), con resto \(-4\). <strong>Controllo</strong> con il teorema del resto: \(P(3) = 54 - 63 + 5 = -4\).</p>
+<p>La regola vale solo per divisori del tipo \(x - a\). Per \(2x - 1\) si divide per \(x - \frac{1}{2}\) e poi si divide il quoziente per 2, perché \(2x - 1 = 2\left(x - \frac{1}{2}\right)\). Il resto non cambia:</p>
+\[ \begin{aligned} P(x) &= \left(x - \tfrac{1}{2}\right) \cdot Q(x) + R \\ &= (2x - 1) \cdot \frac{Q(x)}{2} + R \end{aligned} \]
+
+<h3><span class="n">5.6</span>Quante radici può avere un polinomio</h3>
+<p>Sia \(P\) di grado \(n\), con una radice \(a_1\). Allora \(P(x) = (x - a_1)Q(x)\), e \(Q\) ha grado \(n - 1\).</p>
+<p>Se c'è un'altra radice \(a_2\), diversa dalla prima, sostituendola si ottiene \(0 = (a_2 - a_1) \cdot Q(a_2)\). Il primo fattore non è zero, quindi è zero il secondo: \(a_2\) è radice di \(Q\). Ogni nuova radice toglie dunque un fattore di primo grado, e il grado cala di 1. Dopo \(n\) radici resta un numero diverso da zero, che non si annulla mai.</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Un polinomio di grado \(n\) ha <strong>al massimo</strong> \(n\) radici diverse.</p>
+</div>
+<p>Al massimo, non esattamente: \(x^2 + 1\) vale sempre almeno 1, quindi tra i numeri reali non ha radici.</p>
+<p>Ne segue la risposta alla domanda lasciata aperta nei paragrafi 1.3 e 3.1. Prendiamo due polinomi \(P\) e \(Q\), di grado al massimo \(n\), che danno lo stesso valore in \(n + 1\) numeri diversi. La differenza \(P - Q\) si annulla in \(n + 1\) punti. Se non fosse il polinomio zero avrebbe più radici di quante gliene permette il suo grado. Quindi \(P - Q = 0\), e i coefficienti coincidono.</p>
+<div class="rule-box">
+  <p class="tag">Principio di identità dei polinomi</p>
+  <p>Due polinomi di grado al massimo \(n\) che coincidono per \(n + 1\) valori di \(x\) hanno gli stessi coefficienti, e coincidono per tutti gli altri.</p>
+</div>
+<p>Per i polinomi, quindi, un numero finito di prove può diventare una dimostrazione. Non contraddice il Capitolo 1: il «per ogni» lo garantisce il teorema, non gli esempi. Nella Parte IV la stessa idea servirà a costruire curve che passano per punti assegnati.</p>
+</section>
+
+<section id="scomposizione">
+<h2><span class="n">6</span>Scomposizione</h2>
+
+<h3><span class="n">6.1</span>Perché scomporre</h3>
+<p>Scomporre un polinomio significa scriverlo come <strong>prodotto</strong> di polinomi di grado minore. È il calcolo della parte 3 fatto all'indietro: si parte dai pezzi e si cerca un rettangolo.</p>
+<figure>
+<svg viewBox="0 0 350 132" role="img" aria-label="Un quadrato x², cinque rettangoli x e sei quadratini si ricompongono in un rettangolo di lati x+3 e x+2."><defs><marker id="ri-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="8" y="34" width="54" height="54"/><text class="t1" x="35" y="66" text-anchor="middle">x²</text><rect class="f2" x="70" y="34" width="17" height="54"/><rect class="f2" x="91" y="34" width="17" height="54"/><rect class="f2" x="112" y="34" width="17" height="54"/><rect class="f2" x="133" y="34" width="17" height="54"/><rect class="f2" x="154" y="34" width="17" height="54"/><rect class="f4" x="8" y="98" width="17" height="17"/><rect class="f4" x="30" y="98" width="17" height="17"/><rect class="f4" x="52" y="98" width="17" height="17"/><rect class="f4" x="74" y="98" width="17" height="17"/><rect class="f4" x="96" y="98" width="17" height="17"/><rect class="f4" x="118" y="98" width="17" height="17"/><line class="arc" x1="179" y1="66" x2="209" y2="66" marker-end="url(#ri-1)"/><rect class="f1" x="237" y="26" width="54" height="54"/><text class="t1" x="264" y="58" text-anchor="middle">x²</text><rect class="f2" x="291" y="26" width="17" height="54"/><rect class="f2" x="308" y="26" width="17" height="54"/><rect class="f2" x="325" y="26" width="17" height="54"/><rect class="f2" x="237" y="80" width="54" height="17"/><rect class="f2" x="237" y="97" width="54" height="17"/><rect class="f4" x="291" y="80" width="17" height="17"/><rect class="f4" x="291" y="97" width="17" height="17"/><rect class="f4" x="308" y="80" width="17" height="17"/><rect class="f4" x="308" y="97" width="17" height="17"/><rect class="f4" x="325" y="80" width="17" height="17"/><rect class="f4" x="325" y="97" width="17" height="17"/><text x="264" y="18" text-anchor="middle">x</text><text x="316.5" y="18" text-anchor="middle">3</text><text x="227" y="58" text-anchor="middle">x</text><text x="227" y="102" text-anchor="middle">2</text></svg>
+<figcaption>I pezzi di \(x^2 + 5x + 6\), sciolti e ricomposti: un quadrato di lato \(x\), cinque rettangoli di lati 1 e \(x\), sei quadretti di lato 1. I lati del rettangolo sono i fattori: \((x + 3)(x + 2)\).</figcaption>
+</figure>
+<p>Il vantaggio dipende da una proprietà dei numeri, la <strong>legge di annullamento del prodotto</strong>:</p>
+\[ a \cdot b = 0 \ \Leftrightarrow\ a = 0 \ \lor\ b = 0 \]
+<p>Se \(a\) è diverso da zero, si può dividere per \(a\) e si trova \(b = 0\). L'altro verso è immediato. Con 0 funziona, con altri numeri no: da \(a \cdot b = 6\) non si ricava niente su \(a\) e \(b\) presi uno alla volta. Per questo nelle equazioni si porterà tutto da una parte, fino ad avere zero.</p>
+<p>Moltiplicare è una procedura, scomporre è una ricerca: bisogna provare. I metodi seguenti dicono dove cercare. In compenso il controllo è sempre facile, basta rifare il prodotto.</p>
+
+<h3><span class="n">6.2</span>Raccoglimento totale</h3>
+<p>È la distributiva da destra a sinistra. Si raccoglie il MCD dei termini (2.4):</p>
+\[ \begin{aligned} & 6x^3y - 9x^2y^2 + 3x^2y \\ &= 3x^2y(2x - 3y + 1) \end{aligned} \]
+<p>Dentro la parentesi va il quoziente di ogni termine per il fattore raccolto. Un termine raccolto per intero lascia 1, non sparisce. I termini dentro sono sempre tanti quanti erano fuori.</p>
+<p>È il primo metodo da provare, sempre: rende più semplice tutto ciò che segue.</p>
+
+<h3><span class="n">6.3</span>Raccoglimento parziale</h3>
+<p>In \(x^3 - 2x^2 + 3x - 6\) non c'è un fattore comune a tutti. Ce n'è uno in ogni metà:</p>
+\[ \begin{aligned} & x^3 - 2x^2 + 3x - 6 \\ &= x^2(x - 2) + 3(x - 2) \\ &= (x - 2)(x^2 + 3) \end{aligned} \]
+<p>La seconda riga non è ancora una scomposizione, perché l'ultima operazione è una somma. Lo diventa perché le due parentesi sono <strong>uguali</strong>: si raccoglie \((x - 2)\) come se fosse una lettera sola.</p>
+<p>Se le parentesi vengono opposte, si raccoglie un segno meno: \(x(x - 2) + 3(2 - x) =\) \(x(x - 2) - 3(x - 2)\). Se vengono diverse, si prova un altro raggruppamento o un altro metodo.</p>
+
+<h3><span class="n">6.4</span>Riconoscere i prodotti notevoli</h3>
+<ul>
+  <li><strong>Due termini, differenza di quadrati:</strong> \(4x^2 - 25 = (2x + 5)(2x - 5)\).</li>
+  <li><strong>Due termini, cubi:</strong> \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</li>
+  <li><strong>Tre termini, di cui due quadrati:</strong> \(9x^2 + 12x + 4\). Le basi sono \(3x\) e \(2\). Il doppio prodotto è \(2 \cdot 3x \cdot 2 = 12x\): corrisponde, quindi è \((3x + 2)^2\).</li>
+  <li><strong>Quattro termini, di cui due cubi:</strong> si controllano i due termini con il 3, e può essere il cubo di un binomio.</li>
+</ul>
+<p>Il controllo del termine misto non si può saltare. \(9x^2 + 10x + 4\) ha gli stessi quadrati, ma non è un quadrato.</p>
+<p>Anche qui \(a\) e \(b\) possono essere espressioni intere:</p>
+\[ \begin{aligned} (x + 1)^2 - 9 &= (x + 1 + 3)(x + 1 - 3) \\ &= (x + 4)(x - 2) \end{aligned} \]
+
+<h3><span class="n">6.5</span>Trinomi di secondo grado: somma e prodotto</h3>
+<p>Moltiplicando \((x + m)(x + n)\) si ottiene \(x^2 + (m + n)x + mn\). Al contrario, per scomporre \(x^2 + sx + p\) si cercano <strong>due numeri con somma \(s\) e prodotto \(p\)</strong>.</p>
+<p>Conviene partire dal prodotto, perché le possibilità sono poche. Per \(x^2 + 2x - 15\):</p>
+<ul>
+  <li>il prodotto è negativo, quindi i due numeri hanno segni opposti;</li>
+  <li>le coppie per 15 sono 1 e 15, 3 e 5;</li>
+  <li>la somma 2 si ottiene con \(5\) e \(-3\).</li>
+</ul>
+\[ x^2 + 2x - 15 = (x + 5)(x - 3) \]
+<p>Se il prodotto è positivo i segni sono uguali, e li decide la somma: \(x^2 - 5x + 6 = (x - 2)(x - 3)\).</p>
+<p><strong>Con un coefficiente davanti a \(x^2\).</strong> Per \(ax^2 + bx + c\) si cercano due numeri con somma \(b\) e prodotto \(a \cdot c\), e con quelli si spezza il termine centrale. In \(2x^2 + 7x + 3\) servono somma 7 e prodotto 6: sono 6 e 1.</p>
+\[ \begin{aligned} 2x^2 + 7x + 3 &= 2x^2 + 6x + x + 3 \\ &= 2x(x + 3) + 1(x + 3) \\ &= (x + 3)(2x + 1) \end{aligned} \]
+<p>Perché proprio \(a \cdot c\)? Se la scomposizione è \((mx + n)(px + q)\), il prodotto dà</p>
+\[ mp\,x^2 + (mq + np)x + nq \]
+<p>I due pezzi del termine centrale sono \(mq\) e \(np\). Il loro prodotto è \(mq \cdot np = mp \cdot nq\), cioè \(a \cdot c\).</p>
+<p>Se \(a\), \(b\), \(c\) sono interi e i due numeri interi non esistono, il trinomio non si scompone con coefficienti razionali. Qui lo usiamo senza dimostrarlo: il motivo è nel Capitolo 6, insieme a un criterio che non richiede tentativi.</p>
+
+<h3><span class="n">6.6</span>Cercare le radici</h3>
+<p>Per il teorema di Ruffini ogni radice dà un fattore. Ma provare tutti i numeri è impossibile. Per fortuna i candidati sono pochi.</p>
+<p>Prendiamo \(P(x) = x^3 - 4x^2 + x + 6\) e supponiamo che \(r\) sia una radice intera. Allora \(r^3 - 4r^2 + r + 6 = 0\), cioè</p>
+\[ r \cdot (r^2 - 4r + 1) = -6 \]
+<p>La parentesi è un intero, quindi \(r\) è un divisore di 6. Il ragionamento vale ogni volta che i coefficienti sono interi:</p>
+<div class="rule-box">
+  <p class="tag">Radici intere</p>
+  <p>Se i coefficienti sono interi, ogni radice intera divide il termine noto.</p>
+</div>
+<p>I candidati sono \(\pm 1, \pm 2, \pm 3, \pm 6\). \(P(1) = 4\), no. \(P(-1) = -1 - 4 - 1 + 6 = 0\), sì. Si divide per \(x + 1\) con Ruffini e si ottiene \(x^2 - 5x + 6\). Quindi</p>
+\[ \begin{aligned} P(x) &= (x + 1)(x^2 - 5x + 6) \\ &= (x + 1)(x - 2)(x - 3) \end{aligned} \]
+<p>Se il termine noto è zero, prima si raccoglie \(x\).</p>
+<p><strong>Radici frazionarie.</strong> Se il coefficiente direttivo non è 1 può esserci una radice \(\frac{m}{n}\), ridotta ai minimi termini. In quel caso \(m\) divide il termine noto e \(n\) divide il coefficiente direttivo. Per il grado 3 il motivo è questo. Sostituendo in \(c_3x^3 + c_2x^2 + c_1x + c_0\) e moltiplicando per \(n^3\):</p>
+\[ c_3m^3 + c_2m^2n + c_1mn^2 + c_0n^3 = 0 \]
+<p>I primi tre termini contengono \(m\), quindi \(m\) divide anche \(c_0n^3\). Ma \(m\) e \(n\) non hanno fattori primi in comune, quindi \(m\) divide \(c_0\). Allo stesso modo gli ultimi tre termini contengono \(n\), e \(n\) divide \(c_3\).</p>
+<p>Per \(2x^3 + x^2 + x - 1\) i candidati sono \(\pm 1\) e \(\pm\frac{1}{2}\). Funziona \(\frac{1}{2}\): \(\frac{1}{4} + \frac{1}{4} + \frac{1}{2} - 1 = 0\). Con Ruffini il quoziente è \(2x^2 + 2x + 2\), e il 2 si può spostare sull'altro fattore:</p>
+\[ \begin{aligned} & \left(x - \tfrac{1}{2}\right)(2x^2 + 2x + 2) \\ &= (2x - 1)(x^2 + x + 1) \end{aligned} \]
+
+<h3><span class="n">6.7</span>Due mosse che allargano i metodi</h3>
+<p><strong>Dare un nome a un pezzo.</strong> \(x^4 - 5x^2 + 4\) contiene solo \(x^2\) e il suo quadrato. Con \(t = x^2\) diventa \(t^2 - 5t + 4 = (t - 1)(t - 4)\). Tornando a \(x\):</p>
+\[ \begin{aligned} & (x^2 - 1)(x^2 - 4) \\ &= (x + 1)(x - 1)(x + 2)(x - 2) \end{aligned} \]
+<p><strong>Aggiungere e togliere.</strong> \(x^4 + x^2 + 1\) sarebbe il quadrato di \(x^2 + 1\) se al centro ci fosse \(2x^2\). Aggiungiamo un \(x^2\) e togliamolo:</p>
+\[ \begin{aligned} x^4 + x^2 + 1 &= (x^4 + 2x^2 + 1) - x^2 \\ &= (x^2 + 1)^2 - x^2 \\ &= (x^2 + 1 + x)(x^2 + 1 - x) \end{aligned} \]
+<p>È la stessa idea del completamento del quadrato: si aggiunge il pezzo che manca e si tiene il conto.</p>
+
+<h3><span class="n">6.8</span>In che ordine provare, e quando fermarsi</h3>
+<ol>
+  <li><strong>Raccoglimento totale</strong>, sempre per primo.</li>
+  <li><strong>Contare i termini.</strong> Due: differenza di quadrati, cubi. Tre: quadrato, somma e prodotto. Quattro: raccoglimento parziale, cubo.</li>
+  <li><strong>Radici intere o frazionarie</strong>, poi Ruffini.</li>
+  <li><strong>Riguardare ogni fattore.</strong> \(x^4 - 16 = (x^2 + 4)(x^2 - 4)\) non è finito: \(x^2 - 4\) si scompone ancora.</li>
+</ol>
+<p>Un polinomio che non si può scomporre in fattori di grado minore si dice <strong>irriducibile</strong>. È l'analogo di un numero primo. Come si sa di essere arrivati?</p>
+<ul>
+  <li><strong>Grado 1:</strong> sempre irriducibile. I gradi dei fattori si sommano, e 1 non è somma di due gradi positivi.</li>
+  <li><strong>Grado 2:</strong> l'unica scomposizione possibile è in due fattori di grado 1, e un fattore di grado 1 ha sempre una radice. Quindi senza radici non si scompone.</li>
+</ul>
+<p>\(x^2 + 9\) vale sempre almeno 9: non ha radici, quindi è irriducibile tra i reali. La somma di due quadrati non è \((x + 3)^2\) e non ha una formula. Anche \(x^2 + x + 1\) è irriducibile, e lo mostra il completamento del quadrato:</p>
+\[ x^2 + x + 1 = \left(x + \frac{1}{2}\right)^2 + \frac{3}{4} \]
+<p>È sempre almeno \(\frac{3}{4}\).</p>
+<p>Attenzione al grado 4: \(x^4 + x^2 + 1\) non ha radici, eppure si scompone in due fattori di grado 2. Il criterio delle radici vale per i gradi 2 e 3. Nel grado 3 uno dei fattori ha per forza grado 1.</p>
+<div class="note">
+  <p class="tag">Che cosa resta in sospeso</p>
+  <p>«Irriducibile» dipende dai numeri ammessi. \(x^2 - 2\) non si scompone con coefficienti razionali, ma con i reali diventa \((x + \sqrt{2})(x - \sqrt{2})\): se ne parla nel Capitolo 5. Con i numeri complessi si scompone anche \(x^2 + 1\).</p>
+  <p>Useremo anche il fatto che la scomposizione in irriducibili è unica, a parte l'ordine e i fattori numerici, come per i numeri interi. La dimostrazione è nel modulo Algebra 1 della Parte III.</p>
+</div>
+
+<h3><span class="n">6.9</span>MCD e mcm di polinomi</h3>
+<p>Dopo aver scomposto si procede come con i numeri. I fattori irriducibili fanno da numeri primi.</p>
+\[ \begin{aligned} x^2 - 4 &= (x + 2)(x - 2) \\ x^2 + 4x + 4 &= (x + 2)^2 \end{aligned} \]
+<p>Il MCD è \(x + 2\), il mcm è \((x + 2)^2(x - 2)\). Conviene lasciarli scomposti. Saranno il denominatore comune del Capitolo 3.</p>
+<p>Se scomporre è difficile, funziona anche l'algoritmo di Euclide (Capitolo 0, paragrafo 1.12): il motivo è identico, con la divisione tra polinomi al posto di quella tra interi.</p>
+</section>
+
+<section id="errori">
+<h2><span class="n">7</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Elevare al quadrato pezzo per pezzo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\((x + 3)^2 = x^2 + 9\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\((x + 3)^2 = x^2 + 6x + 9\)</p>
+    <p class="why">Come accorgersene: con \(x = 1\) il primo membro è 16, il secondo 10. Nel quadrato mancano i due rettangoli.</p>
+  </div>
+  <div class="err">
+    <h3>Unire monomi non simili</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(2x + 3x^2 = 5x^3\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(3x^2 + 2x\) è già il risultato.</p>
+    <p class="why">Come accorgersene: con \(x = 2\) si ha \(4 + 12 = 16\), mentre \(5 \cdot 8 = 40\).</p>
+  </div>
+  <div class="err">
+    <h3>Cambiare solo il primo segno</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(5x - (x^2 - 3x) = 5x - x^2 - 3x\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(5x - (x^2 - 3x) = 5x - x^2 + 3x\)</p>
+    <p class="why">Come accorgersene: i termini nella parentesi sono due, e i segni cambiati devono essere due.</p>
+  </div>
+  <div class="err">
+    <h3>Sostituire un negativo senza parentesi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Per \(x = -3\): \(x^2 - x = -9 - 3 = -12\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\((-3)^2 - (-3) = 9 + 3 = 12\)</p>
+    <p class="why">Come accorgersene: un quadrato non può dare un numero negativo.</p>
+  </div>
+  <div class="err">
+    <h3>Perdere l'1 nel raccoglimento</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(5x^2 + 5x + 5 = 5(x^2 + x)\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(5x^2 + 5x + 5 = 5(x^2 + x + 1)\)</p>
+    <p class="why">Come accorgersene: tre termini fuori, tre termini dentro. Oppure si rifà il prodotto.</p>
+  </div>
+  <div class="err">
+    <h3>Fermarsi a una somma</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x^2 - 5x + 6 = x(x - 5) + 6\), quindi è scomposto.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x^2 - 5x + 6 = (x - 2)(x - 3)\)</p>
+    <p class="why">Come accorgersene: l'ultima operazione deve essere una moltiplicazione. Nel primo caso è una somma, e da lì non si leggono le radici.</p>
+  </div>
+  <div class="err">
+    <h3>Sbagliare il segno o dimenticare lo zero in Ruffini</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Per \((x^3 - 7x + 6) : (x + 3)\) si usano \(1, -7, 6\) e il numero \(3\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Si usano \(1, 0, -7, 6\) e il numero \(-3\), perché \(x + 3 = x - (-3)\).</p>
+    <p class="why">Come accorgersene: l'ultimo numero deve essere \(P(-3)\), cioè \(-27 + 21 + 6 = 0\). E un polinomio di grado 3 ha 4 coefficienti.</p>
+  </div>
+  <div class="err">
+    <h3>Semplificare un addendo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{x^2 + 6x}{x^2} = 6x\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{x^2 + 6x}{x^2} =\) \(\dfrac{x(x + 6)}{x \cdot x} =\) \(\dfrac{x + 6}{x}\), con \(x \neq 0\)</p>
+    <p class="why">Si cancellano solo fattori. Per questo prima si scompone: è l'argomento del Capitolo 3.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Un buon controllo, quasi sempre: sostituire \(x = 2\) all'inizio e alla fine.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Calcola \(-x^2 + 3x - y\) per \(x = -2\) e \(y = -5\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(-(-2)^2 + 3 \cdot (-2) - (-5) =\) \(-4 - 6 + 5 =\) \(-5\).</p>
+    <p>La potenza viene prima del meno: \(-(-2)^2 = -4\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Scrivi in formula:<br>a) la somma dei quadrati di due numeri<br>b) il quadrato della loro somma<br>c) tre numeri dispari consecutivi<br>d) il numero che si ottiene scambiando le cifre di \(10d + u\)<br>e) il prezzo \(p\) scontato del 15%, più 5 € di spedizione</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(a^2 + b^2\)</p>
+    <p>b) \((a + b)^2\)</p>
+    <p>c) \(2k + 1,\ 2k + 3,\ 2k + 5\)</p>
+    <p>d) \(10u + d\)</p>
+    <p>e) \(0{,}85p + 5\). Lo sconto riguarda solo \(p\): \(0{,}85(p + 5)\) sarebbe un'altra cosa.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Calcola:<br>a) \(3x^2y - 5x^2y + x^2y\)<br>b) \((-2xy^3)^3\)<br>c) \((12x^4y^3) : (-4x^2y^3)\)<br>d) il MCD e il mcm di \(8a^3b\) e \(12a^2c\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \((3 - 5 + 1)x^2y = -x^2y\)</p>
+    <p>b) \(-8x^3y^9\)</p>
+    <p>c) \(-3x^2\): i fattori \(y\) si cancellano tutti.</p>
+    <p>d) MCD \(4a^2\), mcm \(24a^3bc\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Riduci \((x^2 - 3x + 2) - (2x^2 - x - 5) + x(x + 2)\). Che grado ha il risultato?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(x^2 - 3x + 2 - 2x^2 + x + 5 + x^2 + 2x\).</p>
+    <p>I termini in \(x^2\) si annullano, e anche quelli in \(x\). Resta 7, che ha grado 0: l'espressione vale 7 per ogni \(x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Calcola con i prodotti notevoli:<br>a) \((5x - 3)^2\)<br>b) \((x^2 + 4)(x^2 - 4)\)<br>c) \((2x + 1)^3\)<br>d) \((x + y - 1)^2\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(25x^2 - 30x + 9\)</p>
+    <p>b) \(x^4 - 16\)</p>
+    <p>c) \(8x^3 + 12x^2 + 6x + 1\)</p>
+    <p>d) \(x^2 + y^2 + 1 + 2xy - 2x - 2y\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Dividi \(x^4 - 3x^2 + x + 5\) per \(x^2 + 2x - 1\). Attenzione al termine mancante.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si scrive \(x^4 + 0x^3 - 3x^2 + x + 5\).</p>
+    <p>Primo passo, \(x^2\): togliendo \(x^4 + 2x^3 - x^2\) resta \(-2x^3 - 2x^2 + x + 5\).</p>
+    <p>Secondo passo, \(-2x\): togliendo \(-2x^3 - 4x^2 + 2x\) resta \(2x^2 - x + 5\).</p>
+    <p>Terzo passo, \(2\): togliendo \(2x^2 + 4x - 2\) resta \(-5x + 7\).</p>
+    <p>Quoziente \(x^2 - 2x + 2\), resto \(-5x + 7\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Scomponi. Ogni punto richiede un metodo diverso.<br>a) \(10a^3b - 15a^2b^2\)<br>b) \(9x^2 - 49\)<br>c) \(x^2 - x - 12\)<br>d) \(x^3 + 5x^2 - 2x - 10\)<br>e) \(16x^2 - 24x + 9\)<br>f) \(27x^3 + 1\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(5a^2b(2a - 3b)\): raccoglimento totale.</p>
+    <p>b) \((3x + 7)(3x - 7)\): differenza di quadrati.</p>
+    <p>c) \((x - 4)(x + 3)\): somma \(-1\), prodotto \(-12\).</p>
+    <p>d) \(x^2(x + 5) - 2(x + 5) =\) \((x + 5)(x^2 - 2)\): raccoglimento parziale.</p>
+    <p>e) \((4x - 3)^2\): il doppio prodotto \(2 \cdot 4x \cdot 3 = 24x\) corrisponde.</p>
+    <p>f) \((3x + 1)(9x^2 - 3x + 1)\): somma di cubi.</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="8">Pensa un numero. Aggiungi 3 ed eleva al quadrato. Togli il quadrato del numero pensato. Togli 9. Dividi per il numero pensato. Che cosa si ottiene, e perché? C'è un numero con cui il trucco non funziona?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\((n + 3)^2 - n^2 - 9 =\) \(n^2 + 6n + 9 - n^2 - 9 =\) \(6n\). Dividendo per \(n\) si ottiene sempre 6.</p>
+    <p>Non funziona con 0, perché l'ultimo passo sarebbe una divisione per zero.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">\(x^3\) e \(3x^2 - 2x\) danno lo stesso risultato per \(x = 0\), per \(x = 1\) e per \(x = 2\). Sono uguali? Quanti valori sarebbero bastati per esserne certi?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>No. Con \(x = 3\) si ottengono 27 e 21.</p>
+    <p>La differenza è \(x^3 - 3x^2 + 2x = x(x - 1)(x - 2)\): si annulla proprio in 0, 1 e 2, e in nessun altro numero.</p>
+    <p>I due polinomi hanno grado al massimo 3. Per il principio di identità servono 4 valori.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Una piscina rettangolare è larga \(x\) metri e lunga \(x + 4\). Intorno c'è un bordo largo 2 metri. Trova l'area del bordo. È una figura di grado 2: come mai il risultato ha grado 1?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con il bordo le misure crescono di 2 per parte: \((x + 4)(x + 8) - x(x + 4)\).</p>
+    <p>Si raccoglie \((x + 4)\): \((x + 4)(x + 8 - x) =\) \(8(x + 4) =\) \(8x + 32\).</p>
+    <p>I due rettangoli hanno lo stesso termine \(x^2\), che si cancella. Il bordo è una striscia di larghezza fissa: la sua area cresce come una lunghezza.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Per quale valore di \(k\) il polinomio \(x^3 + kx^2 - 5x + 6\) è divisibile per \(x - 2\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Non serve dividere. Il resto è \(P(2) = 8 + 4k - 10 + 6 = 4 + 4k\).</p>
+    <p>È zero quando \(k = -1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Qual è il valore più piccolo che può assumere \(x^2 - 10x + 32\)? Per quale \(x\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(x^2 - 10x + 32 =\) \((x - 5)^2 - 25 + 32 =\) \((x - 5)^2 + 7\).</p>
+    <p>Il quadrato vale almeno zero, quindi il minimo è 7 e si ha per \(x = 5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Due numeri hanno somma 10 e prodotto 21. Quanto vale la somma dei loro quadrati? Trovala senza cercare i due numeri.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Da \((a + b)^2 = a^2 + 2ab + b^2\) si ricava \(a^2 + b^2 = (a + b)^2 - 2ab\).</p>
+    <p>\(100 - 42 = 58\).</p>
+    <p>Il metodo funziona anche quando i due numeri non sono interi e trovarli è scomodo.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Trova gli errori.<br>a) \(x^4 - 81 = (x^2 + 9)(x^2 - 9)\), e la scomposizione è finita.<br>b) \(x^2 + 25 = (x + 5)^2\)<br>c) \(x^2 + 3x = 10\), quindi \(x(x + 3) = 10\), quindi \(x = 10\) oppure \(x + 3 = 10\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Non è finita: \(x^2 - 9 = (x + 3)(x - 3)\). \(x^2 + 9\) invece non si scompone.</p>
+    <p>b) Manca il doppio prodotto: \((x + 5)^2 = x^2 + 10x + 25\). \(x^2 + 25\) è irriducibile.</p>
+    <p>c) L'annullamento del prodotto vale solo con zero. Si scrive \(x^2 + 3x - 10 = 0\), cioè \((x + 5)(x - 2) = 0\): le soluzioni sono \(-5\) e 2.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Scomponi \(6x^2 - x - 2\), e controlla.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Servono due numeri con somma \(-1\) e prodotto \(6 \cdot (-2) = -12\): sono \(-4\) e 3.</p>
+    <p>\(6x^2 - 4x + 3x - 2 =\) \(2x(3x - 2) + 1(3x - 2) =\) \((3x - 2)(2x + 1)\).</p>
+    <p>Controllo: \(6x^2 + 3x - 4x - 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Scomponi \(x^3 - 7x + 6\). Quali numeri ha senso provare?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I divisori di 6, positivi e negativi. \(P(1) = 1 - 7 + 6 = 0\).</p>
+    <p>Ruffini con 1 sui coefficienti \(1, 0, -7, 6\): si ottiene \(1, 1, -6\), resto 0.</p>
+    <p>\((x - 1)(x^2 + x - 6) =\) \((x - 1)(x + 3)(x - 2)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Dimostra che la differenza tra i quadrati di due dispari consecutivi è sempre multiplo di 8. Per esempio \(49 - 25 = 24\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Due dispari consecutivi sono \(2k + 1\) e \(2k + 3\).</p>
+    <p>Somma per differenza: \((2k + 3)^2 - (2k + 1)^2 =\) \((4k + 4) \cdot 2 =\) \(8(k + 1)\).</p>
+    <p>È 8 per un intero. Nota che qui serve una lettera sola, perché i due numeri sono legati.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="18">Un polinomio diviso per \(x - 1\) dà resto 3, diviso per \(x - 2\) dà resto 5. Che resto dà diviso per \((x - 1)(x - 2)\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il divisore ha grado 2, quindi il resto ha la forma \(mx + q\):</p>
+    \[ \begin{aligned} P(x) = {} & (x - 1)(x - 2)Q(x) \\ & + mx + q \end{aligned} \]
+    <p>Sostituendo 1 e 2 il primo pezzo sparisce. Per il teorema del resto \(P(1) = 3\) e \(P(2) = 5\), quindi \(m + q = 3\) e \(2m + q = 5\).</p>
+    <p>Dalla prima alla seconda si aggiunge \(m\) e si passa da 3 a 5: \(m = 2\), e \(q = 1\). Il resto è \(2x + 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Somma i numeri di una riga del triangolo di Tartaglia: 1, 2, 4, 8, 16… Poi sommali a segni alterni: \(1 - 3 + 3 - 1\), \(1 - 4 + 6 - 4 + 1\)… Spiega i due risultati.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I coefficienti di \((a + b)^n\) si sommano mettendo \(a = 1\) e \(b = 1\), perché le lettere diventano tutte 1. Il risultato è \((1 + 1)^n = 2^n\).</p>
+    <p>Con \(a = 1\) e \(b = -1\) i segni si alternano, e il risultato è \((1 - 1)^n = 0\), per \(n \geq 1\).</p>
+    <p>\(2^n\) è anche il numero di sottoinsiemi di un insieme di \(n\) elementi. Non è una coincidenza: il Capitolo 15 spiegherà il legame.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Mostra che \(7^n - 1\) è divisibile per 6 per ogni intero positivo \(n\). Poi trova un divisore di \(2^{15} - 1\) senza fare divisioni.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(7^n - 1^n\) contiene il fattore \(7 - 1 = 6\) (paragrafo 4.7), e l'altro fattore è un intero.</p>
+    <p>\(2^{15} = (2^3)^5 = 8^5\), quindi \(8^5 - 1\) è divisibile per \(8 - 1 = 7\). Allo stesso modo \(2^{15} = (2^5)^3 = 32^3\) dà il divisore 31.</p>
+    <p>Infatti \(2^{15} - 1 =\) \(32\,767 =\) \(7 \cdot 31 \cdot 151\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Scomponi \(x^4 + 4\). Poi spiega perché, per ogni intero \(n\) maggiore di 1, il numero \(n^4 + 4\) non è mai primo.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per avere il quadrato di \(x^2 + 2\) manca \(4x^2\). Si aggiunge e si toglie:</p>
+    \[ \begin{aligned} x^4 + 4 &= (x^2 + 2)^2 - (2x)^2 \\ &= (x^2 + 2x + 2)(x^2 - 2x + 2) \end{aligned} \]
+    <p>Con \(n\) intero i due fattori sono interi. Il più piccolo è \(n^2 - 2n + 2 = (n - 1)^2 + 1\), che per \(n > 1\) vale almeno 2. Nessuno dei due è 1, quindi il numero non è primo.</p>
+    <p>Con \(n = 1\) il fattore piccolo vale 1, e infatti \(1 + 4 = 5\) è primo.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(ma + na = (m + n)a\)</div>
+    <p class="from">Distributiva all'indietro: si sommano solo pezzi uguali. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((-2x^2y)^3 = -8x^6y^3\)</div>
+    <p class="from">L'esponente tocca ogni fattore. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(m \cdot n\) prodotti</div>
+    <p class="from">Ogni termine per ogni termine: un rettangolo tagliato nei due sensi. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">Grado del prodotto: somma dei gradi</div>
+    <p class="from">Il termine più alto nasce in un modo solo e non si cancella. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\((a \pm b)^2 = a^2 \pm 2ab + b^2\)</div>
+    <p class="from">Due quadrati e due rettangoli \(ab\). (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b)(a - b) = a^2 - b^2\)</div>
+    <p class="from">I prodotti misti si cancellano; una striscia si sposta. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b + c)^2\): quadrati e doppi prodotti</div>
+    <p class="from">Griglia 3 per 3. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b)^3 =\) \(a^3 + 3a^2b + 3ab^2 + b^3\)</div>
+    <p class="from">Tre lastre e tre bastoncini, uno per direzione. (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">Triangolo di Tartaglia</div>
+    <p class="from">Ogni numero è la somma dei due sopra. (4.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + bx =\) \(\left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2\)</div>
+    <p class="from">Il rettangolo diviso in due strisce, meno l'angolo che manca. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)\)</div>
+    <p class="from">Cancellazione a catena. (4.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = BQ + R\)</div>
+    <p class="from">\(R\) ha grado minore di \(B\). Si toglie ogni volta il termine più alto. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">Resto di \(P(x) : (x - a)\) uguale a \(P(a)\)</div>
+    <p class="from">Con \(x = a\) il quoziente sparisce. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(P(a) = 0 \Leftrightarrow (x - a)\) divide \(P(x)\)</div>
+    <p class="from">Radici e fattori sono la stessa informazione. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">Ruffini: scendi, moltiplica, somma</div>
+    <p class="from">Viene dal confronto dei coefficienti. (5.5)</p>
+  </div>
+  <div>
+    <div class="formula">Grado \(n\): al massimo \(n\) radici</div>
+    <p class="from">Ogni radice toglie un fattore. Bastano \(n + 1\) valori per un'identità. (5.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(ab = 0 \Leftrightarrow a = 0\) o \(b = 0\)</div>
+    <p class="from">È il motivo per cui si scompone. Vale solo con zero. (6.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + sx + p\): somma \(s\), prodotto \(p\)</div>
+    <p class="from">Con \(ax^2\) davanti il prodotto diventa \(ac\). (6.5)</p>
+  </div>
+  <div>
+    <div class="formula">Radici intere: divisori del termine noto</div>
+    <p class="from">\(r \cdot (\ldots) = -c_0\), con la parentesi intera. (6.6)</p>
+  </div>
+  <div>
+    <div class="formula">Ordine: raccogli, conta i termini, cerca radici, ricontrolla</div>
+    <p class="from">Grado 2 e 3: senza radici è irriducibile. (6.8)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 3 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Calcola \(2x^2 - x^3 - xy\) per \(x = -3\) e \(y = 2\).</p></li>
+  <li><p>Calcola \((-2a^2b)^3 : (4a^3b^2)\).</p></li>
+  <li><p>Semplifica \((x - 4)^2 - (x + 3)(x - 3)\).</p></li>
+  <li><p>Spiega con un disegno perché \((a + b)^2\) non è \(a^2 + b^2\). Per quali valori di \(a\) e \(b\) le due espressioni coincidono?</p></li>
+  <li><p>Sviluppa \((2x - 1)^3\).</p></li>
+  <li><p>Scrivi \(x^2 + 8x + 10\) come quadrato più o meno un numero. Qual è il suo valore minimo?</p></li>
+  <li><p>Trova quoziente e resto di \((x^3 - 2x^2 + 5) : (x + 1)\). Controlla il resto in un altro modo.</p></li>
+  <li><p>Per quale \(k\) il polinomio \(x^3 - kx + 2\) è divisibile per \(x + 2\)? Spiega quale risultato usi.</p></li>
+  <li><p>Scomponi:<br>a) \(12a^3b - 18a^2b^2\)<br>b) \(25x^2 - 16\)<br>c) \(x^2 + 3x - 18\)<br>d) \(x^3 + 3x^2 - 4x - 12\)</p></li>
+  <li><p>Scomponi \(x^3 - 7x - 6\) e scrivi le sue radici.</p></li>
+  <li><p>Dimostra che la somma dei quadrati di tre interi consecutivi, diminuita di 2, è sempre multiplo di 3.</p></li>
+  <li><p>Un amico ha controllato che \(x^3\) e \(x\) danno lo stesso valore per \(-1\), 0 e 1, e conclude che sono uguali. Che cosa non va? Quanti valori sarebbero stati sufficienti, e perché?</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="cap02-soluzioni-verifica.html">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 2. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
+
+</main>
+</body>
+</html>

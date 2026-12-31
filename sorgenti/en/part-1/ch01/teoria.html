@@ -1,0 +1,590 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 1</p>
+<h1>Sets and basic logic</h1>
+
+<p class="lead">At school, sets and logical connectives are usually presented as two lists of symbols. They are the same topic seen from two sides: “and” is an intersection, “or” is a union, “if… then” is one circle inside another.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>From the next chapter on, almost every sentence in the manual will have one of these forms: “if… then…”, “for every…”, “there exists…”. If you misread the form, the content cannot be saved.</p>
+<p>An example. When solving \(x^2 = 5x\) it is natural to divide both sides by \(x\) and conclude \(x = 5\). One solution has disappeared: \(x = 0\) works too. This is not a calculation mistake, it is a logic mistake: an “if” was taken for an “if and only if”. Part 3 explains the mechanism.</p>
+<p>Where it is used later: equivalences support all equations (Chapters 4, 6, 11, 12); sets of numbers give the solutions of inequalities; ordered pairs are the points of the coordinate plane (Chapter 8); counting comes back in probability (Chapter 15); “for every… there exists…” is the definition of limit (Chapter 16). Part II takes up logic again more formally, in order to prove things.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p><a href="{{CAP0}}">Chapter 0</a>: you need prime numbers, multiples and divisors, and the number line. Then five questions to see how much you need this chapter. What counts is the why.</p>
+<ol>
+  <li>Why is the empty set contained in every set?</li>
+  <li>Why does a set with 3 elements have exactly 8 subsets?</li>
+  <li>What is the opposite of “\(x\) is at least 2 and less than 5”?</li>
+  <li>Why, in mathematics, is “if 3 is a multiple of 4, then 3 is even” considered true?</li>
+  <li>What is the opposite of “all the students passed the exam”? It is not “nobody passed it”.</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 1.3, 1.4, 3.3, 3.4 and 4.3.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#insiemi">Sets</a></li>
+  <li><a href="#operazioni">Set operations</a></li>
+  <li><a href="#connettivi">Propositions and connectives</a></li>
+  <li><a href="#quantificatori">“For every” and “there exists”</a></li>
+  <li><a href="#dimostrare">First proofs</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="insiemi">
+<h2><span class="n">1</span>Sets</h2>
+
+<h3><span class="n">1.1</span>A set is determined only by its elements</h3>
+<p>A set is a collection of objects, called <strong>elements</strong>, for which it is always clear whether an object is in it or not. “The even numbers” is a set. “The large numbers” is not, until you say how large.</p>
+<p>We write \(3 \in A\) to say that 3 is an element of \(A\), and \(3 \notin A\) to say that it is not.</p>
+<p>A set can answer only one question: “is this element in there?”. It does not remember in what order the elements were listed, or how many times. This is why</p>
+\[ \{1, 2, 3\} = \{3, 1, 2, 2\} \]
+<p>The two expressions give the same answer for any object. When order matters we need another tool, the ordered pair (section 2.4).</p>
+<p>There are two ways to describe a set:</p>
+<ul>
+  <li><strong>by listing:</strong> \(\{-3, -2, -1, 0, 1, 2, 3\}\);</li>
+  <li><strong>by a property:</strong> \(\{x \in \mathbb{Z} \mid x^2 &lt; 10\}\), which reads “the integers \(x\) such that \(x^2\) is less than 10”.</li>
+</ul>
+<p>Here they are the same set: \(3^2 = 9\) is fine, \(4^2 = 16\) is not, and the negatives have the same squares. The second form contains a filter: take a starting set, \(\mathbb{Z}\), and keep the elements that pass the test. Almost all the sets in the manual will arise this way, with an equation or an inequality as the test.</p>
+
+<h3><span class="n">1.2</span>The sets of numbers</h3>
+<figure>
+<!--FIG:insiemi_numerici-->
+<figcaption>Each set contains the previous one and adds something: the integers add the negatives, the rationals add the fractions, the reals add the decimals that neither end nor repeat.</figcaption>
+</figure>
+<p>Each enlargement comes from an operation that could not always be done before. In \(\mathbb{N}\) you cannot calculate \(3 - 5\); in \(\mathbb{Z}\) you can. In \(\mathbb{Z}\) you cannot calculate \(1 \div 2\); in \(\mathbb{Q}\) you can. In \(\mathbb{Q}\) there is no number whose square is 2; in \(\mathbb{R}\) there is. Chapter 5 proves that there is none among the fractions.</p>
+<p>In this manual \(0 \in \mathbb{N}\). It is a convention: some texts start the natural numbers from 1.</p>
+
+<h3><span class="n">1.3</span>Subsets, and why the empty set is everywhere</h3>
+<p>\(A\) is a <strong>subset</strong> of \(B\), written \(A \subseteq B\), when every element of \(A\) is also an element of \(B\). In the figure, one region entirely inside the other: \(\mathbb{N} \subseteq \mathbb{Z}\).</p>
+<p>The symbols \(\in\) and \(\subseteq\) are not interchangeable. \(\in\) links an element to a set, \(\subseteq\) links two sets:</p>
+\[ 2 \in \{1, 2, 3\} \qquad\qquad \{2\} \subseteq \{1, 2, 3\} \]
+<p>A set is like a box: 2 is an object in the box, \(\{2\}\) is a smaller box with part of the contents.</p>
+<p>The <strong>empty set</strong> \(\varnothing\) has no elements. It is a subset of any set \(B\). To see it, ask what it would take to say the opposite: an element of \(\varnothing\) that is not in \(B\). But there is no element in \(\varnothing\), so nobody can play the culprit. The statement \(\varnothing \subseteq B\) cannot be refuted, and in mathematics a statement is either false or true.</p>
+<p>The same argument will come back twice: with implications (3.4) and with “for every” (4.4).</p>
+
+<h3><span class="n">1.4</span>How many subsets there are</h3>
+<p>To build a subset of \(\{a, b, c\}\), go through the elements and for each one decide: in or out. That makes three decisions with two outcomes.</p>
+<figure>
+<!--FIG:albero-->
+<figcaption>Each decision doubles the branches: 2, then 4, then 8. The first subset is the whole set (always yes), the last is the empty one (always no).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>A set with \(n\) elements has \(2^n\) subsets, counting the empty set and the set itself.</p>
+</div>
+<p>Check on the extreme case: with \(n = 0\) the rule gives \(2^0 = 1\). Indeed \(\varnothing\) has only one subset, itself. This is one more confirmation that the choice \(2^0 = 1\) made in Chapter 0 is the right one.</p>
+
+<h3><span class="n">1.5</span>Intervals</h3>
+<p>The subsets of \(\mathbb{R}\) you meet most often are stretches of the line, and they have a notation of their own. A square bracket says that the endpoint is included, a round one that it is excluded.</p>
+<div class="scroll">
+<table>
+  <tr><th>Notation</th><th>Meaning</th></tr>
+  <tr><td>\([2, 5]\)</td><td>\(2 \leq x \leq 5\)</td></tr>
+  <tr><td>\([2, 5)\)</td><td>\(2 \leq x &lt; 5\)</td></tr>
+  <tr><td>\((2, 5)\)</td><td>\(2 &lt; x &lt; 5\)</td></tr>
+  <tr><td>\([2, +\infty)\)</td><td>\(x \geq 2\)</td></tr>
+  <tr><td>\((-\infty, 5)\)</td><td>\(x &lt; 5\)</td></tr>
+</table>
+</div>
+<p>The symbol \(\infty\) is not a number: it only says that on that side the stretch does not end. This is why it always has a round bracket. In many European books, including Italian ones, the excluded endpoint is written with the square bracket turned around: \([2, 5[\). It is the same set.</p>
+<p>\((2, 5)\) can mean an interval or, later on, a pair of numbers. The context decides.</p>
+<p>Be careful not to think of integers: \((2, 5)\) contains 3 and 4, but also \(2.001\) and \(\pi\). The interval has no first element, because between 2 and any larger number there is always another one.</p>
+
+<h3><span class="n">1.6</span>Sets that contain sets</h3>
+<p>The elements of a set can themselves be sets. The most used example is the <strong>power set</strong> \(\mathcal{P}(A)\), whose elements are all the subsets of \(A\):</p>
+\[ \mathcal{P}(\{1, 2\}) = \big\{ \varnothing,\ \{1\},\ \{2\},\ \{1, 2\} \big\} \]
+<p>By section 1.4, if \(A\) has \(n\) elements, \(\mathcal{P}(A)\) has \(2^n\).</p>
+<p>Here the distinction between \(\in\) and \(\subseteq\) really matters: \(\{1\} \subseteq \{1, 2\}\) and \(\{1\} \in \mathcal{P}(\{1, 2\})\) say the same thing in two ways. And \(\{\varnothing\}\) is not empty: it is a box containing an empty box, so it has one element.</p>
+<p>When \(A \subseteq B\) but \(A \neq B\) we say that \(A\) is a <strong>proper</strong> subset, and write \(A \subset B\). Not all books make this distinction: some use \(\subset\) even when the two sets may coincide.</p>
+</section>
+
+<section id="operazioni">
+<h2><span class="n">2</span>Set operations</h2>
+
+<h3><span class="n">2.1</span>Four ways of combining two sets</h3>
+<p>Fix a “universe” set \(U\) that contains everything we are talking about: the rectangle in the figures.</p>
+<figure>
+<!--FIG:operazioni-->
+<figcaption>In green, the result of each operation. \(A\) is the blue circle, \(B\) the yellow one.</figcaption>
+</figure>
+<ul>
+  <li><strong>Union</strong> \(A \cup B\): the elements that are in \(A\) <em>or</em> in \(B\), including those that are in both.</li>
+  <li><strong>Intersection</strong> \(A \cap B\): the elements that are in \(A\) <em>and</em> in \(B\).</li>
+  <li><strong>Difference</strong> \(A \setminus B\): the elements of \(A\) that are <em>not</em> in \(B\).</li>
+  <li><strong>Complement</strong> \(\overline{A}\): the elements of \(U\) that are <em>not</em> in \(A\). It depends on \(U\): the complement of the even numbers consists of the odd ones if \(U = \mathbb{Z}\), but it also contains \(\frac{1}{2}\) if \(U = \mathbb{Q}\).</li>
+</ul>
+<p>The bar is the same one used for repeating decimals, but the meaning is unrelated: here it sits over a set, there over digits.</p>
+
+<h3><span class="n">2.2</span>Counting a union</h3>
+<p>In a group of 30 people, 18 drink coffee, 14 drink tea, 6 drink both. How many drink at least one of the two?</p>
+<p>\(18 + 14 = 32\) is more than the total: someone has been counted twice. They are the 6 people who are in both groups.</p>
+<figure>
+<!--FIG:conteggio-->
+<figcaption>Start from the center: 6 in common. Then \(18 - 6 = 12\) coffee only and \(14 - 6 = 8\) tea only. That leaves 4 people outside.</figcaption>
+</figure>
+\[ 18 + 14 - 6 = 26 \]
+<p><strong>Check:</strong> \(12 + 6 + 8 = 26\), and \(26 + 4 = 30\).</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  \[ |A \cup B| = |A| + |B| - |A \cap B| \]
+  <p>The vertical bars indicate the number of elements. The intersection is subtracted because adding \(|A|\) and \(|B|\) counts it twice.</p>
+</div>
+
+<h3><span class="n">2.3</span>How to prove that two sets are equal</h3>
+<p>Are the numbers that are multiples of both 2 and 3 exactly the multiples of 6? A drawing is not enough: the sets are infinite. We need a method.</p>
+<p>Two sets are equal when they have the same elements, that is, when each is contained in the other. So there are two things to show.</p>
+<ul>
+  <li><strong>Every multiple of 6 is a multiple of 2 and of 3.</strong> A multiple of 6 is \(6k\), with \(k\) an integer. And \(6k = 2 \cdot (3k) = 3 \cdot (2k)\).</li>
+  <li><strong>Every multiple of 2 and of 3 is a multiple of 6.</strong> Let \(n = 3m\), with \(n\) even. If \(m\) were odd, \(3m\) would be a product of two odd numbers, hence odd. So \(m\) is even: \(m = 2k\), and \(n = 3 \cdot 2k = 6k\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Double inclusion</p>
+  <p>\(A = B\) means \(A \subseteq B\) and \(B \subseteq A\). To prove the equality, prove the two inclusions, one at a time.</p>
+</div>
+<p>The second half is not a formality. The multiples of both 4 and 6 are <em>not</em> the multiples of 24: 12 is a multiple of both, but not of 24. They are the multiples of 12, that is, of the least common multiple.</p>
+
+<h3><span class="n">2.4</span>Ordered pairs and the Cartesian product</h3>
+<p>\(\{1, 3\}\) and \(\{3, 1\}\) are the same set. But “row 1, seat 3” and “row 3, seat 1” are two different seats. When order matters we use an <strong>ordered pair</strong>, with round brackets: \((1, 3) \neq (3, 1)\).</p>
+<p>The <strong>Cartesian product</strong> \(A \times B\) is the set of all pairs with the first element taken from \(A\) and the second from \(B\).</p>
+<figure>
+<!--FIG:cartesiano-->
+<figcaption>\(A = \{1, 2, 3, 4\}\) and \(B = \{1, 2, 3\}\). The pairs form a grid of \(4 \cdot 3 = 12\) points.</figcaption>
+</figure>
+<p>It is called a “product” because its elements are counted like the cells of a rectangle: \(|A \times B| = |A| \cdot |B|\). If you put the whole number line in place of \(A\) and \(B\), the grid fills up and becomes the coordinate plane: \(\mathbb{R} \times \mathbb{R}\), in Chapter 8.</p>
+
+<h3><span class="n">2.5</span>The rules of calculation</h3>
+<p>Union and intersection behave partly like sum and product. The commutative and associative properties hold for both. The distributive one holds <em>in both directions</em>, while with numbers it holds in only one:</p>
+\[ \begin{aligned} A \cap (B \cup C) &= (A \cap B) \cup (A \cap C) \\ A \cup (B \cap C) &= (A \cup B) \cap (A \cup C) \end{aligned} \]
+<p>Let us prove the first, by double inclusion.</p>
+<ul>
+  <li>If \(x\) is on the left, it is in \(A\) and in at least one of \(B\) and \(C\). If it is in \(B\), it is in \(A \cap B\); if it is in \(C\), it is in \(A \cap C\). Either way it is on the right.</li>
+  <li>If \(x\) is on the right, it is in \(A \cap B\) or in \(A \cap C\). In both cases it is in \(A\), and it is in \(B\) or in \(C\). So it is on the left.</li>
+</ul>
+<p>Other differences from numbers:</p>
+<ul>
+  <li>\(A \cup A = A\) and \(A \cap A = A\): repeating adds nothing.</li>
+  <li>\(A \cup (A \cap B) = A\): you are adding to \(A\) a part it already had.</li>
+  <li>\(A \setminus B\) and \(B \setminus A\) are generally different; in fact they never have elements in common. The difference can be rewritten with the other operations: \(A \setminus B = A \cap \overline{B}\).</li>
+</ul>
+<p>Joining the two differences gives the <strong>symmetric difference</strong> \(A \mathbin{\triangle} B\): the elements that are in exactly one of the two sets.</p>
+<figure class="narrow">
+<!--FIG:simmetrica-->
+<figcaption>\(A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)\). It is the union without the common part.</figcaption>
+</figure>
+
+<h3><span class="n">2.6</span>Counting with three sets</h3>
+<p>A language school has 60 people. 30 study English, 25 French, 20 German. English and French 10, English and German 8, French and German 7. All three languages 3. How many study none of them?</p>
+<p>Three circles divide the plane into 8 zones, as many as the combinations of three yes-or-no answers. Fill them in <strong>starting from the center</strong>, because the figure “English and French: 10” also includes those who study German as well.</p>
+<figure>
+<!--FIG:tre_insiemi-->
+<figcaption>Center: 3. English and French only: \(10 - 3 = 7\). English only: \(30 - 7 - 5 - 3 = 15\). The other zones in the same way.</figcaption>
+</figure>
+<p>Inside the circles there are \(15 + 11 + 8 + 7 + 5 + 4 + 3 = 53\) people. That leaves 7 outside.</p>
+<p>The formula follows the same reasoning as before. When you add the three groups, those who study two languages are counted twice: subtract the three pairwise intersections. But those who study all three were counted 3 times and then removed 3 times: they have to be put back.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  \[ \begin{aligned} |A \cup B \cup C| = {} & |A| + |B| + |C| \\ & - |A \cap B| - |A \cap C| \\ & - |B \cap C| + |A \cap B \cap C| \end{aligned} \]
+</div>
+<p><strong>Check:</strong> \(75 - 25 + 3 = 53\).</p>
+
+<h3><span class="n">2.7</span>Partitions</h3>
+<p>Dividing a set “by type” is an operation that comes back everywhere. Dividing the integers by their remainder on division by 3 gives three sets.</p>
+<figure>
+<!--FIG:partizione-->
+<figcaption>Every integer is in one column, and only one. Going down one row adds 3, and the remainder does not change.</figcaption>
+</figure>
+<p>A <strong>partition</strong> of a set is a division into subsets, none of them empty, made so that:</p>
+<ul>
+  <li>together they cover everything: every element is in at least one;</li>
+  <li>any two of them are <strong>disjoint</strong>, that is, have empty intersection: every element is in at most one.</li>
+</ul>
+<p>On a partition you can count by adding, without subtracting anything. And you can reason by cases, knowing that you have not forgotten any: this is what we will do in part 5.</p>
+</section>
+
+<section id="connettivi">
+<h2><span class="n">3</span>Propositions and connectives</h2>
+
+<h3><span class="n">3.1</span>What can be true or false</h3>
+<p>A <strong>proposition</strong> is a sentence that is either true or false: “7 is prime”, “\(2 + 2 = 5\)”. Questions and commands are not propositions.</p>
+<p>“\(x > 3\)” is a case apart: until you know what \(x\) is, it is neither true nor false. It is called a <strong>predicate</strong>, and it is a test to apply to one number at a time. Every predicate cuts out a set, that of the numbers that pass the test: it is the filter of section 1.1.</p>
+<p class="idea">Predicates and sets are two ways of saying the same thing. This is why every operation between sentences has a twin among sets.</p>
+
+<h3><span class="n">3.2</span>“Not”, “and”, “or”</h3>
+<p>The three basic connectives are defined by saying when the result is true. T stands for true, F for false.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>not \(P\)</th><th>\(P\) and \(Q\)</th><th>\(P\) or \(Q\)</th></tr>
+  <tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+  <tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+  <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td></tr>
+  <tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+</table>
+</div>
+<p>The symbols are \(\neg P\) for “not”, \(P \land Q\) for “and”, \(P \lor Q\) for “or”. They look like the ones for sets, and the resemblance helps: \(\land\) goes with \(\cap\), \(\lor\) goes with \(\cup\), \(\neg\) goes with the complement.</p>
+<p><strong>The “or” of mathematics includes the case “both”.</strong> In everyday language “coffee or tea?” usually asks you to choose. In mathematics “\(x \cdot y = 0\) when \(x = 0\) or \(y = 0\)” includes the case where both are zero. It is a convention, chosen because it matches the union.</p>
+
+<h3><span class="n">3.3</span>Negating an “and”, negating an “or”</h3>
+<p>What is the opposite of “\(2 \leq x &lt; 5\)”? The notation hides an “and”: \(x \geq 2\) <em>and</em> \(x &lt; 5\). For it to be false, it is enough that one of the two conditions fails.</p>
+<figure>
+<!--FIG:negazione-->
+<figcaption>The opposite of “is in the stretch” is “is outside”: on the left <em>or</em> on the right. A filled dot marks an included endpoint, an empty one an excluded endpoint; in the negation they swap.</figcaption>
+</figure>
+<p>The “and” has become an “or”, and each of the two conditions has been negated. With “or” the reverse happens: the opposite of “it is raining or it is cold” is “it is not raining <em>and</em> it is not cold”. These are <strong>De Morgan’s laws</strong>, and the circles show them too.</p>
+<figure>
+<!--FIG:de_morgan-->
+<figcaption>On the left: to be outside the union you must be outside both circles. On the right: to be outside the intersection it is enough to be outside one.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">De Morgan’s laws</p>
+  \[ \begin{aligned} \neg(P \land Q) &= \neg P \lor \neg Q \\ \neg(P \lor Q) &= \neg P \land \neg Q \end{aligned} \]
+  \[ \begin{aligned} \overline{A \cap B} &= \overline{A} \cup \overline{B} \\ \overline{A \cup B} &= \overline{A} \cap \overline{B} \end{aligned} \]
+  <p>Negating swaps “and” and “or”, and negates each piece. Between propositions, the equals sign here means “true in the same cases”.</p>
+</div>
+<p>Watch the order symbols: the opposite of \(x &lt; 5\) is \(x \geq 5\), not \(x > 5\). The case \(x = 5\) has to end up somewhere.</p>
+
+<p>With intervals: the complement of \([2, 5)\) is \((-\infty, 2) \cup [5, +\infty)\). The union is the “or”. The intersection is the “and”, and on the line it is the stretch covered by both: \([1, 6) \cap (3, 8] = (3, 6)\). The 3 is left out because it is missing from the second, the 6 because it is missing from the first.</p>
+
+<h3><span class="n">3.4</span>“If… then…”</h3>
+<p>The <strong>implication</strong> \(P \Rightarrow Q\) reads “if \(P\), then \(Q\)”. \(P\) is the hypothesis, \(Q\) the conclusion. Its table is the one that puzzles people most at school:</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>\(P \Rightarrow Q\)</th><th>Example: \(P\) “\(n\) is a multiple of 4”, \(Q\) “\(n\) is even”</th></tr>
+  <tr><td>T</td><td>T</td><td>T</td><td class="l">\(n = 8\)</td></tr>
+  <tr><td>T</td><td>F</td><td class="no">F</td><td class="l">no number: it would be the refutation</td></tr>
+  <tr><td>F</td><td>T</td><td>T</td><td class="l">\(n = 6\)</td></tr>
+  <tr><td>F</td><td>F</td><td>T</td><td class="l">\(n = 3\)</td></tr>
+</table>
+</div>
+<p>Why do the last two rows say T? Why should we be able to deduce anything at all from a false hypothesis?</p>
+<p>The answer lies in the sentence we want to be able to say: “<strong>for every</strong> integer \(n\), if \(n\) is a multiple of 4 then \(n\) is even”. This sentence is true, we all agree on that. But “for every” also includes \(n = 3\) and \(n = 6\). If the implication were false for \(n = 3\), the general sentence would have an exception and would be false too. So the rows F-T and F-F <em>must</em> say T.</p>
+<figure>
+<!--FIG:implicazione-->
+<figcaption>“If it is a multiple of 4 then it is even” says that the blue circle is inside the yellow one. The numbers 6 and 3 are outside the blue circle and cause no trouble at all. The only refutation would be a blue number outside the yellow.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Implication</p>
+  <p>\(P \Rightarrow Q\) is false in only one case: \(P\) true and \(Q\) false. Among sets, it is inclusion: what satisfies \(P\) is contained in what satisfies \(Q\).</p>
+</div>
+<p>It is like a promise: “if it rains, I will come and pick you up”. I have broken it only if it rains and I do not come. If it does not rain I have broken nothing, whatever I do. Hence the negation:</p>
+\[ \neg(P \Rightarrow Q) = P \land \neg Q \]
+<p>The opposite of “if it rains, I come” is not “if it rains, I do not come”. It is “it rains and I do not come”.</p>
+<p>Mathematical implication does not speak of causes. “If \(n\) is a multiple of 4 then it is even” does not say that one thing produces the other, only that the combination “first true, second false” never happens.</p>
+
+<h3><span class="n">3.5</span>Converse and contrapositive</h3>
+<p>From \(P \Rightarrow Q\) we can build two other sentences. One says the same thing, the other does not.</p>
+<ul>
+  <li><strong>The converse</strong>, \(Q \Rightarrow P\): “if \(n\) is even then it is a multiple of 4”. False: 6 is even and is not a multiple of 4. In the figure, being in the large circle does not oblige you to be in the small one.</li>
+  <li><strong>The contrapositive</strong>, \(\neg Q \Rightarrow \neg P\): “if \(n\) is not even then it is not a multiple of 4”. True: whoever is outside the large circle is necessarily outside the small one too.</li>
+</ul>
+<p>The contrapositive is <em>always</em> equivalent to the original implication. It is false when \(\neg Q\) is true and \(\neg P\) is false, that is, when \(Q\) is false and \(P\) is true: exactly the same case.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>\(P \Rightarrow Q\) is equivalent to \(\neg Q \Rightarrow \neg P\). It says nothing about \(Q \Rightarrow P\), which has to be checked separately.</p>
+</div>
+<p>The same relation is expressed with two words that are best translated into circles:</p>
+<ul>
+  <li>\(P\) is <strong>sufficient</strong> for \(Q\): being in the small circle is enough to be in the large one.</li>
+  <li>\(Q\) is <strong>necessary</strong> for \(P\): without being in the large circle you cannot be in the small one.</li>
+</ul>
+<p>Being a multiple of 4 is sufficient for being even, but not necessary. Being even is necessary for being a multiple of 4, but not sufficient.</p>
+
+<h3><span class="n">3.6</span>“If and only if”, and how solutions get lost</h3>
+<p>When both \(P \Rightarrow Q\) and \(Q \Rightarrow P\) hold, we write \(P \Leftrightarrow Q\), “\(P\) if and only if \(Q\)”. The two circles coincide: \(P\) and \(Q\) are true in the same cases.</p>
+<p>Solving an equation is writing a chain of sentences about \(x\). If every step is a \(\Leftrightarrow\), the last line has the same solutions as the first. If a step goes in one direction only, something changes.</p>
+<p><strong>A step that adds solutions.</strong> Squaring:</p>
+\[ x = 3 \;\Rightarrow\; x^2 = 9 \]
+<p>The way back does not hold: \(x^2 = 9\) is also true for \(x = -3\). The circle has grown, and a number has come in that was not there before. After a step like this you must check the solutions in the original equation.</p>
+<p><strong>A step that loses solutions.</strong> Dividing by \(x\):</p>
+\[ x^2 = 5x \;\Leftarrow\; x = 5 \]
+<p>This time only the way back holds: \(x = 5\) solves the equation, but a number that solves the equation is not necessarily 5. The circle has shrunk and \(x = 0\) was left out, because you cannot divide by 0. Here the final check does not help: you cannot check a solution you have not found.</p>
+<p class="idea">Added solutions can be fixed with a check. Lost ones cannot. This is why you never divide by an expression that may be zero without treating that case separately.</p>
+
+<h3><span class="n">3.7</span>Compound sentences and truth tables</h3>
+<p>“P or Q and R” is ambiguous, like \(2 + 3 \cdot 4\) without a convention. The convention is: first “not”, then “and”, then “or”, finally the arrows. So \(P \lor Q \land R\) means \(P \lor (Q \land R)\). When in doubt, use brackets.</p>
+<p>To find out when a compound sentence is true, list all the cases. With 2 propositions there are 4, with 3 there are 8, with \(n\) there are \(2^n\): it is the count of subsets from section 1.4, with “true” and “false” in place of “in” and “out”.</p>
+<p>An example: \((P \lor Q) \land \neg P\). Build a column for each piece.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(P\)</th><th>\(Q\)</th><th>\(P \lor Q\)</th><th>\(\neg P\)</th><th>\((P \lor Q) \land \neg P\)</th></tr>
+  <tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+  <tr><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+  <tr><td>F</td><td>T</td><td>T</td><td>T</td><td class="si">T</td></tr>
+  <tr><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+</table>
+</div>
+<p>It is true in only one case, and in that case \(Q\) is true. So the implication \((P \lor Q) \land \neg P \Rightarrow Q\) is true in all four rows. A sentence that is true in every case is called a <strong>tautology</strong>: it is true because of its form, whatever \(P\) and \(Q\) say. A sentence that is false in every case, like \(P \land \neg P\), is a <strong>contradiction</strong>.</p>
+<p>Two sentences with the same table are <strong>equivalent</strong> and can be exchanged. The most useful one, besides De Morgan, is</p>
+\[ (P \Rightarrow Q) \;\Leftrightarrow\; (\neg P \lor Q) \]
+<p>In words: a promise is kept if the condition does not occur, or if you do what you promised.</p>
+<p>The “or” that excludes the case “both” is obtained from the other connectives: \((P \lor Q) \land \neg(P \land Q)\). In words it is “either… or…, but not both”, and among sets it is the symmetric difference.</p>
+
+<h3><span class="n">3.8</span>How an “if… then” hides in a sentence</h3>
+<p>The same implication \(P \Rightarrow Q\) can be said in many ways, and some seem to say the opposite. Take \(P\) = “I vote”, \(Q\) = “I am an adult”.</p>
+<div class="scroll">
+<table>
+  <tr><th>Sentence</th><th>Form</th></tr>
+  <tr><td class="l">If I vote, I am an adult</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">I vote <strong>only if</strong> I am an adult</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">To vote you <strong>must</strong> be an adult</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l"><strong>Every</strong> voter is an adult</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">I am an adult <strong>if</strong> I vote</td><td>\(P \Rightarrow Q\)</td></tr>
+  <tr><td class="l">To vote it <strong>is enough</strong> to be an adult</td><td>\(Q \Rightarrow P\)</td></tr>
+</table>
+</div>
+<p>The delicate case is “only if”. “I vote <em>if</em> I am an adult” promises the vote of every adult: \(Q \Rightarrow P\). “I vote <em>only if</em> I am an adult” only promises that a minor does not vote: \(\neg Q \Rightarrow \neg P\), the contrapositive of \(P \Rightarrow Q\). The two together make “if and only if”.</p>
+<p>“Unless” introduces the exception: “I go out, unless it rains” means “if it does not rain, I go out”. It does not say what I will do if it rains, even though in everyday language that is usually implied.</p>
+
+<h3><span class="n">3.9</span>Valid and invalid arguments</h3>
+<p>An argument is <strong>valid</strong> if it cannot happen that the premises are true and the conclusion false. Starting from \(P \Rightarrow Q\) there are four possible moves, and only two work. All of them can be read off the two circles, with \(P\) inside \(Q\).</p>
+<div class="scroll">
+<table>
+  <tr><th>I know that</th><th>I conclude</th><th>Valid?</th><th>Why</th></tr>
+  <tr><td>\(P\)</td><td>\(Q\)</td><td class="si">yes</td><td class="l">in the small one means in the large one</td></tr>
+  <tr><td>\(\neg Q\)</td><td>\(\neg P\)</td><td class="si">yes</td><td class="l">outside the large one means outside the small one</td></tr>
+  <tr><td>\(Q\)</td><td>\(P\)</td><td class="no">no</td><td class="l">in the large one can be outside the small one</td></tr>
+  <tr><td>\(\neg P\)</td><td>\(\neg Q\)</td><td class="no">no</td><td class="l">outside the small one can be in the large one</td></tr>
+</table>
+</div>
+<p>The first two have Latin names, <em>modus ponens</em> and <em>modus tollens</em>. The last two are the most common mistakes, outside mathematics too.</p>
+<p>Implications can also be lined up: from \(P \Rightarrow Q\) and \(Q \Rightarrow R\) follows \(P \Rightarrow R\). They are three circles one inside another. Every chain of steps in a proof works this way.</p>
+<p><strong>Valid does not mean true.</strong> They are two separate questions:</p>
+<ul>
+  <li>“Every even number is a multiple of 4; 6 is even; so 6 is a multiple of 4.” The form is valid, the conclusion is false: the fault lies with the first premise, which is false.</li>
+  <li>“Every multiple of 4 is even; 8 is even; so 8 is a multiple of 4.” True premises, true conclusion, invalid argument. With 6 in place of 8 the same pattern leads to a false conclusion.</li>
+</ul>
+</section>
+
+<section id="quantificatori">
+<h2><span class="n">4</span>“For every” and “there exists”</h2>
+
+<h3><span class="n">4.1</span>Two ways to close a predicate</h3>
+<p>“\(x > 3\)” is neither true nor false. It becomes a proposition if you say for which \(x\) you are asserting it.</p>
+<ul>
+  <li><strong>For every</strong>, symbol \(\forall\): “for every \(x \in \mathbb{N}\), \(x > 3\)”. False: 1 does not work.</li>
+  <li><strong>There exists</strong>, symbol \(\exists\): “there exists \(x \in \mathbb{N}\) such that \(x > 3\)”. True: 4 works. “There exists” means “there is at least one”; there may be many.</li>
+</ul>
+<p>On a finite set they are nothing new. If \(A = \{1, 2, 3\}\) and \(P(x)\) is a predicate:</p>
+\[ \forall x \in A,\ P(x) \;\Leftrightarrow\; P(1) \land P(2) \land P(3) \]
+\[ \exists x \in A,\ P(x) \;\Leftrightarrow\; P(1) \lor P(2) \lor P(3) \]
+<p>“For every” is a long “and”, “there exists” is a long “or”. Everything else in this part follows from here.</p>
+
+<h3><span class="n">4.2</span>One example does not prove, one counterexample refutes</h3>
+<p>Take the formula \(n^2 + n + 41\) and try the first values.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(n\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>…</td><td>39</td></tr>
+  <tr><th>\(n^2 + n + 41\)</th><td>41</td><td>43</td><td>47</td><td>53</td><td>…</td><td>1601</td></tr>
+</table>
+</div>
+<p>They are all prime, including those hidden by the dots: forty cases out of forty. It is tempting to say “for every natural \(n\), \(n^2 + n + 41\) is prime”. But with \(n = 40\):</p>
+\[ \begin{aligned} 40^2 + 40 + 41 &= 40 \cdot (40 + 1) + 41 \\ &= 40 \cdot 41 + 41 \\ &= 41 \cdot 41 \end{aligned} \]
+<p>It is not prime. The formula is Euler’s, and it is a good antidote to trusting examples.</p>
+<p>A long “and” is true only if all its pieces are true, and it is false as soon as one falls. A long “or” works the other way round.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>To show it is true</th><th>To show it is false</th></tr>
+  <tr><th>\(\forall\)</th><td class="l">an argument that holds for all of them</td><td class="l">a <strong>counterexample</strong> is enough</td></tr>
+  <tr><th>\(\exists\)</th><td class="l">one example is enough</td><td class="l">an argument that rules them all out</td></tr>
+</table>
+</div>
+
+<h3><span class="n">4.3</span>Negating a quantifier</h3>
+<p>The opposite of “all the students passed the exam” is whatever is enough to make it false: <em>at least one</em> did not pass. “Nobody passed” is much more than that.</p>
+<p>It is De Morgan applied to the long “and”: negated, it becomes a long “or”, and each piece is negated.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  \[ \begin{aligned} \neg\big(\forall x,\ P(x)\big) &= \exists x,\ \neg P(x) \\ \neg\big(\exists x,\ P(x)\big) &= \forall x,\ \neg P(x) \end{aligned} \]
+  <p>Negating swaps “for every” and “there exists”, and the negation moves on to what follows.</p>
+</div>
+<p>With nested sentences, proceed from the left, one quantifier at a time. Let us negate “every student passed at least one test”:</p>
+<ol>
+  <li>“Every student…” becomes “there is a student for whom it is not true that they passed at least one test”.</li>
+  <li>“It is not true that they passed at least one” becomes “they failed them all”.</li>
+</ol>
+<p>Result: “there is a student who failed all the tests”.</p>
+
+<h3><span class="n">4.4</span>“For every” on an empty set</h3>
+<p>“All odd multiples of 4 are greater than 100”: true or false? There are no odd multiples of 4. Let us use the negation: the sentence is false if there exists an odd multiple of 4 that is not greater than 100. None exists, so the sentence is not false: it is true.</p>
+<p>We say it is “vacuously” true. It is the same argument as for \(\varnothing \subseteq B\) and for the implication with a false hypothesis: there is nobody to refute it. On the other hand, it says nothing useful.</p>
+
+<h3><span class="n">4.5</span>The order of quantifiers matters</h3>
+<p>Compare two sentences about the integers:</p>
+<ul>
+  <li>\(\forall x\ \exists y : y > x\), that is, “for every number there is a larger one”;</li>
+  <li>\(\exists y\ \forall x : y > x\), that is, “there is a number larger than all of them”.</li>
+</ul>
+<p>The words are the same, but the first is true (\(y = x + 1\) is enough) and the second is false. In the first, \(y\) is chosen <em>after</em> seeing \(x\), and can change with \(x\). In the second, \(y\) is chosen <em>first</em>, and must work for all of them.</p>
+<figure>
+<!--FIG:quantificatori-->
+<figcaption>A dot at \((x, y)\) means “for this pair the sentence is true”. On the left every \(x\) finds its \(y\), but the \(y\) are different. On the right a single \(y\) works for all the \(x\).</figcaption>
+</figure>
+<p>The figure also shows that the two cases are not on the same footing: if a row is full, every column has a dot. So “\(\exists y\ \forall x\)” implies “\(\forall x\ \exists y\)”, but not the other way round.</p>
+
+<h3><span class="n">4.6</span>Quantifiers and connectives together</h3>
+<p>“Every multiple of 4 is even” is about <em>some</em> numbers, the multiples of 4, but it can be written as a sentence about <em>all</em> of them: for every \(n\), if it is a multiple of 4 then it is even. With “there exists”, instead, the right connective is “and”: “there is an even prime number” means that there exists an \(n\) that is prime <em>and</em> even.</p>
+<div class="scroll">
+<table>
+  <tr><th>Sentence</th><th>In full</th><th>Negation</th></tr>
+  <tr><td class="l">Every \(P\) is \(Q\)</td><td>\(\forall x\ (P(x) \Rightarrow Q(x))\)</td><td>\(\exists x\ (P(x) \land \neg Q(x))\)</td></tr>
+  <tr><td class="l">Some \(P\) is \(Q\)</td><td>\(\exists x\ (P(x) \land Q(x))\)</td><td>\(\forall x\ (P(x) \Rightarrow \neg Q(x))\)</td></tr>
+</table>
+</div>
+<p>The first row combines two rules we have already seen: under negation, “for every” becomes “there exists” (4.3) and “if… then” becomes “and not” (3.4).</p>
+<p>“For every”, which is a long “and”, can be distributed over an “and”. Over an “or” it cannot:</p>
+<ul>
+  <li>“every integer is even or odd” is true;</li>
+  <li>“every integer is even, or every integer is odd” is false.</li>
+</ul>
+<p>With “there exists” the opposite happens: it distributes over “or”, not over “and”.</p>
+
+<h3><span class="n">4.7</span>“There exists exactly one”, and unspoken “for every”</h3>
+<p>\(\exists!\) means “there exists exactly one”. That is two statements, to be checked separately: there is <em>at least</em> one, and there is <em>at most</em> one. Among the real numbers \(x^2 = 0\) has only one solution. \(x^2 = 4\) has two: uniqueness fails. \(x^2 = -1\) has none: existence fails.</p>
+<p>For uniqueness the usual method is to suppose you have two and show that they coincide. If \(3x = 12\) and \(3y = 12\), then \(3x = 3y\), and dividing by 3 gives \(x = y\).</p>
+<p>In mathematics “for every” is often left unwritten. “A multiple of 4 is even” is about all multiples of 4, not about one. And equalities with letters come in two kinds, which are written in the same way:</p>
+<ul>
+  <li>\(2(x + 1) = 2x + 2\) is true <em>for every</em> \(x\): it is an <strong>identity</strong>, a rule of calculation;</li>
+  <li>\(x + 1 = 3\) is a predicate, true only for \(x = 2\): it is an <strong>equation</strong>, a question.</li>
+</ul>
+<p>Chapters 2 and 3 deal with the first kind, Chapter 4 with the second.</p>
+
+<div class="note">
+  <p class="tag">What is left open</p>
+  <p>Here “set” has remained an intuitive word: “a collection of objects”. For almost the whole manual that is enough. But if you allow any collection at all to be formed, you arrive at contradictions. The most famous is Bertrand Russell’s: does the set \(R\) of all sets that do not contain themselves contain itself? If it does, by definition it should not; if it does not, by definition it should. The precise rules that avoid such contradictions, the Zermelo-Fraenkel axioms, are in the Mathematical Logic module of Part V.</p>
+</div>
+</section>
+
+<section id="dimostrare">
+<h2><span class="n">5</span>First proofs</h2>
+<p>A proof is a chain of implications that starts from known things and arrives at the claim. Part II teaches how to write them; here four patterns are enough, so that you recognize them when they appear. Each one comes from a rule in parts 3 and 4.</p>
+
+<h3><span class="n">5.1</span>Direct: from the hypothesis to the conclusion</h3>
+<p><strong>The sum of two odd numbers is even.</strong></p>
+<figure>
+<!--FIG:dispari-->
+<figcaption>An odd number is made of pairs plus one single dot. Put two of them together and the single dots form a pair: \(5 + 7 = 12\).</figcaption>
+</figure>
+<p>The figure shows the idea with 5 and 7. For all odd numbers we need letters. Two odd numbers can be written \(2a + 1\) and \(2b + 1\), with \(a\) and \(b\) integers. The sum is</p>
+\[ \begin{aligned} (2a + 1) + (2b + 1) &= 2a + 2b + 2 \\ &= 2(a + b + 1) \end{aligned} \]
+<p>It is 2 times an integer, so it is even.</p>
+<p>There are two letters because there are two numbers. If you wrote \(2a + 1\) for both, you would only prove that an odd number added <em>to itself</em> gives an even one.</p>
+
+<h3><span class="n">5.2</span>By contrapositive: from the negated conclusion to the negated hypothesis</h3>
+<p><strong>If \(n^2\) is not a multiple of 3, then \(n\) is not a multiple of 3.</strong></p>
+<p>Starting from “\(n^2\) is not a multiple of 3” is awkward: it says what a number is <em>not</em>. The contrapositive starts from positive information: if \(n\) is a multiple of 3, then \(n^2\) is a multiple of 3. Indeed, if \(n = 3k\), then \(n^2 = 9k^2 = 3 \cdot (3k^2)\).</p>
+<p>The two sentences are equivalent (3.5), so the first is proved as well. This is worth doing when the negated conclusion gives more material to work with.</p>
+
+<h3><span class="n">5.3</span>By contradiction: the negation leads to something impossible</h3>
+<p>To prove \(P\), suppose \(\neg P\) and reason correctly until you reach something impossible. A valid argument does not lead from true to false, so \(\neg P\) was false.</p>
+<p><strong>There are infinitely many prime numbers.</strong> The idea is Euclid’s, and it is more than two thousand years old.</p>
+<ol>
+  <li>Suppose there are finitely many. Then we can list them all: \(p_1, p_2, \ldots, p_n\).</li>
+  <li>Multiply them together and add 1: \(N = p_1 \cdot p_2 \cdot \ldots \cdot p_n + 1\).</li>
+  <li>Dividing \(N\) by any one of the primes in the list leaves remainder 1. So none of them divides \(N\).</li>
+  <li>But \(N\) is greater than 1, and every integer greater than 1 is a product of primes (Chapter 0, section 1.6). So there is a prime that divides it.</li>
+  <li>That prime is not in the list, although the list was supposed to contain them all. Contradiction.</li>
+</ol>
+<p>\(N\) itself need not be prime. With the primes up to 13 we get \(2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30{,}031 = 59 \cdot 509\). The new primes are its factors, 59 and 509.</p>
+
+<h3><span class="n">5.4</span>By cases: a partition, and an argument for each piece</h3>
+<p><strong>For every integer \(n\), the number \(n^2 + n\) is even.</strong></p>
+<p>By the distributive property \(n^2 + n = n(n + 1)\). The integers are divided into even and odd, and there is nothing else.</p>
+<ul>
+  <li>If \(n\) is even, the first factor is even, and so is the product.</li>
+  <li>If \(n\) is odd, \(n + 1\) is even, and so is the product.</li>
+</ul>
+<p>The two cases cover all the integers, so the sentence holds for every \(n\). If a case is missing, there is no proof.</p>
+
+<h3><span class="n">5.5</span>Three things that are not proofs</h3>
+<ul>
+  <li><strong>Many examples.</strong> This is the case of \(n^2 + n + 41\).</li>
+  <li><strong>A figure on its own.</strong> It suggests the idea, but it shows one case. It counts when the argument it contains can be repeated for all the others, and that argument has to be stated.</li>
+  <li><strong>Starting from the claim and arriving at something true.</strong> From \(-1 = 1\), squaring, we get \(1 = 1\). The point of arrival is true, the starting point is not. A chain of \(\Rightarrow\) can be travelled in one direction only, and the right one goes from known things to the claim.</li>
+</ul>
+<p>A fifth pattern is missing, induction, which is needed for sentences like “for every natural \(n\)”. It is in Chapter 20.</p>
+</section>
+
+<section id="errori">
+<h2><span class="n">6</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Confusing “is an element of” with “is contained in”</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\{1\} \in \{1, 2\}\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(1 \in \{1, 2\}\) &nbsp; and &nbsp; \(\{1\} \subseteq \{1, 2\}\)</p>
+    <p class="why">How to notice: the elements of \(\{1, 2\}\) are written between the braces, and they are 1 and 2. The expression \(\{1\}\) is not in the list.</p>
+  </div>
+  <div class="err">
+    <h3>Taking the empty set for zero</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\varnothing = \{0\}\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\{0\}\) has one element, the number 0. \(\varnothing\) has none.</p>
+    <p class="why">It matters in equations: “the solution is 0” and “there are no solutions” are two different answers.</p>
+  </div>
+  <div class="err">
+    <h3>Adding two groups that overlap</h3>
+    <p class="verdict no">Wrong</p>
+    <p>18 drink coffee and 14 tea, so 32 drink something.</p>
+    <p class="verdict yes">Right</p>
+    <p>Subtract the 6 counted twice: \(18 + 14 - 6 = 26\).</p>
+    <p class="why">How to notice: always ask whether an element can be in both groups. Only groups with nothing in common can be added without corrections.</p>
+  </div>
+  <div class="err">
+    <h3>Negating without swapping “and” with “or”</h3>
+    <p class="verdict no">Wrong</p>
+    <p>The opposite of “\(x \geq 2\) and \(x &lt; 5\)” is “\(x &lt; 2\) and \(x \geq 5\)”.</p>
+    <p class="verdict yes">Right</p>
+    <p>“\(x &lt; 2\) <strong>or</strong> \(x \geq 5\)”.</p>
+    <p class="why">How to notice: no number is both less than 2 and at least 5. A sentence and its negation must share out all the numbers, leaving none out.</p>
+  </div>
+  <div class="err">
+    <h3>Using the converse as if it came for free</h3>
+    <p class="verdict no">Wrong</p>
+    <p>“If it rains the street is wet. The street is wet, so it rained.”</p>
+    <p class="verdict yes">Right</p>
+    <p>“The street is not wet, so it did not rain.” This is the contrapositive.</p>
+    <p class="why">How to notice: look for another way of getting the conclusion. The street cleaners may have come by.</p>
+  </div>
+  <div class="err">
+    <h3>Negating “all” with “none”</h3>
+    <p class="verdict no">Wrong</p>
+    <p>The opposite of “all swans are white” is “no swan is white”.</p>
+    <p class="verdict yes">Right</p>
+    <p>“There is at least one swan that is not white.”</p>
+    <p class="why">How to notice: with white swans and black swans, both sentences would be false. A sentence and its negation cannot be false together.</p>
+  </div>
+  <div class="err">
+    <h3>Concluding from many examples</h3>
+    <p class="verdict no">Wrong</p>
+    <p>“I tried it with ten numbers and it always works, so it is true.”</p>
+    <p class="verdict yes">Right</p>
+    <p>Examples help you form an idea or find a counterexample. For a “for every” you need an argument.</p>
+    <p class="why">\(n^2 + n + 41\) gives a prime number for 40 values in a row, and at the forty-first it stops.</p>
+  </div>
+  <div class="err">
+    <h3>Reading “only if” as “if”</h3>
+    <p class="verdict no">Wrong</p>
+    <p>“I pass only if I study” means: if I study, I pass.</p>
+    <p class="verdict yes">Right</p>
+    <p>It means: if I pass, I studied. Studying is necessary; it is not said to be enough.</p>
+    <p class="why">How to notice: ask what would refute the sentence. Here it is someone who passes without having studied, not someone who studies and does not pass.</p>
+  </div>
+  <div class="err">
+    <h3>Proving by starting from the claim</h3>
+    <p class="verdict no">Wrong</p>
+    <p>“I want to prove \(A\). From \(A\) I derive \(1 = 1\), which is true. So \(A\) is true.”</p>
+    <p class="verdict yes">Right</p>
+    <p>Start from known things and arrive at \(A\). Or check that every step is a \(\Leftrightarrow\).</p>
+    <p class="why">How to notice: the same method would “prove” that \(-1 = 1\), by squaring.</p>
+  </div>
+</div>
+</section>

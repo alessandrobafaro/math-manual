@@ -1,0 +1,266 @@
+<section id="esercizi">
+<h2><span class="n">7</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione.</p>
+
+<h3>Livello 1: meccanici</h3>
+
+<div class="ex">
+  <p class="q" data-n="1">Sia \(A\) l'insieme dei divisori positivi di 12 e \(B\) quello dei divisori positivi di 18. Scrivi per elenco \(A \cap B\), \(A \cup B\), \(A \setminus B\), \(B \setminus A\). Che cosa rappresenta il più grande elemento di \(A \cap B\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(A = \{1, 2, 3, 4, 6, 12\}\) e \(B = \{1, 2, 3, 6, 9, 18\}\).</p>
+    <p>\(A \cap B = \{1, 2, 3, 6\}\), \(A \cup B = \{1, 2, 3, 4, 6, 9, 12, 18\}\), \(A \setminus B = \{4, 12\}\), \(B \setminus A = \{9, 18\}\).</p>
+    <p>L'intersezione contiene i divisori comuni. Il più grande, 6, è il MCD di 12 e 18.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="2">Sia \(A = \{1, \{1\}, 2\}\). Quali di queste scritture sono vere?<br>a) \(\{1\} \in A\)<br>b) \(\{1\} \subseteq A\)<br>c) \(\{2\} \in A\)<br>d) \(\{2\} \subseteq A\)<br>e) \(\varnothing \in A\)<br>f) \(\varnothing \subseteq A\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Gli elementi di \(A\) sono tre: il numero 1, l'insieme \(\{1\}\), il numero 2.</p>
+    <p>a) Vera: \(\{1\}\) è nell'elenco. b) Vera anche questa, per un altro motivo: il numero 1 è un elemento di \(A\).</p>
+    <p>c) Falsa: nell'elenco c'è 2, non \(\{2\}\). d) Vera.</p>
+    <p>e) Falsa: il vuoto non è nell'elenco. f) Vera, come per ogni insieme.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="3">Siano \(A = (-1, 4]\) e \(B = [2, 6)\), intervalli di \(\mathbb{R}\). Trova \(A \cap B\), \(A \cup B\), \(A \setminus B\) e \(\overline{A}\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(A \cap B = [2, 4]\): 2 è compreso perché sta in tutti e due, 4 pure.</p>
+    <p>\(A \cup B = (-1, 6)\).</p>
+    <p>\(A \setminus B = (-1, 2)\): qui 2 è escluso, proprio perché appartiene a \(B\).</p>
+    <p>\(\overline{A} = (-\infty, -1] \cup (4, +\infty)\): negando, estremo compreso ed escluso si scambiano.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="4">Quali di queste sono partizioni di \(\mathbb{Z}\)? Se non lo sono, di' quale condizione manca.<br>a) i negativi, \(\{0\}\), i positivi<br>b) i multipli di 2 e i multipli di 3<br>c) i numeri minori di 10 e quelli maggiori di 10</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Sì: ogni intero sta in uno e in uno solo dei tre.</p>
+    <p>b) No, per due motivi. 6 sta in entrambi, quindi non sono disgiunti. 1 non sta in nessuno dei due, quindi non coprono tutto.</p>
+    <p>c) No: sono disgiunti, ma manca 10.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="5">Scrivi ogni frase nella forma «se… allora…».<br>a) Vinco solo se gioco.<br>b) Basta un clic per comprare.<br>c) Ogni quadrato è un rombo.<br>d) Resto a casa, a meno che non smetta di piovere.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Se vinco, allora ho giocato.</p>
+    <p>b) Se faccio clic, allora compro.</p>
+    <p>c) Se una figura è un quadrato, allora è un rombo.</p>
+    <p>d) Se non smette di piovere, allora resto a casa.</p>
+    <p>a) e b) hanno il verso opposto: giocare è necessario per vincere, il clic è sufficiente per comprare.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="6">Scrivi la negazione di:<br>a) \(x > 3\)<br>b) «\(x = 0\) o \(y = 0\)»<br>c) «tutti i gatti sono neri»<br>d) «esiste un numero primo pari»<br>e) «se piove, la partita è annullata»</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(x \leq 3\).</p>
+    <p>b) \(x \neq 0\) e \(y \neq 0\).</p>
+    <p>c) C'è almeno un gatto che non è nero.</p>
+    <p>d) Nessun numero primo è pari. (È falsa, perché 2 è primo: infatti la frase di partenza è vera.)</p>
+    <p>e) Piove e la partita non è annullata.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="7">Scrivi l'inversa e la contronominale di «se \(n\) è multiplo di 10, allora è multiplo di 5». Quali sono vere?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La frase è vera: \(10k = 5 \cdot (2k)\).</p>
+    <p>Inversa: «se \(n\) è multiplo di 5, allora è multiplo di 10». Falsa: 15.</p>
+    <p>Contronominale: «se \(n\) non è multiplo di 5, allora non è multiplo di 10». Vera, perché equivale alla frase di partenza.</p>
+  </div></details>
+</div>
+
+<h3>Livello 2: di ragionamento</h3>
+
+<div class="ex">
+  <p class="q" data-n="8">In un gruppo di 40 persone 25 parlano inglese, 18 francese, 5 nessuna delle due lingue. Quante le parlano entrambe? Quante parlano solo inglese?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Almeno una lingua: \(40 - 5 = 35\). Dalla formula dell'unione: \(35 = 25 + 18 - |A \cap B|\), quindi \(|A \cap B| = 43 - 35 = 8\).</p>
+    <p>Solo inglese: \(25 - 8 = 17\). Controllo: solo francese 10, e \(17 + 8 + 10 + 5 = 40\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="9">Che cosa si può dire di \(A\) e \(B\) se \(A \cap B = A\)? E se \(A \cup B = A\)? Aiutati con un disegno.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(A \cap B = A\) dice che tenendo solo gli elementi di \(A\) che stanno in \(B\) non se ne perde nessuno. Quindi \(A \subseteq B\).</p>
+    <p>\(A \cup B = A\) dice che aggiungendo ad \(A\) gli elementi di \(B\) non arriva niente di nuovo. Quindi \(B \subseteq A\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="10">Mostra che i multipli sia di 4 sia di 6 sono esattamente i multipli di 12.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Prima inclusione: \(12k = 4 \cdot (3k) = 6 \cdot (2k)\), quindi ogni multiplo di 12 è multiplo di 4 e di 6.</p>
+    <p>Seconda inclusione: sia \(n\) multiplo di 4 e di 6. Essendo multiplo di 6 è \(n = 6m\). Dividendo per 2, \(3m\) deve essere pari, perché \(n\) è multiplo di 4. Se \(m\) fosse dispari \(3m\) sarebbe dispari, quindi \(m = 2k\) e \(n = 12k\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="11">Quattro carte hanno un numero su una faccia e un colore sull'altra. Vedi: <strong>8</strong>, <strong>5</strong>, <strong>blu</strong>, <strong>rosso</strong>. Quali carte devi girare, e solo quelle, per controllare la regola «se il numero è pari, il retro è blu»?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La regola è violata solo da una carta con numero pari e retro non blu. Si girano le carte che potrebbero essere così: <strong>8</strong> (potrebbe avere dietro il rosso) e <strong>rosso</strong> (potrebbe avere dietro un pari).</p>
+    <p>Il 5 non serve: la regola non parla dei dispari. Il blu nemmeno: se dietro ci fosse un dispari, la regola non sarebbe violata. Girare il blu significa controllare l'inversa.</p>
+    <p>È una variante di un celebre esperimento dello psicologo Peter Wason (1966). La maggior parte delle persone sbaglia, di solito scegliendo l'8 e il blu.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="12">La prima condizione è necessaria, sufficiente, entrambe le cose o nessuna delle due, per la seconda?<br>a) \(n\) è pari; \(n\) è multiplo di 6.<br>b) \(x > 0\); \(x^2 > 0\).<br>c) \(x = 0\) o \(y = 0\); \(x \cdot y = 0\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Necessaria, non sufficiente: ogni multiplo di 6 è pari, ma 2 è pari e non è multiplo di 6.</p>
+    <p>b) Sufficiente, non necessaria: anche \(x = -1\) ha quadrato positivo.</p>
+    <p>c) Entrambe: se un fattore è zero il prodotto è zero, e se nessuno dei due è zero il prodotto non lo è (contronominale).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="13">Quali ragionamenti sono validi?<br>a) Se nevica, la scuola è chiusa. La scuola è aperta. Quindi non nevica.<br>b) Se nevica, la scuola è chiusa. Non nevica. Quindi la scuola è aperta.<br>c) Se studio, passo. Se passo, festeggio. Non ho festeggiato. Quindi non ho studiato.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Valido: dalla tesi negata si risale all'ipotesi negata.</p>
+    <p>b) Non valido: la scuola può essere chiusa per un altro motivo, per esempio perché è domenica.</p>
+    <p>c) Valido: le due implicazioni in fila danno «se studio, festeggio», e poi si usa la contronominale.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="14">Vero o falso, con \(x\) e \(y\) interi?<br>a) \(\forall x\ \exists y : x + y = 0\)<br>b) \(\exists y\ \forall x : x + y = 0\)<br>c) \(\exists y\ \forall x : x \cdot y = 0\)<br>d) \(\forall x\ \exists y : x \cdot y = 1\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Vero: \(y = -x\), che cambia con \(x\).</p>
+    <p>b) Falso: un solo \(y\) dovrebbe essere l'opposto di tutti i numeri.</p>
+    <p>c) Vero: \(y = 0\) va bene per ogni \(x\).</p>
+    <p>d) Falso: controesempio \(x = 2\). Servirebbe \(y = \frac{1}{2}\), che non è intero.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="15">Nega «ogni cliente ha comprato almeno un libro che costa più di 10 euro».</p>
+  <details><summary>Soluzione</summary><div>
+    <p>«C'è un cliente che non ha comprato nessun libro da più di 10 euro.» Cioè: tutti i libri che ha comprato costano al massimo 10 euro.</p>
+    <p>Il cliente che non ha comprato niente rientra nella negazione: «tutti i libri che ha comprato costano al massimo 10 euro» è vera a vuoto.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="16">Confronta, con \(x\) reale:<br>a) «esiste \(x\) tale che \(x &gt; 0\), ed esiste \(x\) tale che \(x &lt; 0\)»<br>b) «esiste \(x\) tale che \(x &gt; 0\) e \(x &lt; 0\)»<br>Sono equivalenti? Che cosa cambia?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) è vera: 1 per la prima parte, \(-1\) per la seconda. b) è falsa: nessun numero è insieme positivo e negativo.</p>
+    <p>In a) la lettera \(x\) compare in due frasi separate e può indicare due numeri diversi. In b) deve essere lo stesso. «Esiste» non si distribuisce sulla «e».</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="17">Trova l'errore. «Dimostro che la somma di due dispari è un multiplo di 4 meno 2. Due dispari si scrivono \(2k + 1\) e \(2k + 1\). La somma è \(4k + 2\), cioè \(4(k + 1) - 2\).»</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La conclusione è falsa: \(1 + 3 = 4\), che non è un multiplo di 4 meno 2.</p>
+    <p>L'errore è usare la stessa lettera per due numeri qualsiasi: così si è dimostrato solo che un dispari sommato a se stesso ha quella forma. Servono \(2a + 1\) e \(2b + 1\), e la somma è \(2(a + b + 1)\): pari, e niente di più.</p>
+  </div></details>
+</div>
+
+<h3>Livello 3: di sfida</h3>
+
+<div class="ex">
+  <p class="q" data-n="18">Dimostra che, per \(n\) intero, se \(n^2\) è pari allora \(n\) è pari. Suggerimento: passa alla contronominale.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La contronominale è «se \(n\) è dispari allora \(n^2\) è dispari». Un dispari si scrive \(n = 2k + 1\).</p>
+    <p>Con la distributiva:</p>
+    \[ \begin{aligned} n^2 &= (2k+1)(2k+1) \\ &= 4k^2 + 2k + 2k + 1 \\ &= 2(2k^2 + 2k) + 1 \end{aligned} \]
+    <p>È un pari più 1, quindi è dispari. La contronominale è vera, e con lei la frase di partenza.</p>
+    <p>Partire da «\(n^2\) è pari» sarebbe stato scomodo: da un quadrato non si risale facilmente a \(n\). Questo risultato serve nel Capitolo 5 per \(\sqrt{2}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="19">Quanti sottoinsiemi di \(\{a, b, c, d, e\}\) contengono \(a\)? Quanti contengono \(a\) ma non \(b\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La decisione su \(a\) è già presa: ne restano quattro. \(2^4 = 16\), la metà del totale.</p>
+    <p>Se sono già prese le decisioni su \(a\) e su \(b\) ne restano tre: \(2^3 = 8\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="20">Su un'isola ogni abitante o dice sempre la verità o mente sempre. Incontri Ada e Bice. Ada dice: «Almeno una di noi due mente sempre». Chi è chi?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Supponiamo che Ada menta. Allora «almeno una di noi mente» sarebbe vera, proprio grazie a lei. Ma una bugiarda non dice cose vere: impossibile.</p>
+    <p>Quindi Ada dice la verità, e la sua frase è vera: almeno una delle due mente. Non è Ada, dunque è Bice.</p>
+    <p>Gli indovinelli di questo tipo sono stati resi famosi dal logico Raymond Smullyan.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="21">Dimostra per assurdo che non esiste un numero razionale positivo più piccolo di tutti gli altri. Perché lo stesso ragionamento non funziona con gli interi positivi?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Supponiamo che esista, e chiamiamolo \(r\). Allora \(\dfrac{r}{2}\) è razionale, è positivo ed è minore di \(r\). Ma \(r\) era il più piccolo: contraddizione.</p>
+    <p>Con gli interi il passaggio «\(\dfrac{r}{2}\) è ancora del tipo giusto» cade: metà di 1 non è un intero. Infatti 1 è il più piccolo intero positivo.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="22">Dov'è l'errore? Sia \(a = b\), con \(a\) diverso da zero. Allora \(a^2 = ab\). Togliendo \(b^2\): \(a^2 - b^2 = ab - b^2\), cioè \((a + b)(a - b) = b(a - b)\). Dividendo: \(a + b = b\). Poiché \(a = b\), si ha \(2b = b\), quindi \(2 = 1\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Che \((a + b)(a - b)\) sia \(a^2 - b^2\) si controlla con la distributiva: \(a^2 - ab + ab - b^2\). Fin lì è tutto giusto.</p>
+    <p>L'errore è la divisione per \(a - b\), che vale zero perché \(a = b\). La riga prima diceva \(0 = 0\), vera; quella dopo è falsa.</p>
+    <p>Il passaggio «divido i due lati» è un \(\Rightarrow\) solo se il divisore non è zero. È lo stesso errore di \(x^2 = 5x\), ma nascosto da una lettera.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">8</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div><div class="formula">\(\{1, 2, 3\} = \{3, 1, 2, 2\}\)</div><p class="from">Un insieme risponde solo a «c'è o non c'è?». (1.1)</p></div>
+  <div><div class="formula">\(2 \in A \qquad \{2\} \subseteq A\)</div><p class="from">Elemento dentro un insieme; insieme dentro un insieme. (1.3)</p></div>
+  <div><div class="formula">\(\varnothing \subseteq B\) sempre</div><p class="from">Nel vuoto non c'è nessuno che possa smentirlo. (1.3)</p></div>
+  <div><div class="formula">\(n\) elementi, \(2^n\) sottoinsiemi</div><p class="from">Una scelta «dentro o fuori» per ogni elemento. (1.4)</p></div>
+  <div><div class="formula">\(|A \cup B| = |A| + |B| - |A \cap B|\)</div><p class="from">La parte comune è stata contata due volte. (2.2)</p></div>
+  <div><div class="formula">\(A = B\): \(A \subseteq B\) e \(B \subseteq A\)</div><p class="from">Doppia inclusione: due cose da dimostrare. (2.3)</p></div>
+  <div><div class="formula">\(|A \times B| = |A| \cdot |B|\)</div><p class="from">Le coppie ordinate riempiono una griglia. (2.4)</p></div>
+  <div><div class="formula">«o» comprende «entrambi»</div><p class="from">Convenzione: corrisponde all'unione. (3.2)</p></div>
+  <div><div class="formula">\(\neg(P \land Q) = \neg P \lor \neg Q\)</div><p class="from">Perché una «e» cada basta che cada un pezzo. (3.3)</p></div>
+  <div><div class="formula">\(\neg(P \lor Q) = \neg P \land \neg Q\)</div><p class="from">Perché una «o» cada devono cadere tutti i pezzi. (3.3)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) falsa solo con \(P\) vera, \(Q\) falsa</div><p class="from">Cerchio dentro cerchio; una promessa violata. (3.4)</p></div>
+  <div><div class="formula">\(\neg(P \Rightarrow Q) = P \land \neg Q\)</div><p class="from">È l'unico caso in cui la promessa è violata. (3.4)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) equivale a \(\neg Q \Rightarrow \neg P\)</div><p class="from">Fuori dal cerchio grande si è fuori anche dal piccolo. L'inversa è un'altra cosa. (3.5)</p></div>
+  <div><div class="formula">\(P\) sufficiente, \(Q\) necessaria</div><p class="from">In \(P \Rightarrow Q\): \(P\) è il cerchio piccolo, \(Q\) il grande. (3.5)</p></div>
+  <div><div class="formula">\(\Rightarrow\) aggiunge soluzioni, \(\Leftarrow\) le perde</div><p class="from">Elevare al quadrato; dividere per qualcosa che può essere zero. (3.6)</p></div>
+  <div><div class="formula">\(\forall\): basta un controesempio. \(\exists\): basta un esempio</div><p class="from">«Per ogni» è una lunga «e», «esiste» una lunga «o». (4.1, 4.2)</p></div>
+  <div><div class="formula">\(\neg \forall = \exists \neg \qquad \neg \exists = \forall \neg\)</div><p class="from">De Morgan sulla lunga «e» e sulla lunga «o». (4.3)</p></div>
+  <div><div class="formula">\(\forall x\, \exists y\) non è \(\exists y\, \forall x\)</div><p class="from">Un punto per colonna, oppure una riga piena. (4.5)</p></div>
+  <div><div class="formula">\([2, 5)\) è \(2 \leq x &lt; 5\)</div><p class="from">Quadra: compreso. Tonda: escluso. (1.5)</p></div>
+  <div><div class="formula">\(A \setminus B = A \cap \overline{B}\)</div><p class="from">«In A e non in B». (2.5)</p></div>
+  <div><div class="formula">Tre insiemi: \(+\) singoli, \(-\) coppie, \(+\) terna</div><p class="from">Chi sta in tutti e tre è contato 3 volte e tolto 3. (2.6)</p></div>
+  <div><div class="formula">Partizione: copre tutto, senza sovrapposizioni</div><p class="from">Ogni elemento sta in un pezzo e in uno solo. (2.7)</p></div>
+  <div><div class="formula">\(P \Rightarrow Q\) equivale a \(\neg P \lor Q\)</div><p class="from">La promessa è mantenuta se la condizione non si verifica, o se si fa quanto promesso. (3.7)</p></div>
+  <div><div class="formula">«\(P\) solo se \(Q\)» è \(P \Rightarrow Q\)</div><p class="from">Senza Q niente P: è la contronominale. (3.8)</p></div>
+  <div><div class="formula">Ogni \(P\) è \(Q\): \(\Rightarrow\). Qualche \(P\) è \(Q\): \(\land\)</div><p class="from">Con «per ogni» si restringe con un «se», con «esiste» si aggiunge una richiesta. (4.6)</p></div>
+  <div><div class="formula">\(\exists!\): almeno uno e al massimo uno</div><p class="from">Esistenza e unicità si dimostrano a parte. (4.7)</p></div>
+  <div><div class="formula">Diretta, contronominale, assurdo, casi</div><p class="from">Quattro schemi, dalle regole di «se… allora» e dalle partizioni. (parte 5)</p></div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">9</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso, in 70 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 2 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>«Ogni multiplo di 6 è multiplo di 3.» Quali di questi ragionamenti sono validi, e perché?<br>a) 15 è multiplo di 3, quindi è multiplo di 6.<br>b) 20 non è multiplo di 3, quindi non è multiplo di 6.</p></li>
+  <li><p>Vero o falso?<br>a) \(0 \in \varnothing\)<br>b) \(\varnothing \subseteq \{0\}\)<br>c) \(\{2\} \in \{1, 2, 3\}\)<br>d) \(\{x \in \mathbb{Z} \mid x^2 = 4\} = \{2, -2\}\)</p></li>
+  <li><p>Un insieme ha 6 elementi.<br>a) Quanti sottoinsiemi ha?<br>b) Quanti di questi contengono un elemento fissato? Spiega come hai contato.</p></li>
+  <li><p>Su 50 persone, 32 hanno la patente dell'auto, 15 quella della moto, 12 entrambe.<br>a) Quante ne hanno almeno una?<br>b) Quante nessuna?</p></li>
+  <li><p>Siano \(A = (-3, 7]\) e \(B = [2, 9)\). Trova:<br>a) \(A \cap B\)<br>b) \(\overline{A}\)</p></li>
+  <li><p>Scrivi la negazione di «se il semaforo è rosso, tutte le auto si fermano».</p></li>
+  <li><p>Considera «se \(n\) è multiplo di 9, allora è multiplo di 3». Scrivi:<br>a) l'inversa<br>b) la contronominale<br>Per ciascuna di' se è vera e perché.</p></li>
+  <li><p>Vero o falso, e perché: «per ogni intero \(n\), se \(n\) è multiplo di 6 e di 4, allora è multiplo di 24».</p></li>
+  <li><p>Scrivi la tabella di verità di \(P \Rightarrow Q\) e quella di \(\neg P \lor Q\). Che cosa concludi?</p></li>
+  <li><p>Dimostra che la somma di un multiplo di 6 e di un multiplo di 4 è sempre pari.</p></li>
+  <li><p>Con \(x\) e \(y\) interi, vero o falso, e perché:<br>a) \(\forall x\ \exists y : x + y = 10\)<br>b) \(\exists y\ \forall x : x + y = 10\)</p></li>
+  <li><p>Spiega in poche righe perché la frase «tutti gli elementi dell'insieme vuoto sono verdi» è vera.</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 1. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

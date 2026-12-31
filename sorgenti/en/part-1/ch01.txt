@@ -1,0 +1,562 @@
+1	Mathematics Manual · Part I · Chapter 1
+2	Sets and basic logic
+3	At school, sets and logical connectives are usually presented as two lists of symbols. They are the same topic seen from two sides: “and” is an intersection, “or” is a union, “if… then” is one circle inside another.
+4	What it is for
+5	From the next chapter on, almost every sentence in the manual will have one of these forms: “if… then…”, “for every…”, “there exists…”. If you misread the form, the content cannot be saved.
+6	An example. When solving $1$ it is natural to divide both sides by $2$ and conclude $3$. One solution has disappeared: $4$ works too. This is not a calculation mistake, it is a logic mistake: an “if” was taken for an “if and only if”. Part 3 explains the mechanism.
+7	Where it is used later: equivalences support all equations (Chapters 4, 6, 11, 12); sets of numbers give the solutions of inequalities; ordered pairs are the points of the coordinate plane (Chapter 8); counting comes back in probability (Chapter 15); “for every… there exists…” is the definition of limit (Chapter 16). Part II takes up logic again more formally, in order to prove things.
+8	Prerequisites
+9	[[Chapter 0]]: you need prime numbers, multiples and divisors, and the number line. Then five questions to see how much you need this chapter. What counts is the why.
+10	Why is the empty set contained in every set?
+11	Why does a set with 3 elements have exactly 8 subsets?
+12	What is the opposite of “$1$ is at least 2 and less than 5”?
+13	Why, in mathematics, is “if 3 is a multiple of 4, then 3 is even” considered true?
+14	What is the opposite of “all the students passed the exam”? It is not “nobody passed it”.
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 1.3, 1.4, 3.3, 3.4 and 4.3.
+16	In this chapter
+17	[[Sets]]
+18	[[Set operations]]
+19	[[Propositions and connectives]]
+20	[[“For every” and “there exists”]]
+21	[[First proofs]]
+22	[[Common mistakes]]
+23	[[Exercises]]
+24	[[Summary sheet]]
+25	[[Final test]]
+26	#Sets
+27	#A set is determined only by its elements
+28	A set is a collection of objects, called **elements**, for which it is always clear whether an object is in it or not. “The even numbers” is a set. “The large numbers” is not, until you say how large.
+29	We write $1$ to say that 3 is an element of $2$, and $3$ to say that it is not.
+30	A set can answer only one question: “is this element in there?”. It does not remember in what order the elements were listed, or how many times. This is why
+31	The two expressions give the same answer for any object. When order matters we need another tool, the ordered pair (section 2.4).
+32	There are two ways to describe a set:
+33	**by listing:** $1$;
+34	**by a property:** $1$, which reads “the integers $2$ such that $3$ is less than 10”.
+35	Here they are the same set: $1$ is fine, $2$ is not, and the negatives have the same squares. The second form contains a filter: take a starting set, $3$, and keep the elements that pass the test. Almost all the sets in the manual will arise this way, with an equation or an inequality as the test.
+36	#The sets of numbers
+37	Each set contains the previous one and adds something: the integers add the negatives, the rationals add the fractions, the reals add the decimals that neither end nor repeat.
+38	Each enlargement comes from an operation that could not always be done before. In $1$ you cannot calculate $2$; in $3$ you can. In $4$ you cannot calculate $5$; in $6$ you can. In $7$ there is no number whose square is 2; in $8$ there is. Chapter 5 proves that there is none among the fractions.
+39	In this manual $1$. It is a convention: some texts start the natural numbers from 1.
+40	#Subsets, and why the empty set is everywhere
+41	$1$ is a **subset** of $2$, written $3$, when every element of $4$ is also an element of $5$. In the figure, one region entirely inside the other: $6$.
+42	The symbols $1$ and $2$ are not interchangeable. $3$ links an element to a set, $4$ links two sets:
+43	A set is like a box: 2 is an object in the box, $1$ is a smaller box with part of the contents.
+44	The **empty set** $1$ has no elements. It is a subset of any set $2$. To see it, ask what it would take to say the opposite: an element of $3$ that is not in $4$. But there is no element in $5$, so nobody can play the culprit. The statement $6$ cannot be refuted, and in mathematics a statement is either false or true.
+45	The same argument will come back twice: with implications (3.4) and with “for every” (4.4).
+46	#How many subsets there are
+47	To build a subset of $1$, go through the elements and for each one decide: in or out. That makes three decisions with two outcomes.
+48	Each decision doubles the branches: 2, then 4, then 8. The first subset is the whole set (always yes), the last is the empty one (always no).
+49	Rule
+50	A set with $1$ elements has $2$ subsets, counting the empty set and the set itself.
+51	Check on the extreme case: with $1$ the rule gives $2$. Indeed $3$ has only one subset, itself. This is one more confirmation that the choice $4$ made in Chapter 0 is the right one.
+52	#Intervals
+53	The subsets of $1$ you meet most often are stretches of the line, and they have a notation of their own. A square bracket says that the endpoint is included, a round one that it is excluded.
+54	Notation
+55	Meaning
+56	The symbol $1$ is not a number: it only says that on that side the stretch does not end. This is why it always has a round bracket. In many European books, including Italian ones, the excluded endpoint is written with the square bracket turned around: $2$. It is the same set.
+57	$1$ can mean an interval or, later on, a pair of numbers. The context decides.
+58	Be careful not to think of integers: $1$ contains 3 and 4, but also $2$ and $3$. The interval has no first element, because between 2 and any larger number there is always another one.
+59	#Sets that contain sets
+60	The elements of a set can themselves be sets. The most used example is the **power set** $1$, whose elements are all the subsets of $2$:
+61	By section 1.4, if $1$ has $2$ elements, $3$ has $4$.
+62	Here the distinction between $1$ and $2$ really matters: $3$ and $4$ say the same thing in two ways. And $5$ is not empty: it is a box containing an empty box, so it has one element.
+63	When $1$ but $2$ we say that $3$ is a **proper** subset, and write $4$. Not all books make this distinction: some use $5$ even when the two sets may coincide.
+64	#Set operations
+65	#Four ways of combining two sets
+66	Fix a “universe” set $1$ that contains everything we are talking about: the rectangle in the figures.
+67	In green, the result of each operation. $1$ is the blue circle, $2$ the yellow one.
+68	**Union** $1$: the elements that are in $2$ __or__ in $3$, including those that are in both.
+69	**Intersection** $1$: the elements that are in $2$ __and__ in $3$.
+70	**Difference** $1$: the elements of $2$ that are __not__ in $3$.
+71	**Complement** $1$: the elements of $2$ that are __not__ in $3$. It depends on $4$: the complement of the even numbers consists of the odd ones if $5$, but it also contains $6$ if $7$.
+72	The bar is the same one used for repeating decimals, but the meaning is unrelated: here it sits over a set, there over digits.
+73	#Counting a union
+74	In a group of 30 people, 18 drink coffee, 14 drink tea, 6 drink both. How many drink at least one of the two?
+75	$1$ is more than the total: someone has been counted twice. They are the 6 people who are in both groups.
+76	Start from the center: 6 in common. Then $1$ coffee only and $2$ tea only. That leaves 4 people outside.
+77	**Check:** $1$, and $2$.
+78	The vertical bars indicate the number of elements. The intersection is subtracted because adding $1$ and $2$ counts it twice.
+79	#How to prove that two sets are equal
+80	Are the numbers that are multiples of both 2 and 3 exactly the multiples of 6? A drawing is not enough: the sets are infinite. We need a method.
+81	Two sets are equal when they have the same elements, that is, when each is contained in the other. So there are two things to show.
+82	**Every multiple of 6 is a multiple of 2 and of 3.** A multiple of 6 is $1$, with $2$ an integer. And $3$.
+83	**Every multiple of 2 and of 3 is a multiple of 6.** Let $1$, with $2$ even. If $3$ were odd, $4$ would be a product of two odd numbers, hence odd. So $5$ is even: $6$, and $7$.
+84	Double inclusion
+85	$1$ means $2$ and $3$. To prove the equality, prove the two inclusions, one at a time.
+86	The second half is not a formality. The multiples of both 4 and 6 are __not__ the multiples of 24: 12 is a multiple of both, but not of 24. They are the multiples of 12, that is, of the least common multiple.
+87	#Ordered pairs and the Cartesian product
+88	$1$ and $2$ are the same set. But “row 1, seat 3” and “row 3, seat 1” are two different seats. When order matters we use an **ordered pair**, with round brackets: $3$.
+89	The **Cartesian product** $1$ is the set of all pairs with the first element taken from $2$ and the second from $3$.
+90	$1$ and $2$. The pairs form a grid of $3$ points.
+91	It is called a “product” because its elements are counted like the cells of a rectangle: $1$. If you put the whole number line in place of $2$ and $3$, the grid fills up and becomes the coordinate plane: $4$, in Chapter 8.
+92	#The rules of calculation
+93	Union and intersection behave partly like sum and product. The commutative and associative properties hold for both. The distributive one holds __in both directions__, while with numbers it holds in only one:
+94	Let us prove the first, by double inclusion.
+95	If $1$ is on the left, it is in $2$ and in at least one of $3$ and $4$. If it is in $5$, it is in $6$; if it is in $7$, it is in $8$. Either way it is on the right.
+96	If $1$ is on the right, it is in $2$ or in $3$. In both cases it is in $4$, and it is in $5$ or in $6$. So it is on the left.
+97	Other differences from numbers:
+98	$1$ and $2$: repeating adds nothing.
+99	$1$: you are adding to $2$ a part it already had.
+100	$1$ and $2$ are generally different; in fact they never have elements in common. The difference can be rewritten with the other operations: $3$.
+101	Joining the two differences gives the **symmetric difference** $1$: the elements that are in exactly one of the two sets.
+102	$1$. It is the union without the common part.
+103	#Counting with three sets
+104	A language school has 60 people. 30 study English, 25 French, 20 German. English and French 10, English and German 8, French and German 7. All three languages 3. How many study none of them?
+105	Three circles divide the plane into 8 zones, as many as the combinations of three yes-or-no answers. Fill them in **starting from the center**, because the figure “English and French: 10” also includes those who study German as well.
+106	Center: 3. English and French only: $1$. English only: $2$. The other zones in the same way.
+107	Inside the circles there are $1$ people. That leaves 7 outside.
+108	The formula follows the same reasoning as before. When you add the three groups, those who study two languages are counted twice: subtract the three pairwise intersections. But those who study all three were counted 3 times and then removed 3 times: they have to be put back.
+109	**Check:** $1$.
+110	#Partitions
+111	Dividing a set “by type” is an operation that comes back everywhere. Dividing the integers by their remainder on division by 3 gives three sets.
+112	Every integer is in one column, and only one. Going down one row adds 3, and the remainder does not change.
+113	A **partition** of a set is a division into subsets, none of them empty, made so that:
+114	together they cover everything: every element is in at least one;
+115	any two of them are **disjoint**, that is, have empty intersection: every element is in at most one.
+116	On a partition you can count by adding, without subtracting anything. And you can reason by cases, knowing that you have not forgotten any: this is what we will do in part 5.
+117	#Propositions and connectives
+118	#What can be true or false
+119	A **proposition** is a sentence that is either true or false: “7 is prime”, “$1$”. Questions and commands are not propositions.
+120	“$1$” is a case apart: until you know what $2$ is, it is neither true nor false. It is called a **predicate**, and it is a test to apply to one number at a time. Every predicate cuts out a set, that of the numbers that pass the test: it is the filter of section 1.1.
+121	Predicates and sets are two ways of saying the same thing. This is why every operation between sentences has a twin among sets.
+122	#“Not”, “and”, “or”
+123	The three basic connectives are defined by saying when the result is true. T stands for true, F for false.
+124	not $1$
+125	$1$ and $2$
+126	$1$ or $2$
+127	T
+128	F
+129	The symbols are $1$ for “not”, $2$ for “and”, $3$ for “or”. They look like the ones for sets, and the resemblance helps: $4$ goes with $5$, $6$ goes with $7$, $8$ goes with the complement.
+130	**The “or” of mathematics includes the case “both”.** In everyday language “coffee or tea?” usually asks you to choose. In mathematics “$1$ when $2$ or $3$” includes the case where both are zero. It is a convention, chosen because it matches the union.
+131	#Negating an “and”, negating an “or”
+132	What is the opposite of “$1$”? The notation hides an “and”: $2$ __and__ $3$. For it to be false, it is enough that one of the two conditions fails.
+133	The opposite of “is in the stretch” is “is outside”: on the left __or__ on the right. A filled dot marks an included endpoint, an empty one an excluded endpoint; in the negation they swap.
+134	The “and” has become an “or”, and each of the two conditions has been negated. With “or” the reverse happens: the opposite of “it is raining or it is cold” is “it is not raining __and__ it is not cold”. These are **De Morgan’s laws**, and the circles show them too.
+135	On the left: to be outside the union you must be outside both circles. On the right: to be outside the intersection it is enough to be outside one.
+136	De Morgan’s laws
+137	Negating swaps “and” and “or”, and negates each piece. Between propositions, the equals sign here means “true in the same cases”.
+138	Watch the order symbols: the opposite of $1$ is $2$, not $3$. The case $4$ has to end up somewhere.
+139	With intervals: the complement of $1$ is $2$. The union is the “or”. The intersection is the “and”, and on the line it is the stretch covered by both: $3$. The 3 is left out because it is missing from the second, the 6 because it is missing from the first.
+140	#“If… then…”
+141	The **implication** $1$ reads “if $2$, then $3$”. $4$ is the hypothesis, $5$ the conclusion. Its table is the one that puzzles people most at school:
+142	Example: $1$ “$2$ is a multiple of 4”, $3$ “$4$ is even”
+143	no number: it would be the refutation
+144	Why do the last two rows say T? Why should we be able to deduce anything at all from a false hypothesis?
+145	The answer lies in the sentence we want to be able to say: “**for every** integer $1$, if $2$ is a multiple of 4 then $3$ is even”. This sentence is true, we all agree on that. But “for every” also includes $4$ and $5$. If the implication were false for $6$, the general sentence would have an exception and would be false too. So the rows F-T and F-F __must__ say T.
+146	“If it is a multiple of 4 then it is even” says that the blue circle is inside the yellow one. The numbers 6 and 3 are outside the blue circle and cause no trouble at all. The only refutation would be a blue number outside the yellow.
+147	Implication
+148	$1$ is false in only one case: $2$ true and $3$ false. Among sets, it is inclusion: what satisfies $4$ is contained in what satisfies $5$.
+149	It is like a promise: “if it rains, I will come and pick you up”. I have broken it only if it rains and I do not come. If it does not rain I have broken nothing, whatever I do. Hence the negation:
+150	The opposite of “if it rains, I come” is not “if it rains, I do not come”. It is “it rains and I do not come”.
+151	Mathematical implication does not speak of causes. “If $1$ is a multiple of 4 then it is even” does not say that one thing produces the other, only that the combination “first true, second false” never happens.
+152	#Converse and contrapositive
+153	From $1$ we can build two other sentences. One says the same thing, the other does not.
+154	**The converse**, $1$: “if $2$ is even then it is a multiple of 4”. False: 6 is even and is not a multiple of 4. In the figure, being in the large circle does not oblige you to be in the small one.
+155	**The contrapositive**, $1$: “if $2$ is not even then it is not a multiple of 4”. True: whoever is outside the large circle is necessarily outside the small one too.
+156	The contrapositive is __always__ equivalent to the original implication. It is false when $1$ is true and $2$ is false, that is, when $3$ is false and $4$ is true: exactly the same case.
+157	$1$ is equivalent to $2$. It says nothing about $3$, which has to be checked separately.
+158	The same relation is expressed with two words that are best translated into circles:
+159	$1$ is **sufficient** for $2$: being in the small circle is enough to be in the large one.
+160	$1$ is **necessary** for $2$: without being in the large circle you cannot be in the small one.
+161	Being a multiple of 4 is sufficient for being even, but not necessary. Being even is necessary for being a multiple of 4, but not sufficient.
+162	#“If and only if”, and how solutions get lost
+163	When both $1$ and $2$ hold, we write $3$, “$4$ if and only if $5$”. The two circles coincide: $6$ and $7$ are true in the same cases.
+164	Solving an equation is writing a chain of sentences about $1$. If every step is a $2$, the last line has the same solutions as the first. If a step goes in one direction only, something changes.
+165	**A step that adds solutions.** Squaring:
+166	The way back does not hold: $1$ is also true for $2$. The circle has grown, and a number has come in that was not there before. After a step like this you must check the solutions in the original equation.
+167	**A step that loses solutions.** Dividing by $1$:
+168	This time only the way back holds: $1$ solves the equation, but a number that solves the equation is not necessarily 5. The circle has shrunk and $2$ was left out, because you cannot divide by 0. Here the final check does not help: you cannot check a solution you have not found.
+169	Added solutions can be fixed with a check. Lost ones cannot. This is why you never divide by an expression that may be zero without treating that case separately.
+170	#Compound sentences and truth tables
+171	“P or Q and R” is ambiguous, like $1$ without a convention. The convention is: first “not”, then “and”, then “or”, finally the arrows. So $2$ means $3$. When in doubt, use brackets.
+172	To find out when a compound sentence is true, list all the cases. With 2 propositions there are 4, with 3 there are 8, with $1$ there are $2$: it is the count of subsets from section 1.4, with “true” and “false” in place of “in” and “out”.
+173	An example: $1$. Build a column for each piece.
+174	It is true in only one case, and in that case $1$ is true. So the implication $2$ is true in all four rows. A sentence that is true in every case is called a **tautology**: it is true because of its form, whatever $3$ and $4$ say. A sentence that is false in every case, like $5$, is a **contradiction**.
+175	Two sentences with the same table are **equivalent** and can be exchanged. The most useful one, besides De Morgan, is
+176	In words: a promise is kept if the condition does not occur, or if you do what you promised.
+177	The “or” that excludes the case “both” is obtained from the other connectives: $1$. In words it is “either… or…, but not both”, and among sets it is the symmetric difference.
+178	#How an “if… then” hides in a sentence
+179	The same implication $1$ can be said in many ways, and some seem to say the opposite. Take $2$ = “I vote”, $3$ = “I am an adult”.
+180	Sentence
+181	Form
+182	If I vote, I am an adult
+183	I vote **only if** I am an adult
+184	To vote you **must** be an adult
+185	**Every** voter is an adult
+186	I am an adult **if** I vote
+187	To vote it **is enough** to be an adult
+188	The delicate case is “only if”. “I vote __if__ I am an adult” promises the vote of every adult: $1$. “I vote __only if__ I am an adult” only promises that a minor does not vote: $2$, the contrapositive of $3$. The two together make “if and only if”.
+189	“Unless” introduces the exception: “I go out, unless it rains” means “if it does not rain, I go out”. It does not say what I will do if it rains, even though in everyday language that is usually implied.
+190	#Valid and invalid arguments
+191	An argument is **valid** if it cannot happen that the premises are true and the conclusion false. Starting from $1$ there are four possible moves, and only two work. All of them can be read off the two circles, with $2$ inside $3$.
+192	I know that
+193	I conclude
+194	Valid?
+195	Why
+196	yes
+197	in the small one means in the large one
+198	outside the large one means outside the small one
+199	no
+200	in the large one can be outside the small one
+201	outside the small one can be in the large one
+202	The first two have Latin names, __modus ponens__ and __modus tollens__. The last two are the most common mistakes, outside mathematics too.
+203	Implications can also be lined up: from $1$ and $2$ follows $3$. They are three circles one inside another. Every chain of steps in a proof works this way.
+204	**Valid does not mean true.** They are two separate questions:
+205	“Every even number is a multiple of 4; 6 is even; so 6 is a multiple of 4.” The form is valid, the conclusion is false: the fault lies with the first premise, which is false.
+206	“Every multiple of 4 is even; 8 is even; so 8 is a multiple of 4.” True premises, true conclusion, invalid argument. With 6 in place of 8 the same pattern leads to a false conclusion.
+207	#“For every” and “there exists”
+208	#Two ways to close a predicate
+209	“$1$” is neither true nor false. It becomes a proposition if you say for which $2$ you are asserting it.
+210	**For every**, symbol $1$: “for every $2$, $3$”. False: 1 does not work.
+211	**There exists**, symbol $1$: “there exists $2$ such that $3$”. True: 4 works. “There exists” means “there is at least one”; there may be many.
+212	On a finite set they are nothing new. If $1$ and $2$ is a predicate:
+213	“For every” is a long “and”, “there exists” is a long “or”. Everything else in this part follows from here.
+214	#One example does not prove, one counterexample refutes
+215	Take the formula $1$ and try the first values.
+216	They are all prime, including those hidden by the dots: forty cases out of forty. It is tempting to say “for every natural $1$, $2$ is prime”. But with $3$:
+217	It is not prime. The formula is Euler’s, and it is a good antidote to trusting examples.
+218	A long “and” is true only if all its pieces are true, and it is false as soon as one falls. A long “or” works the other way round.
+219	To show it is true
+220	To show it is false
+221	an argument that holds for all of them
+222	a **counterexample** is enough
+223	one example is enough
+224	an argument that rules them all out
+225	#Negating a quantifier
+226	The opposite of “all the students passed the exam” is whatever is enough to make it false: __at least one__ did not pass. “Nobody passed” is much more than that.
+227	It is De Morgan applied to the long “and”: negated, it becomes a long “or”, and each piece is negated.
+228	Negating swaps “for every” and “there exists”, and the negation moves on to what follows.
+229	With nested sentences, proceed from the left, one quantifier at a time. Let us negate “every student passed at least one test”:
+230	“Every student…” becomes “there is a student for whom it is not true that they passed at least one test”.
+231	“It is not true that they passed at least one” becomes “they failed them all”.
+232	Result: “there is a student who failed all the tests”.
+233	#“For every” on an empty set
+234	“All odd multiples of 4 are greater than 100”: true or false? There are no odd multiples of 4. Let us use the negation: the sentence is false if there exists an odd multiple of 4 that is not greater than 100. None exists, so the sentence is not false: it is true.
+235	We say it is “vacuously” true. It is the same argument as for $1$ and for the implication with a false hypothesis: there is nobody to refute it. On the other hand, it says nothing useful.
+236	#The order of quantifiers matters
+237	Compare two sentences about the integers:
+238	$1$, that is, “for every number there is a larger one”;
+239	$1$, that is, “there is a number larger than all of them”.
+240	The words are the same, but the first is true ($1$ is enough) and the second is false. In the first, $2$ is chosen __after__ seeing $3$, and can change with $4$. In the second, $5$ is chosen __first__, and must work for all of them.
+241	A dot at $1$ means “for this pair the sentence is true”. On the left every $2$ finds its $3$, but the $4$ are different. On the right a single $5$ works for all the $6$.
+242	The figure also shows that the two cases are not on the same footing: if a row is full, every column has a dot. So “$1$” implies “$2$”, but not the other way round.
+243	#Quantifiers and connectives together
+244	“Every multiple of 4 is even” is about __some__ numbers, the multiples of 4, but it can be written as a sentence about __all__ of them: for every $1$, if it is a multiple of 4 then it is even. With “there exists”, instead, the right connective is “and”: “there is an even prime number” means that there exists an $2$ that is prime __and__ even.
+245	In full
+246	Negation
+247	Every $1$ is $2$
+248	Some $1$ is $2$
+249	The first row combines two rules we have already seen: under negation, “for every” becomes “there exists” (4.3) and “if… then” becomes “and not” (3.4).
+250	“For every”, which is a long “and”, can be distributed over an “and”. Over an “or” it cannot:
+251	“every integer is even or odd” is true;
+252	“every integer is even, or every integer is odd” is false.
+253	With “there exists” the opposite happens: it distributes over “or”, not over “and”.
+254	#“There exists exactly one”, and unspoken “for every”
+255	$1$ means “there exists exactly one”. That is two statements, to be checked separately: there is __at least__ one, and there is __at most__ one. Among the real numbers $2$ has only one solution. $3$ has two: uniqueness fails. $4$ has none: existence fails.
+256	For uniqueness the usual method is to suppose you have two and show that they coincide. If $1$ and $2$, then $3$, and dividing by 3 gives $4$.
+257	In mathematics “for every” is often left unwritten. “A multiple of 4 is even” is about all multiples of 4, not about one. And equalities with letters come in two kinds, which are written in the same way:
+258	$1$ is true __for every__ $2$: it is an **identity**, a rule of calculation;
+259	$1$ is a predicate, true only for $2$: it is an **equation**, a question.
+260	Chapters 2 and 3 deal with the first kind, Chapter 4 with the second.
+261	What is left open
+262	Here “set” has remained an intuitive word: “a collection of objects”. For almost the whole manual that is enough. But if you allow any collection at all to be formed, you arrive at contradictions. The most famous is Bertrand Russell’s: does the set $1$ of all sets that do not contain themselves contain itself? If it does, by definition it should not; if it does not, by definition it should. The precise rules that avoid such contradictions, the Zermelo-Fraenkel axioms, are in the Mathematical Logic module of Part V.
+263	#First proofs
+264	A proof is a chain of implications that starts from known things and arrives at the claim. Part II teaches how to write them; here four patterns are enough, so that you recognize them when they appear. Each one comes from a rule in parts 3 and 4.
+265	#Direct: from the hypothesis to the conclusion
+266	**The sum of two odd numbers is even.**
+267	An odd number is made of pairs plus one single dot. Put two of them together and the single dots form a pair: $1$.
+268	The figure shows the idea with 5 and 7. For all odd numbers we need letters. Two odd numbers can be written $1$ and $2$, with $3$ and $4$ integers. The sum is
+269	It is 2 times an integer, so it is even.
+270	There are two letters because there are two numbers. If you wrote $1$ for both, you would only prove that an odd number added __to itself__ gives an even one.
+271	#By contrapositive: from the negated conclusion to the negated hypothesis
+272	**If $1$ is not a multiple of 3, then $2$ is not a multiple of 3.**
+273	Starting from “$1$ is not a multiple of 3” is awkward: it says what a number is __not__. The contrapositive starts from positive information: if $2$ is a multiple of 3, then $3$ is a multiple of 3. Indeed, if $4$, then $5$.
+274	The two sentences are equivalent (3.5), so the first is proved as well. This is worth doing when the negated conclusion gives more material to work with.
+275	#By contradiction: the negation leads to something impossible
+276	To prove $1$, suppose $2$ and reason correctly until you reach something impossible. A valid argument does not lead from true to false, so $3$ was false.
+277	**There are infinitely many prime numbers.** The idea is Euclid’s, and it is more than two thousand years old.
+278	Suppose there are finitely many. Then we can list them all: $1$.
+279	Multiply them together and add 1: $1$.
+280	Dividing $1$ by any one of the primes in the list leaves remainder 1. So none of them divides $2$.
+281	But $1$ is greater than 1, and every integer greater than 1 is a product of primes (Chapter 0, section 1.6). So there is a prime that divides it.
+282	That prime is not in the list, although the list was supposed to contain them all. Contradiction.
+283	$1$ itself need not be prime. With the primes up to 13 we get $2$. The new primes are its factors, 59 and 509.
+284	#By cases: a partition, and an argument for each piece
+285	**For every integer $1$, the number $2$ is even.**
+286	By the distributive property $1$. The integers are divided into even and odd, and there is nothing else.
+287	If $1$ is even, the first factor is even, and so is the product.
+288	If $1$ is odd, $2$ is even, and so is the product.
+289	The two cases cover all the integers, so the sentence holds for every $1$. If a case is missing, there is no proof.
+290	#Three things that are not proofs
+291	**Many examples.** This is the case of $1$.
+292	**A figure on its own.** It suggests the idea, but it shows one case. It counts when the argument it contains can be repeated for all the others, and that argument has to be stated.
+293	**Starting from the claim and arriving at something true.** From $1$, squaring, we get $2$. The point of arrival is true, the starting point is not. A chain of $3$ can be travelled in one direction only, and the right one goes from known things to the claim.
+294	A fifth pattern is missing, induction, which is needed for sentences like “for every natural $1$”. It is in Chapter 20.
+295	#Common mistakes
+296	Confusing “is an element of” with “is contained in”
+297	Wrong
+298	Right
+299	$1$ &nbsp; and &nbsp; $2$
+300	How to notice: the elements of $1$ are written between the braces, and they are 1 and 2. The expression $2$ is not in the list.
+301	Taking the empty set for zero
+302	$1$ has one element, the number 0. $2$ has none.
+303	It matters in equations: “the solution is 0” and “there are no solutions” are two different answers.
+304	Adding two groups that overlap
+305	18 drink coffee and 14 tea, so 32 drink something.
+306	Subtract the 6 counted twice: $1$.
+307	How to notice: always ask whether an element can be in both groups. Only groups with nothing in common can be added without corrections.
+308	Negating without swapping “and” with “or”
+309	The opposite of “$1$ and $2$” is “$3$ and $4$”.
+310	“$1$ **or** $2$”.
+311	How to notice: no number is both less than 2 and at least 5. A sentence and its negation must share out all the numbers, leaving none out.
+312	Using the converse as if it came for free
+313	“If it rains the street is wet. The street is wet, so it rained.”
+314	“The street is not wet, so it did not rain.” This is the contrapositive.
+315	How to notice: look for another way of getting the conclusion. The street cleaners may have come by.
+316	Negating “all” with “none”
+317	The opposite of “all swans are white” is “no swan is white”.
+318	“There is at least one swan that is not white.”
+319	How to notice: with white swans and black swans, both sentences would be false. A sentence and its negation cannot be false together.
+320	Concluding from many examples
+321	“I tried it with ten numbers and it always works, so it is true.”
+322	Examples help you form an idea or find a counterexample. For a “for every” you need an argument.
+323	$1$ gives a prime number for 40 values in a row, and at the forty-first it stops.
+324	Reading “only if” as “if”
+325	“I pass only if I study” means: if I study, I pass.
+326	It means: if I pass, I studied. Studying is necessary; it is not said to be enough.
+327	How to notice: ask what would refute the sentence. Here it is someone who passes without having studied, not someone who studies and does not pass.
+328	Proving by starting from the claim
+329	“I want to prove $1$. From $2$ I derive $3$, which is true. So $4$ is true.”
+330	Start from known things and arrive at $1$. Or check that every step is a $2$.
+331	How to notice: the same method would “prove” that $1$, by squaring.
+332	#Exercises
+333	Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution.
+334	Level 1: mechanical
+335	Let $1$ be the set of positive divisors of 12 and $2$ that of the positive divisors of 18. List the elements of $3$, $4$, $5$, $6$. What does the largest element of $7$ represent?
+336	Solution
+337	$1$ and $2$.
+338	The intersection contains the common divisors. The largest, 6, is the GCD of 12 and 18.
+339	Let $1$. Which of these expressions are true?|a) $2$|b) $3$|c) $4$|d) $5$|e) $6$|f) $7$
+340	The elements of $1$ are three: the number 1, the set $2$, the number 2.
+341	a) True: $1$ is in the list. b) Also true, for another reason: the number 1 is an element of $2$.
+342	c) False: the list contains 2, not $1$. d) True.
+343	e) False: the empty set is not in the list. f) True, as for every set.
+344	Let $1$ and $2$, intervals of $3$. Find $4$, $5$, $6$ and $7$.
+345	$1$: 2 is included because it is in both, and so is 4.
+346	$1$: here 2 is excluded, precisely because it belongs to $2$.
+347	$1$: under negation, included and excluded endpoints swap.
+348	Which of these are partitions of $1$? If they are not, say which condition fails.|a) the negatives, $2$, the positives|b) the multiples of 2 and the multiples of 3|c) the numbers less than 10 and those greater than 10
+349	a) Yes: every integer is in exactly one of the three.
+350	b) No, for two reasons. 6 is in both, so they are not disjoint. 1 is in neither, so they do not cover everything.
+351	c) No: they are disjoint, but 10 is missing.
+352	Write each sentence in the form “if… then…”.|a) I win only if I play.|b) One click is enough to buy.|c) Every square is a rhombus.|d) I stay at home, unless it stops raining.
+353	a) If I win, then I played.
+354	b) If I click, then I buy.
+355	c) If a figure is a square, then it is a rhombus.
+356	d) If it does not stop raining, then I stay at home.
+357	a) and b) go in opposite directions: playing is necessary for winning, the click is sufficient for buying.
+358	Write the negation of:|a) $1$|b) “$2$ or $3$”|c) “all cats are black”|d) “there exists an even prime number”|e) “if it rains, the match is cancelled”
+359	a) $1$.
+360	b) $1$ and $2$.
+361	c) There is at least one cat that is not black.
+362	d) No prime number is even. (It is false, because 2 is prime: indeed the original sentence is true.)
+363	e) It rains and the match is not cancelled.
+364	Write the converse and the contrapositive of “if $1$ is a multiple of 10, then it is a multiple of 5”. Which are true?
+365	The sentence is true: $1$.
+366	Converse: “if $1$ is a multiple of 5, then it is a multiple of 10”. False: 15.
+367	Contrapositive: “if $1$ is not a multiple of 5, then it is not a multiple of 10”. True, because it is equivalent to the original sentence.
+368	Level 2: reasoning
+369	In a group of 40 people 25 speak English, 18 French, 5 neither language. How many speak both? How many speak only English?
+370	At least one language: $1$. From the union formula: $2$, so $3$.
+371	English only: $1$. Check: French only 10, and $2$.
+372	What can you say about $1$ and $2$ if $3$? And if $4$? Use a drawing to help.
+373	$1$ says that if you keep only the elements of $2$ that are in $3$, none is lost. So $4$.
+374	$1$ says that adding the elements of $3$ to $2$ brings nothing new. So $4$.
+375	Show that the multiples of both 4 and 6 are exactly the multiples of 12.
+376	First inclusion: $1$, so every multiple of 12 is a multiple of 4 and of 6.
+377	Second inclusion: let $1$ be a multiple of 4 and of 6. Being a multiple of 6, it is $2$. Dividing by 2, $3$ must be even, because $4$ is a multiple of 4. If $5$ were odd, $6$ would be odd, so $7$ and $8$.
+378	Four cards have a number on one side and a color on the other. You see: **8**, **5**, **blue**, **red**. Which cards must you turn over, and only those, to check the rule “if the number is even, the back is blue”?
+379	The rule is broken only by a card with an even number and a back that is not blue. Turn over the cards that could be like that: **8** (it might have red behind it) and **red** (it might have an even number behind it).
+380	The 5 is not needed: the rule says nothing about odd numbers. Neither is the blue: if there were an odd number behind it, the rule would not be broken. Turning over the blue means checking the converse.
+381	It is a variant of a famous experiment by the psychologist Peter Wason (1966). Most people get it wrong, usually by choosing the 8 and the blue.
+382	Is the first condition necessary, sufficient, both or neither, for the second?|a) $1$ is even; $2$ is a multiple of 6.|b) $3$; $4$.|c) $5$ or $6$; $7$.
+383	a) Necessary, not sufficient: every multiple of 6 is even, but 2 is even and is not a multiple of 6.
+384	b) Sufficient, not necessary: $1$ also has a positive square.
+385	c) Both: if a factor is zero the product is zero, and if neither of them is zero the product is not (contrapositive).
+386	Which arguments are valid?|a) If it snows, the school is closed. The school is open. So it is not snowing.|b) If it snows, the school is closed. It is not snowing. So the school is open.|c) If I study, I pass. If I pass, I celebrate. I did not celebrate. So I did not study.
+387	a) Valid: from the negated conclusion we go back to the negated hypothesis.
+388	b) Not valid: the school may be closed for another reason, for example because it is Sunday.
+389	c) Valid: the two implications in a row give “if I study, I celebrate”, and then we use the contrapositive.
+390	True or false, with $1$ and $2$ integers?|a) $3$|b) $4$|c) $5$|d) $6$
+391	a) True: $1$, which changes with $2$.
+392	b) False: a single $1$ would have to be the opposite of every number.
+393	c) True: $1$ works for every $2$.
+394	d) False: counterexample $1$. It would take $2$, which is not an integer.
+395	Negate “every customer bought at least one book that costs more than 10 euros”.
+396	“There is a customer who did not buy any book costing more than 10 euros.” That is: all the books they bought cost at most 10 euros.
+397	A customer who bought nothing falls under the negation: “all the books they bought cost at most 10 euros” is vacuously true.
+398	Compare, with $1$ real:|a) “there exists $2$ such that $3$, and there exists $4$ such that $5$”|b) “there exists $6$ such that $7$ and $8$”|Are they equivalent? What changes?
+399	a) is true: 1 for the first part, $1$ for the second. b) is false: no number is both positive and negative.
+400	In a) the letter $1$ appears in two separate sentences and can stand for two different numbers. In b) it must be the same one. “There exists” does not distribute over “and”.
+401	Find the mistake. “I prove that the sum of two odd numbers is a multiple of 4 minus 2. Two odd numbers can be written $1$ and $2$. The sum is $3$, that is $4$.”
+402	The conclusion is false: $1$, which is not a multiple of 4 minus 2.
+403	The mistake is using the same letter for two arbitrary numbers: this only proves that an odd number added to itself has that form. We need $1$ and $2$, and the sum is $3$: even, and nothing more.
+404	Level 3: challenge
+405	Prove that, for $1$ an integer, if $2$ is even then $3$ is even. Hint: move to the contrapositive.
+406	The contrapositive is “if $1$ is odd then $2$ is odd”. An odd number can be written $3$.
+407	With the distributive property:
+408	It is an even number plus 1, so it is odd. The contrapositive is true, and so is the original sentence.
+409	Starting from “$1$ is even” would have been awkward: from a square it is not easy to get back to $2$. This result is needed in Chapter 5 for $3$.
+410	How many subsets of $1$ contain $2$? How many contain $3$ but not $4$?
+411	The decision about $1$ is already made: four are left. $2$, half of the total.
+412	If the decisions about $1$ and $2$ are already made, three are left: $3$.
+413	On an island every inhabitant either always tells the truth or always lies. You meet Ada and Bea. Ada says: “At least one of the two of us always lies”. Who is who?
+414	Suppose Ada lies. Then “at least one of us lies” would be true, precisely because of her. But a liar does not say true things: impossible.
+415	So Ada tells the truth, and her sentence is true: at least one of the two lies. It is not Ada, so it is Bea.
+416	Puzzles of this kind were made famous by the logician Raymond Smullyan.
+417	Prove by contradiction that there is no positive rational number smaller than all the others. Why does the same argument not work with the positive integers?
+418	Suppose there is one, and call it $1$. Then $2$ is rational, is positive and is less than $3$. But $4$ was the smallest: contradiction.
+419	With integers the step “$1$ is still of the right kind” fails: half of 1 is not an integer. Indeed 1 is the smallest positive integer.
+420	Where is the mistake? Let $1$, with $2$ different from zero. Then $3$. Subtracting $4$: $5$, that is $6$. Dividing: $7$. Since $8$, we have $9$, so $10$.
+421	That $1$ is $2$ can be checked with the distributive property: $3$. Up to there everything is right.
+422	The mistake is the division by $1$, which is zero because $2$. The line before said $3$, which is true; the one after is false.
+423	The step “divide both sides” is a $1$ only if the divisor is not zero. It is the same mistake as in $2$, but hidden by a letter.
+424	#Summary sheet
+425	If the line under a rule no longer tells you anything, go back to the section indicated.
+426	A set answers only “is it in or not?”. (1.1)
+427	Element inside a set; set inside a set. (1.3)
+428	$1$ always
+429	In the empty set there is nobody to refute it. (1.3)
+430	$1$ elements, $2$ subsets
+431	One “in or out” choice for each element. (1.4)
+432	The common part was counted twice. (2.2)
+433	$1$: $2$ and $3$
+434	Double inclusion: two things to prove. (2.3)
+435	The ordered pairs fill a grid. (2.4)
+436	“or” includes “both”
+437	Convention: it matches the union. (3.2)
+438	For an “and” to fall it is enough that one piece falls. (3.3)
+439	For an “or” to fall all the pieces must fall. (3.3)
+440	$1$ false only with $2$ true, $3$ false
+441	Circle inside a circle; a broken promise. (3.4)
+442	It is the only case in which the promise is broken. (3.4)
+443	$1$ is equivalent to $2$
+444	Outside the large circle you are also outside the small one. The converse is another matter. (3.5)
+445	$1$ sufficient, $2$ necessary
+446	In $1$: $2$ is the small circle, $3$ the large one. (3.5)
+447	$1$ adds solutions, $2$ loses them
+448	Squaring; dividing by something that may be zero. (3.6)
+449	$1$: one counterexample is enough. $2$: one example is enough
+450	“For every” is a long “and”, “there exists” a long “or”. (4.1, 4.2)
+451	De Morgan on the long “and” and on the long “or”. (4.3)
+452	$1$ is not $2$
+453	One dot per column, or one full row. (4.5)
+454	$1$ is $2$
+455	Square: included. Round: excluded. (1.5)
+456	“In A and not in B”. (2.5)
+457	Three sets: $1$ singles, $2$ pairs, $3$ triple
+458	Whoever is in all three is counted 3 times and removed 3. (2.6)
+459	Partition: covers everything, without overlaps
+460	Every element is in one piece and only one. (2.7)
+461	$1$ is equivalent to $2$
+462	The promise is kept if the condition does not occur, or if you do what you promised. (3.7)
+463	“$1$ only if $2$” is $3$
+464	Without Q, no P: it is the contrapositive. (3.8)
+465	Every $1$ is $2$: $3$. Some $4$ is $5$: $6$
+466	With “for every” you narrow down with an “if”, with “there exists” you add a request. (4.6)
+467	$1$: at least one and at most one
+468	Existence and uniqueness are proved separately. (4.7)
+469	Direct, contrapositive, contradiction, cases
+470	Four patterns, from the rules for “if… then” and from partitions. (part 5)
+471	#Final test
+472	Twelve exercises, closed book, in 70 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.
+473	**You move on to Chapter 2 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises.
+474	“Every multiple of 6 is a multiple of 3.” Which of these arguments are valid, and why?|a) 15 is a multiple of 3, so it is a multiple of 6.|b) 20 is not a multiple of 3, so it is not a multiple of 6.
+475	True or false?|a) $1$|b) $2$|c) $3$|d) $4$
+476	A set has 6 elements.|a) How many subsets does it have?|b) How many of these contain a given element? Explain how you counted.
+477	Out of 50 people, 32 have a car license, 15 a motorcycle license, 12 both.|a) How many have at least one?|b) How many have none?
+478	Let $1$ and $2$. Find:|a) $3$|b) $4$
+479	Write the negation of “if the light is red, all the cars stop”.
+480	Consider “if $1$ is a multiple of 9, then it is a multiple of 3”. Write:|a) the converse|b) the contrapositive|For each one say whether it is true, and why.
+481	True or false, and why: “for every integer $1$, if $2$ is a multiple of 6 and of 4, then it is a multiple of 24”.
+482	Write the truth table of $1$ and that of $2$. What do you conclude?
+483	Prove that the sum of a multiple of 6 and a multiple of 4 is always even.
+484	With $1$ and $2$ integers, true or false, and why:|a) $3$|b) $4$
+485	Explain in a few lines why the sentence “all the elements of the empty set are green” is true.
+486	When you have finished the test, correct it with the [[solutions]], which are on a separate page. Write down your score and which exercises you got wrong.
+487	Mathematics Manual, Chapter 1. The results of theory, exercises and test are checked by a program.
+488	Final test solutions
+489	To be opened only after finishing the test. For each exercise you will find the solution and the section to review if you got it wrong.
+490	How to mark
+491	1 point per exercise, divided equally among the requests. Where a reason is asked for, no reason means no point. Threshold: 10 out of 12.
+492	a) Not valid: it uses the converse. Being a multiple of 3 is not enough to be a multiple of 6, and indeed 15 is not one.
+493	b) Valid: it is the contrapositive. If 20 were a multiple of 6 it would be a multiple of 3.
+494	To review: 3.5 and 3.9.
+495	a) False: the empty set has no elements. b) True. c) False: $1$ is an element, $2$ is not. d) True.
+496	To review: 1.1 and 1.3.
+497	a) One “in or out” choice for each of the 6 elements: $1$.
+498	b) The choice about the given element is already made, 5 are left: $1$.
+499	To review: 1.4.
+500	a) $1$ &nbsp; b) $2$
+501	To review: 2.2. If you answered 47, you counted the 12 people with both licenses twice.
+502	a) $1$ &nbsp; b) $2$
+503	To review: 1.5 and 3.3. The endpoints matter: 7 is in both intervals, and $1$ is not in A, so it is in the complement.
+504	“The light is red and at least one car does not stop.”
+505	To review: 3.4 and 4.3. Two steps are needed: the negation of “if… then” and that of “all”. Half a point if only one is right.
+506	a) “If $1$ is a multiple of 3, then it is a multiple of 9.” False: 6 is a multiple of 3 and not of 9.
+507	b) “If $1$ is not a multiple of 3, then it is not a multiple of 9.” True: it is equivalent to the original sentence, which is true because $2$.
+508	To review: 3.5.
+509	False. Counterexample: 12 is a multiple of 6 and of 4, but not of 24.
+510	To review: 2.3 and 4.2. Any multiple of 12 that is not a multiple of 24 works, such as 36.
+511	The two columns are equal: $1$ and $2$ are equivalent. In words: the promise is kept if the hypothesis does not occur, or if the conclusion is true.
+512	To review: 3.2, 3.4 and 3.7.
+513	A multiple of 6 can be written $1$, a multiple of 4 can be written $2$, with $3$ and $4$ integers.
+514	$1$: it is 2 times an integer, so it is even.
+515	To review: 5.1. Numerical examples only: zero points. The same letter for both numbers: half a point.
+516	a) True: for every $1$ take $2$, which is an integer.
+517	b) False: a single $1$ would have to work for all the $2$. With $3$ you need $4$, with $5$ you need $6$.
+518	To review: 4.5.
+519	The sentence is false only if there exists an element of the empty set that is not green. But the empty set has no elements, so a counterexample cannot exist. The sentence is not false, therefore it is true.
+520	To review: 1.3 and 4.4. The answer must go through the missing counterexample. “It is a convention” is not enough.
+521	Mathematics Manual, Chapter 1, final test solutions. Results checked by a program.
+F1	Four sets one inside another: the naturals N inside the integers Z, inside the rationals Q, inside the reals R. Minus 3 is in Z but not in N, one half in Q but not in Z, the square root of 2 and pi in R but not in Q.
+F2	Tree of three yes-or-no choices: is a in? is b in? is c in? The choices produce eight branches, that is, the eight subsets of {a, b, c}, from the whole set to the empty set.
+F3	yes
+F4	no
+F5	Four diagrams with two circles A and B. In green: the union, that is, both circles; the intersection, the common part; the difference A minus B; the complement of A, that is, everything outside A.
+F6	A ∪ B (union)
+F7	A ∩ B (intersection)
+F8	A ∖ B (difference)
+F9	complement of A
+F10	Diagram with two circles. Coffee only 12, both 6, tea only 8, outside the circles 4. Total 30.
+F11	coffee: 18
+F12	tea: 14
+F13	Grid of 4 by 3 points: each point is a pair with the first element in A and the second in B. The points (1, 3) and (3, 1) are different.
+F14	Two circles A and B. In green the two parts that are in only one circle; the common part is white.
+F15	Three intersecting circles. English only 15, French only 11, German only 8, English and French 7, English and German 5, French and German 4, all three 3, none 7.
+F16	English: 30
+F17	French: 25
+F18	German: 20
+F19	Three columns of integers. Remainder 0: minus 3, 0, 3, 6. Remainder 1: minus 2, 1, 4, 7. Remainder 2: minus 1, 2, 5, 8.
+F20	remainder 0
+F21	remainder 1
+F22	remainder 2
+F23	… and so on, up and down
+F24	Two number lines. Above, the stretch from 2 included to 5 excluded. Below, all the rest: the numbers less than 2 and those from 5 up, with 5 included.
+F25	2 ≤ x &lt; 5
+F26	the negation: x &lt; 2 or x ≥ 5
+F27	Two diagrams. On the left only what is outside both circles is green: the complement of the union. On the right everything except the common part is green: the complement of the intersection.
+F28	outside A ∪ B
+F29	= outside A and outside B
+F30	outside A ∩ B
+F31	= outside A or outside B
+F32	The circle of multiples of 4 is entirely inside the circle of even numbers. Inside both: 4, 8, 12. Only among the even numbers: 2, 6, 10. Outside: 3, 5, 7, 9. No number is a multiple of 4 without being even.
+F33	even
+F34	multiples of 4
+F35	neither
+F36	Two four by four grids. On the left every column has a dot, in different rows. On the right all the dots are in the same row, which is full.
+F37	for every x there exists y
+F38	every column has a dot
+F39	there exists y for every x
+F40	one row is full
+F41	5 and 7 drawn as pairs of dots plus one single dot. Together they make 12 dots, all in pairs.

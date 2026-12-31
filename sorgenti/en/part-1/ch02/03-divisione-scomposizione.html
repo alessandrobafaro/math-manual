@@ -1,0 +1,193 @@
+<section id="divisione">
+<h2><span class="n">5</span>Dividing polynomials</h2>
+
+<h3><span class="n">5.1</span>Dividing by a monomial</h3>
+<p>Dividing is multiplying by the reciprocal, so the distributive property holds: divide each term.</p>
+\[ (6x^3 - 9x^2 + 3x) \div 3x = 2x^2 - 3x + 1 \]
+<p>The last term is 1, not 0: \(3x \div 3x = 1\). <strong>Check:</strong> \(3x(2x^2 - 3x + 1)\) gives back the original polynomial.</p>
+<p>The reverse does not hold. A monomial divided by a sum cannot be split: \(\frac{12}{2 + 4} = 2\), while \(\frac{12}{2} + \frac{12}{4} = 9\).</p>
+
+<h3><span class="n">5.2</span>Division with remainder</h3>
+<p>With integers, \(47 = 7 \cdot 6 + 5\): you remove groups of 7 until what is left is smaller than 7. With polynomials the idea is identical, but “smaller” means <strong>of lower degree</strong>.</p>
+<div class="rule-box">
+  <p class="tag">Division with remainder</p>
+  \[ A(x) = B(x) \cdot Q(x) + R(x) \]
+  <p>\(Q\) is the quotient. The remainder \(R\) is zero or has lower degree than \(B\).</p>
+</div>
+<p>Let us divide \(2x^3 - 3x^2 + 4x + 5\) by \(x^2 - x + 2\). Each step has a single purpose: <strong>eliminate the term of highest degree</strong>.</p>
+<ol>
+  <li>To get \(2x^3\) from \(x^2\), multiply by \(2x\). Subtract \(2x \cdot (x^2 - x + 2) = 2x^3 - 2x^2 + 4x\). That leaves \(-x^2 + 5\).</li>
+  <li>To get \(-x^2\) from \(x^2\), multiply by \(-1\). Subtract \(-1 \cdot (x^2 - x + 2) = -x^2 + x - 2\). That leaves \(-x + 7\).</li>
+  <li>\(-x + 7\) has degree 1, the divisor has degree 2. We cannot go on.</li>
+</ol>
+<p>In columns it is written like this:</p>
+<figure>
+<!--FIG:scala-->
+<figcaption>On the right the divisor and, below it, the quotient. The yellow rows are the products with their signs already changed, so you only have to add.</figcaption>
+</figure>
+<p>The quotient is \(2x - 1\), the remainder \(-x + 7\). <strong>Check:</strong></p>
+\[ \begin{aligned} & (x^2 - x + 2)(2x - 1) - x + 7 \\ &= 2x^3 - 3x^2 + 5x - 2 - x + 7 \\ &= 2x^3 - 3x^2 + 4x + 5 \end{aligned} \]
+<p>Two warnings. The dividend must be ordered, and missing terms must be written with coefficient 0, otherwise the columns do not match. And the procedure always ends, because the degree drops at every step.</p>
+
+<h3><span class="n">5.3</span>There is only one result</h3>
+<p>Can two people doing the same division find different quotients, both right? No. Suppose we have two results:</p>
+\[ BQ_1 + R_1 = BQ_2 + R_2 \]
+<p>Moving the terms: \(B(Q_1 - Q_2) = R_2 - R_1\). If \(Q_1\) and \(Q_2\) were different, the left side would be a polynomial of degree at least that of \(B\), because degrees add up in a product (3.4). But on the right the degree is lower than that of \(B\). Contradiction. So \(Q_1 = Q_2\), and consequently \(R_1 = R_2\).</p>
+<p>In practice: <strong>if you find, in any way at all, \(Q\) and \(R\) that satisfy the equality, with \(R\) of low enough degree, they are the right ones.</strong> We will use this shortly.</p>
+
+<h3><span class="n">5.4</span>The remainder theorem</h3>
+<p>The most important case is the first-degree divisor \(x - a\). The remainder must have degree 0 (or be zero): it is a number \(R\).</p>
+\[ P(x) = (x - a) \cdot Q(x) + R \]
+<p>The equality holds for every \(x\). So we can choose the value that makes the quotient disappear, that is \(x = a\):</p>
+\[ P(a) = 0 \cdot Q(a) + R = R \]
+<div class="rule-box">
+  <p class="tag">Remainder theorem</p>
+  <p>The remainder of the division of \(P(x)\) by \(x - a\) is \(P(a)\).</p>
+</div>
+<p>To find the remainder of \(x^3 - 2x + 5\) divided by \(x - 2\) there is no need to divide: \(8 - 4 + 5 = 9\). If the divisor is \(x + 2\), write \(x - (-2)\): the value to substitute is \(-2\), and the remainder is \(-8 + 4 + 5 = 1\).</p>
+<p>A number \(a\) for which \(P(a) = 0\) is called a <strong>root</strong> (or zero) of \(P\). The word is the same as in “square root”, but the meaning is different. For roots the theorem becomes:</p>
+<div class="rule-box">
+  <p class="tag">Factor theorem (Ruffini’s theorem)</p>
+  <p>\(a\) is a root of \(P(x)\) <strong>if and only if</strong> \(P(x)\) is divisible by \(x - a\).</p>
+</div>
+<p>The two directions: if \(P(a) = 0\) the remainder is zero, so \(P(x) = (x - a)Q(x)\). Conversely, if \(P(x) = (x - a)Q(x)\), substituting \(a\) gives zero.</p>
+<p>It is the bridge between two worlds. On one side “for which numbers is it zero?”, on the other “how does it factor?”. They are the same question.</p>
+
+<h3><span class="n">5.5</span>Synthetic division (Ruffini’s rule), and why it works</h3>
+<p>To divide by \(x - a\) there is a shortcut that uses only the coefficients. Let us build it for a polynomial of degree 3, \(c_3x^3 + c_2x^2 + c_1x + c_0\). The quotient has degree 2: call it \(px^2 + qx + r\), with remainder \(s\). Multiply:</p>
+\[ \begin{aligned} & (x - a)(px^2 + qx + r) + s \\ &= px^3 + (q - ap)x^2 \\ &\quad + (r - aq)x + (s - ar) \end{aligned} \]
+<p>To get the original polynomial, just make the coefficients match, one at a time:</p>
+\[ \begin{aligned} p &= c_3 \\ q &= c_2 + a \cdot p \\ r &= c_1 + a \cdot q \\ s &= c_0 + a \cdot r \end{aligned} \]
+<p>By section 5.3 these really are the quotient and the remainder. Every line says the same thing: <strong>take the number just found, multiply it by \(a\), add it to the next coefficient</strong>. The synthetic division scheme is only a convenient way of laying out these calculations.</p>
+<p>Example: \((2x^3 - 7x^2 + 5) \div (x - 3)\). The term in \(x\) is missing, so its coefficient is 0.</p>
+<figure>
+<!--FIG:ruffini-->
+<figcaption>The 2 comes down. Then, at each arrow, multiply by 3 and add in the column. The last number is the remainder.</figcaption>
+</figure>
+<p>The coefficients of the quotient start one degree lower: \(2x^2 - x - 3\), with remainder \(-4\). <strong>Check</strong> with the remainder theorem: \(P(3) = 54 - 63 + 5 = -4\).</p>
+<p>The rule holds only for divisors of the form \(x - a\). For \(2x - 1\), divide by \(x - \frac{1}{2}\) and then divide the quotient by 2, because \(2x - 1 = 2\left(x - \frac{1}{2}\right)\). The remainder does not change:</p>
+\[ \begin{aligned} P(x) &= \left(x - \tfrac{1}{2}\right) \cdot Q(x) + R \\ &= (2x - 1) \cdot \frac{Q(x)}{2} + R \end{aligned} \]
+
+<h3><span class="n">5.6</span>How many roots a polynomial can have</h3>
+<p>Let \(P\) have degree \(n\), with a root \(a_1\). Then \(P(x) = (x - a_1)Q(x)\), and \(Q\) has degree \(n - 1\).</p>
+<p>If there is another root \(a_2\), different from the first, substituting it gives \(0 = (a_2 - a_1) \cdot Q(a_2)\). The first factor is not zero, so the second is: \(a_2\) is a root of \(Q\). So every new root removes a first-degree factor, and the degree drops by 1. After \(n\) roots what is left is a nonzero number, which is never zero.</p>
+<div class="rule-box">
+  <p class="tag">Theorem</p>
+  <p>A polynomial of degree \(n\) has <strong>at most</strong> \(n\) different roots.</p>
+</div>
+<p>At most, not exactly: \(x^2 + 1\) is always at least 1, so among the real numbers it has no roots.</p>
+<p>This gives the answer to the question left open in sections 1.3 and 3.1. Take two polynomials \(P\) and \(Q\), of degree at most \(n\), that give the same value at \(n + 1\) different numbers. The difference \(P - Q\) is zero at \(n + 1\) points. If it were not the zero polynomial it would have more roots than its degree allows. So \(P - Q = 0\), and the coefficients coincide.</p>
+<div class="rule-box">
+  <p class="tag">Identity principle for polynomials</p>
+  <p>Two polynomials of degree at most \(n\) that coincide for \(n + 1\) values of \(x\) have the same coefficients, and coincide for all other values.</p>
+</div>
+<p>For polynomials, then, a finite number of trials can become a proof. This does not contradict Chapter 1: it is the theorem that guarantees the “for every”, not the examples. In Part IV the same idea will be used to build curves that pass through given points.</p>
+</section>
+
+<section id="scomposizione">
+<h2><span class="n">6</span>Factoring</h2>
+
+<h3><span class="n">6.1</span>Why factor</h3>
+<p>Factoring a polynomial means writing it as a <strong>product</strong> of polynomials of lower degree. It is the calculation of part 3 done backwards: you start from the pieces and look for a rectangle.</p>
+<figure>
+<!--FIG:ricomporre-->
+<figcaption>The pieces of \(x^2 + 5x + 6\), loose and reassembled: one square of side \(x\), five rectangles with sides 1 and \(x\), six little squares of side 1. The sides of the rectangle are the factors: \((x + 3)(x + 2)\).</figcaption>
+</figure>
+<p>The advantage depends on a property of numbers, the <strong>zero-product property</strong>:</p>
+\[ a \cdot b = 0 \ \Leftrightarrow\ a = 0 \ \lor\ b = 0 \]
+<p>If \(a\) is not zero, you can divide by \(a\) and you find \(b = 0\). The other direction is immediate. It works with 0, not with other numbers: \(a \cdot b = 6\) tells you nothing about \(a\) and \(b\) taken one at a time. This is why in equations we will move everything to one side, until we have zero.</p>
+<p>Multiplying is a procedure, factoring is a search: you have to try. The methods that follow say where to look. In return, checking is always easy: just redo the product.</p>
+
+<h3><span class="n">6.2</span>Taking out a common factor</h3>
+<p>It is the distributive property from right to left. Take out the GCD of the terms (2.4):</p>
+\[ \begin{aligned} & 6x^3y - 9x^2y^2 + 3x^2y \\ &= 3x^2y(2x - 3y + 1) \end{aligned} \]
+<p>Inside the brackets goes the quotient of each term by the factor taken out. A term taken out in full leaves 1, it does not disappear. There are always as many terms inside as there were outside.</p>
+<p>It is the first method to try, always: it makes everything that follows simpler.</p>
+
+<h3><span class="n">6.3</span>Factoring by grouping</h3>
+<p>In \(x^3 - 2x^2 + 3x - 6\) there is no factor common to all the terms. There is one in each half:</p>
+\[ \begin{aligned} & x^3 - 2x^2 + 3x - 6 \\ &= x^2(x - 2) + 3(x - 2) \\ &= (x - 2)(x^2 + 3) \end{aligned} \]
+<p>The second line is not yet a factorization, because the last operation is a sum. It becomes one because the two brackets are <strong>equal</strong>: you take out \((x - 2)\) as if it were a single letter.</p>
+<p>If the brackets come out opposite, take out a minus sign: \(x(x - 2) + 3(2 - x) = x(x - 2) - 3(x - 2)\). If they come out different, try another grouping or another method.</p>
+
+<h3><span class="n">6.4</span>Recognizing special products</h3>
+<ul>
+  <li><strong>Two terms, difference of squares:</strong> \(4x^2 - 25 = (2x + 5)(2x - 5)\).</li>
+  <li><strong>Two terms, cubes:</strong> \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</li>
+  <li><strong>Three terms, two of them squares:</strong> \(9x^2 + 12x + 4\). The bases are \(3x\) and \(2\). The double product is \(2 \cdot 3x \cdot 2 = 12x\): it matches, so it is \((3x + 2)^2\).</li>
+  <li><strong>Four terms, two of them cubes:</strong> check the two terms with the 3, and it may be the cube of a binomial.</li>
+</ul>
+<p>The check on the mixed term cannot be skipped. \(9x^2 + 10x + 4\) has the same squares, but it is not a square.</p>
+<p>Here too \(a\) and \(b\) can be whole expressions:</p>
+\[ \begin{aligned} (x + 1)^2 - 9 &= (x + 1 + 3)(x + 1 - 3) \\ &= (x + 4)(x - 2) \end{aligned} \]
+
+<h3><span class="n">6.5</span>Quadratic trinomials: sum and product</h3>
+<p>Multiplying \((x + m)(x + n)\) gives \(x^2 + (m + n)x + mn\). Conversely, to factor \(x^2 + sx + p\), look for <strong>two numbers with sum \(s\) and product \(p\)</strong>.</p>
+<p>It pays to start from the product, because there are few possibilities. For \(x^2 + 2x - 15\):</p>
+<ul>
+  <li>the product is negative, so the two numbers have opposite signs;</li>
+  <li>the pairs for 15 are 1 and 15, 3 and 5;</li>
+  <li>the sum 2 is obtained with \(5\) and \(-3\).</li>
+</ul>
+\[ x^2 + 2x - 15 = (x + 5)(x - 3) \]
+<p>If the product is positive the signs are equal, and the sum decides which: \(x^2 - 5x + 6 = (x - 2)(x - 3)\).</p>
+<p><strong>With a coefficient in front of \(x^2\).</strong> For \(ax^2 + bx + c\), look for two numbers with sum \(b\) and product \(a \cdot c\), and use them to split the middle term. In \(2x^2 + 7x + 3\) we need sum 7 and product 6: they are 6 and 1.</p>
+\[ \begin{aligned} 2x^2 + 7x + 3 &= 2x^2 + 6x + x + 3 \\ &= 2x(x + 3) + 1(x + 3) \\ &= (x + 3)(2x + 1) \end{aligned} \]
+<p>Why exactly \(a \cdot c\)? If the factorization is \((mx + n)(px + q)\), the product gives</p>
+\[ mp\,x^2 + (mq + np)x + nq \]
+<p>The two pieces of the middle term are \(mq\) and \(np\). Their product is \(mq \cdot np = mp \cdot nq\), that is \(a \cdot c\).</p>
+<p>If \(a\), \(b\), \(c\) are integers and the two integers do not exist, the trinomial does not factor with rational coefficients. Here we use this without proving it: the reason is in Chapter 6, together with a criterion that needs no trial and error.</p>
+
+<h3><span class="n">6.6</span>Looking for roots</h3>
+<p>By the factor theorem every root gives a factor. But trying all numbers is impossible. Fortunately there are few candidates.</p>
+<p>Take \(P(x) = x^3 - 4x^2 + x + 6\) and suppose that \(r\) is an integer root. Then \(r^3 - 4r^2 + r + 6 = 0\), that is</p>
+\[ r \cdot (r^2 - 4r + 1) = -6 \]
+<p>The bracket is an integer, so \(r\) is a divisor of 6. The argument holds whenever the coefficients are integers:</p>
+<div class="rule-box">
+  <p class="tag">Integer roots</p>
+  <p>If the coefficients are integers, every integer root divides the constant term.</p>
+</div>
+<p>The candidates are \(\pm 1, \pm 2, \pm 3, \pm 6\). \(P(1) = 4\), no. \(P(-1) = -1 - 4 - 1 + 6 = 0\), yes. Divide by \(x + 1\) with synthetic division and you get \(x^2 - 5x + 6\). So</p>
+\[ \begin{aligned} P(x) &= (x + 1)(x^2 - 5x + 6) \\ &= (x + 1)(x - 2)(x - 3) \end{aligned} \]
+<p>If the constant term is zero, first take out \(x\).</p>
+<p><strong>Fractional roots.</strong> If the leading coefficient is not 1 there may be a root \(\frac{m}{n}\), in lowest terms. In that case \(m\) divides the constant term and \(n\) divides the leading coefficient. For degree 3 the reason is this. Substituting into \(c_3x^3 + c_2x^2 + c_1x + c_0\) and multiplying by \(n^3\):</p>
+\[ c_3m^3 + c_2m^2n + c_1mn^2 + c_0n^3 = 0 \]
+<p>The first three terms contain \(m\), so \(m\) also divides \(c_0n^3\). But \(m\) and \(n\) have no prime factors in common, so \(m\) divides \(c_0\). In the same way the last three terms contain \(n\), and \(n\) divides \(c_3\).</p>
+<p>For \(2x^3 + x^2 + x - 1\) the candidates are \(\pm 1\) and \(\pm\frac{1}{2}\). The one that works is \(\frac{1}{2}\): \(\frac{1}{4} + \frac{1}{4} + \frac{1}{2} - 1 = 0\). With synthetic division the quotient is \(2x^2 + 2x + 2\), and the 2 can be moved onto the other factor:</p>
+\[ \begin{aligned} & \left(x - \tfrac{1}{2}\right)(2x^2 + 2x + 2) \\ &= (2x - 1)(x^2 + x + 1) \end{aligned} \]
+
+<h3><span class="n">6.7</span>Two moves that extend the methods</h3>
+<p><strong>Give a piece a name.</strong> \(x^4 - 5x^2 + 4\) contains only \(x^2\) and its square. With \(t = x^2\) it becomes \(t^2 - 5t + 4 = (t - 1)(t - 4)\). Going back to \(x\):</p>
+\[ \begin{aligned} & (x^2 - 1)(x^2 - 4) \\ &= (x + 1)(x - 1)(x + 2)(x - 2) \end{aligned} \]
+<p><strong>Add and subtract.</strong> \(x^4 + x^2 + 1\) would be the square of \(x^2 + 1\) if the middle term were \(2x^2\). Add an \(x^2\) and take it away:</p>
+\[ \begin{aligned} x^4 + x^2 + 1 &= (x^4 + 2x^2 + 1) - x^2 \\ &= (x^2 + 1)^2 - x^2 \\ &= (x^2 + 1 + x)(x^2 + 1 - x) \end{aligned} \]
+<p>It is the same idea as completing the square: add the missing piece and keep track of it.</p>
+
+<h3><span class="n">6.8</span>In what order to try, and when to stop</h3>
+<ol>
+  <li><strong>Common factor</strong>, always first.</li>
+  <li><strong>Count the terms.</strong> Two: difference of squares, cubes. Three: square, sum and product. Four: grouping, cube.</li>
+  <li><strong>Integer or fractional roots</strong>, then synthetic division.</li>
+  <li><strong>Look at each factor again.</strong> \(x^4 - 16 = (x^2 + 4)(x^2 - 4)\) is not finished: \(x^2 - 4\) factors further.</li>
+</ol>
+<p>A polynomial that cannot be factored into factors of lower degree is called <strong>irreducible</strong>. It is the analogue of a prime number. How do you know you have arrived?</p>
+<ul>
+  <li><strong>Degree 1:</strong> always irreducible. The degrees of the factors add up, and 1 is not the sum of two positive degrees.</li>
+  <li><strong>Degree 2:</strong> the only possible factorization is into two factors of degree 1, and a factor of degree 1 always has a root. So without roots it does not factor.</li>
+</ul>
+<p>\(x^2 + 9\) is always at least 9: it has no roots, so it is irreducible over the reals. The sum of two squares is not \((x + 3)^2\) and has no formula. \(x^2 + x + 1\) is irreducible too, and completing the square shows it:</p>
+\[ x^2 + x + 1 = \left(x + \frac{1}{2}\right)^2 + \frac{3}{4} \]
+<p>It is always at least \(\frac{3}{4}\).</p>
+<p>Be careful with degree 4: \(x^4 + x^2 + 1\) has no roots, and yet it factors into two factors of degree 2. The root criterion holds for degrees 2 and 3. In degree 3 one of the factors must have degree 1.</p>
+<div class="note">
+  <p class="tag">What is left open</p>
+  <p>“Irreducible” depends on which numbers are allowed. \(x^2 - 2\) does not factor with rational coefficients, but over the reals it becomes \((x + \sqrt{2})(x - \sqrt{2})\): this is discussed in Chapter 5. With complex numbers \(x^2 + 1\) factors too.</p>
+  <p>We will also use the fact that factorization into irreducibles is unique, apart from order and numerical factors, as for the integers. The proof is in the Algebra 1 module of Part III.</p>
+</div>
+
+<h3><span class="n">6.9</span>GCD and LCM of polynomials</h3>
+<p>After factoring, proceed as with numbers. The irreducible factors play the part of prime numbers.</p>
+\[ \begin{aligned} x^2 - 4 &= (x + 2)(x - 2) \\ x^2 + 4x + 4 &= (x + 2)^2 \end{aligned} \]
+<p>The GCD is \(x + 2\), the LCM is \((x + 2)^2(x - 2)\). It is best to leave them factored. They will be the common denominator of Chapter 3.</p>
+<p>If factoring is hard, Euclid’s algorithm works too (Chapter 0, section 1.12): the reason is identical, with division of polynomials in place of division of integers.</p>
+</section>

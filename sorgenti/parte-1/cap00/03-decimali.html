@@ -1,0 +1,97 @@
+<section id="decimali">
+<h2><span class="n">3</span>Numeri decimali</h2>
+
+<h3><span class="n">3.1</span>Un decimale è una frazione con denominatore 10, 100, 1000…</h3>
+<p>Nella scrittura \(0{,}37\) ogni posto vale un decimo del posto alla sua sinistra: 3 decimi e 7 centesimi.</p>
+\[ 0{,}37 = \frac{3}{10} + \frac{7}{100} = \frac{37}{100} \]
+<figure>
+<!--FIG:decimali_zoom-->
+<figcaption>Ingrandendo il tratto tra 0,3 e 0,4 e dividendolo in dieci parti si trovano i centesimi. Ogni cifra in più è un ingrandimento in più.</figcaption>
+</figure>
+<p>Letti come frazioni, i conti con la virgola smettono di essere regole a parte.</p>
+<p><strong>Perché nel prodotto si sommano le cifre decimali.</strong> \(0{,}3 \cdot 0{,}12\) è un prodotto di frazioni:</p>
+\[ 0{,}3 \cdot 0{,}12 = \frac{3}{10} \cdot \frac{12}{100} = \frac{36}{1000} = 0{,}036 \]
+<p>Una cifra decimale più due cifre decimali ne danno tre, perché \(10 \cdot 100 = 1000\).</p>
+<p><strong>Perché moltiplicando per 10 la virgola si sposta.</strong> Ogni cifra passa in un posto che vale dieci volte tanto: \(0{,}37 \cdot 10 = 3{,}7\).</p>
+
+<h3><span class="n">3.2</span>Da frazione a decimale: finito o periodico</h3>
+<p>Per scrivere una frazione come decimale si fa la divisione: \(\frac{3}{8} = 3 : 8 = 0{,}375\). Ma \(\frac{1}{3} = 0{,}333\ldots\) non finisce mai. Da che cosa dipende?</p>
+
+<h4>Quando finisce</h4>
+<p>Un decimale finito è una frazione con denominatore 10, 100, 1000 e così via. Queste potenze di 10 hanno solo i fattori primi 2 e 5, perché \(10 = 2 \cdot 5\).</p>
+<ul>
+  <li>\(\frac{3}{8}\): il denominatore è \(8 = 2^3\). Moltiplicando sopra e sotto per \(5^3 = 125\) diventa \(\frac{375}{1000}\). Finisce.</li>
+  <li>\(\frac{1}{3}\): tutte le frazioni equivalenti hanno un denominatore multiplo di 3. Nessun multiplo di 3 è una potenza di 10. Non finisce.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Una frazione <strong>ridotta ai minimi termini</strong> è un decimale finito esattamente quando il suo denominatore ha come fattori primi solo 2 e 5.</p>
+</div>
+<p>«Ridotta ai minimi termini» è necessario: \(\frac{9}{15}\) ha un 3 nel denominatore, ma vale \(\frac{3}{5} = 0{,}6\).</p>
+
+<h4>Quando non finisce, si ripete</h4>
+<p>Facciamo la divisione \(1 : 7\) guardando i resti. A ogni passo si moltiplica il resto per 10 e si divide per 7.</p>
+<div class="scroll">
+<table>
+  <tr><th>Resto</th><td class="hl2">1</td><td>3</td><td>2</td><td>6</td><td>4</td><td>5</td><td class="hl2">1</td></tr>
+  <tr><th>Resto per 10</th><td>10</td><td>30</td><td>20</td><td>60</td><td>40</td><td>50</td><td>10</td></tr>
+  <tr><th>Cifra</th><td>1</td><td>4</td><td>2</td><td>8</td><td>5</td><td>7</td><td>1</td></tr>
+</table>
+</div>
+<p>Il resto può valere solo 1, 2, 3, 4, 5 o 6. Se fosse 0 la divisione sarebbe finita. Con sei valori possibili, entro sei passi un resto deve ripresentarsi. Da quel momento tutto ricomincia uguale, perché ogni passo dipende solo dal resto.</p>
+<figure class="narrow">
+<!--FIG:resti_ciclo-->
+<figcaption>I resti di \(1 : 7\) girano in tondo. Nei cerchi i resti, sulle frecce le cifre che producono: \(\frac{1}{7} = 0{,}142857\,142857\ldots\)</figcaption>
+</figure>
+<p>Il gruppo di cifre che si ripete si chiama <strong>periodo</strong> e si scrive con una barra sopra: \(\frac{1}{7} = 0{,}\overline{142857}\) e \(\frac{1}{3} = 0{,}\overline{3}\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Ogni frazione è un decimale finito oppure periodico. Il periodo ha meno cifre del denominatore, perché i resti possibili sono meno del denominatore.</p>
+</div>
+
+<h3><span class="n">3.3</span>Da periodico a frazione, e perché 0,999… = 1</h3>
+<p>Il percorso inverso sfrutta il fatto che spostando la virgola di un periodo la coda non cambia. Chiamiamo \(x = 0{,}777\ldots\)</p>
+\[ 10x = 7{,}777\ldots \]
+<p>Sottraendo \(x\) da \(10x\) le code dopo la virgola sono identiche e si cancellano:</p>
+\[ 10x - x = 7{,}777\ldots - 0{,}777\ldots = 7 \]
+<p>Quindi \(9x = 7\), cioè \(x = \frac{7}{9}\). <strong>Controllo:</strong> \(7 : 9 = 0{,}777\ldots\)</p>
+<p>Con un periodo di due cifre si moltiplica per 100. Per \(x = 0{,}272727\ldots\) si ha \(100x = 27{,}2727\ldots\), quindi \(99x = 27\) e \(x = \frac{27}{99} = \frac{3}{11}\).</p>
+
+<h4>Il caso 0,999…</h4>
+<p>Lo stesso conto con \(x = 0{,}999\ldots\) dà \(10x = 9{,}999\ldots\), poi \(9x = 9\), quindi \(x = 1\).</p>
+<p>Non «quasi 1»: \(0{,}999\ldots\) e 1 sono due scritture dello stesso numero, come \(\frac{1}{2}\) e \(\frac{2}{4}\). Altri due modi di convincersene:</p>
+<ul>
+  <li>\(\frac{1}{3} = 0{,}333\ldots\) Moltiplicando per 3 i due lati: \(1 = 0{,}999\ldots\)</li>
+  <li>Due numeri diversi hanno sempre un numero in mezzo, per esempio la loro media. Tra \(0{,}999\ldots\) e 1 non c'è spazio per nessun numero.</li>
+</ul>
+<div class="note">
+  <p class="tag">Che cosa resta in sospeso</p>
+  <p>Questi conti trattano una scrittura con infinite cifre come un numero su cui si può operare normalmente. È lecito, ma il motivo preciso richiede il concetto di limite, che arriva nel Capitolo 16. Lì si vedrà che \(0{,}999\ldots\) è <em>per definizione</em> il numero a cui si avvicinano 0,9, poi 0,99, poi 0,999, e quel numero è 1.</p>
+</div>
+<p>Esistono anche decimali con infinite cifre che non si ripetono mai, come \(\sqrt{2} = 1{,}41421\ldots\) Per la regola di prima non possono essere frazioni: sono i numeri irrazionali del Capitolo 5.</p>
+
+<h3><span class="n">3.4</span>Confrontare e dividere con la virgola</h3>
+<p>\(0{,}7\) è maggiore di \(0{,}65\), anche se 65 è maggiore di 7: sono 70 centesimi contro 65. Si confrontano le cifre posto per posto, da sinistra. Gli zeri aggiunti in fondo non cambiano il valore: \(0{,}7 = 0{,}70\).</p>
+<p>Per dividere per un decimale si usa la proprietà invariantiva del paragrafo 1.8: si moltiplicano tutti e due i termini per 10, 100 o 1000, finché il divisore diventa intero.</p>
+\[ 7{,}2 : 0{,}15 = 720 : 15 = 48 \]
+<p>La virgola si sposta della stessa quantità in tutti e due i numeri, perché tutti e due sono stati moltiplicati per 100.</p>
+
+<h3><span class="n">3.5</span>Arrotondare e stimare</h3>
+<p>Arrotondare ai centesimi vuol dire scegliere il centesimo più vicino. Si guarda la prima cifra che si toglie: da 0 a 4 si lascia, da 5 a 9 si aumenta di 1 l'ultima cifra tenuta. Così \(3{,}14159\) diventa \(3{,}14\), e \(2{,}718\) diventa \(2{,}72\). L'errore è al massimo mezzo centesimo. Per il 5 esatto, che sta a metà strada, si va in su per convenzione.</p>
+<p>Il simbolo \(\approx\) significa «circa uguale». Con l'uguale \(\frac{1}{3} = 0{,}33\) è falso.</p>
+<p><strong>Si arrotonda alla fine, non a metà del conto.</strong> Per calcolare \(\frac{1}{3} \cdot 300\) si ottiene 100. Con \(0{,}33 \cdot 300\) si ottiene 99: l'errore di un terzo di centesimo è stato moltiplicato per 300.</p>
+<p>Arrotondare serve anche a <strong>stimare</strong>, cioè a sapere prima quanto dovrebbe venire. \(48{,}7 \cdot 21{,}3\) è circa \(50 \cdot 20 = 1000\). Il valore esatto è \(1037{,}31\). Se la calcolatrice dà \(103{,}731\), c'è una virgola sbagliata. È il controllo più economico che esista.</p>
+
+<h3><span class="n">3.6</span>La regola generale per i periodici</h3>
+<p>Il metodo del paragrafo 3.3 si adatta quando prima del periodo ci sono altre cifre. Prendiamo \(x = 0{,}41666\ldots\) Servono due multipli di \(x\) con la stessa coda:</p>
+\[ \begin{aligned} 1000x &= 416{,}666\ldots \\ 100x &= 41{,}666\ldots \end{aligned} \]
+<p>Sottraendo: \(900x = 416 - 41 = 375\), quindi \(x = \frac{375}{900} = \frac{5}{12}\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p><strong>Sopra:</strong> il numero scritto senza virgola fino alla fine del primo periodo, meno la parte che precede il periodo. <strong>Sotto:</strong> tanti 9 quante sono le cifre del periodo, poi tanti 0 quante sono le cifre tra la virgola e il periodo.</p>
+  <p>I 9 e gli 0 vengono dalla sottrazione: \(1000 - 100 = 900\).</p>
+</div>
+<p>Con una parte intera e un periodo di due cifre:</p>
+\[ 2{,}1\overline{36} = \frac{2136 - 21}{990} = \frac{2115}{990} = \frac{47}{22} \]
+<p>Insieme al paragrafo 3.2 questo chiude il cerchio: <strong>i decimali finiti o periodici sono esattamente le frazioni.</strong></p>
+</section>

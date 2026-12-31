@@ -1,0 +1,79 @@
+<section id="percentuali">
+<h2><span class="n">6</span>Percentages</h2>
+
+<h3><span class="n">6.1</span>A percentage is a fraction with denominator 100</h3>
+<p>The symbol % means “divided by 100”. So \(37\% = \frac{37}{100} = 0.37\): three ways of writing the same number.</p>
+<figure class="narrow">
+<!--FIG:griglia_percento-->
+<figcaption>37 cells out of 100: 37%, that is 3 tenths and 7 hundredths, that is 0.37.</figcaption>
+</figure>
+<p>“37% of 250” is a product, like “two thirds of four fifths” in part 2: \(0.37 \cdot 250 = 92.5\).</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  \[ \text{part} = \text{rate} \cdot \text{whole} \]
+  <p>The rate is the percentage written as a number: 0.15 for 15%. Every percentage problem asks for one of the three terms, given the other two.</p>
+</div>
+<ul>
+  <li><strong>The part:</strong> 15% of 80 is \(0.15 \cdot 80 = 12\).</li>
+  <li><strong>The rate:</strong> 12 out of 80 is \(\frac{12}{80} = 0.15\), that is 15%.</li>
+  <li><strong>The whole:</strong> if 12 is 15% of a number, that number is \(12 \div 0.15 = 80\).</li>
+</ul>
+
+<h3><span class="n">6.2</span>Increases and discounts are multiplications</h3>
+<p>A price \(p\) goes up by 20%. The new price is the old one plus 20% of the old one:</p>
+\[ p + 0.20 \cdot p = (1 + 0.20) \cdot p = 1.20 \cdot p \]
+<p>The middle step is the distributive property read backwards: \(p\) is taken out. In the same way, a 20% discount gives \(p - 0.20 \cdot p = 0.80 \cdot p\).</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>Increasing by \(t\%\) means multiplying by \(1 + \frac{t}{100}\). Decreasing by \(t\%\) means multiplying by \(1 - \frac{t}{100}\).</p>
+</div>
+<p>This rule answers the fifth question at the start. A price of 100 goes up by 20% and then down by 20%.</p>
+<figure>
+<!--FIG:aumento_sconto-->
+<figcaption>The second 20% is calculated on 120, not on 100: it takes away 24, more than the 20 that had been added.</figcaption>
+</figure>
+\[ 100 \cdot 1.20 \cdot 0.80 = 100 \cdot 0.96 = 96 \]
+<p>The final price is 96, not 100. In one go: \(1.20 \cdot 0.80 = 0.96\), that is an overall decrease of 4%. It holds for any starting price and in either order, because multiplication is commutative.</p>
+
+<h3><span class="n">6.3</span>Going back</h3>
+<p>After a 20% discount an item costs €68. What did it cost before?</p>
+<p>Adding 20% to 68 is wrong, for the same reason as before: the 20% was calculated on the original price, not on 68. If \(p\) is the original price:</p>
+\[ \begin{aligned} 0.80 \cdot p &= 68 \\ p &= 68 \div 0.80 = 85 \end{aligned} \]
+<p><strong>Check:</strong> 20% of 85 is 17, and \(85 - 17 = 68\).</p>
+<p class="idea">To undo an increase or a discount you do not apply the opposite percentage: you divide by the same factor.</p>
+
+<h3><span class="n">6.4</span>Repeated percentages and percentage points</h3>
+<p><strong>Repeated changes.</strong> A sum of money that grows by 5% a year for 3 years is multiplied by 1.05 three times:</p>
+\[ 1.05^3 = 1.157625 \]
+<p>The overall increase is about 15.76%, not 15%: each year the 5% is calculated on a larger amount. It is a power, and in Chapter 11 it will become the exponential function.</p>
+<p><strong>Percentage points.</strong> If a rate goes from 10% to 12%, it has risen by 2 <em>percentage points</em>. But compared with before it has increased by 20%, because \(\frac{12}{10} = 1.20\). These are two different measures of the same change, and newspapers often confuse them.</p>
+
+<h3><span class="n">6.5</span>Calculating a percentage change</h3>
+<p>A price goes from €80 to €92. By how much has it increased, as a percentage? The factor is \(\frac{92}{80} = 1.15\), that is \(1 + 0.15\): plus 15%.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  \[ \frac{\text{new} - \text{old}}{\text{old}} = \frac{\text{new}}{\text{old}} - 1 \]
+  <p>The <strong>starting</strong> value always goes below.</p>
+</div>
+<p>This is why the reverse trip gives a different number: from 92 to 80 the factor is \(\frac{80}{92} \approx 0.87\), about minus 13%.</p>
+<p>An increase can exceed 100%: doubling is \(+100\%\), tripling is \(+200\%\). A decrease cannot, if the quantity cannot become negative: \(-100\%\) already means zero.</p>
+
+<h3><span class="n">6.6</span>VAT, percentages of percentages, mixtures</h3>
+<p><strong>Removing VAT.</strong> A receipt for €61 includes VAT at 22%. The price without VAT was multiplied by 1.22, so it is \(61 \div 1.22 = 50\) euros. The VAT is €11. 22% of 61 would give €13.42: it is the mistake of section 6.3, in different clothes.</p>
+<p><strong>A percentage of a percentage.</strong> 40% of customers buy online, and 30% of these use their phone. Out of all customers they are \(0.30 \cdot 0.40 = 0.12\), 12%. “Of” is once again a multiplication.</p>
+<p><strong>Mixtures.</strong> 200 g of a solution with 10% salt and 300 g of one with 20%. The final percentage is not 15%, because the quantities are different. Count the grams of salt:</p>
+\[ \begin{aligned} \frac{0.10 \cdot 200 + 0.20 \cdot 300}{200 + 300} &= \frac{20 + 60}{500} \\ &= 0.16 \end{aligned} \]
+<p>The result, 16%, is closer to 20% because there is more of that solution. It is a <strong>weighted average</strong>, the same mechanism as average speed.</p>
+
+<h3><span class="n">6.7</span>Simple interest and compound interest</h3>
+<p>€1000 earns 4% a year. There are two possible agreements.</p>
+<ul>
+  <li><strong>Simple interest:</strong> each year you receive €40, always calculated on the initial 1000. After \(n\) years: \(1000 \cdot (1 + 0.04 \cdot n)\).</li>
+  <li><strong>Compound interest:</strong> the interest is added to the capital, and the next year it earns interest too. After \(n\) years: \(1000 \cdot 1.04^n\).</li>
+</ul>
+<figure>
+<!--FIG:interesse-->
+<figcaption>One dot for each year, from 0 to 30. In blue the simple interest, which grows by €40 a year. In yellow the compound interest, which each year grows by more than the year before.</figcaption>
+</figure>
+<p>After 10 years the difference is small: €1400 against €1480.24. After 30 years it is large: €2200 against €3243.40. One grows by repeated <em>sums</em>, the other by repeated <em>products</em>. It is the difference between linear growth (Chapter 8) and exponential growth (Chapter 11).</p>
+</section>

@@ -1,0 +1,361 @@
+<section id="errori">
+<h2><span class="n">7</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Elevare al quadrato pezzo per pezzo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\((x + 3)^2 = x^2 + 9\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\((x + 3)^2 = x^2 + 6x + 9\)</p>
+    <p class="why">Come accorgersene: con \(x = 1\) il primo membro è 16, il secondo 10. Nel quadrato mancano i due rettangoli.</p>
+  </div>
+  <div class="err">
+    <h3>Unire monomi non simili</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(2x + 3x^2 = 5x^3\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(3x^2 + 2x\) è già il risultato.</p>
+    <p class="why">Come accorgersene: con \(x = 2\) si ha \(4 + 12 = 16\), mentre \(5 \cdot 8 = 40\).</p>
+  </div>
+  <div class="err">
+    <h3>Cambiare solo il primo segno</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(5x - (x^2 - 3x) = 5x - x^2 - 3x\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(5x - (x^2 - 3x) = 5x - x^2 + 3x\)</p>
+    <p class="why">Come accorgersene: i termini nella parentesi sono due, e i segni cambiati devono essere due.</p>
+  </div>
+  <div class="err">
+    <h3>Sostituire un negativo senza parentesi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Per \(x = -3\): \(x^2 - x = -9 - 3 = -12\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\((-3)^2 - (-3) = 9 + 3 = 12\)</p>
+    <p class="why">Come accorgersene: un quadrato non può dare un numero negativo.</p>
+  </div>
+  <div class="err">
+    <h3>Perdere l'1 nel raccoglimento</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(5x^2 + 5x + 5 = 5(x^2 + x)\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(5x^2 + 5x + 5 = 5(x^2 + x + 1)\)</p>
+    <p class="why">Come accorgersene: tre termini fuori, tre termini dentro. Oppure si rifà il prodotto.</p>
+  </div>
+  <div class="err">
+    <h3>Fermarsi a una somma</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x^2 - 5x + 6 = x(x - 5) + 6\), quindi è scomposto.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x^2 - 5x + 6 = (x - 2)(x - 3)\)</p>
+    <p class="why">Come accorgersene: l'ultima operazione deve essere una moltiplicazione. Nel primo caso è una somma, e da lì non si leggono le radici.</p>
+  </div>
+  <div class="err">
+    <h3>Sbagliare il segno o dimenticare lo zero in Ruffini</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Per \((x^3 - 7x + 6) : (x + 3)\) si usano \(1, -7, 6\) e il numero \(3\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Si usano \(1, 0, -7, 6\) e il numero \(-3\), perché \(x + 3 = x - (-3)\).</p>
+    <p class="why">Come accorgersene: l'ultimo numero deve essere \(P(-3)\), cioè \(-27 + 21 + 6 = 0\). E un polinomio di grado 3 ha 4 coefficienti.</p>
+  </div>
+  <div class="err">
+    <h3>Semplificare un addendo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{x^2 + 6x}{x^2} = 6x\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{x^2 + 6x}{x^2} = \dfrac{x(x + 6)}{x \cdot x} = \dfrac{x + 6}{x}\), con \(x \neq 0\)</p>
+    <p class="why">Si cancellano solo fattori. Per questo prima si scompone: è l'argomento del Capitolo 3.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Un buon controllo, quasi sempre: sostituire \(x = 2\) all'inizio e alla fine.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Calcola \(-x^2 + 3x - y\) per \(x = -2\) e \(y = -5\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(-(-2)^2 + 3 \cdot (-2) - (-5) = -4 - 6 + 5 = -5\).</p>
+    <p>La potenza viene prima del meno: \(-(-2)^2 = -4\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Scrivi in formula:<br>a) la somma dei quadrati di due numeri<br>b) il quadrato della loro somma<br>c) tre numeri dispari consecutivi<br>d) il numero che si ottiene scambiando le cifre di \(10d + u\)<br>e) il prezzo \(p\) scontato del 15%, più 5 € di spedizione</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(a^2 + b^2\)</p>
+    <p>b) \((a + b)^2\)</p>
+    <p>c) \(2k + 1,\ 2k + 3,\ 2k + 5\)</p>
+    <p>d) \(10u + d\)</p>
+    <p>e) \(0{,}85p + 5\). Lo sconto riguarda solo \(p\): \(0{,}85(p + 5)\) sarebbe un'altra cosa.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Calcola:<br>a) \(3x^2y - 5x^2y + x^2y\)<br>b) \((-2xy^3)^3\)<br>c) \((12x^4y^3) : (-4x^2y^3)\)<br>d) il MCD e il mcm di \(8a^3b\) e \(12a^2c\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \((3 - 5 + 1)x^2y = -x^2y\)</p>
+    <p>b) \(-8x^3y^9\)</p>
+    <p>c) \(-3x^2\): i fattori \(y\) si cancellano tutti.</p>
+    <p>d) MCD \(4a^2\), mcm \(24a^3bc\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Riduci \((x^2 - 3x + 2) - (2x^2 - x - 5) + x(x + 2)\). Che grado ha il risultato?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(x^2 - 3x + 2 - 2x^2 + x + 5 + x^2 + 2x\).</p>
+    <p>I termini in \(x^2\) si annullano, e anche quelli in \(x\). Resta 7, che ha grado 0: l'espressione vale 7 per ogni \(x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Calcola con i prodotti notevoli:<br>a) \((5x - 3)^2\)<br>b) \((x^2 + 4)(x^2 - 4)\)<br>c) \((2x + 1)^3\)<br>d) \((x + y - 1)^2\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(25x^2 - 30x + 9\)</p>
+    <p>b) \(x^4 - 16\)</p>
+    <p>c) \(8x^3 + 12x^2 + 6x + 1\)</p>
+    <p>d) \(x^2 + y^2 + 1 + 2xy - 2x - 2y\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Dividi \(x^4 - 3x^2 + x + 5\) per \(x^2 + 2x - 1\). Attenzione al termine mancante.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si scrive \(x^4 + 0x^3 - 3x^2 + x + 5\).</p>
+    <p>Primo passo, \(x^2\): togliendo \(x^4 + 2x^3 - x^2\) resta \(-2x^3 - 2x^2 + x + 5\).</p>
+    <p>Secondo passo, \(-2x\): togliendo \(-2x^3 - 4x^2 + 2x\) resta \(2x^2 - x + 5\).</p>
+    <p>Terzo passo, \(2\): togliendo \(2x^2 + 4x - 2\) resta \(-5x + 7\).</p>
+    <p>Quoziente \(x^2 - 2x + 2\), resto \(-5x + 7\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Scomponi. Ogni punto richiede un metodo diverso.<br>a) \(10a^3b - 15a^2b^2\)<br>b) \(9x^2 - 49\)<br>c) \(x^2 - x - 12\)<br>d) \(x^3 + 5x^2 - 2x - 10\)<br>e) \(16x^2 - 24x + 9\)<br>f) \(27x^3 + 1\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(5a^2b(2a - 3b)\): raccoglimento totale.</p>
+    <p>b) \((3x + 7)(3x - 7)\): differenza di quadrati.</p>
+    <p>c) \((x - 4)(x + 3)\): somma \(-1\), prodotto \(-12\).</p>
+    <p>d) \(x^2(x + 5) - 2(x + 5) = (x + 5)(x^2 - 2)\): raccoglimento parziale.</p>
+    <p>e) \((4x - 3)^2\): il doppio prodotto \(2 \cdot 4x \cdot 3 = 24x\) corrisponde.</p>
+    <p>f) \((3x + 1)(9x^2 - 3x + 1)\): somma di cubi.</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="8">Pensa un numero. Aggiungi 3 ed eleva al quadrato. Togli il quadrato del numero pensato. Togli 9. Dividi per il numero pensato. Che cosa si ottiene, e perché? C'è un numero con cui il trucco non funziona?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\((n + 3)^2 - n^2 - 9 = n^2 + 6n + 9 - n^2 - 9 = 6n\). Dividendo per \(n\) si ottiene sempre 6.</p>
+    <p>Non funziona con 0, perché l'ultimo passo sarebbe una divisione per zero.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">\(x^3\) e \(3x^2 - 2x\) danno lo stesso risultato per \(x = 0\), per \(x = 1\) e per \(x = 2\). Sono uguali? Quanti valori sarebbero bastati per esserne certi?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>No. Con \(x = 3\) si ottengono 27 e 21.</p>
+    <p>La differenza è \(x^3 - 3x^2 + 2x = x(x - 1)(x - 2)\): si annulla proprio in 0, 1 e 2, e in nessun altro numero.</p>
+    <p>I due polinomi hanno grado al massimo 3. Per il principio di identità servono 4 valori.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Una piscina rettangolare è larga \(x\) metri e lunga \(x + 4\). Intorno c'è un bordo largo 2 metri. Trova l'area del bordo. È una figura di grado 2: come mai il risultato ha grado 1?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con il bordo le misure crescono di 2 per parte: \((x + 4)(x + 8) - x(x + 4)\).</p>
+    <p>Si raccoglie \((x + 4)\): \((x + 4)(x + 8 - x) = 8(x + 4) = 8x + 32\).</p>
+    <p>I due rettangoli hanno lo stesso termine \(x^2\), che si cancella. Il bordo è una striscia di larghezza fissa: la sua area cresce come una lunghezza.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Per quale valore di \(k\) il polinomio \(x^3 + kx^2 - 5x + 6\) è divisibile per \(x - 2\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Non serve dividere. Il resto è \(P(2) = 8 + 4k - 10 + 6 = 4 + 4k\).</p>
+    <p>È zero quando \(k = -1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Qual è il valore più piccolo che può assumere \(x^2 - 10x + 32\)? Per quale \(x\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(x^2 - 10x + 32 = (x - 5)^2 - 25 + 32 = (x - 5)^2 + 7\).</p>
+    <p>Il quadrato vale almeno zero, quindi il minimo è 7 e si ha per \(x = 5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Due numeri hanno somma 10 e prodotto 21. Quanto vale la somma dei loro quadrati? Trovala senza cercare i due numeri.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Da \((a + b)^2 = a^2 + 2ab + b^2\) si ricava \(a^2 + b^2 = (a + b)^2 - 2ab\).</p>
+    <p>\(100 - 42 = 58\).</p>
+    <p>Il metodo funziona anche quando i due numeri non sono interi e trovarli è scomodo.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Trova gli errori.<br>a) \(x^4 - 81 = (x^2 + 9)(x^2 - 9)\), e la scomposizione è finita.<br>b) \(x^2 + 25 = (x + 5)^2\)<br>c) \(x^2 + 3x = 10\), quindi \(x(x + 3) = 10\), quindi \(x = 10\) oppure \(x + 3 = 10\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Non è finita: \(x^2 - 9 = (x + 3)(x - 3)\). \(x^2 + 9\) invece non si scompone.</p>
+    <p>b) Manca il doppio prodotto: \((x + 5)^2 = x^2 + 10x + 25\). \(x^2 + 25\) è irriducibile.</p>
+    <p>c) L'annullamento del prodotto vale solo con zero. Si scrive \(x^2 + 3x - 10 = 0\), cioè \((x + 5)(x - 2) = 0\): le soluzioni sono \(-5\) e 2.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Scomponi \(6x^2 - x - 2\), e controlla.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Servono due numeri con somma \(-1\) e prodotto \(6 \cdot (-2) = -12\): sono \(-4\) e 3.</p>
+    <p>\(6x^2 - 4x + 3x - 2 = 2x(3x - 2) + 1(3x - 2) = (3x - 2)(2x + 1)\).</p>
+    <p>Controllo: \(6x^2 + 3x - 4x - 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Scomponi \(x^3 - 7x + 6\). Quali numeri ha senso provare?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I divisori di 6, positivi e negativi. \(P(1) = 1 - 7 + 6 = 0\).</p>
+    <p>Ruffini con 1 sui coefficienti \(1, 0, -7, 6\): si ottiene \(1, 1, -6\), resto 0.</p>
+    <p>\((x - 1)(x^2 + x - 6) = (x - 1)(x + 3)(x - 2)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Dimostra che la differenza tra i quadrati di due dispari consecutivi è sempre multiplo di 8. Per esempio \(49 - 25 = 24\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Due dispari consecutivi sono \(2k + 1\) e \(2k + 3\).</p>
+    <p>Somma per differenza: \((2k + 3)^2 - (2k + 1)^2 = (4k + 4) \cdot 2 = 8(k + 1)\).</p>
+    <p>È 8 per un intero. Nota che qui serve una lettera sola, perché i due numeri sono legati.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="18">Un polinomio diviso per \(x - 1\) dà resto 3, diviso per \(x - 2\) dà resto 5. Che resto dà diviso per \((x - 1)(x - 2)\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il divisore ha grado 2, quindi il resto ha la forma \(mx + q\):</p>
+    \[ \begin{aligned} P(x) = {} & (x - 1)(x - 2)Q(x) \\ & + mx + q \end{aligned} \]
+    <p>Sostituendo 1 e 2 il primo pezzo sparisce. Per il teorema del resto \(P(1) = 3\) e \(P(2) = 5\), quindi \(m + q = 3\) e \(2m + q = 5\).</p>
+    <p>Dalla prima alla seconda si aggiunge \(m\) e si passa da 3 a 5: \(m = 2\), e \(q = 1\). Il resto è \(2x + 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Somma i numeri di una riga del triangolo di Tartaglia: 1, 2, 4, 8, 16… Poi sommali a segni alterni: \(1 - 3 + 3 - 1\), \(1 - 4 + 6 - 4 + 1\)… Spiega i due risultati.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I coefficienti di \((a + b)^n\) si sommano mettendo \(a = 1\) e \(b = 1\), perché le lettere diventano tutte 1. Il risultato è \((1 + 1)^n = 2^n\).</p>
+    <p>Con \(a = 1\) e \(b = -1\) i segni si alternano, e il risultato è \((1 - 1)^n = 0\), per \(n \geq 1\).</p>
+    <p>\(2^n\) è anche il numero di sottoinsiemi di un insieme di \(n\) elementi. Non è una coincidenza: il Capitolo 15 spiegherà il legame.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Mostra che \(7^n - 1\) è divisibile per 6 per ogni intero positivo \(n\). Poi trova un divisore di \(2^{15} - 1\) senza fare divisioni.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(7^n - 1^n\) contiene il fattore \(7 - 1 = 6\) (paragrafo 4.7), e l'altro fattore è un intero.</p>
+    <p>\(2^{15} = (2^3)^5 = 8^5\), quindi \(8^5 - 1\) è divisibile per \(8 - 1 = 7\). Allo stesso modo \(2^{15} = (2^5)^3 = 32^3\) dà il divisore 31.</p>
+    <p>Infatti \(2^{15} - 1 = 32\,767 = 7 \cdot 31 \cdot 151\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Scomponi \(x^4 + 4\). Poi spiega perché, per ogni intero \(n\) maggiore di 1, il numero \(n^4 + 4\) non è mai primo.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per avere il quadrato di \(x^2 + 2\) manca \(4x^2\). Si aggiunge e si toglie:</p>
+    \[ \begin{aligned} x^4 + 4 &= (x^2 + 2)^2 - (2x)^2 \\ &= (x^2 + 2x + 2)(x^2 - 2x + 2) \end{aligned} \]
+    <p>Con \(n\) intero i due fattori sono interi. Il più piccolo è \(n^2 - 2n + 2 = (n - 1)^2 + 1\), che per \(n > 1\) vale almeno 2. Nessuno dei due è 1, quindi il numero non è primo.</p>
+    <p>Con \(n = 1\) il fattore piccolo vale 1, e infatti \(1 + 4 = 5\) è primo.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(ma + na = (m + n)a\)</div>
+    <p class="from">Distributiva all'indietro: si sommano solo pezzi uguali. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((-2x^2y)^3 = -8x^6y^3\)</div>
+    <p class="from">L'esponente tocca ogni fattore. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(m \cdot n\) prodotti</div>
+    <p class="from">Ogni termine per ogni termine: un rettangolo tagliato nei due sensi. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">Grado del prodotto: somma dei gradi</div>
+    <p class="from">Il termine più alto nasce in un modo solo e non si cancella. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\((a \pm b)^2 = a^2 \pm 2ab + b^2\)</div>
+    <p class="from">Due quadrati e due rettangoli \(ab\). (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b)(a - b) = a^2 - b^2\)</div>
+    <p class="from">I prodotti misti si cancellano; una striscia si sposta. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b + c)^2\): quadrati e doppi prodotti</div>
+    <p class="from">Griglia 3 per 3. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\((a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\)</div>
+    <p class="from">Tre lastre e tre bastoncini, uno per direzione. (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">Triangolo di Tartaglia</div>
+    <p class="from">Ogni numero è la somma dei due sopra. (4.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + bx = \left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2\)</div>
+    <p class="from">Il rettangolo diviso in due strisce, meno l'angolo che manca. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)\)</div>
+    <p class="from">Cancellazione a catena. (4.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = BQ + R\)</div>
+    <p class="from">\(R\) ha grado minore di \(B\). Si toglie ogni volta il termine più alto. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">Resto di \(P(x) : (x - a)\) uguale a \(P(a)\)</div>
+    <p class="from">Con \(x = a\) il quoziente sparisce. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(P(a) = 0 \Leftrightarrow (x - a)\) divide \(P(x)\)</div>
+    <p class="from">Radici e fattori sono la stessa informazione. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">Ruffini: scendi, moltiplica, somma</div>
+    <p class="from">Viene dal confronto dei coefficienti. (5.5)</p>
+  </div>
+  <div>
+    <div class="formula">Grado \(n\): al massimo \(n\) radici</div>
+    <p class="from">Ogni radice toglie un fattore. Bastano \(n + 1\) valori per un'identità. (5.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(ab = 0 \Leftrightarrow a = 0\) o \(b = 0\)</div>
+    <p class="from">È il motivo per cui si scompone. Vale solo con zero. (6.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + sx + p\): somma \(s\), prodotto \(p\)</div>
+    <p class="from">Con \(ax^2\) davanti il prodotto diventa \(ac\). (6.5)</p>
+  </div>
+  <div>
+    <div class="formula">Radici intere: divisori del termine noto</div>
+    <p class="from">\(r \cdot (\ldots) = -c_0\), con la parentesi intera. (6.6)</p>
+  </div>
+  <div>
+    <div class="formula">Ordine: raccogli, conta i termini, cerca radici, ricontrolla</div>
+    <p class="from">Grado 2 e 3: senza radici è irriducibile. (6.8)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 3 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Calcola \(2x^2 - x^3 - xy\) per \(x = -3\) e \(y = 2\).</p></li>
+  <li><p>Calcola \((-2a^2b)^3 : (4a^3b^2)\).</p></li>
+  <li><p>Semplifica \((x - 4)^2 - (x + 3)(x - 3)\).</p></li>
+  <li><p>Spiega con un disegno perché \((a + b)^2\) non è \(a^2 + b^2\). Per quali valori di \(a\) e \(b\) le due espressioni coincidono?</p></li>
+  <li><p>Sviluppa \((2x - 1)^3\).</p></li>
+  <li><p>Scrivi \(x^2 + 8x + 10\) come quadrato più o meno un numero. Qual è il suo valore minimo?</p></li>
+  <li><p>Trova quoziente e resto di \((x^3 - 2x^2 + 5) : (x + 1)\). Controlla il resto in un altro modo.</p></li>
+  <li><p>Per quale \(k\) il polinomio \(x^3 - kx + 2\) è divisibile per \(x + 2\)? Spiega quale risultato usi.</p></li>
+  <li><p>Scomponi:<br>a) \(12a^3b - 18a^2b^2\)<br>b) \(25x^2 - 16\)<br>c) \(x^2 + 3x - 18\)<br>d) \(x^3 + 3x^2 - 4x - 12\)</p></li>
+  <li><p>Scomponi \(x^3 - 7x - 6\) e scrivi le sue radici.</p></li>
+  <li><p>Dimostra che la somma dei quadrati di tre interi consecutivi, diminuita di 2, è sempre multiplo di 3.</p></li>
+  <li><p>Un amico ha controllato che \(x^3\) e \(x\) danno lo stesso valore per \(-1\), 0 e 1, e conclude che sono uguali. Che cosa non va? Quanti valori sarebbero stati sufficienti, e perché?</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 2. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
