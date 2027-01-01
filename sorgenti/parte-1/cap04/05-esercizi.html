@@ -1,0 +1,387 @@
+<section id="errori">
+<h2><span class="n">5</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Sottrarre invece di dividere</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(5x = 20\), quindi \(x = 20 - 5 = 15\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(5x = 20\), quindi \(x = \frac{20}{5} = 4\)</p>
+    <p class="why">Come accorgersene: \(5 \cdot 15 = 75\). Il 5 tiene la \(x\) con una moltiplicazione, e si scioglie con una divisione.</p>
+  </div>
+  <div class="err">
+    <h3>Dimenticare un termine quando si tolgono i denominatori</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\frac{x}{2} + 3 = \frac{x}{3}\), quindi \(3x + 3 = 2x\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(3x + 18 = 2x\), quindi \(x = -18\)</p>
+    <p class="why">Come accorgersene: si moltiplica l'intero membro per 6, quindi ogni suo termine. Prova: \(-9 + 3 = -6\) e \(\frac{-18}{3} = -6\).</p>
+  </div>
+  <div class="err">
+    <h3>Perdere la parentesi nascosta nella linea di frazione</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x - \frac{x - 3}{2} = 4\), quindi \(2x - x - 3 = 8\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(2x - (x - 3) = 8\), cioè \(2x - x + 3 = 8\) e \(x = 5\)</p>
+    <p class="why">Come accorgersene: il numeratore ha due termini, e il meno li cambia tutti e due.</p>
+  </div>
+  <div class="err">
+    <h3>Dividere per l'incognita</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x(x - 3) = 4x\), quindi \(x - 3 = 4\) e \(x = 7\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x(x - 3) - 4x = 0\), cioè \(x(x - 7) = 0\): le soluzioni sono 0 e 7.</p>
+    <p class="why">Come accorgersene: 0 soddisfa l'equazione di partenza. Ogni volta che si cancella un fattore bisogna chiedersi quando vale zero.</p>
+  </div>
+  <div class="err">
+    <h3>Accettare un valore escluso</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\frac{x^2 - 4}{x - 2} = 4\), quindi \(x + 2 = 4\) e \(x = 2\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>La condizione è \(x \neq 2\), quindi \(S = \varnothing\).</p>
+    <p class="why">Come accorgersene: con \(x = 2\) il primo membro è \(\frac{0}{0}\). Le condizioni si scrivono prima di semplificare.</p>
+  </div>
+  <div class="err">
+    <h3>Dividere per un negativo senza invertire il verso</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(-2x > 6\), quindi \(x > -3\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x &lt; -3\)</p>
+    <p class="why">Come accorgersene: 0 è maggiore di \(-3\), ma \(-2 \cdot 0 = 0\) non è maggiore di 6.</p>
+  </div>
+  <div class="err">
+    <h3>Usare l'annullamento del prodotto nelle disequazioni</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\((x - 1)(x - 4) > 0\), quindi \(x > 1\) e \(x > 4\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>I due fattori devono avere lo stesso segno: \(x &lt; 1\) oppure \(x > 4\).</p>
+    <p class="why">Come accorgersene: con \(x = 0\) il prodotto è \((-1) \cdot (-4) = 4\), positivo. Anche due negativi vanno bene.</p>
+  </div>
+  <div class="err">
+    <h3>Moltiplicare una disequazione per un denominatore</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\frac{1}{x} &lt; 1\), quindi \(1 &lt; x\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\frac{1 - x}{x} &lt; 0\), quindi \(x &lt; 0\) oppure \(x > 1\)</p>
+    <p class="why">Come accorgersene: con \(x = -1\) si ha \(-1 &lt; 1\), vera, e \(-1\) non era tra le soluzioni.</p>
+  </div>
+  <div class="err">
+    <h3>Leggere \(0 = 0\) come una soluzione</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Da \(x + 2y = 3\) e \(2x + 4y = 6\) si ottiene \(0 = 0\), quindi la soluzione è \((0, 0)\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Le due equazioni dicono la stessa cosa. Le soluzioni sono tutte le coppie con \(x + 2y = 3\), cioè \((3 - 2t,\ t)\).</p>
+    <p class="why">Come accorgersene: \((0, 0)\) nella prima equazione dà \(0 = 3\).</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">6</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Il controllo c'è sempre: sostituire il risultato nella richiesta di partenza.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Risolvi \(4 - 3(x - 2) = 2x - 5\). Accanto a ogni riga scrivi se hai riscritto un membro o se hai operato su tutti e due, e come.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(4 - 3x + 6 = 2x - 5\): riscritto il primo membro, con la distributiva.</p>
+    <p>\(10 - 3x = 2x - 5\): riscritto il primo membro.</p>
+    <p>\(15 = 5x\): aggiunto \(3x + 5\) ai due membri.</p>
+    <p>\(x = 3\): divisi i due membri per 5.</p>
+    <p>Controllo: \(4 - 3 = 1\) e \(6 - 5 = 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Risolvi \(\frac{x - 1}{3} - \frac{x + 2}{6} = 1\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per 6: \(2(x - 1) - (x + 2) = 6\). Anche l'1 a destra è stato moltiplicato.</p>
+    <p>\(2x - 2 - x - 2 = 6\), quindi \(x = 10\).</p>
+    <p>Controllo: \(3 - 2 = 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Trova l'insieme delle soluzioni:<br>a) \(5x - 1 = 5(x - 1)\)<br>b) \(5x = 2x\)<br>c) \(4(x + 3) - x = 3(x + 4)\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(5x - 1 = 5x - 5\), cioè \(-1 = -5\): falsa. \(S = \varnothing\).</p>
+    <p>b) \(3x = 0\), quindi \(S = \{0\}\). Dividendo per \(x\) si otterrebbe \(5 = 2\), e la soluzione andrebbe persa.</p>
+    <p>c) \(3x + 12 = 3x + 12\): vera sempre. \(S = \mathbb{R}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Risolvi:<br>a) \(\frac{2}{x - 1} + \frac{1}{x + 1} = \frac{4}{x^2 - 1}\)<br>b) \(\frac{x}{x + 2} = \frac{x - 1}{x - 2}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Condizioni: \(x \neq 1\) e \(x \neq -1\). Per \((x + 1)(x - 1)\): \(2(x + 1) + (x - 1) = 4\), cioè \(3x = 3\) e \(x = 1\). È escluso: \(S = \varnothing\).</p>
+    <p>b) Condizioni: \(x \neq -2\) e \(x \neq 2\). \(x(x - 2) = (x - 1)(x + 2)\), cioè \(x^2 - 2x = x^2 + x - 2\). I quadrati si tolgono dai due membri: \(-3x = -2\) e \(x = \frac{2}{3}\), ammesso.</p>
+    <p>Controllo: \(\frac{2}{3} : \frac{8}{3} = \frac{1}{4}\) e \(-\frac{1}{3} : \left(-\frac{4}{3}\right) = \frac{1}{4}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Ricava la lettera indicata, con le condizioni necessarie:<br>a) \(b\) da \(A = \frac{(B + b)h}{2}\)<br>b) \(x\) da \(y = \frac{x + 1}{x - 2}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(2A = (B + b)h\), poi \(\frac{2A}{h} = B + b\), con \(h \neq 0\). Quindi \(b = \frac{2A}{h} - B\).</p>
+    <p>b) Con \(x \neq 2\): \(y(x - 2) = x + 1\), cioè \(xy - 2y = x + 1\). La \(x\) compare due volte: si riunisce, \(xy - x = 2y + 1\), e si raccoglie, \(x(y - 1) = 2y + 1\).</p>
+    <p>Se \(y \neq 1\), \(x = \frac{2y + 1}{y - 1}\). Se \(y = 1\) l'equazione è \(0 = 3\): nessun \(x\) dà come risultato 1.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Risolvi \(\frac{5 - 3x}{2} \leq 7 + x\). Scrivi la soluzione come intervallo e controllala con il confine e con un altro numero.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(5 - 3x \leq 14 + 2x\), quindi \(-5x \leq 9\). Si divide per \(-5\) e il verso si inverte: \(x \geq -\frac{9}{5}\).</p>
+    <p>\(S = \left[-\frac{9}{5}, +\infty\right)\).</p>
+    <p>Confine: con \(-\frac{9}{5}\) i due membri valgono entrambi \(\frac{26}{5}\). Con 0: \(\frac{5}{2} \leq 7\), vera.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Quanti numeri interi soddisfano il sistema?</p>
+  \[ \begin{cases} 2(x - 1) &lt; 3x + 1 \\ \dfrac{x + 1}{2} \leq 3 \end{cases} \]
+  <details><summary>Soluzione</summary><div>
+    <p>Prima: \(2x - 2 &lt; 3x + 1\), cioè \(x > -3\). Seconda: \(x + 1 \leq 6\), cioè \(x \leq 5\).</p>
+    <p>\(S = (-3, 5]\). Gli interi vanno da \(-2\) a 5: sono 8.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">Risolvi il sistema con la riduzione, poi ritrova la soluzione con la regola di Cramer.</p>
+  \[ \begin{cases} 3x - 2y = 16 \\ 2x + 5y = -2 \end{cases} \]
+  <details><summary>Soluzione</summary><div>
+    <p>Il doppio della prima è \(6x - 4y = 32\), il triplo della seconda \(6x + 15y = -6\). Sottraendo la prima dalla seconda: \(19y = -38\), cioè \(y = -2\). Dalla prima equazione \(3x + 4 = 16\), quindi \(x = 4\).</p>
+    <p>Cramer: \(D = 3 \cdot 5 - (-2) \cdot 2 = 19\).</p>
+    <p>\(x = \frac{16 \cdot 5 - (-2) \cdot (-2)}{19} = \frac{76}{19} = 4\)</p>
+    <p>\(y = \frac{3 \cdot (-2) - 2 \cdot 16}{19} = \frac{-38}{19} = -2\)</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="9">Metti tra le due frasi il simbolo giusto, \(\Leftrightarrow\), \(\Rightarrow\) oppure \(\Leftarrow\). Dove non è un'equivalenza, di' quale numero fa la differenza.<br>a) \(x - 4 = 3\) e \(x = 7\)<br>b) \(x^2 = 6x\) e \(x = 6\)<br>c) \(\frac{x}{x - 1} = \frac{1}{x - 1}\) e \(x = 1\)<br>d) \(-x &lt; 2\) e \(x > -2\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(\Leftrightarrow\).</p>
+    <p>b) \(\Leftarrow\). 0 soddisfa la prima e non la seconda.</p>
+    <p>c) \(\Rightarrow\). La prima non ha soluzioni, perché 1 è escluso. Un'implicazione con l'ipotesi sempre falsa è vera. Il ritorno no: 1 soddisfa la seconda e non la prima.</p>
+    <p>d) \(\Leftrightarrow\): si moltiplica per \(-1\) e si inverte il verso.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Risolvi \(x^3 + 2x^2 = 9x + 18\). Il primo membro è \(x^2(x + 2)\), il secondo \(9(x + 2)\): che cosa succede a chi divide per \(x + 2\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(x^2(x + 2) - 9(x + 2) = 0\), cioè \((x + 2)(x^2 - 9) = 0\), cioè \((x + 2)(x + 3)(x - 3) = 0\).</p>
+    <p>\(S = \{-2, -3, 3\}\). Chi divide per \(x + 2\) trova \(x^2 = 9\) e perde \(-2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Discuti al variare di \(a\) l'equazione \(ax + 2 = 2x + a\). Esiste un valore di \(a\) per cui è impossibile?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(ax - 2x = a - 2\), cioè \((a - 2)x = a - 2\).</p>
+    <p>Se \(a \neq 2\) si divide: \(x = 1\), sempre lo stesso numero. Se \(a = 2\) si ha \(0 \cdot x = 0\): tutti i numeri.</p>
+    <p>Impossibile non lo è mai: servirebbe un coefficiente nullo con un termine noto diverso da zero, e qui i due si annullano insieme. Del resto con \(x = 1\) i due membri sono \(a + 2\) e \(2 + a\): 1 è sempre soluzione.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Se compro 5 quaderni mi avanzano 3 €. Per comprarne 7 mi manca 1 €. Quanto costa un quaderno, e quanti soldi ho? Qual è la quantità scritta in due modi?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La quantità è il denaro che ho in tasca. Con \(x\) il prezzo di un quaderno, vale \(5x + 3\) e anche \(7x - 1\).</p>
+    <p>\(5x + 3 = 7x - 1\), quindi \(x = 2\). Un quaderno costa 2 € e ho 13 €.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Alle 8 una ciclista parte a 18 km/h. Alle 9 dallo stesso punto parte un'auto a 54 km/h, sulla stessa strada. A che ora la raggiunge, e a che distanza? Poi ritrova il tempo usando solo la differenza delle velocità.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Quando l'auto la raggiunge, le due distanze dal punto di partenza sono uguali. Con \(t\) le ore di viaggio della ciclista: \(18t = 54(t - 1)\), cioè \(36t = 54\) e \(t = 1{,}5\).</p>
+    <p>Alle 9 e 30, a 27 km.</p>
+    <p>Alle 9 il distacco è di 18 km. Ogni ora l'auto ne recupera \(54 - 18 = 36\). Il distacco si annulla in \(18 : 36 = 0{,}5\) ore.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Quanta acqua bisogna aggiungere a 500 g di una soluzione con il 12% di sale per portarla all'8%? Che cosa non cambia durante l'operazione?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Non cambia il sale: sono 60 g prima e dopo.</p>
+    <p>\(0{,}08(500 + x) = 60\), quindi \(500 + x = 750\) e \(x = 250\) g.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">In tre esami ho preso 24, 26 e 27. Il voto massimo è 30. Che voto serve al quarto esame per avere una media di almeno 26? E di almeno 27?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\frac{77 + x}{4} \geq 26\) dà \(77 + x \geq 104\), cioè \(x \geq 27\). Insieme alla condizione \(x \leq 30\): un voto da 27 a 30.</p>
+    <p>\(\frac{77 + x}{4} \geq 27\) dà \(x \geq 31\). La disequazione ha infinite soluzioni, ma nessuna rispetta \(x \leq 30\): non si può.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Per risolvere \(x^2 &lt; 4x\) un amico divide per \(x\) e trova \(x &lt; 4\). Quali numeri ha incluso per errore, e perché? Risolvi in modo corretto.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per i numeri negativi la divisione avrebbe dovuto invertire il verso, e per 0 non si può fare. Sono quindi sbagliati tutti gli \(x \leq 0\): con \(-1\) si avrebbe \(1 &lt; -4\).</p>
+    <p>In modo corretto: \(x(x - 4) &lt; 0\). I fattori devono avere segni opposti. \(x > 0\) e \(x &lt; 4\) va bene; \(x &lt; 0\) e \(x > 4\) insieme è impossibile. \(S = (0, 4)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Risolvi \(\frac{x}{x + 3} \leq 2\). Attenzione agli estremi.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\frac{x}{x + 3} - 2 = \frac{x - 2x - 6}{x + 3} = \frac{-x - 6}{x + 3} \leq 0\).</p>
+    <p>Cambiando segno ai due membri: \(\frac{x + 6}{x + 3} \geq 0\). Il numeratore è positivo per \(x > -6\), il denominatore per \(x > -3\).</p>
+    <p>I segni sono uguali a sinistra di \(-6\) e a destra di \(-3\): \(S = (-\infty, -6] \cup (-3, +\infty)\).</p>
+    <p>\(-6\) è compreso perché lì la frazione vale proprio 2. \(-3\) è escluso perché lì non esiste.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Per quali valori di \(a\) e \(b\) il sistema ha una soluzione, nessuna, infinite?</p>
+  \[ \begin{cases} 2x - 3y = 5 \\ 4x + ay = b \end{cases} \]
+  <details><summary>Soluzione</summary><div>
+    <p>Il doppio della prima è \(4x - 6y = 10\). Sottraendolo dalla seconda resta \((a + 6)y = b - 10\).</p>
+    <p>È un'equazione della forma \(ax = b\), con i soliti tre casi:</p>
+    <ul>
+      <li>\(a \neq -6\): una soluzione, qualunque sia \(b\);</li>
+      <li>\(a = -6\) e \(b \neq 10\): nessuna;</li>
+      <li>\(a = -6\) e \(b = 10\): infinite.</li>
+    </ul>
+    <p>Con il determinante: \(D = 2a + 12\), che è zero proprio per \(a = -6\).</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="19">Trova un polinomio \(P(x) = ax^2 + bx + c\) con \(P(1) = 2\), \(P(2) = 3\) e \(P(-1) = 6\). Perché non può essercene un altro?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Le tre condizioni sono un sistema nelle incognite \(a, b, c\):</p>
+    \[ \begin{cases} a + b + c = 2 \\ 4a + 2b + c = 3 \\ a - b + c = 6 \end{cases} \]
+    <p>La prima meno la terza dà \(2b = -4\), cioè \(b = -2\). Restano \(a + c = 4\) e \(4a + c = 7\): sottraendo, \(3a = 3\), quindi \(a = 1\) e \(c = 3\).</p>
+    <p>\(P(x) = x^2 - 2x + 3\).</p>
+    <p>È unico perché ogni passaggio si può annullare, quindi il sistema ha questa sola soluzione. Si può dire anche con il principio di identità (Capitolo 2, paragrafo 5.6): due polinomi di grado al massimo 2 che coincidono in 3 punti sono uguali.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Due pompe insieme svuotano una vasca in 6 ore. Se la prima lavora 4 ore e la seconda 9, la vasca si svuota lo stesso. Quanto ci metterebbe ciascuna da sola? Scegli bene le incognite: con i tempi il sistema non è lineare.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Le incognite comode sono i ritmi: \(u\) e \(v\) sono le parti di vasca svuotate in un'ora dalla prima e dalla seconda pompa.</p>
+    \[ \begin{cases} 6u + 6v = 1 \\ 4u + 9v = 1 \end{cases} \]
+    <p>Il triplo della seconda meno il doppio della prima elimina \(u\): \(15v = 1\), cioè \(v = \frac{1}{15}\). Poi \(6u = 1 - \frac{6}{15} = \frac{3}{5}\), cioè \(u = \frac{1}{10}\).</p>
+    <p>Da sole: 10 ore la prima, 15 la seconda.</p>
+    <p>Con i tempi \(x\) e \(y\) si avrebbe \(\frac{6}{x} + \frac{6}{y} = 1\). Si risolve ponendo \(u = \frac{1}{x}\) e \(v = \frac{1}{y}\), cioè tornando ai ritmi.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Nel sistema \(ax + by = p\), \(cx + dy = q\) tutti i coefficienti e i termini noti sono interi. Dimostra che se \(ad - bc\) vale 1 o \(-1\) la soluzione è una coppia di interi. Se \(ad - bc = 2\) può succedere lo stesso?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per la regola di Cramer la soluzione esiste, è una sola, e vale \(x = \frac{pd - bq}{D}\), \(y = \frac{aq - cp}{D}\). I numeratori sono interi, perché somme e prodotti di interi. Dividendo per 1 o per \(-1\) restano interi.</p>
+    <p>Con \(D = 2\) dipende dai termini noti. In \(x - y = p\), \(x + y = q\) si ha \(D = 2\) e \(x = \frac{p + q}{2}\): con \(p = 1\) e \(q = 3\) la soluzione è \((2, 1)\), con \(p = 1\) e \(q = 2\) è \(\left(\frac{3}{2}, \frac{1}{2}\right)\).</p>
+    <p>Quindi \(D = \pm 1\) è una condizione sufficiente, non necessaria (Capitolo 1, paragrafo 3.5).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="22">Aggiungendo lo stesso numero sopra e sotto, una frazione cambia: \(\frac{2}{5}\) diventa \(\frac{3}{6}\), \(\frac{4}{7}\)… Dimostra che se \(0 &lt; a &lt; b\) e \(c > 0\) la frazione aumenta:</p>
+  \[ \frac{a + c}{b + c} > \frac{a}{b} \]
+  <details><summary>Soluzione</summary><div>
+    <p>Si porta tutto da una parte e si guarda il segno:</p>
+    \[ \begin{aligned} \frac{a + c}{b + c} - \frac{a}{b} &= \frac{b(a + c) - a(b + c)}{b(b + c)} \\ &= \frac{c(b - a)}{b(b + c)} \end{aligned} \]
+    <p>\(c\), \(b\) e \(b + c\) sono positivi per ipotesi, e \(b - a\) è positivo perché \(a &lt; b\). La differenza è positiva.</p>
+    <p>La stessa riga dice anche il resto: se \(a > b\) la frazione diminuisce, se \(a = b\) resta 1. In ogni caso si avvicina a 1.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">7</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(A = B \Leftrightarrow A + c = B + c\)</div>
+    <p class="from">Si torna indietro aggiungendo \(-c\). «Spostare cambiando segno» è questo. (1.2, 1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = B \Leftrightarrow cA = cB\), con \(c \neq 0\)</div>
+    <p class="from">Si torna indietro con \(\frac{1}{c}\), che per zero non esiste. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(ax = b\): una, nessuna, tutte</div>
+    <p class="from">Dipende da \(a = 0\), poi da \(b = 0\). (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Denominatori: per il mcm, ogni termine</div>
+    <p class="from">È il secondo principio. Solo nelle equazioni, non nelle espressioni. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} = C \Leftrightarrow A = BC\) e \(B \neq 0\)</div>
+    <p class="from">Il confronto con i valori esclusi fa parte della soluzione. (1.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(ab = 0 \Leftrightarrow a = 0\) o \(b = 0\)</div>
+    <p class="from">Se \(a \neq 0\) si moltiplica per \(\frac{1}{a}\). (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(AC = BC \Leftrightarrow A = B\) o \(C = 0\)</div>
+    <p class="from">Un fattore cancellato è una soluzione possibile. (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">Parametro: quando il coefficiente è zero?</div>
+    <p class="from">Per quei valori si riguarda l'equazione. (1.8)</p>
+  </div>
+  <div>
+    <div class="formula">Problemi: una quantità, due modi</div>
+    <p class="from">Le quantità si sommano, i ritmi no. Il controllo si fa sul testo. (2.1, 2.2, 2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(A &lt; B \Leftrightarrow cA > cB\), con \(c &lt; 0\)</div>
+    <p class="from">\(cB - cA = c(B - A)\) ha il segno di \(c\): la linea si ribalta. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Sistema di disequazioni: intersezione</div>
+    <p class="from">È una «e». (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Segno di un prodotto: si contano i meno</div>
+    <p class="from">Da una parte il prodotto, dall'altra zero. (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">Fratte: tutto da una parte, poi il segno</div>
+    <p class="from">Il denominatore può essere negativo, quindi non si moltiplica. (3.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(0 &lt; a &lt; b \Rightarrow a^2 &lt; b^2,\ \frac{1}{a} > \frac{1}{b}\)</div>
+    <p class="from">Solo tra positivi. Le disuguaglianze si sommano, non si sottraggono. (3.7)</p>
+  </div>
+  <div>
+    <div class="formula">Sostituzione</div>
+    <p class="from">Per le soluzioni i due membri sono lo stesso numero: si possono scambiare. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">Riduzione</div>
+    <p class="from">Sommare un'equazione è aggiungere la stessa quantità ai due membri. L'altra equazione resta. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(0 = 6\): nessuna. \(0 = 0\): infinite</div>
+    <p class="from">Rette parallele, rette coincidenti. (4.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(D = ad - bc\)</div>
+    <p class="from">È il coefficiente che resta dopo aver eliminato una lettera. Se è zero non si può dividere. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(x = \frac{pd - bq}{D},\ y = \frac{aq - cp}{D}\)</div>
+    <p class="from">La riduzione fatta una volta con le lettere. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">Forma a scala</div>
+    <p class="from">Un'incognita in meno a ogni riga; si risale dal basso. (4.7)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">8</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 100 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 5 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica qualche giorno dopo.</p>
+<ol class="exam">
+  <li><p>Risolvi \(\frac{2x + 1}{3} - \frac{x - 1}{2} = 2\).</p></li>
+  <li><p>In \(4x + 9 = 1\) il 9 «passa dall'altra parte cambiando segno», mentre il 4 «passa sotto» senza cambiarlo. Spiega che cosa si fa davvero nei due casi, e perché i due numeri si trattano in modo diverso.</p></li>
+  <li><p>Risolvi \(\frac{x + 1}{x - 2} = 2 + \frac{3}{x - 2}\). Spiega da dove viene il numero che trovi.</p></li>
+  <li><p>Risolvi \(x(x - 4) = 3(x - 4)\). Quale soluzione perde chi divide per \(x - 4\)?</p></li>
+  <li><p>Da \(I = \frac{V}{R + r}\) ricava \(R\), con le condizioni necessarie.</p></li>
+  <li><p>Quanti litri di una bibita con il 10% di succo vanno mescolati a 6 litri di una con il 30% per ottenerne una con il 15%?</p></li>
+  <li><p>Risolvi il sistema e scrivi la soluzione come intervallo:</p>
+  \[ \begin{cases} \dfrac{x - 4}{3} \geq 2x - 3 \\ 2x + 5 > -1 \end{cases} \]</li>
+  <li><p>Dimostra che se \(a &lt; b\) e \(c &lt; 0\), allora \(ca > cb\). Non basta un esempio.</p></li>
+  <li><p>Risolvi \(\frac{x + 5}{x - 1} \leq 4\).</p></li>
+  <li><p>Tre adulti e quattro ragazzi spendono 51 € per entrare a una mostra. Cinque adulti e due ragazzi spendono 57 €. Quanto costano i due biglietti?</p></li>
+  <li><p>Risolvi portandolo alla forma a scala:</p>
+  \[ \begin{cases} x + y + z = 4 \\ 2x + y - z = 0 \\ x - 2y + 3z = 13 \end{cases} \]</li>
+  <li><p>Quante soluzioni ha il sistema al variare di \(k\)? Trovale. Che cosa hanno in comune, nel piano, le rette \(x + ky = 2\)?</p>
+  \[ \begin{cases} x + ky = 2 \\ 3x - 6y = 6 \end{cases} \]</li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 4. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

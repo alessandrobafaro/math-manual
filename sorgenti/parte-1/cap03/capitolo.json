@@ -1,0 +1,29 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap03-frazioni-algebriche.html",
+      "titolo": "Capitolo 3 Frazioni algebriche",
+      "cerca": "Capitolo 3 di un manuale di matematica in italiano: condizioni di esistenza, semplificazione, operazioni tra frazioni algebriche, frazioni a più piani, parte intera e frazioni semplici. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-esistenza-semplificare.html",
+        "02-operazioni.html",
+        "03-riscrivere.html",
+        "04-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap03-soluzioni-verifica.html",
+      "titolo": "Capitolo 3 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 3, frazioni algebriche, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.1 1.2 2.3 3.1 4.4",
+    "2": "2.1 2.2 2.4 3.2 3.3 3.4 3.5 3.6 4.1",
+    "3": "1.3 3.7 4.2 4.3"
+  }
+}

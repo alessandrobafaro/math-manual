@@ -1,0 +1,100 @@
+<section id="insieme">
+<h2><span class="n">6</span>Visione d'insieme</h2>
+
+<h3><span class="n">6.1</span>Una sola definizione: fuoco, direttrice, eccentricità</h3>
+<p>La parabola è definita da un fuoco e una retta, ellisse e iperbole da due fuochi. Sembrano definizioni di tipo diverso, ma le ultime due nascondono una retta. Riprendiamo la distanza dal fuoco destro, trovata nei paragrafi 4.1 e 5.1, e raccogliamo \(\frac{c}{a}\):</p>
+\[ \begin{aligned} \text{ellisse:}\quad PF_2 &= a - \frac{c}{a}x = \frac{c}{a}\left(\frac{a^2}{c} - x\right) \\ \text{iperbole:}\quad PF_2 &= \frac{c}{a}x - a = \frac{c}{a}\left(x - \frac{a^2}{c}\right) \end{aligned} \]
+<p>Tra parentesi c'è la distanza di \(P\) dalla retta verticale \(x = \frac{a^2}{c}\). In entrambi i casi la distanza dal fuoco è \(e = \frac{c}{a}\) volte la distanza da quella retta. Per la parabola il rapporto è 1. Per simmetria vale lo stesso con il fuoco sinistro e la retta \(x = -\frac{a^2}{c}\).</p>
+<div class="rule-box">
+  <p class="tag">Definizione unica</p>
+  <p>Dati un fuoco \(F\), una direttrice \(d\) e un numero \(e > 0\), il luogo dei punti \(P\) con</p>
+  \[ PF = e \cdot PH \]
+  <p>dove \(PH\) è la distanza da \(d\), è un'ellisse se \(e &lt; 1\), una parabola se \(e = 1\), un'iperbole se \(e > 1\).</p>
+</div>
+<figure>
+<!--FIG:una_famiglia-->
+<figcaption>Stesso fuoco e stessa direttrice, tre eccentricità: \(\frac{1}{2}\) blu, 1 giallo, 2 verde. La parabola separa le curve chiuse da quelle in due pezzi.</figcaption>
+</figure>
+<p>Perché 1 è il confine? Mettiamo il fuoco nell'origine e la direttrice in \(x = -3\), come nella figura. I due membri di \(PF = e \cdot PH\) non sono negativi, e si eleva:</p>
+\[ \begin{aligned} & x^2 + y^2 = e^2(x + 3)^2 \\ & (1 - e^2)x^2 + y^2 - 6e^2x - 9e^2 = 0 \end{aligned} \]
+<p>Tutto dipende dal segno di \(1 - e^2\). Se \(e &lt; 1\) i coefficienti di \(x^2\) e \(y^2\) hanno lo stesso segno. Se \(e > 1\) hanno segni opposti. Se \(e = 1\) il termine \(x^2\) sparisce. È il criterio che useremo nel prossimo paragrafo.</p>
+<p>La circonferenza resta fuori: con \(e = 0\) la formula darebbe il solo punto \(F\). È un caso limite. Se in un'ellisse \(a\) resta fisso e \(c\) si avvicina a zero, la direttrice \(x = \frac{a^2}{c}\) si allontana senza fine.</p>
+<p>L'eccentricità decide la forma, il resto decide la grandezza e la posizione. Due coniche con la stessa \(e\) sono simili: raddoppiare la distanza tra fuoco e direttrice raddoppia tutto il disegno. Le parabole hanno tutte \(e = 1\), e questo spiega di nuovo perché sono tutte uguali a meno della scala (3.1).</p>
+
+<h3><span class="n">6.2</span>Riconoscere una conica dall'equazione</h3>
+<p>Un'equazione di secondo grado senza termine \(xy\) si scrive</p>
+\[ Ax^2 + Cy^2 + Dx + Ey + F = 0 \]
+<p>con \(A\) e \(C\) non entrambi nulli. Il procedimento è sempre lo stesso: si completano i quadrati e si guarda che cosa resta. Per esempio:</p>
+\[ \begin{aligned} & 4x^2 - y^2 - 8x - 4y - 4 = 0 \\ & 4(x^2 - 2x) - (y^2 + 4y) = 4 \\ & 4\left[(x - 1)^2 - 1\right] - \left[(y + 2)^2 - 4\right] = 4 \\ & 4(x - 1)^2 - (y + 2)^2 = 4 \\ & (x - 1)^2 - \frac{(y + 2)^2}{4} = 1 \end{aligned} \]
+<p>È un'iperbole di centro \((1, -2)\), con \(a = 1\), \(b = 2\), \(c = \sqrt{5}\). Gli asintoti passano per il centro con pendenza \(\pm 2\).</p>
+<p>Il tipo si riconosce dai segni di \(A\) e \(C\). Traslando, i coefficienti dei quadrati non cambiano.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(A\) e \(C\)</th><th>Di regola</th><th>Casi degeneri</th></tr>
+  <tr><td class="l">stesso segno</td><td class="l">ellisse; circonferenza se \(A = C\)</td><td class="l">un punto, nessun punto</td></tr>
+  <tr><td class="l">segni opposti</td><td class="l">iperbole; equilatera se \(A = -C\)</td><td class="l">due rette che si incrociano</td></tr>
+  <tr><td class="l">uno dei due nullo</td><td class="l">parabola</td><td class="l">due rette parallele, una retta, nessun punto</td></tr>
+</table>
+</div>
+<p>Il primo membro va studiato, perché il tipo da solo non esclude i casi degeneri:</p>
+<ul>
+  <li>\(x^2 + 4y^2 - 2x + 1 = 0\) è \((x - 1)^2 + 4y^2 = 0\): il solo punto \((1, 0)\).</li>
+  <li>\(x^2 - 4y^2 = 0\) è \((x - 2y)(x + 2y) = 0\): due rette, per l'annullamento del prodotto.</li>
+  <li>\(y^2 - 4y + 3 = 0\) è \((y - 1)(y - 3) = 0\): le due rette parallele \(y = 1\) e \(y = 3\). Manca del tutto la \(x\), e per questo non è una parabola.</li>
+</ul>
+<p>Nel cono i casi degeneri si ottengono con i piani per il vertice: un piano poco ripido tocca il cono solo lì, uno ripido lo taglia lungo due generatrici, uno parallelo a una generatrice lo tocca lungo quella. Le due rette parallele sono l'unico caso che un cono non dà: si ottengono tagliando un cilindro.</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Se c'è un termine \(xy\), la curva è una conica con gli assi inclinati, come \(xy = 2\) nel paragrafo 5.3. Per raddrizzarla bisogna ruotare gli assi. Il metodo generale, e la dimostrazione che non esistono altri casi, sono nel modulo Algebra lineare e geometria della Parte III.</p>
+</div>
+
+<h3><span class="n">6.3</span>Intersezioni, tangenti, problemi</h3>
+<p><strong>Una retta e una conica</strong> hanno al massimo due punti in comune, a meno che la retta non faccia parte di una conica degenere: sostituendo \(y = mx + q\) si ottiene un'equazione di grado al massimo 2. Se il coefficiente di \(x^2\) si annulla il punto è uno solo, senza tangenza: succede con le parallele all'asse di una parabola e con le parallele agli asintoti di un'iperbole.</p>
+<p><strong>Una sola regola per la tangente.</strong> Finora l'abbiamo trovata in un modo diverso per ogni curva. C'è un'idea che le comprende tutte: guardare la curva dal punto di contatto. Sia \(P(x_0, y_0)\) un punto di \(Ax^2 + Cy^2 + Dx + Ey + F = 0\). Spostiamo lì l'origine, con \(x = x_0 + u\) e \(y = y_0 + v\). Sviluppando, i termini senza \(u\) e \(v\) danno il valore del primo membro in \(P\), che è zero. Resta</p>
+\[ \begin{aligned} & Au^2 + Cv^2 \\ & + (2Ax_0 + D)u + (2Cy_0 + E)v = 0 \end{aligned} \]
+<p>Una retta per \(P\) è \(v = mu\). Sostituendo e raccogliendo \(u\):</p>
+\[ u \cdot \left[(A + Cm^2)u + (2Ax_0 + D) + (2Cy_0 + E)m\right] = 0 \]
+<p>Una soluzione è \(u = 0\), cioè \(P\). La retta è tangente quando è zero anche l'altra, e questo accade quando si annulla ciò che nella parentesi non contiene \(u\). Moltiplicando per \(u\), con \(mu = v\), la condizione è \((2Ax_0 + D)u + (2Cy_0 + E)v = 0\). Se la tangente è verticale, \(u = 0\), il calcolo è lo stesso con i ruoli scambiati.</p>
+<div class="rule-box">
+  <p class="tag">Tangente in un punto di una conica</p>
+  \[ (2Ax_0 + D)(x - x_0) + (2Cy_0 + E)(y - y_0) = 0 \]
+  <p>Si sposta l'origine nel punto e si tengono solo i termini di primo grado.</p>
+</div>
+<p>Il motivo in parole: vicino a \(P\) i numeri \(u\) e \(v\) sono piccoli, e i loro quadrati sono molto più piccoli. Ciò che resta togliendoli è la retta che somiglia di più alla curva. È già l'idea della derivata.</p>
+<p>Proviamola sull'iperbole \(16x^2 - 9y^2 - 144 = 0\) nel punto \(\left(5, \frac{16}{3}\right)\):</p>
+\[ \begin{aligned} 160(x - 5) - 96\left(y - \tfrac{16}{3}\right) &= 0 \\ 5x - 3y &= 9 \end{aligned} \]
+<p>Per \(\frac{x^2}{a^2} \pm \frac{y^2}{b^2} = 1\) la regola dà \(\frac{x_0x}{a^2} \pm \frac{y_0y}{b^2} = 1\), con lo stesso segno della curva.</p>
+<p><strong>Due coniche</strong> possono avere fino a quattro punti comuni. Non c'è un metodo unico: si cerca di eliminare un'incognita. In \(y = x^2 - 1\) e \(x^2 + y^2 = 13\) conviene eliminare \(x^2\), che vale \(y + 1\):</p>
+\[ y^2 + y - 12 = 0 \]
+<p>Le soluzioni sono \(y = 3\) e \(y = -4\). La prima dà \(x^2 = 4\) e i punti \((\pm 2, 3)\). La seconda darebbe \(x^2 = -3\): va scartata. Eliminando \(x^2\) si è persa l'informazione che è un quadrato, e la si recupera solo tornando a \(x\).</p>
+<p><strong>Un problema.</strong> Due gallerie sono larghe 10 metri alla base e alte 4 al centro. Una ha il profilo di mezza ellisse, l'altra di una parabola. Un camion largo 6 metri e alto 3 passa, tenendosi al centro?</p>
+<figure>
+<!--FIG:gallerie-->
+<figcaption>Stessa larghezza, stessa altezza. Il camion passa sotto la semiellisse (blu), non sotto la parabola (verde).</figcaption>
+</figure>
+<p>Con l'origine al centro della base, gli spigoli del camion sono a \(x = \pm 3\).</p>
+<ul>
+  <li><strong>Semiellisse</strong>, semiassi 5 e 4: \(y = 4\sqrt{1 - \frac{9}{25}} = 4 \cdot \frac{4}{5} = 3{,}2\). Passa, con 20 centimetri di margine.</li>
+  <li><strong>Parabola</strong> con vertice \((0, 4)\) e passaggio per \((5, 0)\): \(y = 4 - \frac{4}{25}x^2\), e per \(x = 3\) si trova \(y = 2{,}56\). Non passa.</li>
+</ul>
+
+<h3><span class="n">6.4</span>Perché il cono dà proprio queste curve</h3>
+<p>Resta il debito del paragrafo 1.1: dimostrare che tagliando un cono si ottengono i luoghi \(PF = e \cdot PH\). L'idea, trovata nell'Ottocento da Dandelin, è appoggiare una sfera nel cono.</p>
+<p>Il cono ha l'asse verticale e un piano inclinato lo taglia. Tra il vertice e il piano mettiamo una palla e gonfiamola finché tocca il cono tutto intorno, lungo una circonferenza orizzontale, e il piano in un punto. Quel punto è \(F\).</p>
+<figure class="wide">
+<!--FIG:dandelin-->
+<figcaption>La sfera tocca il cono lungo il parallelo tratteggiato e il piano in \(F\). La direttrice \(d\) è l'intersezione del piano di taglio con il piano orizzontale di quel parallelo.</figcaption>
+</figure>
+<p>Sia \(P\) un punto della sezione. Lo colleghiamo a tre cose.</p>
+<ul>
+  <li><strong>Al fuoco</strong>, con \(PF\), che sta nel piano di taglio.</li>
+  <li><strong>Al parallelo di contatto</strong>, con \(PA\), lungo la generatrice per \(P\).</li>
+  <li><strong>Alla retta \(d\)</strong>, con la perpendicolare \(PH\), nel piano di taglio.</li>
+</ul>
+<p><strong>\(PF = PA\).</strong> Entrambi partono da \(P\) e toccano la sfera senza attraversarla. Come per la circonferenza, il raggio nel punto di contatto è perpendicolare al tratto tangente. Se \(S\) è il centro e \(r\) il raggio, per Pitagora valgono tutti e due \(\sqrt{PS^2 - r^2}\).</p>
+<p><strong>\(PA\) e \(PH\) sono proporzionali.</strong> \(A\) e \(H\) stanno sullo stesso piano orizzontale. Sia \(t\) il dislivello tra quel piano e \(P\). Le generatrici hanno tutte la stessa pendenza, quindi superare un dislivello \(t\) lungo una generatrice costa un tratto proporzionale a \(t\): \(PA = g \cdot t\), dove \(g\) dipende solo dal cono. Anche \(PH\) segue sempre la stessa pendenza, quella massima del piano di taglio: \(PH = s \cdot t\), dove \(s\) dipende solo dal piano. Quindi</p>
+\[ \frac{PF}{PH} = \frac{PA}{PH} = \frac{g \cdot t}{s \cdot t} = \frac{g}{s} \]
+<p>Il dislivello si semplifica. Il rapporto è lo stesso per tutti i punti della sezione: è l'eccentricità.</p>
+<p>E si ritrova la classificazione iniziale. Più una salita è ripida, meno strada serve per lo stesso dislivello. Se il piano è meno ripido delle generatrici, \(s > g\) ed \(e &lt; 1\): ellisse. Se è ripido uguale, \(e = 1\): parabola. Se è più ripido, \(e > 1\): iperbole. Se il piano è orizzontale la retta \(d\) non esiste, ma \(PF = PA\) è lo stesso per tutti i punti, perché \(P\) sta sempre alla stessa quota: circonferenza.</p>
+<p>Le poche proprietà dello spazio usate qui, sulla sfera e sulla perpendicolarità, si trovano nel Capitolo 14.</p>
+</section>

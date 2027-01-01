@@ -1,0 +1,6 @@
+/* Capitolo 13: frecce e punti verdi per i risultati */
+.arc4 { stroke: var(--f4-line); stroke-width: 1.6; fill: none; }
+.arrowhead4 { fill: var(--f4-line); }
+.pt2 { fill: var(--f2-line); stroke: var(--paper); stroke-width: 1.5; }
+.lieve { fill: var(--f1-fill); opacity: 0.55; stroke: none; }
+.disco { fill: none; stroke: var(--muted); stroke-width: 1.2; }

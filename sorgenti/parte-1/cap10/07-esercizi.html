@@ -1,0 +1,312 @@
+<section id="errori">
+<h2><span class="n">7</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Trattare f come un fattore</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Con \(f(x) = x^2\): \(f(x + 2) = f(x) + f(2) = x^2 + 4\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(f(x + 2) = (x + 2)^2 = x^2 + 4x + 4\)</p>
+    <p class="why">Come accorgersene: con \(x = 1\) si ha \(f(3) = 9\), mentre \(f(1) + f(2) = 5\).</p>
+  </div>
+  <div class="err">
+    <h3>Confondere «funzione» e «iniettiva»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x^2\) non è una funzione, perché 3 e \(-3\) danno lo stesso valore.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>È una funzione: ogni ingresso ha una sola uscita. Non è iniettiva.</p>
+    <p class="why">Come accorgersene: chiedersi da che parte si contano i punti. Retta verticale per «funzione», orizzontale per «iniettiva».</p>
+  </div>
+  <div class="err">
+    <h3>Spostare dalla parte del segno</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Il grafico di \((x + 3)^2\) è la parabola \(x^2\) spostata di 3 a destra.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>È spostata di 3 a <strong>sinistra</strong>.</p>
+    <p class="why">Come accorgersene: chiedersi dove va a finire il vertice. \((x + 3)^2\) si annulla per \(x = -3\).</p>
+  </div>
+  <div class="err">
+    <h3>Stringere, e poi spostare del numero scritto</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Per \(f(2x - 6)\) si stringe alla metà e si sposta a destra di 6.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Si stringe alla metà e si sposta a destra di <strong>3</strong>, perché \(2x - 6 = 2(x - 3)\).</p>
+    <p class="why">Come accorgersene: seguire il punto con ingresso 0. \(2x - 6 = 0\) dà \(x = 3\), non 6.</p>
+  </div>
+  <div class="err">
+    <h3>Leggere il dominio sulla formula semplificata</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{1}{\frac{1}{x} - 1} = \dfrac{x}{1 - x}\), quindi il dominio è \(x \neq 1\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x \neq 1\) e \(x \neq 0\).</p>
+    <p class="why">Come accorgersene: provare a calcolare la formula <em>di partenza</em> per \(x = 0\). Ci si ferma alla prima divisione.</p>
+  </div>
+  <div class="err">
+    <h3>Dire «decrescente» senza dire dove</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Il reciproco è decrescente, quindi \(\frac{1}{x} &lt; 1\) equivale a \(x &gt; 1\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x &gt; 1\) oppure \(x &lt; 0\). La regola vale solo tra numeri dello stesso segno.</p>
+    <p class="why">Come accorgersene: provare un negativo. Con \(x = -2\) si ha \(-\frac{1}{2} &lt; 1\).</p>
+  </div>
+  <div class="err">
+    <h3>Scambiare l'inversa con il reciproco</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Con \(f(x) = x^3\): \(f^{-1}(8) = \frac{1}{8^3} = \frac{1}{512}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(f^{-1}(8) = \sqrt[3]{8} = 2\)</p>
+    <p class="why">Come accorgersene: rimettere il risultato in \(f\). Deve uscire 8, e \(2^3 = 8\).</p>
+  </div>
+  <div class="err">
+    <h3>Contare un termine in meno</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(1 + 2 + 4 + \ldots + 2^{10} = 2^{10} - 1\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(1 + 2 + 4 + \ldots + 2^{10} = 2^{11} - 1 = 2047\)</p>
+    <p class="why">Come accorgersene: gli esponenti vanno da 0 a 10, quindi i termini sono 11. E la somma non può essere più piccola del suo ultimo termine.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Per i grafici basta uno schizzo, con i punti importanti al posto giusto.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Sia \(f(x) = x^2 - 3x\). Calcola \(f(-2)\), \(f(2a)\), \(f(x + 1)\) e \(f(x + 1) - f(x)\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(f(-2) = 4 + 6 = 10\).</p>
+    <p>\(f(2a) = (2a)^2 - 3 \cdot 2a = 4a^2 - 6a\).</p>
+    <p>\(f(x + 1) = (x + 1)^2 - 3(x + 1) = x^2 - x - 2\).</p>
+    <p>\(f(x + 1) - f(x) = x^2 - x - 2 - x^2 + 3x = 2x - 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Trova il dominio naturale. Perché b) e c) non sono la stessa funzione?<br>a) \(\frac{\sqrt{x + 5}}{x^2 - 9}\)<br>b) \(\sqrt{\frac{x - 1}{x - 4}}\)<br>c) \(\frac{\sqrt{x - 1}}{\sqrt{x - 4}}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(x \geq -5\), con \(x \neq 3\) e \(x \neq -3\).</p>
+    <p>b) La frazione deve essere positiva o nulla, e il denominatore diverso da zero: \(x \leq 1\) oppure \(x &gt; 4\).</p>
+    <p>c) Servono \(x - 1 \geq 0\) e \(x - 4 &gt; 0\): \(x &gt; 4\).</p>
+    <p>Per \(x = 0\) la frazione \(\frac{-1}{-4}\) è positiva, quindi b) esiste. In c) le due radici si calcolano una alla volta, e ognuna trova un numero negativo.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Leggi sul grafico: dominio, immagine, zeri, dove \(f(x) &gt; 0\), dove \(f\) è decrescente, massimo e minimo, soluzioni di \(f(x) = 1\).</p>
+  <figure>
+  <!--FIG:leggi-->
+  <figcaption>Tre segmenti. L'estremo di sinistra appartiene al grafico, quello di destra no.</figcaption>
+  </figure>
+  <details><summary>Soluzione</summary><div>
+    <p>Dominio \([-4, 7)\), immagine \([-2, 3]\).</p>
+    <p>Zeri: \(-2\), 4 e 6. \(f(x) &gt; 0\) in \((-2, 4) \cup (6, 7)\).</p>
+    <p>Decrescente su \([1, 5]\).</p>
+    <p>Il massimo è 3, nel punto di massimo 1. Il minimo è \(-2\), nel punto di minimo \(-4\).</p>
+    <p>\(f(x) = 1\) per \(x = -1\) e per \(x = 3\). Il numero 7 non conta: non sta nel dominio.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Pari, dispari o nessuna delle due?<br>a) \(x^4 - 3x^2 + 1\)<br>b) \(\frac{x^3}{x^2 + 1}\)<br>c) \(x^3 + 1\)<br>d) \(x \cdot |x|\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si calcola \(f(-x)\) e si confronta.</p>
+    <p>a) Pari: gli esponenti sono tutti pari, e \(1 = x^0\).</p>
+    <p>b) Dispari: \(\frac{-x^3}{x^2 + 1} = -f(x)\).</p>
+    <p>c) Nessuna delle due: \(f(1) = 2\) e \(f(-1) = 0\).</p>
+    <p>d) Dispari: \((-x) \cdot |-x| = -x \cdot |x|\). È dispari per pari.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Descrivi come si ottiene il grafico di \(y = 3 - \sqrt{x + 2}\) da quello di \(\sqrt{x}\). Poi scrivi dominio, immagine e zeri.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Nella forma della procedura: \(a = -1\), \(b = 1\), \(h = -2\), \(k = 3\). Si specchia rispetto all'asse \(x\), si sposta di 2 a sinistra e di 3 in alto.</p>
+    <p>\((0, 0)\) va in \((-2, 3)\), \((1, 1)\) in \((-1, 2)\), \((4, 2)\) in \((2, 1)\).</p>
+    <p>La curva parte da \((-2, 3)\) e scende verso destra: dominio \([-2, +\infty)\), immagine \((-\infty, 3]\).</p>
+    <p>Zero: \(\sqrt{x + 2} = 3\), cioè \(x = 7\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Con \(f(x) = \sqrt{x}\) e \(g(x) = x^2 - 9\) scrivi \(f \circ g\) e \(g \circ f\), ciascuna con il suo dominio.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\((f \circ g)(x) = \sqrt{x^2 - 9}\). L'uscita di \(g\) deve essere \(\geq 0\): \(x \leq -3\) oppure \(x \geq 3\).</p>
+    <p>\((g \circ f)(x) = (\sqrt{x})^2 - 9 = x - 9\), ma solo per \(x \geq 0\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Trova l'inversa di \(f(x) = \frac{3x - 2}{x + 1}\). Quale valore non viene mai raggiunto da \(f\)? Controlla con un numero.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(y(x + 1) = 3x - 2\), quindi \(yx - 3x = -y - 2\), cioè \(x(3 - y) = y + 2\).</p>
+    <p>\(f^{-1}(x) = \frac{x + 2}{3 - x}\), con \(x \neq 3\). Il valore mai raggiunto è 3.</p>
+    <p>Controllo: \(f(4) = \frac{10}{5} = 2\) e \(f^{-1}(2) = \frac{4}{1} = 4\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">Calcola, contando prima i termini:<br>a) \(7 + 14 + 21 + \ldots + 700\)<br>b) \(3 + 6 + 12 + \ldots + 1536\)<br>c) \(\sum_{k=1}^{10} (4k + 3)\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Aritmetica, 100 termini: \(\frac{100 \cdot (7 + 700)}{2} = 35\,350\).</p>
+    <p>b) Geometrica di ragione 2. \(1536 = 3 \cdot 512 = 3 \cdot 2^9\), quindi gli esponenti vanno da 0 a 9 e i termini sono 10: \(3 \cdot (2^{10} - 1) = 3069\).</p>
+    <p>c) \(4 \cdot 55 + 10 \cdot 3 = 250\).</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="9">Un parcheggio costa 2 € per ogni ora iniziata. Sia \(c(t)\) il costo per una sosta di \(t\) ore, con \(t &gt; 0\).<br>a) Quanto valgono \(c(0{,}5)\), \(c(1)\) e \(c(2{,}1)\)?<br>b) Qual è l'immagine di \(c\)?<br>c) Hai pagato 6 €. Che cosa sai del tempo?<br>d) Prova a scrivere \(c(t)\) usando la parte intera.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) 2 €, 2 €, 6 €.</p>
+    <p>b) I multipli positivi di 2: 2, 4, 6, 8…</p>
+    <p>c) Che \(2 &lt; t \leq 3\), e niente di più. La funzione non è iniettiva: dal costo non si risale al tempo.</p>
+    <p>d) \(c(t) = -2\lfloor -t \rfloor\). Serve il primo intero a <em>destra</em> di \(t\), mentre la parte intera guarda a sinistra. Si specchia la linea dei numeri, si prende la parte intera, si specchia di nuovo. Per \(t = 2{,}1\): \(\lfloor -2{,}1 \rfloor = -3\), e \(-2 \cdot (-3) = 6\). La formula \(2\lfloor t \rfloor + 2\) invece sbaglia quando \(t\) è intero.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Trova l'immagine di \(f(x) = \frac{2x}{x^2 + 1}\), chiedendoti per quali \(y\) l'equazione \(f(x) = y\) ha soluzioni.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il denominatore non è mai zero. \(2x = y(x^2 + 1)\) diventa \(yx^2 - 2x + y = 0\), con incognita \(x\).</p>
+    <p>Se \(y = 0\) la soluzione è \(x = 0\). Se \(y \neq 0\) è un'equazione di secondo grado, che ha soluzioni quando \(4 - 4y^2 \geq 0\), cioè \(-1 \leq y \leq 1\).</p>
+    <p>L'immagine è \([-1, 1]\). Il massimo 1 si ha per \(x = 1\), il minimo \(-1\) per \(x = -1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Quante soluzioni ha \(|x^2 - 4| = k\), al variare di \(k\)? Rispondi con un grafico, senza risolvere.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La parabola \(x^2 - 4\) ha vertice \((0, -4)\) e zeri \(\pm 2\). Con il valore assoluto la parte tra \(-2\) e 2 si ribalta sopra: una cima in \((0, 4)\), due rami che salgono da \((-2, 0)\) e \((2, 0)\).</p>
+    <p>Rette orizzontali: nessuna soluzione se \(k &lt; 0\); 2 se \(k = 0\); 4 se \(0 &lt; k &lt; 4\); 3 se \(k = 4\), perché una passa per la cima; 2 se \(k &gt; 4\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Il punto \((3, 5)\) sta sul grafico di \(f\). Per disegnare \(f(3x + 6)\) Carlo stringe a un terzo e poi sposta a sinistra di 6. Anna sposta a sinistra di 6 e poi stringe a un terzo. Chi ha ragione? Dove va il punto? Che cosa ha disegnato l'altro?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>L'altezza 5 si trova dove \(3x + 6 = 3\), cioè \(x = -1\). Il punto va in \((-1, 5)\).</p>
+    <p>Anna: \(3 - 6 = -3\), poi \(-3 : 3 = -1\). Giusto.</p>
+    <p>Carlo: \(3 : 3 = 1\), poi \(1 - 6 = -5\). Ha disegnato \(f(3(x + 6)) = f(3x + 18)\). Dopo aver stretto doveva spostare di 2.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Sia \(f(x) = x + \frac{4}{x}\) con \(x &gt; 0\). Studia il segno di \(f(b) - f(a)\) e mostra che \(f\) decresce su \((0, 2]\) e cresce su \([2, +\infty)\). Che cosa dice dei rettangoli di area 4?</p>
+  <details><summary>Soluzione</summary><div>
+    \[ \begin{aligned} & (b - a) + \frac{4}{b} - \frac{4}{a} \\ &= (b - a) - \frac{4(b - a)}{ab} \\ &= (b - a) \cdot \frac{ab - 4}{ab} \end{aligned} \]
+    <p>Con \(0 &lt; a &lt; b\) decide \(ab - 4\). Se \(b \leq 2\) allora \(ab &lt; 4\): decresce. Se \(a \geq 2\) allora \(ab &gt; 4\): cresce. Il minimo è \(f(2) = 4\).</p>
+    <p>Un rettangolo di area 4 e base \(x\) ha altezza \(\frac{4}{x}\), e \(f(x)\) è metà del suo perimetro. Il perimetro più piccolo è 8, quello del quadrato.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">\(f\) è periodica di periodo 3, e per \(0 \leq x &lt; 3\) vale \(x^2\). Calcola \(f(10)\) e \(f(-1)\). È limitata? Ha un massimo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(10 = 3 \cdot 3 + 1\), quindi \(f(10) = f(1) = 1\). E \(f(-1) = f(-1 + 3) = f(2) = 4\).</p>
+    <p>In un periodo i valori riempiono \([0, 9)\), e gli altri periodi li ripetono: è limitata. Il massimo non c'è. Il valore 9 si avrebbe per \(x = 3\), ma \(f(3) = f(0) = 0\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Sia \(f(x) = x^2 + 6x + 5\), con \(x \leq -3\). Trova l'inversa e il suo dominio. Quale segno va davanti alla radice, e perché?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(y = (x + 3)^2 - 4\), quindi \(x + 3 = \pm\sqrt{y + 4}\). Poiché \(x \leq -3\), \(x + 3\) non è positivo: si prende il meno.</p>
+    <p>\(f^{-1}(x) = -3 - \sqrt{x + 4}\), con \(x \geq -4\).</p>
+    <p>Controllo: \(f(-5) = 25 - 30 + 5 = 0\) e \(f^{-1}(0) = -3 - 2 = -5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Risolvi \(\sqrt{x + 1} + \sqrt{x + 6} = 5\) senza elevare al quadrato.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Le due radici sono funzioni crescenti, e la loro somma è crescente: quindi iniettiva. Il valore 5 può essere raggiunto al massimo una volta.</p>
+    <p>\(x = 3\) dà \(2 + 3 = 5\). È l'unica soluzione.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Scrivi in ordine le operazioni che, partendo da \(x\), danno \((2\sqrt{x} - 1)^3\). Poi risolvi \((2\sqrt{x} - 1)^3 = 27\) disfacendole una alla volta. Perché con un quadrato al posto del cubo bisognerebbe stare più attenti?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Radice, per 2, meno 1, al cubo. Si disfa dall'ultima: \(27 \to 3 \to 4 \to 2 \to 4\). Quindi \(x = 4\).</p>
+    <p>Controllo: \((2 \cdot 2 - 1)^3 = 27\).</p>
+    <p>Il cubo è iniettivo, il quadrato no. Da \((\ldots)^2 = 9\) la parentesi può valere 3 oppure \(-3\), e i casi da seguire sono due.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Ogni mattina si prende una dose di 100 mg di un farmaco. In 24 ore l'organismo ne elimina il 40% di quello presente. Sia \(a_n\) la quantità presente subito dopo la dose numero \(n\).<br>a) Scrivi la regola ricorsiva e i primi quattro valori.<br>b) Trova la formula esplicita.<br>c) La quantità cresce senza limite?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(a_1 = 100\), \(a_{n+1} = 0{,}6a_n + 100\): 100, 160, 196, 217,6.</p>
+    <p>b) Della prima dose resta \(100 \cdot 0{,}6^{n-1}\), della seconda \(100 \cdot 0{,}6^{n-2}\), dell'ultima tutto. È una somma geometrica di \(n\) termini:</p>
+    \[ \begin{aligned} a_n &= 100 \cdot \frac{1 - 0{,}6^n}{1 - 0{,}6} \\ &= 250 \cdot (1 - 0{,}6^n) \end{aligned} \]
+    <p>c) No: è crescente, ma sta sempre sotto 250. A 250 mg la perdita di un giorno sarebbe 100 mg, esattamente quanto si aggiunge.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="19">Mostra che ogni funzione definita su un dominio simmetrico rispetto allo zero è la somma di una funzione pari e di una dispari, in un modo solo. Trova le due parti di \(\frac{1}{1 + x}\), con \(x \neq \pm 1\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Supponiamo che ci siano: \(f(x) = p(x) + d(x)\), con \(p\) pari e \(d\) dispari. Allora \(f(-x) = p(x) - d(x)\). Sommando e sottraendo:</p>
+    \[ \begin{aligned} p(x) &= \frac{f(x) + f(-x)}{2} \\ d(x) &= \frac{f(x) - f(-x)}{2} \end{aligned} \]
+    <p>Quindi non c'è scelta: al massimo un modo. Queste due funzioni vanno bene davvero, perché scambiando \(x\) e \(-x\) la prima non cambia, la seconda cambia segno, e la loro somma è \(f(x)\).</p>
+    <p>Per \(\frac{1}{1 + x}\) si trova \(p(x) = \frac{1}{1 - x^2}\) e \(d(x) = \frac{-x}{1 - x^2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">a) Mostra che il grafico di \(f(6 - x)\) è quello di \(f\) riflesso nello specchio \(x = 3\).<br>b) Una funzione su \(\mathbb{R}\) è pari ed è anche simmetrica rispetto alla retta \(x = 3\). Dimostra che è periodica. Di quale periodo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) L'altezza \(f(a)\) si trova dove \(6 - x = a\), cioè \(x = 6 - a\). Il punto medio tra \(a\) e \(6 - a\) è 3.</p>
+    <p>b) Le ipotesi sono \(f(-x) = f(x)\) e \(f(6 - x) = f(x)\), per ogni \(x\). Allora, usando la seconda con \(-x\) al posto di \(x\) e poi la prima:</p>
+    \[ f(x + 6) = f(6 - (-x)) = f(-x) = f(x) \]
+    <p>È periodica di periodo 6. Due specchi paralleli a distanza 3 ripetono l'immagine all'infinito, a passi doppi della distanza.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Trova una formula per \(Q = 1^2 + 2^2 + \ldots + n^2\). Parti da \((k + 1)^3 - k^3\) e somma per \(k\) da 1 a \(n\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\((k + 1)^3 - k^3 = 3k^2 + 3k + 1\). Sommando, a sinistra la somma è telescopica e resta \((n + 1)^3 - 1\). A destra si usano le regole della sommatoria:</p>
+    \[ (n + 1)^3 - 1 = 3Q + 3 \cdot \frac{n(n + 1)}{2} + n \]
+    <p>Si isola \(3Q\) e si raccoglie \(n + 1\):</p>
+    \[ \begin{aligned} 3Q &= (n + 1)^3 - (n + 1) - \frac{3n(n + 1)}{2} \\ &= (n + 1)\left(n^2 + 2n - \frac{3n}{2}\right) \\ &= \frac{n(n + 1)(2n + 1)}{2} \end{aligned} \]
+    <p>Quindi \(Q = \frac{n(n + 1)(2n + 1)}{6}\). Per \(n = 3\): \(1 + 4 + 9 = 14\) e \(\frac{3 \cdot 4 \cdot 7}{6} = 14\). Questa somma serve per l'area sotto una parabola (Capitolo 18, paragrafo 1.2).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div><div class="formula">\(f \colon A \to B\): a ogni \(x\) un solo \(f(x)\)</div><p class="from">Una uscita sola, perché \(f(x)\) si deve poter usare come un numero. (1.1)</p></div>
+  <div><div class="formula">\(y\) è nell'immagine se \(f(x) = y\) ha soluzione</div><p class="from">Il codominio si dichiara, l'immagine si trova. (1.2)</p></div>
+  <div><div class="formula">Retta verticale: al massimo un punto</div><p class="from">È «una sola uscita», disegnata. (1.3)</p></div>
+  <div><div class="formula">Dominio naturale</div><p class="from">Denominatori \(\neq 0\), radicandi pari \(\geq 0\), prima di semplificare. (1.4)</p></div>
+  <div><div class="formula">\(\frac{f(b) - f(a)}{b - a}\): variazione media</div><p class="from">Pendenza della corda. Crescente: tutte le corde salgono. (2.2)</p></div>
+  <div><div class="formula">Massimo \(f(c)\), punto di massimo \(c\)</div><p class="from">Si dimostra studiando \(f(c) - f(x) \geq 0\). Limitata non vuol dire con massimo. (2.3)</p></div>
+  <div><div class="formula">Pari: \(f(-x) = f(x)\). Dispari: \(f(-x) = -f(x)\)</div><p class="from">Specchio sull'asse \(y\); mezzo giro intorno all'origine. (2.4)</p></div>
+  <div><div class="formula">\(f(x + T) = f(x)\)</div><p class="from">Un pezzo lungo \(T\) copiato all'infinito. (2.5)</p></div>
+  <div><div class="formula">\(f(x) = g(x)\): punti comuni ai grafici</div><p class="from">Si contano le soluzioni prima di trovarle. (2.7)</p></div>
+  <div><div class="formula">\(f(x - h) + k\): \(h\) a destra, \(k\) in alto</div><p class="from">La seconda palla parte \(h\) secondi dopo: \(x - h = a\) dà \(x = a + h\). (3.1)</p></div>
+  <div><div class="formula">\(f(bx)\): distanze dall'asse \(y\) divise per \(b\)</div><p class="from">Il filmato a velocità \(b\). Fuori, \(a \cdot f(x)\) moltiplica le altezze. (3.2)</p></div>
+  <div><div class="formula">\(|f(x)|\) ribalta sopra, \(f(|x|)\) copia la destra a sinistra</div><p class="from">Il primo agisce sull'uscita, il secondo sull'ingresso. (3.4)</p></div>
+  <div><div class="formula">\((p, q) \to \left(\frac{p}{b} + h,\ aq + k\right)\)</div><p class="from">Per \(a \cdot f(b(x - h)) + k\), dopo aver raccolto \(b\). (3.5)</p></div>
+  <div><div class="formula">\((g \circ f)(x) = g(f(x))\)</div><p class="from">Agisce per prima quella vicina a \(x\). L'ordine conta. (4.2)</p></div>
+  <div><div class="formula">Dominio di \(g \circ f\): due controlli</div><p class="from">\(x\) entra in \(f\), poi \(f(x)\) entra in \(g\). Si guarda la catena, non la formula semplificata. (4.3)</p></div>
+  <div><div class="formula">Esterna: l'ultima operazione</div><p class="from">Si immagina di calcolare per un numero. (4.4)</p></div>
+  <div><div class="formula">Iniettiva, suriettiva, biiettiva</div><p class="from">\(f(x) = y\) ha al massimo, almeno, esattamente una soluzione. (5.1)</p></div>
+  <div><div class="formula">\(f^{-1}(y) = x \Leftrightarrow f(x) = y\)</div><p class="from">Esiste se \(f\) è biiettiva. Non è \(\frac{1}{f}\). (5.2)</p></div>
+  <div><div class="formula">\((a, b)\) su \(f\), \((b, a)\) su \(f^{-1}\)</div><p class="from">Si scambiano gli assi: specchio \(y = x\). (5.3)</p></div>
+  <div><div class="formula">Monotona \(\Rightarrow\) iniettiva</div><p class="from">Se \(a \neq b\), uno è più piccolo. Basta per dire che la soluzione è una sola. (5.5)</p></div>
+  <div><div class="formula">Ai due lati: iniettiva per \(=\), monotona per \(&lt;\)</div><p class="from">Crescente conserva il verso, decrescente lo inverte. (5.6)</p></div>
+  <div><div class="formula">\(a_1 + \ldots + a_n = \frac{n(a_1 + a_n)}{2}\)</div><p class="from">Due scale, una capovolta, fanno un rettangolo. (6.2)</p></div>
+  <div><div class="formula">\(1 + q + \ldots + q^n = \frac{q^{n+1} - 1}{q - 1}\)</div><p class="from">Moltiplicare per \(q\) fa scivolare la somma di un posto. (6.3)</p></div>
+  <div><div class="formula">\(\sum (a_k + b_k) = \sum a_k + \sum b_k\)</div><p class="from">Le somme si riordinano, i prodotti no. (6.4)</p></div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 11 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Trova il dominio naturale di \(\frac{\sqrt{6 - x}}{x^2 - 2x}\).</p></li>
+  <li><p>Quali di queste regole definiscono una funzione da \(\mathbb{R}\) a \(\mathbb{R}\)? Quando la risposta è no, di' quale richiesta manca.<br>a) a \(x\) i numeri il cui quadrato è \(x\)<br>b) a \(x\) il numero 5<br>c) a \(x\) il più piccolo intero maggiore di \(x\)</p></li>
+  <li><p>Sia \(f(x) = x^2 + 2x\). Semplifica \(\frac{f(3 + h) - f(3)}{h}\), con \(h \neq 0\). Di quale segmento è la pendenza?</p></li>
+  <li><p>Trova l'immagine di \(f(x) = x^2 - 6x + 11\):<br>a) su tutto \(\mathbb{R}\)<br>b) sul dominio \([4, 6]\)</p></li>
+  <li><p>\(f\) è definita su \(\mathbb{R}\), è dispari, ha periodo 4, e \(f(1) = 3\). Quanto valgono \(f(-1)\), \(f(5)\), \(f(7)\) e \(f(2)\)?</p></li>
+  <li><p>\(f\) ha dominio \([0, 6]\) e il suo punto più alto è \((2, 5)\). Trova dominio e punto più alto di:<br>a) \(f(x + 3)\)<br>b) \(f(2x) - 1\)<br>c) \(f(-x)\)<br>d) \(3f\left(\frac{x}{2}\right)\)</p></li>
+  <li><p>Un amico dice: «in \(f(x - 4)\) c'è un meno, quindi il grafico va a sinistra». Spiega dove sbaglia, seguendo un punto del grafico. Perché invece in \(f(x) - 4\) il meno fa quello che lui si aspetta?</p></li>
+  <li><p>Con \(f(x) = \frac{1}{x + 1}\) e \(g(x) = \frac{1}{x}\) scrivi \(g \circ f\) e \(f \circ g\), ciascuna con il suo dominio.</p></li>
+  <li><p>Trova l'inversa di \(f(x) = 1 + \sqrt{x - 2}\), con il suo dominio. Quanto vale \(f^{-1}(4)\)?</p></li>
+  <li><p>Vero o falso, per tutti i numeri reali \(a\) e \(b\)? Motiva con una proprietà o con un controesempio.<br>a) Se \(a^3 &lt; b^3\) allora \(a &lt; b\).<br>b) Se \(a^2 &lt; b^2\) allora \(a &lt; b\).<br>c) Se \(a &lt; b\), con \(a\) e \(b\) diversi da zero, allora \(\frac{1}{a} &gt; \frac{1}{b}\).</p></li>
+  <li><p>a) Un teatro ha 20 file. La prima ha 18 posti, ogni fila ne ha 2 più della precedente. Quanti posti ci sono?<br>b) Un video viene visto da 5 persone il primo giorno, e ogni giorno da un numero doppio del giorno prima. Quante visioni ha in tutto dopo 8 giorni?</p></li>
+  <li><p>Con uno schizzo dei due grafici di' quante soluzioni ha \(\sqrt{x + 3} = 3 - x\). Poi trovale con il calcolo, e spiega da dove viene la soluzione in più.</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 10. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

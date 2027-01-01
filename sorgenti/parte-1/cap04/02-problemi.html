@@ -1,0 +1,74 @@
+<section id="problemi">
+<h2><span class="n">2</span>Dal testo all'equazione</h2>
+
+<h3><span class="n">2.1</span>La stessa quantità scritta in due modi</h3>
+<p>Davanti a un problema la parte difficile non è risolvere l'equazione, è scriverla. Un'equazione dice che due espressioni hanno lo stesso valore. Quindi bisogna cercare nel testo <strong>una quantità che si possa scrivere in due modi</strong>.</p>
+<p>Anna ha il triplo degli anni di Bruno. Tra 10 anni ne avrà il doppio. Quanti anni hanno?</p>
+<ul>
+  <li><strong>Incognita.</strong> \(x\) è l'età di Bruno oggi, in anni.</li>
+  <li><strong>Le altre quantità, scritte con \(x\).</strong> Anna oggi: \(3x\). Tra 10 anni: Anna \(3x + 10\), Bruno \(x + 10\).</li>
+  <li><strong>Una quantità, due modi.</strong> L'età di Anna tra 10 anni è \(3x + 10\), partendo dalla sua età di oggi. Ed è \(2(x + 10)\), partendo da quella di Bruno.</li>
+</ul>
+\[ 3x + 10 = 2(x + 10) \]
+<figure>
+<!--FIG:eta-->
+<figcaption>L'età di Anna tra 10 anni, scritta nei due modi. Le due barre sono lunghe uguali. Togliendo i pezzi comuni, \(2x\) e 10, restano un blocco \(x\) sopra e un 10 sotto.</figcaption>
+</figure>
+<p>Quindi \(x = 10\): Bruno ha 10 anni e Anna 30. <strong>Controllo sul testo:</strong> 30 è il triplo di 10; tra 10 anni saranno 40 e 20, e 40 è il doppio di 20.</p>
+<p>Tre cose da tenere presenti.</p>
+<ul>
+  <li><strong>L'incognita si può scegliere in modi diversi.</strong> Se \(x\) fosse l'età di Anna, quella di Bruno sarebbe \(\frac{x}{3}\) e l'equazione \(x + 10 = 2\left(\frac{x}{3} + 10\right)\). Dà \(x = 30\), la stessa risposta con conti più scomodi. Di solito conviene chiamare \(x\) la quantità da cui dipendono le altre.</li>
+  <li><strong>I due membri misurano la stessa cosa.</strong> Euro uguale a euro, anni uguale ad anni. Se da una parte ci sono chilometri e dall'altra ore, l'equazione è sbagliata prima ancora di risolverla.</li>
+  <li><strong>Il controllo si fa sul testo</strong>, non sull'equazione. Se l'equazione traduce male il problema, la sua soluzione la soddisfa lo stesso.</li>
+</ul>
+
+<h3><span class="n">2.2</span>Moto, miscugli, lavoro</h3>
+<p>Questi tre tipi di problema sembrano diversi e hanno la stessa struttura. C'è una quantità totale fatta di pezzi, e ogni pezzo è un ritmo moltiplicato per quanto dura.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>Ritmo</th><th>Per quanto</th><th>Quantità</th></tr>
+  <tr><th>Moto</th><td>km/h</td><td>ore</td><td>km</td></tr>
+  <tr><th>Miscugli</th><td>concentrazione</td><td>grammi di soluzione</td><td>grammi di sale</td></tr>
+  <tr><th>Lavoro</th><td>parte fatta in un'ora</td><td>ore</td><td>parte fatta</td></tr>
+</table>
+</div>
+<p>Le quantità si sommano. I ritmi in genere no, come si è visto con la velocità media (Capitolo 0, paragrafo 5.5).</p>
+<p><strong>Moto.</strong> Due stazioni distano 380 km. Alle 9 un treno parte dalla prima a 80 km/h. Alle 10 un altro parte dalla seconda, verso il primo, a 120 km/h. Quando si incontrano?</p>
+<p>Sia \(t\) il tempo di viaggio del primo treno, in ore, fino all'incontro. Il secondo ha viaggiato un'ora in meno, \(t - 1\). Al momento dell'incontro i due tratti percorsi, messi insieme, sono l'intera distanza.</p>
+<figure>
+<!--FIG:treni-->
+<figcaption>Al momento dell'incontro i due percorsi coprono i 380 km senza sovrapporsi. In scala.</figcaption>
+</figure>
+\[ \begin{aligned} 80t + 120(t - 1) &= 380 \\ 200t &= 500 \\ t &= 2{,}5 \end{aligned} \]
+<p>Due ore e mezza dopo le 9: si incontrano alle 11 e 30, a 200 km dalla prima stazione. <strong>Controllo:</strong> \(80 \cdot 2{,}5 = 200\) e \(120 \cdot 1{,}5 = 180\), in tutto 380.</p>
+<p><strong>Miscugli.</strong> Ho 300 g di una soluzione con il 10% di sale. Quanti grammi di una soluzione al 40% devo aggiungere per arrivare al 20%?</p>
+<p>La quantità da scrivere in due modi è il sale. Se aggiungo \(x\) grammi, il sale è quello delle due soluzioni sommate; ma è anche il 20% del miscuglio, che pesa \(300 + x\).</p>
+\[ \begin{aligned} 0{,}10 \cdot 300 + 0{,}40 \cdot x &= 0{,}20 \cdot (300 + x) \\ 30 + 0{,}4x &= 60 + 0{,}2x \\ 0{,}2x &= 30 \\ x &= 150 \end{aligned} \]
+<figure>
+<!--FIG:miscuglio-->
+<figcaption>Base: i grammi di soluzione. Altezza: la concentrazione. L'area è il sale. Mescolare livella tutto al 20%: il pezzo che sporge a destra riempie il vuoto a sinistra, quindi le due aree tratteggiate sono uguali.</figcaption>
+</figure>
+<p>La figura dà lo stesso risultato per un'altra strada. Il vuoto è \(300 \cdot 10\), la sporgenza è \(x \cdot 20\). Sono uguali se \(x = 150\): la soluzione più lontana dalla concentrazione finale serve in quantità minore.</p>
+<p><strong>Lavoro.</strong> Un rubinetto riempie una vasca in 6 ore, un secondo in 4 ore. Si apre il primo, e dopo un'ora anche il secondo. Quanto ci vuole ancora?</p>
+<p>Sommare 6 e 4 non ha senso: insieme devono metterci meno di 4 ore. Si sommano le parti di vasca riempite, cioè si passa ai ritmi. In un'ora il primo riempie \(\frac{1}{6}\) della vasca, il secondo \(\frac{1}{4}\). Se \(x\) sono le ore con tutti e due aperti, il primo lavora \(x + 1\) ore.</p>
+\[ \begin{aligned} \frac{x + 1}{6} + \frac{x}{4} &= 1 \\ 2(x + 1) + 3x &= 12 \\ 5x &= 10 \\ x &= 2 \end{aligned} \]
+<figure>
+<!--FIG:lavoro-->
+<figcaption>La vasca divisa in dodicesimi. In un'ora il primo rubinetto ne riempie 2 (blu), il secondo 3 (giallo). Dopo un'ora da solo e due in compagnia: \(2 + 5 + 5 = 12\).</figcaption>
+</figure>
+<p>L'1 a destra è la vasca intera: è la quantità scritta nel secondo modo.</p>
+
+<h3><span class="n">2.3</span>La soluzione dell'equazione risponde al problema?</h3>
+<p>L'equazione contiene solo una parte di ciò che dice il testo. Il resto (è un numero intero, è positivo, non supera un certo limite) va controllato dopo.</p>
+<p><strong>Un numero che non può andare.</strong> In un parcheggio ci sono 40 veicoli, tra auto e moto, e 135 ruote. Quante auto? Con \(x\) auto le moto sono \(40 - x\):</p>
+\[ \begin{aligned} 4x + 2(40 - x) &= 135 \\ 2x &= 55 \\ x &= 27{,}5 \end{aligned} \]
+<p>L'equazione ha una soluzione, il problema no. Il motivo si vedeva anche prima: auto e moto hanno un numero pari di ruote, quindi il totale non può essere 135. O i dati sono sbagliati, o c'è un veicolo con tre ruote.</p>
+<p><strong>Un numero che sembra non andare.</strong> Un padre ha 44 anni, il figlio 16. Tra quanti anni l'età del padre sarà il triplo di quella del figlio?</p>
+\[ \begin{aligned} 44 + x &= 3(16 + x) \\ 44 + x &= 48 + 3x \\ x &= -2 \end{aligned} \]
+<p>Una risposta negativa non va buttata subito: va interpretata. «Tra \(-2\) anni» vuol dire due anni fa. Infatti avevano 42 e 14 anni. La risposta è: non succederà, è già successo.</p>
+<p>Lo stesso \(-2\) sarebbe da scartare se \(x\) fosse una lunghezza o un numero di persone. Decide il significato dell'incognita, e per questo va scritto all'inizio.</p>
+<div class="rule-box">
+  <p class="tag">In pratica</p>
+  <p>Scrivere che cos'è \(x\) e in quale unità. Scrivere le altre quantità con \(x\). Cercare una quantità che si può scrivere in due modi. Risolvere. Tornare al testo: il numero ha senso, soddisfa tutte le frasi, risponde alla domanda fatta?</p>
+</div>
+</section>

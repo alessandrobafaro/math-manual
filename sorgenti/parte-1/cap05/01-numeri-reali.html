@@ -1,0 +1,170 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 5</p>
+<h1>Radicali e numeri reali</h1>
+
+<p class="lead">Una radice è la risposta a una domanda fatta all'indietro: quale numero, elevato al quadrato, dà 2? La risposta esiste e si può disegnare, ma non è una frazione. Da qui nascono i numeri reali. Le regole dei radicali, poi, si controllano tutte rifacendo la stessa domanda.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>La diagonale di un quadrato, lo spigolo di un cubo che ne vale due, l'aumento annuo che in dodici anni raddoppia un capitale: sono numeri definiti da ciò che danno quando si elevano a potenza. Quasi nessuno è una frazione. Questo capitolo dice che numeri sono, e come si calcola con loro senza sostituirli con un'approssimazione.</p>
+<p>L'ultima parte mostra che ogni radicale è una potenza con esponente frazionario. Le regole dei radicali diventano allora quelle delle potenze, già viste nel Capitolo 0, e non c'è più niente di separato da ricordare.</p>
+<p>Dove si usa dopo: la formula di secondo grado contiene una radice, e le equazioni con radici aggiungono soluzioni (Capitolo 6); le distanze nel piano sono radici quadrate (Capitoli 7 e 8); i valori esatti di seno e coseno sono radicali (Capitolo 12); gli esponenti reali fanno nascere le funzioni esponenziali (Capitolo 11). La costruzione dei numeri reali, qui solo descritti, è nel Capitolo 22.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP0}}">Capitolo 0</a> servono la scomposizione in primi, i decimali periodici, le regole delle potenze e il valore assoluto. Dal <a href="{{CAP1}}">Capitolo 1</a> la dimostrazione per assurdo. Dal <a href="{{CAP2}}">Capitolo 2</a> i prodotti notevoli. Dal <a href="{{CAP4}}">Capitolo 4</a> le disequazioni e il prodotto che fa zero. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché nessuna frazione ha per quadrato 2?</li>
+  <li>Perché \(\sqrt{a^2}\) è \(|a|\) e non \(a\)?</li>
+  <li>\(\sqrt{a + b}\) e \(\sqrt{a} + \sqrt{b}\): quale dei due è più grande, e che cosa manca all'altro?</li>
+  <li>Per togliere le radici dal denominatore di \(\frac{1}{\sqrt{5} - \sqrt{2}}\) si moltiplica per \(\sqrt{5} + \sqrt{2}\). Perché non per \(\sqrt{5} - \sqrt{2}\)?</li>
+  <li>\(\sqrt[3]{-8}\) fa \(-2\). Perché allora non si scrive \((-8)^{1/3} = -2\)?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.2, 2.1, 3.2, 4.2 e 5.2.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#numeri-reali">Numeri che non sono frazioni</a></li>
+  <li><a href="#radice">La radice</a></li>
+  <li><a href="#calcolo">Calcolare con i radicali</a></li>
+  <li><a href="#riscrivere">Riscrivere</a></li>
+  <li><a href="#esponenti">Esponenti razionali e reali</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="numeri-reali">
+<h2><span class="n">1</span>Numeri che non sono frazioni</h2>
+
+<h3><span class="n">1.1</span>Il quadrato di area 2</h3>
+<p>Un quadrato di lato 1 ha area 1, uno di lato 2 ha area 4. Esiste un quadrato di area 2? Si può disegnare, anche senza sapere quanto è lungo il lato.</p>
+<figure class="narrow">
+<!--FIG:quadrato_due-->
+<figcaption>Quattro quadrati di lato 1, tagliati a metà dalle diagonali. Il quadrato blu è fatto di quattro metà: la sua area è 2.</figcaption>
+</figure>
+<p>La figura blu è davvero un quadrato: i lati sono diagonali di quadrati uguali, e in ogni vertice si affiancano due angoli di 45°.</p>
+<p>Il suo lato è un numero \(s\) con \(s^2 = 2\). Quanto vale? Cerchiamolo tra le frazioni.</p>
+<ul>
+  <li>\(\frac{7}{5}\) è un po' troppo piccolo: \(\left(\frac{7}{5}\right)^2 = \frac{49}{25} = 1{,}96\).</li>
+  <li>\(\frac{17}{12}\) è un po' troppo grande: \(\left(\frac{17}{12}\right)^2 = \frac{289}{144}\), cioè \(\frac{1}{144}\) più di 2.</li>
+  <li>\(\frac{99}{70}\) sbaglia ancora meno: \(\left(\frac{99}{70}\right)^2 = \frac{9801}{4900}\), cioè \(\frac{1}{4900}\) più di 2.</li>
+</ul>
+<p>Ci si avvicina sempre di più. Prima o poi si troverà una frazione che fa esattamente 2?</p>
+
+<h3><span class="n">1.2</span>Nessuna frazione ha per quadrato 2</h3>
+<p>Continuare a provare non serve. Le frazioni sono infinite, e un elenco di tentativi falliti non dice niente sul prossimo (Capitolo 1, paragrafo 4.2). Serve un ragionamento che le escluda tutte insieme. È una dimostrazione per assurdo.</p>
+<ol>
+  <li>Supponiamo che una frazione vada bene, e riduciamola ai minimi termini: \(\left(\frac{m}{n}\right)^2 = 2\), con \(m\) e \(n\) interi positivi senza fattori comuni.</li>
+  <li>Moltiplicando per \(n^2\) si ottiene \(m^2 = 2n^2\). Quindi \(m^2\) è pari.</li>
+  <li>Allora è pari anche \(m\). Se fosse dispari, \(m = 2k + 1\), il suo quadrato sarebbe \(4k^2 + 4k + 1\), cioè dispari (Capitolo 1, esercizio 18).</li>
+  <li>Scriviamo dunque \(m = 2k\) e sostituiamo: \(4k^2 = 2n^2\), cioè \(n^2 = 2k^2\). Quindi anche \(n^2\) è pari, e per lo stesso motivo è pari \(n\).</li>
+  <li>\(m\) e \(n\) sono tutti e due pari, cioè hanno in comune il fattore 2. Ma la frazione era ridotta ai minimi termini. Contraddizione.</li>
+</ol>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Non esiste nessun numero razionale il cui quadrato è 2.</p>
+</div>
+<p>Il lato del quadrato blu quindi è una lunghezza vera, ma non è una frazione. Un numero così si dice <strong>irrazionale</strong>, cioè senza <em>ratio</em>: non è il rapporto tra due interi.</p>
+<p>A che cosa serve ridurre la frazione al primo passo? Senza, l'ultimo punto direbbe soltanto che la frazione si può semplificare per 2. Ma allora si potrebbe rifare il ragionamento sulla frazione semplificata, e poi ancora, senza fine. Un intero positivo non si può dimezzare infinite volte restando intero.</p>
+
+<h3><span class="n">1.3</span>Quali radici sono irrazionali</h3>
+<p>\(\sqrt{4}\) è 2. Che cosa cambia tra 4 e 2? Con 4 il ragionamento di prima si inceppa: \(m^2 = 4n^2\), con \(m = 2k\), dà \(k^2 = n^2\), e su \(n\) non si ricava niente. Per capire quali numeri si comportano come 2 conviene guardare i fattori primi.</p>
+<p>Prendiamo \(m = 2^3 \cdot 5\). Il suo quadrato è \(m^2 = 2^6 \cdot 5^2\): elevare al quadrato raddoppia ogni esponente. Quindi <strong>in un quadrato tutti gli esponenti sono pari</strong>. Vale anche il contrario, perché esponenti pari si possono dimezzare: \(2^4 \cdot 3^2 = (2^2 \cdot 3)^2\).</p>
+<p>Rileggiamo \(m^2 = 2n^2\) contando i fattori 2. A sinistra sono in numero pari. A destra ci sono quelli di \(n^2\), in numero pari, più uno: sono in numero dispari. Lo stesso intero avrebbe due scomposizioni diverse, e questo non succede.</p>
+<p>Ora mettiamo un intero positivo \(N\) al posto di 2, e supponiamo che la sua radice sia una frazione:</p>
+\[ N = \left(\frac{m}{n}\right)^2 \quad\text{cioè}\quad N \cdot n^2 = m^2 \]
+<p>Prendiamo un primo qualsiasi. In \(m^2\) compare un numero pari di volte, in \(n^2\) pure. In \(N\) compare un numero di volte che è la differenza, quindi pari. Vale per ogni primo, e allora \(N\) è il quadrato di un intero.</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>La radice quadrata di un intero positivo è un intero oppure è irrazionale. È un intero solo quando, nella scomposizione in primi, tutti gli esponenti sono pari.</p>
+</div>
+<div class="scroll">
+<table>
+  <tr><th>\(N\)</th><th>Scomposizione</th><th>\(\sqrt{N}\)</th></tr>
+  <tr><td>144</td><td>\(2^4 \cdot 3^2\)</td><td>12</td></tr>
+  <tr><td>12</td><td>\(2^2 \cdot 3\)</td><td>irrazionale</td></tr>
+  <tr><td>225</td><td>\(3^2 \cdot 5^2\)</td><td>15</td></tr>
+  <tr><td>1000</td><td>\(2^3 \cdot 5^3\)</td><td>irrazionale</td></tr>
+</table>
+</div>
+<p><strong>Per una frazione</strong> prima si riduce ai minimi termini, poi si guardano sopra e sotto. \(\frac{8}{18}\) sembra irrimediabile, ma è \(\frac{4}{9}\), e la sua radice è \(\frac{2}{3}\). Il motivo: se \(\frac{a}{b} = \left(\frac{m}{n}\right)^2\), con tutte e due le frazioni ridotte, anche \(\frac{m^2}{n^2}\) è ridotta, perché elevando al quadrato non compaiono primi nuovi. Allora \(a = m^2\) e \(b = n^2\): devono essere due quadrati.</p>
+<p><strong>Per le radici cubiche</strong> il conto è lo stesso con 3 al posto di 2: in un cubo ogni esponente è multiplo di 3. Quindi \(\sqrt[3]{8}\) è 2, mentre \(\sqrt[3]{9}\) è irrazionale, perché \(9 = 3^2\).</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Questo paragrafo usa il fatto che la scomposizione in primi è unica. L'abbiamo accettato nel Capitolo 0, paragrafo 1.6; la dimostrazione è nel modulo Algebra 1 della Parte III. Il paragrafo 1.2 invece non ne ha bisogno: gli bastano i pari e i dispari.</p>
+</div>
+
+<h3><span class="n">1.4</span>Decimali che non si ripetono</h3>
+<p>Se \(\sqrt{2}\) non è una frazione, come si fa a dire quanto vale? Si stringe. Si cercano due decimali vicini, uno con il quadrato minore di 2 e l'altro con il quadrato maggiore; poi si aggiunge una cifra e si ricomincia.</p>
+<div class="scroll">
+<table>
+  <tr><th>Da</th><th>Quadrato</th><th>A</th><th>Quadrato</th></tr>
+  <tr><td>1</td><td>1</td><td>2</td><td>4</td></tr>
+  <tr><td>1,4</td><td>1,96</td><td>1,5</td><td>2,25</td></tr>
+  <tr><td>1,41</td><td>1,9881</td><td>1,42</td><td>2,0164</td></tr>
+  <tr><td>1,414</td><td>1,999396</td><td>1,415</td><td>2,002225</td></tr>
+  <tr><td>1,4142</td><td>1,99996164</td><td>1,4143</td><td>2,00024449</td></tr>
+</table>
+</div>
+<figure>
+<!--FIG:ingrandimenti-->
+<figcaption>Ogni linea ingrandisce dieci volte il tratto giallo di quella sopra. \(\sqrt{2}\), in blu, non cade mai su una tacca.</figcaption>
+</figure>
+<p>A ogni riga l'intervallo diventa dieci volte più corto e si conosce una cifra in più: \(\sqrt{2} = 1{,}4142\ldots\) L'errore si può rendere piccolo quanto si vuole. Zero, con un numero finito di cifre, non lo diventa mai: un decimale finito è una frazione, e le frazioni sono state escluse.</p>
+<p>Per lo stesso motivo le cifre non si ripetono. I decimali finiti o periodici sono esattamente le frazioni (Capitolo 0, paragrafo 3.6), quindi a tutti gli altri numeri resta un solo tipo di scrittura.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Un numero è irrazionale esattamente quando la sua scrittura decimale non finisce e non diventa periodica.</p>
+</div>
+<p>Un numero così si può anche costruire a mano:</p>
+\[ 0{,}101001000100001\ldots \]
+<p>Tra un 1 e il successivo c'è ogni volta uno zero in più. Una regola c'è, ma un periodo no. Se da un certo punto in poi si ripetesse un gruppo di \(p\) cifre, più avanti si troverebbero \(p\) zeri di fila, e il gruppo sarebbe fatto solo di zeri. Dopo non ci sarebbero più 1, mentre ce ne sono sempre.</p>
+<p>Anche \(\pi\) è irrazionale: \(3{,}14\) e \(\frac{22}{7}\) sono approssimazioni. La dimostrazione richiede gli strumenti dell'analisi, e in questo manuale il risultato si usa senza dimostrarlo.</p>
+
+<h3><span class="n">1.5</span>La retta senza buchi</h3>
+<p>Il lato del quadrato di area 2 è la diagonale del quadrato di lato 1. Con un compasso si può riportare sulla retta dei numeri.</p>
+<figure>
+<!--FIG:compasso-->
+<figcaption>La diagonale, riportata sulla retta, arriva in un punto preciso. A quel punto non corrisponde nessuna frazione.</figcaption>
+</figure>
+<p>Tra due frazioni ce n'è sempre un'altra, per esempio la loro media. Sembrerebbero riempire tutto. Invece lasciano dei buchi, e la punta del compasso è caduta in uno. I <strong>numeri reali</strong> sono i numeri che servono per avere un numero in ogni punto della retta. Il loro insieme è \(\mathbb{R}\).</p>
+<p>Detta così è un'immagine. Che cosa significa, di preciso, «senza buchi»? Lo suggerisce la tabella del paragrafo 1.4. Ogni riga è un intervallo, ognuno sta dentro il precedente, e le lunghezze 1, 0,1, 0,01… scendono sotto qualunque numero positivo. Due numeri diversi non possono stare tutti e due in tutti gli intervalli: prima o poi ne arriva uno più corto della loro distanza. Quindi un numero comune a tutti, se c'è, è uno solo. La proprietà che chiediamo ai reali è che ci sia sempre.</p>
+<div class="rule-box">
+  <p class="tag">Completezza</p>
+  <p>Se infiniti intervalli chiusi stanno ognuno dentro il precedente, e la loro lunghezza scende sotto qualunque numero positivo, allora c'è un numero reale che sta in tutti, e uno solo.</p>
+</div>
+<p>Controlliamo che il numero trovato con la tabella abbia davvero quadrato 2. Chiamiamolo \(s\). In ogni riga gli estremi sono \(d\) e \(d + h\), con \(h\) uguale a 1, a un decimo, a un centesimo e così via. Tra \(d^2\) e \((d + h)^2\) sta \(s^2\), perché \(s\) è tra \(d\) e \(d + h\); e sta anche 2, perché gli estremi sono stati scelti apposta. Quindi \(s^2\) e 2 distano al massimo quanto è lungo quell'intervallo:</p>
+\[ \begin{aligned} (d + h)^2 - d^2 &= 2dh + h^2 \\ &= h(2d + h) &lt; 4h \end{aligned} \]
+<p>L'ultimo passaggio vale perché \(d\) è minore di \(1{,}5\) e \(h\) è al massimo 1. La distanza tra \(s^2\) e 2 è allora minore di 4 decimi, di 4 centesimi, di 4 millesimi, e così per ogni riga. Solo lo zero è più piccolo di tutti questi numeri. Quindi \(s^2 = 2\). Tra le frazioni un numero così non c'è, e gli stessi intervalli non hanno nessuna frazione in comune: ecco il buco.</p>
+<p>Due conseguenze, che useremo sempre.</p>
+<ul>
+  <li><strong>Ogni decimale infinito è un numero reale.</strong> Le sue cifre sono una lista di intervalli, ognuno lungo un decimo del precedente.</li>
+  <li><strong>Ogni numero positivo ha una radice quadrata, una cubica e così via.</strong> Il procedimento è quello appena fatto, con un altro numero al posto di 2 e un'altra potenza al posto del quadrato. Cambia solo la costante che prende il posto di 4.</li>
+</ul>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Abbiamo descritto come vogliamo che siano i numeri reali. Non abbiamo mostrato che un insieme di numeri così esiste. Manca anche qualcosa di più concreto: come si sommano due decimali infiniti, se in colonna si comincia da destra e a destra non c'è un'ultima cifra?</p>
+  <p>La costruzione completa è nel Capitolo 22. Fino ad allora prendiamo per buone tre cose: i reali contengono le frazioni; le operazioni e l'ordine seguono le stesse regole; vale la completezza. Tutto il resto del capitolo si dimostra a partire da queste.</p>
+</div>
+
+<h3><span class="n">1.6</span>Razionali e irrazionali, mescolati</h3>
+<p>Sommando o moltiplicando due frazioni si ottiene una frazione. Con gli irrazionali non si può dire niente in generale: \(\sqrt{2} + \sqrt{2} = 2\sqrt{2}\) è irrazionale, ma \(\sqrt{2} + (3 - \sqrt{2}) = 3\) e \(\sqrt{2} \cdot \sqrt{2} = 2\). C'è però un caso sicuro.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Se \(r\) è razionale e \(x\) è irrazionale, \(r + x\) è irrazionale. Se inoltre \(r \neq 0\), anche \(r \cdot x\) è irrazionale.</p>
+</div>
+<p>Per assurdo: se \(r + x\) fosse una frazione \(q\), allora \(x = q - r\) sarebbe la differenza di due frazioni, cioè una frazione. Per il prodotto si divide: \(x = q : r\), e per questo serve \(r \neq 0\).</p>
+<p>Da un solo irrazionale se ne ricavano così infiniti: \(3 + \sqrt{2}\), \(\frac{\sqrt{2}}{5}\), \(1 - 4\sqrt{2}\). E stanno dappertutto.</p>
+<div class="rule-box">
+  <p class="tag">Densità</p>
+  <p>Tra due numeri reali diversi, anche vicinissimi, ci sono sempre un razionale e un irrazionale.</p>
+</div>
+<p><strong>Il razionale.</strong> Siano \(a &lt; b\). Segniamo sulla retta tutti i multipli di un passo decimale, un decimo o un centesimo o un milionesimo, scelto più corto di \(b - a\). La prima tacca dopo \(a\) dista da \(a\) al massimo un passo, quindi cade prima di \(b\). È un decimale finito, cioè una frazione.</p>
+<p><strong>L'irrazionale.</strong> Lo stesso ragionamento, fatto tra \(a - \sqrt{2}\) e \(b - \sqrt{2}\), dà un razionale \(r\) lì in mezzo. Allora \(r + \sqrt{2}\) sta tra \(a\) e \(b\), ed è irrazionale per la regola di prima.</p>
+<p>Sembrerebbero quindi alla pari. Non lo sono: il Capitolo 21 mostrerà, in un senso preciso, che gli irrazionali sono molti di più.</p>
+</section>

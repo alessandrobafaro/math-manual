@@ -1,0 +1,210 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 6</p>
+<h1>Secondo grado e oltre</h1>
+
+<p class="lead">La formula \(\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\) è un quadrato a cui manca un angolo, completato una volta per tutte con le lettere al posto dei numeri. Ogni suo pezzo ha un'origine precisa. Lo stesso calcolo dice anche quante sono le soluzioni, dove il trinomio è positivo e quando si può scomporre.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Un rettangolo è lungo 6 metri più di quanto è largo, e la sua area è 16 metri quadrati. Quanto è largo? Se \(x\) è la larghezza, la condizione è \(x(x + 6) = 16\), cioè \(x^2 + 6x = 16\). Con i metodi del Capitolo 4 ci si ferma subito: la \(x\) compare due volte, una al quadrato e una no, e non si può isolare.</p>
+<p>Equazioni così nascono ogni volta che si moltiplicano due quantità legate tra loro: i lati di una figura, una velocità e un tempo, un prezzo e il numero di persone che lo pagano. Il capitolo le risolve, e poi usa la stessa idea per le disequazioni, per i gradi superiori, per le equazioni con radici e con valori assoluti.</p>
+<p>Dove si usa dopo: una retta e una circonferenza si incontrano in due punti, in uno o in nessuno secondo il segno di un discriminante (Capitolo 9); molte equazioni con esponenziali, logaritmi e seni diventano di secondo grado con una sostituzione (Capitoli 11 e 12); il caso in cui la formula non dà soluzioni apre la strada ai numeri complessi (Capitolo 13); gli intervalli \(|x - a| &lt; r\) sono il linguaggio dei limiti (Capitolo 16).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP2}}">Capitolo 2</a> servono il completamento del quadrato, il teorema di Ruffini e la scomposizione. Dal <a href="{{CAP4}}">Capitolo 4</a> le equazioni equivalenti, la legge di annullamento del prodotto e la tabella dei segni. Dal <a href="{{CAP5}}">Capitolo 5</a> il calcolo con le radici. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Chi risolve \(x^2 = 5x\) dividendo per \(x\) perde una soluzione. Quale, e perché?</li>
+  <li>Nella formula risolutiva, da dove vengono il \(2a\) al denominatore e il \(4ac\) sotto la radice?</li>
+  <li>Perché la somma delle due soluzioni è \(-\frac{b}{a}\), senza radici?</li>
+  <li>Perché un trinomio con discriminante negativo ha sempre lo stesso segno?</li>
+  <li>Perché elevando al quadrato i due membri di un'equazione possono comparire soluzioni false?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.1, 1.3, 2.1, 3.2 e 5.1.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#equazione">L'equazione di secondo grado</a></li>
+  <li><a href="#radici">Radici e coefficienti</a></li>
+  <li><a href="#segno">Il grafico e il segno</a></li>
+  <li><a href="#superiore">Grado superiore</a></li>
+  <li><a href="#irrazionali">Equazioni e disequazioni con radici</a></li>
+  <li><a href="#assoluto">Valore assoluto</a></li>
+  <li><a href="#sistemi">Sistemi e problemi</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="equazione">
+<h2><span class="n">1</span>L'equazione di secondo grado</h2>
+<p>Un'equazione è di <strong>secondo grado</strong> se, portando tutto a sinistra e riducendo i termini simili, prende la forma</p>
+\[ ax^2 + bx + c = 0 \qquad \text{con } a \neq 0 \]
+<p>Se \(a\) fosse zero il termine \(x^2\) sparirebbe, e l'equazione sarebbe di primo grado. Il primo membro si chiama trinomio di secondo grado, anche quando \(b\) o \(c\) sono zero. Le soluzioni dell'equazione sono le radici del trinomio (Capitolo 2, paragrafo 5.4): due parole per gli stessi numeri. Sono al massimo due, perché un polinomio di grado 2 non può avere più di due radici.</p>
+
+<h3><span class="n">1.1</span>Due casi che non richiedono niente di nuovo</h3>
+<p><strong>Manca il termine con \(x\).</strong> In \(3x^2 - 12 = 0\) la lettera compare una volta sola, e si isola come nel primo grado: \(x^2 = 4\). I numeri con quadrato 4 sono 2 e \(-2\).</p>
+<p>In generale \(x^2 = k\) ha due soluzioni opposte, \(\sqrt{k}\) e \(-\sqrt{k}\), se \(k &gt; 0\). Ne ha una, lo zero, se \(k = 0\). Non ne ha se \(k &lt; 0\), perché nessun quadrato è negativo (Capitolo 5, paragrafo 2.4). Così \(x^2 = 7\) dà \(x = \pm\sqrt{7}\), mentre \(2x^2 + 6 = 0\), cioè \(x^2 = -3\), è impossibile.</p>
+<p>Attenzione a dove sta il \(\pm\). La scrittura \(\sqrt{4}\) indica un numero solo, 2. Le soluzioni sono due perché due numeri diversi hanno quadrato 4, non perché la radice abbia due valori.</p>
+<p>Lo stesso ragionamento funziona se al posto di \(x\) c'è un'espressione intera. In \((x - 1)^2 = 9\) il numero tra parentesi vale 3 o \(-3\), quindi \(x = 4\) o \(x = -2\). Sviluppare il quadrato sarebbe un passo indietro.</p>
+<p><strong>Manca il termine noto.</strong> In \(x^2 = 5x\) la tentazione è dividere per \(x\) e concludere \(x = 5\). Ma anche 0 è una soluzione: \(0 = 0\). È l'equazione del Capitolo 1, paragrafo 3.6. Per dividere bisogna che \(x\) non sia zero, quindi chi divide esclude lo zero senza dirlo, e lo zero era proprio una delle soluzioni.</p>
+<p>Il modo che non perde niente è portare tutto a sinistra e scomporre:</p>
+\[ x^2 - 5x = 0 \ \Leftrightarrow\ x(x - 5) = 0 \]
+<p>Un prodotto è zero quando è zero uno dei fattori (Capitolo 4, paragrafo 1.7): \(x = 0\) oppure \(x = 5\).</p>
+<div class="rule-box">
+  <p class="tag">Equazioni incomplete</p>
+  <p>\(ax^2 + c = 0\): si isola \(x^2\). Due soluzioni opposte, lo zero, oppure nessuna, secondo il segno di \(-\frac{c}{a}\).</p>
+  <p>\(ax^2 + bx = 0\): si raccoglie \(x\). Le soluzioni sono sempre \(0\) e \(-\frac{b}{a}\).</p>
+</div>
+
+<h3><span class="n">1.2</span>Completare il quadrato</h3>
+<p>Torniamo al rettangolo: \(x^2 + 6x = 16\). Con \(x = 1\) si ottiene 7, con \(x = 3\) si ottiene 27, con \(x = 2\) proprio 16. Una soluzione c'è. Ma i tentativi funzionano solo con i numeri comodi, e non dicono se ce ne sono altre.</p>
+<p>\(x + 6 = 16\) e \(x^2 = 16\) si risolvono perché la \(x\) compare una volta sola, e le operazioni si disfano una alla volta. Qui compare due volte, in due forme diverse.</p>
+<p class="idea">L'idea che risolve tutto: riscrivere l'equazione in modo che la \(x\) compaia una volta sola, dentro un quadrato. La forma \((x + \ldots)^2 = \text{numero}\) sappiamo già risolverla.</p>
+<p>\(x^2\) è un quadrato di lato \(x\), \(6x\) un rettangolo di lati \(x\) e 6. Insieme coprono un'area di 16.</p>
+<figure class="wide">
+<!--FIG:mosse-->
+<figcaption>Non in scala, perché \(x\) non si conosce ancora. Il rettangolo \(6x\) si taglia in due strisce larghe 3; una striscia va sotto il quadrato; l'angolo che manca completa la figura.</figcaption>
+</figure>
+<p>Nei primi due disegni i pezzi si spostano e basta, quindi l'area è sempre 16. L'angolo che manca è largo quanto una striscia e alto quanto l'altra: la sua area è \(3 \cdot 3 = 9\). Aggiungendolo si ha un quadrato di lato \(x + 3\) e area \(16 + 9 = 25\). Il lato è 5, quindi \(x = 2\).</p>
+<figure class="narrow">
+<!--FIG:quadretti-->
+<figcaption>La stessa figura in scala, con \(x = 2\). I quadretti colorati di blu e di giallo sono \(4 + 6 + 6 = 16\), quelli dell'angolo 9: in tutto 25.</figcaption>
+</figure>
+<p>In simboli, ogni mossa è una riga:</p>
+\[ \begin{aligned} x^2 + 6x &= 16 \\ x^2 + 6x + 9 &= 16 + 9 \\ (x + 3)^2 &= 25 \\ x + 3 = 5 \ &\lor\ x + 3 = -5 \\ x = 2 \ &\lor\ x = -8 \end{aligned} \]
+<p>Le ultime righe dicono più del disegno. Nel disegno i lati sono lunghezze, e \(x + 3\) può valere solo 5. L'equazione invece chiede quali numeri hanno quadrato 25, e sono due. <strong>Controllo</strong> della seconda soluzione: \((-8)^2 + 6 \cdot (-8) = 64 - 48 = 16\). Il problema del rettangolo ha una risposta sola, 2 metri, perché una larghezza non può essere \(-8\). L'equazione ha due soluzioni.</p>
+<p>Sono tutte? Sì. Ogni riga è equivalente alla precedente: il 9 aggiunto si può togliere, il quadrato si può sviluppare, e i numeri con quadrato 25 sono solo 5 e \(-5\). Niente si è perso e niente si è aggiunto.</p>
+<p>Il 9 non va indovinato: è la metà di 6, elevata al quadrato. È il completamento del quadrato del Capitolo 2, paragrafo 4.6, usato per risolvere.</p>
+<div class="rule-box">
+  <p class="tag">Risolvere completando il quadrato</p>
+  <p>In \(x^2 + bx = k\) si aggiunge ai due membri il quadrato della metà di \(b\):</p>
+  \[ \left(x + \frac{b}{2}\right)^2 = k + \left(\frac{b}{2}\right)^2 \]
+  <p>\(\frac{b}{2}\) è la larghezza di una striscia, il suo quadrato è l'angolo che manca.</p>
+</div>
+
+<h3><span class="n">1.3</span>La formula, un passaggio alla volta</h3>
+<p>Le mosse sono sempre le stesse. Se si fanno una volta con le lettere, il risultato vale per ogni equazione di secondo grado: quel risultato è la formula. Qui sotto ogni passo è scritto due volte, con i numeri di \(2x^2 + 3x - 2 = 0\) e con le lettere.</p>
+<ol class="steps">
+  <li>
+    <p class="what">Si porta a destra il termine noto.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( 2x^2 + 3x = 2 \)</div>
+      <div><span class="k">Con le lettere</span>\( ax^2 + bx = -c \)</div>
+    </div>
+  </li>
+  <li>
+    <p class="what">Si divide tutto per il coefficiente di \(x^2\).</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( x^2 + \dfrac{3}{2}x = 1 \)</div>
+      <div><span class="k">Con le lettere</span>\( x^2 + \dfrac{b}{a}x = -\dfrac{c}{a} \)</div>
+    </div>
+    <p class="why">Il disegno parte da un quadrato \(x^2\) solo, non da due. Dividere si può perché \(a \neq 0\).</p>
+  </li>
+  <li>
+    <p class="what">Si calcola l'angolo che manca: la metà del coefficiente di \(x\), al quadrato.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( \left(\dfrac{3}{4}\right)^2 = \dfrac{9}{16} \)</div>
+      <div><span class="k">Con le lettere</span>\( \left(\dfrac{b}{2a}\right)^2 = \dfrac{b^2}{4a^2} \)</div>
+    </div>
+    <p class="why">La metà di \(\frac{b}{a}\) è \(\frac{b}{2a}\). Qui nasce il 2 del denominatore.</p>
+  </li>
+  <li>
+    <p class="what">Si aggiunge l'angolo ai due membri.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( x^2 + \dfrac{3}{2}x + \dfrac{9}{16} = \dfrac{9}{16} + 1 \)</div>
+      <div><span class="k">Con le lettere</span>\( x^2 + \dfrac{b}{a}x + \dfrac{b^2}{4a^2} = \dfrac{b^2}{4a^2} - \dfrac{c}{a} \)</div>
+    </div>
+  </li>
+  <li>
+    <p class="what">A sinistra si scrive il quadrato, a destra una frazione sola.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( \left(x + \dfrac{3}{4}\right)^2 = \dfrac{25}{16} \)</div>
+      <div><span class="k">Con le lettere</span>\( \left(x + \dfrac{b}{2a}\right)^2 = \dfrac{b^2 - 4ac}{4a^2} \)</div>
+    </div>
+    <p class="why">Il denominatore comune è \(4a^2\), quindi \(\frac{c}{a}\) diventa \(\frac{4ac}{4a^2}\). Ecco da dove viene il \(4ac\): è il termine noto, scritto con lo stesso denominatore dell'angolo. Con i numeri: \(9 - 4 \cdot 2 \cdot (-2) = 25\).</p>
+  </li>
+  <li>
+    <p class="what">Si toglie il quadrato. I casi sono due.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( x + \dfrac{3}{4} = \pm\dfrac{5}{4} \)</div>
+      <div><span class="k">Con le lettere</span>\( x + \dfrac{b}{2a} = \pm\dfrac{\sqrt{b^2 - 4ac}}{2a} \)</div>
+    </div>
+    <p class="why">Si può fare se il secondo membro non è negativo; l'altro caso è nel paragrafo 1.4. La radice di \(4a^2\) è \(|2a|\) (Capitolo 5, paragrafo 2.1), che vale \(-2a\) quando \(a\) è negativo. Il risultato non cambia: davanti c'è \(\pm\), che prende comunque tutti e due i segni.</p>
+  </li>
+  <li>
+    <p class="what">Si isola \(x\).</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( x = -\dfrac{3}{4} \pm \dfrac{5}{4} \)</div>
+      <div><span class="k">Con le lettere</span>\( x = -\dfrac{b}{2a} \pm \dfrac{\sqrt{b^2 - 4ac}}{2a} \)</div>
+    </div>
+  </li>
+</ol>
+<p>Con i numeri: \(-\frac{3}{4} + \frac{5}{4} = \frac{1}{2}\) e \(-\frac{3}{4} - \frac{5}{4} = -2\). <strong>Controllo:</strong> \(2 \cdot \frac{1}{4} + \frac{3}{2} - 2 = 0\) e \(2 \cdot 4 - 6 - 2 = 0\).</p>
+<p>Con le lettere, le due frazioni hanno lo stesso denominatore e si scrivono come una sola.</p>
+<div class="rule-box">
+  <p class="tag">Formula risolutiva</p>
+  \[ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
+  <p>Vale quando \(b^2 - 4ac \geq 0\).</p>
+</div>
+<p>Ogni pezzo ha la sua origine:</p>
+<ul>
+  <li>\(-\frac{b}{2a}\) è la larghezza di una striscia, portata dall'altra parte. La \(a\) viene dalla divisione iniziale, il 2 dal taglio a metà.</li>
+  <li>\(b^2\) è l'angolo aggiunto, \(-4ac\) è il termine noto.</li>
+  <li>La radice disfa il quadrato. Il \(\pm\) c'è perché due numeri opposti hanno lo stesso quadrato.</li>
+</ul>
+<p><strong>Leggere la formula.</strong> L'ultimo passo, prima di unire le frazioni, si legge meglio:</p>
+\[ x = \underbrace{-\frac{b}{2a}}_{\text{centro}} \ \pm\ \underbrace{\frac{\sqrt{b^2 - 4ac}}{2a}}_{\text{passo}} \]
+<p>Si parte da un punto, il centro, e si fa lo stesso passo una volta a destra e una volta a sinistra. In \(x^2 + 6x - 16 = 0\) il centro è \(-\frac{6}{2} = -3\). Sotto la radice c'è \(36 + 64 = 100\), quindi il passo è \(\frac{10}{2} = 5\).</p>
+<figure>
+<!--FIG:centro_passo-->
+<figcaption>Dal centro \(-3\), un passo di 5 in ogni direzione: \(-8\) e 2. Il 3 era la larghezza di una striscia, il 5 il lato del quadrato completo.</figcaption>
+</figure>
+<p><strong>La stessa strada senza frazioni.</strong> Se all'inizio si moltiplicano i due membri per \(4a\), si ottiene \(4a^2x^2 + 4abx + 4ac = 0\). Il primo termine è il quadrato di \(2ax\), il secondo è il doppio prodotto \(2 \cdot 2ax \cdot b\). Per avere \((2ax + b)^2\) manca solo \(b^2\):</p>
+\[ (2ax + b)^2 = b^2 - 4ac \]
+<p>Da qui si arriva di nuovo alla formula. Conviene però tenere a mente l'identità che c'è sotto, vera per ogni \(x\) e non solo per le soluzioni:</p>
+\[ 4a(ax^2 + bx + c) = (2ax + b)^2 - (b^2 - 4ac) \]
+<p>Si controlla sviluppando il quadrato: \(b^2\) si cancella e resta \(4a^2x^2 + 4abx + 4ac\). Servirà altre due volte, nei paragrafi 2.3 e 3.2.</p>
+
+<h3><span class="n">1.4</span>Che cosa dice il discriminante</h3>
+<p>Il numero \(b^2 - 4ac\) si chiama <strong>discriminante</strong> e si indica con \(\Delta\), la lettera greca «delta». Decide quante soluzioni ci sono. Il motivo è nel passo 5:</p>
+\[ \left(x + \frac{b}{2a}\right)^2 = \frac{\Delta}{4a^2} \]
+<p>Il denominatore è positivo, quindi a destra il segno è quello di \(\Delta\).</p>
+<ul>
+  <li><strong>\(\Delta &gt; 0\).</strong> Due numeri opposti hanno quel quadrato: <strong>due soluzioni</strong>.</li>
+  <li><strong>\(\Delta = 0\).</strong> Un quadrato è zero solo se la base è zero: <strong>una soluzione</strong>, \(-\frac{b}{2a}\). Si chiama soluzione <strong>doppia</strong>, perché il passo è lungo zero e le due soluzioni si sono sovrapposte.</li>
+  <li><strong>\(\Delta &lt; 0\).</strong> Un quadrato dovrebbe essere negativo: <strong>nessuna soluzione</strong> tra i numeri reali. Con i numeri complessi del Capitolo 13 anche questo caso avrà le sue due soluzioni.</li>
+</ul>
+<figure>
+<!--FIG:tre_casi-->
+<figcaption>Le equazioni \(x^2 + 6x + c = 0\), per quattro valori di \(c\). Il centro non si muove, perché \(-\frac{b}{2a}\) non contiene \(c\). Il passo si accorcia, si annulla con \(c = 9\), poi non esiste più.</figcaption>
+</figure>
+<p>Un caso si decide senza conti. Se \(a\) e \(c\) hanno segni opposti, \(-4ac\) è positivo; \(b^2\) non è mai negativo; quindi \(\Delta &gt; 0\). L'equazione \(7x^2 + 123x - 5 = 0\) ha di sicuro due soluzioni.</p>
+
+<h3><span class="n">1.5</span>Coefficienti scomodi: b pari, frazioni, radicali</h3>
+<p><strong>Prima si semplifica.</strong> Moltiplicare o dividere i due membri per un numero diverso da zero non cambia le soluzioni. Conviene arrivare a coefficienti interi, piccoli, con il primo positivo. Moltiplicando per 6:</p>
+\[ \frac{x^2}{2} - \frac{x}{3} - \frac{1}{6} = 0 \ \Leftrightarrow\ 3x^2 - 2x - 1 = 0 \]
+<p>Ora \(\Delta = 4 + 12 = 16\), e \(x = \frac{2 \pm 4}{6}\): le soluzioni sono 1 e \(-\frac{1}{3}\).</p>
+<p><strong>Quando \(b\) è pari.</strong> Se \(b = 2k\), sotto la radice c'è \(4k^2 - 4ac = 4(k^2 - ac)\). Il 4 esce dalla radice come 2, e si semplifica con il 2 del denominatore:</p>
+\[ x = \frac{-2k \pm 2\sqrt{k^2 - ac}}{2a} = \frac{-k \pm \sqrt{k^2 - ac}}{a} \]
+<p>Non è una formula nuova, è la solita divisa per 2, con numeri più piccoli. Il numero \(k^2 - ac\) è \(\frac{\Delta}{4}\) e ha lo stesso segno di \(\Delta\). In \(7x^2 - 40x - 12 = 0\) si ha \(k = -20\) e \(k^2 - ac = 400 + 84 = 484 = 22^2\):</p>
+\[ x = \frac{20 \pm 22}{7} \quad \Rightarrow \quad 6 \ \text{ e } \ {-\frac{2}{7}} \]
+<p>Con la formula intera bisognava estrarre la radice di 1936.</p>
+<p><strong>Quando la radice non è un numero intero.</strong> Per \(x^2 - 6x + 4 = 0\) si ha \(k = -3\) e \(k^2 - ac = 5\), quindi \(x = 3 \pm \sqrt{5}\). Il risultato esatto è questo; i decimali, circa 5,24 e 0,76, sono un'approssimazione. Con la formula intera verrebbe \(\frac{6 \pm \sqrt{20}}{2} = \frac{6 \pm 2\sqrt{5}}{2}\). Si semplifica dividendo per 2 tutti e due i termini del numeratore, perché \(2(3 \pm \sqrt{5})\) è un prodotto.</p>
+<p><strong>Quando i coefficienti hanno radicali</strong> la formula non cambia, ma sotto la radice può comparire un radicale doppio (Capitolo 5, paragrafo 4.3). In \(x^2 - (1 + \sqrt{2})x + \sqrt{2} = 0\):</p>
+\[ \begin{aligned} \Delta &= (1 + \sqrt{2})^2 - 4\sqrt{2} \\ &= 3 - 2\sqrt{2} = (\sqrt{2} - 1)^2 \end{aligned} \]
+<p>Quindi \(x = \frac{1 + \sqrt{2} \pm (\sqrt{2} - 1)}{2}\), cioè \(\sqrt{2}\) e 1. Il paragrafo 2.1 mostra come trovarle a mente.</p>
+
+<h3><span class="n">1.6</span>Equazioni fratte di secondo grado</h3>
+<p>Con l'incognita al denominatore si procede come nel Capitolo 4, paragrafo 1.6. Prima le condizioni di esistenza, poi si moltiplica per il denominatore comune, poi si controlla quali soluzioni rispettano le condizioni.</p>
+\[ \frac{x + 1}{x - 2} - \frac{2}{x} = \frac{6}{x(x - 2)} \]
+<p>Serve \(x \neq 0\) e \(x \neq 2\). Moltiplicando per \(x(x - 2)\):</p>
+\[ \begin{aligned} x(x + 1) - 2(x - 2) &= 6 \\ x^2 - x - 2 &= 0 \end{aligned} \]
+<p>\(\Delta = 1 + 8 = 9\), e \(x = \frac{1 \pm 3}{2}\): i numeri sono 2 e \(-1\). Il 2 va scartato, perché con \(x = 2\) l'equazione di partenza non ha significato. La soluzione è \(-1\). <strong>Controllo:</strong> a sinistra \(0 + 2 = 2\), a destra \(\frac{6}{3} = 2\).</p>
+<p>Il 2 non è comparso per un errore di calcolo. Moltiplicare per \(x(x - 2)\) è un passaggio reversibile solo dove quel fattore è diverso da zero. Per \(x = 2\) si sono moltiplicati i due membri per zero, e da lì in poi l'equazione non sa più niente di quel valore.</p>
+<p>Con il secondo grado i numeri trovati sono fino a due, e le condizioni possono scartarne zero, uno o tutti e due. Il controllo si fa su ciascuno.</p>
+</section>

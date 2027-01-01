@@ -1,0 +1,261 @@
+<section id="aree">
+<h2><span class="n">4</span>Aree e teorema di Pitagora</h2>
+
+<h3><span class="n">4.1</span>Tagliare e ricomporre</h3>
+<p>Dell'area si assumono tre cose: figure congruenti hanno la stessa area, le aree dei pezzi si sommano, il rettangolo vale base per altezza. Tutte le altre formule sono puzzle: si riporta la figura a un rettangolo. Un'area non ha simbolo proprio, scriveremo \(S\).</p>
+<figure class="wide">
+<!--FIG:area_parallelogramma-->
+<figcaption>A sinistra: il triangolo giallo si sposta, e il parallelogramma diventa un rettangolo. A destra: se è troppo inclinato, si guarda tutta la figura \(ABCE\). Togliendo un triangolo resta il rettangolo, togliendo l'altro, congruente, resta il parallelogramma.</figcaption>
+</figure>
+<p><strong>Parallelogramma.</strong> I due triangoli della figura sono rettangoli, con ipotenusa e cateto uguali (i lati opposti del parallelogramma e quelli del rettangolo): sono congruenti. L'area è \(b \cdot h\), dove \(h\) è la distanza tra i due lati paralleli, non la lunghezza del lato storto.</p>
+<p><strong>Triangolo.</strong> Una diagonale divide il parallelogramma in due triangoli congruenti. Quindi ogni triangolo è la metà di un parallelogramma con la stessa base e la stessa altezza: \(\frac{b \cdot h}{2}\).</p>
+<p>Ogni lato può fare da base, con la propria altezza, e l'area è sempre la stessa. Se due lati misurano 6 e 9 e l'altezza sul primo è 6, l'area è 18 e l'altezza sul secondo è \(2 \cdot 18 : 9 = 4\).</p>
+<p>La conseguenza più utile di tutto il capitolo è questa: l'area non cambia se il vertice scorre parallelamente alla base.</p>
+<figure>
+<!--FIG:scivola-->
+<figcaption>Stessa base, vertici sulla stessa parallela: i tre triangoli hanno la stessa area, anche se hanno perimetri diversi.</figcaption>
+</figure>
+<p><strong>Trapezio e rombo.</strong> Due copie dello stesso trapezio, una capovolta, formano un parallelogramma di base \(B + b\). Un quadrilatero con le diagonali perpendicolari occupa metà del rettangolo che ha le diagonali per lati.</p>
+<figure class="wide">
+<!--FIG:area_trapezio_rombo-->
+<figcaption>A sinistra due trapezi uguali. A destra ogni pezzo blu ha accanto un triangolo bianco congruente.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Aree</p>
+  <ul>
+    <li>Parallelogramma: \(b \cdot h\)</li>
+    <li>Triangolo: \(\dfrac{b \cdot h}{2}\)</li>
+    <li>Trapezio: \(\dfrac{(B + b) \cdot h}{2}\), cioè il segmento dei punti medi per l'altezza</li>
+    <li>Rombo, e ogni quadrilatero con le diagonali perpendicolari: \(\dfrac{d_1 \cdot d_2}{2}\)</li>
+  </ul>
+</div>
+
+<h3><span class="n">4.2</span>Il teorema di Pitagora</h3>
+<p>Prendiamo quattro copie di un triangolo rettangolo di cateti \(a\) e \(b\) e ipotenusa \(c\), e mettiamole dentro un quadrato di lato \(a + b\) in due modi diversi.</p>
+<figure class="wide">
+<!--FIG:pitagora-->
+<figcaption>Due quadrati uguali, gli stessi quattro triangoli blu. Ciò che resta scoperto deve avere la stessa area: a sinistra \(c^2\), a destra \(a^2 + b^2\).</figcaption>
+</figure>
+<p>Bisogna controllare che la figura gialla a sinistra sia davvero un quadrato. I lati sono quattro ipotenuse, tutte uguali a \(c\). In ogni suo vertice c'è un angolo piatto, occupato dai due angoli acuti del triangolo e dall'angolo giallo. I due acuti sommano a 90° (2.2), quindi l'angolo giallo misura \(180° - 90° = 90°\). A destra i triangoli, accoppiati, formano due rettangoli \(a \times b\), e restano un quadrato di lato \(a\) e uno di lato \(b\).</p>
+<div class="rule-box">
+  <p class="tag">Teorema di Pitagora</p>
+  <p>In un triangolo rettangolo di cateti \(a\), \(b\) e ipotenusa \(c\):</p>
+  \[ a^2 + b^2 = c^2 \]
+</div>
+<p>Con le lettere è lo stesso conto: \((a + b)^2 = c^2 + 4 \cdot \frac{ab}{2}\), cioè \(a^2 + 2ab + b^2 = c^2 + 2ab\). I \(2ab\) del quadrato di un binomio (Capitolo 2, paragrafo 4.1) sono i quattro triangoli.</p>
+<p>Con cateti 5 e 12 l'ipotenusa è \(\sqrt{25 + 144} = \sqrt{169} = 13\). Con ipotenusa 17 e un cateto 8 l'altro è \(\sqrt{289 - 64} = \sqrt{225} = 15\): quando si cerca un cateto si sottrae.</p>
+
+<h3><span class="n">4.3</span>L'inverso, e che cosa succede senza l'angolo retto</h3>
+<p>Un triangolo di lati 3, 4, 5 ha \(9 + 16 = 25\). È rettangolo? Il teorema di Pitagora non lo dice: parte dall'angolo retto e arriva all'uguaglianza. Qui serve l'inversa, che va dimostrata a parte (Capitolo 1, paragrafo 3.5).</p>
+<p>Sia \(a^2 + b^2 = c^2\). Costruiamo un altro triangolo, stavolta rettangolo, con cateti \(a\) e \(b\). Per Pitagora la sua ipotenusa è \(\sqrt{a^2 + b^2} = c\). I due triangoli hanno i tre lati uguali, quindi sono congruenti, e anche il primo è rettangolo.</p>
+<p>Se l'angolo tra \(a\) e \(b\) non è retto, l'uguaglianza si rompe, e si può calcolare di quanto.</p>
+<figure class="wide">
+<!--FIG:angolo_apre-->
+<figcaption>I lati \(a\) e \(b\) sono sempre gli stessi. Con l'angolo acuto il punto \(H\) cade dentro, con l'angolo ottuso cade fuori. \(x\) è la distanza \(CH\).</figcaption>
+</figure>
+<p>Tracciamo l'altezza \(h\) da \(A\). Nel triangolo \(AHC\) si ha \(h^2 = b^2 - x^2\). Nel triangolo \(AHB\) l'ipotenusa è \(c\) e un cateto è \(a - x\) se l'angolo in \(C\) è acuto, \(a + x\) se è ottuso:</p>
+\[ \begin{aligned} c^2 &= h^2 + (a \mp x)^2 \\ &= b^2 - x^2 + a^2 \mp 2ax + x^2 \\ &= a^2 + b^2 \mp 2ax \end{aligned} \]
+<p>(Se \(H\) cade oltre \(B\) il cateto è \(x - a\), che ha lo stesso quadrato.) Il pezzo \(2ax\) è la correzione da fare a Pitagora. Nel Capitolo 12, paragrafo 5.3, diventerà il teorema del coseno.</p>
+<div class="rule-box">
+  <p class="tag">Dai lati al tipo di triangolo</p>
+  <p>Sia \(c\) il lato più lungo.</p>
+  <ul>
+    <li>\(c^2 = a^2 + b^2\) \(\Leftrightarrow\) l'angolo opposto a \(c\) è retto.</li>
+    <li>\(c^2 &lt; a^2 + b^2\) \(\Leftrightarrow\) è acuto.</li>
+    <li>\(c^2 &gt; a^2 + b^2\) \(\Leftrightarrow\) è ottuso.</li>
+  </ul>
+</div>
+<p>I «se e solo se» sono giustificati perché i tre casi si escludono: se per esempio \(c^2 &gt; a^2 + b^2\), l'angolo non può essere né retto né acuto.</p>
+<p><strong>Terne di interi.</strong> 3, 4, 5 e 5, 12, 13 si chiamano <strong>terne pitagoriche</strong>. Come trovarne altre? Scriviamo \(a^2 = c^2 - b^2 = (c - b)(c + b)\). Serve che questo prodotto sia un quadrato. Lo è di sicuro se \(c - b = 2n^2\) e \(c + b = 2m^2\), perché il prodotto è \((2mn)^2\). Sommando e sottraendo si trova:</p>
+\[ \begin{aligned} a &= 2mn \\ b &= m^2 - n^2 \\ c &= m^2 + n^2 \end{aligned} \]
+<div class="scroll">
+<table>
+  <tr><th>\(m, n\)</th><th>\(2mn\)</th><th>\(m^2 - n^2\)</th><th>\(m^2 + n^2\)</th></tr>
+  <tr><td>2, 1</td><td>4</td><td>3</td><td>5</td></tr>
+  <tr><td>3, 2</td><td>12</td><td>5</td><td>13</td></tr>
+  <tr><td>4, 1</td><td>8</td><td>15</td><td>17</td></tr>
+  <tr><td>4, 3</td><td>24</td><td>7</td><td>25</td></tr>
+</table>
+</div>
+<p>I multipli di una terna sono ancora terne: 6, 8, 10. Che la formula, a parte i multipli, le dia proprio tutte è vero, ma per dimostrarlo serve la scomposizione unica in primi: se ne parla in Algebra 1.</p>
+
+<h3><span class="n">4.4</span>Due triangoli da ricordare</h3>
+<p>Di solito dagli angoli non si ricavano le misure esatte senza la trigonometria. Con due triangoli si può, perché sono metà di figure regolari.</p>
+<figure class="wide">
+<!--FIG:triangoli_notevoli-->
+<figcaption>Mezzo quadrato e mezzo triangolo equilatero.</figcaption>
+</figure>
+<p><strong>45°, 45°, 90°.</strong> È mezzo quadrato di lato \(\ell\). La diagonale \(d\) ha \(d^2 = \ell^2 + \ell^2 = 2\ell^2\).</p>
+<p><strong>30°, 60°, 90°.</strong> In un triangolo equilatero di lato \(\ell\) la bisettrice di un angolo cade nel punto medio della base, ad angolo retto (1.4). Metà triangolo ha quindi angoli di 60°, 30° e 90°, ipotenusa \(\ell\) e cateto corto \(\frac{\ell}{2}\). Per Pitagora il cateto lungo ha</p>
+\[ h^2 = \ell^2 - \frac{\ell^2}{4} = \frac{3\ell^2}{4} \]
+<div class="rule-box">
+  <p class="tag">Triangoli notevoli</p>
+  <ul>
+    <li>45°: i lati stanno tra loro come \(1 : 1 : \sqrt{2}\). Diagonale del quadrato: \(d = \ell\sqrt{2}\).</li>
+    <li>30° e 60°: i lati stanno come \(1 : \sqrt{3} : 2\). Altezza dell'equilatero: \(h = \dfrac{\ell\sqrt{3}}{2}\).</li>
+  </ul>
+  <p>Il cateto opposto a 30° è metà dell'ipotenusa.</p>
+</div>
+<p>Vale anche il viceversa: se un cateto è metà dell'ipotenusa, l'angolo opposto è di 30°. Ribaltando il triangolo lungo l'altro cateto si ottiene infatti un triangolo con i tre lati uguali.</p>
+<p>L'area del triangolo equilatero è \(\frac{1}{2} \cdot \ell \cdot \frac{\ell\sqrt{3}}{2} = \frac{\ell^2\sqrt{3}}{4}\).</p>
+<p>Una scala lunga 4 m, appoggiata a un muro con un angolo di 60° a terra, arriva a \(2\sqrt{3} \approx 3{,}46\) m e ha il piede a 2 m dal muro.</p>
+
+<h3><span class="n">4.5</span>I teoremi di Euclide</h3>
+<p>Pitagora dice che i quadrati sui due cateti, insieme, riempiono il quadrato sull'ipotenusa. Quale parte ne riempie ciascuno?</p>
+<figure>
+<!--FIG:euclide-->
+<figcaption>L'altezza \(CH\), prolungata, taglia in due rettangoli il quadrato sull'ipotenusa. I due triangoli tratteggiati, \(EAB\) e \(CAG\), sono congruenti. Uno è metà del quadrato blu, l'altro metà del rettangolo blu.</figcaption>
+</figure>
+<ol>
+  <li>\(EAB\) ha base \(EA\). Il vertice \(B\) sta sulla retta \(BC\), parallela a \(EA\) perché sono entrambe perpendicolari ad \(AC\). La sua altezza è quindi \(AC\), e l'area è \(\frac{EA \cdot AC}{2}\): metà del quadrato sul cateto \(AC\).</li>
+  <li>\(CAG\) ha base \(AG\), e \(C\) sta sulla retta \(CH\), parallela ad \(AG\). La sua altezza è \(AH\), e l'area è \(\frac{AG \cdot AH}{2}\): metà del rettangolo blu, che ha lati \(AH\) e \(AG = AB\).</li>
+  <li>I due triangoli sono congruenti per il primo criterio: \(EA = AC\), \(AB = AG\), e in \(A\) ognuno ha l'angolo del triangolo più un angolo retto.</li>
+  <li>Quindi quadrato e rettangolo blu hanno la stessa area: \(AC^2 = AB \cdot AH\).</li>
+</ol>
+<p>\(AH\) si chiama <strong>proiezione</strong> del cateto \(AC\) sull'ipotenusa. Dall'altra parte, allo stesso modo, \(BC^2 = AB \cdot BH\). La somma dei due rettangoli è il quadrato sull'ipotenusa: è una seconda dimostrazione di Pitagora, quella degli <em>Elementi</em> di Euclide.</p>
+<p>Il secondo teorema riguarda l'altezza. Con Pitagora in \(AHC\), e poi raccogliendo:</p>
+\[ \begin{aligned} CH^2 &= AC^2 - AH^2 \\ &= AB \cdot AH - AH^2 \\ &= AH \cdot (AB - AH) \\ &= AH \cdot HB \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Teoremi di Euclide</p>
+  <p>In un triangolo rettangolo, con l'altezza \(CH\) sull'ipotenusa \(AB\):</p>
+  <ul>
+    <li><strong>primo:</strong> \(AC^2 = AB \cdot AH\)</li>
+    <li><strong>secondo:</strong> \(CH^2 = AH \cdot HB\)</li>
+  </ul>
+</div>
+<p>Con cateti 6 e 8 l'ipotenusa è 10. Le proiezioni sono \(36 : 10 = 3{,}6\) e \(64 : 10 = 6{,}4\), e sommano a 10. L'altezza ha quadrato \(3{,}6 \cdot 6{,}4 = 23{,}04\), quindi misura 4,8. <strong>Controllo</strong> con l'area: \(6 \cdot 8 = 48\) e \(10 \cdot 4{,}8 = 48\).</p>
+
+<h3><span class="n">4.6</span>L'area dai tre lati</h3>
+<p>Tre lati decidono il triangolo (terzo criterio), quindi decidono anche l'area. Con lati 13, 14, 15 quanto vale? Manca l'altezza, ma il paragrafo 4.3 dà \(x\), e \(x\) dà \(h\).</p>
+<p>Prendiamo come base \(a\), con \(x\) distanza tra \(C\) e il piede dell'altezza. Da \(c^2 = a^2 + b^2 - 2ax\):</p>
+\[ x = \frac{a^2 + b^2 - c^2}{2a}, \qquad h^2 = b^2 - x^2 \]
+<p>(Con l'angolo ottuso \(x\) viene negativo, ma conta solo il suo quadrato.) \(b^2 - x^2\) è una differenza di quadrati, e i due fattori contengono altri quadrati di binomi:</p>
+\[ \begin{aligned} b + x &= \frac{(a + b)^2 - c^2}{2a} \\ &= \frac{(a + b + c)(a + b - c)}{2a} \end{aligned} \]
+\[ \begin{aligned} b - x &= \frac{c^2 - (a - b)^2}{2a} \\ &= \frac{(c + a - b)(c - a + b)}{2a} \end{aligned} \]
+<p>L'area al quadrato è \(\frac{a^2h^2}{4}\). Gli \(a^2\) si semplificano e resta il prodotto dei quattro fattori diviso 16. Per scriverlo meglio si chiama \(p\) il <strong>semiperimetro</strong>, la metà del perimetro. Allora \(a + b + c = 2p\), \(a + b - c = 2(p - c)\), e così gli altri. I quattro 2 fanno 16 e se ne vanno.</p>
+<div class="rule-box">
+  <p class="tag">Formula di Erone</p>
+  \[ S = \sqrt{p(p - a)(p - b)(p - c)} \]
+  <p>con \(p = \dfrac{a + b + c}{2}\).</p>
+</div>
+<p>Per 13, 14, 15: \(p = 21\), e \(S = \sqrt{21 \cdot 8 \cdot 7 \cdot 6}\) \(= \sqrt{7056} = 84\). <strong>Controllo:</strong> \(x = \frac{196 + 169 - 225}{28} = 5\), \(h = \sqrt{169 - 25} = 12\), \(S = \frac{14 \cdot 12}{2} = 84\).</p>
+<p>La formula contiene la disuguaglianza triangolare. \(p - c\) è positivo quando \(a + b &gt; c\). Se tutte e tre le disuguaglianze sono vere, \(h^2\) è positivo, l'altezza esiste e il triangolo si può costruire. Con lati 3, 4, 8 il prodotto è negativo: nessun triangolo.</p>
+</section>
+
+<section id="similitudine">
+<h2><span class="n">5</span>Similitudine</h2>
+
+<h3><span class="n">5.1</span>Il teorema di Talete</h3>
+<p>Una retta parallela a un lato di un triangolo taglia gli altri due. Se taglia il primo a due quinti, dove taglia il secondo? A due quinti anche lui: si dividono i lati in cinque parti uguali con le parallele (3.4) e si conta. Ma se il punto di taglio è a \(\frac{1}{\sqrt{2}}\) del lato, nessuna divisione in parti uguali lo raggiunge, perché \(\sqrt{2}\) non è una frazione (Capitolo 5). Le aree risolvono tutti i casi insieme.</p>
+<figure class="wide">
+<!--FIG:talete-->
+<figcaption>\(DE\) è parallelo a \(BC\). I triangoli giallo e verde hanno la stessa base \(DE\), e i vertici \(B\) e \(C\) sulla stessa parallela: hanno la stessa area.</figcaption>
+</figure>
+<ol>
+  <li>\(ADE\) e \(DBE\) hanno le basi \(AD\) e \(DB\) sulla stessa retta e il vertice \(E\) in comune, quindi la stessa altezza. Le aree stanno tra loro come le basi, \(AD\) e \(DB\).</li>
+  <li>Allo stesso modo le aree di \(ADE\) e \(DCE\) stanno come \(AE\) e \(EC\).</li>
+  <li>\(DBE\) e \(DCE\) hanno la stessa area (4.1). I due rapporti sono quindi uguali:</li>
+</ol>
+\[ \frac{AD}{DB} = \frac{AE}{EC} \]
+<p>Spesso serve il rapporto con il lato intero. Se \(AD = k \cdot DB\) e \(AE = k \cdot EC\), i lati interi sono \((k + 1) \cdot DB\) e \((k + 1) \cdot EC\), quindi \(\frac{AD}{AB} = \frac{k}{k + 1} = \frac{AE}{AC}\).</p>
+<p>E il segmento \(DE\)? Tracciamo da \(E\) la parallela ad \(AB\), fino a \(F\) su \(BC\). \(DBFE\) è un parallelogramma, quindi \(DE = BF\). Ora si applica ciò che si è appena trovato dal vertice \(C\), con la parallela \(EF\): \(\frac{CF}{CB} = \frac{CE}{CA}\). Quello che manca a 1 è \(\frac{BF}{BC}\) da una parte e \(\frac{AE}{AC}\) dall'altra.</p>
+<div class="rule-box">
+  <p class="tag">Teorema di Talete</p>
+  <p>Se \(DE\) è parallelo a \(BC\), con \(D\) su \(AB\) ed \(E\) su \(AC\):</p>
+  \[ \frac{AD}{AB} = \frac{AE}{AC} = \frac{DE}{BC} \]
+  <p><strong>Viceversa:</strong> se \(\frac{AD}{AB} = \frac{AE}{AC}\), allora \(DE\) è parallelo a \(BC\).</p>
+</div>
+<p>Il viceversa si dimostra così. La parallela a \(BC\) per \(D\) taglia \(AC\) in un punto \(E'\), e per il teorema \(\frac{AE'}{AC} = \frac{AD}{AB} = \frac{AE}{AC}\). Quindi \(AE' = AE\), ed \(E'\) è proprio \(E\).</p>
+<p>Attenzione al terzo rapporto: \(\frac{DE}{BC}\) è uguale a \(\frac{AD}{AB}\), non a \(\frac{AD}{DB}\). Con \(AD = 3\), \(DB = 2\) e \(BC = 10\) si ha \(DE = 10 \cdot \frac{3}{5} = 6\).</p>
+<p><strong>Più parallele.</strong> Tre o più rette parallele tagliano due trasversali qualsiasi in parti proporzionali. Si sposta una trasversale parallelamente a sé stessa, finché parte dallo stesso punto dell'altra: i segmenti restano uguali, perché lati opposti di parallelogrammi, e si forma il triangolo di prima.</p>
+<figure>
+<!--FIG:talete_fascio-->
+<figcaption>\(AB : BC = A'B' : B'C'\). La trasversale tratteggiata è la copia di \(u\) che passa per \(A\).</figcaption>
+</figure>
+
+<h3><span class="n">5.2</span>Triangoli simili</h3>
+<p>Due triangoli sono <strong>simili</strong> se hanno ordinatamente uguali gli angoli e in proporzione i lati: hanno la stessa forma. Il numero \(k\) che moltiplica i lati dell'uno per dare quelli dell'altro è il <strong>rapporto di similitudine</strong>. Si scrive \(ABC \sim A'B'C'\), con le lettere in ordine.</p>
+<p>Anche qui non serve controllare tutto, e servono meno dati che per la congruenza, perché la grandezza non conta.</p>
+<div class="rule-box">
+  <p class="tag">Criteri di similitudine</p>
+  <p>Due triangoli sono simili se hanno:</p>
+  <ol>
+    <li><strong>due angoli</strong> uguali;</li>
+    <li>due lati in proporzione e l'angolo compreso uguale;</li>
+    <li>i tre lati in proporzione.</li>
+  </ol>
+</div>
+<p>L'idea è una sola: portare il triangolo piccolo nell'angolo del grande, e usare Talete.</p>
+<figure class="wide">
+<!--FIG:simili-->
+<figcaption>\(ADE\) è la copia del triangolo giallo dentro l'angolo in \(A\).</figcaption>
+</figure>
+<p>Su \(AB\) prendiamo \(D\) con \(AD = A'B'\) e tracciamo \(DE\) parallela a \(BC\). (Se \(A'B'\) è più lungo di \(AB\), si scambiano i nomi dei due triangoli.) Per Talete i lati di \(ADE\) sono quelli di \(ABC\) moltiplicati per \(k = \frac{AD}{AB} = \frac{A'B'}{AB}\), e gli angoli sono uguali perché corrispondenti. Resta da mostrare che \(ADE\) è congruente ad \(A'B'C'\).</p>
+<ol>
+  <li><strong>Due angoli uguali.</strong> \(AD = A'B'\), l'angolo in \(A\) è uguale a quello in \(A'\), quello in \(D\) è uguale a quello in \(B\), cioè a quello in \(B'\). Secondo criterio di congruenza.</li>
+  <li><strong>Due lati in proporzione e l'angolo compreso.</strong> \(A'C'\) è \(k \cdot AC\), cioè \(AE\). Primo criterio.</li>
+  <li><strong>Tre lati in proporzione.</strong> I lati di \(A'B'C'\) sono \(k \cdot AB\), \(k \cdot BC\), \(k \cdot AC\), cioè quelli di \(ADE\). Terzo criterio.</li>
+</ol>
+<p>Il primo criterio è il più usato, ed è quello meno scontato: <strong>basta che gli angoli siano uguali perché i lati siano in proporzione</strong>. Un lampione e un'asta verticale di 1,5 m, alla stessa ora, formano con le loro ombre due triangoli rettangoli, e i raggi del sole danno a tutti e due lo stesso angolo. Se l'ombra dell'asta è 2 m e quella del lampione 8 m, l'altezza è \(1{,}5 \cdot 4 = 6\) m.</p>
+<p>In particolare, tutti i triangoli rettangoli con un angolo di 35° sono simili. Il rapporto tra due loro lati dipende solo dall'angolo, non dalla grandezza. Dare un nome a questi rapporti è l'inizio della trigonometria (Capitolo 12, paragrafo 1.1).</p>
+
+<h3><span class="n">5.3</span>Euclide e Pitagora con la similitudine</h3>
+<p>L'altezza sull'ipotenusa divide un triangolo rettangolo in due triangoli che hanno i suoi stessi angoli.</p>
+<figure class="wide">
+<!--FIG:euclide_simili-->
+<figcaption>A sinistra il triangolo con l'altezza \(CH\). A destra i tre triangoli separati e girati nella stessa posizione.</figcaption>
+</figure>
+<p>\(ACH\) e \(ABC\) hanno in comune l'angolo in \(A\), e hanno un angolo retto. \(CBH\) e \(ABC\) hanno in comune l'angolo in \(B\), e un angolo retto. Per il primo criterio i tre triangoli sono simili. Scrivendo le lettere in ordine, i rapporti si leggono da soli:</p>
+<ul>
+  <li>\(ACH \sim ABC\): \(\ \frac{AC}{AB} = \frac{AH}{AC}\), quindi \(AC^2 = AB \cdot AH\).</li>
+  <li>\(ACH \sim CBH\): \(\ \frac{AH}{CH} = \frac{CH}{BH}\), quindi \(CH^2 = AH \cdot BH\).</li>
+</ul>
+<p>Sono i due teoremi di Euclide, in due righe invece che con i quadrati. In più, sommando \(AC^2 = AB \cdot AH\) e \(BC^2 = AB \cdot BH\) si ritrova Pitagora: \(AC^2 + BC^2 = AB \cdot (AH + BH) = AB^2\).</p>
+<p>Il vantaggio della similitudine è che trasforma domande sulle figure in proporzioni. Il metodo è sempre questo: cercare due triangoli con due angoli uguali, scriverli con le lettere in ordine, scegliere i due rapporti che contengono ciò che si cerca.</p>
+
+<h3><span class="n">5.4</span>Che cosa succede alle aree</h3>
+<figure>
+<!--FIG:aree_simili-->
+<figcaption>Lati triplicati: il triangolo grande contiene \(1 + 3 + 5 = 9\) copie del piccolo, cioè \(3^2\).</figcaption>
+</figure>
+<p>Tra due triangoli simili di rapporto \(k\) anche le altezze stanno nel rapporto \(k\): i triangoli rettangoli che le contengono hanno gli stessi angoli. L'area nuova è quindi \(\frac{(kb)(kh)}{2} = k^2 \cdot \frac{bh}{2}\). Un poligono si taglia in triangoli, e ognuno si moltiplica per \(k^2\). Per le figure con il bordo curvo si passa da poligoni sempre più vicini (Capitolo 18).</p>
+<div class="rule-box">
+  <p class="tag">Figure simili</p>
+  <p>Se le lunghezze si moltiplicano per \(k\), i perimetri si moltiplicano per \(k\) e <strong>le aree per</strong> \(k^2\).</p>
+</div>
+<p>Un triangolo ha area 45. Una parallela alla base, a due terzi dell'altezza partendo dal vertice, stacca un triangolo simile con \(k = \frac{2}{3}\). La sua area è \(45 \cdot \frac{4}{9} = 20\), e il trapezio che resta vale 25: più della metà, anche se è alto solo un terzo.</p>
+<p>Questo dà la dimostrazione più breve di Pitagora. I tre triangoli del paragrafo 5.3 sono simili e hanno ipotenuse \(a\), \(b\), \(c\). Le loro aree sono \(ma^2\), \(mb^2\), \(mc^2\), con lo stesso numero \(m\). I due piccoli riempiono il grande, quindi \(ma^2 + mb^2 = mc^2\). Per lo stesso motivo Pitagora vale con tre figure simili qualsiasi costruite sui lati, non solo con i quadrati.</p>
+
+<h3><span class="n">5.5</span>Il teorema della bisettrice e il baricentro</h3>
+<p>La bisettrice di un angolo non arriva nel punto medio del lato opposto, a meno che gli altri due lati siano uguali. Dove arriva?</p>
+<figure>
+<!--FIG:bisettrice_teorema-->
+<figcaption>\(D\) sta sulla bisettrice, quindi le sue distanze dai due lati, tratteggiate, sono uguali.</figcaption>
+</figure>
+<p>Calcoliamo il rapporto tra le aree di \(ABD\) e \(ACD\) in due modi.</p>
+<ul>
+  <li>Con le basi \(AB\) e \(AC\) le altezze sono le distanze di \(D\) dai lati, uguali per il paragrafo 1.5. Il rapporto è \(\frac{AB}{AC}\).</li>
+  <li>Con le basi \(BD\) e \(DC\), sulla stessa retta, l'altezza è quella di \(A\), in comune. Il rapporto è \(\frac{BD}{DC}\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Teorema della bisettrice, seconda forma</p>
+  \[ \frac{BD}{DC} = \frac{AB}{AC} \]
+  <p>La bisettrice divide il lato opposto in parti proporzionali agli altri due lati.</p>
+</div>
+<p>Con \(AB = 6\), \(AC = 9\) e \(BC = 10\) si divide 10 in parti proporzionali a 6 e 9 (Capitolo 0, paragrafo 5.4): \(BD = 4\), \(DC = 6\).</p>
+<p><strong>Le mediane.</strong> Le tre mediane di un triangolo passano per uno stesso punto. Tre rette prese a caso non lo fanno, quindi c'è qualcosa da spiegare.</p>
+<figure>
+<!--FIG:baricentro-->
+<figcaption>\(MN\) unisce due punti medi: è parallelo a \(BC\) e ne è la metà. I triangoli colorati sono simili, con rapporto 2.</figcaption>
+</figure>
+<ol>
+  <li>Siano \(BM\) e \(CN\) due mediane, e \(G\) il loro punto d'incontro. \(NM\) è parallelo a \(BC\) e \(NM = \frac{BC}{2}\) (3.4).</li>
+  <li>\(GBC\) e \(GMN\) hanno gli angoli uguali, alterni interni. Sono simili con rapporto 2, quindi \(BG = 2 \cdot GM\).</li>
+  <li>Dunque la mediana da \(C\) taglia \(BM\) nel punto che la divide in due parti, una doppia dell'altra. Lo stesso ragionamento vale per la mediana da \(A\): taglia \(BM\) in quello stesso punto. Le tre mediane passano tutte per \(G\).</li>
+</ol>
+<div class="rule-box">
+  <p class="tag">Baricentro</p>
+  <p>Le tre mediane si incontrano in un punto \(G\), il <strong>baricentro</strong>, che divide ognuna in due parti: quella verso il vertice è il doppio dell'altra.</p>
+</div>
+<p>Il baricentro è il punto di equilibrio di un triangolo di cartone. Ogni mediana infatti lo divide in due triangoli di area uguale, perché hanno basi uguali e la stessa altezza.</p>
+</section>

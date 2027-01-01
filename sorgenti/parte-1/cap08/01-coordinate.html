@@ -1,0 +1,141 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 8</p>
+<h1>Piano cartesiano e retta</h1>
+
+<p class="lead">Un punto è una coppia di numeri, una retta è un'equazione di primo grado. Con questo dizionario una domanda di geometria diventa un calcolo, e un calcolo diventa una figura. Qui il dizionario si costruisce una voce alla volta, e di ogni voce si vede perché è giusta.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Nella geometria del Capitolo 7 ogni problema vuole la sua idea: una costruzione, due triangoli da confrontare. Nell'algebra il metodo è quasi sempre lo stesso, ma non si vede niente. Le coordinate mettono in comunicazione le due cose.</p>
+<p>In un verso, la geometria diventa calcolo. Che le tre altezze di un triangolo passino per uno stesso punto non è facile da dimostrare con una figura; con le coordinate bastano poche righe (paragrafo 4.3). Nell'altro verso, l'algebra diventa visibile. Un sistema di due equazioni lineari ha una soluzione, nessuna o infinite, e mai due: sono due rette, e due rette non possono fare altro.</p>
+<p>Dove si usa dopo: le coniche (Capitolo 9) sono equazioni costruite con le distanze dei paragrafi 1.2 e 4.1; le trasformazioni dei grafici (Capitolo 10) partono dal paragrafo 4.4; i vettori e lo spazio (Capitolo 14) aggiungono una coordinata; la derivata (Capitolo 17) è una pendenza, quella del paragrafo 2.1.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP4}}">Capitolo 4</a> servono equazioni, disequazioni e sistemi lineari. Dal <a href="{{CAP5}}">Capitolo 5</a> i radicali. Dal <a href="{{CAP7}}">Capitolo 7</a> gli angoli formati da una trasversale, il teorema di Pitagora e i triangoli simili. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché la distanza tra due punti si calcola con una radice, e perché non importa da quale dei due si comincia?</li>
+  <li>Perché la pendenza di una retta è la stessa, qualunque coppia di punti si usi per calcolarla?</li>
+  <li>Perché le coppie che risolvono \(y = 2x + 1\) riempiono proprio una retta, senza punti in più e senza punti in meno?</li>
+  <li>Perché due rette perpendicolari hanno pendenze che moltiplicate danno \(-1\)?</li>
+  <li>Nella formula della distanza di un punto da una retta, da dove viene \(\sqrt{a^2 + b^2}\)?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.2, 2.1, 2.2, 2.7 e 4.1.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#coordinate">Coordinate</a></li>
+  <li><a href="#retta">La retta</a></li>
+  <li><a href="#piu-rette">Più rette</a></li>
+  <li><a href="#usare">Usare le coordinate</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="coordinate">
+<h2><span class="n">1</span>Coordinate</h2>
+
+<h3><span class="n">1.1</span>Punti e coppie di numeri</h3>
+<p>Su una retta, una volta scelte l'origine e l'unità, un punto è un numero. Nel piano ne servono due. Si prendono due linee dei numeri perpendicolari, che si incrociano nei loro zeri: l'<strong>asse x</strong> e l'<strong>asse y</strong>. Il punto d'incrocio è l'<strong>origine</strong> \(O\).</p>
+<p>Dato un punto \(P\), la verticale per \(P\) taglia l'asse x in un punto solo, cioè in un numero: è l'<strong>ascissa</strong> di \(P\). L'orizzontale per \(P\) taglia l'asse y in un altro numero, l'<strong>ordinata</strong>. Viceversa, dati due numeri, la verticale tracciata dal primo e l'orizzontale tracciata dal secondo si incontrano in un punto e in uno solo. Quindi ogni punto ha la sua coppia, e ogni coppia ha il suo punto.</p>
+<figure>
+<!--FIG:condizioni-->
+<figcaption>La condizione \(x = 4\) lascia una retta verticale, la condizione \(y = 2\) una retta orizzontale. Insieme lasciano un punto solo. Con i due numeri scambiati si va in un altro punto.</figcaption>
+</figure>
+<p>Il piano è dunque il prodotto cartesiano \(\mathbb{R} \times \mathbb{R}\) promesso nel Capitolo 1, paragrafo 2.4: la griglia di coppie, riempita fino a non avere buchi. Servono tutti i numeri reali. Con le sole frazioni resterebbero fuori dei punti, per esempio quello dell'asse x che dista \(\sqrt{2}\) dall'origine (Capitolo 5, paragrafo 1.2).</p>
+<p>Si scrive \(P(4, 2)\), con l'ascissa per prima. Se ci sono decimali le due coordinate si separano con il punto e virgola, per non avere virgole di due tipi: \((1{,}5;\ 2)\).</p>
+<p>Gli assi dividono il piano in quattro <strong>quadranti</strong>, numerati in senso antiorario a partire da quello in cui le coordinate sono entrambe positive. I punti degli assi non appartengono a nessun quadrante.</p>
+
+<h3><span class="n">1.2</span>La distanza</h3>
+<p>Quanto distano \(A(-3, 1)\) e \(B(5, 7)\)? Le coordinate misurano solo in orizzontale e in verticale, mentre \(AB\) è obliquo. Ma un segmento obliquo è l'ipotenusa di un triangolo con i cateti paralleli agli assi.</p>
+<figure>
+<!--FIG:distanza-->
+<figcaption>Il cateto orizzontale va da \(-3\) a 5, quello verticale da 1 a 7.</figcaption>
+</figure>
+<p>Il cateto orizzontale è lungo \(5 - (-3) = 8\), quello verticale \(7 - 1 = 6\). Per il teorema di Pitagora (Capitolo 7, paragrafo 4.2) \(AB = \sqrt{8^2 + 6^2} = 10\).</p>
+<p>Con le lettere i cateti sono \(|x_B - x_A|\) e \(|y_B - y_A|\). Nella formula i valori assoluti spariscono: due numeri opposti hanno lo stesso quadrato. È anche il motivo per cui non importa da quale punto si comincia.</p>
+<div class="rule-box">
+  <p class="tag">Distanza tra due punti</p>
+  \[ AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2} \]
+  <p>È il teorema di Pitagora, con i cateti misurati sugli assi.</p>
+</div>
+<p>Se i due punti hanno la stessa ordinata il triangolo è schiacciato, ma la formula regge: resta \(\sqrt{(x_B - x_A)^2}\), cioè \(|x_B - x_A|\) (Capitolo 5, paragrafo 2.1).</p>
+<p>Due avvertenze.</p>
+<ul>
+  <li><strong>Serve la stessa unità sui due assi.</strong> Se in orizzontale ci sono ore e in verticale euro, la lunghezza di un segmento obliquo non significa niente.</li>
+  <li><strong>Spesso conviene fermarsi al quadrato.</strong> Per sapere se un triangolo è rettangolo si confrontano \(AB^2\), \(BC^2\) e \(CA^2\) (l'inverso del teorema di Pitagora, Capitolo 7, paragrafo 4.3), e le radici non servono.</li>
+</ul>
+
+<h3><span class="n">1.3</span>Punto medio, e punti che dividono un segmento</h3>
+<p>Sulla linea dei numeri, per arrivare a metà strada tra \(a\) e \(b\) si parte da \(a\) e si fa metà del cammino:</p>
+\[ a + \frac{b - a}{2} = \frac{a + b}{2} \]
+<p>È la media. Nel piano si fa lo stesso conto un asse alla volta. È lecito per il teorema di Talete (Capitolo 7, paragrafo 5.1): le verticali per i punti di un segmento sono parallele, quindi staccano sull'asse x tratti nello stesso rapporto di quelli del segmento. Lo stesso fanno le orizzontali sull'asse y.</p>
+<figure>
+<!--FIG:terzi-->
+<figcaption>\(AB\) diviso in tre parti uguali. Da \(A\) a \(B\) ci si sposta di 6 in orizzontale e di 3 in verticale; a ogni terzo di segmento corrispondono un terzo di 6 e un terzo di 3.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Punto medio</p>
+  \[ M\left(\frac{x_A + x_B}{2},\ \frac{y_A + y_B}{2}\right) \]
+  <p>La media delle ascisse e la media delle ordinate.</p>
+</div>
+<p>Per un punto a qualunque altra frazione \(t\) del cammino da \(A\) a \(B\) si parte da \(A\) e si aggiunge la frazione \(t\) dello spostamento:</p>
+\[ \begin{aligned} x &= x_A + t\,(x_B - x_A) \\ y &= y_A + t\,(y_B - y_A) \end{aligned} \]
+<p>Con \(t = 0\) si è in \(A\), con \(t = 1\) in \(B\), con \(t = \frac{1}{2}\) nel punto medio. Nella figura \(A(1, 1)\) e \(B(7, 4)\): con \(t = \frac{1}{3}\) si trova \((1 + 2,\ 1 + 1) = (3, 2)\). Se \(t\) prende tutti i valori, anche negativi o maggiori di 1, si ottengono tutti i punti della retta \(AB\).</p>
+<p><strong>Il baricentro.</strong> In un triangolo il baricentro sta a due terzi di ogni mediana, partendo dal vertice (Capitolo 7, paragrafo 5.5). La mediana da \(A\) arriva al punto medio di \(BC\), quindi l'ascissa del baricentro è</p>
+\[ \begin{aligned} & x_A + \frac{2}{3}\left(\frac{x_B + x_C}{2} - x_A\right) \\ &= \frac{x_A + x_B + x_C}{3} \end{aligned} \]
+<p>Il risultato tratta \(A\), \(B\) e \(C\) allo stesso modo. Partendo da \(B\) o da \(C\) si troverebbe quindi lo stesso punto: è una dimostrazione che le tre mediane si incontrano.</p>
+
+<h3><span class="n">1.4</span>L'area di un triangolo dalle coordinate</h3>
+<p>«Base per altezza diviso due» è scomodo quando il triangolo è messo di traverso: la base va calcolata, e l'altezza non si conosce. C'è un'altra strada. Si chiude la figura in un rettangolo con i lati paralleli agli assi, e si toglie ciò che avanza.</p>
+<p>Conta solo la forma, non la posizione. Per andare da \(A\) a \(B\) ci si sposta di \(a\) in orizzontale e di \(b\) in verticale; per andare da \(A\) a \(C\), di \(c\) e di \(d\):</p>
+\[ \begin{aligned} a &= x_B - x_A & \quad b &= y_B - y_A \\ c &= x_C - x_A & \quad d &= y_C - y_A \end{aligned} \]
+<p>Il triangolo \(ABC\) è metà del parallelogramma costruito su questi due spostamenti.</p>
+<figure>
+<!--FIG:determinante-->
+<figcaption>Il parallelogramma sta in un rettangolo di base \(a + c\) e altezza \(b + d\). Avanzano due triangoli di area \(\frac{ab}{2}\), due di area \(\frac{cd}{2}\) e due rettangoli di area \(bc\).</figcaption>
+</figure>
+\[ \begin{aligned} & (a + c)(b + d) - ab - cd - 2bc \\ &= ab + ad + bc + cd \\ &\quad - ab - cd - 2bc \\ &= ad - bc \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Area di un triangolo</p>
+  \[ \text{Area} = \frac{1}{2}\,|ad - bc| \]
+  <p>dove \((a, b)\) e \((c, d)\) sono gli spostamenti da un vertice agli altri due.</p>
+</div>
+<p>Il valore assoluto serve perché scambiando \(B\) e \(C\) il numero \(ad - bc\) cambia segno. È positivo quando \(A\), \(B\), \(C\) si susseguono in senso antiorario, come nella figura.</p>
+<p><strong>Esempio.</strong> \(A(1, 1)\), \(B(6, 2)\), \(C(3, 5)\). Gli spostamenti sono \((5, 1)\) e \((2, 4)\), quindi l'area è \(\frac{1}{2}(5 \cdot 4 - 1 \cdot 2) = 9\).</p>
+<p>La figura copre il caso in cui \(a, b, c, d\) sono positivi. La formula vale sempre, e la dimostrazione che non dipende dal disegno arriva nel paragrafo 4.1.</p>
+<p>Il numero \(ad - bc\) è lo stesso che decide se un sistema lineare ha una sola soluzione (Capitolo 4, paragrafo 4.6). Qui dice se il triangolo esiste davvero: quando vale zero, l'area è zero.</p>
+<div class="rule-box">
+  <p class="tag">Tre punti allineati</p>
+  <p>\(A\), \(B\) e \(C\) stanno sulla stessa retta <strong>se e solo se</strong> \(ad - bc = 0\).</p>
+</div>
+<p>È un controllo senza divisioni, quindi funziona anche quando i punti sono in verticale.</p>
+
+<h3><span class="n">1.5</span>Un'equazione descrive un insieme di punti</h3>
+<p>La condizione \(x = 4\) è vera per i punti di una retta e falsa per tutti gli altri. Ogni equazione in \(x\) e \(y\) fa la stessa cosa: divide il piano tra i punti che la soddisfano e quelli che non la soddisfano. L'insieme dei primi si chiama <strong>grafico</strong> dell'equazione.</p>
+<p>Prendiamo \(x^2 + y^2 = 25\). Per il paragrafo 1.2, \(x^2 + y^2\) è il quadrato della distanza di \((x, y)\) dall'origine. L'equazione dice quindi «il punto dista 5 da \(O\)»: è una circonferenza.</p>
+<figure class="narrow">
+<!--FIG:cerchio-->
+<figcaption>\((3, 4)\) sta sulla circonferenza, perché \(9 + 16 = 25\). \((2, 3)\) no: \(4 + 9 = 13\), e infatti è più vicino all'origine.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Equazione di una figura</p>
+  <p>Un'equazione è <strong>l'equazione di una figura</strong> quando valgono due cose:</p>
+  <p>1. ogni punto della figura soddisfa l'equazione;</p>
+  <p>2. ogni punto che soddisfa l'equazione sta nella figura.</p>
+</div>
+<p>Sono le due inclusioni che servono per dire che due insiemi sono uguali (Capitolo 1, paragrafo 2.3). Una sola non basta. Tutti i punti che soddisfano \(y = \sqrt{25 - x^2}\) stanno sulla circonferenza, ma il punto \((0, -5)\) della circonferenza non la soddisfa: è l'equazione della metà superiore.</p>
+<p>Un grafico non è sempre una linea sola:</p>
+<ul>
+  <li>\(xy = 0\) dà i due assi insieme, perché un prodotto è zero quando è zero uno dei fattori;</li>
+  <li>\(x^2 + y^2 = 0\) dà un punto, l'origine;</li>
+  <li>\(x^2 + y^2 = -1\) non dà nessun punto.</li>
+</ul>
+<p>Conta anche dove si cercano le soluzioni. Sulla linea dei numeri \(x = 4\) è un punto. Nel piano è una retta, perché \(y\) resta libera.</p>
+<p class="idea">Per sapere se un punto sta su una figura non serve il disegno: si sostituiscono le coordinate nell'equazione.</p>
+</section>

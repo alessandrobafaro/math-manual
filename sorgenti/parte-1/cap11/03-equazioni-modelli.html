@@ -1,0 +1,196 @@
+<section id="equazioni">
+<h2><span class="n">4</span>Equazioni</h2>
+<p>Un'equazione esponenziale ha l'incognita all'esponente, una logaritmica ce l'ha nell'argomento di un logaritmo. Le mosse nuove sono due, e sono l'una l'inversa dell'altra: togliere una base uguale dai due membri, oppure prendere il logaritmo dei due membri. Tutte e due si reggono sull'iniettività.</p>
+
+<h3><span class="n">4.1</span>Stessa base</h3>
+<p>In \(8^{x - 1} = 4^{x + 2}\) le basi sono diverse ma parenti: tutte e due sono potenze di 2.</p>
+\[ \begin{aligned} 2^{3(x - 1)} &= 2^{2(x + 2)} \\ 3x - 3 &= 2x + 4 \\ x &= 7 \end{aligned} \]
+<p>Il passaggio dalla prima alla seconda riga non è una semplificazione del 2. È l'iniettività (1.3): \(2^x\) non prende mai due volte lo stesso valore, quindi potenze uguali hanno esponenti uguali, e viceversa. <strong>Controllo:</strong> \(8^6 = 4^9 = 262\,144\).</p>
+<p><strong>Quando ci sono somme</strong> gli esponenti non si possono confrontare. Si raccoglie, perché \(2^{x + 1} = 2 \cdot 2^x\) e \(2^{x - 1} = \frac{1}{2} \cdot 2^x\):</p>
+\[ \begin{aligned} 2^{x + 1} + 2^x + 2^{x - 1} &= 28 \\ 2^x \cdot \left(2 + 1 + \tfrac{1}{2}\right) &= 28 \\ 2^x &= 8 \end{aligned} \]
+<p>quindi \(x = 3\).</p>
+<p><strong>Quando gli esponenti sono uguali</strong> si dividono i due membri. \(3^x = 5^x\) diventa \(\left(\frac{3}{5}\right)^x = 1\), che ha la sola soluzione \(x = 0\).</p>
+<p>Prima di fare conti conviene guardare il segno. \(2^x = -4\) e \(2^x = 0\) non hanno soluzioni, perché un esponenziale è sempre positivo.</p>
+
+<h3><span class="n">4.2</span>Basi diverse: prendere il logaritmo</h3>
+<p>In \(1{,}04^x = 2\) il 2 non è una potenza comoda di 1,04. Si prende il logaritmo dei due membri, che porta giù l'esponente:</p>
+\[ \begin{aligned} \ln(1{,}04^x) &= \ln 2 \\ x \cdot \ln 1{,}04 &= \ln 2 \\ x &= \frac{\ln 2}{\ln 1{,}04} \approx 17{,}67 \end{aligned} \]
+<p>È lecito nei due sensi: due numeri positivi sono uguali se e solo se lo sono i loro logaritmi (3.2). La base è libera, perché il rapporto finale non ne dipende (3.4). Ed è la risposta alla domanda iniziale: al 4% un capitale raddoppia in circa 17 anni e 8 mesi. Se gli interessi si accreditano solo a fine anno, bisogna aspettare il diciottesimo.</p>
+<p>Lo stesso metodo funziona con due basi. In \(3^x = 5^{x - 1}\):</p>
+\[ \begin{aligned} x \ln 3 &= (x - 1)\ln 5 \\ x(\ln 5 - \ln 3) &= \ln 5 \\ x &= \frac{\ln 5}{\ln 5 - \ln 3} \approx 3{,}15 \end{aligned} \]
+<p>\(\ln 3\) e \(\ln 5\) sono numeri, anche se scritti con delle lettere: l'equazione è di primo grado. <strong>Controllo:</strong> per \(x = 3{,}1507\) i due membri valgono entrambi circa 31,86.</p>
+
+<h3><span class="n">4.3</span>Sostituzioni</h3>
+<p>\(4^x - 6 \cdot 2^x + 8 = 0\) è un'equazione di secondo grado travestita, perché \(4^x = (2^2)^x = (2^x)^2\). Si dà un nome a \(2^x\), come nel Capitolo 6, paragrafo 4.2: \(t = 2^x\), con \(t > 0\).</p>
+\[ t^2 - 6t + 8 = 0 \qquad t = 2 \ \text{ o } \ t = 4 \]
+<p>Tornando a \(x\): \(2^x = 2\) dà \(x = 1\), \(2^x = 4\) dà \(x = 2\).</p>
+<p>La condizione \(t > 0\) lavora qui: in \(9^x - 8 \cdot 3^x - 9 = 0\), con \(t = 3^x\), si trova \(t = 9\) e \(t = -1\). La seconda non corrisponde a nessun \(x\). Resta \(3^x = 9\), \(x = 2\).</p>
+<p>Altre due forme riconducibili a questa:</p>
+<ul>
+  <li><strong>Esponenti opposti.</strong> In \(2^x + 8 \cdot 2^{-x} = 6\) si ha \(2^{-x} = \frac{1}{t}\), quindi \(t + \frac{8}{t} = 6\). Moltiplicando per \(t\), che non è zero, si ritrova \(t^2 - 6t + 8 = 0\).</li>
+  <li><strong>Tre basi legate.</strong> In \(2 \cdot 4^x - 5 \cdot 6^x + 3 \cdot 9^x = 0\) le basi sono \(2 \cdot 2\), \(2 \cdot 3\) e \(3 \cdot 3\). Dividendo tutto per \(9^x\), mai zero, si ottiene \(2t^2 - 5t + 3 = 0\) con \(t = \left(\frac{2}{3}\right)^x\). Da \(t = 1\) segue \(x = 0\), da \(t = \frac{3}{2}\) segue \(x = -1\).</li>
+</ul>
+
+<h3><span class="n">4.4</span>Equazioni logaritmiche, e le condizioni</h3>
+<p>Con un solo logaritmo si usa la definizione: \(\log_2(x - 3) = 4\) significa \(x - 3 = 2^4\), quindi \(x = 19\). Che l'argomento sia positivo è garantito, perché è uguale a 16.</p>
+<p>Con due logaritmi bisogna unirli:</p>
+\[ \begin{aligned} \log_2(x - 1) + \log_2(x + 2) &= 2 \\ \log_2\big[(x - 1)(x + 2)\big] &= 2 \\ (x - 1)(x + 2) &= 4 \\ x^2 + x - 6 &= 0 \end{aligned} \]
+<p>Le soluzioni dell'ultima sono 2 e \(-3\). La prima va bene: \(\log_2 1 + \log_2 4 = 0 + 2\). La seconda no: per \(x = -3\) si dovrebbero calcolare \(\log_2(-4)\) e \(\log_2(-1)\).</p>
+<p>Da dove è uscita \(-3\)? Dal secondo rigo. Il prodotto \((-4) \cdot (-1) = 4\) è positivo, e il suo logaritmo esiste; quelli dei due fattori no. Unire due logaritmi allarga l'insieme in cui l'equazione ha senso (3.3), e nella parte aggiunta può esserci una soluzione falsa. Per questo le condizioni si scrivono sull'equazione <em>di partenza</em>.</p>
+<ol class="steps">
+  <li><p class="what">Condizioni: ogni argomento, così com'è scritto all'inizio, deve essere positivo.</p></li>
+  <li><p class="what">Con le proprietà si arriva a un solo logaritmo per membro, oppure a un logaritmo uguale a un numero.</p></li>
+  <li><p class="what">Si tolgono i logaritmi: \(\log_a A = \log_a B\) diventa \(A = B\), e \(\log_a A = k\) diventa \(A = a^k\).</p></li>
+  <li><p class="what">Si risolve, e si tengono solo le soluzioni che rispettano le condizioni.</p></li>
+</ol>
+<p><strong>Il percorso inverso è più pericoloso</strong>, perché le soluzioni le perde e il controllo finale non se ne accorge. \(\log_2(x^2) = 4\) dà \(x^2 = 16\), cioè \(x = 4\) e \(x = -4\). Scrivendo \(2\log_2 x = 4\) si trova solo 4. Il passaggio giusto è \(2\log_2|x| = 4\).</p>
+<p><strong>Basi diverse</strong> si riportano alla stessa. In \(\log_2 x + \log_4 x = 3\) si ha \(\log_4 x = \frac{1}{2}\log_2 x\) (3.4), quindi \(\frac{3}{2}\log_2 x = 3\) e \(x = 4\).</p>
+<p><strong>Sostituzioni.</strong> In \((\ln x)^2 - \ln x - 2 = 0\) si pone \(t = \ln x\). Qui \(t\) può avere qualunque segno, perché un logaritmo può essere negativo. Si trovano \(t = 2\) e \(t = -1\), quindi \(x = e^2 \approx 7{,}39\) e \(x = \frac{1}{e} \approx 0{,}37\). Attenzione a non confondere \((\ln x)^2\) con \(\ln(x^2)\): solo nel secondo l'esponente si può portare davanti.</p>
+
+<h3><span class="n">4.5</span>Quando non c'è una formula</h3>
+<p>In \(2^x = x + 3\) l'incognita sta sia nell'esponente sia fuori. Prendere il logaritmo dà \(x \ln 2 = \ln(x + 3)\), che non è più semplice. Nessuna delle mosse viste la isola. Si può però disegnare (Capitolo 10, paragrafo 2.7).</p>
+<figure>
+<!--FIG:due_grafici-->
+<figcaption>\(2^x\) in blu, \(x + 3\) in giallo. Le ascisse dei due punti di incontro sono le soluzioni.</figcaption>
+</figure>
+<p>Le soluzioni sono due. Per averne il valore si stringe. Per \(x = 2\) l'esponenziale sta sotto (4 contro 5), per \(x = 3\) sta sopra (8 contro 6): si incontrano in mezzo. Per 2,44 sta sotto, per 2,45 sta sopra. La soluzione è \(2{,}44\ldots\), e continuando se ne trovano quante cifre si vuole. L'altra è circa \(-2{,}86\).</p>
+<p>Che siano <em>solo</em> due la figura lo suggerisce. Come dimostrarlo è nel Capitolo 17 (paragrafo 4.5), con un metodo molto più veloce per le cifre (5.3).</p>
+<p>A volte però una soluzione si trova provando, e si può essere certi che è l'unica. In \(2^x + 3^x = 13\) funziona \(x = 2\). Il primo membro è una somma di due funzioni crescenti, quindi è crescente, e prende il valore 13 una volta sola.</p>
+</section>
+
+<section id="disequazioni">
+<h2><span class="n">5</span>Disequazioni</h2>
+
+<h3><span class="n">5.1</span>Esponenziali: quando il verso cambia</h3>
+<figure class="wide">
+<!--FIG:verso-->
+<figcaption>La stessa domanda, «dove il grafico sta sotto 4?», per \(2^x\) e per \(\left(\frac{1}{2}\right)^x\). In giallo sull'asse \(x\) le soluzioni: a sinistra di 2 se si sale, a destra di \(-2\) se si scende.</figcaption>
+</figure>
+<p>Con una funzione crescente a valori più piccoli corrispondono \(x\) più piccoli. Con una decrescente è il contrario (Capitolo 10, paragrafo 2.2). Passare dalle potenze agli esponenti mantiene il verso nel primo caso e lo ribalta nel secondo.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \begin{aligned} & \text{se } a > 1\text{:} & a^x &lt; a^y &\ \Leftrightarrow\ x &lt; y \\ & \text{se } 0 &lt; a &lt; 1\text{:} & a^x &lt; a^y &\ \Leftrightarrow\ x > y \end{aligned} \]
+</div>
+<p>Per esempio \(\left(\frac{1}{2}\right)^x &lt; \frac{1}{8}\) è \(\left(\frac{1}{2}\right)^x &lt; \left(\frac{1}{2}\right)^3\), quindi \(x > 3\).</p>
+<p>Non è una regola in più. È il cambio di verso del Capitolo 4 (paragrafo 3.2), dove si moltiplica per un negativo. Con la base 2 la disequazione diventa \(2^{-x} &lt; 2^{-3}\), quindi \(-x &lt; -3\), quindi \(x > 3\).</p>
+<p>Lo stesso ribaltamento si incontra una terza volta quando si prende il logaritmo. Una sostanza perde il 4% ogni ora: quando ne resta meno di metà?</p>
+\[ \begin{aligned} 0{,}96^t &&lt; 0{,}5 \\ t \cdot \ln 0{,}96 &&lt; \ln 0{,}5 \\ t &> \frac{\ln 0{,}5}{\ln 0{,}96} \approx 16{,}98 \end{aligned} \]
+<p>Prendere \(\ln\) non cambia il verso, perché è crescente. Dividere per \(\ln 0{,}96\) sì, perché vale circa \(-0{,}041\): il logaritmo di un numero minore di 1 è negativo. Dopo circa 17 ore.</p>
+<p><strong>Con una sostituzione</strong> si risolve prima in \(t\), poi si torna a \(x\). \(4^x - 6 \cdot 2^x + 8 &lt; 0\) diventa \(t^2 - 6t + 8 &lt; 0\), quindi \(2 &lt; t &lt; 4\), cioè \(2^1 &lt; 2^x &lt; 2^2\), cioè \(1 &lt; x &lt; 2\). In \(9^x - 8 \cdot 3^x - 9 > 0\) si trova \(t &lt; -1\) oppure \(t > 9\): la prima parte non si verifica mai, la seconda dà \(x > 2\).</p>
+<p><strong>Con un numero negativo o zero</strong> a destra non servono conti: \(2^x > -3\) è vera per ogni \(x\), \(2^x &lt; -3\) per nessuno.</p>
+
+<h3><span class="n">5.2</span>Logaritmiche</h3>
+<figure class="wide">
+<!--FIG:verso_log-->
+<figcaption>Dove il logaritmo sta sotto 1? Con base 2 tra 0 e 2: a sinistra la soluzione si ferma perché finisce il dominio. Con base \(\frac{1}{2}\) a destra di \(\frac{1}{2}\).</figcaption>
+</figure>
+<p>Valgono le stesse due regole per il verso, con in più una condizione: gli argomenti devono essere positivi. \(\log_2(x - 1) &lt; 3\) non è solo \(x - 1 &lt; 8\). È il sistema</p>
+\[ \begin{cases} x - 1 > 0 \\ x - 1 &lt; 8 \end{cases} \qquad 1 &lt; x &lt; 9 \]
+<p>Per \(x = 0\) la disuguaglianza \(x - 1 &lt; 8\) è vera, ma il logaritmo di \(-1\) non esiste. Con il verso opposto, \(\log_2(x - 1) > 3\), la condizione è compresa nel resto: se \(x - 1 > 8\), è anche positivo.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \begin{aligned} & \text{se } a > 1\text{:} & \log_a A &lt; \log_a B &\ \Leftrightarrow\ 0 &lt; A &lt; B \\ & \text{se } 0 &lt; a &lt; 1\text{:} & \log_a A &lt; \log_a B &\ \Leftrightarrow\ A > B > 0 \end{aligned} \]
+  <p>Basta la condizione sull'argomento più piccolo: l'altro è positivo di conseguenza.</p>
+</div>
+<p>Con base minore di 1: \(\log_{1/2}(x + 2) \geq \log_{1/2}(3x - 4)\). Il verso si ribalta, quindi l'argomento più piccolo è \(x + 2\):</p>
+\[ \begin{cases} x + 2 > 0 \\ x + 2 \leq 3x - 4 \end{cases} \qquad x \geq 3 \]
+<p>Se il numero a destra non è un logaritmo, lo diventa: \(3 = \log_2 8\), \(-1 = \log_{1/2} 2\).</p>
+<p><strong>Con una sostituzione</strong> si torna indietro con l'esponenziale. \((\ln x)^2 - \ln x - 2 \leq 0\) dà \(-1 \leq \ln x \leq 2\), cioè \(\frac{1}{e} \leq x \leq e^2\).</p>
+
+<h3><span class="n">5.3</span>Domini</h3>
+<p>I logaritmi aggiungono una terza voce all'elenco del Capitolo 10 (paragrafo 1.4):</p>
+<ul>
+  <li>un denominatore deve essere diverso da zero;</li>
+  <li>sotto una radice di indice pari ci vuole un numero maggiore <strong>o uguale</strong> a zero;</li>
+  <li>dentro un logaritmo ci vuole un numero maggiore di zero, senza uguale.</li>
+</ul>
+<p>Un esponenziale non aggiunge condizioni. Quando le condizioni sono una dentro l'altra si parte dalla più interna. In \(\sqrt{2 - \log_2(x - 1)}\) servono \(x - 1 > 0\) e \(\log_2(x - 1) \leq 2\), cioè \(0 &lt; x - 1 \leq 4\). Il dominio è \((1, 5]\).</p>
+<p>In \(\frac{1}{\ln x - 1}\) servono \(x > 0\) e \(\ln x \neq 1\): il dominio è \((0, e) \cup (e, +\infty)\).</p>
+<p>In \(\ln\frac{x - 2}{x - 5}\) deve essere positivo il quoziente, quindi \(x &lt; 2\) oppure \(x > 5\) (Capitolo 4, paragrafo 3.6). In \(\ln(x - 2) - \ln(x - 5)\) devono essere positivi tutti e due i pezzi, quindi \(x > 5\). Sono due funzioni diverse, che coincidono solo dove esistono entrambe.</p>
+<p><strong>Base ed esponente variabili.</strong> \(x^x\) non è una potenza, che ha l'esponente fisso, e non è un esponenziale, che ha la base fissa. Si definisce riportandola alla base \(e\), come nel paragrafo 3.4:</p>
+\[ f(x)^{g(x)} = e^{g(x) \cdot \ln f(x)} \qquad \text{con } f(x) > 0 \]
+<p>Il dominio di \(x^x\) è \((0, +\infty)\). La formula servirà per derivare queste funzioni (Capitolo 17, paragrafo 2.9).</p>
+</section>
+
+<section id="modelli">
+<h2><span class="n">6</span>Modelli</h2>
+
+<h3><span class="n">6.1</span>Decadimento e datazione</h3>
+<p>Un atomo di carbonio-14 prima o poi si trasforma in azoto. Non invecchia: la probabilità che succeda nel prossimo anno è la stessa, sia che esista da un giorno sia che esista da diecimila anni. In un campione, dove gli atomi sono miliardi di miliardi, ogni anno si trasforma quindi sempre la stessa <em>frazione</em> di quelli rimasti. È un fattore fisso per passo, cioè un esponenziale. Il tempo di dimezzamento è circa 5730 anni.</p>
+<p>Finché un albero è vivo scambia carbonio con l'aria, e la quota di carbonio-14 resta costante. Quando muore lo scambio finisce, e la quota cala:</p>
+\[ N(t) = N_0 \cdot \left(\frac{1}{2}\right)^{t/5730} \]
+<p>Una trave contiene il 30% del carbonio-14 di un legno vivo. Quanti dimezzamenti ci sono stati? \(\left(\frac{1}{2}\right)^{t/5730} = 0{,}3\) equivale a \(2^{t/5730} = \frac{1}{0{,}3}\), quindi</p>
+\[ \frac{t}{5730} = \log_2 \frac{1}{0{,}3} \approx 1{,}737 \]
+<p>e \(t \approx 9950\) anni.</p>
+<div class="rule-box">
+  <p class="tag">Risalire al tempo</p>
+  \[ t = T \cdot \log_2 \frac{N_0}{N} \]
+  <p>Il logaritmo conta i dimezzamenti, \(T\) dice quanto dura ognuno.</p>
+</div>
+<p><strong>Quanto è affidabile.</strong> Se la misura fosse 31% o 29% si otterrebbero circa 9680 e 10&nbsp;230 anni: un punto percentuale sposta la data di quasi tre secoli. Dopo 10 dimezzamenti, 57&nbsp;300 anni, resta meno di un millesimo del carbonio-14, troppo poco per misurarlo bene: per le rocce e i fossili più antichi si usano altri atomi, con tempi molto più lunghi. Infine il modello suppone che la quota nell'aria sia sempre stata la stessa. È vero solo in parte, e nella pratica si corregge con campioni di età nota.</p>
+<p>Con la base \(e\) la stessa legge è \(N_0 \cdot e^{-kt}\), con \(k = \frac{\ln 2}{5730} \approx 0{,}000121\). Per tempi brevi \(e^{-k} \approx 1 - k\) (2.2): ogni anno se ne va circa lo 0,0121%.</p>
+
+<h3><span class="n">6.2</span>Raffreddamento e capitali</h3>
+<p><strong>Un caffè.</strong> È a 90 °C, la stanza a 20 °C. Dopo 5 minuti è sceso a 70 °C. Quando sarà a 40?</p>
+<p>La temperatura non può calare in modo esponenziale: andrebbe verso zero, e invece si ferma a 20. Quella che cala così è la <em>differenza</em> con la stanza. Più è grande, più calore passa: la perdita è proporzionale a ciò che resta da perdere. La legge si ricava nel Capitolo 18 (paragrafo 5.4). Qui la differenza passa in 5 minuti da 70 a 50, con fattore \(\frac{5}{7}\):</p>
+\[ f(t) = 20 + 70 \cdot \left(\frac{5}{7}\right)^{t/5} \]
+<figure>
+<!--FIG:raffreddamento-->
+<figcaption>Un esponenziale decrescente spostato in alto di 20: l'asintoto è la temperatura della stanza. I primi 20 gradi se ne vanno in 5 minuti, i 30 successivi in quasi 14.</figcaption>
+</figure>
+<p>Si isola la potenza, poi si prende il logaritmo:</p>
+\[ \begin{aligned} 70 \cdot \left(\frac{5}{7}\right)^{t/5} &= 20 \\ \frac{t}{5} \cdot \ln\frac{5}{7} &= \ln\frac{2}{7} \\ t &= 5 \cdot \frac{\ln(2/7)}{\ln(5/7)} \approx 18{,}6 \end{aligned} \]
+<p>Circa 19 minuti. Continuando a togliere 20 gradi ogni 5 minuti si sarebbe risposto 12 e mezzo.</p>
+<p><strong>I capitali.</strong> In \(M = C \cdot (1 + r)^t\) ci sono quattro quantità, e ognuna si ricava dalle altre tre con un'operazione diversa. \(M\) è una potenza, \(C\) una divisione. Per il tasso \(r\) serve una radice: per raddoppiare in 10 anni ci vuole \(1 + r = \sqrt[10]{2} \approx 1{,}0718\), il 7,2%. Per il tempo \(t\) serve un logaritmo.</p>
+<p class="idea">Una potenza ha due inverse, perché base ed esponente non si possono scambiare. La radice trova la base, il logaritmo trova l'esponente.</p>
+<p><strong>La regola del 70.</strong> Per sapere in quanti anni un capitale raddoppia si divide 70 per il tasso in percentuale: al 4%, 17,5 anni. Il motivo: il valore esatto è \(\frac{\ln 2}{\ln(1 + r)}\). Per \(r\) piccolo \(e^r \approx 1 + r\) (2.2), quindi \(\ln(1 + r) \approx r\), e resta</p>
+\[ T \approx \frac{\ln 2}{r} \approx \frac{0{,}70}{r} \]
+<p>Al 2% dà 35 anni (il valore esatto è 35,0), al 4% 17,5 (17,7), al 20% 3,5 (3,8): più il tasso è alto, meno è precisa.</p>
+<p>Nessuna crescita esponenziale dura per sempre. Prima o poi finisce lo spazio, il cibo o i clienti, e il fattore cala. Il modello che ne tiene conto è nel Capitolo 18, paragrafo 5.4.</p>
+
+<h3><span class="n">6.3</span>Riconoscere un esponenziale o una potenza dai dati</h3>
+<p>Si hanno delle misure e si vuole la legge. Una curva che sale può essere un esponenziale, una potenza o altro, e a occhio si somigliano. Una cosa sola si riconosce bene a occhio: una retta. Allora si cambiano le coordinate finché i punti si allineano.</p>
+<p>Prendiamo il logaritmo dei due modelli:</p>
+\[ \begin{aligned} y = C \cdot a^x &\ \Rightarrow\ \ln y = \ln C + x \cdot \ln a \\ y = C \cdot x^p &\ \Rightarrow\ \ln y = \ln C + p \cdot \ln x \end{aligned} \]
+<p>Nella prima riga \(\ln y\) è una funzione lineare di \(x\): \(\ln C\) e \(\ln a\) sono numeri. Nella seconda è una funzione lineare di \(\ln x\).</p>
+<div class="rule-box">
+  <p class="tag">Linearizzare</p>
+  <p>Se i punti \((x, \ln y)\) stanno su una retta, la legge è un <strong>esponenziale</strong>, e la pendenza è \(\ln a\).</p>
+  <p>Se stanno su una retta i punti \((\ln x, \ln y)\), la legge è una <strong>potenza</strong>, e la pendenza è l'esponente \(p\).</p>
+  <p>Vale anche con \(\log_{10}\) al posto di \(\ln\).</p>
+</div>
+<p><strong>Primo caso.</strong> Cinque misure:</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>0</td><td>1</td><td>3</td><td>4</td><td>6</td></tr>
+  <tr><th>\(y\)</th><td>5,0</td><td>6,4</td><td>11,1</td><td>14,2</td><td>24,2</td></tr>
+  <tr><th>\(\ln y\)</th><td>1,609</td><td>1,856</td><td>2,407</td><td>2,653</td><td>3,186</td></tr>
+</table>
+</div>
+<figure class="wide">
+<!--FIG:linearizza-->
+<figcaption>Le stesse cinque misure. A sinistra \(y\), a destra \(\ln y\): i punti si allineano, quindi la legge è esponenziale.</figcaption>
+</figure>
+<p>La pendenza, presa tra il primo e l'ultimo punto, è \(\frac{3{,}186 - 1{,}609}{6} \approx 0{,}263\). Quindi \(a = e^{0{,}263} \approx 1{,}30\). Per \(x = 0\) si legge \(C = 5\). La legge è \(y \approx 5 \cdot 1{,}3^x\).</p>
+<p><strong>Secondo caso.</strong> La distanza media dal Sole, in unità in cui quella della Terra è 1, e la durata dell'anno di sei pianeti, in anni terrestri:</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>distanza \(d\)</th><th>periodo \(T\)</th></tr>
+  <tr><th>Mercurio</th><td>0,387</td><td>0,241</td></tr>
+  <tr><th>Venere</th><td>0,723</td><td>0,615</td></tr>
+  <tr><th>Terra</th><td>1</td><td>1</td></tr>
+  <tr><th>Marte</th><td>1,524</td><td>1,881</td></tr>
+  <tr><th>Giove</th><td>5,203</td><td>11,86</td></tr>
+  <tr><th>Saturno</th><td>9,537</td><td>29,45</td></tr>
+</table>
+</div>
+<figure>
+<!--FIG:keplero-->
+<figcaption>Scala logaritmica su tutti e due gli assi; le tacche riportano i valori veri. I sei pianeti stanno su una retta di pendenza \(\frac{3}{2}\).</figcaption>
+</figure>
+<p>La pendenza tra Mercurio e Saturno è</p>
+\[ \frac{\ln 29{,}45 - \ln 0{,}241}{\ln 9{,}537 - \ln 0{,}387} \approx 1{,}50 \]
+<p>La retta passa per il punto della Terra, che ha entrambi i logaritmi uguali a zero, quindi \(C = 1\). La legge è \(T = d^{3/2}\), cioè \(T^2 = d^3\): la terza legge di Keplero, letta in un grafico.</p>
+<p>C'è anche un controllo senza logaritmi. In un esponenziale a <em>passi</em> uguali in \(x\) corrispondono fattori uguali in \(y\). In una potenza corrispondono a <em>fattori</em> uguali in \(x\): se \(y = C x^p\), raddoppiare \(x\) moltiplica \(y\) per \(2^p\), da qualunque punto si parta.</p>
+<p>I dati veri non stanno mai esattamente su una retta. Come scegliere la migliore è nel Capitolo 15, paragrafo 4.4. E una legge che funziona tra 0 e 6 non garantisce niente per \(x = 60\).</p>
+</section>

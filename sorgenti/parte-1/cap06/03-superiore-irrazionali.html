@@ -1,0 +1,129 @@
+<section id="superiore">
+<h2><span class="n">4</span>Grado superiore</h2>
+
+<h3><span class="n">4.1</span>Scomporre e annullare</h3>
+<p>Per i gradi oltre il secondo la strada normale è la legge di annullamento del prodotto. Un'equazione scritta come prodotto uguale a zero si divide in equazioni più semplici, una per fattore.</p>
+\[ x^3 - 4x^2 + 2x + 4 = 0 \]
+<p>Le radici intere si cercano tra i divisori di 4 (Capitolo 2, paragrafo 6.6). Funziona 2: \(8 - 16 + 4 + 4 = 0\). Ruffini dà il quoziente \(x^2 - 2x - 2\), quindi</p>
+\[ (x - 2)(x^2 - 2x - 2) = 0 \]
+<p>Il primo fattore dà \(x = 2\). Il secondo non si scompone con coefficienti razionali, perché il suo discriminante è 12, ma per l'equazione non importa: la formula dà \(x = 1 \pm \sqrt{3}\). Le soluzioni sono tre.</p>
+<p>Anche qui non si divide per un'espressione che può essere zero. \(x^3 = 4x\) si scrive \(x(x^2 - 4) = 0\) e ha soluzioni \(-2\), 0 e 2. Dividendo per \(x\) si perderebbe lo zero.</p>
+<p>Quante soluzioni ci si può aspettare? Al massimo quanto il grado (Capitolo 2, paragrafo 5.6). Se il grado è dispari ce n'è almeno una: il motivo è nel Capitolo 16, paragrafo 4.3.</p>
+
+<h3><span class="n">4.2</span>Sostituzioni: biquadratiche e simili</h3>
+<p>In \(x^4 - 5x^2 - 36 = 0\) compaiono solo \(x^2\) e il suo quadrato. Un'equazione così si dice <strong>biquadratica</strong>. Dando un nome a \(x^2\), come nel Capitolo 2, paragrafo 6.7, diventa di secondo grado:</p>
+\[ t = x^2 \qquad t^2 - 5t - 36 = 0 \]
+<p>Le soluzioni in \(t\) sono 9 e \(-4\). Ma la domanda era su \(x\), e bisogna tornare indietro:</p>
+<ul>
+  <li>\(x^2 = 9\) dà \(x = 3\) e \(x = -3\);</li>
+  <li>\(x^2 = -4\) non dà niente.</li>
+</ul>
+<p>Il metodo non perde soluzioni e non ne aggiunge, perché \(x\) risolve la prima equazione esattamente quando il suo quadrato risolve la seconda. Ogni \(t\) positivo produce due soluzioni, \(t = 0\) ne produce una, ogni \(t\) negativo nessuna. Per questo una biquadratica può averne da zero a quattro.</p>
+<p>Il nome si può dare a qualunque pezzo, purché \(x\) non compaia da nessun'altra parte. Due casi:</p>
+<ul>
+  <li>\(x^6 - 7x^3 - 8 = 0\). Con \(t = x^3\) si ha \(t^2 - 7t - 8 = 0\), quindi \(t = 8\) o \(t = -1\). Ogni numero ha una sola radice cubica: \(x = 2\) e \(x = -1\).</li>
+  <li>\((x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0\). Con \(t = x^2 - 3x\) si ha \(t^2 - 2t - 8 = 0\), quindi \(t = 4\) o \(t = -2\). Restano due equazioni di secondo grado: \(x^2 - 3x - 4 = 0\) dà 4 e \(-1\), \(x^2 - 3x + 2 = 0\) dà 1 e 2.</li>
+</ul>
+<p>Nel secondo caso sviluppare i quadrati avrebbe nascosto la struttura, e sarebbe rimasto un polinomio di grado 4 da scomporre per tentativi.</p>
+
+<h3><span class="n">4.3</span>Disequazioni di grado superiore: molteplicità e segno</h3>
+<p>Consideriamo \(P(x) = (x + 2)(x - 1)^2(x - 3)\). Per sapere dove è positivo si potrebbe fare la tabella dei segni, un fattore per riga. C'è un modo più rapido, e viene da una domanda: che cosa succede al segno quando \(x\) attraversa una radice?</p>
+<p>Passando per 3, il fattore \(x - 3\) cambia segno e gli altri no. Quindi il segno di \(P\) cambia. Passando per 1, il fattore \(x - 1\) cambia segno, ma compare al quadrato: \((x - 1)^2\) è positivo sia prima sia dopo. Il segno di \(P\) non cambia.</p>
+<p>La <strong>molteplicità</strong> di una radice \(r\) è il numero di volte che il fattore \(x - r\) compare nella scomposizione. Qui 1 ha molteplicità 2, \(-2\) e 3 hanno molteplicità 1.</p>
+<div class="rule-box">
+  <p class="tag">Segno e molteplicità</p>
+  <p>Attraversando una radice di molteplicità <strong>dispari</strong> il polinomio cambia segno. Attraversando una radice di molteplicità <strong>pari</strong> lo conserva.</p>
+</div>
+<p>Basta quindi sapere il segno in un punto, e poi attraversare le radici una alla volta. Il punto comodo è molto a destra: lì tutti i fattori \(x - r\) sono positivi, e il segno è quello del coefficiente direttivo.</p>
+<figure>
+<!--FIG:molteplicita-->
+<figcaption>\(P(x) = (x + 2)(x - 1)^2(x - 3)\), con l'asse verticale compresso. In \(-2\) e in 3 la curva attraversa la retta. In 1 la tocca e torna indietro.</figcaption>
+</figure>
+<p>Partendo da destra: più, fino a 3; meno, fino a 1; ancora meno, fino a \(-2\); poi più. Quindi:</p>
+<ul>
+  <li>\(P(x) &gt; 0\) per \(x &lt; -2\) oppure \(x &gt; 3\);</li>
+  <li>\(P(x) \geq 0\) per \(x \leq -2\), oppure \(x \geq 3\), oppure \(x = 1\).</li>
+</ul>
+<p>La soluzione isolata \(x = 1\) è facile da dimenticare. In 1 il polinomio vale zero, e zero rispetta il segno \(\geq\), anche se subito prima e subito dopo i valori sono negativi.</p>
+<p>Se nella scomposizione resta un trinomio con \(\Delta &lt; 0\), il suo segno è sempre quello del primo coefficiente: se è positivo si può ignorare. Per esempio \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\) è positivo esattamente quando \(x &gt; 2\).</p>
+<p>La regola vale anche per i fattori di un denominatore, perché \((x - r)^n\) e il suo reciproco hanno lo stesso segno. Cambia solo che quelle radici sono escluse dalle soluzioni.</p>
+<p>Il trinomio di secondo grado rientra nella regola. Con \(\Delta &gt; 0\) ci sono due radici di molteplicità 1, e il segno cambia due volte. Con \(\Delta = 0\) c'è una radice di molteplicità 2, e il segno non cambia.</p>
+
+<h3><span class="n">4.4</span>Esiste una formula per il terzo grado?</h3>
+<p>Sì, e anche per il quarto. Furono trovate in Italia nel Cinquecento, da Scipione del Ferro, Tartaglia, Cardano e Ferrari. Nella pratica si usano poco: sono lunghe, e scrivono spesso numeri semplici in modo complicato. Applicata a \(x^3 = 15x + 4\), che ha la soluzione 4, la formula del terzo grado passa per radici quadrate di numeri negativi. Da quell'ostacolo nacquero i numeri complessi: il Capitolo 13 comincia da lì.</p>
+<p>Dal quinto grado in poi una formula generale, fatta solo con le quattro operazioni e le radici, <strong>non esiste</strong>. Non è che nessuno l'abbia trovata: si dimostra che non può esserci. L'idea è di Ruffini e Abel, la spiegazione completa è la teoria di Galois, nel modulo Algebra 2 della Parte IV.</p>
+<p>Non avere una formula non vuol dire non avere soluzioni. In \(x^5 - x - 1 = 0\) il primo membro vale circa \(-0{,}49\) per \(x = 1{,}1\) e circa \(0{,}29\) per \(x = 1{,}2\): tra i due c'è un valore per cui è zero. Dividendo l'intervallo si trova con quanti decimali si vuole. Il Capitolo 16, paragrafo 4.3, spiega perché quel valore c'è di sicuro.</p>
+</section>
+
+<section id="irrazionali">
+<h2><span class="n">5</span>Equazioni e disequazioni con radici</h2>
+<p>Un'equazione con l'incognita sotto radice si dice <strong>irrazionale</strong>. Per togliere la radice si elevano i due membri al quadrato, ma questo passaggio va capito prima di usarlo.</p>
+
+<h3><span class="n">5.1</span>Perché elevare al quadrato aggiunge soluzioni</h3>
+<p>Se \(A = B\), allora \(A^2 = B^2\). Il ritorno non vale: due numeri con lo stesso quadrato possono essere uguali oppure opposti.</p>
+\[ \begin{aligned} A^2 = B^2 \ &\Leftrightarrow\ (A - B)(A + B) = 0 \\ &\Leftrightarrow\ A = B \ \lor\ A = -B \end{aligned} \]
+<p>Elevando al quadrato, quindi, l'equazione \(A = B\) si mescola con un'altra, \(A = -B\), che chiameremo la sua <strong>gemella</strong>. Le soluzioni della gemella sono le soluzioni false. Per \(\sqrt{x + 6} = x\):</p>
+\[ \begin{aligned} x + 6 &= x^2 \\ x^2 - x - 6 &= 0 \\ x = 3 \ &\lor\ x = -2 \end{aligned} \]
+<p>Con 3 si ha \(\sqrt{9} = 3\): giusto. Con \(-2\) si ha \(\sqrt{4} = 2\), che non è \(-2\). Il numero \(-2\) risolve la gemella \(\sqrt{x + 6} = -x\).</p>
+<figure>
+<!--FIG:gemella-->
+<figcaption>La curva è \(y = \sqrt{x + 6}\), le rette sono \(y = x\) e, tratteggiata, \(y = -x\). Il quadrato non distingue le due rette, e trova tutti e due gli incontri: 3, vero, e \(-2\), falso.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Elevare al quadrato</p>
+  <p>Se \(A\) e \(B\) sono tutti e due maggiori o uguali a zero, \(A = B \Leftrightarrow A^2 = B^2\). Altrimenti il quadrato può aggiungere soluzioni, e ogni risultato va controllato.</p>
+</div>
+<p>Il motivo della prima frase: se \(A\) e \(B\) non sono negativi, \(A = -B\) può valere solo quando sono tutti e due zero, e allora è vera anche \(A = B\).</p>
+<p>Con il cubo il problema non esiste, perché numeri opposti hanno cubi opposti e ogni numero ha una sola radice cubica (Capitolo 5, paragrafo 2.2). \(\sqrt[3]{x - 1} = -2\) equivale a \(x - 1 = -8\), cioè \(x = -7\).</p>
+
+<h3><span class="n">5.2</span>Una radice</h3>
+<p>Quando è lecito \(\sqrt{A} = B\)? Una radice non è mai negativa, quindi \(B\) deve essere maggiore o uguale a zero. Se lo è, i due membri non sono negativi, e per il paragrafo precedente si può elevare al quadrato senza aggiungere niente.</p>
+<div class="rule-box">
+  <p class="tag">Equazione con una radice</p>
+  \[ \sqrt{A} = B \ \Leftrightarrow\ B \geq 0 \ \land\ A = B^2 \]
+</div>
+<p>Manca la condizione \(A \geq 0\), e non è una dimenticanza. Se \(A\) è uguale a un quadrato, non può essere negativo.</p>
+<p>Per usare la regola la radice deve stare <strong>da sola</strong> in un membro. In \(x + \sqrt{2x + 3} = 6\) prima si isola: \(\sqrt{2x + 3} = 6 - x\). Se si elevasse al quadrato subito, il doppio prodotto \(2x\sqrt{2x + 3}\) conterrebbe ancora la radice. Ora serve \(6 - x \geq 0\), cioè \(x \leq 6\), e</p>
+\[ \begin{aligned} 2x + 3 &= (6 - x)^2 \\ x^2 - 14x + 33 &= 0 \end{aligned} \]
+<p>Le soluzioni sono 3 e 11. La condizione \(x \leq 6\) lascia solo 3. <strong>Controllo:</strong> \(3 + \sqrt{9} = 6\). Con 11 invece si avrebbe \(11 + \sqrt{25} = 16\).</p>
+<p>Il numero scartato non è a caso. 11 risolve la gemella \(\sqrt{2x + 3} = x - 6\): infatti \(\sqrt{25} = 5 = 11 - 6\). Le due equazioni diventano la stessa dopo il quadrato, e la condizione \(B \geq 0\) è ciò che le distingue.</p>
+<p>Le soluzioni false si scoprono in due modi: con la condizione, oppure sostituendo nell'equazione <strong>di partenza</strong>. Sostituire dopo il quadrato non serve, perché lì sono soluzioni vere. E \(\sqrt{x + 1} = -3\) si chiude senza conti: una radice non vale \(-3\).</p>
+
+<h3><span class="n">5.3</span>Due radici</h3>
+<p>Il caso semplice è \(\sqrt{A} = \sqrt{B}\). I due membri non sono negativi, quindi equivale ad \(A = B\), con la condizione che siano maggiori o uguali a zero. Una delle due condizioni basta, visto che \(A\) e \(B\) sono uguali.</p>
+<p>Se c'è anche un numero, si elevano i membri al quadrato due volte. Conviene mettere una radice per parte, così i due membri non sono negativi:</p>
+\[ \begin{aligned} \sqrt{2x + 3} - \sqrt{x + 1} &= 1 \\ \sqrt{2x + 3} &= 1 + \sqrt{x + 1} \end{aligned} \]
+<p>Le radici esistono per \(x \geq -1\). Il primo quadrato ne elimina una, e l'altra resta nel doppio prodotto:</p>
+\[ \begin{aligned} 2x + 3 &= 1 + 2\sqrt{x + 1} + x + 1 \\ x + 1 &= 2\sqrt{x + 1} \end{aligned} \]
+<p>Per \(x \geq -1\) anche qui i due membri non sono negativi. Secondo quadrato:</p>
+\[ \begin{aligned} (x + 1)^2 &= 4(x + 1) \\ (x + 1)(x + 1 - 4) &= 0 \end{aligned} \]
+<p>Le soluzioni sono \(-1\) e 3. <strong>Controllo:</strong> \(\sqrt{1} - \sqrt{0} = 1\) e \(\sqrt{9} - \sqrt{4} = 1\).</p>
+<p>Due cose da notare. Chi nell'ultima equazione divide per \(x + 1\) perde la soluzione \(-1\). E siccome ogni quadrato è stato fatto tra membri non negativi, qui non potevano comparire soluzioni false. Quando non si è sicuri di averlo rispettato, il controllo finale è obbligatorio.</p>
+
+<h3><span class="n">5.4</span>Disequazioni con una radice</h3>
+<p>Il quadrato conserva l'ordine solo tra numeri non negativi. Se \(A\) e \(B\) non sono negativi, \(B^2 - A^2 = (B - A)(B + A)\) ha lo stesso segno di \(B - A\), quindi \(A &lt; B \Leftrightarrow A^2 &lt; B^2\). Con i negativi no: \(-5 &lt; 2\), ma \(25 &gt; 4\). Allora prima di elevare al quadrato si guarda il segno del membro senza radice.</p>
+<p><strong>\(\sqrt{A} &lt; B\).</strong> La radice deve esistere, quindi \(A \geq 0\). Un numero maggiore di una radice è positivo, quindi \(B &gt; 0\). A quel punto i due membri non sono negativi, e si può elevare al quadrato: \(A &lt; B^2\). Servono tutte e tre le condizioni.</p>
+<p><strong>\(\sqrt{A} &gt; B\).</strong> Qui i casi sono due.</p>
+<ul>
+  <li>Se \(B\) è negativo, la disuguaglianza è vera ogni volta che la radice esiste: \(A \geq 0\).</li>
+  <li>Se \(B \geq 0\), si eleva al quadrato: \(A &gt; B^2\). La condizione \(A \geq 0\) è già compresa, perché \(A\) supera un quadrato.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Disequazioni con una radice</p>
+  <p>\(\sqrt{A} &lt; B\) equivale al sistema \(A \geq 0\), \(B &gt; 0\), \(A &lt; B^2\).</p>
+  <p>\(\sqrt{A} &gt; B\) equivale all'<strong>unione</strong> di due sistemi: \(A \geq 0\) e \(B &lt; 0\); oppure \(B \geq 0\) e \(A &gt; B^2\).</p>
+</div>
+<p>Nell'esempio di prima, \(\sqrt{x + 6} &gt; x\), l'espressione \(B\) è \(x\).</p>
+<ul>
+  <li>Per \(x &lt; 0\) serve solo \(x + 6 \geq 0\): le soluzioni sono \([-6, 0)\).</li>
+  <li>Per \(x \geq 0\) serve \(x + 6 &gt; x^2\), cioè \(x^2 - x - 6 &lt; 0\), cioè \(-2 &lt; x &lt; 3\). Restano \([0, 3)\).</li>
+</ul>
+<p>In tutto \([-6, 3)\). Il disegno lo conferma.</p>
+<figure>
+<!--FIG:radice_sopra-->
+<figcaption>La curva \(y = \sqrt{x + 6}\) comincia in \(-6\) e sta sopra la retta \(y = x\) fino a 3. In giallo le soluzioni.</figcaption>
+</figure>
+<p>Chi eleva al quadrato senza distinguere i casi trova \(-2 &lt; x &lt; 3\) e perde il tratto da \(-6\) a \(-2\). Lì \(x\) è negativo e la radice no: la disuguaglianza è vera, ma il quadrato la rovescia.</p>
+<p>La disequazione opposta, \(\sqrt{x + 6} &lt; x\), chiede \(x \geq -6\), \(x &gt; 0\) e \(x^2 - x - 6 &gt; 0\): le soluzioni sono \(x &gt; 3\).</p>
+<p>Con due radici le regole sono le stesse: si scrive dove esistono, si mette una radice per parte in modo che i membri non siano negativi, e solo allora si eleva al quadrato.</p>
+</section>

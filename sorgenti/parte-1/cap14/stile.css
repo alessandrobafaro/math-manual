@@ -1,0 +1,23 @@
+
+/* Capitolo 14: figure dello spazio. lN linee colorate, bN riempimenti trasparenti, nas parti nascoste. */
+.l0, .l1, .l2, .l3, .l4 { fill: none; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.l0 { stroke: var(--ink); }
+.l1 { stroke: var(--f1-line); }
+.l2 { stroke: var(--f2-line); }
+.l3 { stroke: var(--f3-line); }
+.l4 { stroke: var(--f4-line); }
+.fine { stroke-width: 1; }
+.nas { stroke-dasharray: 4 3.5; stroke-width: 1.1; }
+.b0, .b1, .b2, .b3, .b4 { stroke: none; fill-opacity: 0.6; }
+.b0 { fill: var(--rule); }
+.b1 { fill: var(--f1-fill); }
+.b2 { fill: var(--f2-fill); }
+.b3 { fill: var(--f3-fill); }
+.b4 { fill: var(--f4-fill); }
+.pieno { fill-opacity: 1; }
+.arrowhead4 { fill: var(--f4-line); }
+.arrowhead0 { fill: var(--ink); }
+.grossa { stroke-width: 2.8; }
+.lieve { fill-opacity: 0.3; }
+.vuotato { fill: var(--bg); stroke: none; }
+.banda4 { stroke: var(--f4-line); stroke-width: 4; fill: none; }

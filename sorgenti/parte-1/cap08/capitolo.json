@@ -1,0 +1,30 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap08-piano-cartesiano-e-retta.html",
+      "titolo": "Capitolo 8 Piano cartesiano e retta",
+      "cerca": "Capitolo 8 di un manuale di matematica in italiano: coordinate, distanza, punto medio, area dalle coordinate, equazione della retta, pendenza, rette parallele e perpendicolari, fasci, semipiani, distanza punto-retta, bisettrici, simmetrie. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-coordinate.html",
+        "02-retta.html",
+        "03-piu-rette.html",
+        "04-usare.html",
+        "05-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap08-soluzioni-verifica.html",
+      "titolo": "Capitolo 8 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 8, piano cartesiano e retta, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.1 1.2 1.3 2.4 3.1",
+    "2": "1.4 1.5 2.1 2.3 2.5 2.6 3.3 4.4",
+    "3": "2.2 2.7 3.2 3.4 4.1 4.2 4.3"
+  }
+}

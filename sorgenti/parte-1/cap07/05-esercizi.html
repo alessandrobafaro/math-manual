@@ -1,0 +1,387 @@
+<section id="errori">
+<h2><span class="n">8</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Fidarsi della figura</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>«Dal disegno si vede che l'angolo è retto, quindi uso Pitagora.»</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Si usa solo ciò che è scritto tra i dati o è già stato dimostrato.</p>
+    <p class="why">Come accorgersene: ridisegnare la figura con altre misure che rispettano i dati. Ciò che cambia non era un dato.</p>
+  </div>
+  <div class="err">
+    <h3>Usare due lati e un angolo qualsiasi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(AB = DE\), \(BC = EF\), \(\widehat{BAC} = \widehat{EDF}\), quindi \(ABC \cong DEF\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>L'angolo uguale deve essere quello <strong>compreso</strong>: \(\widehat{ABC} = \widehat{DEF}\).</p>
+    <p class="why">Come accorgersene: la lettera ripetuta nei due lati, qui \(B\), deve essere il vertice dell'angolo. Fa eccezione l'angolo retto, con ipotenusa e cateto (2.3).</p>
+  </div>
+  <div class="err">
+    <h3>Scrivere le lettere a caso</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Nella figura del paragrafo 5.3: \(ACH \sim ABC\), quindi \(\dfrac{AC}{AB} = \dfrac{CH}{AC}\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(A \to A\), \(C \to B\), \(H \to C\), quindi \(\dfrac{AC}{AB} = \dfrac{AH}{AC} = \dfrac{CH}{BC}\).</p>
+    <p class="why">Come accorgersene: lati corrispondenti stanno di fronte ad angoli uguali.</p>
+  </div>
+  <div class="err">
+    <h3>Il segmento sbagliato in Talete</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{DE}{BC} = \dfrac{AD}{DB}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{DE}{BC} = \dfrac{AD}{AB}\)</p>
+    <p class="why">Come accorgersene: con \(D\) nel punto medio \(DE\) è metà di \(BC\), mentre \(AD : DB\) farebbe 1.</p>
+  </div>
+  <div class="err">
+    <h3>Sommare sempre, in Pitagora</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Lato più lungo 10, un cateto 6: l'altro è \(\sqrt{100 + 36}\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\sqrt{100 - 36} = 8\)</p>
+    <p class="why">Come accorgersene: un cateto non può essere più lungo dell'ipotenusa.</p>
+  </div>
+  <div class="err">
+    <h3>Raddoppiare l'area raddoppiando i lati</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Lati doppi, quindi area doppia.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Lati doppi, area quadrupla. Per raddoppiare l'area i lati si moltiplicano per \(\sqrt{2}\).</p>
+    <p class="why">Come accorgersene: disegnare un quadrato e quello di lato doppio. Il primo ci sta quattro volte.</p>
+  </div>
+  <div class="err">
+    <h3>Confondere bisettrice, mediana e altezza</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(AD\) è bisettrice, quindi \(BD = DC\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(BD : DC = AB : AC\). Coincidono solo se \(AB = AC\).</p>
+    <p class="why">Come accorgersene: disegnare un triangolo molto storto. I tre segmenti si separano subito.</p>
+  </div>
+  <div class="err">
+    <h3>Prendere l'arco sbagliato</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\widehat{AOB} = 100°\), quindi ogni angolo alla circonferenza su \(A\) e \(B\) misura 50°.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>50° se il vertice sta sull'arco lungo, 130° se sta su quello corto.</p>
+    <p class="why">Come accorgersene: l'angolo comprende l'arco che <em>non</em> contiene il suo vertice. Dal lato corto l'arco compreso è quello di 260°.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">9</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione, e la prima mossa è sempre la figura, con segnati i dati e solo quelli.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Due rette parallele tagliate da una trasversale formano due angoli alterni interni di \((3x + 10)°\) e \((5x - 30)°\). Trova \(x\) e tutti gli otto angoli. Come cambia \(x\) se i due angoli sono invece coniugati interni?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Alterni interni: sono uguali. \(3x + 10 = 5x - 30\), quindi \(x = 20\). Quattro angoli misurano 70°, gli altri quattro 110°.</p>
+    <p>Coniugati interni: sommano a 180°. \(8x - 20 = 180\), quindi \(x = 25\), e gli angoli misurano 85° e 95°.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">In un triangolo isoscele un angolo misura 40°. Quanto misurano gli altri due? E se quello noto misura 100°?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I casi sono due. Se 40° è l'angolo tra i lati uguali, gli altri sono \((180° - 40°) : 2 = 70°\). Se è alla base, anche l'altro alla base è 40° e il terzo è 100°.</p>
+    <p>Un angolo di 100° non può stare alla base, perché sarebbero due e farebbero già 200°. Gli altri sono 40° e 40°.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Gli angoli interni di un poligono regolare misurano 156°. Quanti lati ha? Esiste un poligono regolare con angoli interni di 130°?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Conviene passare dagli angoli esterni: \(180° - 156° = 24°\), e \(360 : 24 = 15\) lati.</p>
+    <p>Con 130° l'esterno è 50°, ma \(360 : 50\) non è intero: non esiste.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Un rombo ha diagonali di 10 e 24. Trova il lato, l'area e la distanza tra due lati opposti.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Le diagonali si tagliano a metà e ad angolo retto: il lato è l'ipotenusa di un triangolo di cateti 5 e 12, cioè 13.</p>
+    <p>L'area è \(\frac{10 \cdot 24}{2} = 120\).</p>
+    <p>Il rombo è anche un parallelogramma di base 13: la distanza è \(\frac{120}{13} \approx 9{,}23\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Un triangolo equilatero ha altezza 6. Trova il lato e l'area, senza decimali.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Da \(6 = \frac{\ell\sqrt{3}}{2}\) si ricava \(\ell = \frac{12}{\sqrt{3}} = 4\sqrt{3}\).</p>
+    <p>Area: \(\frac{4\sqrt{3} \cdot 6}{2} = 12\sqrt{3}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">L'altezza sull'ipotenusa di un triangolo rettangolo la divide in due parti di 4 e 9. Trova l'altezza, i cateti e l'area.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Secondo teorema di Euclide: \(h^2 = 4 \cdot 9 = 36\), \(h = 6\).</p>
+    <p>Primo teorema, con ipotenusa 13: i cateti sono \(\sqrt{13 \cdot 4} = 2\sqrt{13}\) e \(\sqrt{13 \cdot 9} = 3\sqrt{13}\).</p>
+    <p>Area \(\frac{13 \cdot 6}{2} = 39\). <strong>Controllo</strong> con i cateti: \(\frac{2\sqrt{13} \cdot 3\sqrt{13}}{2} = 39\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">In un triangolo \(ABC\) la retta \(DE\) è parallela a \(BC\), con \(D\) su \(AB\) ed \(E\) su \(AC\). \(AD = 4\), \(DB = 6\), \(EC = 9\), \(BC = 15\). Trova \(AE\) e \(DE\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\frac{AE}{9} = \frac{4}{6}\), quindi \(AE = 6\).</p>
+    <p>Per \(DE\) serve il lato intero, \(AB = 10\): \(\frac{DE}{15} = \frac{4}{10}\), quindi \(DE = 6\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">In un cerchio di raggio 6 un angolo al centro misura 60°. Trova la lunghezza dell'arco, l'area del settore e quella del segmento circolare.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>60° è un sesto di giro. Arco: \(12\pi : 6 = 2\pi\). Settore: \(36\pi : 6 = 6\pi\).</p>
+    <p>Il triangolo è equilatero di lato 6, con area \(9\sqrt{3}\). Il segmento circolare vale \(6\pi - 9\sqrt{3} \approx 3{,}26\).</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="9">Due persone ricevono gli stessi dati e disegnano ognuna un triangolo. In quali casi i triangoli sono per forza congruenti?<br>a) due lati di 5 e 7, e l'angolo tra loro di 40°<br>b) angoli di 40°, 60°, 80°<br>c) \(AB = 7\), \(BC = 5\), angolo in \(A\) di 40°<br>d) angoli di 40° e 60°, e un lato di 5 opposto a quello di 40°<br>e) come c), ma con \(BC = 8\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Sì, primo criterio.</p>
+    <p>b) No: sono simili, ma la grandezza è libera.</p>
+    <p>c) No. L'angolo non è compreso, e l'arco di raggio 5 da \(B\) taglia due volte l'altra semiretta.</p>
+    <p>d) Sì. Il terzo angolo è 80°, quindi si conoscono il lato e i due angoli ai suoi estremi.</p>
+    <p>e) Sì. L'arco di raggio 8 è più lungo di \(AB\): uno dei due punti di taglio cade dall'altra parte di \(A\), e resta un solo triangolo. L'angolo non compreso crea dubbi solo se il lato opposto è il più corto dei due.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Due lati di un triangolo misurano 5 e 8. Tra quali valori può stare il terzo? Per quali valori il triangolo è rettangolo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Tra \(8 - 5 = 3\) e \(8 + 5 = 13\), estremi esclusi.</p>
+    <p>Rettangolo in due casi: il terzo lato è l'ipotenusa, \(\sqrt{25 + 64} = \sqrt{89}\); oppure l'ipotenusa è 8, e il terzo lato è \(\sqrt{64 - 25} = \sqrt{39}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Dimostra che le bisettrici di due angoli vicini di un parallelogramma sono perpendicolari.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I due angoli, \(2\alpha\) e \(2\beta\), sono supplementari: \(2\alpha + 2\beta = 180°\), quindi \(\alpha + \beta = 90°\).</p>
+    <p>Le bisettrici formano con il lato comune un triangolo che ha due angoli \(\alpha\) e \(\beta\). Il terzo è \(180° - 90° = 90°\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Disegna un quadrilatero qualsiasi e unisci i punti medi dei lati, in ordine. Che figura si ottiene, e perché? Quando è un rettangolo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Un parallelogramma. Tracciamo la diagonale \(AC\): divide il quadrilatero in due triangoli. In ognuno il segmento dei punti medi è parallelo ad \(AC\) e ne è la metà (3.4). I due segmenti sono quindi paralleli e uguali.</p>
+    <p>Gli altri due lati sono paralleli a \(BD\). È un rettangolo quando le diagonali del quadrilatero sono perpendicolari.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Trova l'errore. «\(ABC\) è isoscele con \(AB = AC\), e \(D\) è un punto qualsiasi della base \(BC\). I triangoli \(ABD\) e \(ACD\) hanno \(AB = AC\), \(AD\) in comune e l'angolo in \(B\) uguale a quello in \(C\). Quindi sono congruenti, e \(D\) è il punto medio.»</p>
+  <figure class="narrow">
+  <!--FIG:es_errore-->
+  </figure>
+  <details><summary>Soluzione</summary><div>
+    <p>I dati sono veri, il criterio no. Gli angoli in \(B\) e in \(C\) non sono compresi tra i lati usati: l'angolo compreso tra \(AB\) e \(AD\) è quello in \(A\).</p>
+    <p>Anzi, la figura è un controesempio perfetto: due lati e un angolo non compreso uguali, e triangoli diversi.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Un triangolo ha lati 10, 17, 21. Trova l'area, l'altezza sul lato di 21 e il raggio della circonferenza inscritta. È acutangolo o ottusangolo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(p = 24\), \(S = \sqrt{24 \cdot 14 \cdot 7 \cdot 3} = \sqrt{7056} = 84\).</p>
+    <p>Altezza: \(2 \cdot 84 : 21 = 8\). Raggio: \(84 : 24 = 3{,}5\).</p>
+    <p>\(21^2 = 441\) è maggiore di \(100 + 289 = 389\): ottusangolo.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Una parallela alla base divide un triangolo in due parti di area uguale. A quale frazione dell'altezza si trova, partendo dal vertice?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il triangolo piccolo è simile al grande e ha metà della sua area: \(k^2 = \frac{1}{2}\).</p>
+    <p>Quindi \(k = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \approx 0{,}71\). Più vicino alla base che al vertice, perché verso la base il triangolo è più largo.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Da un punto \(P\) distante 13 dal centro di una circonferenza di raggio 5 si tracciano le due tangenti, che toccano in \(T\) e \(S\). Trova \(PT\) e \(TS\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(OTP\) è rettangolo in \(T\): \(PT = \sqrt{169 - 25} = 12\).</p>
+    <p>\(PO\) è l'asse di \(TS\), perché \(PT = PS\) e \(OT = OS\). Quindi metà di \(TS\) è l'altezza di \(OTP\) sull'ipotenusa: \(\frac{5 \cdot 12}{13} = \frac{60}{13}\), e \(TS = \frac{120}{13} \approx 9{,}23\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">\(ABCD\) è inscritto in una circonferenza, e \(AB\) è un diametro. \(\widehat{ABC} = 65°\). Trova \(\widehat{ACB}\), \(\widehat{BAC}\), \(\widehat{ADC}\) e l'angolo acuto tra la corda \(AC\) e la tangente in \(C\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\widehat{ACB} = 90°\), perché comprende una semicirconferenza. \(\widehat{BAC} = 180° - 90° - 65° = 25°\).</p>
+    <p>\(\widehat{ADC} = 180° - 65° = 115°\), perché è opposto a \(\widehat{ABC}\).</p>
+    <p>L'angolo tra corda e tangente è uguale all'angolo alla circonferenza sull'arco \(AC\) che racchiude: \(65°\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Due case distano 3 km e 5 km da una strada dritta, dalla stessa parte. I piedi delle due perpendicolari alla strada distano 15 km. Si vuole mettere una fermata sulla strada, in modo che la somma delle distanze dalle case sia minima. Dove, e quanto vale la somma?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si ribalta la seconda casa rispetto alla strada (7.1). Il segmento che la unisce alla prima è l'ipotenusa di un triangolo rettangolo di cateti 15 e \(3 + 5 = 8\): misura \(\sqrt{225 + 64} = 17\) km.</p>
+    <p>I due triangoli formati con la strada sono simili, quindi i 15 km si dividono in parti proporzionali a 3 e 5. La fermata sta a \(15 \cdot \frac{3}{8} = 5{,}625\) km dal primo piede.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="19">In un triangolo rettangolo, dal vertice \(C\) dell'angolo retto, si tracciano l'altezza \(CH\), la mediana \(CM\) e la bisettrice \(CK\). Dimostra che \(CK\) divide a metà l'angolo tra \(CH\) e \(CM\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Siano \(\alpha\) e \(\beta\) gli angoli in \(A\) e in \(B\), con \(\alpha + \beta = 90°\).</p>
+    <p>\(ACH\) è rettangolo, quindi \(\widehat{ACH} = 90° - \alpha = \beta\).</p>
+    <p>\(CM = MB\), perché la mediana è metà dell'ipotenusa (3.2). Quindi \(MBC\) è isoscele e \(\widehat{BCM} = \beta\).</p>
+    <p>L'altezza da un lato e la mediana dall'altro formano con i cateti lo stesso angolo \(\beta\). La bisettrice divide \(\widehat{ACB}\) in due parti di 45°: togliendo \(\beta\) da ognuna restano due angoli uguali.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">In un triangolo di base 12 e altezza 6 si vuole inscrivere un quadrato, con un lato sulla base e gli altri due vertici sugli altri lati. Quanto misura il lato? E come si costruisce, senza calcoli?</p>
+  <details><summary>Soluzione</summary><div>
+    <p><strong>Calcolo.</strong> Sia \(x\) il lato. Il triangolo sopra il quadrato è simile a quello intero, con base \(x\) e altezza \(6 - x\): \(\frac{x}{12} = \frac{6 - x}{6}\), quindi \(6x = 72 - 12x\) e \(x = 4\).</p>
+    <p><strong>Costruzione.</strong> Si disegna un quadrato piccolo con un lato sulla base \(BC\) e un terzo vertice \(V\) sul lato \(BA\). Le omotetie di centro \(B\) lasciano al loro posto le rette \(BC\) e \(BA\). La semiretta da \(B\) per il quarto vertice taglia \(AC\) nel quarto vertice del quadrato cercato. Il resto si ottiene con perpendicolari e parallele.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Sui tre lati di un triangolo rettangolo si disegnano tre semicirconferenze, come in figura. Dimostra che le due «lune» gialle, insieme, hanno la stessa area del triangolo.</p>
+  <figure class="narrow">
+  <!--FIG:es_lune-->
+  </figure>
+  <details><summary>Soluzione</summary><div>
+    <p>I tre semicerchi sono figure simili costruite sui lati, quindi l'area del grande è la somma delle altre due (5.4): \(\frac{\pi c^2}{8} = \frac{\pi a^2}{8} + \frac{\pi b^2}{8}\).</p>
+    <p>Il semicerchio grande passa per il vertice dell'angolo retto (6.3). Tutta la figura si può scrivere in due modi:</p>
+    <p>triangolo + due semicerchi piccoli = semicerchio grande + lune.</p>
+    <p>I semicerchi si cancellano, e resta: triangolo = lune. Due figure con il bordo curvo hanno un'area senza \(\pi\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="22">In un pentagono regolare \(ABCDE\) le diagonali \(AC\) e \(BE\) si tagliano in \(P\). Trova gli angoli dei triangoli \(ABP\) e \(BCP\), poi il rapporto tra diagonale e lato.</p>
+  <figure class="narrow">
+  <!--FIG:pentagono-->
+  </figure>
+  <details><summary>Soluzione</summary><div>
+    <p>Il pentagono è inscritto, e ogni lato è la corda di un arco di 72°. Un angolo alla circonferenza su uno di questi archi misura 36°, su due 72°.</p>
+    <p>\(ABP\): in \(A\) e in \(B\) 36°, in \(P\) 108°. \(BCP\): in \(C\) 36°, in \(B\) 72°, in \(P\) 72°. Quindi \(CP = CB\).</p>
+    <p>Siano \(\ell\) il lato e \(d\) la diagonale: \(CP = \ell\) e \(AP = d - \ell\). \(ABP\) e \(ACB\) hanno due angoli di 36°, quindi sono simili: \(\frac{AP}{AB} = \frac{AB}{AC}\), cioè \(\frac{d - \ell}{\ell} = \frac{\ell}{d}\).</p>
+    <p>Moltiplicando in croce \(d^2 - d\ell = \ell^2\). Dividendo per \(\ell^2\), il rapporto \(\varphi = \frac{d}{\ell}\) soddisfa \(\varphi^2 = \varphi + 1\). La soluzione positiva è \(\varphi = \frac{1 + \sqrt{5}}{2} \approx 1{,}618\), la sezione aurea (Capitolo 6, paragrafo 7.2).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">10</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">Opposti al vertice: uguali</div>
+    <p class="from">Completano a 180° lo stesso angolo. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">Congruenti: 2 lati e angolo compreso; 1 lato e 2 angoli; 3 lati</div>
+    <p class="from">Il primo è un assioma, gli altri si riducono a lui. (1.3, 1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Isoscele: \(AB = AC \Leftrightarrow \widehat{B} = \widehat{C}\)</div>
+    <p class="from">Il triangolo combacia con sé stesso girato. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Asse: \(PA = PB\). Bisettrice: uguale distanza dai lati</div>
+    <p class="from">Due triangoli rettangoli congruenti. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(|b - c| &lt; a &lt; b + c\)</div>
+    <p class="from">Un lato prolungato, e l'angolo esterno. (1.6)</p>
+  </div>
+  <div>
+    <div class="formula">Parallele \(\Leftrightarrow\) alterni interni uguali</div>
+    <p class="from">Un verso dall'angolo esterno, l'altro dal postulato. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\alpha + \beta + \gamma = 180°\)</div>
+    <p class="from">Una parallela porta i tre angoli in un vertice. Per \(n\) lati \((n - 2) \cdot 180°\); esterni 360°. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">Rettangoli: basta ipotenusa e cateto</div>
+    <p class="from">Accostati formano un isoscele. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">Parallelogramma: lati opposti uguali, diagonali a metà</div>
+    <p class="from">Una diagonale dà due triangoli congruenti. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">Diagonali uguali: rettangolo. Perpendicolari: rombo</div>
+    <p class="from">Solo se è già un parallelogramma. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Punti medi: \(MN \parallel BC\), \(MN = \frac{BC}{2}\)</div>
+    <p class="from">Parallele a distanze uguali. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Triangolo \(\frac{bh}{2}\), trapezio \(\frac{(B + b)h}{2}\), rombo \(\frac{d_1d_2}{2}\)</div>
+    <p class="from">Tutte riportate al rettangolo. (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^2 + b^2 = c^2\)</div>
+    <p class="from">Quattro triangoli in un quadrato, disposti in due modi. Vale l'inverso. (4.2, 4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(1 : 1 : \sqrt{2}\) e \(1 : \sqrt{3} : 2\)</div>
+    <p class="from">Mezzo quadrato, mezzo equilatero. (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(AC^2 = AB \cdot AH\), \(CH^2 = AH \cdot HB\)</div>
+    <p class="from">Tre triangoli simili in uno. (4.5, 5.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(S = \sqrt{p(p - a)(p - b)(p - c)}\)</div>
+    <p class="from">Pitagora due volte, poi differenze di quadrati. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(DE \parallel BC\): \(\frac{AD}{AB} = \frac{AE}{AC} = \frac{DE}{BC}\)</div>
+    <p class="from">Due triangoli con la stessa area. (5.1)</p>
+  </div>
+  <div>
+    <div class="formula">Due angoli uguali: triangoli simili</div>
+    <p class="from">Il piccolo si porta nell'angolo del grande. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">Lunghezze per \(k\), aree per \(k^2\)</div>
+    <p class="from">Base e altezza crescono entrambe. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">Bisettrice: \(\frac{BD}{DC} = \frac{AB}{AC}\)</div>
+    <p class="from">Un rapporto di aree calcolato in due modi. (5.5)</p>
+  </div>
+  <div>
+    <div class="formula">Tangente: perpendicolare al raggio; \(PT = PS\)</div>
+    <p class="from">Il punto più vicino al centro. (6.2)</p>
+  </div>
+  <div>
+    <div class="formula">Alla circonferenza: metà che al centro</div>
+    <p class="from">Raggi uguali, angolo esterno. Su un diametro: 90°. (6.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(PA \cdot PB = PC \cdot PD = PT^2\)</div>
+    <p class="from">Triangoli simili sullo stesso arco. (6.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(S = r \cdot p\), \(\ abc = 4RS\)</div>
+    <p class="from">Tre triangoli di altezza \(r\); un'altezza e un diametro. (6.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(C = 2\pi r\), \(\ S = \pi r^2\), settore \(\frac{\ell r}{2}\)</div>
+    <p class="from">Cerchi tutti simili; spicchi in fila. (6.7)</p>
+  </div>
+  <div>
+    <div class="formula">Isometrie: al massimo tre simmetrie</div>
+    <p class="from">Un vertice alla volta. Con due assi: traslazione o rotazione. (7.1)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">11</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 100 minuti. Radici e \(\pi\) si lasciano scritti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 8 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Per ogni terna di misure, di' se il triangolo esiste e, se esiste, se è acutangolo, rettangolo o ottusangolo.<br>a) 4, 7, 12<br>b) 8, 15, 17<br>c) 6, 7, 10</p></li>
+  <li><p>Dimostra che gli angoli di un triangolo sommano a 180°, e di' in quale punto usi il postulato delle parallele. Poi trova gli angoli di un triangolo che ha due angoli esterni di 110° e 135°.</p></li>
+  <li><p>In un triangolo \(ABC\) la mediana \(AM\) si prolunga di \(MD = AM\). Dimostra che \(CD\) è uguale e parallelo ad \(AB\).</p></li>
+  <li><p>Un quadrilatero ha le diagonali perpendicolari. Un amico conclude che è un rombo. Ha ragione? Se no, dai un controesempio e di' che cosa bisogna aggiungere.</p></li>
+  <li><p>Un trapezio isoscele ha basi 20 e 10 e lati obliqui di 13. Trova l'altezza, l'area e la diagonale.</p></li>
+  <li><p>Un triangolo ha un angolo di 45° e uno di 30°. L'altezza sul lato compreso tra i due misura 4. Trova i tre lati e l'area.</p></li>
+  <li><p>Un triangolo rettangolo ha cateti 15 e 20. Trova l'altezza sull'ipotenusa in due modi diversi, e le proiezioni dei cateti.</p></li>
+  <li><p>Le diagonali di un trapezio di basi 9 e 6 e altezza 10 si tagliano in \(P\). Quanto dista \(P\) dalle due basi? In che rapporto stanno le aree dei due triangoli che hanno per lati le basi?</p></li>
+  <li><p>In una circonferenza una corda di 16 dista 6 dal centro. Un punto \(P\) dista 26 dal centro. Trova il raggio, la lunghezza della tangente da \(P\), e \(PB\) se una secante da \(P\) taglia la circonferenza in \(A\) e in \(B\) con \(PA = 18\).</p></li>
+  <li><p>\(AB\) è un diametro e \(V\) un altro punto della circonferenza. Dimostra che \(\widehat{AVB}\) è retto usando solo triangoli isosceli e la somma degli angoli, senza citare il teorema dell'angolo alla circonferenza.</p></li>
+  <li><p>Due rette formano un angolo di 30°. Un punto si ribalta prima rispetto a una, poi rispetto all'altra. Che movimento è, in tutto? Quante volte va ripetuto per tornare alla partenza? Infine: un'omotetia di rapporto \(-\frac{3}{2}\) porta un triangolo di area 12 in un triangolo di quale area?</p></li>
+  <li><p>Un esagono regolare è inscritto in un cerchio di raggio 6. Trova l'area della parte di cerchio fuori dall'esagono.</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 7. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

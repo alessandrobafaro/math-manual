@@ -1,0 +1,360 @@
+<section id="errori">
+<h2><span class="n">7</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Leggere il centro con i segni sbagliati</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\((x + 3)^2 + (y - 2)^2 = 16\) ha centro \((3, -2)\) e raggio 16.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Centro \((-3, 2)\), raggio 4.</p>
+    <p class="why">Come accorgersene: nel centro i due quadrati devono valere zero. E a destra c'è \(r^2\), non \(r\).</p>
+  </div>
+  <div class="err">
+    <h3>Completare il quadrato dimenticando il fattore raccolto</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(4x^2 - 16x = 4(x - 2)^2 - 4\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(4x^2 - 16x = 4\left[(x - 2)^2 - 4\right] = 4(x - 2)^2 - 16\)</p>
+    <p class="why">Come accorgersene: con \(x = 0\) il primo membro è 0, quello sbagliato è 12.</p>
+  </div>
+  <div class="err">
+    <h3>Chiamare circonferenza ogni equazione con \(x^2 + y^2\)</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x^2 + y^2 - 2x + 4y + 8 = 0\) è una circonferenza di centro \((1, -2)\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>È \((x - 1)^2 + (y + 2)^2 = -3\): nessun punto.</p>
+    <p class="why">Come accorgersene: si completano sempre i quadrati fino in fondo, e si guarda il segno del numero a destra.</p>
+  </div>
+  <div class="err">
+    <h3>«Un solo punto in comune, quindi è tangente»</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x = 3\) incontra \(y = x^2 - 4x + 5\) solo in \((3, 2)\), quindi è tangente.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>La retta attraversa la curva. La tangente in quel punto è \(y = 2x - 4\).</p>
+    <p class="why">Come accorgersene: la tangenza richiede \(\Delta = 0\), e qui non c'è nessuna equazione di secondo grado. Lo stesso accade con le parallele agli asintoti di un'iperbole.</p>
+  </div>
+  <div class="err">
+    <h3>Perdere la tangente verticale</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Da un punto esterno si trova una sola \(m\), quindi c'è una sola tangente.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>L'altra è la retta verticale per quel punto.</p>
+    <p class="why">Come accorgersene: i termini in \(m^2\) si sono cancellati, e l'equazione è scesa di grado.</p>
+  </div>
+  <div class="err">
+    <h3>Sbagliare la distanza del fuoco nella parabola</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(y = 2x^2\) ha il fuoco in \((0, 2)\), oppure in \(\left(0, \frac{1}{2}\right)\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(p = \frac{1}{4a} = \frac{1}{8}\): il fuoco è \(\left(0, \frac{1}{8}\right)\).</p>
+    <p class="why">Come accorgersene: si prova un punto. \((0, 0)\) non dice niente, \((1, 2)\) deve distare lo stesso da fuoco e direttrice: \(\sqrt{1 + \frac{225}{64}} = \frac{17}{8}\) e \(2 + \frac{1}{8} = \frac{17}{8}\).</p>
+  </div>
+  <div class="err">
+    <h3>Leggere i semiassi senza dividere, o senza la radice</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(4x^2 + 9y^2 = 36\) ha semiassi 4 e 9, oppure 9 e 4.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\frac{x^2}{9} + \frac{y^2}{4} = 1\): semiassi 3 e 2.</p>
+    <p class="why">Come accorgersene: con \(y = 0\) si ha \(4x^2 = 36\), cioè \(x = \pm 3\).</p>
+  </div>
+  <div class="err">
+    <h3>Usare per l'iperbole la relazione dell'ellisse</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\frac{x^2}{9} - \frac{y^2}{16} = 1\): \(c^2 = 16 - 9 = 7\), e gli asintoti sono \(y = \pm\frac{3}{4}x\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(c^2 = 9 + 16 = 25\), asintoti \(y = \pm\frac{4}{3}x\).</p>
+    <p class="why">Come accorgersene: nell'iperbole i fuochi stanno oltre i vertici, quindi \(c > a\); \(\sqrt{7}\) è minore di 3. Per gli asintoti si mette 0 al posto di 1 e si ricava \(y\).</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Esercizi</h2>
+<p>Tre livelli. Ogni esercizio controlla un'idea diversa. Va tentato su carta prima di aprire la soluzione, con uno schizzo della curva: quasi tutti gli errori di segno si vedono lì.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Scrivi l'equazione della circonferenza che ha per diametro il segmento di estremi \((-2, 1)\) e \((4, 9)\). L'origine è interna, esterna o sulla curva?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il centro è il punto medio, \((1, 5)\). Il raggio è la distanza da un estremo: \(\sqrt{9 + 16} = 5\).</p>
+    <p>\((x - 1)^2 + (y - 5)^2 = 25\).</p>
+    <p>Nell'origine il primo membro vale \(1 + 25 = 26\), più di 25: è esterna, di poco.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Che cosa descrive ciascuna equazione?<br>a) \(x^2 + y^2 - 8x + 2y + 8 = 0\)<br>b) \(x^2 + y^2 + 2x - 6y + 10 = 0\)<br>c) \(x^2 + y^2 - 4x + 5 = 0\)<br>d) \(2x^2 + 2y^2 = 2x\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \((x - 4)^2 + (y + 1)^2 = 9\): circonferenza di centro \((4, -1)\) e raggio 3.</p>
+    <p>b) \((x + 1)^2 + (y - 3)^2 = 0\): il solo punto \((-1, 3)\).</p>
+    <p>c) \((x - 2)^2 + y^2 = -1\): nessun punto.</p>
+    <p>d) Si divide per 2: \(\left(x - \frac{1}{2}\right)^2 + y^2 = \frac{1}{4}\). Centro \(\left(\frac{1}{2}, 0\right)\), raggio \(\frac{1}{2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Di \(y = -\frac{1}{2}x^2 + 3x - \frac{5}{2}\) trova asse, vertice, fuoco, direttrice e punti sull'asse \(x\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La quota \(-\frac{5}{2}\) si ha quando \(-\frac{1}{2}x^2 + 3x = 0\), cioè per \(x = 0\) e \(x = 6\). L'asse è \(x = 3\). Il vertice è \((3, 2)\).</p>
+    <p>\(\frac{1}{4|a|} = \frac{1}{2}\). La curva è rivolta in basso, quindi il fuoco sta sotto il vertice: \(\left(3, \frac{3}{2}\right)\). La direttrice sta sopra: \(y = \frac{5}{2}\).</p>
+    <p>\(y = 0\) dà \(x^2 - 6x + 5 = 0\): i punti sono \((1, 0)\) e \((5, 0)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Di \(9x^2 + 4y^2 = 36\) trova semiassi, fuochi, eccentricità. Quanto vale la somma delle distanze dai fuochi? Controllala in un vertice.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\frac{x^2}{4} + \frac{y^2}{9} = 1\). I semiassi sono 2, orizzontale, e 3, verticale.</p>
+    <p>L'asse lungo è quello verticale: i fuochi sono \((0, \pm\sqrt{5})\), perché \(9 - 4 = 5\). \(e = \frac{\sqrt{5}}{3} \approx 0{,}75\).</p>
+    <p>La somma è il doppio del semiasse lungo, 6. Nel vertice \((2, 0)\) le due distanze sono \(\sqrt{4 + 5} = 3\) e 3.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Di \(y^2 - 4x^2 = 4\) trova vertici, fuochi e asintoti.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\frac{y^2}{4} - x^2 = 1\). È positivo il termine in \(y\): vertici e fuochi stanno sull'asse \(y\).</p>
+    <p>Vertici \((0, \pm 2)\). \(c^2 = 4 + 1 = 5\), fuochi \((0, \pm\sqrt{5})\).</p>
+    <p>Asintoti: \(y^2 - 4x^2 = 0\) si scompone in \((y - 2x)(y + 2x) = 0\), cioè \(y = \pm 2x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Riscrivi \(y = \frac{3x - 1}{x + 2}\) come iperbole traslata. Trova centro, asintoti e in quali quadranti rispetto agli asintoti stanno i rami.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(3x - 1 = 3(x + 2) - 7\), quindi \(y = 3 - \frac{7}{x + 2}\), cioè \((x + 2)(y - 3) = -7\).</p>
+    <p>Centro \((-2, 3)\), asintoti \(x = -2\) e \(y = 3\).</p>
+    <p>Il prodotto è negativo: i rami stanno in alto a sinistra e in basso a destra.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Riconosci le curve.<br>a) \(x^2 + 4y^2 - 6x + 16y + 21 = 0\)<br>b) \(y^2 + 2y - x = 0\)<br>c) \(x^2 - 9y^2 + 4x + 4 = 0\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \((x - 3)^2 + 4(y + 2)^2 = 9 + 16 - 21 = 4\), cioè \(\frac{(x - 3)^2}{4} + (y + 2)^2 = 1\): ellisse di centro \((3, -2)\) e semiassi 2 e 1.</p>
+    <p>b) \(x = (y + 1)^2 - 1\): parabola con asse orizzontale, vertice \((-1, -1)\), aperta a destra.</p>
+    <p>c) \((x + 2)^2 - 9y^2 = 0\). I segni sono quelli di un'iperbole, ma a destra c'è zero: sono le due rette \(x + 2 = 3y\) e \(x + 2 = -3y\).</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="8">Trova il luogo dei punti per cui la somma dei <em>quadrati</em> delle distanze da \((-2, 0)\) e \((2, 0)\) è 26. È un'ellisse? Che cosa succede se al posto di 26 c'è 8, o 5?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\((x + 2)^2 + y^2 + (x - 2)^2 + y^2 = 2x^2 + 2y^2 + 8\). Uguagliando a 26 si ottiene \(x^2 + y^2 = 9\).</p>
+    <p>È una circonferenza, con il centro nel punto medio. L'ellisse nasce dalla somma delle distanze, non dei loro quadrati.</p>
+    <p>Con 8 resta \(x^2 + y^2 = 0\), il solo punto medio. Con 5 non c'è nessun punto: la somma dei quadrati vale almeno 8.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">Sui punti della circonferenza \(x^2 + y^2 = 20\), qual è il valore più grande di \(y - 2x\)? E il più piccolo? In quali punti?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Chiamiamo \(q\) il valore. I punti con \(y - 2x = q\) formano la retta \(y = 2x + q\). Il valore \(q\) è possibile se la retta incontra la circonferenza.</p>
+    <p>La distanza dall'origine è \(\frac{|q|}{\sqrt{5}}\), e non deve superare \(\sqrt{20}\): \(|q| \leq \sqrt{100} = 10\).</p>
+    <p>Il massimo è 10, il minimo \(-10\), e si hanno dove la retta è tangente. Il sistema dà \((-4, 2)\) e \((4, -2)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Trova le circonferenze tangenti a entrambi gli assi che passano per \((2, 1)\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Essere tangente agli assi vuol dire che il centro dista \(r\) da entrambi. Il punto è nel primo quadrante, quindi anche la circonferenza: il centro è \((r, r)\).</p>
+    <p>Passaggio per \((2, 1)\): \((2 - r)^2 + (1 - r)^2 = r^2\), cioè \(r^2 - 6r + 5 = 0\).</p>
+    <p>\(r = 1\) o \(r = 5\): sono due circonferenze, \((x - 1)^2 + (y - 1)^2 = 1\) e \((x - 5)^2 + (y - 5)^2 = 25\). Tre condizioni non garantiscono una soluzione unica se non sono di primo grado.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Una parabola con asse verticale passa per \((0, 3)\) e \((4, 3)\), e il suo valore minimo è \(-1\). Trovala senza scrivere un sistema.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I due punti hanno la stessa altezza, quindi l'asse è a metà: \(x = 2\). Il vertice è \((2, -1)\).</p>
+    <p>\(y = a(x - 2)^2 - 1\), e in \(x = 0\) deve fare 3: \(4a - 1 = 3\), \(a = 1\).</p>
+    <p>\(y = (x - 2)^2 - 1 = x^2 - 4x + 3\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">La retta \(y = 4x - 7\) non incontra la parabola \(y = x^2\). Qual è il punto della parabola più vicino alla retta, e quanto dista? Usa le rette parallele a quella data.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I punti a una certa distanza dalla retta stanno su una parallela. Avvicinando la parallela alla parabola, il primo contatto è una tangenza: il punto cercato è quello in cui la tangente ha pendenza 4.</p>
+    <p>La pendenza in \(x_0\) è \(2x_0\), quindi \(x_0 = 2\) e il punto è \((2, 4)\).</p>
+    <p>Distanza da \(4x - y - 7 = 0\): \(\frac{|8 - 4 - 7|}{\sqrt{17}} = \frac{3}{\sqrt{17}} \approx 0{,}73\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">In un'antenna parabolica i segnali arrivano paralleli all'asse e rimbalzano nel fuoco. Mostra che tutti i percorsi, da una stessa retta perpendicolare all'asse fino al fuoco, hanno la stessa lunghezza. Perché è importante?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Sia \(y = -p\) la direttrice e \(y = L\) la retta di partenza. Un segnale scende da quota \(L\) a \(P\), poi va in \(F\): percorre \((L - y) + PF\).</p>
+    <p>Ma \(PF = PH = y + p\). Il totale è \(L - y + y + p = L + p\), che non dipende da \(P\).</p>
+    <p>I segnali partiti insieme arrivano insieme, e nel fuoco si sommano senza sfasarsi.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">La cometa di Halley percorre un'ellisse con il Sole in un fuoco. Il semiasse maggiore è circa 17,8 volte la distanza Terra-Sole, l'eccentricità circa 0,967. Con la calcolatrice, trova la distanza minima e la massima dal Sole, e il semiasse minore.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(PF = a - ex\), con \(x\) tra \(-a\) e \(a\): la distanza va da \(a - ea\) ad \(a + ea\).</p>
+    <p>Minima: \(17{,}8 \cdot 0{,}033 \approx 0{,}59\). Massima: \(17{,}8 \cdot 1{,}967 \approx 35{,}0\). In unità della distanza Terra-Sole.</p>
+    <p>\(b = a\sqrt{1 - e^2} \approx 17{,}8 \cdot 0{,}255 \approx 4{,}5\). Passa più vicina al Sole di noi, poi si allontana di circa 60 volte tanto.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Che percentuale di un rettangolo occupa l'ellisse che tocca i quattro lati nei punti medi? Dipende dal rettangolo? Dai il motivo in due modi: con la formula e senza.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con la formula: il rettangolo ha lati \(2a\) e \(2b\), e \(\frac{\pi ab}{4ab} = \frac{\pi}{4} \approx 78{,}5\%\). Non dipende dal rettangolo.</p>
+    <p>Senza formula: schiacciando un quadrato con il suo cerchio inscritto si ottiene un rettangolo con la sua ellisse. Le due aree vengono moltiplicate per lo stesso numero, e il loro rapporto resta quello di partenza.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Due microfoni distano 1000 metri. Uno registra uno scoppio 2 secondi prima dell'altro; il suono fa 340 metri al secondo. Scrivi l'equazione della curva su cui è avvenuto lo scoppio. Su quale ramo? In che punto, se è avvenuto sul segmento tra i microfoni? E se il ritardo fosse stato di 3 secondi?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(2c = 1000\) e \(2a = 680\), quindi \(c = 500\), \(a = 340\), \(b^2 = 250\,000 - 115\,600 = 134\,400\).</p>
+    \[ \frac{x^2}{115\,600} - \frac{y^2}{134\,400} = 1 \]
+    <p>Il ramo è quello vicino al microfono che ha sentito prima. Sul segmento il punto è il vertice: a 340 metri dal centro, cioè a 160 dal microfono più vicino.</p>
+    <p>Con 3 secondi la differenza sarebbe 1020 metri, più della distanza dei microfoni: impossibile per la disuguaglianza triangolare. Almeno un dato sarebbe sbagliato.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Vero o falso? Correggi le frasi false.<br>a) \(x^2 + y^2 + 4x - 6y + c = 0\) è una circonferenza per ogni \(c\).<br>b) Se un'ellisse ha \(e = 0{,}6\) e un'altra, più grande, ha \(e = 0{,}6\), la seconda è un ingrandimento della prima.<br>c) \(9x^2 + 16y^2 = 1\) ha semiassi 3 e 4.<br>d) In un'iperbole \(b\) è sempre minore di \(a\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Falso. È \((x + 2)^2 + (y - 3)^2 = 13 - c\): solo per \(c &lt; 13\).</p>
+    <p>b) Vero: \(e\) fissa il rapporto \(\frac{b}{a}\), qui \(0{,}8\).</p>
+    <p>c) Falso. \(9x^2 = \frac{x^2}{1/9}\): i semiassi sono \(\frac{1}{3}\) e \(\frac{1}{4}\).</p>
+    <p>d) Falso. \(b^2 = c^2 - a^2\) può essere qualunque numero positivo: in \(\frac{x^2}{9} - \frac{y^2}{16} = 1\) è \(b = 4\), \(a = 3\). Nell'ellisse con i fuochi sull'asse \(x\), invece, \(b &lt; a\).</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="18">Mostra che da ogni punto della direttrice di \(y = \frac{x^2}{4p}\) le due tangenti alla parabola sono perpendicolari.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con \(a = \frac{1}{4p}\) la pendenza in \(x_0\) è \(2ax_0 = \frac{x_0}{2p}\), e la tangente è \(y = \frac{x_0}{2p}x - \frac{x_0^2}{4p}\).</p>
+    <p>Deve passare per un punto \((t, -p)\) della direttrice. Sostituendo e moltiplicando per \(4p\):</p>
+    \[ x_0^2 - 2tx_0 - 4p^2 = 0 \]
+    <p>Le due soluzioni sono le ascisse dei punti di contatto. Il loro prodotto è \(-4p^2\) (Capitolo 6, paragrafo 2.1). Il prodotto delle pendenze è \(\frac{-4p^2}{(2p)^2} = -1\).</p>
+    <p>Non è servito trovare le due tangenti: bastava il prodotto.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Una scala lunga 3 metri scivola con un estremo sul pavimento e l'altro sul muro. Che curva descrive il gradino a 1 metro dall'estremo in basso? E quello a metà?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>L'estremo in basso è \((u, 0)\), quello in alto \((0, v)\), con \(u^2 + v^2 = 9\).</p>
+    <p>Il gradino è a un terzo della scala dal basso: ha altezza \(y = \frac{v}{3}\) e distanza dal muro \(x = \frac{2u}{3}\). Quindi \(u = \frac{3x}{2}\) e \(v = 3y\). Sostituendo:</p>
+    \[ \frac{9x^2}{4} + 9y^2 = 9 \quad \Leftrightarrow \quad \frac{x^2}{4} + y^2 = 1 \]
+    <p>È un quarto di ellisse, con semiassi 2 e 1: le due parti in cui il gradino divide la scala. A metà le due parti sono uguali, \(\frac{3}{2}\) e \(\frac{3}{2}\), e la curva è un quarto di circonferenza.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Due circonferenze hanno raggi 3 e 1 e i centri a distanza 6. Dove stanno i centri delle circonferenze tangenti esternamente a tutte e due? Trova l'equazione, senza fare conti con le radici.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Siano \(O_1\) e \(O_2\) i centri, \(P\) il centro e \(r\) il raggio di una circonferenza tangente. Tangenza esterna vuol dire \(PO_1 = r + 3\) e \(PO_2 = r + 1\).</p>
+    <p>Il raggio \(r\) è diverso per ogni \(P\), ma nella differenza sparisce: \(PO_1 - PO_2 = 2\). È un'iperbole con i fuochi nei due centri.</p>
+    <p>\(2a = 2\) e \(2c = 6\), quindi \(a = 1\), \(c = 3\), \(b^2 = 8\). Con l'origine a metà tra i centri e \(O_2\) a destra: \(x^2 - \frac{y^2}{8} = 1\), solo il ramo destro, quello vicino alla circonferenza piccola.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Mostra che ogni tangente all'iperbole \(xy = k\), con \(k > 0\), forma con gli assi un triangolo di area \(2k\), e che il punto di contatto è il punto medio del tratto compreso tra gli assi.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Sia \(y = mx + q\) la retta. Sostituendo in \(xy = k\): \(mx^2 + qx - k = 0\). La retta è tangente se \(\Delta = q^2 + 4mk = 0\), e in quel caso la soluzione doppia è \(x_0 = -\frac{q}{2m}\).</p>
+    <p>La retta taglia l'asse \(x\) in \(-\frac{q}{m}\), che è \(2x_0\). Taglia l'asse \(y\) in \(q\), e poiché \(y_0 = mx_0 + q = -\frac{q}{2} + q = \frac{q}{2}\), è \(q = 2y_0\).</p>
+    <p>I due tagli sono \((2x_0, 0)\) e \((0, 2y_0)\): il loro punto medio è \((x_0, y_0)\). L'area è \(\frac{1}{2} \cdot 2x_0 \cdot 2y_0 = 2x_0y_0 = 2k\).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(u, v \geq 0\): \(u = v \Leftrightarrow u^2 = v^2\)</div>
+    <p class="from">Tra distanze, elevare al quadrato non aggiunge soluzioni. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((x - h)^2 + (y - k)^2 = r^2\)</div>
+    <p class="from">Pitagora per il raggio. Dalla forma sviluppata: due completamenti del quadrato. (2.1, 2.2)</p>
+  </div>
+  <div>
+    <div class="formula">Retta e circonferenza: \(d\) contro \(r\)</div>
+    <p class="from">\(HQ^2 = r^2 - d^2\); la corda è \(2\sqrt{r^2 - d^2}\). (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\((x_0 - h)(x - h) + (y_0 - k)(y - k) = r^2\)</div>
+    <p class="from">Tangente: perpendicolare al raggio. Dall'esterno: \(d = r\), e attenzione alla verticale. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">Due circonferenze: sottrarre le equazioni</div>
+    <p class="from">I quadrati spariscono, resta la retta della corda comune. (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(y = ax^2\): \(p = \dfrac{1}{4a}\)</div>
+    <p class="from">Da \(PF = PH\). Fuoco e direttrice distano \(p\) dal vertice, da parti opposte. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(x_V = -\dfrac{b}{2a}\)</div>
+    <p class="from">A metà tra 0 e \(-\frac{b}{a}\), i due punti a quota \(c\). (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Tangente: \(\Delta = 0\)</div>
+    <p class="from">Due punti comuni che si fondono. Un solo punto non basta. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Pendenza della tangente: \(2ax_0 + b\)</div>
+    <p class="from">Curva meno retta è \(a(x - x_0)^2\). (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Raggi paralleli all'asse \(\to F\)</div>
+    <p class="from">La tangente è l'asse di \(FH\) nel triangolo isoscele \(FPH\). (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\), \(\ a^2 = b^2 + c^2\)</div>
+    <p class="from">Somma \(2a\). L'ipotenusa è metà del filo. (4.1, 4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(e = \dfrac{c}{a}\)</div>
+    <p class="from">Decide la forma: \(\frac{b}{a} = \sqrt{1 - e^2}\) nell'ellisse. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = \pi ab\)</div>
+    <p class="from">Cerchio con le altezze moltiplicate per \(\frac{b}{a}\). (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\), \(\ c^2 = a^2 + b^2\)</div>
+    <p class="from">Differenza \(2a\). I fuochi stanno sull'asse del termine positivo. (5.1)</p>
+  </div>
+  <div>
+    <div class="formula">Asintoti: 0 al posto di 1</div>
+    <p class="from">Due fattori con prodotto 1: se uno cresce, l'altro va verso zero. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(xy = k\)</div>
+    <p class="from">Iperbole equilatera vista dai suoi asintoti. (5.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(y = \dfrac{ax + b}{cx + d}\)</div>
+    <p class="from">Si separa la parte intera: asintoti \(x = -\frac{d}{c}\), \(y = \frac{a}{c}\). (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(PF = e \cdot PH\)</div>
+    <p class="from">\(e &lt; 1\) ellisse, \(e = 1\) parabola, \(e > 1\) iperbole. (6.1, 6.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(Ax^2 + Cy^2 + \ldots\): i segni di \(A\) e \(C\)</div>
+    <p class="from">Poi si completano i quadrati, per scoprire i casi degeneri. (6.2)</p>
+  </div>
+  <div>
+    <div class="formula">Tangente a una conica: solo i termini di primo grado</div>
+    <p class="from">Dopo aver spostato l'origine nel punto. (6.3)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 100 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 10 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Scrivi l'equazione della circonferenza di centro \((3, -1)\) che passa per \((0, 3)\). Il punto \((7, 1)\) è interno o esterno?</p></li>
+  <li><p>Trova centro e raggio di \(x^2 + y^2 + 10x - 4y + 20 = 0\). Per quali numeri al posto di 20 l'equazione non ha nessun punto?</p></li>
+  <li><p>Trova le tangenti a \(x^2 + y^2 = 10\) condotte da \((4, 2)\).</p></li>
+  <li><p>Ricava, partendo dalla definizione, l'equazione della parabola con fuoco \((0, 3)\) e direttrice \(y = 1\). Spiega perché nel tuo calcolo elevare al quadrato non aggiunge punti.</p></li>
+  <li><p>Di \(y = x^2 - 6x + 5\) trova vertice, fuoco, direttrice e punti sugli assi.</p></li>
+  <li><p>Per quale \(q\) la retta \(y = 2x + q\) è tangente alla parabola \(y = x^2 - 4x + 1\)? In che punto?</p></li>
+  <li><p>Con un disegno, spiega perché un raggio parallelo all'asse di una parabola rimbalza nel fuoco. Indica dove usi la definizione di parabola.</p></li>
+  <li><p>Un'ellisse ha i fuochi in \((\pm 4, 0)\) e la somma delle distanze è 10. Trova equazione, eccentricità e area. Perché una somma uguale a 7 sarebbe impossibile?</p></li>
+  <li><p>Riconosci \(4x^2 + y^2 - 8x + 4y + 4 = 0\). Trova centro, semiassi e fuochi.</p></li>
+  <li><p>Di \(\frac{x^2}{4} - \frac{y^2}{12} = 1\) trova vertici, fuochi e asintoti. Spiega perché la curva si avvicina agli asintoti senza toccarli.</p></li>
+  <li><p>Trova centro e asintoti di \(y = \frac{2x + 3}{x + 1}\). Per quale numero al posto di 3 la curva non è più un'iperbole, e che cosa diventa?</p></li>
+  <li><p>Trova i punti comuni a \(x^2 + y^2 = 10\) e \(xy = 3\). Che curve sono?</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 9. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

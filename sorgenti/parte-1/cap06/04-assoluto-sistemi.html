@@ -1,0 +1,118 @@
+<section id="assoluto">
+<h2><span class="n">6</span>Valore assoluto</h2>
+
+<h3><span class="n">6.1</span>Una distanza</h3>
+<p>\(|x - a|\) è la distanza tra \(x\) e \(a\) (Capitolo 0, paragrafo 1.7). Letta così, un'equazione con il valore assoluto non ha bisogno di regole. \(|x - 5| = 3\) chiede quali numeri distano 3 da 5: sono 2 e 8. \(|x - 5| &lt; 3\) chiede quali distano meno di 3: quelli in mezzo. \(|x - 5| &gt; 3\) quelli più lontani.</p>
+<figure>
+<!--FIG:distanza-->
+<figcaption>I numeri che distano da 5 esattamente 3, meno di 3, più di 3.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Valore assoluto e distanza</p>
+  <p>Per ogni numero \(r &gt; 0\):</p>
+  <p>\(|x - a| = r \ \Leftrightarrow\ x = a - r\) oppure \(x = a + r\)</p>
+  <p>\(|x - a| &lt; r \ \Leftrightarrow\ a - r &lt; x &lt; a + r\)</p>
+  <p>\(|x - a| &gt; r \ \Leftrightarrow\ x &lt; a - r\) oppure \(x &gt; a + r\)</p>
+</div>
+<p>Una distanza non è negativa. Quindi \(|x - 5| = -1\) e \(|x - 5| &lt; -1\) non hanno soluzioni, mentre \(|x - 5| &gt; -1\) è vera per ogni \(x\).</p>
+<p>Due adattamenti:</p>
+<ul>
+  <li>\(|x + 2|\) è \(|x - (-2)|\), la distanza da \(-2\). Quindi \(|x + 2| &lt; 1\) dà \(-3 &lt; x &lt; -1\).</li>
+  <li>\(|2x - 5|\) è \(2 \cdot |x - 2{,}5|\), il doppio della distanza da 2,5. Quindi \(|2x - 5| &lt; 1\) vuol dire distare da 2,5 meno di 0,5: \(2 &lt; x &lt; 3\).</li>
+</ul>
+<p>Si può andare anche al contrario. L'intervallo \((2, 8)\) ha centro \(\frac{2 + 8}{2} = 5\) e metà lunghezza 3, quindi è \(|x - 5| &lt; 3\). Un pezzo che deve misurare 12 millimetri con una tolleranza di 0,3 è accettato se \(|x - 12| \leq 0{,}3\). Nel Capitolo 16 «avvicinarsi ad \(a\) quanto si vuole» si scriverà proprio \(|x - a| &lt; r\), con \(r\) piccolo a piacere.</p>
+
+<h3><span class="n">6.2</span>Togliere il valore assoluto per casi</h3>
+<p>Quando la distanza non basta si torna alla definizione: \(|A| = A\) se \(A \geq 0\), \(|A| = -A\) se \(A &lt; 0\). Ogni caso dà un'equazione senza valore assoluto, <strong>valida solo nella sua zona</strong>. Prendiamo \(|x^2 - 4| = 3x\).</p>
+<ul>
+  <li><strong>Zona \(x \leq -2\) o \(x \geq 2\)</strong>, dove \(x^2 - 4 \geq 0\). L'equazione è \(x^2 - 4 = 3x\), con soluzioni 4 e \(-1\). Nella zona c'è solo 4.</li>
+  <li><strong>Zona \(-2 &lt; x &lt; 2\)</strong>, dove \(x^2 - 4 &lt; 0\). L'equazione è \(-x^2 + 4 = 3x\), cioè \(x^2 + 3x - 4 = 0\), con soluzioni 1 e \(-4\). Nella zona c'è solo 1.</li>
+</ul>
+<p>Le soluzioni sono 1 e 4. <strong>Controllo:</strong> \(\lvert 1 - 4 \rvert = 3\) e \(\lvert 16 - 4 \rvert = 12\).</p>
+<figure>
+<!--FIG:ribaltata-->
+<figcaption>\(y = |x^2 - 4|\) è la parabola con la parte negativa ribaltata verso l'alto. La retta \(y = 3x\) la incontra in 1 e in 4. Tratteggiati i tratti che la definizione non usa: lì la retta passerebbe per \(-1\).</figcaption>
+</figure>
+<p>C'è una via più breve quando il valore assoluto è uno solo. \(|A| = B\) vuol dire che \(A\) è \(B\) o il suo opposto, e che \(B\) non è negativo:</p>
+\[ |A| = B \ \Leftrightarrow\ B \geq 0 \ \land\ (A = B \ \lor\ A = -B) \]
+<p>Qui la condizione è \(x \geq 0\), e scarta subito \(-1\) e \(-4\). Se invece ci sono due valori assoluti uguali tra loro, \(|A| = |B|\), le distanze da zero coincidono e serve solo \(A = B\) oppure \(A = -B\), senza condizioni.</p>
+<p><strong>Una somma di distanze.</strong> \(|x - 1| + |x - 4| = 5\) chiede quali numeri hanno distanze da 1 e da 4 che sommate fanno 5. I due punti distano 3.</p>
+<figure>
+<!--FIG:due_distanze-->
+<figcaption>Tra 1 e 4 la somma delle distanze è sempre 3. Fuori, ogni passo si paga due volte.</figcaption>
+</figure>
+<p>Chi sta in mezzo ha somma 3, dovunque sia: quello che si guadagna da una parte si perde dall'altra. Chi esce si allontana da tutti e due i punti insieme. Uscendo di 1 la somma diventa \(3 + 2 = 5\): le soluzioni sono 0 e 5.</p>
+<p>Per casi le zone sono tre, perché ogni valore assoluto cambia forma in un punto:</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>\(x &lt; 1\)</th><th>\(1 \leq x \leq 4\)</th><th>\(x &gt; 4\)</th></tr>
+  <tr><th>\(|x - 1|\)</th><td>\(1 - x\)</td><td>\(x - 1\)</td><td>\(x - 1\)</td></tr>
+  <tr><th>\(|x - 4|\)</th><td>\(4 - x\)</td><td>\(4 - x\)</td><td>\(x - 4\)</td></tr>
+  <tr><th>somma</th><td>\(5 - 2x\)</td><td>\(3\)</td><td>\(2x - 5\)</td></tr>
+</table>
+</div>
+<p>\(5 - 2x = 5\) dà 0, \(2x - 5 = 5\) dà 5, e 3 non è mai 5. Le stesse soluzioni. La tabella è più lunga, ma funziona anche quando le espressioni non sono distanze.</p>
+
+<h3><span class="n">6.3</span>Disequazioni, e la disuguaglianza triangolare</h3>
+<p>Mettendo un'espressione \(A\) al posto di \(x - a\), le regole del paragrafo 6.1 dicono quanto \(A\) dista da zero:</p>
+<div class="rule-box">
+  <p class="tag">Disequazioni con valore assoluto</p>
+  <p>\(|A| &lt; B \ \Leftrightarrow\ {-B} &lt; A &lt; B\): un sistema, valgono tutte e due.</p>
+  <p>\(|A| &gt; B \ \Leftrightarrow\ A &lt; -B\) oppure \(A &gt; B\): un'unione, ne basta una.</p>
+</div>
+<p>Valgono anche quando \(B\) contiene \(x\) e può essere negativo. Se \(B &lt; 0\), la prima è impossibile a sinistra, e lo è anche a destra, perché nessun numero sta sopra \(-B\) e sotto \(B\). La seconda è sempre vera a sinistra, e anche a destra: siccome \(B &lt; -B\), ogni numero è minore di \(-B\) oppure maggiore di \(B\).</p>
+<p>Per \(|x^2 - 5| &lt; 4\) si scrive \(-4 &lt; x^2 - 5 &lt; 4\), cioè \(1 &lt; x^2 &lt; 9\). Le condizioni sono due: \(x^2 &gt; 1\), che esclude \([-1, 1]\), e \(x^2 &lt; 9\), che lascia \((-3, 3)\). Le soluzioni sono \((-3, -1) \cup (1, 3)\).</p>
+<p><strong>La disuguaglianza triangolare.</strong> Che rapporto c'è tra \(|a + b|\) e \(|a| + |b|\)? Con 5 e 3 sono uguali, 8 e 8. Con 5 e \(-3\) no: 2 e 8.</p>
+<figure>
+<!--FIG:passi-->
+<figcaption>Due passi nella stessa direzione si sommano. In direzioni opposte il secondo disfa una parte del primo.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Disuguaglianza triangolare</p>
+  \[ |a + b| \leq |a| + |b| \]
+  <p>Vale l'uguale quando \(a\) e \(b\) hanno lo stesso segno, o quando uno dei due è zero.</p>
+</div>
+<p>Dimostrazione. Ogni numero sta tra il suo valore assoluto e l'opposto: \(-|a| \leq a \leq |a|\) e \(-|b| \leq b \leq |b|\). Sommando:</p>
+\[ -(|a| + |b|) \leq a + b \leq |a| + |b| \]
+<p>Quindi \(a + b\) dista da zero al massimo \(|a| + |b|\), che è la tesi.</p>
+<p>Il nome viene dalla forma con tre punti. Con \(a = x - y\) e \(b = y - z\) la somma è \(x - z\), e si legge:</p>
+\[ |x - z| \leq |x - y| + |y - z| \]
+<p>Per andare da \(x\) a \(z\), passare da \(y\) non accorcia mai la strada. Nel piano diventa: un lato di un triangolo è minore della somma degli altri due (Capitolo 7, paragrafo 1.6).</p>
+<p>Serve per controllare gli errori. Se due misure sbagliano al massimo di 0,1 e di 0,2, la loro somma sbaglia al massimo di 0,3, qualunque segno abbiano i due errori. Con questo ragionamento il Capitolo 16 dimostrerà che il limite di una somma è la somma dei limiti.</p>
+<p>C'è anche una versione che limita dal basso. Da \(|a| = |(a - b) + b| \leq |a - b| + |b|\) si ha \(|a| - |b| \leq |a - b|\). Scambiando i due numeri si ha \(|b| - |a| \leq |a - b|\), perché \(|b - a| = |a - b|\). Le due insieme dicono che \(\big||a| - |b|\big| \leq |a - b|\): i valori assoluti di due numeri non distano mai più dei numeri stessi.</p>
+</section>
+
+<section id="sistemi">
+<h2><span class="n">7</span>Sistemi e problemi</h2>
+
+<h3><span class="n">7.1</span>Sistemi di secondo grado e sistemi simmetrici</h3>
+<p>In un sistema con due incognite, se un'equazione è di primo grado si ricava una lettera e la si sostituisce nell'altra (Capitolo 4, paragrafo 4.2).</p>
+\[ \begin{cases} x^2 + y^2 = 25 \\ y = x + 1 \end{cases} \]
+<p>Sostituendo, \(x^2 + (x + 1)^2 = 25\), cioè \(2x^2 + 2x - 24 = 0\), cioè \(x^2 + x - 12 = 0\). Le soluzioni sono \(x = 3\) e \(x = -4\). A ognuna corrisponde la sua \(y\), presa dall'equazione di primo grado: le soluzioni del sistema sono due <strong>coppie</strong>, \((3, 4)\) e \((-4, -3)\).</p>
+<figure class="narrow">
+<!--FIG:retta_circonferenza-->
+<figcaption>I punti con \(x^2 + y^2 = 25\) formano una circonferenza di raggio 5, quelli con \(y = x + 1\) una retta. Le due coppie sono i punti in comune.</figcaption>
+</figure>
+<p>Il discriminante dell'equazione finale dice in quanti punti si incontrano le due linee: due, uno se la retta sfiora la curva, nessuno. Ne vivrà tutto il Capitolo 9.</p>
+<p>Un sistema si dice <strong>simmetrico</strong> se scambiando \(x\) e \(y\) resta uguale. Il caso di base è conoscere somma e prodotto, ed è il paragrafo 2.4. Gli altri si riportano a quello con \(x^2 + y^2 = (x + y)^2 - 2xy\).</p>
+\[ \begin{cases} x + y = 7 \\ x^2 + y^2 = 29 \end{cases} \]
+<p>Si ha \(29 = 49 - 2xy\), quindi \(xy = 10\). I due numeri risolvono \(t^2 - 7t + 10 = 0\): sono 2 e 5. Le soluzioni sono \((2, 5)\) e \((5, 2)\). La simmetria garantisce che se una coppia va bene va bene anche quella scambiata.</p>
+<p>Se si conoscono \(x^2 + y^2 = 13\) e \(xy = 6\), la somma si ricava dal suo quadrato: \((x + y)^2 = 13 + 12 = 25\). Quindi \(x + y\) vale 5 <strong>oppure</strong> \(-5\), e le soluzioni sono quattro: \((2, 3)\), \((3, 2)\), \((-2, -3)\), \((-3, -2)\).</p>
+
+<h3><span class="n">7.2</span>Problemi</h3>
+<p>Le equazioni di secondo grado danno spesso due soluzioni, e il problema decide che cosa farne: scartarne una, tenerle tutte e due, oppure accorgersi che sono la stessa risposta detta in due modi. Tre esempi.</p>
+<p><strong>Una da scartare.</strong> Un treno percorre 240 km. Se andasse 20 km/h più veloce, impiegherebbe un'ora di meno. A che velocità va? Il tempo è distanza diviso velocità (Capitolo 4, paragrafo 2.2):</p>
+\[ \frac{240}{v} - \frac{240}{v + 20} = 1 \]
+<p>Moltiplicando per \(v(v + 20)\) si ha \(4800 = v^2 + 20v\), cioè \(v^2 + 20v - 4800 = 0\). Con la formula ridotta \(v = -10 \pm 70\): 60 e \(-80\). Una velocità qui è positiva, quindi 60 km/h. <strong>Controllo:</strong> \(240 : 60 = 4\) ore, \(240 : 80 = 3\) ore.</p>
+<p><strong>Due da tenere.</strong> Un sasso lanciato verso l'alto a 20 metri al secondo si trova, dopo \(t\) secondi, a circa \(20t - 5t^2\) metri di altezza. La legge viene dalla fisica (modulo Fisica 1), con un arrotondamento e senza la resistenza dell'aria. Quando è a 15 metri? \(20t - 5t^2 = 15\) diventa \(t^2 - 4t + 3 = 0\), con soluzioni 1 e 3. Sono giuste tutte e due: il sasso passa da lì salendo e poi scendendo. L'altezza massima è nel vertice, a metà tra i due istanti: per \(t = 2\) è \(40 - 20 = 20\) metri. A 25 metri non arriva, e infatti \(t^2 - 4t + 5 = 0\) ha \(\Delta = -4\).</p>
+<p><strong>La sezione aurea.</strong> Esiste un rettangolo che, dopo aver tolto un quadrato, resta della stessa forma? Prendiamo il lato corto lungo 1 e il lato lungo \(x\). Tolto un quadrato di lato 1 resta un rettangolo di lati 1 e \(x - 1\). La forma è la stessa se il rapporto tra lato lungo e lato corto non cambia:</p>
+\[ \frac{x}{1} = \frac{1}{x - 1} \]
+<figure>
+<!--FIG:aurea-->
+<figcaption>Il rettangolo intero e quello giallo hanno la stessa forma. Quindi anche dal giallo si può togliere un quadrato e ritrovare la stessa forma, e così via senza fine.</figcaption>
+</figure>
+<p>Si ottiene \(x(x - 1) = 1\), cioè \(x^2 - x - 1 = 0\). La soluzione positiva è</p>
+\[ \varphi = \frac{1 + \sqrt{5}}{2} \approx 1{,}618 \]
+<p>Si chiama <strong>numero aureo</strong>, e la divisione del lato lungo in 1 e \(\varphi - 1\) è la <strong>sezione aurea</strong>. Dalla sua equazione si leggono due proprietà curiose: \(\varphi^2 = \varphi + 1\) e \(\frac{1}{\varphi} = \varphi - 1\). Il quadrato e il reciproco di \(\varphi\) hanno le sue stesse cifre dopo la virgola: 2,618… e 0,618…</p>
+<p>La figura spiega anche perché \(\varphi\) non è una frazione. Togliere quadrati da un rettangolo è l'algoritmo di Euclide (Capitolo 0, paragrafo 1.12). Se i due lati fossero multipli interi di una stessa lunghezza, la procedura finirebbe. Qui, dopo ogni quadrato, resta un rettangolo della stessa forma, e non finisce mai.</p>
+</section>

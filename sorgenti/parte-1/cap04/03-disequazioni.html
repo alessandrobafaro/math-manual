@@ -1,0 +1,122 @@
+<section id="disequazioni">
+<h2><span class="n">3</span>Disequazioni</h2>
+
+<h3><span class="n">3.1</span>Le soluzioni sono un intervallo</h3>
+<p>Torniamo alla piscina. La domanda più utile non è quando la spesa è uguale, è quando la tessera conviene:</p>
+\[ 5x > 2x + 12 \]
+<p>È una <strong>disequazione</strong>: una disuguaglianza con un'incognita, e anche questa è una domanda. Le soluzioni sono i numeri che la rendono vera.</p>
+<figure>
+<!--FIG:conviene-->
+<figcaption>Le stesse due rette del paragrafo 1.1. Dove la blu sta sopra la gialla, senza tessera si spende di più. Succede per tutti i valori a destra di 4: in basso, sulla linea dei numeri, è la semiretta verde.</figcaption>
+</figure>
+<p>Un'equazione di primo grado ha di solito una soluzione. Una disequazione ne ha di solito infinite, e formano un intervallo (Capitolo 1, paragrafo 1.5): qui \(S = (4, +\infty)\). Con 4 ingressi le spese sono uguali, quindi 4 è escluso. Se la domanda fosse «\(5x \geq 2x + 12\)», 4 sarebbe compreso: \(S = [4, +\infty)\).</p>
+<p>Il 4, cioè la soluzione dell'equazione, è il confine tra i numeri che vanno bene e quelli che non vanno bene. Il problema aggiunge che gli ingressi sono interi: la tessera conviene da 5 in su.</p>
+
+<h3><span class="n">3.2</span>Perché il verso cambia</h3>
+<p>Una disequazione si risolve come un'equazione, con passaggi che si possono annullare. Bisogna però capire quali operazioni rispettano l'ordine.</p>
+<p>\(A &lt; B\) significa che \(A\) sta a sinistra di \(B\), cioè che la differenza \(B - A\) è positiva. Basta quindi guardare che cosa succede alla differenza.</p>
+<ul>
+  <li><strong>Aggiungere \(c\) ai due lati.</strong> \((B + c) - (A + c) = B - A\). La differenza è la stessa: l'ordine resta. Tutta la linea scorre, nessuno sorpassa nessuno.</li>
+  <li><strong>Moltiplicare per \(c\).</strong> \(cB - cA = c(B - A)\). Il numero \(B - A\) è positivo, quindi il prodotto ha il segno di \(c\). Se \(c\) è positivo la differenza resta positiva: \(cA &lt; cB\). Se \(c\) è negativo diventa negativa: \(cA > cB\).</li>
+</ul>
+<figure>
+<!--FIG:verso-->
+<figcaption>Ogni numero della linea sopra va nel suo prodotto, sotto. Moltiplicando per 2 le distanze raddoppiano e l'ordine resta. Moltiplicando per \(-2\) le frecce si incrociano tutte: ogni coppia si scambia di posto.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Principi per le disequazioni</p>
+  \[ \begin{aligned} A &lt; B &\;\Leftrightarrow\; A + c &lt; B + c \\ A &lt; B &\;\Leftrightarrow\; cA &lt; cB \quad \text{ se } c > 0 \\ A &lt; B &\;\Leftrightarrow\; cA > cB \quad \text{ se } c &lt; 0 \end{aligned} \]
+  <p>Valgono anche con \(\leq\). Sono equivalenze: per tornare indietro si moltiplica per \(\frac{1}{c}\), che ha lo stesso segno di \(c\).</p>
+</div>
+<p>Il verso cambia solo quando si moltiplica o si divide per un negativo. «Spostare un termine» è un'addizione, e non lo cambia mai.</p>
+<p>Volendo, si può fare a meno della regola. Per \(-3x &lt; 12\) si aggiunge \(3x\) e si toglie 12 dai due membri, poi si divide per un numero positivo:</p>
+\[ \begin{aligned} -12 &&lt; 3x \\ -4 &&lt; x \end{aligned} \]
+<p>È lo stesso risultato che si ottiene dividendo per \(-3\) e invertendo il verso, \(x > -4\). La regola è una scorciatoia di questi due passaggi.</p>
+
+<h3><span class="n">3.3</span>Risolvere una disequazione</h3>
+\[ \frac{x}{2} - \frac{2x - 1}{3} &lt; 1 \]
+<p>Il procedimento è quello delle equazioni. Si moltiplica per 6, che è positivo:</p>
+\[ \begin{aligned} 3x - 2(2x - 1) &&lt; 6 \\ 3x - 4x + 2 &&lt; 6 \\ -x &&lt; 4 \\ x &> -4 \end{aligned} \]
+<p>Solo l'ultimo passaggio inverte il verso, perché moltiplica per \(-1\). \(S = (-4, +\infty)\).</p>
+<p><strong>Controllo.</strong> Le soluzioni sono infinite e non si possono provare tutte. Bastano tre prove:</p>
+<ul>
+  <li>il confine, \(-4\), deve dare l'uguaglianza: \(-2 - (-3) = 1\);</li>
+  <li>un numero dentro, per esempio 0, deve dare una frase vera: \(\frac{1}{3} &lt; 1\);</li>
+  <li>un numero fuori, per esempio \(-10\), deve darne una falsa: \(-5 - (-7) = 2\), che non è minore di 1.</li>
+</ul>
+<p>La prima scopre gli errori di calcolo, le altre due gli errori di verso.</p>
+<p><strong>Quando la \(x\) sparisce.</strong> Da \(2x + 3 &lt; 2x + 5\) resta \(3 &lt; 5\), vera: \(S = \mathbb{R}\). Da \(2x + 5 &lt; 2x + 3\) resta \(5 &lt; 3\), falsa: \(S = \varnothing\).</p>
+<p><strong>Quando il coefficiente è una lettera.</strong> Per \(kx > 1\) non basta sapere se \(k\) è zero: serve il suo segno.</p>
+<ul>
+  <li>\(k > 0\): \(x > \frac{1}{k}\).</li>
+  <li>\(k &lt; 0\): \(x &lt; \frac{1}{k}\).</li>
+  <li>\(k = 0\): \(0 > 1\), nessuna soluzione.</li>
+</ul>
+
+<h3><span class="n">3.4</span>Sistemi di disequazioni</h3>
+<p>Un <strong>sistema</strong> chiede che più condizioni siano vere insieme. È una «e», quindi l'insieme delle soluzioni è l'<strong>intersezione</strong> (Capitolo 1, paragrafo 3.2). Si indica con una graffa:</p>
+\[ \begin{cases} 2x + 1 > -3 \\ 3x - 2 \leq x + 4 \end{cases} \]
+<p>Le due disequazioni si risolvono separatamente: \(x > -2\) e \(x \leq 3\).</p>
+<figure>
+<!--FIG:sistema_dis-->
+<figcaption>In blu le soluzioni della prima, in giallo quelle della seconda. In verde i numeri coperti da tutte e due. Pallino pieno: estremo compreso. Vuoto: escluso.</figcaption>
+</figure>
+<p>\(S = (-2, 3]\). Se i due tratti non si sovrappongono, come in «\(x &lt; 1\) e \(x > 3\)», il sistema è impossibile e \(S = \varnothing\).</p>
+<p>Una doppia disuguaglianza è un sistema scritto su una riga. \(-1 \leq 2x + 3 &lt; 9\) vuol dire \(-1 \leq 2x + 3\) e \(2x + 3 &lt; 9\). Se la \(x\) sta solo al centro si può operare sui tre membri insieme:</p>
+\[ \begin{aligned} -1 \leq 2x + 3 &&lt; 9 \\ -4 \leq 2x &&lt; 6 \\ -2 \leq x &&lt; 3 \end{aligned} \]
+
+<h3><span class="n">3.5</span>Il segno di un prodotto</h3>
+\[ (x + 2)(x - 1) > 0 \]
+<p>Non serve sviluppare. Un prodotto di due numeri è positivo quando hanno lo stesso segno, e il segno di ogni fattore è una disequazione di primo grado. Le possibilità sono due:</p>
+<ul>
+  <li>tutti e due positivi: \(x > -2\) e \(x > 1\), cioè \(x > 1\);</li>
+  <li>tutti e due negativi: \(x &lt; -2\) e \(x &lt; 1\), cioè \(x &lt; -2\).</li>
+</ul>
+<p>Va bene la prima <em>oppure</em> la seconda: \(S = (-\infty, -2) \cup (1, +\infty)\).</p>
+<p>Con tre fattori le combinazioni diventano quattro, con quattro fattori otto. Conviene disporre i segni in uno schema, che le tratta tutte insieme. Per</p>
+\[ (x + 2)(x - 1)(4 - x) \geq 0 \]
+<p>si cerca dove ogni fattore è positivo:</p>
+\[ \begin{aligned} x + 2 > 0 &\;\Leftrightarrow\; x > -2 \\ x - 1 > 0 &\;\Leftrightarrow\; x > 1 \\ 4 - x > 0 &\;\Leftrightarrow\; x &lt; 4 \end{aligned} \]
+<p>I tre zeri, \(-2\), 1 e 4, dividono la linea in quattro tratti. Dentro un tratto nessun fattore cambia segno, quindi non lo cambia neanche il prodotto.</p>
+<figure>
+<!--FIG:segni_prodotto-->
+<figcaption>Una riga per ogni fattore. In ogni colonna si contano i meno: se sono in numero pari il prodotto è positivo, se dispari è negativo. Lo 0 segna dove un fattore si annulla.</figcaption>
+</figure>
+<p>\(S = (-\infty, -2] \cup [1, 4]\). Gli zeri sono compresi perché la richiesta è \(\geq\); con \(>\) sarebbero esclusi.</p>
+<p>Il terzo fattore ha prima il più e poi il meno, perché il coefficiente di \(x\) è negativo. Per non sbagliare si risolve «fattore maggiore di zero», e non si va a memoria.</p>
+<p>Lo schema funziona solo se da una parte c'è un prodotto e dall'altra lo zero. È la stessa situazione del paragrafo 1.7: dal segno dei fattori si ricava se un prodotto è maggiore di 0, non se è maggiore di 5.</p>
+
+<h3><span class="n">3.6</span>Disequazioni fratte</h3>
+\[ \frac{x + 1}{x - 2} > 3 \]
+<p>Moltiplicando per \(x - 2\) si otterrebbe \(x + 1 > 3x - 6\), cioè \(x &lt; \frac{7}{2}\). Ma 0 è minore di \(\frac{7}{2}\) e non è una soluzione: \(\frac{1}{-2}\) non è maggiore di 3.</p>
+<p>L'errore è nel secondo principio. In un'equazione basta che \(x - 2\) non sia zero. Qui conta anche il segno, che cambia con \(x\): per qualche valore il verso resta, per altri si inverte. Si può procedere per casi.</p>
+<ul>
+  <li><strong>Se \(x > 2\)</strong> si moltiplica per un positivo: \(x + 1 > 3x - 6\), cioè \(x &lt; \frac{7}{2}\). Insieme alla condizione del caso: \(2 &lt; x &lt; \frac{7}{2}\).</li>
+  <li><strong>Se \(x &lt; 2\)</strong> si moltiplica per un negativo: \(x + 1 &lt; 3x - 6\), cioè \(x > \frac{7}{2}\). Con \(x &lt; 2\) è impossibile.</li>
+</ul>
+<p>Quindi \(S = \left(2, \frac{7}{2}\right)\). Il metodo è corretto, ma con più fattori al denominatore i casi si moltiplicano. Ce n'è uno che li evita: portare tutto da una parte, ridurre a una frazione sola e studiare il segno.</p>
+\[ \begin{aligned} \frac{x + 1}{x - 2} - 3 &> 0 \\ \frac{x + 1 - 3(x - 2)}{x - 2} &> 0 \\ \frac{7 - 2x}{x - 2} &> 0 \end{aligned} \]
+<p>Una frazione ha lo stesso segno del prodotto tra numeratore e denominatore. Infatti \(\frac{N}{D} \cdot D^2 = N \cdot D\), e \(D^2\) è positivo se \(D \neq 0\): moltiplicare per \(D^2\) non inverte mai il verso. Si usa quindi lo schema dei segni.</p>
+<figure>
+<!--FIG:segni_fratta-->
+<figcaption>Numeratore positivo per \(x &lt; \frac{7}{2}\), denominatore positivo per \(x > 2\). La crocetta indica che per \(x = 2\) la frazione non esiste.</figcaption>
+</figure>
+<p>Ritroviamo \(S = \left(2, \frac{7}{2}\right)\).</p>
+<div class="rule-box">
+  <p class="tag">Disequazioni fratte</p>
+  <p>Non si moltiplica per un denominatore di cui non si conosce il segno. Si porta tutto da una parte, si riduce a una sola frazione, si studia il segno di numeratore e denominatore.</p>
+  <p>Con \(\geq\) o \(\leq\) gli zeri del numeratore sono compresi, quelli del denominatore <strong>mai</strong>.</p>
+</div>
+<p>Con \(\geq 3\) al posto di \(> 3\) la soluzione sarebbe \(\left(2, \frac{7}{2}\right]\): entra \(\frac{7}{2}\), dove la frazione vale proprio 3, e resta fuori 2, dove non vale niente.</p>
+
+<h3><span class="n">3.7</span>Combinare disuguaglianze</h3>
+<p>Più avanti le disuguaglianze serviranno anche per stimare: sapendo tra quali valori stanno due numeri, tra quali valori sta la loro somma, o il prodotto? Alcune operazioni si possono fare lato per lato, altre no.</p>
+<p><strong>Sommare: sì.</strong> Se \(a &lt; b\) e \(c &lt; d\), allora \(a + c &lt; b + d\). Un passaggio alla volta: \(a + c &lt; b + c\), aggiungendo \(c\) alla prima; e \(b + c &lt; b + d\), aggiungendo \(b\) alla seconda.</p>
+<p><strong>Sottrarre: no.</strong> \(5 &lt; 6\) e \(1 &lt; 4\), ma \(5 - 1 = 4\) è maggiore di \(6 - 4 = 2\). Sottraendo il numero più grande si toglie di più. Prima si passa agli opposti, che si scambiano di posto: da \(c &lt; d\) segue \(-d &lt; -c\), e sommando si ottiene \(a - d &lt; b - c\). Per esempio, se \(4 &lt; x &lt; 5\) e \(1 &lt; y &lt; 2\), la differenza \(x - y\) sta tra \(4 - 2 = 2\) e \(5 - 1 = 4\).</p>
+<p><strong>Moltiplicare: solo tra positivi.</strong> Se \(0 &lt; a &lt; b\) e \(0 &lt; c &lt; d\), allora \(ac &lt; bc &lt; bd\). Se la base di un rettangolo misura tra \(4{,}9\) e \(5{,}1\) m e l'altezza tra \(1{,}9\) e \(2{,}1\) m, l'area sta tra \(9{,}31\) e \(10{,}71\) m².</p>
+<p><strong>Elevare al quadrato: solo tra numeri non negativi.</strong> Lì l'ordine si conserva in entrambi i versi: \(a &lt; b \Leftrightarrow a^2 &lt; b^2\). L'andata è il caso precedente con \(c = a\) e \(d = b\) (se \(a = 0\) dice solo che \(b^2\) è positivo). Per il ritorno: se fosse \(a \geq b\) si avrebbe \(a^2 \geq b^2\). Con i negativi non funziona: \(-3 &lt; 2\), ma \(9 > 4\).</p>
+<p><strong>Passare ai reciproci: tra positivi, il verso si inverte.</strong> Se \(0 &lt; a &lt; b\), dividendo i due lati per \(ab\), che è positivo, resta \(\frac{1}{b} &lt; \frac{1}{a}\). Più grande è il denominatore, più piccola è la frazione.</p>
+<p>Infine un metodo per <em>dimostrare</em> una disuguaglianza: portare tutto da una parte e guardare il segno. Per esempio, per ogni \(a\) e \(b\) vale \(a^2 + b^2 \geq 2ab\), perché la differenza è un quadrato:</p>
+\[ a^2 + b^2 - 2ab = (a - b)^2 \geq 0 \]
+<p>L'uguaglianza si ha solo quando \(a = b\).</p>
+</section>

@@ -1,0 +1,244 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 11</p>
+<h1>Esponenziali e logaritmi</h1>
+
+<p class="lead">Un logaritmo è la risposta a una domanda: quante volte? Quante volte bisogna moltiplicare per 2, partendo da 1, per arrivare a 1024? Dieci. Le proprietà dei logaritmi, che a scuola sono un elenco da ricordare, sono le regole delle potenze guardate dalla parte dell'esponente.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>1000 € al 4% di interesse composto diventano \(1000 \cdot 1{,}04^n\) dopo \(n\) anni (Capitolo 0, paragrafo 6.7). Quanto si ha dopo 10 anni si calcola e basta: 1480,24 €. Di solito però interessa la domanda opposta: dopo quanti anni il capitale raddoppia? Bisogna trovare \(x\) in</p>
+\[ 1{,}04^x = 2 \]
+<p>Qui l'incognita sta nell'esponente. Le mosse dei Capitoli 4, 5 e 6, cioè somme, prodotti, potenze e radici, agiscono sulla base e non la raggiungono. Serve un'operazione nuova, che dal risultato di una potenza risalga all'esponente. È il logaritmo.</p>
+<p>Insieme, l'esponenziale e il logaritmo descrivono tutto ciò che cresce o cala in proporzione a quanto ce n'è già: capitali, popolazioni, sostanze radioattive, farmaci nel sangue, oggetti che si raffreddano.</p>
+<p>Dove si usa dopo: il numero \(e\) torna nei numeri complessi (Capitolo 13), nella curva a campana (Capitolo 15) e nei limiti (Capitolo 16); \(e^x\) è la funzione più semplice da derivare (Capitolo 17); le equazioni differenziali del Capitolo 18 hanno quasi tutte un esponenziale nella soluzione.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP0}}">Capitolo 0</a> servono le potenze (parte 4) e gli aumenti percentuali scritti come moltiplicazioni (6.2). Dal <a href="{{CAP5}}">Capitolo 5</a> gli esponenti frazionari (parte 5). Dal <a href="{{CAP10}}">Capitolo 10</a> la funzione inversa e le trasformazioni dei grafici. Le equazioni e le disequazioni usano i Capitoli <a href="{{CAP4}}">4</a> e <a href="{{CAP6}}">6</a>. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Un capitale cresce del 7% all'anno. Perché per passare da 1000 a 2000 € e da 2000 a 4000 € ci mette lo stesso tempo?</li>
+  <li>Una banca accredita gli interessi ogni secondo invece che ogni giorno. Perché non si guadagna quasi niente in più?</li>
+  <li>Perché \(\log_2(-8)\) non esiste, e invece un logaritmo può valere \(-8\)?</li>
+  <li>Perché il logaritmo di un prodotto è la somma dei logaritmi?</li>
+  <li>Perché \(\left(\frac{1}{2}\right)^x &lt; \frac{1}{8}\) dà \(x > 3\), con il verso cambiato?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.5, 2.1, 3.1, 3.3 e 5.1.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#esponenziale">La funzione esponenziale</a></li>
+  <li><a href="#numero-e">Il numero e</a></li>
+  <li><a href="#logaritmo">Il logaritmo</a></li>
+  <li><a href="#equazioni">Equazioni</a></li>
+  <li><a href="#disequazioni">Disequazioni</a></li>
+  <li><a href="#modelli">Modelli</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="esponenziale">
+<h2><span class="n">1</span>La funzione esponenziale</h2>
+
+<h3><span class="n">1.1</span>Raddoppiare a ogni passo</h3>
+<p>Una colonia di batteri raddoppia ogni ora. Se all'inizio sono mille, contando in migliaia: 1, 2, 4, 8, 16.</p>
+<figure class="narrow">
+<!--FIG:raddoppi-->
+<figcaption>In blu ciò che c'era un'ora prima, in giallo ciò che si è aggiunto. I due pezzi sono sempre uguali: l'aumento cresce insieme alla quantità.</figcaption>
+</figure>
+<p>Nella crescita lineare (Capitolo 8, paragrafo 2.3) a ogni passo si <em>aggiunge</em> sempre la stessa quantità. Qui a ogni passo si <em>moltiplica</em> sempre per lo stesso numero.</p>
+<div class="rule-box">
+  <p class="tag">Crescita esponenziale</p>
+  \[ f(n) = C \cdot a^n \]
+  <p>\(C\) è il valore iniziale, perché \(a^0 = 1\). \(a\) è il <strong>fattore</strong> di un passo: ogni valore è il precedente per \(a\).</p>
+</div>
+<p>È una progressione geometrica (Capitolo 10, paragrafo 6.3). Una percentuale fissa per passo è un fattore fisso (Capitolo 0, paragrafo 6.2): il 4% in più è \(a = 1{,}04\), il 15% in meno è \(a = 0{,}85\).</p>
+<p>«Esponenziale» quindi non vuol dire «veloce». Con il 4% in dieci anni si guadagna il 48%, e in un grafico corto la crescita sembra una retta. Vuol dire che l'aumento di un passo è proporzionale a quanto c'è già:</p>
+\[ a^{n+1} - a^n = a^n \cdot (a - 1) \]
+<p>Con \(a = 2\) l'aumento è proprio \(a^n\), i pezzi gialli della figura. Con \(a = 1{,}04\) è \(0{,}04 \cdot a^n\).</p>
+<p>Quando i passi sono molti, l'intuizione sbaglia. Un foglio spesso 0,1 mm, se si potesse piegare 42 volte, sarebbe spesso \(0{,}1 \cdot 2^{42}\) mm: circa 440&nbsp;000 km, più della distanza media della Luna (384 400 km). Con 41 pieghe si arriva a 220&nbsp;000. Un solo raddoppio aggiunge più di tutti i precedenti messi insieme, perché \(1 + 2 + 4 + \ldots + 2^{n-1} = 2^n - 1\) (Capitolo 2, paragrafo 4.7).</p>
+
+<h3><span class="n">1.2</span>Da esponenti interi a esponenti reali</h3>
+<p>\(1{,}04^n\) dà il capitale dopo \(n\) anni interi. E dopo sei mesi? Sia \(k\) il fattore di mezzo anno, uguale per le due metà. Due mezzi anni fanno un anno, quindi</p>
+\[ k \cdot k = 1{,}04 \qquad k = \sqrt{1{,}04} \approx 1{,}0198 \]
+<p>Non 1,02: due aumenti del 2% danno 1,0404. Questo è il significato dell'esponente frazionario scelto nel Capitolo 5 (5.1 e 5.2): \(a^{1/2}\) è il fattore di mezzo passo, \(a^{1/8}\) il fattore di un ottavo di passo. Con passi più corti i punti del grafico si infittiscono.</p>
+<figure class="wide">
+<!--FIG:infittire-->
+<figcaption>I punti di \(2^x\) per \(x\) multiplo di 1, di \(\frac{1}{2}\) e di \(\frac{1}{8}\). Ogni punto nuovo cade tra due vecchi, sulla stessa curva.</figcaption>
+</figure>
+<p>Restano gli esponenti che non sono frazioni. Per \(2^{\sqrt{2}}\) si stringe l'esponente tra decimali (Capitolo 5, paragrafo 5.3): sta tra \(2^{1{,}41} \approx 2{,}657\) e \(2^{1{,}42} \approx 2{,}676\), poi tra \(2^{1{,}4142}\) e \(2^{1{,}4143}\), che cominciano entrambi con 2,665.</p>
+<p>Il metodo funziona se esponenti più grandi danno potenze più grandi. Per \(a > 1\) è così, e il motivo è un prodotto. Una potenza di \(a\) con esponente razionale positivo è maggiore di 1: lo è \(a^m\), prodotto di fattori maggiori di 1, e lo è la sua radice \(n\)-esima, perché le potenze di un numero positivo che non supera 1 non superano 1. Allora, se \(r &lt; s\),</p>
+\[ a^s = a^r \cdot a^{s - r} > a^r \]
+<p>perché \(a^r\) viene moltiplicato per un numero maggiore di 1.</p>
+<div class="rule-box">
+  <p class="tag">Funzione esponenziale</p>
+  <p>Per ogni base \(a > 0\), con \(a \neq 1\), è la funzione \(f(x) = a^x\), definita per ogni \(x\) reale. Le regole del Capitolo 0 restano valide:</p>
+  \[ \begin{aligned} a^x \cdot a^y &= a^{x + y} & \frac{a^x}{a^y} &= a^{x - y} \\ (a^x)^y &= a^{xy} & a^x \cdot b^x &= (ab)^x \end{aligned} \]
+</div>
+<p>La base deve essere positiva, altrimenti gli esponenti frazionari perdono senso: \((-2)^{1/2}\) sarebbe la radice di un negativo. Si esclude 1 perché \(1^x\) vale sempre 1, e non c'è niente da studiare.</p>
+<p class="idea">La prima regola è il cuore del capitolo: l'esponenziale trasforma somme in prodotti. A passi uguali sull'asse \(x\) corrispondono moltiplicazioni per lo stesso numero sull'asse \(y\).</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Due cose si usano senza dimostrarle: che gli intervalli sempre più stretti individuino un numero, e uno solo, e che le regole valgano anche per gli esponenti irrazionali. La prima è la completezza dei numeri reali (Capitolo 22), la seconda si ottiene con i limiti (Capitolo 16).</p>
+</div>
+
+<h3><span class="n">1.3</span>Il grafico e le proprietà</h3>
+<figure>
+<!--FIG:grafici_esp-->
+<figcaption>In blu due basi maggiori di 1, in rosso una base minore di 1. Tutti i grafici passano per \((0, 1)\). La curva rossa è \(2^x\) specchiata.</figcaption>
+</figure>
+<p>Ogni cosa che si vede ha un motivo.</p>
+<ul>
+  <li><strong>Passano tutti per \((0, 1)\) e per \((1, a)\)</strong>, perché \(a^0 = 1\) e \(a^1 = a\).</li>
+  <li><strong>Non toccano mai l'asse \(x\) e non vanno sotto.</strong> \(a^x \cdot a^{-x} = a^0 = 1\): se \(a^x\) fosse zero, il prodotto non potrebbe fare 1. E \(a^x\) è il quadrato di \(a^{x/2}\), quindi non è negativo.</li>
+  <li><strong>Con \(a > 1\) si sale.</strong> È il ragionamento del paragrafo 1.2: andare a destra moltiplica per un numero maggiore di 1.</li>
+  <li><strong>Con \(0 &lt; a &lt; 1\) si scende.</strong> \(\left(\frac{1}{2}\right)^x = 2^{-x}\), cioè \(2^x\) con \(-x\) al posto di \(x\): il grafico si specchia rispetto all'asse \(y\) (Capitolo 10, paragrafo 3.3), e una salita allo specchio è una discesa.</li>
+  <li><strong>Con \(a > 1\) si supera qualunque altezza.</strong> A ogni passo si aggiunge \(a^n(a - 1)\), che è almeno \(a - 1\). Dopo \(n\) passi si è arrivati almeno a \(1 + n(a - 1)\), e con \(n\) abbastanza grande si supera qualunque numero.</li>
+  <li><strong>Dall'altra parte ci si avvicina a zero quanto si vuole.</strong> \(a^{-n} = \frac{1}{a^n}\), e il denominatore supera qualunque numero. L'asse \(x\) è un asintoto, come quelli dell'iperbole (Capitolo 9, paragrafo 5.2).</li>
+  <li><strong>Una base più grande sta sopra a destra e sotto a sinistra.</strong> \(\frac{3^x}{2^x} = \left(\frac{3}{2}\right)^x\) è maggiore di 1 per \(x > 0\) e minore di 1 per \(x &lt; 0\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Proprietà di \(a^x\)</p>
+  <p>Dominio \(\mathbb{R}\), immagine \((0, +\infty)\). Strettamente crescente se \(a > 1\), strettamente decrescente se \(0 &lt; a &lt; 1\). In entrambi i casi è iniettiva:</p>
+  \[ a^{x_1} = a^{x_2} \ \Leftrightarrow\ x_1 = x_2 \]
+</div>
+<p>L'iniettività segue dalla crescita (Capitolo 10, paragrafo 5.5): se gli esponenti sono diversi, uno è più grande dell'altro, e le potenze pure sono diverse. Che l'immagine sia <em>tutto</em> \((0, +\infty)\), senza valori saltati, è un fatto di continuità, e il teorema che lo garantisce è nel Capitolo 16 (paragrafo 4.4). Qui lo usiamo.</p>
+
+<h3><span class="n">1.4</span>Esponenziale contro potenza</h3>
+<p>\(x^2\) e \(2^x\) usano gli stessi segni in posti scambiati. In \(x^2\) varia la base, in \(2^x\) varia l'esponente. Quale cresce di più?</p>
+<figure>
+<!--FIG:esp_potenza-->
+<figcaption>Per \(x > 0\) si incontrano in 2 e in 4. Dopo il 4, \(2^x\) si stacca. Le due scale sono diverse: in verticale un quadretto vale 4.</figcaption>
+</figure>
+<p>Il motivo si vede confrontando un passo, da \(x\) a \(x + 1\). \(2^x\) viene moltiplicato per 2, sempre. \(x^2\) viene moltiplicato per</p>
+\[ \left(\frac{x + 1}{x}\right)^2 = \left(1 + \frac{1}{x}\right)^2 \]
+<p>che vale 4 per \(x = 1\), ma 1,56 per \(x = 4\) e 1,21 per \(x = 10\). Più si va avanti, più si avvicina a 1. Un fattore che resta 2 batte un fattore che si spegne.</p>
+<p>Alzare l'esponente della potenza rimanda il sorpasso, non lo evita. Ecco \(x^{10}\):</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>10</td><td>20</td><td>58</td><td>59</td><td>100</td></tr>
+  <tr><th>\(x^{10}\)</th><td>\(10^{10}\)</td><td>\(1{,}02 \cdot 10^{13}\)</td><td>\(4{,}31 \cdot 10^{17}\)</td><td>\(5{,}11 \cdot 10^{17}\)</td><td>\(10^{20}\)</td></tr>
+  <tr><th>\(2^x\)</th><td>\(1024\)</td><td>\(1{,}05 \cdot 10^6\)</td><td>\(2{,}88 \cdot 10^{17}\)</td><td>\(5{,}76 \cdot 10^{17}\)</td><td>\(1{,}27 \cdot 10^{30}\)</td></tr>
+</table>
+</div>
+<p>In un passo \(x^{10}\) viene moltiplicato per \(\left(1 + \frac{1}{x}\right)^{10}\). Da \(x = 14\) in poi questo fattore è minore di 2, e \(2^x\) comincia a recuperare. Da \(x = 20\) in poi è al massimo 1,63: il rapporto \(\frac{2^x}{x^{10}}\) viene allora moltiplicato a ogni passo per almeno \(\frac{2}{1{,}63}\), più di 1,22. Un numero moltiplicato tante volte per 1,22 supera qualunque soglia (1.3).</p>
+<div class="rule-box">
+  <p class="tag">Confronto</p>
+  <p>Un esponenziale con base \(a > 1\) finisce per superare qualunque potenza \(x^n\), e il rapporto \(\frac{a^x}{x^n}\) cresce oltre ogni limite.</p>
+</div>
+<p>Il ragionamento è lo stesso per ogni \(a\) e ogni \(n\): prima o poi il fattore \(\left(1 + \frac{1}{x}\right)^n\) scende sotto \(a\) e ci resta. Con il linguaggio dei limiti torna nel Capitolo 16, paragrafo 3.7.</p>
+
+<h3><span class="n">1.5</span>Tempo di raddoppio e di dimezzamento</h3>
+<p>Al 7% annuo 1000 € diventano 2000 in poco più di 10 anni: \(1{,}07^{10} \approx 1{,}967\) e \(1{,}07^{10{,}25} \approx 2{,}001\). Per passare da 2000 a 4000 ci vuole di più, visto che la cifra da guadagnare è doppia?</p>
+<figure>
+<!--FIG:raddoppio-->
+<figcaption>\(C \cdot 1{,}07^t\). I gradini hanno tutti la stessa larghezza \(T\), e ognuno raddoppia l'altezza. La cifra da guadagnare è doppia, ma sono doppi anche gli interessi.</figcaption>
+</figure>
+<p>No, lo stesso tempo. Aspettare \(T\) anni, da qualunque momento \(t\) si parta, dà</p>
+\[ a^{t + T} = a^t \cdot a^T \]
+<p>cioè moltiplica il capitale per \(a^T\). Nel fattore \(a^T\) non compaiono né \(t\) né il capitale. Se \(T\) è scelto in modo che \(a^T = 2\), ogni intervallo lungo \(T\) raddoppia.</p>
+<p>Questo tempo si chiama <strong>tempo di raddoppio</strong>. Per una quantità che cala c'è il <strong>tempo di dimezzamento</strong>, detto anche emivita. Conoscendo \(T\) la formula si scrive subito: l'esponente deve aumentare di 1 ogni volta che passa un tempo \(T\), quindi è \(\frac{t}{T}\).</p>
+<div class="rule-box">
+  <p class="tag">Raddoppio e dimezzamento</p>
+  \[ f(t) = C \cdot 2^{t/T} \qquad f(t) = C \cdot \left(\frac{1}{2}\right)^{t/T} \]
+  <p>\(\frac{t}{T}\) è il numero di raddoppi, o di dimezzamenti, avvenuti nel tempo \(t\). Può non essere intero.</p>
+</div>
+<p>Un farmaco ha emivita di 6 ore e la dose è 200 mg. Dopo 12 ore ne restano 50. Dopo 9 ore i dimezzamenti sono stati uno e mezzo:</p>
+\[ 200 \cdot \left(\frac{1}{2}\right)^{1{,}5} = \frac{200}{2\sqrt{2}} \approx 70{,}7 \text{ mg} \]
+<p>Non 75, che sarebbe la metà strada tra 100 e 50: in un calo esponenziale la prima metà del tempo toglie di più. Dopo 5 dimezzamenti resta \(\frac{1}{32}\), circa il 3%.</p>
+<p>Finora \(T\) è stato trovato per tentativi. Per calcolarlo bisogna risolvere \(1{,}07^T = 2\), ed è il compito della parte 3.</p>
+</section>
+
+<section id="numero-e">
+<h2><span class="n">2</span>Il numero e</h2>
+
+<h3><span class="n">2.1</span>Capitalizzare sempre più spesso</h3>
+<p>Una banca immaginaria offre il 100% all'anno. Con 1 € a fine anno se ne hanno 2. Una seconda banca offre lo stesso tasso ma accredita il 50% ogni sei mesi: nel secondo semestre fruttano anche i primi 50 centesimi, e si arriva a \(1{,}5^2 = 2{,}25\) €. Con quattro accrediti del 25% si arriva a \(1{,}25^4 \approx 2{,}44\). E accreditando ogni giorno, ogni secondo, di continuo?</p>
+<figure>
+<!--FIG:spezzate-->
+<figcaption>1 € al 100% annuo, con 1, 2 e 4 accrediti. Tra un accredito e l'altro si guadagna in modo costante; a ogni accredito la spezzata piega verso l'alto. In blu la curva a cui le spezzate si avvicinano. L'asse verticale parte da 1.</figcaption>
+</figure>
+<p>Con \(n\) accrediti ognuno vale \(\frac{1}{n}\), e il fattore di un anno è</p>
+\[ \left(1 + \frac{1}{n}\right)^n \]
+<div class="scroll">
+<table>
+  <tr><th>Un accredito ogni</th><th>\(n\)</th><th>Dopo un anno</th></tr>
+  <tr><td>anno</td><td>1</td><td>2</td></tr>
+  <tr><td>sei mesi</td><td>2</td><td>2,25</td></tr>
+  <tr><td>mese</td><td>12</td><td>2,613035…</td></tr>
+  <tr><td>giorno</td><td>365</td><td>2,714567…</td></tr>
+  <tr><td>ora</td><td>8760</td><td>2,718126…</td></tr>
+  <tr><td>minuto</td><td>525 600</td><td>2,718279…</td></tr>
+</table>
+</div>
+<p>I valori salgono, ma sempre meno: dal giorno all'ora il guadagno in più è di quattro millesimi di euro. La base \(1 + \frac{1}{n}\) scende verso 1 mentre l'esponente sale, e i due effetti si tengono in equilibrio.</p>
+<p>Che non si possa superare una certa cifra si dimostra ragionando sugli sconti. Prendiamo \(n = 99\) e guardiamo il reciproco della base:</p>
+\[ \frac{1}{1 + \frac{1}{99}} = \frac{99}{100} = 1 - \frac{1}{100} \]
+<p>Dividere per \(1 + \frac{1}{99}\) è fare uno sconto dell'1%. Cinquanta sconti dell'1%, uno dopo l'altro, tolgono meno del 50%, perché dal secondo in poi l'1% si calcola su un prezzo già ribassato (Capitolo 0, paragrafo 6.4). Quindi \(0{,}99^{50} > \frac{1}{2}\), e il suo quadrato \(0{,}99^{100}\) è maggiore di \(\frac{1}{4}\). Passando ai reciproci:</p>
+\[ \left(1 + \tfrac{1}{99}\right)^{99} &lt; \left(1 + \tfrac{1}{99}\right)^{100} &lt; 4 \]
+<p>Con un altro \(n\) cambia solo il conto: ogni sconto è di \(\frac{1}{n + 1}\), e \(\frac{n + 1}{2}\) sconti tolgono al massimo la metà (se \(n\) è pari se ne fanno \(\frac{n}{2}\)). Nessun numero di accrediti fa arrivare a 4 €.</p>
+<p>Una successione che cresce sempre e non supera una certa quota si avvicina a un numero preciso. È un teorema, e si dimostra nel Capitolo 16 (paragrafo 1.6).</p>
+<div class="rule-box">
+  <p class="tag">Il numero e</p>
+  <p>È il numero a cui si avvicina \(\left(1 + \frac{1}{n}\right)^n\) quando \(n\) cresce:</p>
+  \[ e = 2{,}718281828459\ldots \]
+</div>
+<p>Come \(\sqrt{2}\) e \(\pi\), \(e\) non è una frazione: il gruppo 1828 si ripete due volte per caso, poi le cifre continuano senza periodo. La dimostrazione è in Analisi 1, nella Parte III.</p>
+
+<h3><span class="n">2.2</span>Perché questa base è speciale</h3>
+<p>Le spezzate dicono anche un'altra cosa. In un tratto che parte dall'altezza \(y\) e dura \(\frac{1}{n}\) di anno si guadagna \(\frac{y}{n}\). La sua pendenza (Capitolo 8, paragrafo 2.1) è</p>
+\[ \frac{y}{n} : \frac{1}{n} = y \]
+<p>Ogni tratto ha pendenza uguale all'altezza da cui parte. La curva limite dovrebbe quindi avere, in <em>ogni</em> punto, pendenza uguale alla propria altezza. Controlliamo con i numeri.</p>
+<p>La pendenza di \(y = a^x\) nel punto \((0, 1)\) si stima prendendo un secondo punto molto vicino, di ascissa \(h\):</p>
+\[ \frac{a^h - 1}{h} \]
+<div class="scroll">
+<table>
+  <tr><th>\(h\)</th><th>base 2</th><th>base \(e\)</th><th>base 3</th></tr>
+  <tr><td>0,1</td><td>0,718</td><td>1,052</td><td>1,161</td></tr>
+  <tr><td>0,01</td><td>0,696</td><td>1,005</td><td>1,105</td></tr>
+  <tr><td>0,001</td><td>0,693</td><td>1,001</td><td>1,099</td></tr>
+</table>
+</div>
+<p>Con base 2 la pendenza è circa 0,69, con base 3 circa 1,10. La base che dà 1 sta in mezzo. Che sia proprio \(e\) lo suggerisce la definizione: se \(h = \frac{1}{n}\) è piccolo, \((1 + h)^{1/h} \approx e\). Elevando a \(h\) si ha \(1 + h \approx e^h\), cioè \(\frac{e^h - 1}{h} \approx 1\).</p>
+<figure class="wide">
+<!--FIG:pendenza-->
+<figcaption>A destra, ingrandito dieci volte, ciò che succede vicino a \((0, 1)\). Le tre curve sembrano rette, con pendenze 0,69, 1 e 1,10. La retta gialla è \(y = 1 + x\): \(e^x\) è l'unica che ci si appoggia.</figcaption>
+</figure>
+<p>Per gli altri punti non serve rifare la tabella. Partendo da un \(x\) qualsiasi:</p>
+\[ \frac{a^{x + h} - a^x}{h} = a^x \cdot \frac{a^h - 1}{h} \]
+<p>La pendenza in \(x\) è quella nell'origine moltiplicata per l'altezza \(a^x\). Con base 2 bisogna portarsi dietro il fattore 0,69, con base 3 il fattore 1,10. Con base \(e\) il fattore è 1.</p>
+<div class="rule-box">
+  <p class="tag">La proprietà di \(e^x\)</p>
+  <p>In ogni punto il grafico di \(y = e^x\) ha <strong>pendenza uguale all'altezza</strong>.</p>
+</div>
+<figure>
+<!--FIG:tangenti-->
+<figcaption>Le tangenti in tre punti. In ogni triangolo la pendenza, altezza diviso base, è uguale all'altezza: quindi la base è sempre 1.</figcaption>
+</figure>
+<p>È il motivo per cui la matematica preferisce questa base, che a prima vista è la più scomoda. Quando si studia come cambia una quantità, con \(e\) i fattori correttivi spariscono. Il Capitolo 17 partirà da qui.</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>I numeri di questa parte sono un indizio forte, non una dimostrazione. Mancano tre cose: che \(\left(1 + \frac{1}{n}\right)^n\) cresca davvero sempre e si avvicini a un numero solo (Capitolo 16, 1.6); che \(\frac{e^h - 1}{h}\) si avvicini proprio a 1 (Capitolo 16, 3.6); che cosa sia, con precisione, la pendenza di una curva in un punto (Capitolo 17, 1.2, e per \(e^x\) 2.6).</p>
+</div>
+
+<h3><span class="n">2.3</span>Un tasso qualsiasi</h3>
+<p>Il 100% serviva a tenere puliti i conti. Con un tasso \(r\) (per il 4%, \(r = 0{,}04\)) e \(n\) accrediti, ogni accredito è \(\frac{r}{n}\). Per ritrovare la forma nota si pone \(m = \frac{n}{r}\), così \(\frac{r}{n} = \frac{1}{m}\) e \(n = mr\):</p>
+\[ \left(1 + \frac{r}{n}\right)^n = \left(1 + \frac{1}{m}\right)^{mr} = \left[\left(1 + \frac{1}{m}\right)^m\right]^r \]
+<p>Se \(n\) cresce, cresce anche \(m\), e la parentesi quadra si avvicina a \(e\). In un anno il fattore è \(e^r\), in \(t\) anni \((e^r)^t = e^{rt}\).</p>
+<div class="rule-box">
+  <p class="tag">Crescita continua</p>
+  <p>Un capitale \(C\) al tasso annuo \(r\), con interessi accreditati di continuo, dopo \(t\) anni vale</p>
+  \[ C \cdot e^{rt} \]
+</div>
+<p>Qui \(m\) può non essere intero, e per un calo \(r\) è negativo: che il risultato non cambi si controlla nel Capitolo 16, paragrafo 3.6.</p>
+<p>In un anno, 1000 € al 4% diventano 1040 € con un accredito solo, 1040,74 con accrediti mensili, 1040,81 con accredito continuo. Con i tassi normali la frequenza conta poco. Con quelli alti conta: «il 12% annuo, addebitato ogni mese» significa l'1% al mese, cioè \(1{,}01^{12} \approx 1{,}1268\). Il costo vero è il 12,68%. Nei contratti il primo numero è il TAN; il secondo, con l'aggiunta delle spese, è il TAEG.</p>
+<p><strong>Una disuguaglianza utile.</strong> Per \(x > 0\), \(n\) aumenti di \(\frac{x}{n}\) uno dopo l'altro danno almeno l'aumento \(x\) in una volta sola. Per \(x\) tra \(-1\) e 0, \(n\) sconti tolgono al massimo quanto uno sconto solo. In tutti e due i casi \(\left(1 + \frac{x}{n}\right)^n \geq 1 + x\), e quindi</p>
+\[ e^x \geq 1 + x \]
+<p>Per \(x \leq -1\) è vera lo stesso, perché a destra non c'è un numero positivo. È ciò che mostra la figura delle pendenze: la curva sta sopra la retta e la tocca solo in \((0, 1)\). Che la tocchi solo lì si vede usando la disuguaglianza con \(\frac{x}{2}\): per \(x > -2\)</p>
+\[ \begin{aligned} e^x = \left(e^{x/2}\right)^2 &\geq \left(1 + \frac{x}{2}\right)^2 \\ &= 1 + x + \frac{x^2}{4} \end{aligned} \]
+<p>e l'ultimo termine è zero solo per \(x = 0\).</p>
+</section>

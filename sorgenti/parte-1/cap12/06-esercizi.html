@@ -1,0 +1,399 @@
+<section id="errori">
+<h2><span class="n">6</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Distribuire il seno su una somma</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sin(\alpha + \beta) = \sin\alpha + \sin\beta\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta\)</p>
+    <p class="why">Come accorgersene: con due angoli di 90° il primo membro è \(\sin 180° = 0\), il secondo 2. E nessun seno vale 2.</p>
+  </div>
+  <div class="err">
+    <h3>Lasciare la calcolatrice nel modo sbagliato</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sin 30° = -0{,}988\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\sin 30° = 0{,}5\). Il primo è il seno di 30 radianti.</p>
+    <p class="why">Come accorgersene: 30° è nel primo quadrante, il seno non può essere negativo. Prima di un calcolo si prova con un valore noto.</p>
+  </div>
+  <div class="err">
+    <h3>Dimenticare il segno nella relazione fondamentale</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sin x = \frac{3}{5}\), quindi \(\cos x = \frac{4}{5}\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\cos x = \pm\frac{4}{5}\), e il segno lo dice il quadrante.</p>
+    <p class="why">Come accorgersene: all'altezza \(\frac{3}{5}\) la circonferenza ha due punti.</p>
+  </div>
+  <div class="err">
+    <h3>Fermarsi al valore della calcolatrice</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sin x = \frac{1}{2}\), quindi \(x = \frac{\pi}{6} + 2k\pi\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x = \frac{\pi}{6} + 2k\pi\) oppure \(x = \frac{5\pi}{6} + 2k\pi\)</p>
+    <p class="why">Come accorgersene: si disegna la retta \(y = \frac{1}{2}\) e si contano i punti.</p>
+  </div>
+  <div class="err">
+    <h3>Dividere l'angolo e non il periodo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\cos 2x = \frac{1}{2}\), quindi \(x = \pm\frac{\pi}{6} + 2k\pi\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(2x = \pm\frac{\pi}{3} + 2k\pi\), quindi \(x = \pm\frac{\pi}{6} + k\pi\).</p>
+    <p class="why">Come accorgersene: \(x = \frac{7\pi}{6}\) è una soluzione, perché \(\cos\frac{7\pi}{3} = \frac{1}{2}\), e nel primo elenco manca.</p>
+  </div>
+  <div class="err">
+    <h3>Semplificare una funzione che può essere zero</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sin x\cos x = \sin x\), quindi \(\cos x = 1\), quindi \(x = 2k\pi\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\sin x(\cos x - 1) = 0\), quindi \(x = k\pi\).</p>
+    <p class="why">Come accorgersene: con \(x = \pi\) l'equazione dice \(0 = 0\). La soluzione c'era.</p>
+  </div>
+  <div class="err">
+    <h3>Trattare l'arcoseno come un annullamento, o come un reciproco</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\arcsin(\sin\pi) = \pi\), e \(\sin^{-1} y = \frac{1}{\sin y}\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\arcsin(\sin\pi) = \arcsin 0 = 0\), e \(\sin^{-1}\) è un altro modo di scrivere \(\arcsin\).</p>
+    <p class="why">Come accorgersene: un arcoseno sta sempre tra \(-\frac{\pi}{2}\) e \(\frac{\pi}{2}\).</p>
+  </div>
+  <div class="err">
+    <h3>Leggere lo spostamento senza raccogliere</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sin\left(2x - \frac{\pi}{3}\right)\) è \(\sin 2x\) spostato di \(\frac{\pi}{3}\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>È spostato di \(\frac{\pi}{6}\), perché \(2x - \frac{\pi}{3} = 2\left(x - \frac{\pi}{6}\right)\).</p>
+    <p class="why">Come accorgersene: si cerca dove l'argomento vale zero.</p>
+  </div>
+  <div class="err">
+    <h3>Trovare un angolo ottuso con il teorema dei seni</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>In un triangolo di lati 7, 8 e 13 si trova \(\sin\gamma \approx 0{,}866\) per l'angolo opposto a 13, quindi \(\gamma = 60°\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\cos\gamma = \frac{49 + 64 - 169}{112} = -\frac{1}{2}\), quindi \(\gamma = 120°\).</p>
+    <p class="why">Come accorgersene: \(7^2 + 8^2\) è minore di \(13^2\), quindi l'angolo è ottuso.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">7</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione, e quasi sempre comincia con una circonferenza o un triangolo disegnato. La calcolatrice serve solo dove si chiede un valore approssimato.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Un triangolo rettangolo ha i cateti lunghi 8 e 15. Trova seno, coseno e tangente dell'angolo opposto al lato 8. Poi scrivi, senza altri calcoli, quelli dell'altro angolo acuto.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>L'ipotenusa è \(\sqrt{64 + 225} = 17\). Quindi \(\sin\alpha = \frac{8}{17}\), \(\cos\alpha = \frac{15}{17}\), \(\tan\alpha = \frac{8}{15}\).</p>
+    <p>Per l'altro angolo il cateto opposto e quello adiacente si scambiano: \(\frac{15}{17}\), \(\frac{8}{17}\), \(\frac{15}{8}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">a) Converti 75° in radianti e \(\frac{7\pi}{6}\) in gradi.<br>b) Un pendolo lungo 1,5 metri oscilla da un estremo all'altro di 24°. Quanto è lungo l'arco percorso?<br>c) Un settore di raggio 4 ha area 12. Quanti radianti misura il suo angolo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(75 \cdot \frac{\pi}{180} = \frac{5\pi}{12}\). \(\frac{7\pi}{6}\) sono sette sesti di 180°: 210°.</p>
+    <p>b) \(24° = \frac{2\pi}{15}\), e l'arco è \(1{,}5 \cdot \frac{2\pi}{15} = \frac{\pi}{5} \approx 0{,}63\) metri.</p>
+    <p>c) \(\frac{1}{2} \cdot 16 \cdot \alpha = 12\), quindi \(\alpha = 1{,}5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Calcola, dicendo quale simmetria usi:<br>a) \(\sin\frac{7\pi}{6}\)<br>b) \(\cos\left(-\frac{3\pi}{4}\right)\)<br>c) \(\tan\frac{5\pi}{3}\)<br>d) \(\sin\frac{23\pi}{6}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(\frac{7\pi}{6} = \pi + \frac{\pi}{6}\), mezzo giro: \(-\frac{1}{2}\).</p>
+    <p>b) Il ribaltamento rispetto all'asse \(x\) non cambia il coseno: \(\cos\frac{3\pi}{4}\). E \(\frac{3\pi}{4} = \pi - \frac{\pi}{4}\), ribaltato a sinistra: \(-\frac{\sqrt{2}}{2}\).</p>
+    <p>c) \(\frac{5\pi}{3} = 2\pi - \frac{\pi}{3}\), lo stesso punto di \(-\frac{\pi}{3}\). Il seno cambia segno, il coseno no: \(-\sqrt{3}\).</p>
+    <p>d) \(\frac{23\pi}{6} = 4\pi - \frac{\pi}{6}\), lo stesso punto di \(-\frac{\pi}{6}\): \(-\frac{1}{2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">\(\tan x = -2\) e \(\frac{\pi}{2} &lt; x &lt; \pi\). Trova \(\cos x\) e \(\sin x\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\cos^2 x = \frac{1}{1 + \tan^2 x} = \frac{1}{5}\). Nel secondo quadrante il coseno è negativo: \(\cos x = -\frac{1}{\sqrt{5}} = -\frac{\sqrt{5}}{5}\).</p>
+    <p>\(\sin x = \tan x\cos x = \frac{2\sqrt{5}}{5}\), positivo come deve essere.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">a) Trova le coordinate polari di \((-2, -2\sqrt{3})\).<br>b) Trova le coordinate cartesiane del punto con \(r = 6\) e \(\theta = \frac{3\pi}{4}\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(r = \sqrt{4 + 12} = 4\). Il rapporto \(\frac{y}{x}\) è \(\sqrt{3}\), come per \(\frac{\pi}{3}\), ma il punto è nel terzo quadrante: \(\theta = \pi + \frac{\pi}{3} = \frac{4\pi}{3}\).</p>
+    <p>b) \(x = 6 \cdot \left(-\frac{\sqrt{2}}{2}\right) = -3\sqrt{2}\) e \(y = 6 \cdot \frac{\sqrt{2}}{2} = 3\sqrt{2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Calcola:<br>a) \(\arccos\left(-\frac{\sqrt{3}}{2}\right)\)<br>b) \(\arcsin\left(\sin\frac{3\pi}{4}\right)\)<br>c) \(\sin(\arctan 2)\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) L'angolo in \([0, \pi]\) con quel coseno: \(\frac{5\pi}{6}\).</p>
+    <p>b) \(\sin\frac{3\pi}{4} = \frac{\sqrt{2}}{2}\), e l'angolo in \(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\) con quel seno è \(\frac{\pi}{4}\).</p>
+    <p>c) Triangolo con cateto adiacente 1 e opposto 2: l'ipotenusa è \(\sqrt{5}\), il seno \(\frac{2}{\sqrt{5}}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Calcola il valore esatto di \(\tan 15°\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(15° = 45° - 30°\), e \(\tan 30° = \frac{1}{\sqrt{3}}\):</p>
+    \[ \frac{1 - \frac{1}{\sqrt{3}}}{1 + \frac{1}{\sqrt{3}}} = \frac{\sqrt{3} - 1}{\sqrt{3} + 1} = \frac{(\sqrt{3} - 1)^2}{2} = 2 - \sqrt{3} \]
+    <p>Nel penultimo passaggio si è moltiplicato sopra e sotto per \(\sqrt{3} - 1\) (Capitolo 5, paragrafo 4.2).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">Risolvi. Per ciascuna, quante soluzioni ci sono in \([0, 2\pi)\)?<br>a) \(2\cos x + \sqrt{2} = 0\)<br>b) \(\tan 3x = 1\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(\cos x = -\frac{\sqrt{2}}{2}\), quindi \(x = \pm\frac{3\pi}{4} + 2k\pi\). In un giro sono due: \(\frac{3\pi}{4}\) e \(\frac{5\pi}{4}\).</p>
+    <p>b) \(3x = \frac{\pi}{4} + k\pi\), quindi \(x = \frac{\pi}{12} + \frac{k\pi}{3}\). Il passo è \(\frac{\pi}{3}\), che sta sei volte in \(2\pi\): sono sei.</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="9">In un porto l'alta marea è alle 2, con il livello a 3,4 metri. La bassa marea è alle 8, a 0,8 metri. Scrivi il livello \(h(t)\) come un'onda. Quanto vale alle 4? A che ora passa per la quota media, scendendo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La quota media è \(\frac{3{,}4 + 0{,}8}{2} = 2{,}1\), l'ampiezza \(1{,}3\). Dal massimo al minimo passa mezzo periodo, quindi \(T = 12\) e \(\omega = \frac{\pi}{6}\).</p>
+    <p>Il massimo è per \(t = 2\). Conviene un coseno, che parte dal massimo, spostato a destra di 2:</p>
+    \[ h(t) = 2{,}1 + 1{,}3\cos\left(\frac{\pi}{6}(t - 2)\right) \]
+    <p>Alle 4: \(2{,}1 + 1{,}3 \cdot \cos\frac{\pi}{3} = 2{,}75\) metri. La quota media si ha quando il coseno è zero, cioè un quarto di periodo dopo il massimo: alle 5.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">In una semicirconferenza di raggio 1 si disegna un rettangolo con la base sul diametro e gli altri due vertici sulla curva. Qual è l'area più grande che può avere?</p>
+  <figure>
+  <!--FIG:rettangolo-->
+  <figcaption>L'angolo \(x\) decide il rettangolo.</figcaption>
+  </figure>
+  <details><summary>Soluzione</summary><div>
+    <p>Il vertice in alto a destra è \((\cos x, \sin x)\). La base è \(2\cos x\), l'altezza \(\sin x\), l'area \(2\sin x\cos x = \sin 2x\).</p>
+    <p>Un seno vale al massimo 1, e qui succede per \(2x = \frac{\pi}{2}\). L'area massima è 1, con \(x = \frac{\pi}{4}\): base \(\sqrt{2}\), altezza \(\frac{\sqrt{2}}{2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Calcola \(\cos 15°\) con la formula di bisezione. Nel paragrafo 3.1 si è trovato \(\frac{\sqrt{6} + \sqrt{2}}{4}\). Mostra che i due risultati sono lo stesso numero.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\cos^2 15° = \frac{1 + \cos 30°}{2} = \frac{2 + \sqrt{3}}{4}\), quindi \(\cos 15° = \frac{\sqrt{2 + \sqrt{3}}}{2}\).</p>
+    <p>Il quadrato dell'altro è \(\frac{6 + 2\sqrt{12} + 2}{16} = \frac{8 + 4\sqrt{3}}{16} = \frac{2 + \sqrt{3}}{4}\). I quadrati coincidono e i due numeri sono positivi, quindi sono uguali.</p>
+    <p>Si è semplificato un radicale doppio (Capitolo 5, paragrafo 4.3).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Dimostra che \(\tan x + \frac{1}{\tan x} = \frac{2}{\sin 2x}\). Per quali \(x\) vale?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Dal primo membro, con seno e coseno:</p>
+    \[ \begin{aligned} \frac{\sin x}{\cos x} + \frac{\cos x}{\sin x} &= \frac{\sin^2 x + \cos^2 x}{\sin x\cos x} \\ &= \frac{1}{\sin x\cos x} = \frac{2}{2\sin x\cos x} \end{aligned} \]
+    <p>L'ultimo denominatore è \(\sin 2x\).</p>
+    <p>Servono \(\sin x \neq 0\) e \(\cos x \neq 0\), cioè \(x \neq \frac{k\pi}{2}\). La stessa condizione rende diverso da zero \(\sin 2x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">a) Quanto vale al massimo \(5\sin x + 12\cos x\)?<br>b) L'equazione \(5\sin x + 12\cos x = 14\) ha soluzioni?<br>c) Quanto valgono \(\sin x\) e \(\cos x\) nel punto di massimo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) È un'onda di ampiezza \(\sqrt{25 + 144} = 13\). Il massimo è 13, non 17.</p>
+    <p>b) No, perché 14 è maggiore di 13.</p>
+    <p>c) \(13\sin(x + \varphi)\) è massimo quando \(x + \varphi = \frac{\pi}{2}\), cioè \(x = \frac{\pi}{2} - \varphi\). Allora \(\sin x = \cos\varphi = \frac{5}{13}\) e \(\cos x = \sin\varphi = \frac{12}{13}\). Controllo: \(\frac{25}{13} + \frac{144}{13} = 13\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Risolvi \(\cos 2x + 3\sin x = 2\). Quale delle tre scritture di \(\cos 2x\) conviene, e perché?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Quella con il solo seno, \(1 - 2\sin^2 x\), perché l'altro termine è un seno. Con \(t = \sin x\):</p>
+    \[ 1 - 2t^2 + 3t = 2 \ \Rightarrow\ 2t^2 - 3t + 1 = 0 \]
+    <p>Le radici sono 1 e \(\frac{1}{2}\). Quindi \(x = \frac{\pi}{2} + 2k\pi\), oppure \(x = \frac{\pi}{6} + 2k\pi\), oppure \(x = \frac{5\pi}{6} + 2k\pi\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Risolvi \(\sin^2 x = 2\sin x\cos x + 3\cos^2 x\). Spiega perché qui si può dividere per \(\cos^2 x\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Se \(\cos x = 0\), l'equazione dà \(\sin^2 x = 0\), impossibile perché \(\sin^2 x + \cos^2 x = 1\). Dividendo non si perdono soluzioni.</p>
+    <p>\(\tan^2 x - 2\tan x - 3 = 0\), cioè \((\tan x - 3)(\tan x + 1) = 0\).</p>
+    <p>\(x = \arctan 3 + k\pi\) oppure \(x = -\frac{\pi}{4} + k\pi\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Trova gli errori.<br>a) \(\sin x\cos x = \cos x\), quindi \(\sin x = 1\), quindi \(x = \frac{\pi}{2} + 2k\pi\).<br>b) \(\sin x + \cos x = 1\). Elevando al quadrato, \(1 + \sin 2x = 1\), quindi \(\sin 2x = 0\) e \(x = \frac{k\pi}{2}\).<br>c) \(\sqrt{1 - \sin^2 x} = \cos x\) per ogni \(x\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Dividendo per \(\cos x\) si perdono le soluzioni con \(\cos x = 0\). Raccogliendo: \(\cos x(\sin x - 1) = 0\), quindi \(x = \frac{\pi}{2} + k\pi\).</p>
+    <p>b) Il quadrato ha aggiunto le soluzioni di \(\sin x + \cos x = -1\). Provando un giro: 0 e \(\frac{\pi}{2}\) vanno bene, \(\pi\) e \(\frac{3\pi}{2}\) danno \(-1\). Restano \(x = 2k\pi\) e \(x = \frac{\pi}{2} + 2k\pi\).</p>
+    <p>c) \(\sqrt{\cos^2 x} = |\cos x|\) (Capitolo 5, paragrafo 2.1). È falso quando \(P\) è a sinistra.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Un compagno risolve \(\tan x \geq \sqrt{3}\) e scrive \(x \geq \frac{\pi}{3}\). Trova un numero che smentisce la risposta, e scrivi quella giusta.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(x = 2\) è maggiore di \(\frac{\pi}{3} \approx 1{,}05\), ma è nel secondo quadrante, dove la tangente è negativa.</p>
+    <p>La tangente cresce solo dentro un ramo. Da \(\frac{\pi}{3}\) si può salire fino a \(\frac{\pi}{2}\), escluso. Poi tutto si ripete ogni \(\pi\):</p>
+    \[ \frac{\pi}{3} + k\pi \leq x &lt; \frac{\pi}{2} + k\pi \]
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Trova le rette per l'origine che formano un angolo di 45° con \(y = 2x\). Come sono tra loro le due rette trovate, e perché?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Serve \(\left|\frac{m - 2}{1 + 2m}\right| = 1\), cioè \(m - 2 = 1 + 2m\) oppure \(m - 2 = -1 - 2m\).</p>
+    <p>Le soluzioni sono \(m = -3\) e \(m = \frac{1}{3}\): le rette \(y = -3x\) e \(y = \frac{1}{3}x\).</p>
+    <p>Sono perpendicolari, \(-3 \cdot \frac{1}{3} = -1\). Stanno a 45° dalle due parti della stessa retta, quindi a 90° tra loro.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">In una circonferenza di raggio 10 cm una corda è lunga 10 cm. Quanto misurano gli angoli alla circonferenza che la vedono? Perché la risposta è doppia?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(10 = 20\sin\alpha\), quindi \(\sin\alpha = \frac{1}{2}\): 30° oppure 150°.</p>
+    <p>La corda divide la circonferenza in due archi. Dai punti dell'arco grande si vede sotto 30°, da quelli dell'arco piccolo sotto 150°. La somma è 180°, come per gli angoli opposti di un quadrilatero inscritto.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="20">Trova il valore esatto di \(\sin 18°\). Suggerimento: se \(\theta = 18°\), allora \(2\theta = 90° - 3\theta\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(2\theta\) e \(3\theta\) sono complementari, quindi \(\sin 2\theta = \cos 3\theta\). Con le formule del paragrafo 3.3:</p>
+    \[ 2\sin\theta\cos\theta = 4\cos^3\theta - 3\cos\theta \]
+    <p>\(\cos 18°\) non è zero, quindi si può dividere: \(2\sin\theta = 4\cos^2\theta - 3\). Con \(s = \sin\theta\) e \(\cos^2\theta = 1 - s^2\):</p>
+    \[ 4s^2 + 2s - 1 = 0 \]
+    <p>La radice positiva è \(s = \frac{\sqrt{5} - 1}{4} \approx 0{,}309\).</p>
+    <p>Il doppio, \(\frac{\sqrt{5} - 1}{2}\), è il lato del decagono regolare inscritto in una circonferenza di raggio 1, e il reciproco della sezione aurea.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Trova una formula senza puntini per \(\sin x + \sin 2x + \ldots + \sin nx\). Suggerimento: moltiplica ogni termine per \(2\sin\frac{x}{2}\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per la formula di Werner, ogni prodotto diventa una differenza:</p>
+    \[ \begin{aligned} & 2\sin kx\sin\tfrac{x}{2} \\ &= \cos\left(k - \tfrac{1}{2}\right)x - \cos\left(k + \tfrac{1}{2}\right)x \end{aligned} \]
+    <p>Sommando da \(k = 1\) a \(k = n\), il secondo termine di ogni riga si cancella con il primo della riga dopo. È la cancellazione a catena del Capitolo 2, paragrafo 4.7. Restano il primo e l'ultimo:</p>
+    \[ \begin{aligned} & \sin x + \sin 2x + \ldots + \sin nx \\ &= \frac{\cos\frac{x}{2} - \cos\left(n + \frac{1}{2}\right)x}{2\sin\frac{x}{2}} \end{aligned} \]
+    <p>Vale per \(x \neq 2k\pi\). Per quei valori ogni termine è zero, e la somma anche. Controllo con \(x = \frac{\pi}{2}\) e \(n = 3\): la somma è \(1 + 0 - 1 = 0\), e il numeratore è \(\cos\frac{\pi}{4} - \cos\frac{7\pi}{4} = 0\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="22">Dalla riva di un fiume si vedono due alberi, \(C\) e \(D\), sulla riva opposta. Sulla propria riva si misura la base \(AB = 100\) metri, e poi quattro angoli: \(\widehat{BAC} = 75°\), \(\widehat{BAD} = 40°\), \(\widehat{ABC} = 45°\), \(\widehat{ABD} = 80°\). Quanto distano i due alberi?</p>
+  <figure>
+  <!--FIG:fiume-->
+  <figcaption>In scala. Di tutta la figura si è misurato solo \(AB\).</figcaption>
+  </figure>
+  <details><summary>Soluzione</summary><div>
+    <p>Due triangoli hanno il lato \(AB\) e due angoli noti. In \(ABC\) il terzo angolo è 60°, e il teorema dei seni dà \(AC = \frac{100\sin 45°}{\sin 60°} \approx 81{,}6\). In \(ABD\) il terzo angolo è di nuovo 60°, e \(AD = \frac{100\sin 80°}{\sin 60°} \approx 113{,}7\).</p>
+    <p>Nel triangolo \(ACD\) ora si conoscono due lati e l'angolo compreso, \(75° - 40° = 35°\):</p>
+    \[ CD = \sqrt{AC^2 + AD^2 - 2 \cdot AC \cdot AD\cos 35°} \]
+    <p>Il risultato è circa 66,2 metri.</p>
+    <p>C'è una scorciatoia. \(C\) e \(D\) vedono \(AB\) sotto lo stesso angolo di 60°, quindi i quattro punti stanno sulla stessa circonferenza, di diametro \(\frac{100}{\sin 60°}\). \(CD\) è la corda vista da \(A\) sotto 35°: \(CD = \frac{100\sin 35°}{\sin 60°} \approx 66{,}2\).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">8</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">Seno, coseno, tangente: rapporti tra lati</div>
+    <p class="from">Triangoli rettangoli con lo stesso angolo sono simili. (1.1)</p>
+  </div>
+  <div>
+    <div class="formula">Radianti: arco diviso raggio; \(180° = \pi\)</div>
+    <p class="from">Arco \(r\alpha\), settore \(\frac{1}{2}r^2\alpha\), e \(\sin x \approx x\) per \(x\) piccolo. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(P = (\cos x, \sin x)\)</div>
+    <p class="from">Definizione per ogni angolo: coordinate del punto che gira. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sin^2 x + \cos^2 x = 1\)</div>
+    <p class="from">Pitagora con ipotenusa 1. Il segno lo dà il quadrante. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\tan x = \frac{\sin x}{\cos x}\), pendenza di \(OP\)</div>
+    <p class="from">\(1 + \tan^2 x = \frac{1}{\cos^2 x}\): dividere la precedente per \(\cos^2 x\). (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">30°, 45°, 60°: \(\frac{1}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{3}}{2}\)</div>
+    <p class="from">Mezzo quadrato e mezzo triangolo equilatero. (1.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(-x,\ \pi - x,\ \pi + x,\ \frac{\pi}{2} - x\)</div>
+    <p class="from">Simmetrie della circonferenza: si disegna e si legge. (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(x = r\cos\theta,\ y = r\sin\theta\)</div>
+    <p class="from">La circonferenza goniometrica ingrandita. Per \(\theta\) si guarda il quadrante. (1.8)</p>
+  </div>
+  <div>
+    <div class="formula">\(A\sin(\omega x + \varphi) + d\), con \(T = \frac{2\pi}{\omega}\)</div>
+    <p class="from">L'argomento deve crescere di un giro. Spostamento \(-\frac{\varphi}{\omega}\). (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\arcsin\): metà destra; \(\arccos\): metà alta</div>
+    <p class="from">Pezzi di circonferenza in cui ogni valore compare una volta. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta\)</div>
+    <p class="from">La stessa corda misurata prima e dopo una rotazione. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta\)</div>
+    <p class="from">Dalla precedente, con il complementare. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sin 2\alpha = 2\sin\alpha\cos\alpha\)</div>
+    <p class="from">\(\cos 2\alpha = 1 - 2\sin^2\alpha = 2\cos^2\alpha - 1\). Somma di due angoli uguali. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2}\)</div>
+    <p class="from">Duplicazione letta al contrario. Segno dal quadrante di \(\frac{\alpha}{2}\). (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sin\alpha = \frac{2t}{1 + t^2},\ \cos\alpha = \frac{1 - t^2}{1 + t^2}\)</div>
+    <p class="from">Retta di pendenza \(t = \tan\frac{\alpha}{2}\) per \((-1, 0)\). Manca \(\pi\). (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sin p + \sin q = 2\sin\frac{p + q}{2}\cos\frac{p - q}{2}\)</div>
+    <p class="from">Punto medio di una corda, o due addizioni sommate. (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(a\sin x + b\cos x\): ampiezza \(\sqrt{a^2 + b^2}\)</div>
+    <p class="from">La fase è l'angolo polare di \((a, b)\). (3.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(\tan\theta = \left|\frac{m - m'}{1 + mm'}\right|\)</div>
+    <p class="from">Tangente di una differenza di angoli. (3.7)</p>
+  </div>
+  <div>
+    <div class="formula">Equazioni: due punti per giro</div>
+    <p class="from">Un'altezza, un'ascissa, una pendenza. Le disequazioni danno archi. (4.1, 4.5)</p>
+  </div>
+  <div>
+    <div class="formula">Lineari, omogenee</div>
+    <p class="from">Una sola onda; dividere per \(\cos^2 x\) dopo aver provato \(\cos x = 0\). (4.3, 4.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(S = \frac{1}{2}ab\sin\gamma\)</div>
+    <p class="from">L'altezza è \(a\sin\gamma\). (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} = 2R\)</div>
+    <p class="from">Ogni lato è una corda della circonferenza circoscritta. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(c^2 = a^2 + b^2 - 2ab\cos\gamma\)</div>
+    <p class="from">Distanza tra due punti, uno in coordinate polari. (5.3)</p>
+  </div>
+  <div>
+    <div class="formula">Due lati e un angolo non compreso: 0, 1 o 2 triangoli</div>
+    <p class="from">Il compasso puntato in \(C\) taglia il lato in due punti. (5.4)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">9</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 100 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 13 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Una scala lunga 6 metri è appoggiata a un muro e forma con il terreno un angolo di 60°. A che altezza arriva? Il piede scivola finché l'angolo diventa di 45°: di quanto scende la cima?</p></li>
+  <li><p>Che cos'è un radiante? Spiega perché un settore di raggio \(r\) e angolo \(\alpha\) ha area \(\frac{1}{2}r^2\alpha\) solo se \(\alpha\) è in radianti. Poi converti \(\frac{7\pi}{12}\) in gradi.</p></li>
+  <li><p>Calcola \(\sin\frac{5\pi}{4}\), \(\cos\frac{11\pi}{6}\) e \(\tan\left(-\frac{2\pi}{3}\right)\). Per ciascuno di' quale simmetria usi.</p></li>
+  <li><p>\(\sin x = \frac{2}{3}\) e \(\frac{\pi}{2} &lt; x &lt; \pi\). Trova \(\cos x\), \(\tan x\) e \(\sin 2x\).</p></li>
+  <li><p>Dimostra la formula di \(\cos(\alpha - \beta)\), con la figura e i calcoli.</p></li>
+  <li><p>Per \(y = 4\sin\left(\frac{\pi}{3}x + \frac{\pi}{6}\right) - 1\) trova il periodo, il massimo, il minimo e il primo \(x\) positivo in cui il massimo è raggiunto.</p></li>
+  <li><p>Calcola \(\arcsin\left(\sin\frac{2\pi}{3}\right)\) e spiega perché non è \(\frac{2\pi}{3}\). Poi calcola \(\sin\left(\arccos\frac{1}{3}\right)\).</p></li>
+  <li><p>\(\cos x = \frac{7}{25}\) e \(\frac{3\pi}{2} &lt; x &lt; 2\pi\). Trova \(\sin\frac{x}{2}\) e \(\cos\frac{x}{2}\).</p></li>
+  <li><p>Risolvi \(\sin 2x = \sqrt{3}\cos x\).</p></li>
+  <li><p>Scrivi \(\sin x + \sqrt{3}\cos x\) come una sola onda. Poi risolvi \(\sin x + \sqrt{3}\cos x = \sqrt{2}\).</p></li>
+  <li><p>Risolvi \(2\cos^2 x + \cos x - 1 \leq 0\).</p></li>
+  <li><p>a) Un triangolo ha i lati lunghi 3, 5 e 7. Trova l'angolo più grande e l'area.<br>b) In un altro triangolo \(\alpha = 30°\), \(b = 8\) e \(a = 5\), con \(a\) opposto ad \(\alpha\). Quanti triangoli esistono con questi dati? Spiega perché e trova il terzo lato.</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 12. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

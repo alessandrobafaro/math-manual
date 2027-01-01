@@ -1,0 +1,244 @@
+<section id="ellisse">
+<h2><span class="n">4</span>Ellisse</h2>
+
+<h3><span class="n">4.1</span>Due chiodi e un filo</h3>
+<p>Pianta due chiodi in una tavola, lega ai chiodi le estremità di un filo più lungo della loro distanza, tendi il filo con la punta di una matita e falla girare. La matita disegna un ovale. La lunghezza del filo non cambia, quindi per ogni punto del disegno la <strong>somma</strong> delle distanze dai due chiodi è la stessa.</p>
+<figure>
+<!--FIG:filo-->
+<figcaption>Chiodi a distanza 6, filo lungo 10. Per \(P\) i due tratti sono 6,8 e 3,2; per \(Q\), in alto, 5 e 5.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>L'<strong>ellisse</strong> di <strong>fuochi</strong> \(F_1\) e \(F_2\) è il luogo dei punti \(P\) per cui \(PF_1 + PF_2\) è una costante, maggiore della distanza dei fuochi.</p>
+</div>
+<p>La costante si chiama \(2a\) e la distanza dei fuochi \(2c\): i 2 servono a non avere frazioni dopo. Deve essere \(a > c\), perché in un triangolo la somma di due lati supera il terzo. Con \(a = c\) resterebbe solo il segmento \(F_1F_2\).</p>
+<p>Mettiamo i fuochi in \(F_1(-c, 0)\) e \(F_2(c, 0)\), e chiamiamo \(d_1 = PF_1\) e \(d_2 = PF_2\). La proprietà \(d_1 + d_2 = 2a\) contiene due radici. Si potrebbe isolarne una ed elevare due volte al quadrato, con conti lunghi. C'è una via più corta: si trovano prima \(d_1\) e \(d_2\) uno alla volta.</p>
+<ol class="steps">
+  <li>
+    <p class="what">Scrivo i quadrati delle distanze e li sottraggo.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri, \(a = 5\), \(c = 3\)</span>\( \begin{aligned} d_1^2 &= (x + 3)^2 + y^2 \\ d_2^2 &= (x - 3)^2 + y^2 \\ d_1^2 - d_2^2 &= 12x \end{aligned} \)</div>
+      <div><span class="k">Con le lettere</span>\( \begin{aligned} d_1^2 &= (x + c)^2 + y^2 \\ d_2^2 &= (x - c)^2 + y^2 \\ d_1^2 - d_2^2 &= 4cx \end{aligned} \)</div>
+    </div>
+    <p class="why">\(x^2\), \(c^2\) e \(y^2\) si cancellano. Restano i due doppi prodotti, che hanno segno opposto.</p>
+  </li>
+  <li>
+    <p class="what">Divido per la somma, che conosco, e trovo la differenza.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( d_1 - d_2 = \dfrac{12x}{10} = \dfrac{6x}{5} \)</div>
+      <div><span class="k">Con le lettere</span>\( d_1 - d_2 = \dfrac{4cx}{2a} = \dfrac{2cx}{a} \)</div>
+    </div>
+    <p class="why">\(d_1^2 - d_2^2 = (d_1 + d_2)(d_1 - d_2)\), e il primo fattore è \(2a\).</p>
+  </li>
+  <li>
+    <p class="what">Di due numeri so somma e differenza: li ricavo.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( \begin{aligned} d_1 &= 5 + \tfrac{3}{5}x \\ d_2 &= 5 - \tfrac{3}{5}x \end{aligned} \)</div>
+      <div><span class="k">Con le lettere</span>\( \begin{aligned} d_1 &= a + \tfrac{c}{a}x \\ d_2 &= a - \tfrac{c}{a}x \end{aligned} \)</div>
+    </div>
+    <p class="why">Sommando le due relazioni si trova \(2d_1\), sottraendole \(2d_2\).</p>
+  </li>
+  <li>
+    <p class="what">Elevo al quadrato la prima e la confronto con il primo passo.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( \begin{aligned} & x^2 + 6x + 9 + y^2 \\ &= 25 + 6x + \tfrac{9}{25}x^2 \end{aligned} \)</div>
+      <div><span class="k">Con le lettere</span>\( \begin{aligned} & x^2 + 2cx + c^2 + y^2 \\ &= a^2 + 2cx + \tfrac{c^2}{a^2}x^2 \end{aligned} \)</div>
+    </div>
+    <p class="why">I due doppi prodotti sono uguali e si cancellano.</p>
+  </li>
+  <li>
+    <p class="what">Raccolgo \(x^2\) e porto i numeri a destra.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( \tfrac{16}{25}x^2 + y^2 = 16 \)</div>
+      <div><span class="k">Con le lettere</span>\( \tfrac{a^2 - c^2}{a^2}x^2 + y^2 = a^2 - c^2 \)</div>
+    </div>
+    <p class="why">\(1 - \frac{9}{25} = \frac{16}{25}\) e \(25 - 9 = 16\).</p>
+  </li>
+  <li>
+    <p class="what">Lo stesso numero compare due volte: divido tutto per quello.</p>
+    <div class="pair">
+      <div><span class="k">Con i numeri</span>\( \dfrac{x^2}{25} + \dfrac{y^2}{16} = 1 \)</div>
+      <div><span class="k">Con le lettere, \(b^2 = a^2 - c^2\)</span>\( \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1 \)</div>
+    </div>
+    <p class="why">\(a^2 - c^2\) è positivo perché \(a > c\), quindi si può chiamare \(b^2\), con \(b > 0\).</p>
+  </li>
+</ol>
+<div class="rule-box">
+  <p class="tag">Equazione dell'ellisse</p>
+  \[ \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \qquad b^2 = a^2 - c^2 \]
+  <p>I fuochi sono \((\pm c, 0)\) e la somma delle distanze è \(2a\).</p>
+  <p>Le due distanze, prese una alla volta: \(PF_1 = a + \frac{c}{a}x\) e \(PF_2 = a - \frac{c}{a}x\).</p>
+</div>
+<p><strong>E viceversa?</strong> Un punto che soddisfa l'equazione ha davvero la somma giusta? Risaliamo. Dall'equazione segue \(\frac{x^2}{a^2} \leq 1\), quindi \(x\) sta tra \(-a\) e \(a\). Ripercorrendo i passi 6, 5 e 4 si arriva a \(d_1^2 = \left(a + \frac{c}{a}x\right)^2\). Il numero tra parentesi è almeno \(a - c\), cioè positivo: si può togliere il quadrato, e \(d_1 = a + \frac{c}{a}x\). Allo stesso modo \(d_2 = a - \frac{c}{a}x\). La somma è \(2a\).</p>
+<p><strong>Controllo</strong> con \(P\left(3, \frac{16}{5}\right)\): \(\frac{9}{25} + \frac{256}{25 \cdot 16} = \frac{9}{25} + \frac{16}{25} = 1\). Le distanze sono \(5 + \frac{9}{5} = \frac{34}{5}\) e \(5 - \frac{9}{5} = \frac{16}{5}\), con somma 10.</p>
+
+<h3><span class="n">4.2</span>Semiassi, fuochi, eccentricità</h3>
+<p>Nell'equazione \(x\) e \(y\) compaiono solo al quadrato: la curva è simmetrica rispetto ai due assi e all'origine, che è il <strong>centro</strong>. Con \(y = 0\) si trova \(x = \pm a\), con \(x = 0\) si trova \(y = \pm b\). Questi quattro punti sono i <strong>vertici</strong>; \(a\) e \(b\) sono i <strong>semiassi</strong>.</p>
+<figure>
+<!--FIG:semiassi-->
+<figcaption>Nel vertice \(B\) il filo è diviso in due parti uguali, lunghe \(a\). Il triangolo \(OBF_2\) ha ipotenusa \(a\) e cateti \(b\) e \(c\).</figcaption>
+</figure>
+<p>La relazione \(b^2 = a^2 - c^2\) è quindi Pitagora nel triangolo \(OBF_2\). Non c'è niente da ricordare: si guarda dove sta l'ipotenusa. Nell'ellisse è \(a\), metà del filo.</p>
+<p><strong>Fuochi sull'asse \(y\).</strong> In \(\frac{x^2}{4} + \frac{y^2}{9} = 1\) il denominatore più grande sta sotto \(y\). La curva è più alta che larga e i fuochi stanno sull'asse \(y\), a distanza \(\sqrt{9 - 4} = \sqrt{5}\) dal centro. I fuochi stanno sempre sull'asse più lungo, e \(c^2\) è sempre il denominatore grande meno il piccolo.</p>
+<p>Prima di leggere i semiassi, il secondo membro deve essere 1. \(9x^2 + 25y^2 = 225\) si divide per 225 e diventa \(\frac{x^2}{25} + \frac{y^2}{9} = 1\): semiassi 5 e 3.</p>
+<p><strong>Quanto è schiacciata.</strong> Lo misura il rapporto tra la distanza dei fuochi e la lunghezza del filo:</p>
+<div class="rule-box">
+  <p class="tag">Eccentricità</p>
+  \[ e = \frac{c}{a}, \qquad 0 \leq e &lt; 1 \]
+  <p>\(c\) è la semidistanza dei fuochi, \(a\) il semiasse più lungo. Con \(e = 0\) i fuochi coincidono e l'ellisse è una circonferenza.</p>
+</div>
+<figure>
+<!--FIG:eccentricita-->
+<figcaption>Stesso filo, chiodi sempre più lontani: \(e = 0\), \(e = 0{,}6\), \(e = 0{,}9\). I fuochi si spostano molto prima che la curva sembri schiacciata.</figcaption>
+</figure>
+<p>Da \(b^2 = a^2 - c^2\) si ottiene \(\frac{b}{a} = \sqrt{1 - e^2}\). L'eccentricità decide quindi il rapporto dei lati, cioè la <strong>forma</strong>; la grandezza la decide \(a\). Con \(e = 0{,}6\) il rapporto è ancora \(0{,}8\).</p>
+<p>L'orbita della Terra è un'ellisse con il Sole in un fuoco, \(a \approx 149{,}6\) milioni di km ed \(e \approx 0{,}0167\). Il rapporto \(\frac{b}{a}\) è circa \(0{,}99986\): a occhio è una circonferenza. Ma \(c = ea\) è circa 2,5 milioni di km: il Sole non è al centro, e la distanza varia da \(a - c \approx 147{,}1\) ad \(a + c \approx 152{,}1\) milioni di km.</p>
+
+<h3><span class="n">4.3</span>Una circonferenza schiacciata</h3>
+<p>Prendiamo la circonferenza di raggio \(a\) e moltiplichiamo tutte le altezze per \(\frac{b}{a}\), lasciando fermi gli assi. Un punto \((X, Y)\) va in \((x, y)\), con \(x = X\) e \(y = \frac{b}{a}Y\).</p>
+<figure>
+<!--FIG:schiaccia-->
+<figcaption>\(a = 5\), \(b = 3\). Ogni striscia verticale conserva la larghezza e ha l'altezza moltiplicata per \(\frac{3}{5}\).</figcaption>
+</figure>
+<p>Quale curva si ottiene? Dalla seconda relazione \(Y = \frac{a}{b}y\). Sostituendo in \(X^2 + Y^2 = a^2\) e dividendo per \(a^2\):</p>
+\[ x^2 + \frac{a^2}{b^2}y^2 = a^2 \quad \Leftrightarrow \quad \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \]
+<p>Ogni ellisse è dunque una circonferenza schiacciata in una direzione. Per questo una circonferenza guardata di sbieco sembra un'ellisse, e l'acqua in un bicchiere cilindrico inclinato ha il bordo ellittico.</p>
+<p><strong>L'area.</strong> Tagliamo il cerchio in strisce verticali sottili. Schiacciando, ogni striscia conserva la larghezza e la sua altezza viene moltiplicata per \(\frac{b}{a}\): anche la sua area. Quindi l'area totale è \(\pi a^2 \cdot \frac{b}{a}\).</p>
+<div class="rule-box">
+  <p class="tag">Area dell'ellisse</p>
+  \[ A = \pi a b \]
+  <p>È l'area del cerchio di raggio \(a\), ridotta nel rapporto \(\frac{b}{a}\). Con \(a = b\) torna \(\pi a^2\).</p>
+</div>
+<p>Le strisce non sono proprio rettangoli, e l'argomento diventa rigoroso con gli integrali (Capitolo 18, paragrafo 1.1).</p>
+<p>La lunghezza della curva invece non si ottiene così: schiacciando, i tratti orizzontali restano uguali e quelli verticali si accorciano, e non c'è un unico fattore. Per il perimetro dell'ellisse non esiste una formula con le operazioni elementari.</p>
+
+<h3><span class="n">4.4</span>Tangenti, ed ellissi traslate</h3>
+<p>Lo schiacciamento trasforma rette in rette: moltiplicando le altezze per \(\frac{b}{a}\), la retta \(Y = mX + q\) diventa \(y = \frac{b}{a}mx + \frac{b}{a}q\). E due punti distinti restano distinti. Quindi una retta che tocca la circonferenza in un solo punto diventa una retta che tocca l'ellisse in un solo punto: <strong>le tangenti vanno in tangenti</strong>. Per l'ellisse «un solo punto» basta davvero: sostituendo \(y = mx + q\), il coefficiente di \(x^2\) è \(\frac{1}{a^2} + \frac{m^2}{b^2}\), che non è mai zero, e un solo punto comune vuol dire \(\Delta = 0\).</p>
+<p>La tangente alla circonferenza in \((x_0, Y_0)\) è \(x_0X + Y_0Y = a^2\) (paragrafo 2.4). Sostituiamo \(X = x\), \(Y = \frac{a}{b}y\), \(Y_0 = \frac{a}{b}y_0\):</p>
+\[ x_0x + \frac{a^2}{b^2}y_0y = a^2 \]
+<div class="rule-box">
+  <p class="tag">Tangente in un punto dell'ellisse</p>
+  \[ \frac{x_0x}{a^2} + \frac{y_0y}{b^2} = 1 \]
+</div>
+<p>In \(P\left(3, \frac{16}{5}\right)\) su \(\frac{x^2}{25} + \frac{y^2}{16} = 1\): si ottiene \(\frac{3x}{25} + \frac{y}{5} = 1\), cioè \(3x + 5y = 25\).</p>
+<p><strong>Quando il punto di contatto non si conosce</strong> si usa \(\Delta = 0\). Le tangenti di pendenza \(-1\) a \(x^2 + 2y^2 = 6\): si sostituisce \(y = q - x\).</p>
+\[ \begin{aligned} & 3x^2 - 4qx + 2q^2 - 6 = 0 \\ & \frac{\Delta}{4} = 4q^2 - 3(2q^2 - 6) = 18 - 2q^2 \end{aligned} \]
+<p>È zero per \(q = \pm 3\). Le rette sono \(x + y = 3\), che tocca in \((2, 1)\), e \(x + y = -3\), che tocca in \((-2, -1)\). Per le tangenti da un punto esterno l'incognita è \(m\), come nel paragrafo 3.4, con la stessa cautela per la retta verticale.</p>
+<p><strong>Ellissi traslate.</strong> Con il centro in \((h, k)\) si sostituiscono \(x - h\) e \(y - k\):</p>
+\[ \frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1 \]
+<p>Dalla forma sviluppata si torna indietro con due completamenti del quadrato. Qui i coefficienti di \(x^2\) e \(y^2\) sono diversi, quindi prima si raccolgono:</p>
+\[ \begin{aligned} & 4x^2 + 9y^2 - 16x + 18y - 11 = 0 \\ & 4(x^2 - 4x) + 9(y^2 + 2y) = 11 \\ & 4\left[(x - 2)^2 - 4\right] + 9\left[(y + 1)^2 - 1\right] = 11 \\ & 4(x - 2)^2 + 9(y + 1)^2 = 36 \end{aligned} \]
+<p>A destra vanno \(16\) e \(9\), non 4 e 1: i numeri dentro le quadre sono moltiplicati per il fattore raccolto. Dividendo per 36, il centro è \((2, -1)\) e i semiassi sono 3 e 2. Da \(c = \sqrt{9 - 4} = \sqrt{5}\) si ricavano i fuochi \((2 \pm \sqrt{5}, -1)\): si contano dal centro, non dall'origine.</p>
+
+<h3><span class="n">4.5</span>Da un fuoco all'altro</h3>
+<p>Anche l'ellisse ha la sua proprietà di riflessione: un raggio che esce da un fuoco e rimbalza sulla curva passa per l'altro. In una sala con la volta ellittica, chi sussurra in un fuoco è sentito nell'altro.</p>
+<figure>
+<!--FIG:ellisse_specchio-->
+<figcaption>\(G\) è sul prolungamento di \(F_1P\), con \(PG = PF_2\). La retta verde è l'asse di \(F_2G\). Per ogni altro suo punto \(Q\) il percorso \(F_1QF_2\) è più lungo.</figcaption>
+</figure>
+<p>La dimostrazione segue quella della parabola. Sia \(P\) un punto dell'ellisse fuori dalla retta dei fuochi. Prolunghiamo \(F_1P\) fino a \(G\), con \(PG = PF_2\). Allora \(F_1G = PF_1 + PF_2 = 2a\). Il triangolo \(PF_2G\) è isoscele, e l'asse di \(F_2G\) passa per \(P\) dividendo a metà l'angolo \(\widehat{F_2PG}\).</p>
+<p>Sia \(Q\) un altro punto dell'asse. Si ha \(QF_2 = QG\), quindi</p>
+\[ QF_1 + QF_2 = QF_1 + QG > F_1G = 2a \]
+<p>per la disuguaglianza triangolare, dato che \(Q\) non sta sulla retta \(F_1G\): l'asse la incontra solo in \(P\). Perciò \(Q\) non è sull'ellisse: l'asse la incontra solo in \(P\), ed è la tangente. L'angolo tra la tangente e \(PF_2\) è uguale a quello con \(PG\), che è opposto al vertice a quello con \(PF_1\). I due raggi formano con la tangente angoli uguali.</p>
+</section>
+
+<section id="iperbole">
+<h2><span class="n">5</span>Iperbole</h2>
+
+<h3><span class="n">5.1</span>Una differenza costante</h3>
+<p>Due persone, lontane tra loro, sentono lo stesso scoppio. Una lo sente 2 secondi prima dell'altra. Dov'è avvenuto? Il suono percorre circa 340 metri al secondo, quindi lo scoppio è più vicino alla prima di 680 metri. Non si conoscono le due distanze, ma si conosce la loro <strong>differenza</strong>. I punti possibili formano una curva.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>L'<strong>iperbole</strong> di fuochi \(F_1\) e \(F_2\) è il luogo dei punti \(P\) per cui la differenza tra \(PF_1\) e \(PF_2\), in valore assoluto, è una costante positiva, minore della distanza dei fuochi.</p>
+</div>
+<p>Di nuovo la costante è \(2a\) e la distanza dei fuochi \(2c\). Questa volta \(a &lt; c\): in un triangolo ogni lato supera la differenza degli altri due.</p>
+<figure>
+<!--FIG:iperbole_def-->
+<figcaption>\(a = 3\), \(c = 5\). Sul ramo destro \(PF_1 - PF_2 = 6\), sul sinistro \(PF_2 - PF_1 = 6\).</figcaption>
+</figure>
+<p>Il calcolo è quello dell'ellisse, con somma e differenza scambiate. Consideriamo il ramo destro, dove \(d_1 - d_2 = 2a\).</p>
+<ul>
+  <li>\(d_1^2 - d_2^2 = 4cx\), come prima. Ora si divide per la <em>differenza</em> e si trova la somma: \(d_1 + d_2 = \frac{4cx}{2a} = \frac{2cx}{a}\).</li>
+  <li>Da somma e differenza: \(d_1 = \frac{c}{a}x + a\) e \(d_2 = \frac{c}{a}x - a\).</li>
+  <li>Elevando la prima al quadrato e confrontando con \(d_1^2 = (x + c)^2 + y^2\) si arriva alla stessa riga del passo 5:</li>
+</ul>
+\[ \frac{a^2 - c^2}{a^2}x^2 + y^2 = a^2 - c^2 \]
+<p>La differenza è solo nel segno: adesso \(a^2 - c^2\) è negativo. Chiamiamo \(b^2 = c^2 - a^2\) e dividiamo per \(-b^2\):</p>
+<div class="rule-box">
+  <p class="tag">Equazione dell'iperbole</p>
+  \[ \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1, \qquad b^2 = c^2 - a^2 \]
+  <p>I fuochi sono \((\pm c, 0)\) e la differenza delle distanze è \(2a\).</p>
+</div>
+<p>Il ramo sinistro si ottiene scambiando i fuochi, cioè cambiando \(x\) in \(-x\). L'equazione non cambia, quindi li descrive tutti e due.</p>
+<p><strong>Viceversa.</strong> L'equazione si può scrivere \(\frac{x^2}{a^2} = 1 + \frac{y^2}{b^2}\), che è almeno 1: quindi \(x \geq a\) oppure \(x \leq -a\). Nella fascia tra \(-a\) e \(a\) non c'è nessun punto. Se \(x \geq a\), i numeri \(\frac{c}{a}x + a\) e \(\frac{c}{a}x - a\) sono positivi, perché \(\frac{c}{a}x \geq c > a\). I quadrati si possono togliere, e la differenza delle distanze è \(2a\).</p>
+<p><strong>Controllo</strong> con \(a = 3\), \(c = 5\), quindi \(b = 4\). Il punto \(\left(5, \frac{16}{3}\right)\) soddisfa \(\frac{25}{9} - \frac{16}{9} = 1\). Le distanze sono \(\frac{25}{3} \pm 3\), cioè \(\frac{34}{3}\) e \(\frac{16}{3}\), con differenza 6.</p>
+<p>I punti \((\pm a, 0)\) sono i <strong>vertici</strong>. Con \(x = 0\) si ottiene \(y^2 = -b^2\): l'asse \(y\) non viene mai tagliato, e \(b\) non è l'altezza di nessun punto. Il suo ruolo si vede nel prossimo paragrafo.</p>
+<p>Se i fuochi stanno sull'asse \(y\) i segni si scambiano: \(\frac{y^2}{4} - x^2 = 1\) ha i vertici in \((0, \pm 2)\). A decidere l'asse dei fuochi è <strong>il termine positivo</strong>, non il denominatore più grande.</p>
+
+<h3><span class="n">5.2</span>Gli asintoti, e perché ci sono</h3>
+<p>Il primo membro dell'equazione è una differenza di quadrati, quindi si scompone:</p>
+\[ \left(\frac{x}{a} - \frac{y}{b}\right)\left(\frac{x}{a} + \frac{y}{b}\right) = 1 \]
+<p>Due numeri con prodotto 1. Seguiamo il ramo destro verso l'alto: \(x\) e \(y\) crescono insieme, il secondo fattore diventa enorme, e il primo, che è il suo inverso, deve diventare piccolissimo. Ma il primo fattore è zero proprio sulla retta \(\frac{x}{a} = \frac{y}{b}\). La curva si avvicina a quella retta senza raggiungerla, perché un prodotto uguale a 1 non può avere un fattore nullo.</p>
+<p>Verso il basso i ruoli si scambiano, e la retta è \(\frac{x}{a} = -\frac{y}{b}\).</p>
+<div class="rule-box">
+  <p class="tag">Asintoti dell'iperbole</p>
+  \[ y = \frac{b}{a}x \qquad y = -\frac{b}{a}x \]
+  <p>Si ritrovano mettendo 0 al posto di 1 nell'equazione e scomponendo: \(\frac{x^2}{a^2} - \frac{y^2}{b^2} = 0\).</p>
+</div>
+<figure>
+<!--FIG:asintoti-->
+<figcaption>\(\frac{x^2}{9} - \frac{y^2}{16} = 1\). Gli asintoti sono le diagonali del rettangolo di lati \(2a\) e \(2b\). La semidiagonale misura \(\sqrt{a^2 + b^2} = c\): il cerchio che la riporta sull'asse trova i fuochi.</figcaption>
+</figure>
+<p>Quanto si avvicina? Nel primo quadrante la curva è \(y = \frac{b}{a}\sqrt{x^2 - a^2}\). Con \(a = 3\) e \(b = 4\):</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><th>asintoto \(\frac{4}{3}x\)</th><th>curva</th><th>distacco</th></tr>
+  <tr><td>5</td><td>6,667</td><td>5,333</td><td>1,333</td></tr>
+  <tr><td>10</td><td>13,333</td><td>12,719</td><td>0,614</td></tr>
+  <tr><td>100</td><td>133,333</td><td>133,273</td><td>0,060</td></tr>
+  <tr><td>1000</td><td>1333,333</td><td>1333,327</td><td>0,006</td></tr>
+</table>
+</div>
+<p>Il distacco si può calcolare con esattezza, moltiplicando e dividendo per la somma (Capitolo 5, paragrafo 4.2):</p>
+\[ \begin{aligned} & \frac{b}{a}\left(x - \sqrt{x^2 - a^2}\right) \\ &= \frac{b}{a} \cdot \frac{x^2 - (x^2 - a^2)}{x + \sqrt{x^2 - a^2}} \\ &= \frac{ab}{x + \sqrt{x^2 - a^2}} \end{aligned} \]
+<p>È sempre positivo, e minore di \(\frac{ab}{x}\): si può renderlo piccolo quanto si vuole. «Avvicinarsi quanto si vuole» avrà una definizione precisa nel Capitolo 16; una retta con questa proprietà si chiama <strong>asintoto</strong>.</p>
+<p>Per disegnare un'iperbole conviene partire dal rettangolo: diagonali, vertici, poi i due rami che escono dai vertici e si appoggiano alle diagonali. Da \(b^2 = c^2 - a^2\) segue \(c^2 = a^2 + b^2\). Nell'iperbole l'ipotenusa è \(c\); nell'ellisse era \(a\).</p>
+<p>L'eccentricità \(e = \frac{c}{a}\) qui è maggiore di 1. Più è grande, più il rettangolo è alto e i rami sono aperti.</p>
+<p><strong>Una retta parallela a un asintoto</strong> incontra l'iperbole in un solo punto, senza essere tangente. Con \(y = \frac{4}{3}x - 4\) nell'esempio, i termini \(x^2\) si cancellano e resta \(96x - 288 = 0\), cioè \(x = 3\). È lo stesso avvertimento delle verticali con la parabola: l'equazione non è di secondo grado, e non c'è un \(\Delta\) da annullare.</p>
+
+<h3><span class="n">5.3</span>L'iperbole equilatera e \(xy = k\)</h3>
+<p>Se \(a = b\) l'iperbole si dice <strong>equilatera</strong>: \(x^2 - y^2 = a^2\). Il rettangolo è un quadrato, e gli asintoti \(y = x\) e \(y = -x\) sono perpendicolari. Allora si possono usare come assi. Che equazione ha la curva, vista da loro?</p>
+<figure class="wide">
+<!--FIG:equilatera-->
+<figcaption>La stessa curva, prima con gli assi di simmetria orizzontale e verticale, poi girata di 45° così che gli asintoti facciano da assi. Il rettangolo giallo ha la stessa area per ogni \(P\).</figcaption>
+</figure>
+<p>Le coordinate rispetto ai nuovi assi sono, a parte il segno, le distanze di \(P(x, y)\) dai due asintoti. Con la formula della distanza da una retta (Capitolo 8, paragrafo 4.1), per \(x - y = 0\) e \(x + y = 0\):</p>
+\[ \frac{|x - y|}{\sqrt{2}} \cdot \frac{|x + y|}{\sqrt{2}} = \frac{|x^2 - y^2|}{2} = \frac{a^2}{2} \]
+<p>Il prodotto delle due distanze è costante. Chiamando di nuovo \(x\) e \(y\) le coordinate rispetto agli asintoti:</p>
+<div class="rule-box">
+  <p class="tag">Iperbole equilatera riferita ai suoi asintoti</p>
+  \[ xy = k, \qquad |k| = \frac{a^2}{2} \]
+  <p>Gli asintoti sono gli assi cartesiani. Con \(k > 0\) i rami stanno nel primo e nel terzo quadrante, con \(k &lt; 0\) nel secondo e nel quarto.</p>
+</div>
+<p><strong>Controllo</strong> con \(xy = 2\). Qui \(a^2 = 4\), quindi \(a = 2\) e \(c = \sqrt{a^2 + b^2} = 2\sqrt{2}\). I fuochi stanno sulla bisettrice a distanza \(2\sqrt{2}\) dall'origine: sono \((2, 2)\) e \((-2, -2)\). Il punto \((1, 2)\) della curva dista 1 dal primo e \(\sqrt{9 + 16} = 5\) dal secondo. La differenza è \(4 = 2a\).</p>
+<p>\(xy = k\) è la proporzionalità inversa del Capitolo 0, paragrafo 5.3: tutti i rettangoli con la stessa area, per esempio, o velocità e tempo su un percorso fissato. Il grafico di \(y = \frac{k}{x}\) è quindi una vera iperbole, con fuochi e vertici, non una curva che le somiglia.</p>
+
+<h3><span class="n">5.4</span>La funzione omografica</h3>
+<p>Che curva è \(y = \frac{2x + 1}{x - 1}\)? Si separa la parte intera (Capitolo 3, paragrafo 4.1): \(2x + 1 = 2(x - 1) + 3\), quindi</p>
+\[ y = 2 + \frac{3}{x - 1} \quad \Leftrightarrow \quad (x - 1)(y - 2) = 3 \]
+<p>È \(xy = 3\) con \(x - 1\) e \(y - 2\) al posto di \(x\) e \(y\): la stessa iperbole, traslata con il centro in \((1, 2)\). Gli asintoti sono \(x = 1\) e \(y = 2\).</p>
+<figure>
+<!--FIG:omografica-->
+<figcaption>\(y = \frac{2x + 1}{x - 1}\). Il centro di simmetria è \((1, 2)\), dove si incrociano gli asintoti. Il punto \((2, 5)\) ha per simmetrico \((0, -1)\).</figcaption>
+</figure>
+<p>Con le lettere il calcolo è lo stesso. Qui \(a\), \(b\), \(c\), \(d\) sono i coefficienti della frazione, non i semiassi. Se \(c \neq 0\) si raccoglie il multiplo giusto del denominatore, \(ax + b = \frac{a}{c}(cx + d) + b - \frac{ad}{c}\), e si divide:</p>
+\[ \frac{ax + b}{cx + d} = \frac{a}{c} - \frac{ad - bc}{c(cx + d)} \]
+<div class="rule-box">
+  <p class="tag">Funzione omografica</p>
+  <p>Se \(c \neq 0\) e \(ad - bc \neq 0\), \(y = \dfrac{ax + b}{cx + d}\) è un'iperbole equilatera con asintoti</p>
+  \[ x = -\frac{d}{c} \qquad y = \frac{a}{c} \]
+  <p>Il primo è il valore che annulla il denominatore. Il secondo è il rapporto dei coefficienti di \(x\): molto lontano dall'origine \(b\) e \(d\) non contano più.</p>
+</div>
+<p>I due asintoti si trovano quindi senza formule: dove si annulla il denominatore, e a quale valore tende il rapporto quando \(x\) è grandissimo. Per il disegno servono poi uno o due punti.</p>
+<p>Che cosa significano le due condizioni? Se \(c = 0\) si divide per un numero, ed è una retta. Se \(ad - bc = 0\) il secondo pezzo sparisce e resta una costante: numeratore e denominatore sono proporzionali. Per esempio \(\frac{2x + 6}{x + 3}\) vale 2 per ogni \(x \neq -3\). È lo stesso \(ad - bc\) dei sistemi lineari (Capitolo 4, paragrafo 4.6), dove dice se due righe sono proporzionali.</p>
+</section>

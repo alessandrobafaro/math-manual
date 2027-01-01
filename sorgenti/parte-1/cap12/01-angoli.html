@@ -1,0 +1,232 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 12</p>
+<h1>Trigonometria</h1>
+
+<p class="lead">A scuola la trigonometria è un formulario. Le idee però sono due. In tutti i triangoli rettangoli con lo stesso angolo i rapporti tra i lati sono gli stessi. E un punto che gira su una circonferenza ha due coordinate. Quasi tutte le formule discendono poi da una sola, che si ottiene misurando la stessa corda due volte.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Un angolo si misura da fermi, una lunghezza va percorsa. La trigonometria traduce gli uni nelle altre: con un lato misurato a terra e due angoli presi a vista si trova l'altezza di una torre o la larghezza di un fiume senza attraversarlo.</p>
+<p>La stessa traduzione, applicata a un punto che gira, descrive ciò che si ripete: le maree, un suono, la corrente elettrica, una molla. Qui seno e coseno non parlano più di triangoli. Sono funzioni, con un grafico a onda.</p>
+<p>Dove si usa dopo: moltiplicare due numeri complessi è sommare i loro angoli (Capitolo 13); il prodotto scalare nasce dal teorema del coseno (Capitolo 14); i limiti e le derivate di seno e coseno (Capitoli 16 e 17) usano il radiante e le formule di addizione; negli integrali (Capitolo 18) servono le formule che trasformano un quadrato o un prodotto in una somma, e le oscillazioni.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP7}}">Capitolo 7</a> servono i triangoli simili, i triangoli di 45° e di 30°-60° e gli angoli alla circonferenza. Dal <a href="{{CAP8}}">Capitolo 8</a> la distanza tra due punti e la pendenza. Dal <a href="{{CAP10}}">Capitolo 10</a> i grafici che si spostano e si allargano, e la funzione inversa. Dal <a href="{{CAP6}}">Capitolo 6</a> le equazioni di secondo grado. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché il seno di 35° è lo stesso numero in un triangolo piccolo e in uno grande?</li>
+  <li>Che cosa si guadagna misurando gli angoli in radianti invece che in gradi?</li>
+  <li>Perché \(\sin(\pi - x) = \sin x\)? Rispondi senza una tabella.</li>
+  <li>Da dove vengono i prodotti nella formula di \(\cos(\alpha - \beta)\)?</li>
+  <li>Perché nel teorema del coseno c'è un termine in più rispetto a Pitagora, e quando è negativo?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.1, 1.2, 1.7, 3.1 e 5.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#angoli">Angoli e circonferenza</a></li>
+  <li><a href="#funzioni">Le funzioni</a></li>
+  <li><a href="#formule">Le formule</a></li>
+  <li><a href="#equazioni">Equazioni e disequazioni</a></li>
+  <li><a href="#triangoli">Triangoli qualsiasi</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="angoli">
+<h2><span class="n">1</span>Angoli e circonferenza</h2>
+
+<h3><span class="n">1.1</span>Un angolo, tanti triangoli simili</h3>
+<p>Una scala mobile sale con un'inclinazione di 35°. Dopo 4 metri di scala, di quanto ci si è alzati? E dopo 10?</p>
+<figure>
+<!--FIG:scala_mobile-->
+<figcaption>Tre tratti della stessa scala, di 4, 7 e 10 metri. In rosso l'altezza raggiunta. I tre triangoli hanno gli stessi angoli.</figcaption>
+</figure>
+<p>Ogni tratto di scala è l'ipotenusa di un triangolo rettangolo con un angolo di 35°. Due triangoli rettangoli con un angolo acuto uguale hanno due angoli uguali, quindi sono simili (Capitolo 7, paragrafo 5.2), e i loro lati sono in proporzione. Se l'ipotenusa raddoppia, raddoppia anche l'altezza.</p>
+<p>Il rapporto tra altezza e ipotenusa è quindi lo stesso in tutti. Non dipende dal triangolo, dipende solo dall'angolo. Lo stesso vale per qualunque altra coppia di lati. Ai tre rapporti più usati si dà un nome.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>In un triangolo rettangolo con un angolo acuto \(\alpha\), il <strong>seno</strong>, il <strong>coseno</strong> e la <strong>tangente</strong> di \(\alpha\) sono</p>
+  \[ \begin{aligned} \sin\alpha &= \frac{\text{cateto opposto}}{\text{ipotenusa}} \\ \cos\alpha &= \frac{\text{cateto adiacente}}{\text{ipotenusa}} \\ \tan\alpha &= \frac{\text{cateto opposto}}{\text{cateto adiacente}} \end{aligned} \]
+</div>
+<p>Per 35° la calcolatrice dà \(\sin 35° \approx 0{,}574\). Dopo 4 metri di scala ci si è alzati di \(4 \cdot 0{,}574 \approx 2{,}29\) metri, dopo 10 metri di \(5{,}74\).</p>
+<p class="idea">Il seno converte metri di scala in metri di altezza. Il coseno converte metri di scala in metri percorsi in orizzontale.</p>
+<p>Dalla definizione seguono tre cose.</p>
+<ul>
+  <li><strong>La tangente si ricava dagli altri due.</strong> Dividendo sopra e sotto per l'ipotenusa: \(\tan\alpha = \frac{\sin\alpha}{\cos\alpha}\).</li>
+  <li><strong>Il coseno è il seno dell'altro angolo.</strong> L'altro angolo acuto è \(90° - \alpha\), e il cateto adiacente a uno è opposto all'altro. Quindi \(\cos\alpha = \sin(90° - \alpha)\). Il nome dice questo: <em>co</em>-seno, seno del complementare.</li>
+  <li><strong>Seno e coseno di un angolo acuto stanno tra 0 e 1</strong>, perché l'ipotenusa è il lato più lungo. La tangente no: \(\tan 80° \approx 5{,}67\).</li>
+</ul>
+<p>Molti libri italiani scrivono \(\text{sen}\) e \(\text{tg}\) invece di \(\sin\) e \(\tan\). È solo un'altra grafia.</p>
+<p>Da dove prende i valori la calcolatrice? Di alcuni angoli li troveremo esatti (1.6), e con le formule della parte 3 da quelli se ne ottengono altri. Il metodo che li dà tutti, con quante cifre si vuole, arriva in Analisi 1.</p>
+
+<h3><span class="n">1.2</span>Il radiante</h3>
+<p>Dividere il giro in 360 parti è un'abitudine antica, comoda perché 360 ha molti divisori. Nella circonferenza, però, niente suggerisce il 360. Esiste un'unità che la circonferenza suggerisce da sola?</p>
+<figure class="narrow">
+<!--FIG:radiante-->
+<figcaption>Lo stesso angolo su due circonferenze. Raddoppia il raggio, raddoppia l'arco. Qui l'arco è lungo quanto il raggio: l'angolo è di 1 radiante.</figcaption>
+</figure>
+<p>La figura grande è un ingrandimento della piccola, quindi tutte le lunghezze crescono nella stessa proporzione. Il rapporto \(\frac{\text{arco}}{\text{raggio}}\) non dipende dalla circonferenza scelta: dipende solo dall'angolo, e può misurarlo.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>La misura di un angolo in <strong>radianti</strong> è il rapporto tra l'arco che l'angolo taglia su una circonferenza, con centro nel vertice, e il raggio. Un radiante è l'angolo il cui arco è lungo quanto il raggio.</p>
+</div>
+<p>L'arco del giro intero è \(2\pi r\) (Capitolo 7, paragrafo 6.7), quindi il giro misura \(2\pi\) e <strong>mezzo giro misura \(\pi\)</strong>. Un radiante è \(\frac{180°}{\pi} \approx 57{,}3°\).</p>
+<p>Per convertire conviene pensare in frazioni di mezzo giro. 60° è un terzo di mezzo giro: \(\frac{\pi}{3}\). Al contrario, \(\frac{3\pi}{4}\) è tre quarti di mezzo giro: 135°.</p>
+<div class="scroll">
+<table>
+  <tr><th>gradi</th><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>120°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+  <tr><th>radianti</th><td>\(\frac{\pi}{6}\)</td><td>\(\frac{\pi}{4}\)</td><td>\(\frac{\pi}{3}\)</td><td>\(\frac{\pi}{2}\)</td><td>\(\frac{2\pi}{3}\)</td><td>\(\pi\)</td><td>\(\frac{3\pi}{2}\)</td><td>\(2\pi\)</td></tr>
+</table>
+</div>
+<p>Una lunghezza divisa per una lunghezza è un numero puro. Per questo i radianti si scrivono senza unità, mentre i gradi portano sempre il simbolo °.</p>
+<p>Che cosa si guadagna? Tre cose.</p>
+<ul>
+  <li><strong>L'arco</strong> è \(\ell = r\alpha\): è la definizione letta al contrario.</li>
+  <li><strong>L'area del settore</strong> sta a quella del cerchio come l'angolo sta al giro: \(\pi r^2 \cdot \frac{\alpha}{2\pi} = \frac{1}{2}r^2\alpha\).</li>
+  <li><strong>Il seno di un angolo piccolo è quasi uguale all'angolo.</strong> È il guadagno più importante.</li>
+</ul>
+<figure class="narrow">
+<!--FIG:arco_piccolo-->
+<figcaption>Raggio 1, angolo di 0,5 radianti. L'arco giallo è lungo 0,5, il segmento rosso è il seno, 0,479. Più l'angolo è piccolo, più i due si confondono.</figcaption>
+</figure>
+<p>Con raggio 1 l'arco è lungo proprio quanto l'angolo, e il seno è l'altezza del suo estremo. Se l'angolo è piccolo l'arco è quasi verticale, e le due lunghezze quasi coincidono: \(\sin 0{,}1 \approx 0{,}09983\) e \(\sin 0{,}01 \approx 0{,}009999833\). In gradi non succede niente di simile: \(\sin 1° \approx 0{,}01745\). Il motivo preciso è nel Capitolo 16, paragrafo 3.5, e tutte le derivate del Capitolo 17 dipendono da qui.</p>
+<p>D'ora in poi gli angoli sono in radianti. Nei triangoli restano comodi i gradi, e li useremo lì.</p>
+<div class="note">
+  <p class="tag">Calcolatrice</p>
+  <p>Ha due modi, DEG per i gradi e RAD per i radianti. Per sapere qual è attivo si calcola il seno di 30: in DEG dà 0,5, in RAD dà \(-0{,}988\).</p>
+</div>
+
+<h3><span class="n">1.3</span>La circonferenza goniometrica</h3>
+<p>Un triangolo rettangolo ammette solo angoli acuti. Una ruota invece gira di 120°, di 200°, di tre giri. Che cosa può voler dire «seno di 120°»?</p>
+<p>Tra tutti i triangoli simili scegliamo quello con ipotenusa 1. Seno e coseno non sono più rapporti: sono i cateti. Mettiamo il vertice dell'angolo nell'origine e un lato sull'asse \(x\). L'altro estremo dell'ipotenusa, \(P\), sta sulla circonferenza di raggio 1, e i cateti sono le sue coordinate.</p>
+<figure class="wide">
+<!--FIG:goniometrica-->
+<figcaption>A sinistra il triangolo c'è ancora: \(P\) ha coordinate coseno (blu) e seno (rosso). A destra il triangolo con quell'angolo non esiste, ma \(P\) ha ancora due coordinate.</figcaption>
+</figure>
+<p>Quando l'angolo supera i 90° il triangolo si perde, il punto no. Allora si usa il punto come definizione.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>La <strong>circonferenza goniometrica</strong> ha centro nell'origine e raggio 1. Dal punto \((1, 0)\) si percorre un arco lungo \(|x|\), in senso antiorario se \(x\) è positivo, orario se è negativo. Le coordinate del punto di arrivo \(P\) sono, per definizione, il coseno e il seno di \(x\):</p>
+  \[ P = (\cos x,\ \sin x) \]
+</div>
+<p>È una scelta, come lo era \(2^0 = 1\): si estende una definizione in modo che i casi vecchi restino veri. Per gli angoli acuti i valori sono quelli di prima. In più, ora seno e coseno esistono per ogni numero reale \(x\), anche per 7 o per \(-100\). È come avvolgere la retta dei numeri intorno alla circonferenza.</p>
+<p>Dalla definizione si legge subito:</p>
+<ul>
+  <li><strong>i valori ai quattro estremi</strong>: 0 porta in \((1, 0)\), \(\frac{\pi}{2}\) in \((0, 1)\), \(\pi\) in \((-1, 0)\), \(\frac{3\pi}{2}\) in \((0, -1)\). Quindi \(\cos\pi = -1\), \(\sin\frac{3\pi}{2} = -1\);</li>
+  <li><strong>i limiti</strong>: le coordinate di un punto della circonferenza stanno tra \(-1\) e 1, estremi compresi;</li>
+  <li><strong>il segno</strong>: il coseno è positivo quando \(P\) è a destra, il seno quando \(P\) è in alto.</li>
+</ul>
+<p>E un giro intero riporta allo stesso punto. Per ogni intero \(k\), quindi:</p>
+\[ \begin{aligned} \sin(x + 2k\pi) &= \sin x \\ \cos(x + 2k\pi) &= \cos x \end{aligned} \]
+<p>Una nota sulla scrittura. \(\sin x + 1\) è \((\sin x) + 1\), mentre \(\sin 2x\) è \(\sin(2x)\). Nel dubbio si mettono le parentesi.</p>
+
+<h3><span class="n">1.4</span>La relazione fondamentale</h3>
+<p>\(P\) sta a distanza 1 dall'origine. Il quadrato di quella distanza è la somma dei quadrati delle coordinate (Capitolo 8, paragrafo 1.2):</p>
+<div class="rule-box">
+  <p class="tag">Relazione fondamentale</p>
+  \[ \sin^2 x + \cos^2 x = 1 \]
+  <p>È il teorema di Pitagora con ipotenusa 1. Vale per ogni \(x\), in tutti i quadranti.</p>
+</div>
+<p>\(\sin^2 x\) è un'abbreviazione di \((\sin x)^2\). Non è \(\sin(x^2)\).</p>
+<p>Se si conosce uno dei due, l'altro è deciso a meno del segno. Sia \(\sin x = \frac{3}{5}\), con \(\frac{\pi}{2} &lt; x &lt; \pi\). Allora</p>
+\[ \cos^2 x = 1 - \frac{9}{25} = \frac{16}{25} \]
+<p>quindi \(\cos x\) è \(\frac{4}{5}\) oppure \(-\frac{4}{5}\). La formula non può scegliere, perché i punti della circonferenza ad altezza \(\frac{3}{5}\) sono due, uno a destra e uno a sinistra. Sceglie il quadrante: qui \(P\) è a sinistra, e \(\cos x = -\frac{4}{5}\).</p>
+
+<h3><span class="n">1.5</span>La tangente, e le funzioni reciproche</h3>
+<p>Per ogni \(x\) con \(\cos x \neq 0\) si pone \(\tan x = \frac{\sin x}{\cos x}\), come nei triangoli. Sulla circonferenza questo numero si vede in due modi.</p>
+<figure>
+<!--FIG:tangente-->
+<figcaption>La retta verticale tocca la circonferenza in \(A\). Il prolungamento di \(OP\) la incontra in \(T\). Il segmento verde \(AT\) è lungo \(\tan x\).</figcaption>
+</figure>
+<p><strong>Come segmento.</strong> I triangoli \(OHP\) e \(OAT\) sono rettangoli e hanno l'angolo in \(O\) in comune, quindi sono simili: \(\frac{AT}{OA} = \frac{HP}{OH}\). Siccome \(OA = 1\), resta \(AT = \frac{\sin x}{\cos x}\). Il nome viene da qui: è un pezzo della retta tangente.</p>
+<p><strong>Come pendenza.</strong> Andando da \(O\) a \(P\) ci si sposta di \(\cos x\) in orizzontale e di \(\sin x\) in verticale. Il loro rapporto è la pendenza della retta \(OP\) (Capitolo 8, paragrafo 2.1).</p>
+<p class="idea">La tangente di un angolo è la pendenza della retta che forma quell'angolo con l'asse \(x\).</p>
+<p>La seconda lettura spiega due fatti senza calcoli:</p>
+<ul>
+  <li>per \(x = \frac{\pi}{2} + k\pi\) la retta \(OP\) è verticale e non ha pendenza: <strong>la tangente non esiste</strong>;</li>
+  <li>\(x\) e \(x + \pi\) danno due punti opposti, che stanno sulla stessa retta: \(\tan(x + \pi) = \tan x\). La tangente si ripete ogni mezzo giro.</li>
+</ul>
+<p>La figura dà anche una relazione tra tangente e coseno. Il triangolo \(OAT\) è \(OHP\) ingrandito di \(\frac{1}{\cos x}\), perché \(OA = 1\) e \(OH = \cos x\). L'ipotenusa \(OP\) è lunga 1, quindi \(OT = \frac{1}{\cos x}\). Ma per Pitagora \(OT^2 = OA^2 + AT^2 = 1 + \tan^2 x\).</p>
+<div class="rule-box">
+  <p class="tag">Tangente e coseno</p>
+  \[ 1 + \tan^2 x = \frac{1}{\cos^2 x} \]
+  <p>In calcolo, per ogni \(x\) in cui la tangente esiste: si divide \(\cos^2 x + \sin^2 x = 1\) per \(\cos^2 x\).</p>
+</div>
+<p>Serve per passare dalla tangente a seno e coseno. Se \(\tan x = \frac{3}{4}\) e \(P\) è nel terzo quadrante, \(\cos^2 x = \frac{1}{1 + \frac{9}{16}} = \frac{16}{25}\). Nel terzo quadrante il coseno è negativo: \(\cos x = -\frac{4}{5}\). Infine \(\sin x = \tan x \cdot \cos x = -\frac{3}{5}\).</p>
+<p>I reciproci hanno un nome: \(\sec x = \frac{1}{\cos x}\) (secante), \(\csc x = \frac{1}{\sin x}\) (cosecante), \(\cot x = \frac{\cos x}{\sin x}\) (cotangente). Si incontrano nei libri, soprattutto inglesi. Non aggiungono niente di nuovo, e qui useremo quasi sempre seno, coseno e tangente.</p>
+
+<h3><span class="n">1.6</span>I valori esatti di 30°, 45°, 60°</h3>
+<p>Quasi nessun angolo ha un seno che si scrive in modo semplice. Tre angoli sì, perché vengono dal quadrato e dal triangolo equilatero tagliati a metà (Capitolo 7, paragrafo 4.4). Prendiamo ipotenusa 1.</p>
+<figure>
+<!--FIG:triangoli_esatti-->
+<figcaption>Metà di un quadrato e metà di un triangolo equilatero di lato 1. In rosso il cateto opposto all'angolo segnato, in blu quello adiacente.</figcaption>
+</figure>
+<p><strong>45°.</strong> I cateti sono uguali: \(a^2 + a^2 = 1\), quindi \(a = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}\).</p>
+<p><strong>60°.</strong> L'altezza taglia a metà la base del triangolo equilatero: il cateto adiacente è \(\frac{1}{2}\), quello opposto \(\sqrt{1 - \frac{1}{4}} = \frac{\sqrt{3}}{2}\).</p>
+<p><strong>30°.</strong> È l'altro angolo dello stesso triangolo: seno e coseno si scambiano.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><th>\(0\)</th><th>\(\frac{\pi}{6}\)</th><th>\(\frac{\pi}{4}\)</th><th>\(\frac{\pi}{3}\)</th><th>\(\frac{\pi}{2}\)</th></tr>
+  <tr><th>\(\sin x\)</th><td>\(0\)</td><td>\(\frac{1}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\)</td><td>\(\frac{\sqrt{3}}{2}\)</td><td>\(1\)</td></tr>
+  <tr><th>\(\cos x\)</th><td>\(1\)</td><td>\(\frac{\sqrt{3}}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\)</td><td>\(\frac{1}{2}\)</td><td>\(0\)</td></tr>
+  <tr><th>\(\tan x\)</th><td>\(0\)</td><td>\(\frac{\sqrt{3}}{3}\)</td><td>\(1\)</td><td>\(\sqrt{3}\)</td><td>non esiste</td></tr>
+</table>
+</div>
+<p>Per ricordarla: la riga del seno è \(\frac{\sqrt{0}}{2}, \frac{\sqrt{1}}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{3}}{2}, \frac{\sqrt{4}}{2}\), quella del coseno è la stessa al contrario. È un aiuto per la memoria, non una legge: gli angoli non crescono a passi uguali. Se si dimentica, si ridisegnano i due triangoli.</p>
+
+<h3><span class="n">1.7</span>Angoli associati: simmetrie della circonferenza</h3>
+<p>I valori del primo quadrante bastano per tutta la circonferenza, perché la circonferenza è simmetrica. Un movimento che la porta su sé stessa manda \(P\) in un punto di cui si sanno due cose: le coordinate, e l'angolo.</p>
+<figure>
+<!--FIG:simmetrie-->
+<figcaption>Le quattro posizioni di \(P\) sono i vertici di un rettangolo. Le coordinate cambiano al massimo di segno.</figcaption>
+</figure>
+<p><strong>Ribaltamento rispetto all'asse verticale.</strong> Le coordinate: \((a, b)\) diventa \((-a, b)\). L'angolo: il punto di partenza \((1, 0)\) finisce in \((-1, 0)\), che è l'angolo \(\pi\), e l'arco percorso in senso antiorario diventa un arco uguale in senso orario. Si parte da \(\pi\) e si torna indietro di \(x\): l'angolo è \(\pi - x\). Quindi</p>
+\[ \begin{aligned} \cos(\pi - x) &= -\cos x \\ \sin(\pi - x) &= \sin x \end{aligned} \]
+<p>Il ragionamento non chiede dove sia \(P\): vale per ogni \(x\), non solo per gli angoli acuti. Gli altri movimenti si trattano allo stesso modo.</p>
+<ul>
+  <li><strong>Ribaltamento rispetto all'asse orizzontale.</strong> \((1, 0)\) resta fermo e il verso si inverte: l'angolo è \(-x\). \((a, b)\) diventa \((a, -b)\), quindi \(\cos(-x) = \cos x\) e \(\sin(-x) = -\sin x\).</li>
+  <li><strong>Mezzo giro.</strong> L'angolo è \(\pi + x\). \((a, b)\) diventa \((-a, -b)\), quindi \(\cos(\pi + x) = -\cos x\) e \(\sin(\pi + x) = -\sin x\).</li>
+</ul>
+<p>Altri due movimenti scambiano le coordinate tra loro.</p>
+<figure>
+<!--FIG:scambio-->
+<figcaption>A sinistra il ribaltamento rispetto alla bisettrice, a destra il quarto di giro. Il segmento rosso, che era verticale, diventa orizzontale: il seno di \(x\) prende il posto del coseno.</figcaption>
+</figure>
+<ul>
+  <li><strong>Ribaltamento rispetto alla bisettrice \(y = x\).</strong> \((1, 0)\) finisce in \((0, 1)\), cioè \(\frac{\pi}{2}\), e il verso si inverte: l'angolo è \(\frac{\pi}{2} - x\). \((a, b)\) diventa \((b, a)\), quindi \(\cos\left(\frac{\pi}{2} - x\right) = \sin x\) e \(\sin\left(\frac{\pi}{2} - x\right) = \cos x\). È la regola del complementare del paragrafo 1.1, ora vera per ogni \(x\).</li>
+  <li><strong>Quarto di giro.</strong> L'angolo è \(\frac{\pi}{2} + x\). \((a, b)\) diventa \((-b, a)\) (Capitolo 8, paragrafo 2.7), quindi \(\cos\left(\frac{\pi}{2} + x\right) = -\sin x\) e \(\sin\left(\frac{\pi}{2} + x\right) = \cos x\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Come si usano</p>
+  <p>Non si imparano: si disegna la circonferenza, si segna \(P\) nel primo quadrante, si applica il movimento e si leggono le coordinate. La tangente è il rapporto delle due.</p>
+</div>
+<p>Quattro esempi:</p>
+<ul>
+  <li>\(\sin\frac{4\pi}{3}\): \(\frac{4\pi}{3} = \pi + \frac{\pi}{3}\), il punto opposto a quello di \(\frac{\pi}{3}\). Il seno cambia segno: \(-\frac{\sqrt{3}}{2}\).</li>
+  <li>\(\cos\frac{5\pi}{6}\): \(\frac{5\pi}{6} = \pi - \frac{\pi}{6}\), il punto ribaltato a sinistra: \(-\frac{\sqrt{3}}{2}\).</li>
+  <li>\(\tan\frac{2\pi}{3}\): \(\frac{2\pi}{3} = \pi - \frac{\pi}{3}\). Il coseno cambia segno, il seno no: \(-\sqrt{3}\).</li>
+  <li>\(\cos\frac{17\pi}{4}\): \(\frac{17\pi}{4} = 4\pi + \frac{\pi}{4}\), due giri in più: \(\frac{\sqrt{2}}{2}\).</li>
+</ul>
+
+<h3><span class="n">1.8</span>Coordinate polari</h3>
+<p>Le coordinate cartesiane dicono quanto andare a destra e quanto in alto. Un radar risponde in un altro modo: quanto è lontano l'oggetto, e in che direzione. Sono le <strong>coordinate polari</strong>: la distanza \(r\) dall'origine e l'angolo \(\theta\) (theta) con il semiasse positivo delle \(x\).</p>
+<figure>
+<!--FIG:polari-->
+<figcaption>Il punto \((-\sqrt{3}, 1)\) ha \(r = 2\) e \(\theta = \frac{5\pi}{6}\). Il punto opposto, in grigio, sta sulla stessa retta e ha lo stesso rapporto \(\frac{y}{x}\).</figcaption>
+</figure>
+<p>Per passare dalle polari alle cartesiane si ingrandisce la circonferenza goniometrica di un fattore \(r\):</p>
+<div class="rule-box">
+  <p class="tag">Coordinate polari</p>
+  \[ x = r\cos\theta \qquad y = r\sin\theta \]
+  <p>Al contrario: \(r = \sqrt{x^2 + y^2}\), e \(\theta\) è l'angolo nel quadrante di \((x, y)\) con \(\tan\theta = \frac{y}{x}\).</p>
+</div>
+<p>L'angolo richiede attenzione. Per \((-\sqrt{3}, 1)\) si ha \(r = \sqrt{3 + 1} = 2\) e \(\frac{y}{x} = -\frac{1}{\sqrt{3}}\). La calcolatrice, a cui si chiede l'angolo con quella tangente, risponde \(-30°\), cioè \(-\frac{\pi}{6}\). Ma quella è la direzione del punto opposto: due punti opposti danno la stessa pendenza. Il nostro punto è nel secondo quadrante, quindi si aggiunge mezzo giro: \(\theta = \frac{5\pi}{6}\). <strong>Controllo:</strong> \(2\cos\frac{5\pi}{6} = -\sqrt{3}\) e \(2\sin\frac{5\pi}{6} = 1\).</p>
+<p>\(\theta\) non è unico: aggiungendo \(2\pi\) il punto non cambia. L'origine ha \(r = 0\) e nessuna direzione.</p>
+<p>Le polari convengono quando tutto gira intorno a un punto: la circonferenza \(x^2 + y^2 = 9\) diventa \(r = 3\). Nel Capitolo 13 saranno il modo naturale di moltiplicare due numeri complessi.</p>
+</section>

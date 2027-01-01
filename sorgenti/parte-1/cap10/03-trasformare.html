@@ -1,0 +1,100 @@
+<section id="trasformare">
+<h2><span class="n">3</span>Trasformare un grafico</h2>
+<p>Una palla lanciata in alto a 20 metri al secondo si trova, dopo \(t\) secondi, all'altezza \(f(t) = 20t - 5t^2\) metri (l'accelerazione di gravità è arrotondata a 10 m/s²). Parte da 0, arriva a 20 metri dopo 2 secondi, torna a terra dopo 4: il dominio è \([0, 4]\). Ogni trasformazione di questa parte è qualcosa che si fa alla palla, all'orologio o al metro.</p>
+
+<h3><span class="n">3.1</span>Spostare, e perché f(x − h) va a destra</h3>
+<p>Una seconda palla viene lanciata nello stesso modo, ma 3 secondi dopo. A che altezza si trova quando l'orologio segna \(t\)? È in volo solo da \(t - 3\) secondi, quindi all'altezza \(f(t - 3)\).</p>
+<figure>
+<!--FIG:sposta-->
+<figcaption>La seconda palla fa le stesse cose della prima, 3 secondi più tardi. Il punto più alto passa da \(t = 2\) a \(t = 5\). Le scale dei due assi sono diverse.</figcaption>
+</figure>
+<p>Il grafico è lo stesso, spostato a <strong>destra</strong>: tutto succede più tardi. Il meno sta nel calcolo del tempo di volo, cioè nel passare dall'orologio al cronometro della palla. Sull'orologio il ritardo è un più.</p>
+<p>Lo stesso ragionamento vale per qualunque funzione. Sia \((a, f(a))\) un punto del grafico di \(f\). In quale \(x\) la nuova funzione \(f(x - 3)\) ha la stessa altezza? Dove l'ingresso di \(f\) torna a essere \(a\):</p>
+\[ x - 3 = a \ \Leftrightarrow\ x = a + 3 \]
+<p>La formula toglie 3 all'ingresso; per dare lo stesso risultato, l'ingresso deve partire con 3 in più. Il punto \((a, f(a))\) va in \((a + 3, f(a))\).</p>
+<p>In verticale non c'è niente da compensare. Una palla lanciata da un balcone alto 5 metri sta all'altezza \(f(t) + 5\): il 5 si aggiunge all'uscita, dopo che \(f\) ha già lavorato, e \((a, f(a))\) sale in \((a, f(a) + 5)\).</p>
+<div class="rule-box">
+  <p class="tag">Traslazioni</p>
+  <p>Il grafico di \(y = f(x - h) + k\) è quello di \(f\) spostato di \(h\) verso destra e di \(k\) verso l'alto. Con \(h\) o \(k\) negativi lo spostamento è verso sinistra o verso il basso.</p>
+</div>
+<p>La differenza di comportamento tra \(x\) e \(y\) è solo apparente. Se si scrive</p>
+\[ y - k = f(x - h) \]
+<p>le due coordinate sono trattate allo stesso modo, ognuna diminuita del proprio spostamento. Il «più \(k\)» compare soltanto perché si è isolata la \(y\).</p>
+<p>Il dominio si sposta con il grafico: \(f(t - 3)\) richiede \(0 \leq t - 3 \leq 4\), cioè \(3 \leq t \leq 7\).</p>
+<p>Due formule note sono casi di questa regola. La retta \(y = m(x - x_0) + y_0\) (Capitolo 8, paragrafo 2.4) è \(y = mx\) spostata in modo che l'origine finisca in \((x_0, y_0)\). La parabola \(y = a(x - h)^2 + k\) (Capitolo 9, paragrafo 3.2) è \(y = ax^2\) con il vertice portato in \((h, k)\).</p>
+
+<h3><span class="n">3.2</span>Allargare e stringere</h3>
+<p>Il lancio è stato filmato, e si proietta il filmato a velocità doppia. Dopo \(t\) secondi di proiezione si vede l'istante \(2t\) del lancio: sullo schermo l'altezza è \(f(2t)\). Tutto finisce in 2 secondi invece che in 4, quindi il grafico si <strong>stringe</strong> alla metà. Al rallentatore, a velocità dimezzata, l'altezza è \(f\left(\frac{t}{2}\right)\) e il grafico si allarga al doppio.</p>
+<figure>
+<!--FIG:stringi-->
+<figcaption>Il lancio, il filmato a velocità doppia (verde) e quello al rallentatore (giallo). L'altezza massima non cambia: cambia quando viene raggiunta.</figcaption>
+</figure>
+<p>Con un punto generico: \(f(2x)\) ha l'altezza \(f(a)\) dove \(2x = a\), cioè \(x = \frac{a}{2}\). La formula raddoppia l'ingresso, e l'ingresso compensa dimezzandosi. È lo stesso meccanismo del paragrafo 3.1.</p>
+<p>All'esterno di nuovo non c'è niente da compensare: \(2f(x)\) raddoppia ogni altezza, e \((a, f(a))\) va in \((a, 2f(a))\).</p>
+<div class="rule-box">
+  <p class="tag">Dilatazioni</p>
+  <p>Con \(a &gt; 0\) e \(b &gt; 0\):</p>
+  <p>\(y = a \cdot f(x)\): le altezze si moltiplicano per \(a\). Restano fermi i punti sull'asse \(x\).</p>
+  <p>\(y = f(bx)\): le distanze dall'asse \(y\) si dividono per \(b\). Resta fermo il punto sull'asse \(y\).</p>
+</div>
+<p>Per alcune funzioni le due operazioni si confondono. \(\sqrt{4x} = 2\sqrt{x}\): stringere la radice a un quarto in orizzontale, o raddoppiarla in verticale, dà la stessa curva. Con la palla no: \(f(2t)\) arriva a 20 metri, \(2f(t)\) a 40.</p>
+<p>Un cambio di unità di misura è una dilatazione. Se il tempo si misura in minuti, \(m\) minuti sono \(60m\) secondi, e l'altezza è \(f(60m)\): lo stesso lancio, disegnato 60 volte più stretto.</p>
+
+<h3><span class="n">3.3</span>Riflettere</h3>
+<p>Con un fattore \(-1\) valgono gli stessi due ragionamenti.</p>
+<ul>
+  <li><strong>\(-f(x)\)</strong> cambia segno all'uscita: \((a, f(a))\) va in \((a, -f(a))\). È lo specchio rispetto all'asse \(x\).</li>
+  <li><strong>\(f(-x)\)</strong> cambia segno all'ingresso: \(-x = a\) dà \(x = -a\), e il punto va in \((-a, f(a))\). È lo specchio rispetto all'asse \(y\).</li>
+  <li><strong>\(-f(-x)\)</strong> fa le due cose: \((-a, -f(a))\). È il mezzo giro intorno all'origine.</li>
+</ul>
+<figure>
+<!--FIG:quattro-->
+<figcaption>Le quattro versioni di \(\sqrt{x}\), una per quadrante. Il punto \((4, 2)\) va in \((4, -2)\), \((-4, 2)\) e \((-4, -2)\).</figcaption>
+</figure>
+<p>\(\sqrt{-x}\) non è la radice di un numero negativo. Il suo dominio è \(x \leq 0\), e lì \(-x\) è positivo o nullo.</p>
+<p>Le definizioni del paragrafo 2.4 si rileggono così: una funzione è pari se lo specchio rispetto all'asse \(y\) la lascia com'è, dispari se la lascia com'è il mezzo giro.</p>
+
+<h3><span class="n">3.4</span>|f(x)| e f(|x|)</h3>
+<p>Il valore assoluto può stare fuori o dentro. Sull'esempio \(f(x) = x^2 - 4x\):</p>
+<ul>
+  <li><strong>\(|f(x)|\)</strong> agisce sull'uscita. Dove \(f(x) \geq 0\) non cambia niente, dove \(f(x) &lt; 0\) l'altezza cambia segno. La parte del grafico che stava sotto l'asse \(x\) si ribalta sopra.</li>
+  <li><strong>\(f(|x|)\)</strong> agisce sull'ingresso. Per \(x \geq 0\) non cambia niente. Per \(x &lt; 0\) si calcola \(f(-x)\), cioè il valore nel punto opposto. La metà sinistra del grafico si butta, e al suo posto va l'immagine allo specchio della metà destra.</li>
+</ul>
+<figure class="wide">
+<!--FIG:moduli-->
+<figcaption>\(f(x) = x^2 - 4x\), poi \(|f(x)|\), poi \(f(|x|) = x^2 - 4|x|\). In verde i pezzi nuovi, tratteggiati in rosso quelli che spariscono.</figcaption>
+</figure>
+<p>\(f(|x|)\) è sempre una funzione pari, perché \(|-x| = |x|\). Che cosa facesse \(f\) sui numeri negativi non ha più importanza: \(f(|x|)\) non lo chiede mai.</p>
+
+<h3><span class="n">3.5</span>Più trasformazioni: l'ordine conta</h3>
+<p><strong>Fuori</strong> l'ordine è quello delle operazioni. In \(2f(x) + 3\) ogni altezza prima raddoppia, poi sale di 3. In \(2(f(x) + 3)\) prima sale di 3, poi raddoppia: il risultato è \(2f(x) + 6\), un altro grafico.</p>
+<p><strong>Dentro</strong> l'ordine si rovescia, e qui nascono quasi tutti gli errori. Come si ottiene \(f(2t - 6)\) da \(f(t)\)? Seguiamo un punto. L'altezza \(f(a)\) si trova dove \(2t - 6 = a\), e risolvendo:</p>
+\[ t = \frac{a + 6}{2} \qquad \text{oppure} \qquad t = \frac{a}{2} + 3 \]
+<p>Sono lo stesso numero, ma descrivono due strade.</p>
+<ul>
+  <li><strong>Prima più 6, poi diviso 2:</strong> si sposta a destra di 6, poi si stringe alla metà.</li>
+  <li><strong>Prima diviso 2, poi più 3:</strong> si stringe alla metà, poi si sposta a destra di 3.</li>
+</ul>
+<p>La strada sbagliata le mescola: stringere, poi spostare di 6. Dà \(f(2(t - 6)) = f(2t - 12)\).</p>
+<figure>
+<!--FIG:ordine-->
+<figcaption>Il lancio dura da 0 a 4 (blu). Le prime due strade passano per grafici intermedi diversi (gialli) e arrivano allo stesso, da 3 a 5 (verde). La terza arriva altrove (rosso).</figcaption>
+</figure>
+<p>Il filmato aiuta a ricordarlo. Se comincia con 6 secondi di attesa prima del lancio e lo si proietta a velocità doppia, anche l'attesa si dimezza: sullo schermo dura 3 secondi.</p>
+<p>Per non doverci pensare ogni volta, si raccoglie il coefficiente di \(x\) e si leggono prima le dilatazioni, poi gli spostamenti.</p>
+<div class="rule-box">
+  <p class="tag">Procedura</p>
+  <p>Si scrive la funzione nella forma</p>
+  \[ y = a \cdot f\big(b(x - h)\big) + k \]
+  <p>Il punto \((p, q)\) del grafico di \(f\) va nel punto</p>
+  \[ \left( \frac{p}{b} + h,\ aq + k \right) \]
+  <p>Prima si divide \(x\) per \(b\) e si moltiplica \(y\) per \(a\), poi si aggiungono \(h\) e \(k\). Con \(a\) o \(b\) negativi la riflessione è compresa nel segno.</p>
+</div>
+<p>Il motivo è il solito conto: \(b(x - h) = p\) dà \(x = \frac{p}{b} + h\).</p>
+<p>Un esempio: \(y = 2\sqrt{4 - x} - 1\). Dentro la radice si raccoglie \(-1\), ottenendo \(4 - x = -(x - 4)\). Quindi \(a = 2\), \(b = -1\), \(h = 4\), \(k = -1\). Tre punti comodi di \(\sqrt{x}\), cioè \((0, 0)\), \((1, 1)\) e \((4, 2)\), vanno in \((4, -1)\), \((3, 1)\) e \((0, 3)\).</p>
+<figure>
+<!--FIG:esempio_radice-->
+<figcaption>Da \(\sqrt{x}\) (blu) a \(2\sqrt{4 - x} - 1\) (verde): specchiata, raddoppiata in altezza, spostata di 4 a destra e di 1 in basso.</figcaption>
+</figure>
+<p><strong>Controllo</strong> sulla formula: per \(x = 0\) dà \(2\sqrt{4} - 1 = 3\). Il dominio è \(x \leq 4\), l'immagine \([-1, +\infty)\), e si leggono tutti e due dal punto di partenza della curva.</p>
+</section>

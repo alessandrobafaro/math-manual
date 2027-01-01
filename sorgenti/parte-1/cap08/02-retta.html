@@ -1,0 +1,141 @@
+<section id="retta">
+<h2><span class="n">2</span>La retta</h2>
+
+<h3><span class="n">2.1</span>La pendenza</h3>
+<p>Una strada con il cartello «12%» sale di 12 metri ogni 100 metri misurati in orizzontale. Per una retta nel piano si fa lo stesso: si prendono due suoi punti e si divide lo spostamento verticale per quello orizzontale. Gli spostamenti si indicano con \(\Delta\) («delta», la D di differenza).</p>
+\[ m = \frac{\Delta y}{\Delta x} = \frac{y_B - y_A}{x_B - x_A} \]
+<p>Partendo da \(B\) invece che da \(A\) cambiano segno sia il numeratore sia il denominatore, e il rapporto resta uguale.</p>
+<p>La definizione però ha un punto debole: i due punti sono stati scelti. Con altri due verrebbe lo stesso numero? Su una curva no. Su una retta sì, e il motivo è una similitudine.</p>
+<figure>
+<!--FIG:pendenza-->
+<figcaption>Due coppie di punti della stessa retta. I triangoli hanno misure diverse e forma uguale: \(\frac{1}{2}\) e \(\frac{3}{6}\) sono lo stesso rapporto.</figcaption>
+</figure>
+<p>I due triangoli hanno un angolo retto. I cateti orizzontali sono paralleli, quindi formano con la retta angoli uguali (Capitolo 7, paragrafo 2.1). Due triangoli con due angoli uguali sono simili (Capitolo 7, paragrafo 5.2), e in triangoli simili i rapporti tra lati corrispondenti coincidono. Anche il segno è lo stesso: gli angoli uguali sono aperti dalla stessa parte dell'orizzontale, quindi andando verso destra la retta sale in tutti e due i triangoli, o scende in tutti e due.</p>
+<div class="rule-box">
+  <p class="tag">Pendenza</p>
+  \[ m = \frac{\Delta y}{\Delta x} \qquad (\Delta x \neq 0) \]
+  <p>È la stessa per ogni coppia di punti della retta, ed è <strong>di quanto cambia \(y\) quando \(x\) aumenta di 1</strong>. Nei libri si chiama anche <em>coefficiente angolare</em>.</p>
+</div>
+<p>La seconda lettura viene dalla prima con \(\Delta x = 1\): in quel caso \(m = \Delta y\).</p>
+<figure>
+<!--FIG:ventaglio-->
+<figcaption>A un passo verso destra corrispondono \(m\) passi in verticale. Positiva: la retta sale. Zero: è orizzontale. Negativa: scende.</figcaption>
+</figure>
+<p>Una retta verticale ha \(\Delta x = 0\) e non si può dividere: <strong>la verticale non ha pendenza</strong>. Non è una pendenza zero, che è quella dell'orizzontale.</p>
+<p>Se gli assi hanno la stessa unità, pendenza 1 vuol dire cateti uguali, cioè 45°. Ma la pendenza non è un angolo e non si comporta come un angolo. Raddoppiando 45° si arriva alla verticale, che non ha pendenza, mentre raddoppiando la pendenza 1 si ottiene 2. Il legame esatto tra i due è la tangente, nel Capitolo 12, paragrafo 3.7.</p>
+
+<h3><span class="n">2.2</span>\(y = mx + q\)</h3>
+<p>Quale condizione accomuna i punti di una retta? Prendiamo una retta \(r\) non verticale. Taglia l'asse y in un punto solo, \((0, q)\): il numero \(q\) si chiama <strong>ordinata all'origine</strong>. Sia \(m\) la sua pendenza. Per il paragrafo 1.5 le cose da mostrare sono due.</p>
+<p><strong>Ogni punto della retta soddisfa \(y = mx + q\).</strong> Sia \(P(x, y)\) un punto di \(r\) diverso da \((0, q)\). La pendenza calcolata tra \((0, q)\) e \(P\) deve essere \(m\), come per ogni altra coppia:</p>
+\[ \frac{y - q}{x - 0} = m \quad \text{cioè} \quad y = mx + q \]
+<p>Il punto \((0, q)\) era escluso solo per non dividere per zero, e soddisfa l'equazione anche lui: \(q = m \cdot 0 + q\).</p>
+<p><strong>Ogni soluzione di \(y = mx + q\) sta sulla retta.</strong> È la metà che di solito si salta. Sia \((x, y)\) una coppia che soddisfa l'equazione. La verticale per \(x\) incontra \(r\) in un punto solo, e quel punto, per quanto appena visto, sta all'altezza \(mx + q\). La nostra coppia si trova sulla stessa verticale e alla stessa altezza: è proprio quel punto.</p>
+<figure>
+<!--FIG:verticale-->
+<figcaption>La retta \(y = \frac{1}{2}x + 2\) e la verticale \(x = 4\). A quell'ascissa c'è una sola altezza giusta, \(\frac{1}{2} \cdot 4 + 2 = 4\). Più in alto e più in basso l'equazione è falsa.</figcaption>
+</figure>
+<p>Resta una domanda. Se si parte dall'equazione, con due numeri \(m\) e \(q\) qualsiasi, si è sicuri che il grafico sia una retta? Sì. Si prende la retta per i punti \((0, q)\) e \((1, m + q)\): ha pendenza \(m\) e taglia l'asse y in \(q\). Per quanto appena dimostrato, i suoi punti sono esattamente le soluzioni dell'equazione.</p>
+<div class="rule-box">
+  <p class="tag">Equazione della retta non verticale</p>
+  \[ y = mx + q \]
+  <p>\(q\) è l'altezza a cui la retta taglia l'asse y, \(m\) è la pendenza. Ogni punto della retta soddisfa l'equazione, e ogni soluzione è un punto della retta.</p>
+</div>
+<p>Sapendo che è una retta, per disegnarla bastano due punti. Per \(y = -2x + 3\): \((0, 3)\) e \((2, -1)\). Un terzo punto serve solo da controllo.</p>
+<p>Se \(q = 0\) la retta passa per l'origine e l'equazione è \(y = mx\): la proporzionalità diretta del Capitolo 0, paragrafo 5.1. La costante di proporzionalità è la pendenza.</p>
+
+<h3><span class="n">2.3</span>Crescita lineare</h3>
+<p>Nel Capitolo 0, paragrafo 6.7, un capitale di 1000 € a interesse semplice rendeva 40 € all'anno. Dopo \(n\) anni il capitale è \(1000 + 40n\): una retta, con \(q = 1000\) e \(m = 40\). Ora i due numeri hanno un significato concreto. \(q\) è il <strong>valore di partenza</strong>, \(m\) è <strong>l'aumento per ogni passo</strong>.</p>
+<figure>
+<!--FIG:interesse-->
+<figcaption>Due accordi: 1000 € che rendono 40 € all'anno, 1200 € che ne rendono 20. Chi parte più in basso ma sale di più prima o poi raggiunge l'altro. Le unità sui due assi sono diverse, e l'asse verticale parte da 900 €.</figcaption>
+</figure>
+<p>I punti veri sono quelli degli anni interi; la retta li unisce per far vedere l'andamento. Si noti che \(m\) ha un'unità di misura, euro all'anno, mentre \(q\) è in euro.</p>
+<p>Che cosa distingue questa crescita dalle altre? Passando da \(x\) a \(x + h\), il valore cambia di</p>
+\[ m(x + h) + q - (mx + q) = mh \]
+<p>e \(x\) è sparito: l'aumento dipende dal passo, non dal punto in cui ci si trova. Vale anche il contrario. Se l'aumento è sempre \(m\) volte il passo, la pendenza tra due punti qualsiasi dei dati è \(m\), e i punti stanno su una retta.</p>
+<div class="rule-box">
+  <p class="tag">Riconoscere una crescita lineare</p>
+  <p><strong>A passi uguali corrispondono aumenti uguali.</strong> Se i passi non sono uguali, si controlla che sia costante il rapporto \(\frac{\Delta y}{\Delta x}\).</p>
+</div>
+<p>Con l'interesse composto al 4%, invece, gli aumenti dei primi tre anni sono 40 €, 41,60 € e 43,26 €. A passi uguali aumenti diversi: quei punti non stanno su una retta. Se ne occupa il Capitolo 11.</p>
+<p>Lineare non significa proporzionale. La temperatura in gradi Fahrenheit è legata a quella in Celsius da una retta: l'acqua gela a 0 °C e 32 °F, bolle a 100 °C e 212 °F. La pendenza è \(\frac{212 - 32}{100} = 1{,}8\), quindi \(F = 1{,}8\,C + 32\). A 10 °C corrispondono 50 °F, a 20 °C corrispondono 68 °F: raddoppiando i Celsius i Fahrenheit non raddoppiano, perché \(q\) non è zero.</p>
+<p class="why">Un avviso sulla parola. All'università «lineare» indicherà solo il caso \(y = mx\), e \(y = mx + q\) si chiamerà affine. Fino ad allora il manuale segue l'uso comune.</p>
+
+<h3><span class="n">2.4</span>La retta per un punto e la retta per due punti</h3>
+<p>Un punto e una pendenza decidono una retta. Se \(A(x_0, y_0)\) sta sulla retta e la pendenza è \(m\), un altro punto \(P(x, y)\) della retta deve dare \(\frac{y - y_0}{x - x_0} = m\). Moltiplicando per \(x - x_0\):</p>
+<div class="rule-box">
+  <p class="tag">Retta per un punto, con pendenza data</p>
+  \[ y - y_0 = m(x - x_0) \]
+  <p>È la definizione di pendenza, scritta senza dividere. Così va bene anche per il punto \(A\).</p>
+</div>
+<p>È davvero una retta, ed è quella giusta: portando \(y_0\) a destra si ha \(y = mx + (y_0 - mx_0)\), che ha pendenza \(m\), e con \(x = x_0\) dà \(y = y_0\).</p>
+<p><strong>Due punti.</strong> Si calcola la pendenza e ci si riporta al caso precedente. Per \(A(1, 5)\) e \(B(4, -1)\):</p>
+\[ \begin{aligned} m &= \frac{-1 - 5}{4 - 1} = -2 \\ y - 5 &= -2(x - 1) \\ y &= -2x + 7 \end{aligned} \]
+<p><strong>Controllo</strong> con il punto non usato: \(-2 \cdot 4 + 7 = -1\).</p>
+<p>In molti libri si trova una formula apposta per la retta per due punti:</p>
+\[ \frac{x - x_A}{x_B - x_A} = \frac{y - y_A}{y_B - y_A} \]
+<p>È lo stesso conto scritto tutto insieme. Ha un difetto: non si può usare se i due punti hanno la stessa ascissa o la stessa ordinata. Moltiplicando in croce il difetto sparisce:</p>
+\[ \begin{aligned} & (x_B - x_A)(y - y_A) \\ & - (y_B - y_A)(x - x_A) = 0 \end{aligned} \]
+<p>È la condizione di allineamento del paragrafo 1.4, con \(P(x, y)\) al posto di \(C\): \(P\) sta sulla retta \(AB\) quando \(A\), \(B\) e \(P\) sono allineati.</p>
+
+<h3><span class="n">2.5</span>Rette verticali e forma generale</h3>
+<p>Una retta verticale non si può scrivere come \(y = mx + q\): non ha pendenza, e a una sola \(x\) corrispondono infinite \(y\). La sua equazione è \(x = k\).</p>
+<p>Esiste una scrittura che comprende tutte le rette? \(y = mx + q\) si può riscrivere \(mx - y + q = 0\), e \(x = k\) si può riscrivere \(1x + 0y - k = 0\). Hanno tutte e due la forma \(ax + by + c = 0\).</p>
+<p>Viceversa, un'equazione \(ax + by + c = 0\), con \(a\) e \(b\) non entrambi zero, è sempre una retta:</p>
+<ul>
+  <li>se \(b \neq 0\) si ricava \(y = -\frac{a}{b}x - \frac{c}{b}\), una retta di pendenza \(-\frac{a}{b}\);</li>
+  <li>se \(b = 0\) allora \(a \neq 0\), e si ricava \(x = -\frac{c}{a}\), una retta verticale.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Forma generale</p>
+  \[ ax + by + c = 0 \]
+  <p>con \(a\) e \(b\) non entrambi zero. Ogni retta ha un'equazione di primo grado, e ogni equazione di primo grado in \(x\) e \(y\) è una retta. Se \(b \neq 0\) la pendenza è \(-\frac{a}{b}\).</p>
+</div>
+<p>Per questo le equazioni di primo grado si chiamano anche <em>lineari</em>.</p>
+<p>La forma generale non è unica. \(2x - 3y + 6 = 0\) e \(-4x + 6y - 12 = 0\) sono la stessa retta, perché la seconda è la prima moltiplicata per \(-2\). È l'unico modo in cui può succedere. Se due equazioni danno la stessa retta non verticale, la pendenza e l'ordinata all'origine coincidono: \(\frac{a}{b} = \frac{a'}{b'}\) e \(\frac{c}{b} = \frac{c'}{b'}\). Allora la seconda equazione è la prima moltiplicata per \(\frac{b'}{b}\). Per le verticali si ragiona allo stesso modo con \(\frac{c}{a}\).</p>
+<p>Per disegnare una retta in forma generale i due punti più comodi sono quelli sugli assi. In \(3x + 4y = 12\), con \(y = 0\) si ha \(x = 4\) e con \(x = 0\) si ha \(y = 3\). Dividendo tutto per 12 si leggono direttamente: \(\frac{x}{4} + \frac{y}{3} = 1\).</p>
+
+<h3><span class="n">2.6</span>Rette parallele</h3>
+<p>Le rette \(y = mx + q\) e \(y = m'x + q'\) si incontrano? In un punto comune la stessa \(x\) dà la stessa altezza su tutte e due: \(mx + q = m'x + q'\), cioè</p>
+\[ (m - m')\,x = q' - q \]
+<ul>
+  <li>Se \(m \neq m'\) si può dividere: c'è una soluzione, e le rette si incontrano in un punto.</li>
+  <li>Se \(m = m'\) resta \(0 = q' - q\). Con \(q \neq q'\) non c'è soluzione: le rette sono parallele. Con \(q = q'\) sono la stessa retta.</li>
+</ul>
+<p>Il perché geometrico sta nel dislivello tra le due rette, misurato verticale per verticale. Vale \((m - m')x + (q - q')\): se le pendenze sono uguali non dipende da \(x\).</p>
+<figure class="wide">
+<!--FIG:dislivello-->
+<figcaption>A sinistra le pendenze sono uguali e il dislivello è sempre 2. A destra le pendenze sono \(\frac{1}{2}\) e 1: a ogni passo il dislivello cala di \(\frac{1}{2}\), quindi prima o poi arriva a zero.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Parallelismo</p>
+  <p>Due rette distinte e non verticali sono parallele <strong>se e solo se</strong> hanno la stessa pendenza. Le verticali sono parallele tra loro.</p>
+  <p>In forma generale, per tutte: \(ab' - a'b = 0\).</p>
+</div>
+<p>La seconda condizione è la prima senza divisioni: \(-\frac{a}{b} = -\frac{a'}{b'}\) equivale a \(ab' = a'b\). Comprende anche le verticali. Se \(b = 0\) resta \(ab' = 0\), e siccome \(a \neq 0\) deve essere \(b' = 0\): è verticale anche l'altra. È di nuovo il numero che decide se un sistema ha una sola soluzione.</p>
+<p>Per scrivere la parallela a \(3x + 4y = 12\) che passa per \(P(2, 3)\) non serve ricavare la pendenza. Si tengono \(a\) e \(b\), che da soli la decidono, e si cerca il numero a destra: \(3 \cdot 2 + 4 \cdot 3 = 18\). La retta è \(3x + 4y = 18\).</p>
+
+<h3><span class="n">2.7</span>Rette perpendicolari, e perché \(mm' = -1\)</h3>
+<p>Una retta \(r\) ha pendenza \(\frac{1}{2}\). Che pendenza ha la sua perpendicolare? Un angolo retto è una rotazione di 90°: facciamo ruotare la retta, e con lei il triangolo che ne misura la pendenza.</p>
+<figure>
+<!--FIG:rotazione-->
+<figcaption>Lo stesso triangolo, prima e dopo una rotazione di 90° intorno a \(P\). Il cateto orizzontale, lungo 4, diventa verticale. Quello verticale, lungo 2, diventa orizzontale e finisce a sinistra.</figcaption>
+</figure>
+<p>Su \(r\) si va di 4 a destra e di 2 in alto. Su \(s\) si va di 4 in alto e di 2 a sinistra, cioè di \(-2\) in orizzontale. Le pendenze sono \(\frac{2}{4} = \frac{1}{2}\) e \(\frac{4}{-2} = -2\).</p>
+<p>In generale la rotazione porta lo spostamento \((\Delta x, \Delta y)\) in \((-\Delta y, \Delta x)\). Se \(r\) non è né orizzontale né verticale:</p>
+\[ m' = \frac{\Delta x}{-\Delta y} = -\frac{1}{m} \]
+<p>«Si capovolge e si cambia segno» sono due fatti con due cause. Si capovolge perché i cateti si scambiano di ruolo. Si cambia segno perché uno dei due cateti finisce dalla parte opposta: se una retta sale verso destra, l'altra scende.</p>
+<p><strong>Vale anche il contrario.</strong> Se \(m \cdot m' = -1\), la retta \(s\) ha pendenza \(-\frac{1}{m}\), la stessa delle perpendicolari a \(r\). Quindi \(s\) è parallela a una di loro, o coincide con lei, e forma con \(r\) un angolo retto.</p>
+<div class="rule-box">
+  <p class="tag">Perpendicolarità</p>
+  <p>Due rette di pendenze \(m\) e \(m'\) sono perpendicolari <strong>se e solo se</strong> \(m \cdot m' = -1\).</p>
+  <p>In forma generale, per tutte: \(aa' + bb' = 0\).</p>
+</div>
+<p>La prima condizione non parla della coppia formata da un'orizzontale e una verticale: sono perpendicolari, ma la verticale non ha pendenza. La seconda le comprende. Con \(m = -\frac{a}{b}\) e \(m' = -\frac{a'}{b'}\) il prodotto è \(\frac{aa'}{bb'}\), e uguagliarlo a \(-1\) dà \(aa' = -bb'\). Se invece \(b = 0\) resta \(aa' = 0\) con \(a \neq 0\), quindi \(a' = 0\): la prima è verticale e la seconda orizzontale.</p>
+<p>Ne seguono due fatti utili.</p>
+<ul>
+  <li>Le perpendicolari a \(ax + by + c = 0\) sono le rette \(bx - ay + k = 0\): si scambiano i coefficienti e si cambia un segno. Quella per \(P(2, 3)\) a \(3x + 4y = 12\) è \(4x - 3y = 4 \cdot 2 - 3 \cdot 3 = -1\).</li>
+  <li>Spostandosi di \(a\) in orizzontale e di \(b\) in verticale ci si muove <strong>perpendicolarmente</strong> alla retta \(ax + by + c = 0\). Quella direzione ha pendenza \(\frac{b}{a}\), che moltiplicata per \(-\frac{a}{b}\) dà \(-1\). Se uno dei due coefficienti è zero, uno spostamento è orizzontale e la retta è verticale, o viceversa.</li>
+</ul>
+<p>I coefficienti \(a\) e \(b\) hanno quindi un significato geometrico: indicano la direzione perpendicolare alla retta. Servirà per la distanza, nel paragrafo 4.1.</p>
+</section>

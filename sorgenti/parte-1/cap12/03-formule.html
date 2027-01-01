@@ -1,0 +1,207 @@
+<section id="formule">
+<h2><span class="n">3</span>Le formule</h2>
+<p>Qui sta il formulario della scuola. Una formula sola si dimostra con una figura. Le altre sono sostituzioni, e il paragrafo 3.9 mostra la mappa.</p>
+
+<h3><span class="n">3.1</span>Il coseno di una differenza</h3>
+<p>Di 45° e 30° si sa tutto. E di 15°, che è la differenza? La tentazione è \(\cos 45° - \cos 30°\), che fa \(0{,}707 - 0{,}866 = -0{,}159\). Ma il coseno di un angolo acuto è positivo, e quello di un angolo piccolo è vicino a 1. Il coseno non si distribuisce sulla differenza.</p>
+<p>L'idea: la lunghezza di una corda dipende solo dall'angolo tra i suoi estremi, non da dove sta. Allora la misuriamo due volte. Prima dove si trova, tra gli angoli \(\alpha\) e \(\beta\). Poi dopo averla ruotata finché un estremo cade in \((1, 0)\).</p>
+<figure class="wide">
+<!--FIG:corda-->
+<figcaption>La stessa corda, prima e dopo una rotazione di \(\beta\) in senso orario. \(Q\) va in \(A\), \(P\) va nel punto dell'angolo \(\alpha - \beta\).</figcaption>
+</figure>
+<p>I punti sono \(P = (\cos\alpha, \sin\alpha)\), \(Q = (\cos\beta, \sin\beta)\), \(P' = (\cos(\alpha - \beta), \sin(\alpha - \beta))\), \(A = (1, 0)\). Usiamo il quadrato della distanza (Capitolo 8, paragrafo 1.2).</p>
+<p><strong>Prima misura.</strong> Si sviluppano i due quadrati, e si raccoglie:</p>
+\[ \begin{aligned} PQ^2 &= (\cos\alpha - \cos\beta)^2 \\ &\quad + (\sin\alpha - \sin\beta)^2 \\ &= \cos^2\alpha + \sin^2\alpha \\ &\quad + \cos^2\beta + \sin^2\beta \\ &\quad - 2\cos\alpha\cos\beta - 2\sin\alpha\sin\beta \\ &= 2 - 2(\cos\alpha\cos\beta + \sin\alpha\sin\beta) \end{aligned} \]
+<p>Le prime due coppie valgono 1 ciascuna, per la relazione fondamentale.</p>
+<p><strong>Seconda misura.</strong></p>
+\[ \begin{aligned} P'A^2 &= (\cos(\alpha - \beta) - 1)^2 \\ &\quad + \sin^2(\alpha - \beta) \\ &= \cos^2(\alpha - \beta) + \sin^2(\alpha - \beta) \\ &\quad - 2\cos(\alpha - \beta) + 1 \\ &= 2 - 2\cos(\alpha - \beta) \end{aligned} \]
+<p>Una rotazione non cambia le lunghezze (Capitolo 7, paragrafo 7.1), quindi i due risultati sono uguali. Restano uguali togliendo 2 e dividendo per \(-2\).</p>
+<div class="rule-box">
+  <p class="tag">Coseno della differenza</p>
+  \[ \cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta \]
+  <p>I prodotti sono i doppi prodotti dei quadrati nella distanza \(PQ\).</p>
+</div>
+<p>Nel calcolo non si è usato né che gli angoli siano acuti né che \(\alpha\) sia maggiore di \(\beta\). La formula vale per tutti i numeri reali.</p>
+<p>Ora il coseno di 15°:</p>
+\[ \begin{aligned} \cos 15° &= \cos(45° - 30°) \\ &= \frac{\sqrt{2}}{2} \cdot \frac{\sqrt{3}}{2} + \frac{\sqrt{2}}{2} \cdot \frac{1}{2} \\ &= \frac{\sqrt{6} + \sqrt{2}}{4} \approx 0{,}966 \end{aligned} \]
+<p>Un altro <strong>controllo</strong>: con \(\alpha = \beta\) la formula dice \(1 = \cos^2\alpha + \sin^2\alpha\). La relazione fondamentale ne è un caso particolare.</p>
+<p>Il secondo membro ha una forma che tornerà: ascissa per ascissa più ordinata per ordinata. Nel Capitolo 14 si chiamerà prodotto scalare.</p>
+
+<h3><span class="n">3.2</span>Addizione e sottrazione</h3>
+<p>Le altre tre formule non richiedono figure nuove. Bastano le simmetrie del paragrafo 1.7.</p>
+<p><strong>Coseno della somma.</strong> \(\alpha + \beta = \alpha - (-\beta)\). Cambiare segno a \(\beta\) lascia il coseno com'è e cambia segno al seno:</p>
+\[ \cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta \]
+<p><strong>Seno della somma.</strong> Il seno di un angolo è il coseno del complementare:</p>
+\[ \begin{aligned} & \sin(\alpha + \beta) \\ &= \cos\left(\left(\tfrac{\pi}{2} - \alpha\right) - \beta\right) \\ &= \cos\left(\tfrac{\pi}{2} - \alpha\right)\cos\beta + \sin\left(\tfrac{\pi}{2} - \alpha\right)\sin\beta \\ &= \sin\alpha\cos\beta + \cos\alpha\sin\beta \end{aligned} \]
+<p><strong>Seno della differenza.</strong> Di nuovo \(-\beta\) al posto di \(\beta\).</p>
+<div class="rule-box">
+  <p class="tag">Addizione e sottrazione</p>
+  \[ \begin{aligned} \cos(\alpha \pm \beta) &= \cos\alpha\cos\beta \mp \sin\alpha\sin\beta \\ \sin(\alpha \pm \beta) &= \sin\alpha\cos\beta \pm \cos\alpha\sin\beta \end{aligned} \]
+  <p>Nel seno i prodotti sono misti e il segno si conserva. Nel coseno i prodotti sono tra simili e il segno si inverte.</p>
+</div>
+<p>Per angoli acuti con somma acuta i quattro prodotti si vedono.</p>
+<figure>
+<!--FIG:somma_angoli-->
+<figcaption>\(OP = 1\). Il triangolo \(OQP\), con angolo \(\beta\), è appoggiato sul lato inclinato di \(\alpha\). L'altezza di \(P\) è la somma dei due segmenti rossi. La sua ascissa è il segmento blu in basso meno quello in alto.</figcaption>
+</figure>
+<p>I cateti di \(OQP\) sono \(\cos\beta\) e \(\sin\beta\). Il primo è inclinato di \(\alpha\) rispetto all'orizzontale: in altezza ne arriva \(\sin\alpha\cos\beta\). Il secondo è perpendicolare al primo, quindi inclinato di \(\alpha\) rispetto alla verticale: in altezza ne arriva \(\cos\alpha\sin\beta\).</p>
+<p><strong>Tangente.</strong> Si divide il seno per il coseno, e poi sopra e sotto per \(\cos\alpha\cos\beta\):</p>
+\[ \begin{aligned} \tan(\alpha + \beta) &= \frac{\sin\alpha\cos\beta + \cos\alpha\sin\beta}{\cos\alpha\cos\beta - \sin\alpha\sin\beta} \\ &= \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta} \end{aligned} \]
+<p>Con \(-\beta\) si ottiene</p>
+\[ \tan(\alpha - \beta) = \frac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta} \]
+<p>Valgono quando le tangenti scritte esistono tutte.</p>
+<p><strong>Ruotare un punto.</strong> Sia \((x, y) = (r\cos\theta, r\sin\theta)\). Una rotazione di \(\alpha\) intorno all'origine porta l'angolo a \(\theta + \alpha\) e lascia \(r\) com'è. Con le formule appena trovate il punto di arrivo è</p>
+\[ \begin{aligned} x' &= r\cos(\theta + \alpha) = x\cos\alpha - y\sin\alpha \\ y' &= r\sin(\theta + \alpha) = x\sin\alpha + y\cos\alpha \end{aligned} \]
+<p>Con \(\alpha = \frac{\pi}{2}\) si ritrova \((-y, x)\), il quarto di giro. La stessa coppia di formule tornerà nel Capitolo 13 e in Algebra lineare.</p>
+
+<h3><span class="n">3.3</span>Duplicazione</h3>
+<p>Basta mettere \(\beta = \alpha\) nelle formule della somma.</p>
+<div class="rule-box">
+  <p class="tag">Duplicazione</p>
+  \[ \begin{aligned} \sin 2\alpha &= 2\sin\alpha\cos\alpha \\ \cos 2\alpha &= \cos^2\alpha - \sin^2\alpha \\ \tan 2\alpha &= \frac{2\tan\alpha}{1 - \tan^2\alpha} \end{aligned} \]
+</div>
+<p>Il fattore \(\cos\alpha\) nel seno è quello che si dimentica scrivendo \(\sin 2\alpha = 2\sin\alpha\). Si vede in un triangolo isoscele.</p>
+<figure>
+<!--FIG:doppio-->
+<figcaption>Lo stesso triangolo isoscele con i lati lunghi 1, calcolato in due modi. A sinistra: base 1, altezza \(\sin 2\alpha\). A destra: base \(2\sin\alpha\), altezza \(\cos\alpha\).</figcaption>
+</figure>
+<p>Le due aree sono uguali: \(\frac{1}{2}\sin 2\alpha = \frac{1}{2} \cdot 2\sin\alpha \cdot \cos\alpha\).</p>
+<p>Il coseno ha altre due scritture. Al posto di \(\cos^2\alpha\) si mette \(1 - \sin^2\alpha\), o viceversa:</p>
+\[ \cos 2\alpha = 1 - 2\sin^2\alpha = 2\cos^2\alpha - 1 \]
+<p>Lette al contrario, dicono una cosa utile: un quadrato è un'onda.</p>
+<div class="rule-box">
+  <p class="tag">Dal quadrato all'onda</p>
+  \[ \sin^2\alpha = \frac{1 - \cos 2\alpha}{2} \qquad \cos^2\alpha = \frac{1 + \cos 2\alpha}{2} \]
+</div>
+<figure>
+<!--FIG:seno_quadro-->
+<figcaption>Sottile \(\sin x\), spessa \(\sin^2 x\): un'onda di ampiezza \(\frac{1}{2}\) intorno alla quota \(\frac{1}{2}\), che va al doppio della velocità.</figcaption>
+</figure>
+<p>Nel Capitolo 18 un quadrato di seno o coseno si integrerà così. Dal grafico si legge già che in media \(\sin^2 x\) vale \(\frac{1}{2}\).</p>
+<p>Si può continuare. Scrivendo \(3\alpha = 2\alpha + \alpha\):</p>
+\[ \begin{aligned} \cos 3\alpha &= \cos 2\alpha\cos\alpha - \sin 2\alpha\sin\alpha \\ &= (2\cos^2\alpha - 1)\cos\alpha \\ &\quad - 2\sin^2\alpha\cos\alpha \\ &= 2\cos^3\alpha - \cos\alpha \\ &\quad - 2(1 - \cos^2\alpha)\cos\alpha \\ &= 4\cos^3\alpha - 3\cos\alpha \end{aligned} \]
+
+<h3><span class="n">3.4</span>Bisezione e formule parametriche</h3>
+<p>Le formule «dal quadrato all'onda» valgono per ogni angolo, quindi anche per \(\frac{\alpha}{2}\):</p>
+<div class="rule-box">
+  <p class="tag">Bisezione</p>
+  \[ \sin^2\frac{\alpha}{2} = \frac{1 - \cos\alpha}{2} \qquad \cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2} \]
+  <p>Estraendo la radice, il segno lo decide il quadrante di \(\frac{\alpha}{2}\), non quello di \(\alpha\).</p>
+</div>
+<p>Per 22,5°, metà di 45°, il coseno è positivo:</p>
+\[ \cos 22{,}5° = \sqrt{\frac{1 + \frac{\sqrt{2}}{2}}{2}} = \frac{\sqrt{2 + \sqrt{2}}}{2} \]
+<p>che vale circa \(0{,}924\).</p>
+<p>Per la tangente c'è una formula senza radici, e la dà la geometria.</p>
+<figure>
+<!--FIG:meta_angolo-->
+<figcaption>\(\alpha\) è un angolo al centro. L'angolo in \(B\) vede lo stesso arco dalla circonferenza, quindi è la metà (Capitolo 7, paragrafo 6.3).</figcaption>
+</figure>
+<p>Nel triangolo rettangolo \(BHP\) il cateto opposto a \(\frac{\alpha}{2}\) è \(\sin\alpha\), quello adiacente è \(1 + \cos\alpha\):</p>
+\[ \tan\frac{\alpha}{2} = \frac{\sin\alpha}{1 + \cos\alpha} \]
+<p>La figura vale per angoli tra 0 e \(\pi\). In calcolo vale per ogni \(\alpha \neq \pi + 2k\pi\): il numeratore è \(2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}\), il denominatore è \(2\cos^2\frac{\alpha}{2}\), e si semplifica.</p>
+<p>Leggiamo la figura al contrario. Si sceglie una pendenza \(t\), si traccia da \(B\) la retta con quella pendenza, e si guarda dove incontra di nuovo la circonferenza. Il punto \(P\) è deciso da \(t\), quindi seno e coseno di \(\alpha\) si devono poter scrivere con \(t = \tan\frac{\alpha}{2}\). Partiamo dalla duplicazione e dividiamo per 1, scritto come \(\cos^2\frac{\alpha}{2} + \sin^2\frac{\alpha}{2}\). Poi dividiamo sopra e sotto per \(\cos^2\frac{\alpha}{2}\):</p>
+\[ \sin\alpha = \frac{2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}}{\cos^2\frac{\alpha}{2} + \sin^2\frac{\alpha}{2}} = \frac{2t}{1 + t^2} \]
+\[ \cos\alpha = \frac{\cos^2\frac{\alpha}{2} - \sin^2\frac{\alpha}{2}}{\cos^2\frac{\alpha}{2} + \sin^2\frac{\alpha}{2}} = \frac{1 - t^2}{1 + t^2} \]
+<div class="rule-box">
+  <p class="tag">Formule parametriche</p>
+  \[ \sin\alpha = \frac{2t}{1 + t^2} \qquad \cos\alpha = \frac{1 - t^2}{1 + t^2} \]
+  <p>con \(t = \tan\frac{\alpha}{2}\) e \(\alpha \neq \pi + 2k\pi\). Dividendo, \(\tan\alpha = \frac{2t}{1 - t^2}\).</p>
+</div>
+<p>L'eccezione è il punto \(B\) stesso. Il secondo punto di incontro è sempre diverso da \(B\), perché l'unica retta che tocca la circonferenza solo in \(B\) è quella verticale, che non ha pendenza. Quindi l'angolo \(\pi\) non si ottiene da nessun \(t\). Nel paragrafo 4.3 si vedrà una soluzione che si perde proprio lì.</p>
+<p>A che servono? Seno e coseno diventano frazioni algebriche in una lettera sola, e la radice che di solito serve per passare dall'uno all'altro non compare. Una conseguenza: se \(t\) è una frazione, anche il punto ha coordinate frazionarie. Con \(t = \frac{1}{2}\) si trova \(\left(\frac{3}{5}, \frac{4}{5}\right)\), con \(t = \frac{2}{3}\) si trova \(\left(\frac{5}{13}, \frac{12}{13}\right)\). Sono le terne pitagoriche del Capitolo 7, paragrafo 4.3.</p>
+
+<h3><span class="n">3.5</span>Da somma a prodotto e ritorno</h3>
+<p>\(\sin p + \sin q\) non è \(\sin(p + q)\). Che cos'è? Sommare i seni è sommare due ordinate, e la media delle ordinate di due punti è l'ordinata del punto medio (Capitolo 8, paragrafo 1.3).</p>
+<figure>
+<!--FIG:punto_medio-->
+<figcaption>\(M\) è il punto medio della corda \(PQ\). Sta sulla bisettrice dell'angolo \(POQ\), a distanza \(\cos\frac{p - q}{2}\) dal centro.</figcaption>
+</figure>
+<p>Il triangolo \(OPQ\) è isoscele, quindi la mediana \(OM\) è anche bisettrice e altezza (Capitolo 7, paragrafo 1.4). Da qui le coordinate polari di \(M\):</p>
+<ul>
+  <li>la direzione è quella a metà tra \(p\) e \(q\), cioè \(\frac{p + q}{2}\);</li>
+  <li>nel triangolo rettangolo \(OMP\) l'ipotenusa è 1 e l'angolo in \(O\) è \(\frac{p - q}{2}\), quindi \(OM = \cos\frac{p - q}{2}\).</li>
+</ul>
+<p>L'ordinata di \(M\) si può scrivere in due modi, come media e come \(r\sin\theta\). Lo stesso vale per l'ascissa:</p>
+\[ \begin{aligned} \frac{\sin p + \sin q}{2} &= \cos\frac{p - q}{2} \cdot \sin\frac{p + q}{2} \\ \frac{\cos p + \cos q}{2} &= \cos\frac{p - q}{2} \cdot \cos\frac{p + q}{2} \end{aligned} \]
+<p>La figura mostra due punti vicini. Per tutti gli altri casi c'è il calcolo, che è breve. Chiamiamo \(m = \frac{p + q}{2}\) la media e \(d = \frac{p - q}{2}\) la semidifferenza, così \(p = m + d\) e \(q = m - d\). Allora</p>
+\[ \begin{aligned} \sin(m + d) &= \sin m\cos d + \cos m\sin d \\ \sin(m - d) &= \sin m\cos d - \cos m\sin d \end{aligned} \]
+<p>Sommando resta \(2\sin m\cos d\), sottraendo resta \(2\cos m\sin d\). Con i coseni si fa allo stesso modo.</p>
+<div class="rule-box">
+  <p class="tag">Da somma a prodotto (prostaferesi)</p>
+  \[ \begin{aligned} \sin p + \sin q &= 2\sin\tfrac{p + q}{2}\cos\tfrac{p - q}{2} \\ \sin p - \sin q &= 2\cos\tfrac{p + q}{2}\sin\tfrac{p - q}{2} \\ \cos p + \cos q &= 2\cos\tfrac{p + q}{2}\cos\tfrac{p - q}{2} \\ \cos p - \cos q &= -2\sin\tfrac{p + q}{2}\sin\tfrac{p - q}{2} \end{aligned} \]
+</div>
+<p>Lo stesso calcolo, letto dal prodotto alla somma, dà le formule di Werner:</p>
+<div class="rule-box">
+  <p class="tag">Da prodotto a somma (Werner)</p>
+  \[ \begin{aligned} \sin\alpha\cos\beta &= \tfrac{1}{2}(\sin(\alpha + \beta) + \sin(\alpha - \beta)) \\ \cos\alpha\cos\beta &= \tfrac{1}{2}(\cos(\alpha - \beta) + \cos(\alpha + \beta)) \\ \sin\alpha\sin\beta &= \tfrac{1}{2}(\cos(\alpha - \beta) - \cos(\alpha + \beta)) \end{aligned} \]
+  <p>Si scrivono le due formule di addizione una sotto l'altra e si sommano, o si sottraggono.</p>
+</div>
+<p>Il prodotto mostra gli zeri, come in una scomposizione. La somma si integra e si deriva meglio. In più il prodotto spiega un fenomeno che si sente. Due diapason a 440 e 444 oscillazioni al secondo, suonati insieme, danno</p>
+\[ \begin{aligned} & \sin(2\pi \cdot 440\,t) + \sin(2\pi \cdot 444\,t) \\ &= 2\cos(2\pi \cdot 2\,t)\sin(2\pi \cdot 442\,t) \end{aligned} \]
+<p>È una nota sola, a 442, il cui volume cresce e cala lentamente. Si chiamano <strong>battimenti</strong>, e gli accordatori li ascoltano: quando spariscono, le due note sono uguali.</p>
+<figure class="wide">
+<!--FIG:battimenti-->
+<figcaption>\(\sin 10x + \sin 12x\), che è uguale a \(2\cos x\sin 11x\). Il fattore lento \(2\cos x\), tratteggiato, fa da busta a quello veloce.</figcaption>
+</figure>
+
+<h3><span class="n">3.6</span>\(a\sin x + b\cos x\) è una sola onda</h3>
+<p>Sommiamo due onde con lo stesso periodo, per esempio \(3\sin x\) e \(4\cos x\). Che forma ha il risultato?</p>
+<figure class="wide">
+<!--FIG:onda_somma-->
+<figcaption>Rossa \(3\sin x\), blu \(4\cos x\), nera la somma: di nuovo un'onda. Arriva a 5, non a 7, perché le due onde non raggiungono la cima nello stesso momento.</figcaption>
+</figure>
+<p>Cerchiamo di scrivere la somma come \(r\sin(x + \varphi)\). Per la formula di addizione</p>
+\[ r\sin(x + \varphi) = r\cos\varphi\sin x + r\sin\varphi\cos x \]
+<p>Questa è uguale a \(a\sin x + b\cos x\) quando</p>
+\[ a = r\cos\varphi \qquad b = r\sin\varphi \]
+<p>Ma queste sono le coordinate polari del punto \((a, b)\) (paragrafo 1.8). Se \(a\) e \(b\) non sono entrambi zero, \(r\) e \(\varphi\) esistono sempre.</p>
+<div class="rule-box">
+  <p class="tag">Una sola onda</p>
+  \[ a\sin x + b\cos x = \sqrt{a^2 + b^2}\,\sin(x + \varphi) \]
+  <p>dove \(\varphi\) è l'angolo polare del punto \((a, b)\). Il massimo è \(\sqrt{a^2 + b^2}\), il minimo il suo opposto.</p>
+</div>
+<ul>
+  <li>\(3\sin x + 4\cos x = 5\sin(x + \varphi)\), con \(\varphi = \arctan\frac{4}{3} \approx 0{,}927\).</li>
+  <li>\(\sqrt{3}\sin x + \cos x\): il punto \((\sqrt{3}, 1)\) ha \(r = 2\) e \(\varphi = \frac{\pi}{6}\), quindi è \(2\sin\left(x + \frac{\pi}{6}\right)\).</li>
+  <li>\(-\sin x + \sqrt{3}\cos x\): il punto \((-1, \sqrt{3})\) è nel secondo quadrante, con \(r = 2\) e \(\varphi = \frac{2\pi}{3}\). Risultato: \(2\sin\left(x + \frac{2\pi}{3}\right)\).</li>
+</ul>
+<p>Serve che il periodo sia lo stesso. \(\sin x + \sin 2x\) è periodica, ma non è una sinusoide.</p>
+
+<h3><span class="n">3.7</span>Pendenza e angolo tra due rette</h3>
+<p>Una retta con pendenza \(m\) forma con l'asse \(x\) un angolo \(\alpha\) tale che \(\tan\alpha = m\) (1.5). Che angolo formano tra loro \(y = 3x - 1\) e \(y = \frac{1}{2}x + 1\)?</p>
+<figure>
+<!--FIG:due_rette-->
+<figcaption>L'angolo tra le rette è \(\theta = \alpha - \beta\): si vede tracciando l'orizzontale per il punto di incontro.</figcaption>
+</figure>
+<p>\(\theta\) è una differenza di angoli, e delle due tangenti si conoscono i valori. È la formula di sottrazione:</p>
+<div class="rule-box">
+  <p class="tag">Angolo tra due rette</p>
+  \[ \tan\theta = \left|\frac{m - m'}{1 + mm'}\right| \]
+  <p>Il valore assoluto sceglie, dei due angoli formati dalle rette, quello acuto.</p>
+</div>
+<p>Nell'esempio \(\frac{3 - \frac{1}{2}}{1 + \frac{3}{2}} = 1\): l'angolo è di 45°.</p>
+<p>Quando \(mm' = -1\) il denominatore è zero e la tangente non esiste: l'angolo è retto. È la condizione di perpendicolarità del Capitolo 8, paragrafo 2.7, trovata per un'altra strada. Se una delle rette è verticale non ha pendenza, e si ragiona direttamente sugli angoli.</p>
+
+<h3><span class="n">3.8</span>Dimostrare un'identità</h3>
+<p>Un'identità goniometrica è un'uguaglianza vera per tutti gli \(x\) in cui i due membri esistono. Per dimostrarla si parte da un membro e lo si trasforma nell'altro, oppure si trasformano tutti e due nella stessa espressione. Non si parte dall'uguaglianza da dimostrare per arrivare a \(0 = 0\): una catena così va nel verso sbagliato (Capitolo 1, paragrafo 5.5).</p>
+<p>Esempio:</p>
+\[ \frac{1 - \cos x}{\sin x} = \frac{\sin x}{1 + \cos x} \]
+<p>A sinistra c'è \(1 - \cos x\). Moltiplicandolo per \(1 + \cos x\) si ottiene una differenza di quadrati, \(1 - \cos^2 x\), che è \(\sin^2 x\). Quindi moltiplichiamo sopra e sotto per \(1 + \cos x\):</p>
+\[ \begin{aligned} \frac{1 - \cos x}{\sin x} &= \frac{1 - \cos^2 x}{\sin x(1 + \cos x)} \\ &= \frac{\sin^2 x}{\sin x(1 + \cos x)} \\ &= \frac{\sin x}{1 + \cos x} \end{aligned} \]
+<p>Dove vale? Il primo membro chiede \(\sin x \neq 0\), cioè \(x \neq k\pi\), e in quel caso anche \(1 + \cos x\) è diverso da zero. Il secondo membro esiste anche per \(x = 0\), dove il primo non esiste: come per le frazioni algebriche (Capitolo 3, paragrafo 2.4), l'uguaglianza vale dove esistono entrambi. E il secondo membro è già noto: è \(\tan\frac{x}{2}\).</p>
+<p>Quando non si vede la strada:</p>
+<ul>
+  <li>si scrive tutto con seno e coseno;</li>
+  <li>si sostituisce 1 con \(\sin^2 x + \cos^2 x\), o il contrario;</li>
+  <li>si parte dal membro più complicato;</li>
+  <li>prima di cominciare si prova con \(x = 1\) sulla calcolatrice. Se i due numeri sono diversi, l'identità è falsa. Se sono uguali, resta da dimostrarla.</li>
+</ul>
+
+<h3><span class="n">3.9</span>Da dove viene che cosa</h3>
+<p>Il formulario non va imparato riga per riga. Va imparata la mappa.</p>
+<figure class="wide">
+<!--FIG:mappa-->
+<figcaption>Ogni freccia è una sostituzione o una riga di calcolo. In alto l'unica formula che ha bisogno di una figura.</figcaption>
+</figure>
+<p>Chi ricorda la prima casella e le frecce ricostruisce il resto in pochi minuti. Nella pratica conviene sapere a memoria le formule di addizione e di duplicazione, e ricavare le altre quando servono.</p>
+</section>

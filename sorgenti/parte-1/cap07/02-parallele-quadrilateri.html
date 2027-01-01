@@ -1,0 +1,194 @@
+<section id="parallele">
+<h2><span class="n">2</span>Parallele</h2>
+
+<h3><span class="n">2.1</span>Gli angoli tagliati da una trasversale</h3>
+<p>Due rette del piano sono <strong>parallele</strong> se non si incontrano. Come si fa a saperlo, se del foglio si vede solo un pezzo? Si guardano gli angoli che formano con una terza retta, la <strong>trasversale</strong>.</p>
+<figure>
+<!--FIG:trasversale-->
+<figcaption>Due incroci, otto angoli. Quando le rette sono parallele gli angoli sono di due tipi soltanto: i blu tutti uguali tra loro, i gialli pure.</figcaption>
+</figure>
+<ul>
+  <li><strong>Alterni interni:</strong> 3 e 5, oppure 4 e 6. Dentro la striscia, da parti opposte della trasversale.</li>
+  <li><strong>Corrispondenti:</strong> 1 e 5, 2 e 6, 3 e 7, 4 e 8. Nella stessa posizione ai due incroci.</li>
+  <li><strong>Coniugati interni:</strong> 4 e 5, oppure 3 e 6. Dentro la striscia, dalla stessa parte.</li>
+</ul>
+<p><strong>Se due angoli alterni interni sono uguali, le rette sono parallele.</strong> Supponiamo infatti che si incontrino, per esempio a destra.</p>
+<figure class="narrow">
+<!--FIG:si_incontrano-->
+<figcaption>Se le rette si incontrassero in \(P\), l'angolo 3 sarebbe esterno al triangolo \(ABP\), e l'angolo 5 interno.</figcaption>
+</figure>
+<p>Con la trasversale formerebbero un triangolo, con l'angolo 3 esterno e l'angolo 5 interno non vicino. Per il paragrafo 1.6 il primo sarebbe maggiore del secondo, mentre li abbiamo supposti uguali. Contraddizione. Se si incontrassero a sinistra i due angoli si scambierebbero i ruoli.</p>
+<p>Se sono uguali due corrispondenti, per esempio 1 e 5, allora anche 3, opposto a 1, è uguale a 5: si torna al caso di prima. Se 4 e 5 sommano a 180°, allora 5 è uguale a 3, perché anche 3 e 4 sommano a 180°.</p>
+<p>Questo dà anche un modo di costruire una parallela per un punto fuori da una retta: si copia un angolo. Quindi una parallela c'è sempre. <strong>Ce n'è una sola?</strong></p>
+<p>Dagli assiomi usati finora non si può ricavare. Per duemila anni si è cercato di dimostrarlo. Nell'Ottocento Bolyai e Lobačevskij trovarono una geometria coerente in cui valgono tutti gli altri assiomi, e per un punto passano infinite parallele. Che la parallela sia una sola è quindi una scelta, e la geometria che la fa si chiama <strong>euclidea</strong>.</p>
+<div class="rule-box">
+  <p class="tag">Postulato delle parallele</p>
+  <p>Per un punto fuori da una retta passa <strong>una sola</strong> parallela a quella retta.</p>
+</div>
+<p>Con il postulato il teorema si può rovesciare. Siano \(r\) e \(s\) parallele, tagliate dalla trasversale in \(A\) e in \(B\). Per \(A\) tracciamo la retta \(r'\) che forma con la trasversale un angolo alterno interno uguale a quello in \(B\). Per il teorema appena dimostrato \(r'\) è parallela a \(s\). Ma per \(A\) ne passa una sola, quindi \(r' = r\): l'angolo uguale era già quello di \(r\).</p>
+<div class="rule-box">
+  <p class="tag">Rette parallele</p>
+  <p>Due rette tagliate da una trasversale sono parallele <strong>se e solo se</strong> vale una di queste condizioni, e allora valgono tutte:</p>
+  <ul>
+    <li>gli angoli alterni interni sono uguali;</li>
+    <li>gli angoli corrispondenti sono uguali;</li>
+    <li>gli angoli coniugati interni sono supplementari.</li>
+  </ul>
+</div>
+<p>Due conseguenze. Due rette perpendicolari alla stessa retta sono parallele, perché gli angoli sono tutti retti. E due rette parallele a una terza sono parallele tra loro: se si incontrassero, per il punto d'incontro passerebbero due parallele alla terza.</p>
+
+<h3><span class="n">2.2</span>La somma degli angoli</h3>
+<p>Strappando gli angoli di un triangolo di carta e accostandoli si ottiene un angolo piatto. La dimostrazione fa la stessa cosa senza strappare: li porta tutti nello stesso vertice con una parallela.</p>
+<figure>
+<!--FIG:somma_angoli-->
+<figcaption>La retta per \(A\) è parallela a \(BC\). Gli angoli \(\beta\) e \(\gamma\) ricompaiono in \(A\), ai lati di \(\alpha\), come alterni interni.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Somma degli angoli di un triangolo</p>
+  \[ \alpha + \beta + \gamma = 180° \]
+  <p>Dipende dal postulato delle parallele: è lì che si usa che alterni interni di rette parallele sono uguali.</p>
+</div>
+<p>Ne seguono subito quattro cose.</p>
+<ul>
+  <li><strong>L'angolo esterno è la somma dei due interni non vicini.</strong> L'esterno in \(C\) è \(180° - \gamma = \alpha + \beta\). È la versione precisa del paragrafo 1.6.</li>
+  <li><strong>In un triangolo equilatero ogni angolo misura 60°</strong>, perché sono tre e uguali.</li>
+  <li><strong>In un triangolo rettangolo i due angoli acuti sono complementari.</strong></li>
+  <li><strong>Due angoli decidono il terzo.</strong> Quindi nel secondo criterio il lato può essere uno qualsiasi, purché sia opposto ad angoli uguali nei due triangoli.</li>
+</ul>
+<p><strong>Poligoni.</strong> Un poligono di \(n\) lati è <strong>convesso</strong> se non ha rientranze. Le diagonali da un vertice lo tagliano in \(n - 2\) triangoli.</p>
+<figure class="wide">
+<!--FIG:poligono_angoli-->
+<figcaption>A sinistra: cinque lati, tre triangoli. A destra: camminando sul bordo, a ogni vertice si gira dell'angolo esterno. Tornati alla partenza si è fatto un giro completo.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Poligono convesso di n lati</p>
+  <p>Somma degli angoli interni: \((n - 2) \cdot 180°\).</p>
+  <p>Somma degli angoli esterni, uno per vertice: \(360°\), qualunque sia \(n\).</p>
+</div>
+<p>La seconda viene dalla prima. A ogni vertice interno ed esterno fanno 180°, quindi gli esterni sommano a \(n \cdot 180° - (n - 2) \cdot 180° = 2 \cdot 180°\).</p>
+<p>Un poligono è <strong>regolare</strong> se ha tutti i lati e tutti gli angoli uguali. Ogni angolo esterno misura allora \(\frac{360°}{n}\). Per il pentagono: esterno 72°, interno 108°. Per questo non si può piastrellare un pavimento con pentagoni regolari: tre attorno a un punto fanno 324°, e nel buco di 36° il quarto non entra.</p>
+<p>La somma \((n - 2) \cdot 180°\) vale anche per i poligoni con rientranze, ma vanno tagliati in un altro modo. Qui useremo solo quelli convessi.</p>
+
+<h3><span class="n">2.3</span>Triangoli rettangoli congruenti</h3>
+<p>In un triangolo rettangolo i lati dell'angolo retto si chiamano <strong>cateti</strong>, il terzo, che è il più lungo, <strong>ipotenusa</strong>. Un angolo si conosce già, quindi bastano altri due dati, di cui almeno uno sia un lato.</p>
+<ul>
+  <li><strong>I due cateti:</strong> è il primo criterio, con l'angolo retto compreso.</li>
+  <li><strong>Un lato e un angolo acuto:</strong> l'altro angolo si ricava, ed è il secondo criterio.</li>
+  <li><strong>L'ipotenusa e un cateto:</strong> questo è un caso nuovo.</li>
+</ul>
+<p>Nel terzo caso l'angolo noto, quello retto, non è compreso tra i due lati. Nel paragrafo 1.3 dati così potevano dare due triangoli. Qui no.</p>
+<figure class="narrow">
+<!--FIG:ipotenusa_cateto-->
+<figcaption>I due triangoli accostati lungo il cateto uguale \(AH\). \(B\), \(H\), \(C\) sono allineati, perché in \(H\) ci sono due angoli retti.</figcaption>
+</figure>
+<p>Accostiamo i due triangoli lungo il cateto uguale. I due angoli retti formano un angolo piatto, quindi insieme fanno un solo triangolo \(ABC\). Ha \(AB = AC\), perché le ipotenuse sono uguali: è isoscele, e gli angoli in \(B\) e in \(C\) sono uguali. I due triangoli rettangoli hanno allora un lato e un angolo acuto uguali, e sono congruenti.</p>
+<div class="rule-box">
+  <p class="tag">Triangoli rettangoli</p>
+  <p>Due triangoli rettangoli sono congruenti se hanno uguali due cateti, oppure un lato e un angolo acuto corrispondenti, oppure <strong>l'ipotenusa e un cateto</strong>.</p>
+</div>
+
+<h3><span class="n">2.4</span>Costruzioni con riga e compasso</h3>
+<p>La riga, senza tacche, traccia la retta per due punti. Il compasso traccia i punti a una data distanza da un centro. Ogni costruzione è un teorema: prima si dice che cosa tracciare, poi perché il risultato è giusto e non solo somigliante.</p>
+<figure>
+<!--FIG:costruzioni-->
+<figcaption>In giallo gli archi di compasso, in verde la retta cercata. Gli archi con lo stesso numero di trattini hanno la stessa apertura.</figcaption>
+</figure>
+<ul>
+  <li><strong>Asse di \(AB\), e punto medio.</strong> Due archi uguali di centri \(A\) e \(B\) si tagliano in \(P\) e \(Q\). \(PA = PB\) e \(QA = QB\), quindi \(P\) e \(Q\) stanno sull'asse (1.5), e la retta \(PQ\) è l'asse.</li>
+  <li><strong>Bisettrice.</strong> Un arco di centro \(O\) taglia i lati in \(A\) e \(B\); due archi uguali di centri \(A\) e \(B\) si tagliano in \(P\). \(OAP\) e \(OBP\) hanno i tre lati uguali, quindi gli angoli in \(O\) sono uguali.</li>
+  <li><strong>Perpendicolare da \(P\) a una retta.</strong> Un arco di centro \(P\) taglia la retta in \(A\) e \(B\). \(P\) è alla stessa distanza da entrambi, quindi sta sull'asse di \(AB\): si costruisce quell'asse.</li>
+  <li><strong>Parallela per \(P\) a una retta.</strong> Si prendono \(A\) e \(B\) sulla retta, poi \(Q\) con \(PQ = AB\) e \(BQ = AP\). \(PAB\) e \(BQP\) hanno i tre lati uguali, quindi \(\widehat{PBA} = \widehat{BPQ}\). Sono alterni interni: \(PQ\) è parallela a \(AB\).</li>
+</ul>
+<p>Non tutto si può costruire. Dividere in tre parti uguali un angolo qualsiasi, solo con questi due strumenti, è impossibile. Dimostrare che <em>nessuna</em> costruzione ci riesce richiede l'algebra della Parte IV (Algebra 2).</p>
+</section>
+
+<section id="quadrilateri">
+<h2><span class="n">3</span>Quadrilateri</h2>
+
+<h3><span class="n">3.1</span>Il parallelogramma</h3>
+<p>Un <strong>parallelogramma</strong> è un quadrilatero con i lati opposti paralleli. La definizione parla solo di direzioni. Le misure vengono da una diagonale.</p>
+<figure>
+<!--FIG:parallelogramma-->
+<figcaption>La diagonale \(AC\) taglia due coppie di parallele: gli angoli dello stesso colore sono alterni interni. I due triangoli sono congruenti.</figcaption>
+</figure>
+<ol>
+  <li>\(ABC\) e \(CDA\) hanno \(AC\) in comune e i due angoli ai suoi estremi uguali, perché alterni interni. Per il secondo criterio sono congruenti.</li>
+  <li>Quindi \(AB = CD\), \(BC = DA\), \(\widehat{ABC} = \widehat{CDA}\). Con l'altra diagonale si ottengono uguali anche gli angoli in \(A\) e in \(C\).</li>
+  <li>Sia \(M\) il punto in cui si tagliano le diagonali. \(ABM\) e \(CDM\) hanno \(AB = CD\) e gli angoli in \(A\) e \(C\), in \(B\) e \(D\), uguali perché alterni interni. Sono congruenti: \(AM = MC\) e \(BM = MD\).</li>
+</ol>
+<div class="rule-box">
+  <p class="tag">In ogni parallelogramma</p>
+  <ul>
+    <li>i lati opposti sono uguali;</li>
+    <li>gli angoli opposti sono uguali, quelli vicini supplementari;</li>
+    <li>le diagonali si tagliano a metà.</li>
+  </ul>
+</div>
+<p>Per <em>riconoscere</em> un parallelogramma basta una sola di queste proprietà. Ogni volta si trovano due triangoli congruenti, e da loro due angoli alterni interni uguali.</p>
+<ul>
+  <li><strong>Lati opposti uguali.</strong> \(ABC\) e \(CDA\) hanno i tre lati uguali.</li>
+  <li><strong>Due lati opposti uguali e paralleli.</strong> \(ABC\) e \(CDA\) hanno due lati e l'angolo compreso uguali. È il criterio più usato.</li>
+  <li><strong>Diagonali che si tagliano a metà.</strong> \(ABM\) e \(CDM\), con gli angoli in \(M\) opposti al vertice, e poi \(BCM\) e \(DAM\).</li>
+  <li><strong>Angoli opposti uguali.</strong> La somma è 360°, quindi due angoli vicini sommano a 180°: sono coniugati interni supplementari.</li>
+</ul>
+<p>Non basta invece «due lati paralleli e gli altri due uguali»: può essere un trapezio isoscele (3.3).</p>
+
+<h3><span class="n">3.2</span>Rettangolo, rombo, quadrato</h3>
+<p>Il <strong>rettangolo</strong> ha quattro angoli retti, il <strong>rombo</strong> quattro lati uguali, il <strong>quadrato</strong> entrambe le cose. Rettangolo e rombo sono parallelogrammi per i criteri appena visti, il quadrato è sia rettangolo sia rombo. Ciò che li distingue si vede nelle diagonali.</p>
+<figure class="wide">
+<!--FIG:diagonali-->
+<figcaption>Le diagonali si tagliano sempre a metà. Nel rettangolo sono anche uguali, nel rombo anche perpendicolari, nel quadrato tutte e due le cose.</figcaption>
+</figure>
+<ul>
+  <li><strong>Rettangolo: diagonali uguali.</strong> \(ABC\) e \(BAD\) hanno \(AB\) in comune, \(BC = AD\) e un angolo retto compreso: quindi \(AC = BD\). Viceversa, se in un parallelogramma \(AC = BD\), quei due triangoli hanno i tre lati uguali, quindi gli angoli in \(A\) e in \(B\) sono uguali. Sommano a 180°, quindi sono retti.</li>
+  <li><strong>Rombo: diagonali perpendicolari.</strong> \(ABD\) è isoscele e \(M\) è il punto medio di \(BD\). Quindi \(AM\) è l'asse di \(BD\) e divide a metà l'angolo in \(A\). Viceversa, se in un parallelogramma le diagonali sono perpendicolari, \(A\) sta sull'asse di \(BD\): \(AB = AD\), e con i lati opposti uguali i lati sono uguali tutti e quattro.</li>
+</ul>
+<p>Un quadrilatero qualsiasi può avere diagonali uguali, o perpendicolari, senza essere niente di speciale. Le frasi sopra valgono se si sa già che è un parallelogramma, cioè che le diagonali si tagliano a metà.</p>
+<p>Dal rettangolo si ricava un fatto sui triangoli rettangoli, che servirà per le circonferenze.</p>
+<figure class="narrow">
+<!--FIG:mediana_ipotenusa-->
+<figcaption>Un triangolo rettangolo è mezzo rettangolo. \(M\) è il centro, a uguale distanza dai quattro vertici.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>In un triangolo rettangolo la mediana che arriva sull'ipotenusa è metà dell'ipotenusa.</p>
+</div>
+
+<h3><span class="n">3.3</span>Il trapezio</h3>
+<p>Un <strong>trapezio</strong> ha due lati paralleli, le <strong>basi</strong>, e due non paralleli, i <strong>lati obliqui</strong>. Alcuni libri contano come trapezi anche i parallelogrammi: cambia solo la definizione, non i teoremi sulle aree. I due angoli vicini a uno stesso lato obliquo sono coniugati interni, quindi supplementari.</p>
+<p>Se i lati obliqui sono uguali il trapezio è <strong>isoscele</strong>. Il nome è giusto: contiene un triangolo isoscele.</p>
+<figure>
+<!--FIG:trapezio-->
+<figcaption>La parallela a \(DA\) tracciata da \(C\) taglia il trapezio in un parallelogramma e un triangolo isoscele \(ECB\).</figcaption>
+</figure>
+<ol>
+  <li>\(AECD\) è un parallelogramma, quindi \(CE = DA\). Ma \(DA = CB\), quindi \(ECB\) è isoscele, e gli angoli in \(E\) e in \(B\) sono uguali.</li>
+  <li>L'angolo in \(E\) è uguale a quello in \(A\), perché corrispondenti. Quindi <strong>gli angoli alla base \(A\) e \(B\) sono uguali</strong>.</li>
+  <li>\(ABD\) e \(BAC\) hanno \(AB\) in comune, \(AD = BC\) e l'angolo compreso uguale. Quindi <strong>le diagonali \(BD\) e \(AC\) sono uguali</strong>.</li>
+</ol>
+<p>Le altezze da \(D\) e da \(C\) staccano due triangoli rettangoli con ipotenusa e un angolo uguali. Sono congruenti, quindi ognuno ha per base metà della differenza delle basi. Con basi 16 e 10, metà della differenza è 3: se il lato obliquo è 5, l'altezza si trova con Pitagora (4.2), ed è 4.</p>
+
+<h3><span class="n">3.4</span>Rette parallele a distanze uguali</h3>
+<p>Le righe di un quaderno tagliano in parti uguali qualunque retta le attraversi, anche storta.</p>
+<figure>
+<!--FIG:parallele_uguali-->
+<figcaption>Sulla retta \(t\) i segmenti sono uguali. I triangoli gialli, con un lato parallelo a \(t\), sono congruenti: anche sulla retta \(u\) i segmenti sono uguali.</figcaption>
+</figure>
+<p>Siano \(AB = BC\). Da \(A'\) tracciamo la parallela a \(t\) fino a \(D\), da \(B'\) quella fino a \(E\). I quadrilateri \(ABDA'\) e \(BCEB'\) sono parallelogrammi, quindi \(A'D = AB = BC = B'E\). I triangoli \(A'DB'\) e \(B'EC'\) hanno questo lato e due angoli uguali, perché corrispondenti rispetto a coppie di parallele. Sono congruenti, e \(A'B' = B'C'\).</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Se delle rette parallele staccano segmenti uguali su una trasversale, staccano segmenti uguali su ogni altra.</p>
+</div>
+<p>Dà un modo per dividere un segmento in cinque parti uguali senza misurarlo: da un estremo si traccia una semiretta, ci si riportano cinque segmenti uguali con il compasso, si unisce l'ultimo punto all'altro estremo e si tracciano le parallele.</p>
+<p><strong>I punti medi di un triangolo.</strong> La parallela a \(BC\) per il punto medio di \(AB\) taglia \(AC\) nel suo punto medio: è il teorema con tre parallele, una delle quali passa per \(A\).</p>
+<figure class="narrow">
+<!--FIG:punti_medi-->
+<figcaption>\(M\), \(N\), \(P\) sono i punti medi dei lati. \(MNPB\) è un parallelogramma, quindi \(MN = BP\).</figcaption>
+</figure>
+<p>Quindi il segmento \(MN\) che unisce i punti medi di due lati è parallelo al terzo. Tracciando da \(N\) anche la parallela ad \(AB\) si arriva, per lo stesso motivo, al punto medio \(P\) di \(BC\). \(MNPB\) è un parallelogramma, e \(MN = BP = \frac{BC}{2}\).</p>
+<div class="rule-box">
+  <p class="tag">Segmento dei punti medi</p>
+  <p>Il segmento che unisce i punti medi di due lati di un triangolo è <strong>parallelo</strong> al terzo lato e ne è <strong>la metà</strong>.</p>
+</div>
+<p>In un trapezio di basi \(B\) e \(b\) una diagonale separa due triangoli. La parallela alle basi per il punto medio di un lato obliquo passa per il punto medio della diagonale, e poi per quello dell'altro lato. È fatta di due segmenti dei punti medi, uno per triangolo: misura \(\frac{B}{2} + \frac{b}{2} = \frac{B + b}{2}\), la media delle basi.</p>
+</section>

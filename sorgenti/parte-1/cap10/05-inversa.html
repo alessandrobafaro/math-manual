@@ -1,0 +1,115 @@
+<section id="inversa">
+<h2><span class="n">5</span>Tornare indietro</h2>
+
+<h3><span class="n">5.1</span>Iniettiva, suriettiva, biiettiva</h3>
+<p>Una scatola ricavata dal solito foglio ha volume 100 cm³. Quanto era grande il taglio? L'equazione è \(x(12 - 2x)^2 = 100\). Una soluzione è 1, già nella tabella, quindi il polinomio si scompone:</p>
+\[ \begin{aligned} & x^3 - 12x^2 + 36x - 25 = 0 \\ & (x - 1)(x^2 - 11x + 25) = 0 \end{aligned} \]
+<p>Le altre due soluzioni sono \(\frac{11 \pm \sqrt{21}}{2}\), circa 3,21 e 7,79. L'ultima è fuori dal dominio. Restano due tagli diversi, 1 cm e circa 3,21 cm, con lo stesso volume: <strong>dal volume non si risale al taglio</strong>. Da una temperatura in gradi Fahrenheit, invece, si risale sempre a quella in gradi Celsius. Che cosa distingue i due casi?</p>
+<div class="rule-box">
+  <p class="tag">Definizioni</p>
+  <p>Una funzione \(f \colon A \to B\) è:</p>
+  <p><strong>iniettiva</strong> se ingressi diversi danno uscite diverse: \(a \neq b\) implica \(f(a) \neq f(b)\);</p>
+  <p><strong>suriettiva</strong> se ogni elemento di \(B\) è l'uscita di qualche ingresso, cioè se l'immagine è tutto il codominio;</p>
+  <p><strong>biiettiva</strong> se è iniettiva e suriettiva.</p>
+</div>
+<p>Le tre parole contano le soluzioni di un'equazione. Per ogni \(y\) di \(B\), l'equazione \(f(x) = y\) ha <em>al massimo</em> una soluzione se \(f\) è iniettiva, <em>almeno</em> una se è suriettiva, <em>esattamente</em> una se è biiettiva. Sul grafico si contano gli incontri con le rette orizzontali.</p>
+<figure>
+<!--FIG:orizzontale-->
+<figcaption>Una retta orizzontale incontra il grafico di \(x^3\) in un punto solo: iniettiva. Può incontrare quello di \(x^3 - 3x\) in tre punti: tre ingressi, la stessa uscita.</figcaption>
+</figure>
+<p>La retta <em>verticale</em> controlla che la funzione sia una funzione. Quella <em>orizzontale</em> controlla che si possa tornare indietro.</p>
+<p>Per dimostrare che una funzione è iniettiva conviene la contronominale (Capitolo 1, paragrafo 3.5): se \(f(a) = f(b)\), allora \(a = b\). Con \(f(x) = \frac{2x + 1}{x - 1}\) si parte da</p>
+\[ (2a + 1)(b - 1) = (2b + 1)(a - 1) \]
+<p>che è \(f(a) = f(b)\) moltiplicata per i due denominatori. Sviluppando:</p>
+\[ 2ab - 2a + b - 1 = 2ab - 2b + a - 1 \]
+<p>Si cancellano \(2ab\) e \(-1\), resta \(3b = 3a\), quindi \(a = b\). Per smentire l'iniettività basta invece una coppia: per \(x^2\), 3 e \(-3\).</p>
+<p>La suriettività dipende dal codominio dichiarato. La funzione \(x^2\) da \(\mathbb{R}\) a \(\mathbb{R}\) non è suriettiva, perché \(-1\) non viene mai raggiunto. Da \(\mathbb{R}\) a \([0, +\infty)\) lo è. Prendendo come codominio l'immagine ogni funzione diventa suriettiva: quando si vuole tornare indietro, l'ostacolo vero è l'iniettività.</p>
+
+<h3><span class="n">5.2</span>La funzione inversa</h3>
+<p>Da Celsius a Fahrenheit: si moltiplica per 1,8, poi si aggiunge 32. Per tornare si toglie 32, poi si divide per 1,8. Operazioni opposte, in ordine inverso: ci si toglie prima le scarpe e poi le calze.</p>
+\[ F = 1{,}8\,C + 32 \ \Leftrightarrow\ C = \frac{F - 32}{1{,}8} \]
+<div class="rule-box">
+  <p class="tag">Funzione inversa</p>
+  <p>Se \(f \colon A \to B\) è biiettiva, la sua <strong>inversa</strong> \(f^{-1} \colon B \to A\) associa a ogni \(y\) di \(B\) l'unico \(x\) di \(A\) con \(f(x) = y\):</p>
+  \[ f^{-1}(y) = x \ \Leftrightarrow\ f(x) = y \]
+  <p>Quindi \(f^{-1}(f(x)) = x\) per ogni \(x\) di \(A\), e \(f(f^{-1}(y)) = y\) per ogni \(y\) di \(B\).</p>
+</div>
+<p>L'ipotesi è esattamente quella che serve perché \(f^{-1}\) sia una funzione: «suriettiva» garantisce che l'\(x\) ci sia, «iniettiva» che sia uno solo.</p>
+<p>Per trovare la formula si risolve \(y = f(x)\) rispetto a \(x\). Con la funzione del paragrafo precedente:</p>
+\[ \begin{aligned} y(x - 1) &= 2x + 1 \\ yx - 2x &= y + 1 \\ x &= \frac{y + 1}{y - 2} \end{aligned} \]
+<p>L'ultimo passaggio richiede \(y \neq 2\). Per \(y = 2\) la seconda riga diventa \(0 = 3\): il valore 2 non viene mai raggiunto. Quindi \(f\) è biiettiva da \(\mathbb{R} \setminus \{1\}\) a \(\mathbb{R} \setminus \{2\}\). Di solito si torna a chiamare \(x\) l'ingresso, e si scrive \(f^{-1}(x) = \frac{x + 1}{x - 2}\). <strong>Controllo:</strong> \(f(4) = \frac{9}{3} = 3\) e \(f^{-1}(3) = \frac{4}{1} = 4\).</p>
+<p>Per un solo valore la formula non serve, e a volte non si sa scrivere. Se \(f(x) = x^3 + x\), che è invertibile (paragrafo 5.5), \(f^{-1}(10)\) è il numero che dà 10. È 2, perché \(8 + 2 = 10\).</p>
+<p>Attenzione alla notazione: <strong>\(f^{-1}\) non è \(\frac{1}{f}\)</strong>. L'esponente \(-1\) indica l'inverso rispetto alla composizione, non rispetto al prodotto. Per \(f(x) = 2x + 6\) l'inversa è \(\frac{x}{2} - 3\), mentre \(\frac{1}{f(x)}\) è \(\frac{1}{2x + 6}\).</p>
+<p>Le scarpe e le calze valgono per ogni composizione di funzioni invertibili: \((g \circ f)^{-1} = f^{-1} \circ g^{-1}\). L'ultima ad agire è la prima da disfare.</p>
+
+<h3><span class="n">5.3</span>Il grafico dell'inversa</h3>
+<p>\(f(2) = 3\) e \(f^{-1}(3) = 2\) sono la stessa informazione, letta nei due sensi. Per questo l'inversa non ha bisogno di una curva nuova: il grafico di \(f\), letto partendo dall'asse \(y\) invece che dall'asse \(x\), è già il suo.</p>
+<p>Ma per abitudine l'ingresso sta sull'asse orizzontale. Allora si scambiano i due assi, e ogni punto \((a, b)\) diventa \((b, a)\).</p>
+<figure>
+<!--FIG:lettura-->
+<figcaption>A sinistra il grafico di \(f(x) = \frac{x^2}{2} + 1\), con \(x \geq 0\): da 2 a 3 è \(f\) (blu), da 3 a 2 è \(f^{-1}\) (verde). A destra, in verde, il grafico di \(f^{-1}\) con l'ingresso in orizzontale.</figcaption>
+</figure>
+<p>Scambiare le coordinate è una riflessione, e la retta che fa da specchio è \(y = x\). Prendiamo \((a, b)\) e \((b, a)\), con \(a \neq b\).</p>
+<ul>
+  <li>Il segmento che li unisce ha pendenza \(\frac{a - b}{b - a} = -1\). La retta \(y = x\) ha pendenza 1. Il prodotto è \(-1\): sono perpendicolari (Capitolo 8, paragrafo 2.7).</li>
+  <li>Il punto medio è \(\left(\frac{a + b}{2}, \frac{a + b}{2}\right)\), che ha le due coordinate uguali: sta sulla retta \(y = x\).</li>
+</ul>
+<p>La retta \(y = x\) taglia quindi il segmento a metà e ad angolo retto, che è ciò che fa uno specchio. Se \(a = b\) il punto sta già sulla retta, e non si muove.</p>
+<div class="rule-box">
+  <p class="tag">Grafico dell'inversa</p>
+  <p>\((a, b)\) sta sul grafico di \(f\) se e solo se \((b, a)\) sta su quello di \(f^{-1}\). I due grafici sono simmetrici rispetto alla retta \(y = x\).</p>
+</div>
+<p>Dallo scambio degli assi si ricavano altre tre cose:</p>
+<ul>
+  <li>il dominio di \(f^{-1}\) è l'immagine di \(f\), e l'immagine di \(f^{-1}\) è il dominio di \(f\);</li>
+  <li>la prova della retta verticale per \(f^{-1}\) è la prova della retta orizzontale per \(f\);</li>
+  <li>una retta di pendenza \(m\) diventa una retta di pendenza \(\frac{1}{m}\), perché dislivello e avanzamento si scambiano. Dove \(f\) è quasi piatta, \(f^{-1}\) è ripida: è il motivo per cui \(\sqrt{x}\) parte in verticale. Tornerà nel Capitolo 17, paragrafo 2.8.</li>
+</ul>
+
+<h3><span class="n">5.4</span>Restringere il dominio</h3>
+<p>\(x^2\) non è iniettiva su \(\mathbb{R}\), e un'inversa non ce l'ha: a 9 dovrebbe far corrispondere sia 3 sia \(-3\). Ma ognuna delle due metà della parabola, presa da sola, supera la prova della retta orizzontale.</p>
+<figure>
+<!--FIG:rami-->
+<figcaption>La metà destra della parabola (blu) ha per inversa \(\sqrt{x}\). La metà sinistra (gialla) ha per inversa \(-\sqrt{x}\). Tutta la parabola, con gli assi scambiati, non supera la prova della retta verticale.</figcaption>
+</figure>
+<p>Si restringe il dominio a \([0, +\infty)\), oppure a \((-\infty, 0]\), e l'inversa esiste. È una scelta, e quella abituale tiene la metà destra: è la stessa scelta che ha definito la radice quadrata. Con seno, coseno e tangente si dovrà fare allo stesso modo (Capitolo 12, paragrafo 2.4).</p>
+<p>La scelta spiega \(\sqrt{(-3)^2} = 3\). La radice è l'inversa della metà destra, e \(-3\) non sta lì: la radice risponde con l'unico numero della metà destra che ha quadrato 9.</p>
+<p>Un esempio con i conti: \(f(x) = x^2 - 4x + 7\) ristretta a \([2, +\infty)\). Il quadrato completato dà \(y = (x - 2)^2 + 3\), quindi \(x - 2 = \pm\sqrt{y - 3}\). Il segno lo decide il dominio: se \(x \geq 2\), \(x - 2\) non è negativo e si prende il più.</p>
+\[ f^{-1}(x) = 2 + \sqrt{x - 3}, \quad x \geq 3 \]
+<p>Tenendo invece \((-\infty, 2]\) si ottiene \(2 - \sqrt{x - 3}\). In tutti e due i casi il dominio dell'inversa è \([3, +\infty)\), cioè l'immagine di \(f\) trovata nel paragrafo 1.2.</p>
+
+<h3><span class="n">5.5</span>Monotona, quindi iniettiva</h3>
+<p>Se \(f\) è crescente e \(a \neq b\), uno dei due è più piccolo, per esempio \(a &lt; b\). Allora \(f(a) &lt; f(b)\), quindi le uscite sono diverse. Con una funzione decrescente cambia solo il verso.</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Una funzione monotona è iniettiva. La sua inversa, definita sull'immagine, è monotona nello stesso senso.</p>
+</div>
+<p>La seconda parte, per \(f\) crescente. Siano \(y_1 &lt; y_2\) due uscite, e \(x_1\), \(x_2\) i loro ingressi. Se fosse \(x_1 \geq x_2\), allora \(f(x_1) \geq f(x_2)\), cioè \(y_1 \geq y_2\): contraddizione. Quindi \(x_1 &lt; x_2\), e \(f^{-1}\) è crescente.</p>
+<p>Il teorema permette di risolvere equazioni per cui non c'è un metodo. La funzione \(x^3 + x\) è somma di due funzioni crescenti, quindi è crescente (paragrafo 4.1) e iniettiva: \(x^3 + x = 10\) ha al massimo una soluzione. Il numero 2 funziona, quindi è l'unica.</p>
+<p>Il viceversa non vale: \(\frac{1}{x}\) è iniettiva, ma sul suo dominio non è monotona (paragrafo 2.2). Vale per le funzioni definite su un intervallo e senza interruzioni nel grafico; la dimostrazione usa il teorema dei valori intermedi (Capitolo 16, paragrafo 4.4).</p>
+<p><strong>Composizione.</strong> Una funzione crescente conserva l'ordine, una decrescente lo rovescia. Applicandone due di seguito si ragiona come con i segni: due rovesciamenti si annullano, uno solo resta. Per esempio, per \(x \geq 0\), \(x^2 + 1\) cresce e il reciproco, sui numeri positivi, decresce: \(\frac{1}{x^2 + 1}\) è decrescente.</p>
+
+<h3><span class="n">5.6</span>Applicare una funzione ai due lati</h3>
+<p>Risolvendo un'equazione si fa sempre lo stesso gesto: si applica una funzione ai due lati. Aggiungere 3, moltiplicare per 2, elevare al quadrato sono funzioni. Quando il gesto è lecito?</p>
+<p>Da \(u = v\) segue sempre \(f(u) = f(v)\), perché da un ingresso esce una sola uscita. Per tornare indietro, da \(f(u) = f(v)\) a \(u = v\), serve che \(f\) sia iniettiva. Se non lo è, l'equazione nuova può avere soluzioni in più (Capitolo 1, paragrafo 3.6).</p>
+<p>Con le disuguaglianze non basta che \(f\) sia iniettiva, deve essere monotona. Se \(f\) è crescente, da \(u &lt; v\) segue \(f(u) &lt; f(v)\). Viceversa, se \(f(u) &lt; f(v)\) non può essere \(u = v\), e nemmeno \(u &gt; v\), che darebbe \(f(u) &gt; f(v)\). Resta \(u &lt; v\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>\(f\) iniettiva: \(u = v \Leftrightarrow f(u) = f(v)\).</p>
+  <p>\(f\) crescente: \(u &lt; v \Leftrightarrow f(u) &lt; f(v)\).</p>
+  <p>\(f\) decrescente: \(u &lt; v \Leftrightarrow f(u) &gt; f(v)\).</p>
+</div>
+<p>Le regole imparate una alla volta sono tutte qui:</p>
+<div class="scroll">
+<table>
+  <tr><th>Ai due lati</th><th>La funzione</th><th>Il verso</th></tr>
+  <tr><td>si aggiunge \(c\)</td><td>crescente</td><td>resta</td></tr>
+  <tr><td>si moltiplica per \(c &gt; 0\)</td><td>crescente</td><td>resta</td></tr>
+  <tr><td>si moltiplica per \(c &lt; 0\)</td><td>decrescente</td><td>si inverte</td></tr>
+  <tr><td>si eleva al cubo</td><td>crescente</td><td>resta</td></tr>
+  <tr><td>si eleva al quadrato</td><td>crescente solo su \([0, +\infty)\)</td><td>resta, se i due lati sono \(\geq 0\)</td></tr>
+  <tr><td>si passa al reciproco</td><td>decrescente su \((0, +\infty)\)</td><td>si inverte, se i due lati sono \(&gt; 0\)</td></tr>
+</table>
+</div>
+<p>La terza riga è la regola delle disequazioni (Capitolo 4, paragrafo 3.2), la quinta è quella delle disequazioni con radici (Capitolo 6, paragrafo 5.4). Nel Capitolo 11 si aggiungeranno esponenziali e logaritmi, con la stessa domanda: la funzione cresce o decresce?</p>
+</section>

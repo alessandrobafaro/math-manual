@@ -1,0 +1,208 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 9</p>
+<h1>Coniche</h1>
+
+<p class="lead">Circonferenza, ellisse, parabola e iperbole sono definite da una proprietà delle distanze. Scritta con Pitagora, la proprietà diventa un'equazione. Tutte le formule del capitolo si ricavano da lì, e quelle che si dimenticano si ritrovano allo stesso modo.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Una retta ha un'equazione di primo grado (Capitolo 8). Il passo successivo è chiedersi quali curve hanno un'equazione di secondo grado in \(x\) e \(y\). La risposta è sorprendente: solo quattro, più qualche caso degenere. E sono curve che compaiono da sole. Un pianeta percorre un'ellisse. Un'antenna satellitare è una parabola fatta ruotare. Due grandezze inversamente proporzionali disegnano un'iperbole.</p>
+<p>Il capitolo insegna anche un metodo che vale per qualunque curva: tradurre una frase sulle distanze in un'equazione, e leggere in un'equazione una figura.</p>
+<p>Dove si usa dopo: i grafici di \(\sqrt{x}\), di \(\frac{1}{x}\) e delle funzioni omografiche (Capitolo 10) sono pezzi di coniche; la circonferenza di raggio 1 è la base della trigonometria (Capitolo 12); la sfera ha l'equazione della circonferenza con una coordinata in più (Capitolo 14); gli asintoti diventano limiti (Capitolo 16); le tangenti, qui trovate con il discriminante, diventano derivate (Capitolo 17).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP2}}">Capitolo 2</a> e dal <a href="{{CAP6}}">Capitolo 6</a> servono il completamento del quadrato e il discriminante. Dal <a href="{{CAP7}}">Capitolo 7</a>, Pitagora, la disuguaglianza triangolare e la tangente a una circonferenza. Dal <a href="{{CAP8}}">Capitolo 8</a>, la distanza, la retta, la distanza di un punto da una retta, le traslazioni. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Come si trovano centro e raggio di \(x^2 + y^2 - 6x + 4y + 4 = 0\), se non si ricorda nessuna formula?</li>
+  <li>Perché il vertice di \(y = ax^2 + bx + c\) sta proprio in \(x = -\frac{b}{2a}\)?</li>
+  <li>Perché i raggi paralleli all'asse di una parabola, dopo il rimbalzo, passano tutti per lo stesso punto?</li>
+  <li>Nell'ellisse, perché \(b^2 = a^2 - c^2\)?</li>
+  <li>Perché un'iperbole si avvicina a due rette, e perché proprio a quelle?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 2.2, 3.2, 3.5, 4.2 e 5.2.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#famiglia">Quattro curve, una famiglia</a></li>
+  <li><a href="#circonferenza">Circonferenza</a></li>
+  <li><a href="#parabola">Parabola</a></li>
+  <li><a href="#ellisse">Ellisse</a></li>
+  <li><a href="#iperbole">Iperbole</a></li>
+  <li><a href="#insieme">Visione d'insieme</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="famiglia">
+<h2><span class="n">1</span>Quattro curve, una famiglia</h2>
+
+<h3><span class="n">1.1</span>Tagliare un cono</h3>
+<p>Punta una torcia contro un muro. Se il fascio è perpendicolare al muro, il bordo della macchia di luce è una circonferenza. Inclinando la torcia la macchia si allunga. Inclinandola ancora, a un certo punto non si chiude più.</p>
+<p>Il fascio è un cono e il muro è un piano che lo taglia. Le curve che si ottengono si chiamano <strong>coniche</strong>. Il cono completo ha due falde, una opposta all'altra, ed è fatto di rette che passano tutte per il vertice: le <strong>generatrici</strong>. Conta solo quanto è ripido il piano rispetto a loro.</p>
+<figure class="wide">
+<!--FIG:cono-->
+<figcaption>Lo stesso cono, quattro piani sempre più ripidi. In blu la sezione. Nella parabola e nell'iperbole la curva continua oltre il pezzo di cono disegnato.</figcaption>
+</figure>
+<ul>
+  <li><strong>Piano perpendicolare all'asse:</strong> una circonferenza.</li>
+  <li><strong>Piano inclinato, ma meno ripido delle generatrici:</strong> le incontra tutte sulla stessa falda, e la curva si chiude. È un'ellisse.</li>
+  <li><strong>Piano ripido quanto le generatrici:</strong> è parallelo a una di loro e non la incontra mai. La curva resta aperta da quella parte. È una parabola.</li>
+  <li><strong>Piano più ripido:</strong> taglia anche l'altra falda. La curva è in due pezzi. È un'iperbole.</li>
+</ul>
+<p>La parabola è quindi un caso di confine tra ellissi e iperboli. Lo ritroveremo nelle equazioni (paragrafo 6.1).</p>
+<p>Da un cono è scomodo ricavare un'equazione. Ognuna di queste curve ha però una descrizione che non esce dal piano, e che usa solo distanze:</p>
+<div class="scroll">
+<table>
+  <tr><th>Curva</th><th>Che cosa hanno in comune i suoi punti \(P\)</th></tr>
+  <tr><td>Circonferenza</td><td class="l">la distanza da un punto fisso è costante</td></tr>
+  <tr><td>Parabola</td><td class="l">la distanza da un punto fisso è uguale a quella da una retta fissa</td></tr>
+  <tr><td>Ellisse</td><td class="l">la somma delle distanze da due punti fissi è costante</td></tr>
+  <tr><td>Iperbole</td><td class="l">la differenza delle distanze da due punti fissi è costante</td></tr>
+</table>
+</div>
+<p>Che i tagli del cono abbiano proprio queste proprietà è un teorema. Lo dimostriamo alla fine, nel paragrafo 6.4. Fino ad allora le definizioni sono quelle della tabella.</p>
+
+<h3><span class="n">1.2</span>Dalla proprietà all'equazione</h3>
+<p>L'insieme di <strong>tutti e soli</strong> i punti che hanno una certa proprietà si chiama <strong>luogo geometrico</strong>. L'asse di un segmento, per esempio, è il luogo dei punti equidistanti dagli estremi (Capitolo 7, paragrafo 1.5).</p>
+<p>Un problema di cui non si indovina la risposta: dove stanno i punti che distano da \(O(0, 0)\) <strong>il doppio</strong> di quanto distano da \(A(3, 0)\)? Sull'asse \(x\) se ne trovano due, provando: \((2, 0)\), con distanze 2 e 1, e \((6, 0)\), con distanze 6 e 3. E gli altri?</p>
+<p>Il metodo ha tre mosse, sempre le stesse.</p>
+<p><strong>Un punto generico.</strong> Si chiama \(P(x, y)\), senza sapere dove sta.</p>
+<p><strong>La proprietà scritta con le coordinate.</strong> \(PO = 2 \cdot PA\) diventa, con la formula della distanza:</p>
+\[ \sqrt{x^2 + y^2} = 2\sqrt{(x - 3)^2 + y^2} \]
+<p><strong>Una forma più semplice, senza cambiare i punti.</strong> Si eleva al quadrato, si sviluppa, si porta tutto da una parte e si divide per 3:</p>
+\[ \begin{aligned} x^2 + y^2 &= 4(x^2 - 6x + 9 + y^2) \\ 0 &= 3x^2 - 24x + 36 + 3y^2 \\ 0 &= x^2 - 8x + 12 + y^2 \end{aligned} \]
+<p>Completando il quadrato, \(x^2 - 8x = (x - 4)^2 - 16\):</p>
+\[ (x - 4)^2 + y^2 = 4 \]
+<p>A sinistra c'è il quadrato della distanza di \(P\) da \((4, 0)\). L'equazione dice che quella distanza è 2. Il luogo cercato è una circonferenza, di centro \((4, 0)\) e raggio 2.</p>
+<figure>
+<!--FIG:doppia_distanza-->
+<figcaption>I punti che distano da \(O\) il doppio che da \(A\). Il centro della circonferenza non è \(A\).</figcaption>
+</figure>
+<p>Resta un punto da giustificare. «Tutti e soli» richiede che ogni passaggio valga nei due sensi (Capitolo 1, paragrafo 3.6). Sommare e dividere per 3 si possono disfare. Elevare al quadrato di solito no: può aggiungere soluzioni, perché \(u^2 = v^2\) è vera anche quando \(u = -v\) (Capitolo 6, paragrafo 5.1). Qui però i due membri sono distanze, e le distanze non sono mai negative.</p>
+<div class="rule-box">
+  <p class="tag">Quando elevare al quadrato è reversibile</p>
+  <p>Se \(u \geq 0\) e \(v \geq 0\), allora \(u = v \Leftrightarrow u^2 = v^2\).</p>
+  <p>Motivo: \(u^2 - v^2 = (u - v)(u + v)\) è zero se \(u = v\) oppure se \(u = -v\). Il secondo caso, con due numeri non negativi, è possibile solo se sono entrambi zero, e allora sono uguali lo stesso.</p>
+</div>
+<p>Useremo questo riquadro per ogni conica. Prima di elevare si controlla il segno dei due membri, e poi non serve verificare i punti alla fine.</p>
+</section>
+
+<section id="circonferenza">
+<h2><span class="n">2</span>Circonferenza</h2>
+
+<h3><span class="n">2.1</span>L'equazione è Pitagora</h3>
+<p>Prendiamo la circonferenza di centro \(C(2, 1)\) e raggio 5. Un punto \(P(x, y)\) le appartiene quando \(CP = 5\).</p>
+<figure>
+<!--FIG:cerchio-->
+<figcaption>\(CP\) è l'ipotenusa di un triangolo rettangolo con i cateti paralleli agli assi. Mentre \(P\) gira, i cateti cambiano e l'ipotenusa resta 5.</figcaption>
+</figure>
+<p>I cateti misurano \(|x - 2|\) e \(|y - 1|\). Nei quadrati il valore assoluto non serve più:</p>
+\[ (x - 2)^2 + (y - 1)^2 = 25 \]
+<div class="rule-box">
+  <p class="tag">Circonferenza</p>
+  <p>La circonferenza di centro \(C(h, k)\) e raggio \(r\) è</p>
+  \[ (x - h)^2 + (y - k)^2 = r^2 \]
+  <p>È il teorema di Pitagora scritto per il raggio. Con il centro nell'origine diventa \(x^2 + y^2 = r^2\).</p>
+</div>
+<p>Si legge anche al contrario: \((x + 3)^2 + y^2 = 7\) ha centro \((-3, 0)\), perché \(x + 3 = x - (-3)\), e raggio \(\sqrt{7}\).</p>
+<p><strong>Dentro e fuori.</strong> Il primo membro è il quadrato della distanza dal centro, per qualunque punto. Per \((5, -2)\) vale \(9 + 9 = 18\), meno di 25: il punto è interno. Per \((6, -3)\) vale \(16 + 16 = 32\): è esterno. Il cerchio pieno è descritto da \((x - 2)^2 + (y - 1)^2 \leq 25\).</p>
+<p><strong>Per ogni \(x\), due \(y\).</strong> Ricavando \(y\) si ottiene</p>
+\[ y = 1 \pm \sqrt{25 - (x - 2)^2} \]
+<p>Il \(+\) dà la semicirconferenza superiore, il \(-\) quella inferiore. Il radicando è non negativo quando \(|x - 2| \leq 5\), cioè per \(-3 \leq x \leq 7\): è la larghezza della figura. Una circonferenza intera non è quindi il grafico di una formula del tipo \(y = \ldots\); ne servono due.</p>
+
+<h3><span class="n">2.2</span>Dalla forma sviluppata al centro</h3>
+<p>Sviluppando i quadrati dell'esempio:</p>
+\[ x^2 + y^2 - 4x - 2y - 20 = 0 \]
+<p>Centro e raggio non si vedono più, ma restano due tracce: \(x^2\) e \(y^2\) hanno lo stesso coefficiente, e manca il termine \(xy\). Per tornare indietro si rifanno i quadrati, uno per le \(x\) e uno per le \(y\) (Capitolo 2, paragrafo 4.6). Per esempio:</p>
+\[ \begin{aligned} & x^2 + y^2 - 6x + 4y + 4 = 0 \\ & (x^2 - 6x) + (y^2 + 4y) = -4 \\ & (x - 3)^2 - 9 + (y + 2)^2 - 4 = -4 \\ & (x - 3)^2 + (y + 2)^2 = 9 \end{aligned} \]
+<p>Centro \((3, -2)\), raggio 3. Con le lettere, da \(x^2 + y^2 + ax + by + c = 0\) lo stesso calcolo dà</p>
+\[ \left(x + \frac{a}{2}\right)^2 + \left(y + \frac{b}{2}\right)^2 = \frac{a^2}{4} + \frac{b^2}{4} - c \]
+<p>Il centro ha per coordinate le metà dei coefficienti di \(x\) e di \(y\), cambiate di segno. Per il raggio non conviene imparare la formula: rifare i due quadrati costa due righe, ed evita l'errore di segno.</p>
+<p>C'è poi una cosa che la formula nasconde. Il numero a destra può venire anche nullo o negativo:</p>
+<ul>
+  <li>\(x^2 + y^2 - 6x + 4y + 13 = 0\) diventa \((x - 3)^2 + (y + 2)^2 = 0\). Una somma di quadrati è zero solo se sono zero tutti e due: il luogo è il solo punto \((3, -2)\).</li>
+  <li>\(x^2 + y^2 - 6x + 4y + 20 = 0\) diventa \((x - 3)^2 + (y + 2)^2 = -7\). Non c'è nessun punto.</li>
+</ul>
+<p>Un'equazione di questa forma è dunque una circonferenza <strong>solo se</strong> il numero a destra, dopo aver completato i quadrati, è positivo.</p>
+<p>Se davanti a \(x^2\) e \(y^2\) c'è lo stesso numero, prima si divide tutto per quel numero. Se i due coefficienti sono diversi non è una circonferenza: se ne parla dalla parte 4 in poi.</p>
+
+<h3><span class="n">2.3</span>Retta e circonferenza</h3>
+<p>Quanti punti hanno in comune la circonferenza di centro \(C(2, 1)\) e raggio 5 e la retta \(x - 2y + 5 = 0\)? Ci sono due strade.</p>
+<p><strong>Con la geometria.</strong> Conta solo la distanza \(d\) del centro dalla retta (Capitolo 8, paragrafo 4.1):</p>
+\[ d = \frac{|2 - 2 + 5|}{\sqrt{1 + 4}} = \frac{5}{\sqrt{5}} = \sqrt{5} \]
+<figure>
+<!--FIG:secante-->
+<figcaption>\(H\) è il punto della retta più vicino al centro. Il triangolo \(CHB\) è rettangolo in \(H\).</figcaption>
+</figure>
+<p>Sia \(H\) il piede della perpendicolare. Un punto \(Q\) della retta dista dal centro \(CQ\), con \(CQ^2 = d^2 + HQ^2\). Sta sulla circonferenza quando \(CQ = r\), cioè quando</p>
+\[ HQ^2 = r^2 - d^2 \]
+<ul>
+  <li>Se \(d &lt; r\) il secondo membro è positivo: due punti, uno per parte di \(H\). La retta è <strong>secante</strong>.</li>
+  <li>Se \(d = r\) è zero: un solo punto, \(H\) stesso. La retta è <strong>tangente</strong>.</li>
+  <li>Se \(d > r\) è negativo: nessun punto. La retta è <strong>esterna</strong>.</li>
+</ul>
+<p>Qui \(\sqrt{5} &lt; 5\), quindi i punti sono due. E c'è anche la lunghezza della corda: \(2\sqrt{r^2 - d^2} = 2\sqrt{20} = 4\sqrt{5}\).</p>
+<p><strong>Con l'algebra.</strong> Un punto comune soddisfa le due equazioni insieme: è un sistema. Dalla retta \(x = 2y - 5\), e sostituendo:</p>
+\[ \begin{aligned} (2y - 7)^2 + (y - 1)^2 &= 25 \\ 5y^2 - 30y + 25 &= 0 \\ y^2 - 6y + 5 &= 0 \end{aligned} \]
+<p>Le soluzioni sono \(y = 1\) e \(y = 5\), e i punti \(A(-3, 1)\) e \(B(5, 5)\). <strong>Controllo:</strong> \(AB = \sqrt{64 + 16} = 4\sqrt{5}\), la lunghezza trovata sopra.</p>
+<p>La sostituzione dà sempre un'equazione di secondo grado, e il numero di punti lo dice il discriminante. Le due strade devono quindi misurare la stessa cosa. Verifichiamolo con \(x^2 + y^2 = r^2\) e \(y = mx + q\):</p>
+\[ \begin{aligned} & (1 + m^2)x^2 + 2mqx + q^2 - r^2 = 0 \\ & \frac{\Delta}{4} = m^2q^2 - (1 + m^2)(q^2 - r^2) \\ & \phantom{\frac{\Delta}{4}} = r^2(1 + m^2) - q^2 \end{aligned} \]
+<p>\(\Delta > 0\) equivale a \(r^2 > \frac{q^2}{1 + m^2}\). E \(\frac{|q|}{\sqrt{1 + m^2}}\) è proprio la distanza \(d\) dell'origine dalla retta. Il discriminante è positivo quando \(r > d\), nullo quando \(r = d\).</p>
+<p>In pratica: se interessa <em>quanti</em> punti, o la corda, si usa la distanza; se servono i punti, si risolve il sistema.</p>
+
+<h3><span class="n">2.4</span>Rette tangenti</h3>
+<p><strong>In un punto della circonferenza.</strong> \(P(5, 5)\) sta sulla circonferenza di centro \(C(2, 1)\) e raggio 5. Quando \(d = r\) il piede della perpendicolare è il punto di contatto: la tangente è perpendicolare al raggio. Il raggio \(CP\) ha pendenza \(\frac{4}{3}\), quindi la tangente ha pendenza \(-\frac{3}{4}\) (Capitolo 8, paragrafo 2.7):</p>
+\[ \begin{aligned} y - 5 &= -\frac{3}{4}(x - 5) \\ 3x + 4y - 35 &= 0 \end{aligned} \]
+<p><strong>Controllo:</strong> la distanza di \(C\) da questa retta è \(\frac{|6 + 4 - 35|}{5} = 5\).</p>
+<p>Con le lettere si ottiene una forma facile da ricordare. Sia \(P(x_0, y_0)\) il punto di contatto. La pendenza di \(CP\) è \(\frac{y_0 - k}{x_0 - h}\), quella della perpendicolare è \(-\frac{x_0 - h}{y_0 - k}\), e la retta per \(P\) è</p>
+\[ (x_0 - h)(x - x_0) + (y_0 - k)(y - y_0) = 0 \]
+<p>Scritta così vale anche se una delle due differenze è zero, cioè se la tangente è verticale o orizzontale. Ora scriviamo \(x - x_0 = (x - h) - (x_0 - h)\), e lo stesso per \(y\). Compaiono \((x_0 - h)^2 + (y_0 - k)^2\), che vale \(r^2\) perché \(P\) sta sulla curva:</p>
+<div class="rule-box">
+  <p class="tag">Tangente in un punto della circonferenza</p>
+  \[ (x_0 - h)(x - h) + (y_0 - k)(y - k) = r^2 \]
+  <p>È l'equazione della circonferenza in cui, di ogni quadrato, un fattore è bloccato sul punto di contatto.</p>
+</div>
+<p>Nell'esempio: \(3(x - 2) + 4(y - 1) = 25\), cioè \(3x + 4y = 35\).</p>
+<p><strong>Da un punto esterno.</strong> Da \(E(9, 2)\) alla stessa circonferenza. Il punto di contatto non si conosce. Si conosce la condizione: distanza dal centro uguale al raggio. Le rette per \(E\) sono \(y - 2 = m(x - 9)\), cioè \(mx - y - 9m + 2 = 0\), e l'incognita è \(m\):</p>
+\[ \frac{|2m - 1 - 9m + 2|}{\sqrt{m^2 + 1}} = 5 \]
+<p>Il numeratore è \(|1 - 7m|\). Moltiplicando per la radice, i due membri sono non negativi e si può elevare:</p>
+\[ \begin{aligned} (1 - 7m)^2 &= 25(m^2 + 1) \\ 24m^2 - 14m - 24 &= 0 \\ 12m^2 - 7m - 12 &= 0 \end{aligned} \]
+<p>\(\Delta = 49 + 576 = 625\), e \(m = \frac{4}{3}\) oppure \(m = -\frac{3}{4}\). Le tangenti sono due:</p>
+\[ \begin{aligned} 4x - 3y - 30 &= 0 \\ 3x + 4y - 35 &= 0 \end{aligned} \]
+<figure>
+<!--FIG:tangenti-->
+<figcaption>Le due tangenti da \(E\). I tratti \(ET\) e \(ES\) sono uguali: ognuno è il cateto di un triangolo rettangolo con ipotenusa \(CE\) e l'altro cateto uguale al raggio.</figcaption>
+</figure>
+<p>Il tratto di tangente misura \(\sqrt{CE^2 - r^2} = \sqrt{50 - 25} = 5\).</p>
+<div class="note">
+  <p class="tag">La tangente che si perde</p>
+  <p>Da \(E(7, 11)\) lo stesso metodo dà \((10 - 5m)^2 = 25(m^2 + 1)\), cioè \(100 - 100m = 25\): gli \(m^2\) si cancellano e resta la sola soluzione \(m = \frac{3}{4}\). Ma le tangenti da un punto esterno sono sempre due (Capitolo 7, paragrafo 6.2). Quella che manca è verticale, \(x = 7\): non ha pendenza, quindi \(y - 11 = m(x - 7)\) non può descriverla. Quando si trova una sola \(m\) da un punto esterno, l'altra tangente è la retta verticale per quel punto.</p>
+</div>
+
+<h3><span class="n">2.5</span>Tre condizioni; due circonferenze</h3>
+<p>Una circonferenza è decisa da tre numeri: \(h\), \(k\), \(r\), oppure \(a\), \(b\), \(c\) nella forma sviluppata. Servono quindi tre condizioni. Il caso più comune è il passaggio per tre punti, per esempio \((0, 0)\), \((6, 0)\) e \((4, 4)\).</p>
+<p>Conviene la forma sviluppata, perché in \(a\), \(b\), \(c\) è di primo grado. Sostituendo i tre punti in \(x^2 + y^2 + ax + by + c = 0\):</p>
+\[ \begin{aligned} & c = 0 \\ & 36 + 6a + c = 0 \\ & 32 + 4a + 4b + c = 0 \end{aligned} \]
+<p>Si trova \(c = 0\), \(a = -6\), \(b = -2\). La circonferenza è \(x^2 + y^2 - 6x - 2y = 0\), cioè \((x - 3)^2 + (y - 1)^2 = 10\). È il calcolo che corrisponde alla costruzione con gli assi (Capitolo 7, paragrafo 6.1).</p>
+<p>Se i tre punti sono allineati il sistema non ha soluzioni, e il motivo è nel paragrafo 2.3: una retta incontra una circonferenza in al massimo due punti.</p>
+<p>Le altre condizioni si traducono con lo stesso criterio. «Centro su una retta»: \(h\) e \(k\) soddisfano la sua equazione. «Tangente a una retta»: la distanza del centro da quella retta è \(r\).</p>
+<p><strong>Due circonferenze.</strong> Cerchiamo i punti comuni di</p>
+\[ \begin{aligned} & x^2 + y^2 - 25 = 0 \\ & x^2 + y^2 - 12x - 6y + 35 = 0 \end{aligned} \]
+<p>Due equazioni di secondo grado in due incognite sembrano difficili. Ma i termini di secondo grado sono gli stessi: <strong>sottraendo spariscono</strong>. Resta \(12x + 6y - 60 = 0\), cioè la retta \(2x + y = 10\). Ogni punto comune sta su questa retta, e il sistema formato dalla retta e da una delle due circonferenze ha le stesse soluzioni di quello iniziale (Capitolo 4, paragrafo 4.3). Con \(y = 10 - 2x\):</p>
+\[ \begin{aligned} x^2 + (10 - 2x)^2 &= 25 \\ x^2 - 8x + 15 &= 0 \end{aligned} \]
+<p>Quindi \(x = 3\) o \(x = 5\), e i punti sono \((3, 4)\) e \((5, 0)\).</p>
+<figure>
+<!--FIG:due_cerchi-->
+<figcaption>La differenza delle due equazioni è la retta della corda comune, perpendicolare a quella dei centri.</figcaption>
+</figure>
+<p>Per sapere solo quanti sono i punti si confrontano i raggi con la distanza \(D\) dei centri. Se c'è un punto comune fuori dalla retta dei centri, si forma un triangolo di lati \(r_1\), \(r_2\), \(D\). Per la disuguaglianza triangolare</p>
+\[ |r_1 - r_2| &lt; D &lt; r_1 + r_2 \]
+<p>Vale anche il contrario. Con i centri in \((0, 0)\) e \((D, 0)\), sottraendo le equazioni si trova \(x = \frac{D^2 + r_1^2 - r_2^2}{2D}\), e poi \(y^2 = r_1^2 - x^2\). Questo numero è positivo quando \(|D^2 + r_1^2 - r_2^2| &lt; 2Dr_1\), cioè quando \((D - r_1)^2 &lt; r_2^2 &lt; (D + r_1)^2\): sono le stesse disuguaglianze.</p>
+<p>In quel caso i punti sono due, uno per parte della retta dei centri. Se vale un'uguaglianza le circonferenze sono tangenti; se \(D\) esce dall'intervallo non si toccano. Nell'esempio \(D = \sqrt{45} \approx 6{,}7\), tra \(1{,}8\) e \(8{,}2\).</p>
+</section>

@@ -1,0 +1,95 @@
+<section id="riscrivere">
+<h2><span class="n">4</span>Leggere e riscrivere una frazione</h2>
+<p>Finora si è cercata una frazione sola, la più ridotta possibile. A volte serve il contrario: spezzarla in pezzi, per vedere che valori prende.</p>
+
+<h3><span class="n">4.1</span>Separare la parte intera</h3>
+<p>\(\frac{17}{5}\) è \(3 + \frac{2}{5}\): dalla divisione con resto \(17 = 5 \cdot 3 + 2\), dividendo tutto per 5. Con i polinomi si parte da \(A = B \cdot Q + R\) e si divide tutto per \(B\).</p>
+<div class="rule-box">
+  <p class="tag">Parte intera e resto</p>
+  \[ \frac{A}{B} = Q + \frac{R}{B} \]
+  <p>\(Q\) e \(R\) sono quoziente e resto di \(A : B\). Serve quando il grado di \(A\) è almeno quello di \(B\); altrimenti \(Q = 0\) e non c'è niente da separare.</p>
+</div>
+<p>Per la frazione da cui eravamo partiti, quoziente \(x + 1\) e resto 2:</p>
+\[ \frac{x^2 + 1}{x - 1} = x + 1 + \frac{2}{x - 1} \]
+<figure class="wide">
+<!--FIG:parte_intera-->
+<figcaption>\(x^2 + 1\) è un rettangolo di lati \(x + 1\) e \(x - 1\) più due quadretti. Per avere un solo rettangolo alto \(x - 1\) i due quadretti si spalmano su tutta l'altezza: diventano una striscia larga \(\frac{2}{x - 1}\). (Disegnato con \(x = 4\).)</figcaption>
+</figure>
+<p>In questa forma il valore si stima a occhio. Per \(x = 1001\) la frazione vale \(1002 + \frac{2}{1000}\), cioè 1002,002. Nella forma di partenza serviva \(1001^2\).</p>
+<p>Se il denominatore ha grado 1 si può evitare la divisione: si fa comparire il denominatore dentro il numeratore, aggiungendo e togliendo quello che serve.</p>
+\[ \begin{aligned} \frac{2x + 7}{x + 3} &= \frac{2(x + 3) + 1}{x + 3} \\[0.5em] &= 2 + \frac{1}{x + 3} \end{aligned} \]
+<p>Prima la \(x\) compariva due volte, ora una sola. Come nel completamento del quadrato, da qui si leggono cose nuove: il valore non è mai 2, perché \(\frac{1}{x + 3}\) non è mai zero, ed è tanto più vicino a 2 quanto più \(x + 3\) è lontano da zero. Nel Capitolo 9 questa riscrittura darà il grafico di tutte le frazioni del tipo \(\frac{ax + b}{cx + d}\), che sono iperboli.</p>
+
+<h3><span class="n">4.2</span>Spezzare in frazioni semplici</h3>
+<p>Sommando si passa da due frazioni a una:</p>
+\[ \begin{aligned} \frac{3}{x - 2} + \frac{2}{x + 1} &= \frac{3(x + 1) + 2(x - 2)}{(x - 2)(x + 1)} \\[0.5em] &= \frac{5x - 1}{(x - 2)(x + 1)} \end{aligned} \]
+<p>Si può tornare indietro, conoscendo solo l'ultima? Serve per esempio negli integrali (Capitolo 18): sui due pezzi il calcolo è immediato, sulla frazione intera no. Cerchiamo due numeri \(M\) e \(N\) tali che</p>
+\[ \frac{5x - 1}{(x - 2)(x + 1)} = \frac{M}{x - 2} + \frac{N}{x + 1} \]
+<p>Sommando a destra si ottiene lo stesso denominatore, quindi devono coincidere i numeratori:</p>
+\[ 5x - 1 = M(x + 1) + N(x - 2) \]
+<p>Questa è un'uguaglianza tra polinomi, e vale per ogni \(x\). Scegliamo i valori che fanno sparire un pezzo alla volta:</p>
+<ul>
+  <li>\(x = 2\) annulla il secondo pezzo: \(9 = 3M\), quindi \(M = 3\);</li>
+  <li>\(x = -1\) annulla il primo: \(-6 = -3N\), quindi \(N = 2\).</li>
+</ul>
+<p>Sono i due numeri di partenza. Ma 2 e \(-1\) sono proprio i valori esclusi. È lecito usarli? Sì, e il motivo sta nel paragrafo 1.3. L'uguaglianza tra le <em>frazioni</em> in quei punti non ha senso. Quella tra i <em>numeratori</em> è un'uguaglianza tra polinomi: vera per infiniti valori, quindi vera per tutti, anche per quelli in cui la frazione non esiste.</p>
+<p><strong>I due numeri si trovano sempre?</strong> Prendiamo un numeratore \(P(x)\) di grado al massimo 1 e il denominatore \((x - a)(x - b)\), con \(a \neq b\). Le due sostituzioni danno</p>
+\[ M = \frac{P(a)}{a - b} \qquad N = \frac{P(b)}{b - a} \]
+<p>Le divisioni si possono fare perché \(a \neq b\). Con questi numeri i polinomi \(P(x)\) e \(M(x - b) + N(x - a)\) hanno lo stesso valore in \(a\) e in \(b\). Hanno grado al massimo 1 e coincidono in due valori: sono lo stesso polinomio (Capitolo 2, paragrafo 5.6). Con tre fattori diversi si ragiona allo stesso modo, con grado al massimo 2 e tre valori, e così via.</p>
+<div class="rule-box">
+  <p class="tag">Frazioni semplici</p>
+  <p>Se il denominatore è un prodotto di fattori di primo grado con radici <strong>tutte diverse</strong>, e il numeratore ha <strong>grado minore</strong>, la frazione è una somma di frazioni con un numero sopra e un solo fattore sotto. I numeri si trovano sostituendo le radici nell'uguaglianza tra i numeratori.</p>
+</div>
+<div class="note">
+  <p class="tag">Quando non basta</p>
+  <p>Se il numeratore ha grado uguale o maggiore, prima si separa la parte intera (4.1). Se un fattore è ripetuto, o ha grado 2 e non si scompone, servono pezzi di un altro tipo: per esempio \(\dfrac{x}{(x - 1)^2} = \dfrac{1}{x - 1} + \dfrac{1}{(x - 1)^2}\). Questi casi sono nel Capitolo 18, paragrafo 3.4.</p>
+</div>
+
+<h3><span class="n">4.3</span>Vicino a un valore escluso, e molto lontano</h3>
+<p>\(\dfrac{x^2 + 1}{x - 1}\) non esiste per \(x = 1\). Che cosa succede lì vicino? E per \(x\) molto grande? La forma \(x + 1 + \frac{2}{x - 1}\) risponde a entrambe le domande.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>0,9</td><td>0,99</td><td>1</td><td>1,01</td><td>1,1</td></tr>
+  <tr><th>\(x + 1\)</th><td>1,9</td><td>1,99</td><td>2</td><td>2,01</td><td>2,1</td></tr>
+  <tr><th>\(\frac{2}{x - 1}\)</th><td>−20</td><td>−200</td><td class="no">\(\frac{2}{0}\)</td><td>200</td><td>20</td></tr>
+  <tr><th>somma</th><td>−18,1</td><td>−198,01</td><td class="no">non esiste</td><td>202,01</td><td>22,1</td></tr>
+</table>
+</div>
+<p><strong>Vicino a 1</strong> comanda il secondo pezzo. Dividere 2 per un numero piccolissimo dà un numero enorme: positivo a destra di 1, dove \(x - 1\) è positivo, negativo a sinistra. Prendendo \(x\) abbastanza vicino si supera qualunque soglia. Non è il buco del paragrafo 2.4: lì i valori vicini si avvicinavano a 6, qui non si avvicinano a niente.</p>
+<p><strong>Lontano</strong> le parti si scambiano. Il secondo pezzo vale 0,02 per \(x = 101\), 0,002 per \(x = 1001\), \(-0{,}02\) per \(x = -99\): diventa trascurabile, e la frazione si comporta come il quoziente \(x + 1\).</p>
+<figure>
+<!--FIG:vicino_lontano-->
+<figcaption>I valori di \(\dfrac{x^2 + 1}{x - 1}\). In rosso il valore escluso, che la curva non tocca. In verde il quoziente \(x + 1\), a cui la curva si accosta da lontano. (Le due scale sono diverse.)</figcaption>
+</figure>
+<p>Per una frazione qualsiasi la distinzione si legge dalla forma ridotta:</p>
+<ul>
+  <li>il fattore che dà \(x \neq a\) <strong>si cancella del tutto</strong>: in \(a\) c'è un buco;</li>
+  <li>il fattore <strong>resta al denominatore</strong>: vicino ad \(a\) i valori superano qualunque soglia, positivi o negativi.</li>
+</ul>
+<p>E lontano dallo zero contano i gradi:</p>
+<ul>
+  <li><strong>numeratore di grado minore:</strong> i valori si avvicinano a 0. Dividendo sopra e sotto per \(x^2\), il numeratore di \(\dfrac{3x + 1}{x^2 + 1}\) diventa \(\dfrac{3}{x} + \dfrac{1}{x^2}\), quasi zero, e il denominatore \(1 + \dfrac{1}{x^2}\), quasi 1;</li>
+  <li><strong>stesso grado:</strong> la parte intera è un numero, il rapporto tra i coefficienti direttivi, e i valori gli si avvicinano. \(\frac{2x + 7}{x + 3} = 2 + \frac{1}{x + 3}\) va verso 2;</li>
+  <li><strong>numeratore di grado maggiore:</strong> la frazione segue il suo quoziente, e come lui supera qualunque soglia.</li>
+</ul>
+<div class="note">
+  <p class="tag">Che cosa resta in sospeso</p>
+  <p>«Si avvicina», «trascurabile» ed «enorme» qui sono parole, sostenute da tabelle. La definizione precisa è quella di limite: il buco, l'asintoto verticale e quello obliquo sono nel Capitolo 16, parti 2, 3 e 4.</p>
+</div>
+
+<h3><span class="n">4.4</span>Formule vere con lettere al denominatore</h3>
+<p><strong>Andata e ritorno.</strong> Con 60 km di strada, andata a 30 km/h e ritorno a 60, la velocità media era 40 e non 45 (Capitolo 0, paragrafo 5.5). Con le lettere si vede che cosa conta. La distanza è \(d\), le velocità sono \(v\) e \(w\), i tempi \(\frac{d}{v}\) e \(\frac{d}{w}\), lo spazio totale \(2d\):</p>
+\[ \begin{aligned} \frac{2d}{\frac{d}{v} + \frac{d}{w}} &= 2d : \frac{d(w + v)}{vw} \\[0.5em] &= 2d \cdot \frac{vw}{d(v + w)} = \frac{2vw}{v + w} \end{aligned} \]
+<p>La \(d\) si è cancellata: il risultato non dipende dalla distanza. Con 30 e 60 dà \(\frac{3600}{90} = 40\).</p>
+<figure>
+<!--FIG:media-->
+<figcaption>Base: tempo. Altezza: velocità. Area: spazio. I due rettangoli hanno la stessa area. La media è l'altezza di un rettangolo unico con la stessa area totale: ciò che sporge sopra la linea, \(20 \cdot 1\), riempie ciò che manca sotto, \(10 \cdot 2\).</figcaption>
+</figure>
+<p>Vado sempre a 30. A quale velocità \(w\) devo tornare per avere una media di 60? La formula diventa \(\frac{60w}{w + 30}\). Separiamo la parte intera, con \(60w = 60(w + 30) - 1800\):</p>
+\[ \frac{60w}{w + 30} = 60 - \frac{1800}{w + 30} \]
+<p>Il pezzo che si toglie è sempre positivo. La media resta sotto 60 per qualunque \(w\): con 270 km/h è 54, con 870 è 58. Il motivo concreto è che per 120 km a 60 di media servono 2 ore, e l'andata le ha già usate tutte.</p>
+<p><strong>Lavorare insieme.</strong> Un rubinetto riempie una vasca in \(a\) ore, un altro in \(b\) ore. Quanto ci mettono insieme? I tempi non si sommano: insieme fanno prima. Si sommano le parti di vasca riempite in un'ora, \(\frac{1}{a}\) e \(\frac{1}{b}\). In un'ora se ne riempie \(\frac{a + b}{ab}\), quindi il tempo è l'inverso:</p>
+\[ \frac{1}{\frac{1}{a} + \frac{1}{b}} = \frac{ab}{a + b} \]
+<p>Con 6 e 3 ore: \(\frac{18}{9} = 2\) ore. Una formula così si controlla anche senza numeri, con i casi in cui la risposta è nota. Due rubinetti uguali devono impiegare la metà, e con \(b = a\) si ha \(\dfrac{a^2}{2a} = \dfrac{a}{2}\). Insieme devono fare più in fretta che da soli, e infatti il tempo è \(a \cdot \frac{b}{a + b}\), cioè \(a\) per un numero minore di 1.</p>
+<p>Nei problemi le condizioni vengono prima dal significato: tempi e velocità sono positivi, quindi \(v + w\) e \(a + b\) non sono mai zero.</p>
+</section>

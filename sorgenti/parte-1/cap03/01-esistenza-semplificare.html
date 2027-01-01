@@ -1,0 +1,181 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 3</p>
+<h1>Frazioni algebriche</h1>
+
+<p class="lead">Una frazione algebrica è una divisione tra polinomi lasciata scritta. Si calcola con le regole delle frazioni numeriche, che vengono tutte dalla definizione di divisione. Di nuovo c'è una cosa sola: il denominatore cambia con \(x\), e per qualche valore può diventare zero.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Sommando, sottraendo e moltiplicando polinomi si ottengono polinomi. Dividendo no. Per continuare a calcolare serve un oggetto nuovo, e come per gli interi è la frazione.</p>
+<p>Le lettere finiscono al denominatore ogni volta che si divide per una quantità che può variare: una velocità, un tempo, un numero di persone. Vado in un posto a velocità \(v\) e torno a velocità \(w\): la velocità media è \(\frac{2vw}{v + w}\). Il perché è nel paragrafo 4.4.</p>
+<p>Dove si usa dopo: le equazioni e le disequazioni con l'incognita al denominatore (Capitolo 4) partono dalle condizioni di esistenza; le iperboli (Capitolo 9) si leggono separando la parte intera; i limiti (Capitolo 16) si chiedono che cosa succede vicino ai valori esclusi; la derivata (Capitolo 17) è una frazione algebrica in cui un fattore si semplifica; molti integrali (Capitolo 18) si calcolano spezzando una frazione in pezzi semplici.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP0}}">Capitolo 0</a> servono la definizione di divisione, le frazioni e gli esponenti negativi. Dal <a href="{{CAP2}}">Capitolo 2</a> servono la scomposizione, la divisione con resto e il numero massimo di radici di un polinomio. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché in \(\frac{3(x + 1)}{3}\) il 3 si cancella e in \(\frac{x + 3}{3}\) no?</li>
+  <li>\(\dfrac{x^2 - 9}{x - 3}\) e \(x + 3\) sono la stessa cosa?</li>
+  <li>Perché dividendo per una frazione si aggiunge una condizione che non viene da nessun denominatore?</li>
+  <li>Sommando due frazioni, che cosa succede se come denominatore comune si prende il prodotto invece del mcm?</li>
+  <li>Come si trova a mente \(\dfrac{x^2 + 1}{x - 1}\) per \(x = 1001\)?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 2.2, 2.4, 3.2, 3.4 e 4.1.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#frazione">Che cos'è una frazione algebrica</a></li>
+  <li><a href="#semplificare">Semplificare</a></li>
+  <li><a href="#operazioni">Operazioni</a></li>
+  <li><a href="#riscrivere">Leggere e riscrivere una frazione</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="frazione">
+<h2><span class="n">1</span>Che cos'è una frazione algebrica</h2>
+
+<h3><span class="n">1.1</span>Una divisione lasciata scritta</h3>
+<p>\(17 : 5\) non dà un intero. Si scrive \(\frac{17}{5}\) e si va avanti a calcolare. Con i polinomi capita lo stesso: \((x^2 + 5x + 6) : (x + 2)\) dà \(x + 3\), mentre \((x^2 + 1) : (x - 1)\) dà quoziente \(x + 1\) e resto 2. Questa seconda divisione si lascia scritta:</p>
+\[ \frac{x^2 + 1}{x - 1} \]
+<p>Una <strong>frazione algebrica</strong> è una scrittura \(\frac{A}{B}\) in cui \(A\) e \(B\) sono polinomi e \(B\) non è il polinomio zero. I polinomi sono compresi, con denominatore 1, come gli interi sono compresi tra le frazioni.</p>
+<p>Quando si dà un valore a \(x\), diventa una divisione tra numeri:</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>5</td><td>3</td><td>0</td><td>\(\frac{1}{2}\)</td><td>1</td></tr>
+  <tr><th>\(\dfrac{x^2 + 1}{x - 1}\)</th><td>\(\frac{26}{4} = \frac{13}{2}\)</td><td>\(\frac{10}{2} = 5\)</td><td>\(\frac{1}{-1} = -1\)</td><td>\(-\frac{5}{2}\)</td><td class="no">\(\frac{2}{0}\)</td></tr>
+</table>
+</div>
+<p>Per \(x = \frac{1}{2}\) sopra c'è \(\frac{5}{4}\) e sotto \(-\frac{1}{2}\). Numeratore e denominatore possono quindi essere numeri qualunque, mentre le regole del Capitolo 0 erano state ricavate con numeratore e denominatore interi. Per usarle qui vanno ricavate di nuovo, da una definizione che non parla di interi.</p>
+<p class="idea">\(\frac{a}{b}\) è il numero che moltiplicato per \(b\) dà \(a\).</p>
+<p>Le regole di questo capitolo vengono tutte da questa riga. In figura: se \(a\) è l'area di un rettangolo e \(b\) la sua altezza, \(\frac{a}{b}\) è la base.</p>
+
+<h3><span class="n">1.2</span>Dove esiste</h3>
+<p>Nell'ultima casella della tabella non c'è un numero. \(\frac{2}{0}\) dovrebbe essere un numero che moltiplicato per 0 dà 2, e non ce n'è (Capitolo 0, paragrafo 1.6). Per \(x = 1\) la frazione non vale zero e non vale infinito: non esiste.</p>
+<p>Le <strong>condizioni di esistenza</strong>, in breve <strong>C.E.</strong>, dicono per quali valori delle lettere una frazione algebrica è un numero: tutti, tranne quelli che annullano il denominatore. Per trovarli si scompone, perché un prodotto è zero quando è zero almeno uno dei fattori (Capitolo 2, paragrafo 6.1):</p>
+\[ \frac{x + 1}{x^2 - 5x + 6} = \frac{x + 1}{(x - 2)(x - 3)} \]
+<p>Il denominatore è zero se \(x = 2\) <em>o</em> \(x = 3\). Quindi la frazione esiste se \(x \neq 2\) <em>e</em> \(x \neq 3\). La «o» è diventata una «e» perché la frase è stata negata (Capitolo 1, paragrafo 3.3). Scrivere «\(x \neq 2\) o \(x \neq 3\)» non escluderebbe niente: ogni numero è diverso da almeno uno dei due.</p>
+<div class="rule-box">
+  <p class="tag">Condizioni di esistenza</p>
+  <p>Si scompone il denominatore e si chiede che <strong>ogni</strong> fattore con le lettere sia diverso da zero. Nell'esempio: C.E. \(x \neq 2\) e \(x \neq 3\).</p>
+</div>
+<p>A volte non c'è niente da escludere: in \(\dfrac{x}{x^2 + 4}\) il denominatore vale sempre almeno 4. Con più lettere la condizione non esclude un numero ma una relazione: \(\dfrac{1}{a^2 - b^2}\) ha denominatore \((a - b)(a + b)\), quindi C.E. \(a \neq b\) e \(a \neq -b\).</p>
+<p>Il numeratore non mette condizioni, perché può essere zero. Anzi, è l'unico modo in cui una frazione vale zero. Se \(q = \frac{A}{B}\), allora \(q \cdot B = A\); con \(A = 0\) e \(B \neq 0\) deve essere zero \(q\). Quella dell'esempio vale zero solo per \(x = -1\), dove il denominatore è 12.</p>
+
+<h3><span class="n">1.3</span>Quando due frazioni algebriche sono la stessa cosa</h3>
+<p>\(\dfrac{x + 2}{x^2 - 4}\) e \(\dfrac{1}{x - 2}\) per \(x = 5\) danno \(\frac{7}{21}\) e \(\frac{1}{3}\), cioè lo stesso numero. Per \(x = -2\) però la prima non esiste e la seconda vale \(-\frac{1}{4}\). Conviene decidere che cosa vuol dire «uguali».</p>
+<p>Due frazioni algebriche si dicono <strong>equivalenti</strong>, e si collegano con il segno \(=\), quando danno lo stesso valore per ogni numero in cui <strong>esistono entrambe</strong>. Fuori da lì l'uguaglianza non dice niente. Per questo accanto si scrivono le C.E.</p>
+<p>Come si controlla per tutti gli \(x\) insieme? Per ogni singolo valore \(\frac{A}{B} = \frac{C}{D}\) è una proporzione tra numeri, ed equivale a \(A \cdot D = B \cdot C\) (Capitolo 0, paragrafo 5.2). Qui \(A \cdot D\) e \(B \cdot C\) sono polinomi, e i polinomi si sanno confrontare.</p>
+<div class="rule-box">
+  <p class="tag">Prodotto in croce</p>
+  \[ \frac{A}{B} = \frac{C}{D} \ \Leftrightarrow\ A \cdot D = B \cdot C \]
+  <p>A destra c'è un'uguaglianza tra <strong>polinomi</strong>: stessi coefficienti dopo aver moltiplicato.</p>
+</div>
+<p>I due versi:</p>
+<ul>
+  <li><strong>Da destra a sinistra.</strong> Se \(AD\) e \(BC\) sono lo stesso polinomio, danno lo stesso valore per ogni \(x\). Dove \(B\) e \(D\) non sono zero si divide per \(BD\), e si ottiene \(\frac{A}{B} = \frac{C}{D}\).</li>
+  <li><strong>Da sinistra a destra.</strong> Se le frazioni sono equivalenti, \(AD\) e \(BC\) danno lo stesso valore per ogni \(x\) che non annulla \(B\) o \(D\). Gli esclusi sono in numero finito, perché un polinomio ha al massimo tante radici quanto è il suo grado. Restano infiniti valori in cui \(AD\) e \(BC\) coincidono, e due polinomi che coincidono in infiniti valori hanno gli stessi coefficienti (Capitolo 2, paragrafo 5.6).</li>
+</ul>
+<p>Il secondo verso dice più di quanto sembra. \(AD\) e \(BC\) sono lo stesso polinomio, quindi coincidono <em>anche</em> nei valori esclusi, dove le frazioni non esistono. Servirà nel paragrafo 4.2.</p>
+<p>Nell'esempio: \((x + 2)(x - 2) = x^2 - 4\), quindi le due frazioni sono equivalenti. Invece \(\frac{x + 3}{x + 5}\) non è \(\frac{3}{5}\): i prodotti sono \(5x + 15\) e \(3x + 15\), polinomi diversi. Coincidono solo per \(x = 0\), ed è il motivo per cui provare con 0 inganna.</p>
+<p>Con più lettere il criterio è lo stesso: si ragiona su una lettera alla volta, tenendo ferme le altre.</p>
+</section>
+
+<section id="semplificare">
+<h2><span class="n">2</span>Semplificare</h2>
+
+<h3><span class="n">2.1</span>Dividere sopra e sotto per lo stesso fattore</h3>
+<p>\(\frac{60}{84}\) si riduce dopo aver scomposto: \(\frac{2^2 \cdot 3 \cdot 5}{2^2 \cdot 3 \cdot 7} = \frac{5}{7}\). Con i polinomi i fattori irriducibili fanno da numeri primi, e un fattore comune si può cancellare. Il motivo, dalla definizione: sia \(q = \frac{A}{B}\), cioè \(q \cdot B = A\). Moltiplichiamo i due lati per \(K\):</p>
+\[ q \cdot (B \cdot K) = A \cdot K \]
+<p>Questa riga dice che \(q\) è anche \(\frac{A \cdot K}{B \cdot K}\), a patto che \(B \cdot K\) non sia zero.</p>
+<div class="rule-box">
+  <p class="tag">Semplificazione</p>
+  \[ \frac{A \cdot K}{B \cdot K} = \frac{A}{B} \qquad \text{dove } K \neq 0 \]
+  <p>\(K\) può essere un numero, una lettera o una parentesi intera.</p>
+</div>
+<p>La condizione su \(K\) non è una formalità. \(A \cdot K\) e \(B \cdot K\) sono le aree di due rettangoli con la stessa altezza \(K\), e la frazione è il loro rapporto.</p>
+<figure>
+<!--FIG:fattore_comune-->
+<figcaption>Basi 3 e 8, stessa altezza \(K\). Il rapporto tra le aree è sempre \(\frac{3}{8}\), con qualunque altezza. Se l'altezza è zero le aree sono 0 e 0: il rapporto tra le basi c'è ancora, ma dalle aree non si legge più.</figcaption>
+</figure>
+<p>In pratica, per \(\dfrac{x^2 - 5x + 6}{x^2 - 4}\):</p>
+<ol>
+  <li><strong>Si scompone</strong> sopra e sotto.</li>
+  <li><strong>Si scrivono le C.E.</strong> guardando il denominatore scomposto, prima di cancellare: \(x \neq 2\) e \(x \neq -2\).</li>
+  <li><strong>Si cancellano</strong> i fattori comuni.</li>
+</ol>
+\[ \frac{(x - 2)(x - 3)}{(x - 2)(x + 2)} = \frac{x - 3}{x + 2} \]
+<p><strong>Controllo</strong> con \(x = 6\): \(\frac{12}{32}\) e \(\frac{3}{8}\). È il primo caso della figura, con \(K = x - 2 = 4\).</p>
+<p>Con i monomi i fattori si contano: \(\dfrac{12x^3y}{18x^2y^3} = \dfrac{2x}{3y^2}\), con \(x \neq 0\) e \(y \neq 0\). Si è diviso in un colpo per il MCD, \(6x^2y\) (Capitolo 2, paragrafo 2.4). Quando sopra e sotto non resta nessun fattore comune la frazione è <strong>ridotta ai minimi termini</strong>.</p>
+
+<h3><span class="n">2.2</span>Solo i fattori, mai i termini</h3>
+<p>In \(\frac{x + 3}{3}\) il 3 sta sopra e sotto. Cancellandolo resterebbe \(x\). Ma per \(x = 6\) la frazione vale \(\frac{9}{3} = 3\), non 6. Che cosa va storto?</p>
+<p>Dividere un'area per 3 vuol dire trovare la base di un rettangolo alto 3. Facciamolo per \(3x + 3\) e per \(x + 3\).</p>
+<figure>
+<!--FIG:tre_righe-->
+<figcaption>In \(3x + 3\) ci sono tre barre e tre quadretti: ogni riga riceve una barra intera, la base è \(x + 1\). In \(x + 3\) la barra è una sola: per fare tre righe va tagliata in tre, la base è \(\frac{x}{3} + 1\).</figcaption>
+</figure>
+<p>Nel primo caso il 3 moltiplica <em>tutto</em> il numeratore, \(3(x + 1)\): dice quante righe uguali ci sono. Dividere per 3 è prenderne una, e il 3 sparisce. È un <strong>fattore</strong>. Nel secondo il 3 è un <strong>termine</strong>, uno dei pezzi da dividere. Chi lo cancella fa due errori insieme: butta via i quadretti e si dimentica di tagliare la barra.</p>
+<p>Con i simboli, tutto dipende da come la divisione tratta un prodotto e una somma:</p>
+<ul>
+  <li>per dividere un <strong>prodotto</strong> si divide <em>un solo</em> fattore: \(\frac{6 \cdot 10}{2} = 3 \cdot 10\);</li>
+  <li>per dividere una <strong>somma</strong> si divide <em>ogni</em> termine: \(\frac{6 + 10}{2} = 3 + 5\).</li>
+</ul>
+<p>C'è poi il caso in cui lo stesso termine sta sopra e sotto, come in \(\frac{x + 3}{x + 5}\). Cancellare le \(x\) vorrebbe dire <em>sottrarre</em> \(x\) sopra e sotto. Una frazione però resta uguale quando i due termini si moltiplicano o si dividono per lo stesso numero, non quando si aggiunge o si toglie la stessa quantità: aggiungendo 1 sopra e sotto, \(\frac{1}{2}\) diventa \(\frac{2}{3}\). Il motivo sta ancora nella definizione. Da \(q \cdot b = a\) segue \(q \cdot (bk) = ak\). Ma \(q \cdot (b + k)\) è \(a + qk\), non \(a + k\).</p>
+<div class="rule-box">
+  <p class="tag">Che cosa si può cancellare</p>
+  <p>Solo un fattore di <strong>tutto</strong> il numeratore e di <strong>tutto</strong> il denominatore. Per riconoscerlo si guarda l'<strong>ultima operazione</strong>: se sopra o sotto è una somma, prima si scompone.</p>
+</div>
+<p>Due casi che si somigliano. In \(\dfrac{x^2 + x}{x}\) l'ultima operazione sopra è una somma, ma si scompone: \(\dfrac{x(x + 1)}{x} = x + 1\), con \(x \neq 0\). In</p>
+\[ \frac{(x + 1)(x - 2) + 3}{x + 1} \]
+<p>la parentesi \(x + 1\) si vede sopra e sotto, ma sopra è fattore solo del primo termine. Non si cancella. Si può dividere termine per termine: \(x - 2 + \dfrac{3}{x + 1}\).</p>
+
+<h3><span class="n">2.3</span>Fattori opposti</h3>
+<p>\(a - b\) e \(b - a\) sembrano diversi, ma \(b - a = -(a - b)\): sono opposti. Quindi si semplificano, e resta un segno.</p>
+<div class="rule-box">
+  <p class="tag">Fattori opposti</p>
+  \[ \frac{a - b}{b - a} = -1 \qquad \text{con } a \neq b \]
+</div>
+<p>Esempio, con C.E. \(x \neq 2\) e \(x \neq 3\):</p>
+\[ \begin{aligned} \frac{9 - x^2}{x^2 - 5x + 6} &= \frac{(3 - x)(3 + x)}{(x - 2)(x - 3)} \\[0.5em] &= -\frac{x + 3}{x - 2} \end{aligned} \]
+<p><strong>Controllo</strong> con \(x = 4\): \(\frac{-7}{2}\) e \(-\frac{7}{2}\).</p>
+<p>Il meno può stare davanti, sopra o sotto, in un posto solo (Capitolo 0, paragrafo 2.2). Se va sopra o sotto cambia tutti i segni: \(-\frac{x + 3}{x - 2}\) è \(\frac{-x - 3}{x - 2}\), ed è anche \(\frac{x + 3}{2 - x}\).</p>
+<p>Con gli esponenti pari il segno sparisce, con quelli dispari resta: \((a - b)^2 = (b - a)^2\), \((a - b)^3 = -(b - a)^3\). E \(a + b\) non è l'opposto di \(a - b\): tra i due non c'è niente da semplificare.</p>
+
+<h3><span class="n">2.4</span>Le condizioni non spariscono</h3>
+<p>\(\dfrac{x^2 - 9}{x - 3}\) si scompone e si semplifica:</p>
+\[ \frac{(x - 3)(x + 3)}{x - 3} = x + 3 \]
+<p>Le due scritture danno gli stessi valori: per \(x = 2{,}99\) entrambe 5,99, per \(x = 3{,}01\) entrambe 6,01. Ma per \(x = 3\) la seconda vale 6, e la prima è \(\frac{0}{0}\). Non sono la stessa cosa fino in fondo.</p>
+<figure>
+<!--FIG:buco-->
+<figcaption>I valori di \(\dfrac{x^2 - 9}{x - 3}\): in orizzontale \(x\), in verticale il risultato. È la retta di \(x + 3\) a cui manca un punto.</figcaption>
+</figure>
+<p>Cancellare \(x - 3\) è dividere sopra e sotto per \(x - 3\). Per \(x = 3\) sarebbe dividere per zero, quindi il passaggio vale solo per gli altri valori. Dopo la semplificazione di quel fattore non c'è più traccia: la condizione va scritta accanto.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Le C.E. si leggono sull'espressione <strong>di partenza</strong>, e accompagnano il risultato fino in fondo:</p>
+  \[ \frac{x^2 - 9}{x - 3} = x + 3 \qquad \text{C.E. } x \neq 3 \]
+</div>
+<p>I valori esclusi non sono tutti dello stesso tipo. Riprendiamo l'esempio del paragrafo 2.1, che esclude 2 e \(-2\):</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><th>\(\dfrac{x^2 - 5x + 6}{x^2 - 4}\)</th><th>\(\dfrac{x - 3}{x + 2}\)</th></tr>
+  <tr><td>2</td><td class="no">\(\frac{0}{0}\)</td><td>\(-\frac{1}{4}\)</td></tr>
+  <tr><td>\(-2\)</td><td class="no">\(\frac{20}{0}\)</td><td class="no">\(\frac{-5}{0}\)</td></tr>
+</table>
+</div>
+<ul>
+  <li>Per \(x = 2\) il fattore che si annulla è stato cancellato del tutto. Rimane un <strong>buco</strong>: vicino a 2 i valori sono vicini a \(-\frac{1}{4}\), proprio in 2 non c'è niente.</li>
+  <li>Per \(x = -2\) il fattore che si annulla è ancora al denominatore. Semplificare non ha tolto l'ostacolo, e vicino a \(-2\) i valori diventano enormi: lo si vede nel paragrafo 4.3.</li>
+</ul>
+<p>Tenere il conto serve in due casi.</p>
+<ul>
+  <li><strong>Nelle equazioni</strong> un valore escluso può sembrare una soluzione. Quando vale 6 la frazione \(\dfrac{x^2 - 9}{x - 3}\)? Da \(x + 3 = 6\) si ricava \(x = 3\), proprio il valore vietato: la risposta è «mai» (Capitolo 4, paragrafo 1.6).</li>
+  <li><strong>Nelle derivate</strong> il buco è il punto che interessa. In \(\dfrac{(3 + h)^2 - 9}{h}\) non si può mettere \(h = 0\), ma semplificando si ottiene \(6 + h\), e si legge a quale numero ci si avvicina quando \(h\) è piccolissimo: 6. Il Capitolo 16 renderà precisa la parola «avvicinarsi».</li>
+</ul>
+</section>

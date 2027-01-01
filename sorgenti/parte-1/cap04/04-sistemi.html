@@ -1,0 +1,141 @@
+<section id="sistemi">
+<h2><span class="n">4</span>Sistemi lineari</h2>
+
+<h3><span class="n">4.1</span>Una condizione, due incognite</h3>
+<p>Al museo due adulti e tre bambini pagano 12 €. Quanto costa un biglietto da adulto? Con \(x\) il prezzo per gli adulti e \(y\) quello per i bambini, la condizione è</p>
+\[ 2x + 3y = 12 \]
+<p>Non basta per rispondere. Se il biglietto da adulto costa 3 €, quello da bambino ne costa 2. Se il primo costa 6, il secondo è gratis. In generale si può scegliere \(x\) come si vuole e ricavare \(y = \frac{12 - 2x}{3}\). Una soluzione qui non è un numero, è una <strong>coppia ordinata</strong> \((x, y)\), e le coppie sono infinite.</p>
+<p>Le coppie si possono disegnare. Un punto del piano si indica con due numeri: il primo dice quanto ci si sposta in orizzontale, il secondo quanto in verticale. Il Capitolo 8 costruisce questa idea da capo; qui basta per vedere che cosa succede.</p>
+<figure>
+<!--FIG:retta-->
+<figcaption>Ogni punto è una coppia che soddisfa \(2x + 3y = 12\). Le coppie sono allineate: ogni volta che \(x\) cresce di 3, \(y\) cala di 2, sempre nella stessa proporzione. Per il problema contano solo i punti con prezzi non negativi.</figcaption>
+</figure>
+<p>Un'altra famiglia, quattro adulti e un bambino, paga 14 €. Ora le condizioni sono due, e devono valere insieme:</p>
+\[ \begin{cases} 2x + 3y = 12 \\ 4x + y = 14 \end{cases} \]
+<p>È un <strong>sistema lineare</strong>: «lineare» perché le incognite compaiono solo al primo grado, senza prodotti tra loro. Le sue soluzioni sono le coppie che stanno in entrambi gli insiemi, cioè l'intersezione. Nel piano è il punto in comune tra le due rette.</p>
+<figure>
+<!--FIG:incontro-->
+<figcaption>In blu le coppie che soddisfano la prima equazione, in giallo quelle che soddisfano la seconda. Una sola coppia sta su tutte e due le rette: \((3, 2)\).</figcaption>
+</figure>
+<p>Il disegno fa vedere quante soluzioni aspettarsi, ma per trovarle con precisione serve un calcolo. I metodi hanno tutti lo stesso scopo: arrivare a <strong>un'equazione con una sola incognita</strong>, che è un problema già risolto.</p>
+
+<h3><span class="n">4.2</span>Sostituzione</h3>
+<p>Nella seconda equazione \(y\) è quasi isolata: \(y = 14 - 4x\). Per ogni coppia che risolve il sistema, \(y\) e \(14 - 4x\) sono lo stesso numero. Allora nella prima equazione si può mettere l'uno al posto dell'altro:</p>
+\[ \begin{aligned} 2x + 3(14 - 4x) &= 12 \\ 2x + 42 - 12x &= 12 \\ -10x &= -30 \\ x &= 3 \end{aligned} \]
+<p>Poi si torna all'equazione usata per ricavare \(y\): \(y = 14 - 12 = 2\). La soluzione è la coppia \((3, 2)\): 3 € gli adulti, 2 € i bambini.</p>
+<p><strong>Controllo</strong> in tutte e due le equazioni: \(6 + 6 = 12\) e \(12 + 2 = 14\).</p>
+<p>Il sistema nuovo, formato da \(y = 14 - 4x\) e dall'equazione ottenuta sostituendo, è equivalente a quello di partenza: rimettendo \(y\) al posto di \(14 - 4x\) si torna indietro. Per questo l'equazione usata per sostituire non va dimenticata: fa parte del sistema.</p>
+<p>Il metodo è comodo quando una lettera ha coefficiente 1 o \(-1\). Altrimenti compaiono frazioni.</p>
+
+<h3><span class="n">4.3</span>Riduzione, e perché si possono sommare due equazioni</h3>
+<p>Che senso ha sommare due equazioni? Prendiamo una coppia \((x, y)\) che risolve il sistema. Per quella coppia \(4x + y\) e 14 sono lo stesso numero. Aggiungere \(4x + y\) al primo membro e 14 al secondo è quindi aggiungere la stessa quantità ai due membri: è il primo principio di equivalenza.</p>
+<p>Si può tornare indietro? Sì, se la seconda equazione è rimasta nel sistema: basta toglierla dalla somma. Se invece si tiene solo la somma, si perde una condizione.</p>
+<div class="rule-box">
+  <p class="tag">Riduzione</p>
+  \[ \begin{cases} A = B \\ C = D \end{cases} \;\Leftrightarrow\; \begin{cases} A + kC = B + kD \\ C = D \end{cases} \]
+  <p>A un'equazione si può sommare un multiplo di un'altra, purché <strong>l'altra resti nel sistema</strong>. Si può anche moltiplicare un'equazione per un numero diverso da zero.</p>
+</div>
+<p>Il multiplo si sceglie in modo da far sparire una lettera. Per eliminare \(x\) si raddoppia la prima equazione, così in tutte e due compare \(4x\), e poi si sottrae la seconda:</p>
+\[ \begin{array}{rcrcr} 4x &+& 6y &=& 24 \\ 4x &+& y &=& 14 \\ \hline & & 5y &=& 10 \end{array} \]
+<p>Quindi \(y = 2\). Per trovare \(x\) si può sostituire, oppure ripetere eliminando \(y\): il triplo della seconda meno la prima dà \(10x = 30\), cioè \(x = 3\).</p>
+<figure>
+<!--FIG:fascio-->
+<figcaption>Le due rette del sistema e altre ottenute combinandole. La somma delle due equazioni, \(6x + 4y = 26\), è la retta tratteggiata. Passano tutte per \((3, 2)\), perché quella coppia soddisfa ogni combinazione. Tra tutte, la riduzione cerca le due più semplici: \(y = 2\) e \(x = 3\).</figcaption>
+</figure>
+<p class="idea">Le operazioni sulle equazioni cambiano le rette, non il punto in cui si incontrano.</p>
+
+<h3><span class="n">4.4</span>Quale metodo scegliere</h3>
+<p>I metodi sono equivalenze, quindi danno tutti la stessa risposta. Cambia solo la fatica. Prima, in ogni caso, si tolgono parentesi e denominatori e si scrive ogni equazione come \(ax + by = c\).</p>
+<ul>
+  <li><strong>Una lettera ha coefficiente \(\pm 1\):</strong> sostituzione.</li>
+  <li><strong>Tutte e due le equazioni danno la stessa lettera già isolata</strong>, come \(y = 3x - 1\) e \(y = x + 5\): si uguagliano i secondi membri, \(3x - 1 = x + 5\). A scuola si chiama metodo del <strong>confronto</strong>. È la sostituzione in un caso particolare.</li>
+  <li><strong>Negli altri casi:</strong> riduzione, che non produce frazioni a metà strada.</li>
+</ul>
+<p>Un esempio dell'ultimo tipo:</p>
+\[ \begin{cases} 3x + 5y = 1 \\ 2x - 3y = 7 \end{cases} \]
+<p>Per eliminare \(y\) servono coefficienti opposti. Il minimo comune multiplo di 5 e 3 è 15: si moltiplica la prima per 3, la seconda per 5, e si somma.</p>
+\[ \begin{array}{rcrcr} 9x &+& 15y &=& 3 \\ 10x &-& 15y &=& 35 \\ \hline 19x & & &=& 38 \end{array} \]
+<p>Quindi \(x = 2\), e dalla prima equazione \(6 + 5y = 1\), cioè \(y = -1\). La soluzione è \((2, -1)\). <strong>Controllo:</strong> \(6 - 5 = 1\) e \(4 + 3 = 7\).</p>
+
+<h3><span class="n">4.5</span>Nessuna soluzione, infinite soluzioni</h3>
+<p>Torniamo al museo e cambiamo la seconda famiglia: quattro adulti e sei bambini pagano 18 €.</p>
+\[ \begin{cases} 2x + 3y = 12 \\ 4x + 6y = 18 \end{cases} \]
+<p>Raddoppiando la prima si ha \(4x + 6y = 24\). Sottraendo la seconda resta \(0 = 6\), che è falsa. Nessuna coppia può soddisfare le due equazioni, e il motivo si legge nei dati: un gruppo doppio dovrebbe pagare il doppio, 24 €. Il sistema è <strong>impossibile</strong>.</p>
+<p>Se invece il gruppo doppio paga proprio 24 €, resta \(0 = 0\). La seconda equazione ripete la prima e non aggiunge informazioni. Le soluzioni sono tutte le coppie che soddisfano \(2x + 3y = 12\): il sistema è <strong>indeterminato</strong>.</p>
+<figure>
+<!--FIG:casi_rette-->
+<figcaption>A sinistra due rette parallele: nessun punto in comune. A destra le due equazioni descrivono la stessa retta: ogni suo punto è una soluzione.</figcaption>
+</figure>
+<p>«Infinite soluzioni» non vuol dire «qualunque coppia»: \((0, 0)\) non va bene. Le soluzioni si descrivono con un parametro. Scelto \(x = 3t\), si ricava \(y = 4 - 2t\), e quindi</p>
+\[ S = \{ (3t,\ 4 - 2t) \mid t \in \mathbb{R} \} \]
+<p>Per \(t = 0\), 1, 2 si ritrovano \((0, 4)\), \((3, 2)\), \((6, 0)\).</p>
+<p>I casi possibili sono sempre e solo tre: una soluzione, nessuna, infinite. La ragione è nel paragrafo 1.4. Eliminata una lettera, resta un'equazione del tipo \(ax = b\), che può comportarsi solo in quei tre modi. Un sistema lineare con esattamente due soluzioni non esiste.</p>
+<p>Il caso speciale si presenta quando i primi membri sono <strong>proporzionali</strong>, cioè uno si ottiene moltiplicando l'altro per un numero. Allora si guardano i termini noti: se stanno nella stessa proporzione le soluzioni sono infinite, altrimenti non ce n'è nessuna.</p>
+
+<h3><span class="n">4.6</span>La regola di Cramer, e da dove viene \(ad - bc\)</h3>
+<p>Invece di ripetere la riduzione con numeri diversi, la facciamo una volta con le lettere. Dati i coefficienti \(a, b, c, d\) e i termini noti \(p, q\):</p>
+\[ \begin{cases} ax + by = p \\ cx + dy = q \end{cases} \]
+<p>Per eliminare \(y\) si moltiplica ogni equazione per il coefficiente di \(y\) dell'altra, la prima per \(d\) e la seconda per \(b\), poi si sottrae:</p>
+\[ \begin{array}{rcrcr} adx &+& bdy &=& pd \\ bcx &+& bdy &=& bq \\ \hline (ad - bc)\,x & & &=& pd - bq \end{array} \]
+<p>Per eliminare \(x\) si moltiplica la seconda per \(a\) e la prima per \(c\), e si sottrae la prima dalla seconda:</p>
+\[ \begin{array}{rcrcr} acx &+& ady &=& aq \\ acx &+& bcy &=& cp \\ \hline & & (ad - bc)\,y &=& aq - cp \end{array} \]
+<p>In tutti e due i casi davanti all'incognita compare lo stesso numero, \(D = ad - bc\). Si chiama <strong>determinante</strong> perché determina quante soluzioni ci sono. Si scrive anche con i coefficienti in tabella: il prodotto di una diagonale meno il prodotto dell'altra.</p>
+<div class="rule-box">
+  <p class="tag">Regola di Cramer</p>
+  \[ D = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc \]
+  <p>Se \(D \neq 0\) il sistema ha una sola soluzione:</p>
+  \[ x = \frac{pd - bq}{ad - bc} \qquad y = \frac{aq - cp}{ad - bc} \]
+  <p>Se \(D = 0\) il sistema è impossibile oppure ha infinite soluzioni.</p>
+</div>
+<p>Al numeratore di \(x\) c'è \(\begin{vmatrix} p & b \\ q & d \end{vmatrix}\), al numeratore di \(y\) \(\begin{vmatrix} a & p \\ c & q \end{vmatrix}\): i termini noti prendono il posto della colonna dell'incognita cercata. Nel sistema del museo \(D = 2 \cdot 1 - 3 \cdot 4 = -10\), e</p>
+\[ \begin{aligned} x &= \frac{12 \cdot 1 - 3 \cdot 14}{-10} = \frac{-30}{-10} = 3 \\ y &= \frac{2 \cdot 14 - 4 \cdot 12}{-10} = \frac{-20}{-10} = 2 \end{aligned} \]
+<p><strong>La dimostrazione è completa?</strong> Non ancora. Per ora sappiamo che <em>se</em> una coppia risolve il sistema, allora è quella della formula: abbiamo moltiplicato per lettere che possono valere zero, quindi il ritorno non è garantito. Che la coppia sia davvero una soluzione si vede sostituendola. Per la prima equazione:</p>
+\[ \begin{aligned} & a \cdot \frac{pd - bq}{D} + b \cdot \frac{aq - cp}{D} \\ &= \frac{apd - abq + abq - bcp}{D} \\ &= \frac{p(ad - bc)}{D} = p \end{aligned} \]
+<p>Per la seconda il conto è lo stesso.</p>
+<p><strong>E se \(D = 0\)?</strong> Se non ci sono soluzioni non c'è altro da dire. Se ce n'è una, \((x_0, y_0)\), ce n'è anche un'altra: \((x_0 + b,\ y_0 - a)\). Infatti nella prima equazione si aggiunge \(ab - ba = 0\), e nella seconda \(cb - da = -D = 0\). Ripetendo lo spostamento se ne trovano infinite. (Se \(a\) e \(b\) sono tutti e due zero lo spostamento non sposta: si usa allora \((x_0 + d,\ y_0 - c)\). Se sono zero tutti e quattro i coefficienti, le equazioni non contengono incognite e vanno bene tutte le coppie o nessuna.)</p>
+<p>Questo numero ha anche un significato geometrico, che nell'Algebra lineare diventerà il centro del discorso.</p>
+<figure>
+<!--FIG:determinante-->
+<figcaption>Due frecce: la prima va avanti di \(a\) e in su di \(b\), la seconda avanti di \(c\) e in su di \(d\). Dal rettangolo di lati \(a + c\) e \(b + d\) si tolgono due rettangoli \(bc\) (rossi), due triangoli che insieme fanno \(ab\) e due che insieme fanno \(cd\). Quello che resta, il parallelogramma verde, ha area \(ad - bc\).</figcaption>
+</figure>
+<p>Il conto è \((a + c)(b + d) - ab - cd - 2bc = ad - bc\). Se l'area è zero le due frecce sono allineate, una è un multiplo dell'altra: i primi membri sono proporzionali. È il caso speciale del paragrafo 4.5, riconosciuto con un solo numero. Scambiando le due frecce il risultato cambia segno, come nel sistema del museo: l'area è 10, il determinante \(-10\).</p>
+<p>Con i numeri la riduzione è di solito più rapida. Cramer conviene quando i coefficienti contengono lettere, o quando interessa solo sapere quante soluzioni ci sono.</p>
+
+<h3><span class="n">4.7</span>Tre incognite: eliminare a scala</h3>
+\[ \begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases} \]
+<p>L'idea non cambia: si riduce il numero di incognite, una alla volta. Si usa la prima equazione per togliere \(x\) dalle altre due.</p>
+<ul>
+  <li>Seconda meno il doppio della prima: \(-3y - z = -9\).</li>
+  <li>Terza meno la prima: \(y - 2z = -4\).</li>
+</ul>
+<p>Le ultime due formano un sistema con due incognite. Conviene mettere per prima quella con \(y\) da sola e usarla per togliere \(y\) dall'altra. La seconda più il triplo di questa dà \(-7z = -21\). Il sistema è diventato</p>
+\[ \begin{array}{rcrcrcr} x &+& y &+& z &=& 6 \\ & & y &-& 2z &=& -4 \\ & & &-& 7z &=& -21 \end{array} \]
+<p>Una forma così si dice <strong>a scala</strong>: ogni riga ha un'incognita in meno di quella sopra. Si risolve dal basso, dove l'incognita è una sola: \(z = 3\), poi \(y = 2 \cdot 3 - 4 = 2\), poi \(x = 6 - 2 - 3 = 1\).</p>
+<p><strong>Controllo:</strong> \(1 + 2 + 3 = 6\), \(2 - 2 + 3 = 3\), \(1 + 4 - 3 = 2\).</p>
+<div class="rule-box">
+  <p class="tag">Eliminazione</p>
+  <p>Tre mosse, tutte reversibili: scambiare due equazioni; moltiplicarne una per un numero diverso da zero; sommare a una un multiplo di un'altra.</p>
+  <p>Con queste mosse si arriva alla forma a scala, e si risale dall'ultima riga.</p>
+</div>
+<p>Il metodo non dipende dal numero di incognite. Porta il nome di Gauss, e i computer risolvono così sistemi con migliaia di equazioni. Anche qui i casi speciali si riconoscono dalle righe senza incognite: una riga \(0 = 5\) dice che il sistema è impossibile; una riga \(0 = 0\) dice che un'equazione era superflua, e se le altre non bastano a fissare tutte le incognite una resta libera.</p>
+<p>Con tre incognite un'equazione descrive un piano nello spazio, e il sistema cerca il punto in comune a tre piani: se ne parla nel Capitolo 14.</p>
+
+<h3><span class="n">4.8</span>Problemi con due incognite</h3>
+<p>Quando nel testo ci sono due quantità sconosciute si può dare un nome a tutte e due. Servono allora due condizioni, ognuna con un'informazione nuova.</p>
+<p><strong>Somma e differenza.</strong> Una barca percorre 24 km seguendo la corrente in 2 ore, e torna indietro in 3. A che velocità va la barca in acqua ferma, e quanto è veloce la corrente?</p>
+<p>Siano \(b\) e \(c\) le due velocità in km/h. A favore di corrente si sommano, contro si sottraggono:</p>
+\[ \begin{cases} b + c = 12 \\ b - c = 8 \end{cases} \]
+<p>Sommando \(2b = 20\), sottraendo \(2c = 4\): la barca va a 10 km/h, la corrente a 2. Vale in generale: due numeri con somma \(s\) e differenza \(d\) sono \(\frac{s + d}{2}\) e \(\frac{s - d}{2}\).</p>
+<p><strong>Le cifre di un numero.</strong> Un numero ha due cifre, con somma 12. Scambiandole il numero aumenta di 18. Con decine \(d\) e unità \(u\) il numero è \(10d + u\) (Capitolo 2, paragrafo 1.4):</p>
+\[ \begin{cases} d + u = 12 \\ 10u + d = 10d + u + 18 \end{cases} \]
+<p>La seconda diventa \(9u - 9d = 18\), cioè \(u - d = 2\). Di nuovo somma e differenza: \(u = 7\) e \(d = 5\). Il numero è 57, e infatti \(75 - 57 = 18\).</p>
+<p><strong>Una incognita o due?</strong> Il miscuglio del paragrafo 2.2 si può scrivere anche con due incognite. Se servono 450 g al 20%, e si usano \(x\) grammi al 10% e \(y\) al 40%:</p>
+\[ \begin{cases} x + y = 450 \\ 0{,}10x + 0{,}40y = 90 \end{cases} \]
+<p>La soluzione è \((300, 150)\), la stessa di prima. Con due incognite è più facile scrivere le equazioni, con una è più breve risolverle: la sostituzione viene fatta a mente, scrivendo \(450 - x\) al posto di \(y\).</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Che le coppie \((x, y)\) con \(ax + by = c\) formino una retta, qui si è visto in un esempio. La dimostrazione è nel Capitolo 8, parte 2.</p>
+  <p>Il determinante esiste anche per tre o più incognite, ma la formula si allunga in fretta. La sua costruzione generale, e una teoria dei sistemi con qualunque numero di equazioni, sono nel modulo Algebra lineare della Parte III.</p>
+  <p>Tutto il capitolo poggia su poche proprietà dei numeri: si può aggiungere l'opposto, si può moltiplicare per il reciproco se il numero non è zero, il prodotto di due positivi è positivo. Che i numeri reali le abbiano si dimostra nel Capitolo 22, costruendoli.</p>
+</div>
+</section>
