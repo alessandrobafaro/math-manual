@@ -19,7 +19,7 @@
     {"id": "c10", "it": "Funzioni", "en": "Functions", "ore": 30, "file_it": "capitoli/parte-1/cap10-funzioni.html", "file_en": "chapters/part-1/ch10-functions.html"},
     {"id": "c11", "it": "Esponenziali e logaritmi", "en": "Exponentials and logarithms", "ore": 35, "file_it": "capitoli/parte-1/cap11-esponenziali-e-logaritmi.html", "file_en": "chapters/part-1/ch11-exponentials-and-logarithms.html"},
     {"id": "c12", "it": "Trigonometria", "en": "Trigonometry", "ore": 60, "file_it": "capitoli/parte-1/cap12-trigonometria.html", "file_en": "chapters/part-1/ch12-trigonometry.html"},
-    {"id": "c13", "it": "Numeri complessi", "en": "Complex numbers", "ore": 20, "file_it": "capitoli/parte-1/cap13-numeri-complessi.html", "file_en": "chapters/part-1/ch13-complex-numbers.html"},
+    {"id": "c13", "pronto": true, "it": "Numeri complessi", "en": "Complex numbers", "ore": 20, "file_it": "capitoli/parte-1/cap13-numeri-complessi.html", "file_en": "chapters/part-1/ch13-complex-numbers.html"},
     {"id": "c14", "it": "Geometria dello spazio e vettori", "en": "Solid geometry and vectors", "ore": 30, "file_it": "capitoli/parte-1/cap14-spazio-e-vettori.html", "file_en": "chapters/part-1/ch14-space-and-vectors.html"},
     {"id": "c15", "it": "Combinatoria, probabilità, statistica", "en": "Combinatorics, probability, statistics", "ore": 40, "file_it": "capitoli/parte-1/cap15-probabilita-e-statistica.html", "file_en": "chapters/part-1/ch15-probability-and-statistics.html"},
     {"id": "c16", "it": "Limiti e continuità", "en": "Limits and continuity", "ore": 40, "file_it": "capitoli/parte-1/cap16-limiti-e-continuita.html", "file_en": "chapters/part-1/ch16-limits-and-continuity.html"},

@@ -408,6 +408,7 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 - 3.2 Il teorema fondamentale dell'algebra (enunciato, idea, dove si dimostra)
 - 3.3 Polinomi a coefficienti reali (radici coniugate; fattori di grado 1 e 2)
 - 3.4 Luoghi nel piano complesso
+- 3.5 Le tre soluzioni di \(x^3 = 15x + 4\) (chiude il problema di 1.1)
 
 ## Capitolo 14. Geometria dello spazio e vettori (30 ore)
 

@@ -1,0 +1,103 @@
+<section id="equazioni">
+<h2><span class="n">3</span>Equazioni</h2>
+
+<h3><span class="n">3.1</span>Secondo grado, sempre due soluzioni</h3>
+<p>Il completamento del quadrato (Capitolo 6, paragrafi 1.2 e 1.3) usa solo le quattro operazioni, quindi funziona anche in \(\mathbb{C}\). Con \(\Delta = b^2 - 4ac\) porta a</p>
+\[ \left(z + \frac{b}{2a}\right)^2 = \frac{\Delta}{4a^2} \]
+<p>Con \(\Delta\) negativo ci si fermava qui. Ora anche un numero negativo ha due radici quadrate, opposte: quelle di \(\Delta\) sono \(\pm i\sqrt{-\Delta}\).</p>
+<div class="rule-box">
+  <p class="tag">Equazione di secondo grado in \(\mathbb{C}\)</p>
+  \[ z = \frac{-b \pm \delta}{2a} \qquad \text{con } \delta^2 = \Delta \]
+  <p>Se \(a, b, c\) sono reali e \(\Delta &lt; 0\), si prende \(\delta = i\sqrt{-\Delta}\). Se \(\Delta = 0\) le due soluzioni coincidono, e si parla di soluzione doppia.</p>
+</div>
+<p>Per \(z^2 - 6z + 13 = 0\) si ha \(\Delta = 36 - 52 = -16\), quindi \(z = \frac{6 \pm 4i}{2} = 3 \pm 2i\). <strong>Controllo</strong> con somma e prodotto (Capitolo 6, paragrafo 2.1): \(6\) e \(9 + 4 = 13\).</p>
+<p>La parabola \(y = (x - 3)^2 + 4\) non tocca l'asse. Dove sono allora le due soluzioni? Dal punto 3 muoviamoci non lungo l'asse reale, ma in verticale nel piano complesso, \(z = 3 + ti\):</p>
+\[ (z - 3)^2 + 4 = (ti)^2 + 4 = 4 - t^2 \]
+<p>In questa direzione i valori scendono invece di salire, perché \(i^2\) cambia segno al quadrato. È la stessa parabola ribaltata, e si annulla per \(t = \pm 2\).</p>
+<figure>
+<!--FIG:ribaltata-->
+<figcaption>A sinistra la parabola e la sua copia ribaltata, che taglia l'asse a distanza 2 da 3. A destra, nel piano complesso: le soluzioni sono alla stessa distanza da 3, ma in verticale.</figcaption>
+</figure>
+<p>I coefficienti possono anche essere complessi. In \(z^2 - (4 + 3i)z + 1 + 5i = 0\) il discriminante è</p>
+\[ \begin{aligned} \Delta &= (4 + 3i)^2 - 4(1 + 5i) \\ &= 7 + 24i - 4 - 20i = 3 + 4i \end{aligned} \]
+<p>Le sue radici quadrate, dal paragrafo 2.5, sono \(\pm(2 + i)\). Le soluzioni sono \(\frac{4 + 3i \pm (2 + i)}{2}\), cioè \(3 + 2i\) e \(1 + i\).</p>
+
+<h3><span class="n">3.2</span>Il teorema fondamentale dell'algebra</h3>
+<p>Ogni allargamento dei numeri ha risolto un'equazione e ne ha lasciata aperta un'altra. I negativi risolvono \(x + 3 = 1\) ma non \(2x = 1\); le frazioni risolvono \(2x = 1\) ma non \(x^2 = 2\); i reali risolvono \(x^2 = 2\) ma non \(x^2 = -1\). Aggiunto \(i\) per quest'ultima, ci si aspetterebbe di doverne aggiungere altri per \(x^4 = -1\), per \(x^2 = i\), per il quinto grado. Invece la catena finisce qui.</p>
+<div class="rule-box">
+  <p class="tag">Teorema fondamentale dell'algebra</p>
+  <p>Ogni polinomio di grado almeno 1, a coefficienti complessi, ha almeno una radice in \(\mathbb{C}\).</p>
+</div>
+<p>Una radice basta per averle tutte. Se \(z_1\) è radice di \(P\), di grado \(n\), per il teorema di Ruffini \(P(z) = (z - z_1)Q(z)\) con \(Q\) di grado \(n - 1\). Se \(n - 1\) è almeno 1, anche \(Q\) ha una radice, e si ripete. Dopo \(n\) passi resta il coefficiente direttivo \(c\):</p>
+\[ P(z) = c(z - z_1)(z - z_2) \cdots (z - z_n) \]
+<p><strong>Un polinomio di grado \(n\) ha quindi esattamente \(n\) radici</strong>, contando ognuna tante volte quante compare: questo numero si chiama <strong>molteplicità</strong>. Tra i reali \(n\) era solo un massimo (Capitolo 2, paragrafo 5.6).</p>
+<h4>L'idea della dimostrazione</h4>
+<p>Prendiamo \(P(z) = z^2 + z + 2\). Facciamo percorrere a \(z\) una circonferenza di centro 0 e raggio \(R\), e guardiamo che curva descrive \(P(z)\).</p>
+<figure>
+<!--FIG:giri-->
+<figcaption>La curva di \(P(z) = z^2 + z + 2\) per tre valori di \(R\). Verde: \(z\) piccolo, la curva resta vicino a \(P(0) = 2\). Blu: \(z\) grande, la curva gira due volte intorno a 0. In mezzo, la rossa passa per 0.</figcaption>
+</figure>
+<ul>
+  <li><strong>\(R\) piccolo.</strong> \(P(z)\) resta vicino a 2 e non fa nessun giro intorno a 0.</li>
+  <li><strong>\(R\) grande.</strong> Comanda \(z^2\): se \(R = 10\) è lungo 100, mentre \(z + 2\) è lungo al massimo 12. Quando \(z\) fa un giro \(z^2\) ne fa due, perché gli argomenti raddoppiano, e una correzione così corta non può cambiare il conto. \(P(z)\) gira due volte intorno a 0.</li>
+  <li><strong>In mezzo.</strong> Facendo crescere \(R\) la curva si deforma senza strappi. Il numero di giri intorno a 0 è un intero, e non può passare da 0 a 2 se la curva non attraversa il punto 0. Quando lo attraversa, c'è uno \(z\) con \(P(z) = 0\).</li>
+</ul>
+<p>Con il grado \(n\) i giri della curva grande sono \(n\), e il ragionamento è lo stesso.</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Che il numero di giri non possa cambiare senza attraversare il punto va dimostrato: si fa in Geometria 2, nella Parte IV. Un'altra dimostrazione è in Analisi complessa, nella Parte V. Qui il teorema si usa. Dice che le radici esistono, non come trovarle: dal quinto grado in poi non c'è una formula generale con le sole operazioni e le radici (Algebra 2).</p>
+</div>
+
+<h3><span class="n">3.3</span>Polinomi a coefficienti reali</h3>
+<p>Le soluzioni \(3 + 2i\) e \(3 - 2i\) sono coniugate. Non è un caso. Se \(P\) ha coefficienti reali e \(P(z) = 0\), coniughiamo tutto. Il coniugato passa attraverso somme e prodotti (1.4) e lascia fermi i coefficienti, che sono reali:</p>
+\[ P(\overline{z}) = \overline{P(z)} = \overline{0} = 0 \]
+<p><strong>Quindi se \(z\) è radice lo è anche \(\overline{z}\).</strong> Moltiplicando i due fattori l'\(i\) sparisce:</p>
+\[ \begin{aligned} & (x - (a + bi))(x - (a - bi)) \\ &= (x - a)^2 + b^2 \\ &= x^2 - 2ax + a^2 + b^2 \end{aligned} \]
+<p>È un trinomio reale con discriminante \(-4b^2\), negativo. Dividendo \(P\) per questo trinomio si ottiene un polinomio ancora a coefficienti reali, di due gradi più basso, e si ricomincia. Quando le radici non reali sono finite restano i fattori \(x - r\) delle radici reali.</p>
+<div class="rule-box">
+  <p class="tag">Scomposizione tra i reali</p>
+  <p>Ogni polinomio a coefficienti reali, di grado almeno 1, è un prodotto di fattori reali di grado 1 e di grado 2 con discriminante negativo.</p>
+</div>
+<p>Si chiude così la domanda del Capitolo 2, paragrafo 6.8: tra i reali gli irriducibili sono solo questi. Dal grado 3 in su un polinomio si scompone sempre, anche se non ha radici reali. E se il grado è dispari almeno una radice è reale, perché le altre vanno a coppie.</p>
+<p>\(x^4 + 4\) nel Capitolo 2 richiedeva una mossa da indovinare. Adesso si cercano le radici quarte di \(-4\): modulo \(\sqrt{2}\), argomenti \(\frac{\pi}{4} + k \cdot \frac{\pi}{2}\).</p>
+<figure class="narrow">
+<!--FIG:coppie-->
+<figcaption>Le radici di \(x^4 + 4\). Ogni coppia di coniugate, unita dal segmento, dà un fattore reale.</figcaption>
+</figure>
+\[ x^4 + 4 = (x^2 + 2x + 2)(x^2 - 2x + 2) \]
+<p>Una radice non reale ne regala un'altra. Se si sa che \(2 + i\) è radice di \(x^3 - 5x^2 + 9x - 5\), lo è anche \(2 - i\), e il polinomio è divisibile per \(x^2 - 4x + 5\). Il quoziente è \(x - 1\): la terza radice è 1.</p>
+
+<h3><span class="n">3.4</span>Luoghi nel piano complesso</h3>
+<p>\(|z - w|\) è la distanza tra \(z\) e \(w\). Molte figure si scrivono allora in una riga:</p>
+<ul>
+  <li>\(|z - w| = r\) è la circonferenza di centro \(w\) e raggio \(r\); con \(\leq\) è il cerchio, con \(\geq\) l'esterno, bordo compreso;</li>
+  <li>\(|z - u| = |z - w|\) è l'asse del segmento tra \(u\) e \(w\) (Capitolo 7, paragrafo 1.5);</li>
+  <li>\(|z - u| + |z - w| = k\), con \(k &gt; |u - w|\), è l'ellisse di fuochi \(u\) e \(w\) (Capitolo 9, paragrafo 4.1);</li>
+  <li>\(\operatorname{Re} z = h\) è una retta verticale, \(\operatorname{Im} z = h\) una orizzontale;</li>
+  <li>«\(z\) ha argomento \(\alpha\)» è una semiretta che esce dall'origine, origine esclusa.</li>
+</ul>
+<figure class="wide">
+<!--FIG:luoghi-->
+<figcaption>Un cerchio di centro \(2 + i\) e l'asse di un segmento. \(|z + 1 + i|\) è la distanza da \(-1 - i\).</figcaption>
+</figure>
+<p>Se la figura non si riconosce, si passa alle coordinate con \(z = x + yi\). Per la seconda condizione:</p>
+\[ \begin{aligned} (x - 3)^2 + (y - 1)^2 &= (x + 1)^2 + (y + 1)^2 \\ 8x + 4y &= 8 \end{aligned} \]
+<p>È la retta \(y = -2x + 2\).</p>
+<p>Anche i movimenti si scrivono con le operazioni. \(z + w\) è una traslazione, \(\overline{z}\) una simmetria, il prodotto per un numero di modulo 1 una rotazione intorno a 0. Per ruotare intorno a un altro punto \(w\) si porta \(w\) nell'origine, si ruota, si riporta indietro:</p>
+\[ z' = w + (z - w)(\cos\theta + i\sin\theta) \]
+<p>Per esempio \(5 + 2i\), girato di un quarto di giro intorno a \(2 + i\), diventa \(2 + i + (3 + i) \cdot i = 1 + 4i\).</p>
+
+<h3><span class="n">3.5</span>Le tre soluzioni di \(x^3 = 15x + 4\)</h3>
+<p>Nel paragrafo 1.1 il metodo ha dato una soluzione sola, mentre il grafico ne mostra tre. Il motivo ora si vede: \(2 + 11i\) ha tre radici cubiche, e ne abbiamo usata una. Le altre distano da \(2 + i\) un terzo di giro (2.5).</p>
+<p>Scelto \(u\), il numero \(v\) è obbligato da \(uv = 5\). Le tre radici cubiche hanno tutte il modulo di \(2 + i\), cioè \(\sqrt{5}\), quindi \(u\overline{u} = 5\). Allora \(v = \overline{u}\), e</p>
+\[ x = u + \overline{u} = 2 \operatorname{Re} u \]
+<p>Ogni soluzione è il doppio di una parte reale.</p>
+<figure>
+<!--FIG:tre_soluzioni-->
+<figcaption>Le tre radici cubiche di \(2 + 11i\), un triangolo equilatero, e in vuoto le loro coniugate. Sull'asse reale, in rosso, il doppio di ciascuna ascissa.</figcaption>
+</figure>
+<p>Le altre due radici si ottengono moltiplicando \(2 + i\) per \(-\frac{1}{2} \pm i\frac{\sqrt{3}}{2}\). Le parti reali sono \(-1 \mp \frac{\sqrt{3}}{2}\), e le soluzioni</p>
+\[ 4 \qquad -2 - \sqrt{3} \qquad -2 + \sqrt{3} \]
+<p><strong>Controllo</strong> con Ruffini: \(x^3 - 15x - 4 = (x - 4)(x^2 + 4x + 1)\), e le radici del trinomio sono le ultime due.</p>
+<p>Il ragionamento vale per ogni \(x^3 = px + q\) in cui il metodo si inceppa. In quel caso \(u^3\) e \(v^3\) sono coniugati e non reali. Il loro prodotto è \(\left(\frac{p}{3}\right)^3\) ed è anche \(|u^3|^2\), quindi \(|u|^2 = \frac{p}{3} = uv\) e di nuovo \(v = \overline{u}\). Le tre radici cubiche danno tre soluzioni reali, e sono diverse: due punti della stessa circonferenza con la stessa ascissa sono coniugati, e avrebbero cubi coniugati, non uguali. <strong>Quando il metodo passa per i numeri complessi, le soluzioni reali sono sempre tre.</strong> Nel Cinquecento sembrò un difetto del metodo. Per molte di queste equazioni, però, si dimostra che con le sole radici di numeri reali le soluzioni non si possono scrivere: serve la teoria di Galois, nel modulo Algebra 2.</p>
+</section>

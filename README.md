@@ -18,6 +18,7 @@ Un manuale che parte dall'aritmetica e arriva al livello di una laurea triennale
 | 5 | [Radicali e numeri reali](capitoli/parte-1/cap05-radicali-e-numeri-reali.html) · [soluzioni](capitoli/parte-1/cap05-soluzioni-verifica.html) | [Radicals and real numbers](chapters/part-1/ch05-radicals-and-real-numbers.html) · [solutions](chapters/part-1/ch05-test-solutions.html) |
 | 6 | [Secondo grado e oltre](capitoli/parte-1/cap06-secondo-grado.html) · [soluzioni](capitoli/parte-1/cap06-soluzioni-verifica.html) | being translated |
 | 8 | [Piano cartesiano e retta](capitoli/parte-1/cap08-piano-cartesiano-e-retta.html) · [soluzioni](capitoli/parte-1/cap08-soluzioni-verifica.html) | being translated |
+| 13 | [Numeri complessi](capitoli/parte-1/cap13-numeri-complessi.html) · [soluzioni](capitoli/parte-1/cap13-soluzioni-verifica.html) | being translated |
 
 <!-- /capitoli -->
 

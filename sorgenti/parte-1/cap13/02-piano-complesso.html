@@ -1,0 +1,155 @@
+<section id="piano">
+<h2><span class="n">2</span>Il piano complesso</h2>
+
+<h3><span class="n">2.1</span>Numeri come punti e come frecce</h3>
+<p>Una coppia di reali è un punto del piano cartesiano: \(z = a + bi\) sta nel punto \((a, b)\). I reali occupano l'asse orizzontale, detto <strong>asse reale</strong>, i multipli di \(i\) quello verticale, l'<strong>asse immaginario</strong>. Il piano letto così si chiama <strong>piano complesso</strong>, o di Gauss. Sulla linea dei numeri per \(i\) non c'era posto. Il posto è fuori dalla linea.</p>
+<p>Lo stesso numero si può vedere come una freccia dall'origine al punto. È il modo giusto per la somma: gli spostamenti in orizzontale si sommano tra loro, e così quelli in verticale, quindi la seconda freccia si attacca in fondo alla prima. È «sommare è spostarsi» del Capitolo 0, in due direzioni.</p>
+<figure>
+<!--FIG:somma-->
+<figcaption>\(z + w\): si percorre \(z\), poi da lì \(w\). Nell'altro ordine (tratteggio) si arriva nello stesso punto.</figcaption>
+</figure>
+<p>La differenza \(z - w\) è ciò che va aggiunto a \(w\) per ottenere \(z\): è la freccia che parte da \(w\) e arriva in \(z\).</p>
+<figure>
+<!--FIG:simmetrie-->
+<figcaption>L'opposto \(-z\) si ottiene con mezzo giro intorno all'origine, il coniugato \(\overline{z}\) riflettendo rispetto all'asse reale.</figcaption>
+</figure>
+<p>Il modulo \(\sqrt{a^2 + b^2}\) è il teorema di Pitagora nel triangolo di cateti \(a\) e \(b\). Quindi:</p>
+<ul>
+  <li>\(|z|\) è la lunghezza della freccia, cioè la <strong>distanza di \(z\) da 0</strong>;</li>
+  <li>\(|z - w|\) è la <strong>distanza tra \(z\) e \(w\)</strong>;</li>
+  <li>\(|z + w| \leq |z| + |w|\), la <strong>disuguaglianza triangolare</strong>: nella figura della somma \(z\), \(w\) e \(z + w\) sono i lati di un triangolo, e un lato non supera mai la somma degli altri due (Capitolo 7, paragrafo 1.6).</li>
+</ul>
+
+<h3><span class="n">2.2</span>Forma trigonometrica</h3>
+<p>Un punto si individua anche con la distanza dall'origine e la direzione. Sono le coordinate polari del Capitolo 12, paragrafo 1.8.</p>
+<figure>
+<!--FIG:polare-->
+<figcaption>Il triangolo rettangolo dà \(a = r\cos\theta\) e \(b = r\sin\theta\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Forma trigonometrica</p>
+  \[ z = r(\cos\theta + i\sin\theta) \]
+  <p>\(r = |z|\) è il modulo, \(\theta\) un <strong>argomento</strong> di \(z\).</p>
+</div>
+<p>Un argomento, non l'argomento: aggiungendo \(2\pi\) si fa un giro completo e si torna allo stesso punto. Due numeri in forma trigonometrica sono uguali quando hanno lo stesso modulo e argomenti che differiscono per un multiplo di \(2\pi\). Di solito si sceglie quello in \((-\pi, \pi]\), detto argomento principale. Il numero 0 ha modulo 0 e nessun argomento, perché non ha una direzione.</p>
+<p><strong>Dalla forma \(a + bi\) alla trigonometrica.</strong> Per \(1 + i\sqrt{3}\) il modulo è \(\sqrt{1 + 3} = 2\). Raccogliendolo, \(\cos\theta = \frac{1}{2}\) e \(\sin\theta = \frac{\sqrt{3}}{2}\): l'angolo è \(\frac{\pi}{3}\).</p>
+\[ 1 + i\sqrt{3} = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right) \]
+<p>Quando i valori non sono notevoli si usa \(\tan\theta = \frac{b}{a}\), ma con una cautela. Prendiamo \(-1 - i\). Il rapporto \(\frac{b}{a}\) è 1, e farebbe pensare a \(\frac{\pi}{4}\). Il punto però sta in basso a sinistra, e l'argomento è \(-\frac{3\pi}{4}\). La tangente non distingue \(z\) da \(-z\), che hanno lo stesso rapporto. <strong>Prima si guarda dove sta il punto</strong>, poi si calcola.</p>
+<p>L'arcotangente dà sempre un angolo tra \(-\frac{\pi}{2}\) e \(\frac{\pi}{2}\), cioè una direzione verso destra. Se \(a &gt; 0\) va bene così: \(3 + 4i\) ha argomento \(\arctan\frac{4}{3} \approx 0{,}927\). Se \(a &lt; 0\) bisogna aggiungere mezzo giro: \(-3 + 4i\) ha argomento \(\pi - \arctan\frac{4}{3} \approx 2{,}214\).</p>
+
+<h3><span class="n">2.3</span>Moltiplicare è ruotare e dilatare</h3>
+<p>Cominciamo da \(i\):</p>
+\[ i(a + bi) = ai + bi^2 = -b + ai \]
+<p>Il punto \((a, b)\) va in \((-b, a)\). È la rotazione di un quarto di giro in senso antiorario, quella che nel Capitolo 8, paragrafo 2.7, produce le rette perpendicolari.</p>
+<figure>
+<!--FIG:quarto_di_giro-->
+<figcaption>Ogni moltiplicazione per \(i\) gira la freccia di un quarto di giro. Dopo due si arriva a \(-z\), dopo quattro si torna a \(z\).</figcaption>
+</figure>
+<p>Moltiplicare per \(-1\) manda ogni numero nel suo opposto: è mezzo giro. «Quale moltiplicazione, fatta due volte, dà mezzo giro?» Restando sulla linea dei numeri non c'è risposta. Nel piano la risposta è un quarto di giro.</p>
+<p class="idea">\(i^2 = -1\) significa: due quarti di giro fanno mezzo giro.</p>
+<h4>Per un numero qualunque</h4>
+<p>Moltiplichiamo \(z\) per \(w = c + di\). La distributiva dice</p>
+\[ wz = c \cdot z + d \cdot iz \]
+<p>Si va avanti lungo \(z\) per \(c\) volte la sua lunghezza, poi si gira a sinistra di un quarto di giro e si avanza di \(d\) volte la stessa lunghezza.</p>
+<figure class="narrow">
+<!--FIG:prodotto-->
+<figcaption>\(w = 2 + i\) e \(z = 2 + 2i\). In basso il triangolo di \(w\), con cateti 2 e 1. Sopra lo stesso triangolo, con il cateto lungo appoggiato su \(z\): i cateti sono \(2z\) e \(iz\), l'ipotenusa è \(wz\).</figcaption>
+</figure>
+<p>I due triangoli rettangoli hanno i cateti in proporzione, \(c\) e \(d\) da una parte, \(c|z|\) e \(d|z|\) dall'altra. Quindi sono simili, con rapporto \(|z|\) (Capitolo 7, paragrafo 5.2). Ne seguono due cose. L'ipotenusa \(wz\) è lunga \(|w| \cdot |z|\). E l'angolo tra \(z\) e \(wz\) è uguale all'angolo tra l'asse reale e \(w\), cioè all'argomento di \(w\).</p>
+<p>La figura mostra il caso con \(c\) e \(d\) positivi. Il calcolo vale per tutti. Con \(z = r(\cos\alpha + i\sin\alpha)\) e \(w = s(\cos\beta + i\sin\beta)\):</p>
+\[ \begin{aligned} zw = rs\,[\, & (\cos\alpha\cos\beta - \sin\alpha\sin\beta) \\ & + i(\sin\alpha\cos\beta + \cos\alpha\sin\beta)\,] \end{aligned} \]
+<p>Le due parentesi tonde sono le formule di addizione del Capitolo 12, paragrafo 3.2: valgono \(\cos(\alpha + \beta)\) e \(\sin(\alpha + \beta)\).</p>
+<div class="rule-box">
+  <p class="tag">Prodotto e quoziente</p>
+  \[ \begin{aligned} zw &= rs\,(\cos(\alpha + \beta) + i\sin(\alpha + \beta)) \\ \frac{z}{w} &= \frac{r}{s}\,(\cos(\alpha - \beta) + i\sin(\alpha - \beta)) \end{aligned} \]
+  <p>Nel prodotto i moduli si moltiplicano e <strong>gli argomenti si sommano</strong>. Moltiplicare per \(w\) ruota il piano dell'argomento di \(w\) e lo dilata del fattore \(|w|\). Dividere fa il movimento inverso.</p>
+</div>
+<p>Il calcolo si può leggere anche al contrario: le formule di addizione sono la parte reale e la parte immaginaria di un prodotto. Chi le ha dimenticate moltiplica \(\cos\alpha + i\sin\alpha\) per \(\cos\beta + i\sin\beta\).</p>
+<p>Se \(|w| = 1\) il movimento è una rotazione pura. Per ruotare il punto \((x, y)\) di un angolo \(\theta\) intorno all'origine si moltiplica \(x + yi\) per \(\cos\theta + i\sin\theta\), e si trova</p>
+\[ (x\cos\theta - y\sin\theta,\ \ x\sin\theta + y\cos\theta) \]
+<p>In Algebra lineare questa formula diventerà una matrice.</p>
+<p>Anche la regola dei segni è un caso particolare. Un reale negativo ha argomento \(\pi\), e \(\pi + \pi = 2\pi\): due mezzi giri fanno un giro. «Meno per meno fa più» era già una rotazione, vista da dentro la linea.</p>
+
+<h3><span class="n">2.4</span>Potenze: la formula di De Moivre</h3>
+<p>Se moltiplicare per \(z\) ruota di \(\theta\) e dilata di \(r\), farlo \(n\) volte ruota di \(n\theta\) e dilata di \(r^n\).</p>
+<div class="rule-box">
+  <p class="tag">Formula di De Moivre</p>
+  \[ \begin{aligned} & [r(\cos\theta + i\sin\theta)]^n \\ &= r^n(\cos n\theta + i\sin n\theta) \end{aligned} \]
+  <p>Vale per ogni intero \(n\). Con \(n = 0\) le due parti valgono 1; con \(n\) negativo si parte dall'inverso, che ha modulo \(\frac{1}{r}\) e argomento \(-\theta\).</p>
+</div>
+<figure>
+<!--FIG:spirale-->
+<figcaption>Le potenze di \(1 + i\), che ha modulo \(\sqrt{2}\) e argomento \(\frac{\pi}{4}\). A ogni passo la freccia gira di un ottavo di giro e si allunga di \(\sqrt{2}\): i triangoli sono tutti simili.</figcaption>
+</figure>
+<p>Per \((1 + i)^{10}\) il binomio avrebbe undici termini. Con De Moivre:</p>
+\[ \begin{aligned} (1 + i)^{10} &= (\sqrt{2})^{10}\left(\cos\tfrac{10\pi}{4} + i\sin\tfrac{10\pi}{4}\right) \\ &= 32\left(\cos\tfrac{\pi}{2} + i\sin\tfrac{\pi}{2}\right) = 32i \end{aligned} \]
+<p>perché \(\frac{10\pi}{4} = 2\pi + \frac{\pi}{2}\). <strong>Controllo:</strong> \((1 + i)^2 = 2i\), e \((2i)^5 = 32i^5 = 32i\).</p>
+<p>La formula produce anche identità di trigonometria. Calcoliamo \((\cos\theta + i\sin\theta)^3\) in due modi. Con De Moivre è \(\cos 3\theta + i\sin 3\theta\). Con il cubo di un binomio, scrivendo \(c\) per \(\cos\theta\) e \(s\) per \(\sin\theta\):</p>
+\[ (c + is)^3 = c^3 + 3ic^2s - 3cs^2 - is^3 \]
+<p>I due risultati sono lo stesso numero, quindi hanno la stessa parte reale e la stessa parte immaginaria:</p>
+\[ \begin{aligned} \cos 3\theta &= c^3 - 3cs^2 \\ \sin 3\theta &= 3c^2s - s^3 \end{aligned} \]
+<p>Un calcolo, due formule. Con \(s^2 = 1 - c^2\) la prima diventa \(\cos 3\theta = 4\cos^3\theta - 3\cos\theta\).</p>
+
+<h3><span class="n">2.5</span>Radici ennesime</h3>
+<p>Cerchiamo tutti i numeri \(z\) con \(z^3 = 8i\). Per i reali l'equazione \(x^3 = a\) ha sempre una soluzione sola. Qui si ragiona su modulo e argomento.</p>
+<p>\(8i\) ha modulo 8 e argomento \(\frac{\pi}{2}\). Se \(z\) ha modulo \(r\) e argomento \(\theta\), il suo cubo ha modulo \(r^3\) e argomento \(3\theta\). I due numeri sono uguali quando</p>
+\[ r^3 = 8 \qquad 3\theta = \frac{\pi}{2} + 2k\pi \]
+<p>con \(k\) intero. Il modulo è un reale positivo, quindi \(r = 2\) e basta. Per l'argomento il termine \(2k\pi\) è decisivo. L'angolo \(3\theta\) deve finire nella direzione di \(\frac{\pi}{2}\), e può arrivarci subito, dopo un giro in più o dopo due. Divisi per 3, i giri interi diventano <strong>terzi di giro</strong>, cioè direzioni diverse:</p>
+\[ \theta = \frac{\pi}{6} + k \cdot \frac{2\pi}{3} \]
+<p>Con \(k = 0, 1, 2\) si ottengono \(\frac{\pi}{6}\), \(\frac{5\pi}{6}\), \(\frac{3\pi}{2}\). Con \(k = 3\) si ha \(\frac{\pi}{6} + 2\pi\), di nuovo il primo. Le soluzioni sono tre:</p>
+\[ \sqrt{3} + i \qquad -\sqrt{3} + i \qquad -2i \]
+<figure>
+<!--FIG:radici_cubiche-->
+<figcaption>Le radici cubiche di \(8i\): stesso modulo, direzioni a un terzo di giro l'una dall'altra. Un triangolo equilatero.</figcaption>
+</figure>
+<p><strong>Controllo</strong> sull'ultima: \((-2i)^3 = -8i^3 = 8i\).</p>
+<div class="rule-box">
+  <p class="tag">Radici ennesime</p>
+  <p>Un numero \(w \neq 0\), di modulo \(s\) e argomento \(\varphi\), ha esattamente \(n\) radici ennesime. Hanno tutte modulo \(\sqrt[n]{s}\), e argomenti</p>
+  \[ \theta_k = \frac{\varphi}{n} + k \cdot \frac{2\pi}{n} \]
+  <p>con \(k = 0, 1, \ldots, n - 1\).</p>
+  <p>Per \(n \geq 3\) sono i vertici di un poligono regolare di \(n\) lati con centro in 0.</p>
+</div>
+<p>Anche i numeri reali hanno radici che non si vedevano. Le radici cubiche di 8 sono 2, \(-1 + i\sqrt{3}\) e \(-1 - i\sqrt{3}\). Le ultime due sono le soluzioni di \(x^2 + 2x + 4 = 0\), il trinomio irriducibile che nel Capitolo 2 compare in \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</p>
+<p>Le soluzioni di \(z^n = 1\) si chiamano <strong>radici dell'unità</strong>.</p>
+<figure class="wide">
+<!--FIG:poligoni-->
+<figcaption>Modulo 1 e argomenti multipli di \(\frac{2\pi}{n}\). Un vertice è sempre in 1.</figcaption>
+</figure>
+<ul>
+  <li><strong>Trovata una radice di \(w\), le altre si ottengono moltiplicandola per le radici dell'unità.</strong> I prodotti hanno la stessa potenza ennesima, perché si moltiplica per 1, e sono \(n\) numeri diversi.</li>
+  <li><strong>La somma delle radici dell'unità è zero</strong>, per \(n \geq 2\). Se \(\zeta\) (zeta) è quella di argomento \(\frac{2\pi}{n}\), le radici sono \(1, \zeta, \zeta^2, \ldots, \zeta^{n-1}\). Per il Capitolo 2, paragrafo 4.7,
+  \[ \begin{aligned} & (\zeta - 1)(1 + \zeta + \ldots + \zeta^{n-1}) \\ &= \zeta^n - 1 = 0 \end{aligned} \]
+  Il primo fattore non è zero, quindi è zero la somma. Le frecce dal centro ai vertici si compensano.</li>
+</ul>
+<h4>Radici quadrate senza angoli</h4>
+<p>L'argomento di \(3 + 4i\) non è notevole. Per le radici quadrate c'è un'altra strada: si cerca \(z = x + yi\) con \(z^2 = 3 + 4i\) e si usano le due uguaglianze tra reali. Conviene aggiungerne una terza, quella dei moduli, \(|z|^2 = |3 + 4i| = 5\):</p>
+\[ \begin{cases} x^2 - y^2 = 3 \\ 2xy = 4 \\ x^2 + y^2 = 5 \end{cases} \]
+<p>Sommando la prima e la terza, \(x^2 = 4\); per differenza, \(y^2 = 1\). La seconda dice che \(x\) e \(y\) hanno lo stesso segno. Le radici sono \(2 + i\) e \(-2 - i\).</p>
+<p>Le due radici quadrate di un numero sono sempre opposte, perché distano mezzo giro. Quelle di un reale negativo \(-k\) sono \(i\sqrt{k}\) e \(-i\sqrt{k}\): per \(-16\) sono \(4i\) e \(-4i\).</p>
+
+<h3><span class="n">2.6</span>La scrittura \(e^{i\theta}\)</h3>
+<p>Moltiplicando due numeri di modulo 1 gli argomenti si sommano. C'è un'altra operazione che si comporta così: moltiplicando due potenze con la stessa base, gli esponenti si sommano. Per questo si usa una scrittura da potenza.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  \[ e^{i\theta} = \cos\theta + i\sin\theta \]
+  <p>con \(\theta\) in radianti. La forma trigonometrica diventa \(z = re^{i\theta}\).</p>
+</div>
+<p>Qui è un'abbreviazione: moltiplicare \(e\) per sé stesso \(i\theta\) volte non vuol dire niente. La regola \(e^{i\alpha} \cdot e^{i\beta} = e^{i(\alpha + \beta)}\) però è vera, ed è il prodotto del paragrafo 2.3. De Moivre diventa \((e^{i\theta})^n = e^{in\theta}\). Il coniugato di \(e^{i\theta}\) è \(e^{-i\theta}\).</p>
+<p>Perché proprio la base \(e\), e non 2 o 10? La risposta è nell'interesse composto (Capitolo 11, paragrafo 2.1). Un capitale 1, con interesse \(x\) diviso in \(n\) rate reinvestite, diventa \(\left(1 + \frac{x}{n}\right)^n\), che al crescere di \(n\) si avvicina a \(e^x\). Proviamo con un interesse immaginario, \(i\theta\). A ogni rata \(z\) diventa</p>
+\[ z\left(1 + \frac{i\theta}{n}\right) = z + \frac{\theta}{n} \cdot iz \]
+<p>Il pezzo aggiunto non ha la direzione di \(z\): è perpendicolare. Un capitale così, se le rate sono piccole, quasi non cresce: gira.</p>
+<figure>
+<!--FIG:capitale-->
+<figcaption>Si parte da 1 con \(\theta = \pi\), diviso in 5, 10 e 40 rate. Ogni passo è perpendicolare alla freccia dall'origine. Con molti passi piccoli la spezzata diventa mezza circonferenza e arriva in \(-1\).</figcaption>
+</figure>
+<p>Con 5, 10 e 40 rate il modulo finale è circa 2,30, 1,60 e 1,13. Con 1000 rate si arriva molto vicino a \(-1{,}005\). Più i passi sono piccoli, più il cammino resta sulla circonferenza di raggio 1, e la sua lunghezza si avvicina a \(\theta\): il punto d'arrivo è \(\cos\theta + i\sin\theta\). Per \(\theta = \pi\):</p>
+\[ e^{i\pi} = -1 \]
+<p>Sommando e sottraendo \(e^{i\theta}\) e \(e^{-i\theta}\) si ricavano seno e coseno:</p>
+\[ \cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2} \qquad \sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i} \]
+<p>Servono a trasformare potenze di seni e coseni in somme, che sono più comode da integrare (Capitolo 18).</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Che le spezzate si avvicinino davvero a quel punto si può dimostrare con gli strumenti del Capitolo 16. La definizione di \(e^z\) per ogni \(z\) complesso, con la prova che le regole delle potenze restano vere, si fa con le serie, nei moduli di Analisi. Fino ad allora \(e^{i\theta}\) è un modo breve di scrivere \(\cos\theta + i\sin\theta\).</p>
+</div>
+</section>

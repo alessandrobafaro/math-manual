@@ -1,0 +1,156 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 13</p>
+<h1>Numeri complessi</h1>
+
+<p class="lead">«\(i\) è la radice di \(-1\)»: detto così sembra un trucco. Un numero complesso è una coppia di numeri reali, cioè un punto del piano, e la novità è tutta nel modo di moltiplicare due punti. Con quella moltiplicazione \(i^2 = -1\) dice una cosa concreta: due quarti di giro fanno mezzo giro.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Nel Capitolo 6 un'equazione di secondo grado con discriminante negativo non ha soluzioni. La risposta è corretta, ma per le equazioni di terzo grado porta a un vicolo cieco: un metodo che passa per la radice di un numero negativo anche quando la soluzione è 4. Questo capitolo costruisce i numeri che mancano.</p>
+<p>Si guadagnano due cose. In algebra, ogni equazione polinomiale ha soluzioni, tante quante il suo grado. In geometria, moltiplicare per un numero diventa un movimento del piano, una rotazione insieme a un ingrandimento, e le formule di addizione del Capitolo 12 diventano un prodotto. Una cosa si perde: tra due numeri complessi non ha senso chiedere quale sia il maggiore.</p>
+<p>Dove si usa dopo: i fattori di un polinomio reale (paragrafo 3.3) servono per integrare le funzioni razionali (Capitolo 18); la scrittura \(e^{i\theta}\) torna nelle oscillazioni; la costruzione con le coppie si ritrova nel Capitolo 22, dove tutti gli insiemi di numeri si costruiscono così. All'università i complessi sono dappertutto, dagli autovalori dell'Algebra lineare all'Analisi complessa.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP2}}">Capitolo 2</a> servono i prodotti notevoli, la divisione con resto e il teorema di Ruffini. Dal <a href="{{CAP6}}">Capitolo 6</a> l'equazione di secondo grado, dal <a href="{{CAP8}}">Capitolo 8</a> le coordinate e la distanza, dal <a href="{{CAP12}}">Capitolo 12</a> seno, coseno, formule di addizione e coordinate polari. Gli angoli sono in radianti. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché si può scrivere \(i^2 = -1\) senza dover credere a un numero immaginario?</li>
+  <li>Perché per dividere si moltiplica sopra e sotto per il coniugato?</li>
+  <li>Perché non ha senso chiedere se \(i\) è maggiore o minore di zero?</li>
+  <li>Perché moltiplicare per \(i\) fa girare di un quarto di giro, e perché in un prodotto gli angoli si sommano?</li>
+  <li>Perché le radici non reali di un polinomio a coefficienti reali vanno a coppie?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.2, 1.4, 1.5, 2.3 e 3.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#numero">Un numero nuovo</a></li>
+  <li><a href="#piano">Il piano complesso</a></li>
+  <li><a href="#equazioni">Equazioni</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="numero">
+<h2><span class="n">1</span>Un numero nuovo</h2>
+
+<h3><span class="n">1.1</span>Una soluzione vera, una strada impossibile</h3>
+<p>L'equazione \(x^2 = -1\) non ha soluzioni reali, e da sola non crea problemi: la parabola \(y = x^2 + 1\) non tocca l'asse, e «nessuna soluzione» è la risposta giusta. I numeri complessi nascono da un'equazione che una soluzione ce l'ha.</p>
+<p>Nel Cinquecento si trovò un metodo per le equazioni della forma \(x^3 = px + q\). Si cerca \(x\) come somma di due numeri, \(x = u + v\). Nel cubo di un binomio i due termini misti hanno in comune \(3uv\):</p>
+\[ \begin{aligned} (u + v)^3 &= u^3 + 3u^2v + 3uv^2 + v^3 \\ &= 3uv(u + v) + u^3 + v^3 \end{aligned} \]
+<p>Cioè \(x^3 = 3uv \cdot x + (u^3 + v^3)\). È l'equazione di partenza, se \(u\) e \(v\) si scelgono in modo che</p>
+\[ 3uv = p \qquad u^3 + v^3 = q \]
+<p>Per \(x^3 = 6x + 9\) servono \(uv = 2\) e \(u^3 + v^3 = 9\). Elevando al cubo la prima, \(u^3v^3 = 8\). Di \(u^3\) e \(v^3\) si conoscono dunque la somma, 9, e il prodotto, 8: è il problema del Capitolo 6, paragrafo 2.4, e i due numeri sono 8 e 1. Quindi \(u = 2\), \(v = 1\), \(x = 3\). <strong>Controllo:</strong> \(27 = 18 + 9\).</p>
+<p>Ora \(x^3 = 15x + 4\). Serve \(uv = 5\), quindi \(u^3v^3 = 125\), con \(u^3 + v^3 = 4\). Due numeri con somma 4 e prodotto 125 sono le soluzioni di</p>
+\[ \begin{aligned} t^2 - 4t + 125 &= 0 \\ (t - 2)^2 &= -121 \end{aligned} \]
+<p>Nessun numero reale ha quadrato \(-121\), e il metodo si ferma. Eppure \(x = 4\) è una soluzione, perché \(64 = 60 + 4\), e il grafico ne mostra altre due.</p>
+<figure>
+<!--FIG:cubica-->
+<figcaption>Le soluzioni di \(x^3 = 15x + 4\) sono le ascisse dei punti comuni alla curva e alla retta. Sono tre, tutte reali. Le scale dei due assi sono diverse.</figcaption>
+</figure>
+<p>Nel 1572 Rafael Bombelli provò a non fermarsi: fece i conti come se esistesse un numero con quadrato \(-1\), trattato per il resto come gli altri. Oggi si scrive \(i\), con \(i^2 = -1\). Allora \((11i)^2 = 121 \cdot (-1) = -121\), e i due numeri cercati sono</p>
+\[ u^3 = 2 + 11i \qquad v^3 = 2 - 11i \]
+<p>Ne servono le radici cubiche. Cerchiamole della stessa forma, \(u = m + ni\) e \(v = m - ni\). Il loro prodotto deve essere 5:</p>
+\[ \begin{aligned} (m + ni)(m - ni) &= m^2 - n^2i^2 \\ &= m^2 + n^2 = 5 \end{aligned} \]
+<p>Con interi positivi le possibilità sono solo due: \(m = 2\) e \(n = 1\), oppure \(m = 1\) e \(n = 2\). Proviamo la prima, ricordando che \(i^3 = i^2 \cdot i = -i\):</p>
+\[ \begin{aligned} (2 + i)^3 &= 8 + 12i + 6i^2 + i^3 \\ &= 8 + 12i - 6 - i \\ &= 2 + 11i \end{aligned} \]
+<p>Funziona. Allo stesso modo \((2 - i)^3 = 2 - 11i\). Quindi \(x = (2 + i) + (2 - i) = 4\).</p>
+<p>Il numero \(i\) entra a metà del calcolo e alla fine sparisce. In mezzo c'è qualcosa che non esiste, al fondo una soluzione vera.</p>
+<p>Il controllo finale dimostra che 4 è giusto. Non dimostra che il procedimento è lecito, e «facciamo finta che esista» è una frase pericolosa. Se si fa finta che esista un numero \(k\) con \(0 \cdot k = 1\), si ottiene subito \(0 = 1\), perché \(0 \cdot k\) vale anche 0. Con \(i\) potrebbe succedere lo stesso, più avanti e di nascosto. Serve la certezza che non succede.</p>
+
+<h3><span class="n">1.2</span>Una coppia di numeri, con una moltiplicazione scelta bene</h3>
+<h4>Come dovrebbe funzionare</h4>
+<p>Supponiamo per un momento che \(i\) esista, che \(i^2 = -1\) e che valgano le regole di sempre. Accanto a \(i\) ci sono allora anche \(5i\), \(2 + 5i\) e in generale \(a + bi\), con \(a\) e \(b\) reali. Somma e prodotto sono obbligati:</p>
+\[ \begin{aligned} & (a + bi) + (c + di) \\ &= (a + c) + (b + d)i \\[4pt] & (a + bi)(c + di) \\ &= ac + adi + bci + bdi^2 \\ &= (ac - bd) + (ad + bc)i \end{aligned} \]
+<p>Il risultato ha di nuovo la forma \(a + bi\): non serve inventare altro. E di ogni numero basta ricordare due dati, \(a\) e \(b\).</p>
+<h4>La costruzione</h4>
+<p>Ora si riparte da capo, senza supporre niente. Prendiamo le coppie ordinate di numeri reali, cioè i punti del piano cartesiano: sulla loro esistenza non ci sono dubbi. Le operazioni tra coppie le <em>definiamo</em> noi, copiando le due formule appena trovate.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>Un <strong>numero complesso</strong> è una coppia \((a, b)\) di numeri reali. Le operazioni sono</p>
+  \[ \begin{aligned} (a, b) + (c, d) &= (a + c,\ b + d) \\ (a, b) \cdot (c, d) &= (ac - bd,\ ad + bc) \end{aligned} \]
+  <p>L'insieme dei numeri complessi si indica con \(\mathbb{C}\).</p>
+</div>
+<p>Vediamo che cosa si è ottenuto.</p>
+<ul>
+  <li><strong>I reali ci sono già.</strong> Dalle formule, \((a, 0) + (c, 0) = (a + c, 0)\) e \((a, 0) \cdot (c, 0) = (ac, 0)\). Le coppie con lo zero al secondo posto si comportano in tutto come i reali. Le consideriamo la stessa cosa e scriviamo \(a\) al posto di \((a, 0)\).</li>
+  <li><strong>C'è un elemento con quadrato \(-1\).</strong> È \((0, 1)\): infatti \((0, 1) \cdot (0, 1) = (0 - 1,\ 0 + 0) = (-1, 0)\). Lo chiamiamo \(i\).</li>
+  <li><strong>Ogni coppia è \(a + bi\).</strong> Infatti \((a, 0) + (b, 0) \cdot (0, 1) = (a, 0) + (0, b) = (a, b)\).</li>
+</ul>
+<p>Restano da controllare le regole di calcolo. Per la somma vengono da quelle dei reali, applicate a ciascun posto. Per il prodotto:</p>
+<ul>
+  <li><strong>commutativa:</strong> scambiando \((a, b)\) con \((c, d)\), le espressioni \(ac - bd\) e \(ad + bc\) non cambiano;</li>
+  <li><strong>distributiva:</strong> in ogni termine delle due espressioni c'è un solo fattore preso da ciascuna coppia, quindi una somma dentro una coppia si spezza termine a termine;</li>
+  <li><strong>associativa:</strong> si sviluppa. Moltiplicando \((a, b) \cdot (c, d)\) per \((e, f)\) si ottiene la coppia che ha al primo e al secondo posto
+  \[ \begin{aligned} & ace - bde - adf - bcf \\ & acf - bdf + ade + bce \end{aligned} \]
+  Moltiplicando \((a, b)\) per \((c, d) \cdot (e, f)\) escono gli stessi otto termini.</li>
+</ul>
+<p class="idea">\(i^2 = -1\) non è un'ipotesi da accettare. È il risultato di una moltiplicazione tra coppie. Se nei numeri reali non ci sono contraddizioni, non ce ne sono nemmeno nei complessi, che sono fatti di numeri reali.</p>
+<p>Adesso le coppie si possono dimenticare: si scrive \(a + bi\) e si calcola come sempre. In \(z = a + bi\) il numero \(a\) si chiama <strong>parte reale</strong>, \(\operatorname{Re} z\), e \(b\) <strong>parte immaginaria</strong>, \(\operatorname{Im} z\). Sono reali tutti e due: la parte immaginaria di \(3 - 5i\) è \(-5\), senza \(i\). «Immaginario» è un nome del Seicento rimasto per abitudine.</p>
+<p>Due numeri complessi sono uguali quando sono la stessa coppia, cioè hanno la stessa parte reale e la stessa parte immaginaria. <strong>Un'uguaglianza tra complessi vale due uguaglianze tra reali.</strong> Servirà spesso.</p>
+<h4>Perché non una moltiplicazione più semplice</h4>
+<p>Si potrebbe moltiplicare posto per posto: \((a, b) \cdot (c, d) = (ac, bd)\). Anche così valgono commutativa, associativa e distributiva. Ma \((1, 0) \cdot (0, 1) = (0, 0)\): due numeri diversi da zero hanno prodotto zero. Cade la legge di annullamento del prodotto (Capitolo 2, paragrafo 6.1), con cui si risolvono le equazioni, e per \((1, 0)\) non si può dividere. Con la moltiplicazione della definizione, invece, si divide sempre: lo vedremo in 1.4. E non c'erano alternative: il calcolo all'inizio del paragrafo dice che è l'unica possibile, se si vogliono i reali, un numero con quadrato \(-1\) e le regole di sempre.</p>
+<div class="note">
+  <p class="tag">Attenzione al simbolo di radice</p>
+  <p>Qui non si scrive \(i = \sqrt{-1}\). Il simbolo \(\sqrt{\phantom{x}}\) indica il numero non negativo che ha un certo quadrato, e la regola \(\sqrt{a} \cdot \sqrt{b} = \sqrt{ab}\) vale per \(a\) e \(b\) non negativi (Capitolo 5). Usata fuori di lì darebbe \(\sqrt{-1} \cdot \sqrt{-1} = \sqrt{1} = 1\), mentre \(i \cdot i = -1\).</p>
+  <p>C'è un secondo motivo: anche \((-i)^2 = -1\). I numeri con quadrato \(-1\) sono due, e nessuno dei due è «quello positivo».</p>
+</div>
+
+<h3><span class="n">1.3</span>Sommare e moltiplicare</h3>
+<p>Si calcola con \(i\) come con una lettera, e ogni volta che compare \(i^2\) si scrive \(-1\):</p>
+\[ \begin{aligned} (3 + 2i) + (1 - 5i) &= 4 - 3i \\[4pt] (3 + 2i)(1 - 5i) &= 3 - 15i + 2i - 10i^2 \\ &= 3 - 13i + 10 \\ &= 13 - 13i \end{aligned} \]
+<p>Le potenze di \(i\) si ripetono ogni quattro, perché \(i^4 = (i^2)^2 = 1\):</p>
+\[ i^0 = 1 \quad i^1 = i \quad i^2 = -1 \quad i^3 = -i \]
+<p>Per un esponente grande conta solo il resto della divisione per 4. Poiché \(2026 = 4 \cdot 506 + 2\), si ha \(i^{2026} = i^2 = -1\). Vale anche all'indietro: \(i^{-1} = i^3 = -i\), e infatti \(i \cdot (-i) = 1\).</p>
+<p>I prodotti notevoli restano validi, perché vengono dalla distributiva:</p>
+\[ \begin{aligned} (a + bi)^2 &= a^2 - b^2 + 2abi \\ (a + bi)(a - bi) &= a^2 + b^2 \end{aligned} \]
+<p>La seconda riga è nuova: adesso anche una <em>somma</em> di quadrati si scompone. \(x^2 + 9\), che nel Capitolo 2 era irriducibile, è \((x + 3i)(x - 3i)\).</p>
+<p>Perché bastano due numeri, e non ne serve un terzo per \(i^2\) e un quarto per \(i^3\)? È una divisione con resto. Dividendo un polinomio \(P(x)\) per \(x^2 + 1\) il resto ha grado al massimo 1:</p>
+\[ P(x) = (x^2 + 1) \cdot Q(x) + a + bx \]
+<p>Se \(x = i\) il primo pezzo sparisce, perché \(i^2 + 1 = 0\), e resta \(P(i) = a + bi\). Per esempio \(x^3 + 2x^2 + 5 = (x^2 + 1)(x + 2) + 3 - x\), e infatti \(i^3 + 2i^2 + 5 = 3 - i\).</p>
+
+<h3><span class="n">1.4</span>Coniugato, modulo, divisione</h3>
+<p>Quanto fa \(\frac{8 - i}{2 + 3i}\)? Deve essere un numero della forma \(a + bi\), ma il denominatore è una somma. Con i radicali il problema era lo stesso (Capitolo 5, paragrafo 4.2), e la soluzione anche: si moltiplica sopra e sotto per il numero con il segno cambiato al centro. Qui il denominatore diventa \((2 + 3i)(2 - 3i) = 4 + 9 = 13\), un reale.</p>
+\[ \begin{aligned} \frac{8 - i}{2 + 3i} &= \frac{(8 - i)(2 - 3i)}{(2 + 3i)(2 - 3i)} \\ &= \frac{13 - 26i}{13} = 1 - 2i \end{aligned} \]
+<p><strong>Controllo:</strong> \((1 - 2i)(2 + 3i) = 2 + 3i - 4i + 6 = 8 - i\).</p>
+<p>I due ingredienti hanno un nome. Per \(z = a + bi\):</p>
+<ul>
+  <li>il <strong>coniugato</strong> è \(\overline{z} = a - bi\);</li>
+  <li>il <strong>modulo</strong> è \(|z| = \sqrt{a^2 + b^2}\), un reale non negativo. Se \(z\) è reale, \(b = 0\) e il modulo è \(\sqrt{a^2} = |a|\), il valore assoluto.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Divisione</p>
+  \[ z \cdot \overline{z} = a^2 + b^2 = |z|^2 \qquad \frac{1}{z} = \frac{\overline{z}}{|z|^2} \]
+  <p>\(a^2 + b^2\) è zero solo se \(a\) e \(b\) sono zero tutti e due. Quindi si può dividere per ogni \(z \neq 0\): si moltiplica sopra e sotto per \(\overline{z}\).</p>
+</div>
+<p>Poiché si può dividere, vale la legge di annullamento del prodotto, con la stessa dimostrazione del Capitolo 2: se \(zw = 0\) e \(z \neq 0\), dividendo per \(z\) si trova \(w = 0\).</p>
+<p>Il coniugato va d'accordo con le operazioni:</p>
+\[ \overline{z + w} = \overline{z} + \overline{w} \qquad \overline{z \cdot w} = \overline{z} \cdot \overline{w} \]
+<p>Per la somma si cambia segno a \(b\) e a \(d\), e la loro somma cambia segno. Per il prodotto, sostituendo \(-b\) e \(-d\) nella formula, \(ac - bd\) resta uguale e \(ad + bc\) cambia segno: è il coniugato. C'è una ragione di fondo. \(i\) e \(-i\) obbediscono alla stessa regola, avere quadrato \(-1\): un calcolo giusto resta giusto se si scambia ovunque l'uno con l'altro.</p>
+<p>Due conseguenze che useremo:</p>
+<ul>
+  <li>\(z + \overline{z} = 2a\) è sempre reale, e \(z = \overline{z}\) solo quando \(z\) è reale;</li>
+  <li>il modulo di un prodotto è il prodotto dei moduli, \(|zw| = |z| \cdot |w|\). Basta calcolare il quadrato:
+  \[ \begin{aligned} |zw|^2 &= zw \cdot \overline{zw} = zw \cdot \overline{z}\,\overline{w} \\ &= z\overline{z} \cdot w\overline{w} = |z|^2 |w|^2 \end{aligned} \]
+  I moduli non sono negativi, quindi dai quadrati uguali segue l'uguaglianza.</li>
+</ul>
+
+<h3><span class="n">1.5</span>Che cosa si conserva, che cosa si perde</h3>
+<p>Quali risultati dei capitoli precedenti valgono anche in \(\mathbb{C}\)? Quelli la cui dimostrazione usa soltanto le quattro operazioni e le loro regole. Restano quindi i prodotti notevoli, la divisione tra polinomi, il teorema del resto, il teorema di Ruffini, il massimo di \(n\) radici per un polinomio di grado \(n\), il completamento del quadrato. Cadono quelli che usano l'ordine.</p>
+<p>Si potrebbe sperare di mettere in ordine anche i complessi. Supponiamo di esserci riusciti, con le proprietà solite: di un numero diverso da zero e del suo opposto uno solo è positivo, e il prodotto di due positivi è positivo. Allora il quadrato di ogni \(z \neq 0\) è positivo. Se \(z\) è positivo lo è \(z \cdot z\); se è positivo \(-z\), lo è \((-z)(-z)\), che è di nuovo \(z^2\). Ma \(1 = 1^2\) e \(-1 = i^2\) sono tutti e due quadrati. Sarebbero positivi un numero e il suo opposto: contraddizione.</p>
+<div class="rule-box">
+  <p class="tag">Niente ordine</p>
+  <p>In \(\mathbb{C}\) non esiste un ordine che vada d'accordo con le operazioni. Scritture come \(i &gt; 0\) o \(2i &lt; 3i\) non sono false: non significano niente. Si possono confrontare i <strong>moduli</strong>, che sono reali.</p>
+</div>
+<p>Con l'ordine se ne vanno alcune abitudini:</p>
+<ul>
+  <li>non ci sono disequazioni, né lo studio del segno;</li>
+  <li>un quadrato può essere negativo, e una somma di quadrati può fare zero senza che i termini siano zero: \(1^2 + i^2 = 0\);</li>
+  <li>non si può scegliere «la radice positiva». Un numero complesso ha due radici quadrate, alla pari. In questo manuale \(\sqrt{\phantom{x}}\) resta riservato ai reali non negativi.</li>
+</ul>
+</section>
