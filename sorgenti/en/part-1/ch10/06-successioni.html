@@ -1,0 +1,91 @@
+<section id="successioni">
+<h2><span class="n">6</span>Sequences</h2>
+
+<h3><span class="n">6.1</span>Functions that start from the natural numbers</h3>
+<p>A <strong>sequence</strong> is a function whose domain is the natural numbers, all of them or from a certain point on. To each position \(n\) there corresponds a number, written \(a_n\) instead of \(a(n)\). \(n\) is called the <strong>index</strong>, \(a_n\) the <strong>term</strong>. The graph consists of isolated points: between \(n\) and \(n + 1\) there is nothing.</p>
+<p>It can be described in two ways.</p>
+<ul>
+  <li><strong>Explicit formula:</strong> \(a_n = n^2\). The hundredth term is 10,000, without computing the others.</li>
+  <li><strong>Recursive formula:</strong> the first term, and the rule for passing from one to the next. With \(a_0 = 1\) and \(a_{n+1} = 2a_n + 1\) we get 1, 3, 7, 15, 31… For the hundredth you have to go through all of them.</li>
+</ul>
+<p>The recursive formula says how the sequence is born, the explicit one how much it is worth. Going from the first to the second is often the real problem. Here the terms are the powers of 2 minus 1, and the guess is \(a_n = 2^{n+1} - 1\). To confirm it we check the same two things that define the sequence. The start: \(2^1 - 1 = 1\). The step:</p>
+\[ 2(2^{n+1} - 1) + 1 = 2^{n+2} - 1 \]
+<p>Same start and same rule for moving on: all the terms coincide. This way of reasoning is called induction, and it is the subject of Chapter 20 (Part 3).</p>
+<p>The first terms, instead, are not enough. 2, 4, 8 can continue with 16, if the rule is \(2^n\), or with 14, if the rule is \(n^2 - n + 2\), with \(n = 1, 2, 3, 4\). What is needed is the rule, not the beginning (Chapter 1, section 4.2).</p>
+<p>“Increasing” and “bounded” mean the same things as before. For increase it is enough to compare each term with the next, because the inequalities chain together: \(a_1 &lt; a_2 &lt; a_3 &lt; \ldots\) An example is \(a_n = \frac{n}{n + 1}\):</p>
+\[ \frac{n + 1}{n + 2} - \frac{n}{n + 1} = \frac{1}{(n + 1)(n + 2)} &gt; 0 \]
+<p>It is increasing, and it is bounded, because it always stays below 1. Where does it end up? This is the question Chapter 16 begins with.</p>
+
+<h3><span class="n">6.2</span>Arithmetic progressions</h3>
+<p>A gym charges a €30 sign-up fee and €12 a month. After \(n\) months you have spent \(30 + 12n\) euros. A sequence that adds the same number \(d\) every time is called an <strong>arithmetic progression</strong>, and \(d\) is its <strong>common difference</strong>.</p>
+<div class="rule-box">
+  <p class="tag">Arithmetic progression</p>
+  \[ a_{n+1} = a_n + d, \qquad a_n = a_0 + nd \]
+  <p>If you start counting from 1: \(a_n = a_1 + (n - 1)d\).</p>
+</div>
+<p>From position 0 to position \(n\) there are \(n\) steps, from position 1 to position \(n\) there are \(n - 1\): between 10 posts in a row there are 9 gaps. The points of the graph lie on a line of slope \(d\) (Chapter 8, section 2.3).</p>
+<p>What is \(1 + 2 + \ldots + n\)? Let us draw the sum as a staircase, and set next to it a second, identical staircase, turned upside down.</p>
+<figure class="narrow">
+<!--FIG:scale-->
+<figcaption>\(1 + 2 + 3 + 4 + 5 + 6\), twice: the blue staircase and the yellow one form a rectangle with base 6 and height 7. Each staircase is worth \(\frac{6 \cdot 7}{2} = 21\).</figcaption>
+</figure>
+\[ 1 + 2 + \ldots + n = \frac{n(n + 1)}{2} \]
+<p>For \(n = 100\) it comes to 5050. The story goes that Gauss did the calculation this way, as a child, in class.</p>
+<p>Why do the two staircases fit together? Going from one column to the next, the blue staircase goes up one step and the yellow one goes down one step, so the total height stays the same. The same thing happens with any arithmetic progression: one goes up by \(d\), the other goes down by \(d\). The height of the rectangle can be read in the first column, where you find the first term and, upside down, the last.</p>
+<div class="rule-box">
+  <p class="tag">Sum of an arithmetic progression</p>
+  \[ a_1 + a_2 + \ldots + a_n = \frac{n(a_1 + a_n)}{2} \]
+  <p>Number of terms, times the average of the first and the last.</p>
+</div>
+<p>For \(5 + 8 + 11 + \ldots + 62\) the common difference is 3. From 5 to 62 there are \(57 \div 3 = 19\) steps, so there are 20 terms. The sum is \(\frac{20 \cdot 67}{2} = 670\).</p>
+<p>The first \(n\) odd numbers, from 1 to \(2n - 1\), give \(\frac{n(1 + 2n - 1)}{2} = n^2\): adding them you always get a square.</p>
+
+<h3><span class="n">6.3</span>Geometric progressions</h3>
+<p>A sequence that <em>multiplies</em> every time by the same number \(q \neq 0\) is called a <strong>geometric progression</strong> with common ratio \(q\). This is the case of compound interest (Chapter 0, section 6.7), with \(q = 1.04\).</p>
+\[ a_{n+1} = q \cdot a_n, \qquad a_n = a_0 \cdot q^n \]
+<p>What is \(S = 1 + q + q^2 + \ldots + q^n\)? The upside-down staircase does not help here. With 1, 2, 4, 8, 16, pairing first and last gives 17, then \(2 + 8 = 10\), then \(4 + 4 = 8\): the height of the columns changes, and no rectangle comes out.</p>
+<p>But the underlying idea can be saved. The sum can be computed if we find a <strong>second copy</strong> of \(S\) which, set next to the first, makes almost everything disappear. In an arithmetic progression the right copy is the upside-down one. In a geometric one each term is \(q\) times the previous one. So by multiplying the <em>whole</em> sum by \(q\), each term takes the place of the next: the right copy is \(qS\), that is the same sum, slid over by one place.</p>
+<figure>
+<!--FIG:slitta-->
+<figcaption>Multiplying by \(q\) slides the row over by one place. In yellow the common terms, which cancel in the subtraction. The two ends remain.</figcaption>
+</figure>
+\[ qS - S = q^{n+1} - 1 \]
+<p>On the left, factor: \(S(q - 1) = q^{n+1} - 1\). If \(q \neq 1\) we can divide.</p>
+<div class="rule-box">
+  <p class="tag">Sum of a geometric progression</p>
+  \[ 1 + q + q^2 + \ldots + q^n = \frac{q^{n+1} - 1}{q - 1} \]
+  <p>It holds for \(q \neq 1\). The exponent \(n + 1\) is the <strong>number of terms</strong>. If the first term is \(a\) instead of 1, factor out \(a\) and multiply everything by \(a\).</p>
+</div>
+<p>For \(q = 1\) the formula does not exist, but it is not needed: it is 1 added \(n + 1\) times.</p>
+<p>With \(q = 2\) and \(n = 4\): \(1 + 2 + 4 + 8 + 16 = 31\), and \(\frac{32 - 1}{1} = 31\). The sliding is not new. It is what turned \(0.777\ldots\) into a fraction, by multiplying by 10 (Chapter 0, section 3.3), and the chain of cancellations in \(x^n - 1\) (Chapter 2, section 4.7).</p>
+<p><strong>Regular deposits.</strong> €100 at the start of each year, at 4% compound interest. After 10 years the last deposit has been in for one year and is worth \(100 \cdot 1.04 = 104\), the one before it \(104 \cdot 1.04\), and so on back to the first. There are 10 terms, with first term 104 and common ratio 1.04:</p>
+\[ 104 \cdot \frac{1.04^{10} - 1}{0.04} \approx 1248.64 \]
+<p>The deposits amounted to €1,000.</p>
+<p><strong>When \(q\) lies between \(-1\) and 1</strong> the powers get smaller and smaller, and it is convenient to write the formula with the signs changed top and bottom, \(\frac{1 - q^{n+1}}{1 - q}\). The case \(q = \frac{1}{2}\) can be seen by cutting up a square.</p>
+<figure class="narrow">
+<!--FIG:meta-->
+<figcaption>A square of area 1. Each piece is half of what was left. What is missing, dashed, is always equal to the last piece placed.</figcaption>
+</figure>
+\[ \frac{1}{2} + \frac{1}{4} + \ldots + \frac{1}{2^n} = 1 - \frac{1}{2^n} \]
+<p>This is the formula with first term \(\frac{1}{2}\) and \(n\) terms. The sum never reaches 1, and it gets as close to it as you like. What it means to add <em>infinitely many</em> terms, and in what sense the total is 1, will be told in Chapter 16 (section 1.7).</p>
+
+<h3><span class="n">6.4</span>Summation notation</h3>
+<p>The dots leave you to guess the rule. There is a notation that states it:</p>
+\[ \sum_{k=1}^{n} a_k = a_1 + a_2 + \ldots + a_n \]
+<p>It reads “the sum, for \(k\) from 1 to \(n\), of \(a_k\)”. Below is the first value of \(k\), above the last, on the right the term to be added. The two previous formulas become</p>
+\[ \begin{aligned} \sum_{k=1}^{n} k &= \frac{n(n + 1)}{2} \\ \sum_{k=0}^{n} q^k &= \frac{q^{n+1} - 1}{q - 1} \end{aligned} \]
+<p>The letter \(k\) is a temporary name, which does not exist outside the sum: \(\sum_{k=1}^{n} k^2\) and \(\sum_{j=1}^{n} j^2\) are the same number, which depends only on \(n\).</p>
+<p>Reordering the terms and factoring out a common factor are properties of ordinary sums. In the new notation they become:</p>
+<div class="rule-box">
+  <p class="tag">Rules</p>
+  \[ \begin{aligned} \sum_{k=1}^{n} (a_k + b_k) &= \sum_{k=1}^{n} a_k + \sum_{k=1}^{n} b_k \\ \sum_{k=1}^{n} c \cdot a_k &= c \cdot \sum_{k=1}^{n} a_k \\ \sum_{k=1}^{n} c &= n \cdot c \end{aligned} \]
+</div>
+<p>For example \(\sum_{k=1}^{20} (3k - 1) = 3 \cdot 210 - 20 = 610\), where 210 is the sum of the numbers from 1 to 20. Products, instead, cannot be split: \(\sum k \cdot k\) for \(k\) from 1 to 2 gives \(1 + 4 = 5\), while \((1 + 2) \cdot (1 + 2) = 9\).</p>
+<p>The mechanism that made the geometric sum possible has a name. A sum is <strong>telescoping</strong> if each term is a difference, and each piece cancels with one from the neighboring term. For example \(\frac{1}{k(k + 1)} = \frac{1}{k} - \frac{1}{k + 1}\) (Chapter 3, section 4.2), so:</p>
+\[ \begin{aligned} & \sum_{k=1}^{n} \frac{1}{k(k + 1)} \\ &= \left(1 - \tfrac{1}{2}\right) + \left(\tfrac{1}{2} - \tfrac{1}{3}\right) + \ldots \\ &\quad + \left(\tfrac{1}{n} - \tfrac{1}{n + 1}\right) \\ &= 1 - \frac{1}{n + 1} \end{aligned} \]
+<div class="note">
+  <p class="tag">What is left open</p>
+  <p>The arguments with dots, throughout Part 6, are correct but they say “and so on”. The rigorous form is induction, in Chapter 20, section 3.2.</p>
+  <p>The graphs have been drawn as unbroken curves, and from that we have read that the intermediate values are reached: for example that the volume of the box takes <em>all</em> values between 0 and 128. This is guaranteed by a theorem in Chapter 16, section 4.4.</p>
+</div>
+</section>

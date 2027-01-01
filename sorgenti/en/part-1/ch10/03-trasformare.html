@@ -1,0 +1,100 @@
+<section id="trasformare">
+<h2><span class="n">3</span>Transforming a graph</h2>
+<p>A ball thrown upwards at 20 meters per second is, after \(t\) seconds, at height \(f(t) = 20t - 5t^2\) meters (the acceleration of gravity is rounded to 10 m/s²). It starts from 0, reaches 20 meters after 2 seconds, is back on the ground after 4: the domain is \([0, 4]\). Every transformation in this part is something done to the ball, to the clock or to the measuring stick.</p>
+
+<h3><span class="n">3.1</span>Shifting, and why f(x − h) moves right</h3>
+<p>A second ball is thrown in the same way, but 3 seconds later. How high is it when the clock reads \(t\)? It has been in flight for only \(t - 3\) seconds, so its height is \(f(t - 3)\).</p>
+<figure>
+<!--FIG:sposta-->
+<figcaption>The second ball does the same things as the first, 3 seconds later. The highest point moves from \(t = 2\) to \(t = 5\). The two axes have different scales.</figcaption>
+</figure>
+<p>The graph is the same, shifted to the <strong>right</strong>: everything happens later. The minus sign is in the computation of the flight time, that is in going from the clock to the ball's own stopwatch. On the clock the delay is a plus.</p>
+<p>The same reasoning works for any function. Let \((a, f(a))\) be a point on the graph of \(f\). At which \(x\) does the new function \(f(x - 3)\) have the same height? Where the input of \(f\) is again \(a\):</p>
+\[ x - 3 = a \ \Leftrightarrow\ x = a + 3 \]
+<p>The formula takes 3 away from the input; to give the same result, the input must start with 3 more. The point \((a, f(a))\) goes to \((a + 3, f(a))\).</p>
+<p>Vertically there is nothing to compensate. A ball thrown from a balcony 5 meters high is at height \(f(t) + 5\): the 5 is added to the output, after \(f\) has already done its work, and \((a, f(a))\) rises to \((a, f(a) + 5)\).</p>
+<div class="rule-box">
+  <p class="tag">Translations</p>
+  <p>The graph of \(y = f(x - h) + k\) is the graph of \(f\) shifted \(h\) to the right and \(k\) up. With negative \(h\) or \(k\) the shift is to the left or downwards.</p>
+</div>
+<p>The difference in behavior between \(x\) and \(y\) is only apparent. If we write</p>
+\[ y - k = f(x - h) \]
+<p>the two coordinates are treated in the same way, each reduced by its own shift. The “plus \(k\)” appears only because \(y\) has been isolated.</p>
+<p>The domain shifts with the graph: \(f(t - 3)\) requires \(0 \leq t - 3 \leq 4\), that is \(3 \leq t \leq 7\).</p>
+<p>Two familiar formulas are cases of this rule. The line \(y = m(x - x_0) + y_0\) (Chapter 8, section 2.4) is \(y = mx\) shifted so that the origin lands at \((x_0, y_0)\). The parabola \(y = a(x - h)^2 + k\) (Chapter 9, section 3.2) is \(y = ax^2\) with its vertex moved to \((h, k)\).</p>
+
+<h3><span class="n">3.2</span>Stretching and squeezing</h3>
+<p>The throw was filmed, and the film is played at double speed. After \(t\) seconds of playback you see the instant \(2t\) of the throw: on the screen the height is \(f(2t)\). Everything ends in 2 seconds instead of 4, so the graph is <strong>squeezed</strong> to half its width. In slow motion, at half speed, the height is \(f\left(\frac{t}{2}\right)\) and the graph stretches to double the width.</p>
+<figure>
+<!--FIG:stringi-->
+<figcaption>The throw, the film at double speed (green) and the slow-motion one (yellow). The maximum height does not change: what changes is when it is reached.</figcaption>
+</figure>
+<p>With a general point: \(f(2x)\) has height \(f(a)\) where \(2x = a\), that is \(x = \frac{a}{2}\). The formula doubles the input, and the input compensates by halving. It is the same mechanism as in section 3.1.</p>
+<p>Outside there is again nothing to compensate: \(2f(x)\) doubles every height, and \((a, f(a))\) goes to \((a, 2f(a))\).</p>
+<div class="rule-box">
+  <p class="tag">Stretches</p>
+  <p>With \(a &gt; 0\) and \(b &gt; 0\):</p>
+  <p>\(y = a \cdot f(x)\): heights are multiplied by \(a\). The points on the \(x\) axis stay put.</p>
+  <p>\(y = f(bx)\): distances from the \(y\) axis are divided by \(b\). The point on the \(y\) axis stays put.</p>
+</div>
+<p>For some functions the two operations blend into each other. \(\sqrt{4x} = 2\sqrt{x}\): squeezing the root horizontally to a quarter, or doubling it vertically, gives the same curve. Not so with the ball: \(f(2t)\) reaches 20 meters, \(2f(t)\) reaches 40.</p>
+<p>A change of units is a stretch. If time is measured in minutes, \(m\) minutes are \(60m\) seconds, and the height is \(f(60m)\): the same throw, drawn 60 times narrower.</p>
+
+<h3><span class="n">3.3</span>Reflecting</h3>
+<p>With a factor of \(-1\) the same two arguments apply.</p>
+<ul>
+  <li><strong>\(-f(x)\)</strong> changes the sign of the output: \((a, f(a))\) goes to \((a, -f(a))\). It is the mirror image in the \(x\) axis.</li>
+  <li><strong>\(f(-x)\)</strong> changes the sign of the input: \(-x = a\) gives \(x = -a\), and the point goes to \((-a, f(a))\). It is the mirror image in the \(y\) axis.</li>
+  <li><strong>\(-f(-x)\)</strong> does both: \((-a, -f(a))\). It is a half-turn around the origin.</li>
+</ul>
+<figure>
+<!--FIG:quattro-->
+<figcaption>The four versions of \(\sqrt{x}\), one for each quadrant. The point \((4, 2)\) goes to \((4, -2)\), \((-4, 2)\) and \((-4, -2)\).</figcaption>
+</figure>
+<p>\(\sqrt{-x}\) is not the root of a negative number. Its domain is \(x \leq 0\), and there \(-x\) is positive or zero.</p>
+<p>The definitions of section 2.4 can be reread like this: a function is even if the mirror image in the \(y\) axis leaves it unchanged, odd if the half-turn leaves it unchanged.</p>
+
+<h3><span class="n">3.4</span>&vert;f(x)&vert; and f(&vert;x&vert;)</h3>
+<p>The absolute value can be outside or inside. With the example \(f(x) = x^2 - 4x\):</p>
+<ul>
+  <li><strong>\(|f(x)|\)</strong> acts on the output. Where \(f(x) \geq 0\) nothing changes, where \(f(x) &lt; 0\) the height changes sign. The part of the graph that was below the \(x\) axis is flipped above it.</li>
+  <li><strong>\(f(|x|)\)</strong> acts on the input. For \(x \geq 0\) nothing changes. For \(x &lt; 0\) you compute \(f(-x)\), that is the value at the opposite point. The left half of the graph is thrown away, and in its place goes the mirror image of the right half.</li>
+</ul>
+<figure class="wide">
+<!--FIG:moduli-->
+<figcaption>\(f(x) = x^2 - 4x\), then \(|f(x)|\), then \(f(|x|) = x^2 - 4|x|\). In green the new pieces, dashed in red those that disappear.</figcaption>
+</figure>
+<p>\(f(|x|)\) is always an even function, because \(|-x| = |x|\). What \(f\) did on negative numbers no longer matters: \(f(|x|)\) never asks for it.</p>
+
+<h3><span class="n">3.5</span>Several transformations: order matters</h3>
+<p><strong>Outside</strong>, the order is that of the operations. In \(2f(x) + 3\) every height is first doubled, then raised by 3. In \(2(f(x) + 3)\) it is first raised by 3, then doubled: the result is \(2f(x) + 6\), a different graph.</p>
+<p><strong>Inside</strong>, the order is reversed, and this is where almost all mistakes arise. How do you get \(f(2t - 6)\) from \(f(t)\)? Follow a point. The height \(f(a)\) is found where \(2t - 6 = a\), and solving:</p>
+\[ t = \frac{a + 6}{2} \qquad \text{or} \qquad t = \frac{a}{2} + 3 \]
+<p>They are the same number, but they describe two routes.</p>
+<ul>
+  <li><strong>First plus 6, then divided by 2:</strong> shift right by 6, then squeeze to half.</li>
+  <li><strong>First divided by 2, then plus 3:</strong> squeeze to half, then shift right by 3.</li>
+</ul>
+<p>The wrong route mixes them: squeeze, then shift by 6. It gives \(f(2(t - 6)) = f(2t - 12)\).</p>
+<figure>
+<!--FIG:ordine-->
+<figcaption>The throw lasts from 0 to 4 (blue). The first two routes go through different intermediate graphs (yellow) and arrive at the same one, from 3 to 5 (green). The third ends up elsewhere (red).</figcaption>
+</figure>
+<p>The film helps to remember it. If it starts with 6 seconds of waiting before the throw and is played at double speed, the waiting is halved too: on the screen it lasts 3 seconds.</p>
+<p>So as not to have to think it through every time, factor out the coefficient of \(x\) and read the stretches first, then the shifts.</p>
+<div class="rule-box">
+  <p class="tag">Procedure</p>
+  <p>Write the function in the form</p>
+  \[ y = a \cdot f\big(b(x - h)\big) + k \]
+  <p>The point \((p, q)\) on the graph of \(f\) goes to the point</p>
+  \[ \left( \frac{p}{b} + h,\ aq + k \right) \]
+  <p>First divide \(x\) by \(b\) and multiply \(y\) by \(a\), then add \(h\) and \(k\). With negative \(a\) or \(b\) the reflection is included in the sign.</p>
+</div>
+<p>The reason is the usual calculation: \(b(x - h) = p\) gives \(x = \frac{p}{b} + h\).</p>
+<p>An example: \(y = 2\sqrt{4 - x} - 1\). Inside the root factor out \(-1\), getting \(4 - x = -(x - 4)\). So \(a = 2\), \(b = -1\), \(h = 4\), \(k = -1\). Three convenient points of \(\sqrt{x}\), namely \((0, 0)\), \((1, 1)\) and \((4, 2)\), go to \((4, -1)\), \((3, 1)\) and \((0, 3)\).</p>
+<figure>
+<!--FIG:esempio_radice-->
+<figcaption>From \(\sqrt{x}\) (blue) to \(2\sqrt{4 - x} - 1\) (green): mirrored, doubled in height, shifted 4 to the right and 1 down.</figcaption>
+</figure>
+<p><strong>Check</strong> on the formula: for \(x = 0\) it gives \(2\sqrt{4} - 1 = 3\). The domain is \(x \leq 4\), the range \([-1, +\infty)\), and both can be read from the starting point of the curve.</p>
+</section>

@@ -1,0 +1,312 @@
+<section id="errori">
+<h2><span class="n">7</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Treating f as a factor</h3>
+    <p class="verdict no">Wrong</p>
+    <p>With \(f(x) = x^2\): \(f(x + 2) = f(x) + f(2) = x^2 + 4\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(f(x + 2) = (x + 2)^2 = x^2 + 4x + 4\)</p>
+    <p class="why">How to notice it: with \(x = 1\) we have \(f(3) = 9\), while \(f(1) + f(2) = 5\).</p>
+  </div>
+  <div class="err">
+    <h3>Confusing “function” and “injective”</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x^2\) is not a function, because 3 and \(-3\) give the same value.</p>
+    <p class="verdict yes">Right</p>
+    <p>It is a function: each input has only one output. It is not injective.</p>
+    <p class="why">How to notice it: ask which way the points are counted. Vertical line for “function”, horizontal for “injective”.</p>
+  </div>
+  <div class="err">
+    <h3>Shifting in the direction of the sign</h3>
+    <p class="verdict no">Wrong</p>
+    <p>The graph of \((x + 3)^2\) is the parabola \(x^2\) shifted 3 to the right.</p>
+    <p class="verdict yes">Right</p>
+    <p>It is shifted 3 to the <strong>left</strong>.</p>
+    <p class="why">How to notice it: ask where the vertex ends up. \((x + 3)^2\) is zero for \(x = -3\).</p>
+  </div>
+  <div class="err">
+    <h3>Squeezing, and then shifting by the number written</h3>
+    <p class="verdict no">Wrong</p>
+    <p>For \(f(2x - 6)\) squeeze to half and shift right by 6.</p>
+    <p class="verdict yes">Right</p>
+    <p>Squeeze to half and shift right by <strong>3</strong>, because \(2x - 6 = 2(x - 3)\).</p>
+    <p class="why">How to notice it: follow the point with input 0. \(2x - 6 = 0\) gives \(x = 3\), not 6.</p>
+  </div>
+  <div class="err">
+    <h3>Reading the domain from the simplified formula</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{1}{\frac{1}{x} - 1} = \dfrac{x}{1 - x}\), so the domain is \(x \neq 1\).</p>
+    <p class="verdict yes">Right</p>
+    <p>\(x \neq 1\) and \(x \neq 0\).</p>
+    <p class="why">How to notice it: try to compute the <em>original</em> formula for \(x = 0\). You get stuck at the first division.</p>
+  </div>
+  <div class="err">
+    <h3>Saying “decreasing” without saying where</h3>
+    <p class="verdict no">Wrong</p>
+    <p>The reciprocal is decreasing, so \(\frac{1}{x} &lt; 1\) is equivalent to \(x &gt; 1\).</p>
+    <p class="verdict yes">Right</p>
+    <p>\(x &gt; 1\) or \(x &lt; 0\). The rule holds only between numbers of the same sign.</p>
+    <p class="why">How to notice it: try a negative number. With \(x = -2\) we have \(-\frac{1}{2} &lt; 1\).</p>
+  </div>
+  <div class="err">
+    <h3>Confusing the inverse with the reciprocal</h3>
+    <p class="verdict no">Wrong</p>
+    <p>With \(f(x) = x^3\): \(f^{-1}(8) = \frac{1}{8^3} = \frac{1}{512}\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(f^{-1}(8) = \sqrt[3]{8} = 2\)</p>
+    <p class="why">How to notice it: put the result back into \(f\). You should get 8, and \(2^3 = 8\).</p>
+  </div>
+  <div class="err">
+    <h3>Counting one term too few</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(1 + 2 + 4 + \ldots + 2^{10} = 2^{10} - 1\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(1 + 2 + 4 + \ldots + 2^{10} = 2^{11} - 1 = 2047\)</p>
+    <p class="why">How to notice it: the exponents go from 0 to 10, so there are 11 terms. And the sum cannot be smaller than its last term.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Exercises</h2>
+<p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. For graphs a sketch is enough, with the important points in the right places.</p>
+<h3>Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Let \(f(x) = x^2 - 3x\). Compute \(f(-2)\), \(f(2a)\), \(f(x + 1)\) and \(f(x + 1) - f(x)\).</p>
+  <details><summary>Solution</summary><div>
+    <p>\(f(-2) = 4 + 6 = 10\).</p>
+    <p>\(f(2a) = (2a)^2 - 3 \cdot 2a = 4a^2 - 6a\).</p>
+    <p>\(f(x + 1) = (x + 1)^2 - 3(x + 1) = x^2 - x - 2\).</p>
+    <p>\(f(x + 1) - f(x) = x^2 - x - 2 - x^2 + 3x = 2x - 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Find the natural domain. Why are b) and c) not the same function?<br>a) \(\frac{\sqrt{x + 5}}{x^2 - 9}\)<br>b) \(\sqrt{\frac{x - 1}{x - 4}}\)<br>c) \(\frac{\sqrt{x - 1}}{\sqrt{x - 4}}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(x \geq -5\), with \(x \neq 3\) and \(x \neq -3\).</p>
+    <p>b) The fraction must be positive or zero, and the denominator different from zero: \(x \leq 1\) or \(x &gt; 4\).</p>
+    <p>c) We need \(x - 1 \geq 0\) and \(x - 4 &gt; 0\): \(x &gt; 4\).</p>
+    <p>For \(x = 0\) the fraction \(\frac{-1}{-4}\) is positive, so b) exists. In c) the two roots are computed one at a time, and each finds a negative number.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Read from the graph: domain, range, zeros, where \(f(x) &gt; 0\), where \(f\) is decreasing, maximum and minimum, solutions of \(f(x) = 1\).</p>
+  <figure>
+  <!--FIG:leggi-->
+  <figcaption>Three segments. The left endpoint belongs to the graph, the right one does not.</figcaption>
+  </figure>
+  <details><summary>Solution</summary><div>
+    <p>Domain \([-4, 7)\), range \([-2, 3]\).</p>
+    <p>Zeros: \(-2\), 4 and 6. \(f(x) &gt; 0\) on \((-2, 4) \cup (6, 7)\).</p>
+    <p>Decreasing on \([1, 5]\).</p>
+    <p>The maximum is 3, at the maximum point 1. The minimum is \(-2\), at the minimum point \(-4\).</p>
+    <p>\(f(x) = 1\) for \(x = -1\) and for \(x = 3\). The number 7 does not count: it is not in the domain.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Even, odd or neither?<br>a) \(x^4 - 3x^2 + 1\)<br>b) \(\frac{x^3}{x^2 + 1}\)<br>c) \(x^3 + 1\)<br>d) \(x \cdot |x|\)</p>
+  <details><summary>Solution</summary><div>
+    <p>Compute \(f(-x)\) and compare.</p>
+    <p>a) Even: the exponents are all even, and \(1 = x^0\).</p>
+    <p>b) Odd: \(\frac{-x^3}{x^2 + 1} = -f(x)\).</p>
+    <p>c) Neither: \(f(1) = 2\) and \(f(-1) = 0\).</p>
+    <p>d) Odd: \((-x) \cdot |-x| = -x \cdot |x|\). It is odd times even.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Describe how the graph of \(y = 3 - \sqrt{x + 2}\) is obtained from that of \(\sqrt{x}\). Then write domain, range and zeros.</p>
+  <details><summary>Solution</summary><div>
+    <p>In the form of the procedure: \(a = -1\), \(b = 1\), \(h = -2\), \(k = 3\). Mirror in the \(x\) axis, shift 2 to the left and 3 up.</p>
+    <p>\((0, 0)\) goes to \((-2, 3)\), \((1, 1)\) to \((-1, 2)\), \((4, 2)\) to \((2, 1)\).</p>
+    <p>The curve starts at \((-2, 3)\) and goes down to the right: domain \([-2, +\infty)\), range \((-\infty, 3]\).</p>
+    <p>Zero: \(\sqrt{x + 2} = 3\), that is \(x = 7\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">With \(f(x) = \sqrt{x}\) and \(g(x) = x^2 - 9\) write \(f \circ g\) and \(g \circ f\), each with its domain.</p>
+  <details><summary>Solution</summary><div>
+    <p>\((f \circ g)(x) = \sqrt{x^2 - 9}\). The output of \(g\) must be \(\geq 0\): \(x \leq -3\) or \(x \geq 3\).</p>
+    <p>\((g \circ f)(x) = (\sqrt{x})^2 - 9 = x - 9\), but only for \(x \geq 0\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Find the inverse of \(f(x) = \frac{3x - 2}{x + 1}\). Which value is never reached by \(f\)? Check with a number.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(y(x + 1) = 3x - 2\), so \(yx - 3x = -y - 2\), that is \(x(3 - y) = y + 2\).</p>
+    <p>\(f^{-1}(x) = \frac{x + 2}{3 - x}\), with \(x \neq 3\). The value never reached is 3.</p>
+    <p>Check: \(f(4) = \frac{10}{5} = 2\) and \(f^{-1}(2) = \frac{4}{1} = 4\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">Compute, counting the terms first:<br>a) \(7 + 14 + 21 + \ldots + 700\)<br>b) \(3 + 6 + 12 + \ldots + 1536\)<br>c) \(\sum_{k=1}^{10} (4k + 3)\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Arithmetic, 100 terms: \(\frac{100 \cdot (7 + 700)}{2} = 35{,}350\).</p>
+    <p>b) Geometric with common ratio 2. \(1536 = 3 \cdot 512 = 3 \cdot 2^9\), so the exponents go from 0 to 9 and there are 10 terms: \(3 \cdot (2^{10} - 1) = 3069\).</p>
+    <p>c) \(4 \cdot 55 + 10 \cdot 3 = 250\).</p>
+  </div></details>
+</div>
+<h3>Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="9">A parking lot charges €2 for each hour started. Let \(c(t)\) be the cost of a stay of \(t\) hours, with \(t &gt; 0\).<br>a) What are \(c(0.5)\), \(c(1)\) and \(c(2.1)\)?<br>b) What is the range of \(c\)?<br>c) You paid €6. What do you know about the time?<br>d) Try to write \(c(t)\) using the floor.</p>
+  <details><summary>Solution</summary><div>
+    <p>a) €2, €2, €6.</p>
+    <p>b) The positive multiples of 2: 2, 4, 6, 8…</p>
+    <p>c) That \(2 &lt; t \leq 3\), and nothing more. The function is not injective: you cannot get from the cost back to the time.</p>
+    <p>d) \(c(t) = -2\lfloor -t \rfloor\). We need the first integer to the <em>right</em> of \(t\), while the floor looks to the left. Mirror the number line, take the floor, mirror again. For \(t = 2.1\): \(\lfloor -2.1 \rfloor = -3\), and \(-2 \cdot (-3) = 6\). The formula \(2\lfloor t \rfloor + 2\), instead, is wrong when \(t\) is an integer.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Find the range of \(f(x) = \frac{2x}{x^2 + 1}\), by asking for which \(y\) the equation \(f(x) = y\) has solutions.</p>
+  <details><summary>Solution</summary><div>
+    <p>The denominator is never zero. \(2x = y(x^2 + 1)\) becomes \(yx^2 - 2x + y = 0\), with unknown \(x\).</p>
+    <p>If \(y = 0\) the solution is \(x = 0\). If \(y \neq 0\) it is a quadratic equation, which has solutions when \(4 - 4y^2 \geq 0\), that is \(-1 \leq y \leq 1\).</p>
+    <p>The range is \([-1, 1]\). The maximum 1 occurs at \(x = 1\), the minimum \(-1\) at \(x = -1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">How many solutions does \(|x^2 - 4| = k\) have, as \(k\) varies? Answer with a graph, without solving.</p>
+  <details><summary>Solution</summary><div>
+    <p>The parabola \(x^2 - 4\) has vertex \((0, -4)\) and zeros \(\pm 2\). With the absolute value the part between \(-2\) and 2 is flipped up: a peak at \((0, 4)\), two branches rising from \((-2, 0)\) and \((2, 0)\).</p>
+    <p>Horizontal lines: no solution if \(k &lt; 0\); 2 if \(k = 0\); 4 if \(0 &lt; k &lt; 4\); 3 if \(k = 4\), because one passes through the peak; 2 if \(k &gt; 4\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">The point \((3, 5)\) is on the graph of \(f\). To draw \(f(3x + 6)\) Carlo squeezes to a third and then shifts left by 6. Anna shifts left by 6 and then squeezes to a third. Who is right? Where does the point go? What did the other one draw?</p>
+  <details><summary>Solution</summary><div>
+    <p>The height 5 is found where \(3x + 6 = 3\), that is \(x = -1\). The point goes to \((-1, 5)\).</p>
+    <p>Anna: \(3 - 6 = -3\), then \(-3 \div 3 = -1\). Correct.</p>
+    <p>Carlo: \(3 \div 3 = 1\), then \(1 - 6 = -5\). He drew \(f(3(x + 6)) = f(3x + 18)\). After squeezing he should have shifted by 2.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Let \(f(x) = x + \frac{4}{x}\) with \(x &gt; 0\). Study the sign of \(f(b) - f(a)\) and show that \(f\) decreases on \((0, 2]\) and increases on \([2, +\infty)\). What does this say about rectangles of area 4?</p>
+  <details><summary>Solution</summary><div>
+    \[ \begin{aligned} & (b - a) + \frac{4}{b} - \frac{4}{a} \\ &= (b - a) - \frac{4(b - a)}{ab} \\ &= (b - a) \cdot \frac{ab - 4}{ab} \end{aligned} \]
+    <p>With \(0 &lt; a &lt; b\) it is \(ab - 4\) that decides. If \(b \leq 2\) then \(ab &lt; 4\): it decreases. If \(a \geq 2\) then \(ab &gt; 4\): it increases. The minimum is \(f(2) = 4\).</p>
+    <p>A rectangle of area 4 and base \(x\) has height \(\frac{4}{x}\), and \(f(x)\) is half its perimeter. The smallest perimeter is 8, that of the square.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">\(f\) is periodic with period 3, and for \(0 \leq x &lt; 3\) it equals \(x^2\). Compute \(f(10)\) and \(f(-1)\). Is it bounded? Does it have a maximum?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(10 = 3 \cdot 3 + 1\), so \(f(10) = f(1) = 1\). And \(f(-1) = f(-1 + 3) = f(2) = 4\).</p>
+    <p>In one period the values fill \([0, 9)\), and the other periods repeat them: it is bounded. There is no maximum. The value 9 would occur at \(x = 3\), but \(f(3) = f(0) = 0\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Let \(f(x) = x^2 + 6x + 5\), with \(x \leq -3\). Find the inverse and its domain. Which sign goes in front of the root, and why?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(y = (x + 3)^2 - 4\), so \(x + 3 = \pm\sqrt{y + 4}\). Since \(x \leq -3\), \(x + 3\) is not positive: we take the minus.</p>
+    <p>\(f^{-1}(x) = -3 - \sqrt{x + 4}\), with \(x \geq -4\).</p>
+    <p>Check: \(f(-5) = 25 - 30 + 5 = 0\) and \(f^{-1}(0) = -3 - 2 = -5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Solve \(\sqrt{x + 1} + \sqrt{x + 6} = 5\) without squaring.</p>
+  <details><summary>Solution</summary><div>
+    <p>The two roots are increasing functions, and their sum is increasing: hence injective. The value 5 can be reached at most once.</p>
+    <p>\(x = 3\) gives \(2 + 3 = 5\). It is the only solution.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Write in order the operations that, starting from \(x\), give \((2\sqrt{x} - 1)^3\). Then solve \((2\sqrt{x} - 1)^3 = 27\) by undoing them one at a time. Why would you have to be more careful with a square in place of the cube?</p>
+  <details><summary>Solution</summary><div>
+    <p>Root, times 2, minus 1, cube. Undo starting from the last: \(27 \to 3 \to 4 \to 2 \to 4\). So \(x = 4\).</p>
+    <p>Check: \((2 \cdot 2 - 1)^3 = 27\).</p>
+    <p>The cube is injective, the square is not. From \((\ldots)^2 = 9\) the parenthesis can equal 3 or \(-3\), and there are two cases to follow.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Every spring 1000 trout are released into a lake. From one spring to the next 40% of those present disappear. Let \(a_n\) be the number of trout right after release number \(n\).<br>a) Write the recursive rule and the first four values.<br>b) Find the explicit formula.<br>c) Do the trout grow without limit?</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(a_1 = 1000\), \(a_{n+1} = 0.6a_n + 1000\): 1000, 1600, 1960, 2176.</p>
+    <p>b) Of the first 1000 trout \(1000 \cdot 0.6^{n-1}\) remain, of the second \(1000 \cdot 0.6^{n-2}\), of the last all of them. It is a geometric sum of \(n\) terms:</p>
+    \[ \begin{aligned} a_n &= 1000 \cdot \frac{1 - 0.6^n}{1 - 0.6} \\ &= 2500 \cdot (1 - 0.6^n) \end{aligned} \]
+    <p>c) No: the sequence is increasing, but it always stays below 2500. With 2500 trout the loss in one year would be 1000, exactly as many as are added.</p>
+  </div></details>
+</div>
+<h3>Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="19">Show that every function defined on a domain symmetric about zero is the sum of an even function and an odd one, in only one way. Find the two parts of \(\frac{1}{1 + x}\), with \(x \neq \pm 1\).</p>
+  <details><summary>Solution</summary><div>
+    <p>Suppose they exist: \(f(x) = p(x) + d(x)\), with \(p\) even and \(d\) odd. Then \(f(-x) = p(x) - d(x)\). Adding and subtracting:</p>
+    \[ \begin{aligned} p(x) &= \frac{f(x) + f(-x)}{2} \\ d(x) &= \frac{f(x) - f(-x)}{2} \end{aligned} \]
+    <p>So there is no choice: at most one way. These two functions really do work, because swapping \(x\) and \(-x\) leaves the first unchanged and changes the sign of the second, and their sum is \(f(x)\).</p>
+    <p>For \(\frac{1}{1 + x}\) we find \(p(x) = \frac{1}{1 - x^2}\) and \(d(x) = \frac{-x}{1 - x^2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">a) Show that the graph of \(f(6 - x)\) is that of \(f\) reflected in the mirror \(x = 3\).<br>b) A function on \(\mathbb{R}\) is even and is also symmetric about the line \(x = 3\). Prove that it is periodic. With what period?</p>
+  <details><summary>Solution</summary><div>
+    <p>a) The height \(f(a)\) is found where \(6 - x = a\), that is \(x = 6 - a\). The midpoint between \(a\) and \(6 - a\) is 3.</p>
+    <p>b) The hypotheses are \(f(-x) = f(x)\) and \(f(6 - x) = f(x)\), for every \(x\). Then, using the second with \(-x\) in place of \(x\) and then the first:</p>
+    \[ \begin{aligned} f(x + 6) &= f(6 - (-x)) \\ &= f(-x) = f(x) \end{aligned} \]
+    <p>It is periodic with period 6. Two parallel mirrors at distance 3 repeat the image forever, in steps twice the distance.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Find a formula for \(Q = 1^2 + 2^2 + \ldots + n^2\). Start from \((k + 1)^3 - k^3\) and sum for \(k\) from 1 to \(n\).</p>
+  <details><summary>Solution</summary><div>
+    <p>\((k + 1)^3 - k^3 = 3k^2 + 3k + 1\). Summing, on the left the sum is telescoping and \((n + 1)^3 - 1\) remains. On the right use the rules of summation:</p>
+    \[ \begin{aligned} & (n + 1)^3 - 1 \\ &= 3Q + \frac{3n(n + 1)}{2} + n \end{aligned} \]
+    <p>Isolate \(3Q\) and factor out \(n + 1\):</p>
+    \[ \begin{aligned} 3Q &= (n + 1)^3 - (n + 1) \\ &\quad - \frac{3n(n + 1)}{2} \\ &= (n + 1)\left(n^2 + 2n - \frac{3n}{2}\right) \\ &= \frac{n(n + 1)(2n + 1)}{2} \end{aligned} \]
+    <p>So \(Q = \frac{n(n + 1)(2n + 1)}{6}\). For \(n = 3\): \(1 + 4 + 9 = 14\) and \(\frac{3 \cdot 4 \cdot 7}{6} = 14\). This sum is used for the area under a parabola (Chapter 18, section 1.2).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Summary sheet</h2>
+<p>If the line under a rule no longer says anything to you, go back to the section indicated.</p>
+<div class="sheet">
+  <div><div class="formula">\(f \colon A \to B\): to each \(x\) exactly one \(f(x)\)</div><p class="from">Only one output, because you must be able to use \(f(x)\) like a number. (1.1)</p></div>
+  <div><div class="formula">\(y\) is in the range if \(f(x) = y\) has a solution</div><p class="from">The codomain is declared, the range is found. (1.2)</p></div>
+  <div><div class="formula">Vertical line: at most one point</div><p class="from">It is “exactly one output”, drawn. (1.3)</p></div>
+  <div><div class="formula">Natural domain</div><p class="from">Denominators \(\neq 0\), even-index radicands \(\geq 0\), before simplifying. (1.4)</p></div>
+  <div><div class="formula">\(\frac{f(b) - f(a)}{b - a}\): average rate of change</div><p class="from">Slope of the chord. Increasing: all chords go up. (2.2)</p></div>
+  <div><div class="formula">Maximum \(f(c)\), maximum point \(c\)</div><p class="from">Proved by studying \(f(c) - f(x) \geq 0\). Bounded does not mean having a maximum. (2.3)</p></div>
+  <div><div class="formula">Even: \(f(-x) = f(x)\). Odd: \(f(-x) = -f(x)\)</div><p class="from">Mirror in the \(y\) axis; half-turn around the origin. (2.4)</p></div>
+  <div><div class="formula">\(f(x + T) = f(x)\)</div><p class="from">A piece of length \(T\) copied forever. (2.5)</p></div>
+  <div><div class="formula">\(f(x) = g(x)\): common points of the graphs</div><p class="from">You count the solutions before finding them. (2.7)</p></div>
+  <div><div class="formula">\(f(x - h) + k\): \(h\) to the right, \(k\) up</div><p class="from">The second ball starts \(h\) seconds later: \(x - h = a\) gives \(x = a + h\). (3.1)</p></div>
+  <div><div class="formula">\(f(bx)\): distances from the \(y\) axis divided by \(b\)</div><p class="from">The film at speed \(b\). Outside, \(a \cdot f(x)\) multiplies the heights. (3.2)</p></div>
+  <div><div class="formula">\(|f(x)|\) flips upwards, \(f(|x|)\) copies the right onto the left</div><p class="from">The first acts on the output, the second on the input. (3.4)</p></div>
+  <div><div class="formula">\((p, q) \to \left(\frac{p}{b} + h,\ aq + k\right)\)</div><p class="from">For \(a \cdot f(b(x - h)) + k\), after factoring out \(b\). (3.5)</p></div>
+  <div><div class="formula">\((g \circ f)(x) = g(f(x))\)</div><p class="from">The one closest to \(x\) acts first. Order matters. (4.2)</p></div>
+  <div><div class="formula">Domain of \(g \circ f\): two checks</div><p class="from">\(x\) goes into \(f\), then \(f(x)\) goes into \(g\). Look at the chain, not at the simplified formula. (4.3)</p></div>
+  <div><div class="formula">Outer: the last operation</div><p class="from">Imagine computing it for a number. (4.4)</p></div>
+  <div><div class="formula">Injective, surjective, bijective</div><p class="from">\(f(x) = y\) has at most, at least, exactly one solution. (5.1)</p></div>
+  <div><div class="formula">\(f^{-1}(y) = x \Leftrightarrow f(x) = y\)</div><p class="from">It exists if \(f\) is bijective. It is not \(\frac{1}{f}\). (5.2)</p></div>
+  <div><div class="formula">\((a, b)\) on \(f\), \((b, a)\) on \(f^{-1}\)</div><p class="from">Swap the axes: mirror \(y = x\). (5.3)</p></div>
+  <div><div class="formula">Monotonic \(\Rightarrow\) injective</div><p class="from">If \(a \neq b\), one is smaller. That is enough to say there is only one solution. (5.5)</p></div>
+  <div><div class="formula">On both sides: injective for \(=\), monotonic for \(&lt;\)</div><p class="from">Increasing preserves the direction, decreasing reverses it. (5.6)</p></div>
+  <div><div class="formula">\(a_1 + \ldots + a_n = \frac{n(a_1 + a_n)}{2}\)</div><p class="from">Two staircases, one upside down, make a rectangle. (6.2)</p></div>
+  <div><div class="formula">\(1 + q + \ldots + q^n = \frac{q^{n+1} - 1}{q - 1}\)</div><p class="from">Multiplying by \(q\) slides the sum over by one place. (6.3)</p></div>
+  <div><div class="formula">\(\sum (a_k + b_k) = \sum a_k + \sum b_k\)</div><p class="from">Sums can be rearranged, products cannot. (6.4)</p></div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Final test</h2>
+<p>Twelve exercises, closed book and without a calculator, in 90 minutes. Each exercise is worth 1 point; where there are several questions, the point is split equally. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 11 with at least 10 points out of 12.</strong> With fewer than 10, review the sections listed in the solutions and retake the test with new exercises, which you can ask me for.</p>
+<ol class="exam">
+  <li><p>Find the natural domain of \(\frac{\sqrt{6 - x}}{x^2 - 2x}\).</p></li>
+  <li><p>Which of these rules define a function from \(\mathbb{R}\) to \(\mathbb{R}\)? When the answer is no, say which requirement is missing.<br>a) to \(x\) the numbers whose square is \(x\)<br>b) to \(x\) the number 5<br>c) to \(x\) the smallest integer greater than \(x\)</p></li>
+  <li><p>Let \(f(x) = x^2 + 2x\). Simplify \(\frac{f(3 + h) - f(3)}{h}\), with \(h \neq 0\). Which segment is this the slope of?</p></li>
+  <li><p>Find the range of \(f(x) = x^2 - 6x + 11\):<br>a) on all of \(\mathbb{R}\)<br>b) on the domain \([4, 6]\)</p></li>
+  <li><p>\(f\) is defined on \(\mathbb{R}\), is odd, has period 4, and \(f(1) = 3\). What are \(f(-1)\), \(f(5)\), \(f(7)\) and \(f(2)\)?</p></li>
+  <li><p>\(f\) has domain \([0, 6]\) and its highest point is \((2, 5)\). Find the domain and highest point of:<br>a) \(f(x + 3)\)<br>b) \(f(2x) - 1\)<br>c) \(f(-x)\)<br>d) \(3f\left(\frac{x}{2}\right)\)</p></li>
+  <li><p>A friend says: “in \(f(x - 4)\) there is a minus, so the graph goes to the left”. Explain where the mistake is, by following a point of the graph. Why, instead, does the minus in \(f(x) - 4\) do what he expects?</p></li>
+  <li><p>With \(f(x) = \frac{1}{x + 1}\) and \(g(x) = \frac{1}{x}\) write \(g \circ f\) and \(f \circ g\), each with its domain.</p></li>
+  <li><p>Find the inverse of \(f(x) = 1 + \sqrt{x - 2}\), with its domain. What is \(f^{-1}(4)\)?</p></li>
+  <li><p>True or false, for all real numbers \(a\) and \(b\)? Justify with a property or with a counterexample.<br>a) If \(a^3 &lt; b^3\) then \(a &lt; b\).<br>b) If \(a^2 &lt; b^2\) then \(a &lt; b\).<br>c) If \(a &lt; b\), with \(a\) and \(b\) different from zero, then \(\frac{1}{a} &gt; \frac{1}{b}\).</p></li>
+  <li><p>a) A theater has 20 rows. The first has 18 seats, each row has 2 more than the one before. How many seats are there?<br>b) A video is watched by 5 people on the first day, and each day by twice as many as the day before. How many views does it have in total after 8 days?</p></li>
+  <li><p>With a sketch of the two graphs, say how many solutions \(\sqrt{x + 3} = 3 - x\) has. Then find them by calculation, and explain where the extra solution comes from.</p></li>
+</ol>
+<p>When you have finished the test, grade it with the <a href="{{SOLUZIONI}}">solutions</a>, which are on a separate page.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 10. The results in the theory, exercises and test are checked by a program.</footer>
