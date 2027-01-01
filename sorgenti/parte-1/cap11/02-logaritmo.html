@@ -71,7 +71,7 @@
 </figure>
 <p>Il regolo calcolatore era questo. E per tre secoli e mezzo, prima delle calcolatrici, i prodotti con molte cifre si facevano con le tavole: si leggevano due logaritmi, si sommavano, si cercava il numero corrispondente.</p>
 <p>Pochi valori bastano per averne molti. Da \(\log_{10} 2 \approx 0{,}3010\) e \(\log_{10} 3 \approx 0{,}4771\):</p>
-\[ \begin{aligned} \log_{10} 6 &\approx 0{,}3010 + 0{,}4771 = 0{,}7781 \\ \log_{10} 5 &= \log_{10} \tfrac{10}{2} \approx 1 - 0{,}3010 \\ \log_{10} 72 &= \log_{10}(2^3 \cdot 3^2) \approx 1{,}8572 \end{aligned} \]
+\[ \begin{aligned} \log_{10} 6 &\approx 0{,}3010 + 0{,}4771 = 0{,}7781 \\ \log_{10} 5 &= 1 - \log_{10} 2 \approx 0{,}6990 \\ \log_{10} 72 &= \log_{10}(2^3 \cdot 3^2) \approx 1{,}8572 \end{aligned} \]
 <p><strong>Quante cifre ha un numero.</strong> Gli interi con 4 cifre vanno da \(10^3\) a \(10^4\), escluso l'ultimo: il loro \(\log_{10}\) ha parte intera 3. Quindi le cifre sono la parte intera del logaritmo, più 1. Per \(2^{100}\) si ha \(100 \cdot 0{,}30103 = 30{,}103\): 31 cifre. Il numero è \(10^{30} \cdot 10^{0{,}103}\), circa \(1{,}27 \cdot 10^{30}\).</p>
 <p><strong>Per le somme non c'è niente.</strong> \(\log_2(8 + 8) = \log_2 16 = 4\), mentre \(\log_2 8 + \log_2 8 = 6\). Non potrebbe essere altrimenti: anche per \(a^x + a^y\) non c'è una regola (Capitolo 0, paragrafo 4.1).</p>
 <p><strong>Con le lettere conta il segno.</strong> \(\log_2(x^2)\) esiste per ogni \(x \neq 0\); \(2\log_2 x\) solo per \(x > 0\). Dato che \(x^2 = |x|^2\), la forma sempre giusta è \(\log_2(x^2) = 2\log_2 |x|\). Allo stesso modo \(\log_2(x(x - 3))\) esiste anche quando i due fattori sono tutti e due negativi, \(\log_2 x + \log_2(x - 3)\) no. Applicare una proprietà può cambiare il dominio, e nelle equazioni avrà conseguenze (4.4).</p>
@@ -116,6 +116,6 @@
   <li><strong>pH.</strong> È \(-\log_{10}\) della concentrazione di ioni idrogeno, in moli per litro. Un punto in <em>meno</em> vuol dire una concentrazione 10 volte più alta.</li>
   <li><strong>Magnitudo dei terremoti.</strong> Un punto in più corrisponde a un'energia \(10^{1{,}5} \approx 32\) volte più grande; due punti, 1000 volte.</li>
 </ul>
-<p>In tutti e tre i casi sommare sulla scala vuol dire moltiplicare nella realtà. Leggere una magnitudo 8 come «il doppio» di una magnitudo 4 è l'errore più comune.</p>
+<p>In tutti e tre i casi sommare sulla scala vuol dire moltiplicare nella realtà. Una magnitudo 8 non è «il doppio» di una magnitudo 4: l'energia è \(10^6\) volte più grande.</p>
 <p>Nei grafici una scala logaritmica sull'asse verticale trasforma un esponenziale in una retta: a passi uguali in orizzontale corrispondono fattori uguali, cioè distanze uguali in verticale. Il paragrafo 6.3 usa questo fatto per riconoscere una legge dai dati.</p>
 </section>

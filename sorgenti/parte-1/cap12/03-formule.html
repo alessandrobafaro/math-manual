@@ -71,7 +71,7 @@
 <p>Lette al contrario, dicono una cosa utile: un quadrato è un'onda.</p>
 <div class="rule-box">
   <p class="tag">Dal quadrato all'onda</p>
-  \[ \sin^2\alpha = \frac{1 - \cos 2\alpha}{2} \qquad \cos^2\alpha = \frac{1 + \cos 2\alpha}{2} \]
+  \[ \begin{aligned} \sin^2\alpha &= \frac{1 - \cos 2\alpha}{2} \\[4pt] \cos^2\alpha &= \frac{1 + \cos 2\alpha}{2} \end{aligned} \]
 </div>
 <figure>
 <!--FIG:seno_quadro-->
@@ -85,7 +85,7 @@
 <p>Le formule «dal quadrato all'onda» valgono per ogni angolo, quindi anche per \(\frac{\alpha}{2}\):</p>
 <div class="rule-box">
   <p class="tag">Bisezione</p>
-  \[ \sin^2\frac{\alpha}{2} = \frac{1 - \cos\alpha}{2} \qquad \cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2} \]
+  \[ \begin{aligned} \sin^2\frac{\alpha}{2} &= \frac{1 - \cos\alpha}{2} \\[4pt] \cos^2\frac{\alpha}{2} &= \frac{1 + \cos\alpha}{2} \end{aligned} \]
   <p>Estraendo la radice, il segno lo decide il quadrante di \(\frac{\alpha}{2}\), non quello di \(\alpha\).</p>
 </div>
 <p>Per 22,5°, metà di 45°, il coseno è positivo:</p>
@@ -119,7 +119,7 @@
 <p>Il triangolo \(OPQ\) è isoscele, quindi la mediana \(OM\) è anche bisettrice e altezza (Capitolo 7, paragrafo 1.4). Da qui le coordinate polari di \(M\):</p>
 <ul>
   <li>la direzione è quella a metà tra \(p\) e \(q\), cioè \(\frac{p + q}{2}\);</li>
-  <li>nel triangolo rettangolo \(OMP\) l'ipotenusa è 1 e l'angolo in \(O\) è \(\frac{p - q}{2}\), quindi \(OM = \cos\frac{p - q}{2}\).</li>
+  <li>nel triangolo rettangolo \(OMQ\) l'ipotenusa è 1 e l'angolo in \(O\) è \(\frac{p - q}{2}\), quindi \(OM = \cos\frac{p - q}{2}\).</li>
 </ul>
 <p>L'ordinata di \(M\) si può scrivere in due modi, come media e come \(r\sin\theta\). Lo stesso vale per l'ascissa:</p>
 \[ \begin{aligned} \frac{\sin p + \sin q}{2} &= \cos\frac{p - q}{2} \cdot \sin\frac{p + q}{2} \\ \frac{\cos p + \cos q}{2} &= \cos\frac{p - q}{2} \cdot \cos\frac{p + q}{2} \end{aligned} \]
@@ -133,7 +133,7 @@
 <p>Lo stesso calcolo, letto dal prodotto alla somma, dà le formule di Werner:</p>
 <div class="rule-box">
   <p class="tag">Da prodotto a somma (Werner)</p>
-  \[ \begin{aligned} \sin\alpha\cos\beta &= \tfrac{1}{2}(\sin(\alpha + \beta) + \sin(\alpha - \beta)) \\ \cos\alpha\cos\beta &= \tfrac{1}{2}(\cos(\alpha - \beta) + \cos(\alpha + \beta)) \\ \sin\alpha\sin\beta &= \tfrac{1}{2}(\cos(\alpha - \beta) - \cos(\alpha + \beta)) \end{aligned} \]
+  \[ \begin{aligned} 2\sin\alpha\cos\beta &= \sin(\alpha + \beta) \\ &\quad + \sin(\alpha - \beta) \\ 2\cos\alpha\cos\beta &= \cos(\alpha - \beta) \\ &\quad + \cos(\alpha + \beta) \\ 2\sin\alpha\sin\beta &= \cos(\alpha - \beta) \\ &\quad - \cos(\alpha + \beta) \end{aligned} \]
   <p>Si scrivono le due formule di addizione una sotto l'altra e si sommano, o si sottraggono.</p>
 </div>
 <p>Il prodotto mostra gli zeri, come in una scomposizione. La somma si integra e si deriva meglio. In più il prodotto spiega un fenomeno che si sente. Due diapason a 440 e 444 oscillazioni al secondo, suonati insieme, danno</p>
@@ -157,7 +157,7 @@
 <p>Ma queste sono le coordinate polari del punto \((a, b)\) (paragrafo 1.8). Se \(a\) e \(b\) non sono entrambi zero, \(r\) e \(\varphi\) esistono sempre.</p>
 <div class="rule-box">
   <p class="tag">Una sola onda</p>
-  \[ a\sin x + b\cos x = \sqrt{a^2 + b^2}\,\sin(x + \varphi) \]
+  \[ \begin{aligned} & a\sin x + b\cos x \\ &\quad = \sqrt{a^2 + b^2}\,\sin(x + \varphi) \end{aligned} \]
   <p>dove \(\varphi\) è l'angolo polare del punto \((a, b)\). Il massimo è \(\sqrt{a^2 + b^2}\), il minimo il suo opposto.</p>
 </div>
 <ul>

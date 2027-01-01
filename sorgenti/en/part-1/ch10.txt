@@ -1,0 +1,678 @@
+1	Mathematics Manual · Part I · Chapter 10
+2	Functions
+3	So far a formula was a way to find a number. From here on the formula itself becomes the object of study: it has a graph, it can be shifted, squeezed, assembled with others, sometimes traveled backwards. All of calculus is about this object.
+4	What it is for
+5	The temperature changes with the time of day, a tax with income, the volume of a box with the size of a cut. Each time one quantity determines another, and the questions are always the same. For which inputs does it make sense? When does it increase? What is the largest value? Can you get from the result back to the starting data? The idea of a function lets you answer them with the same tools in every case.
+6	The most visible gain is in graphs. If you know the shape of $1$ you can also draw $2$ without computing a table of values, as long as you know what each added number does, and why. The delicate point is that inside the root a “plus” sign shifts to the left. At school it is learned as an oddity; in section 3.1 it has a two-line explanation.
+7	Where it is used later: the exponential and the logarithm (Chapter 11) are a pair of inverse functions; waves (Chapter 12) are a single graph, shifted and stretched; limits, derivatives and integrals (Chapters 16, 17 and 18) are computed on functions, and the most used rule for derivatives requires knowing how to take a composition apart. The sequences of Part 6 open Chapter 16.
+8	Prerequisites
+9	From [[Chapter 1]] you need intervals, ordered pairs, the contrapositive and “there is exactly one”. From [[Chapter 3]] the restrictions, the values for which an expression exists, from [[Chapter 5]] radicals, from [[Chapter 6]] quadratic inequalities and absolute value, from [[Chapter 8]] the coordinate plane and slope. Then five questions. What counts is the why.
+10	Why is a circle not the graph of a function $1$?
+11	Why does the graph of $1$ lie to the right of the graph of $2$, if there is a minus sign?
+12	$1$ simplifies to $2$. Why is it not the same function as $3$?
+13	Why does $1$ have an inverse only if you throw away half of the domain?
+14	To add up $1$ you multiply everything by $2$ and subtract. Where does the idea come from?
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 1.3, 3.1, 4.3, 5.4 and 6.3.
+16	In this chapter
+17	[[What a function is]]
+18	[[Reading a graph]]
+19	[[Transforming a graph]]
+20	[[Combining functions]]
+21	[[Going backwards]]
+22	[[Sequences]]
+23	[[Common mistakes]]
+24	[[Exercises]]
+25	[[Summary sheet]]
+26	[[Final test]]
+27	#What a function is
+28	#A rule that gives exactly one answer
+29	From a square sheet with side 12 cm, four squares of side $1$ are cut away at the corners. Then the edges are folded up: the result is a box without a lid.
+30	On the left the sheet, with the four corners to be removed. On the right the box: the base has side $1$, the height is $2$. Here $3$.
+31	The volume is the area of the base times the height, and it depends only on the cut:
+32	cut $1$ (cm)
+33	volume $1$ (cm³)
+34	With a bigger cut the box gets taller and narrower: the volume first goes up, then down. To each cut there corresponds one volume, and only one.
+35	Definition
+36	A **function** $1$ from a set $2$ to a set $3$ is a rule that assigns to **every** element of $4$ **one and only one** element of $5$.
+37	We write $1$. The element assigned to $2$ is written $3$, “f of x”.
+38	From every starting point there must be one arrow, and only one. In the second diagram two arrows leave the same point, in the third one point has none.
+39	The two requirements concern only the starting points. Nothing is asked of the arrival points: two arrows may end in the same place, and some places may stay empty, as in the first diagram.
+40	Why only one output? Because you must be able to use $1$ in calculations like a number. If $2$ were both 3 and $3$, then $4$ could be 6, 0 or $5$. The choice of the positive root (Chapter 5, section 2.1) is there precisely to make it a function.
+41	The rule does not have to be a formula. “To each word, the number of its letters” is a function from the set of words to $1$. The temperature shown by a thermometer is a function of time, and nobody knows a formula for it.
+42	Three warnings about the notation.
+43	**$1$ is the rule, $2$ is the number that comes out.** The parentheses do not indicate a product: $3$ does not expand into $4$.
+44	**The name of the letter does not matter.** $1$ and $2$ are the same rule: “square the input, then subtract five times the input”.
+45	**The input goes in whole, inside parentheses.** If the input is $1$:
+46	which is not $1$.
+47	When we write $1$, $2$ is called the **independent variable** and $3$ the **dependent variable**: you choose the first, the second is its consequence.
+48	#Domain, codomain, range
+49	The set $1$ of starting points is called the **domain**, and it is part of the function just as much as the rule. In the box the cut must be positive and shorter than half the side: the domain of $2$ is the interval $3$. The formula does not notice. For $4$ it gives $5$, the volume of a box with side $6$ cm. It is the domain that says which questions make sense.
+50	The set $1$ is called the **codomain**: it says where the outputs fall, without guaranteeing that all of it is reached. The values actually reached make up the **range** of $2$, written $3$, which is a subset of the codomain.
+51	Would it not be better to state the range right away? Often you cannot: finding it is a problem in itself. Here is the method. A number $1$ is in the range when the equation $2$, with $3$ as the unknown, has at least one solution in the domain.
+52	Take $1$, $2$. Completing the square (Chapter 2, section 4.6), $3$ becomes
+53	If $1$ there is a negative number on the right, and a square cannot be negative: no solution.
+54	If $1$ there is a solution: $2$.
+55	The range is $1$. Both lines are needed: the first says that there is nothing below 3, the second that from 3 upwards nothing is missing. It is a double inclusion (Chapter 1, section 2.3).
+56	Equal functions
+57	Two functions are equal when they have the same domain, the same codomain, and give the same value at every point of the domain.
+58	So $1$ and $2$ are two different functions, because the first does not exist at 3 (Chapter 3, section 2.4). On the other hand $3$ and $4$ are the same function written in two ways: what counts is the value, not the route taken to compute it.
+59	#The graph, and the vertical line test
+60	The **graph** of $1$ is the set of all pairs $2$, with $3$ in the domain. In the plane these are the points that satisfy the equation $4$ (Chapter 8, section 1.5).
+61	The graph of $1$. Go up from $2$ to the curve, then sideways to the $3$ axis: $4$. The shadow of the curve on the $5$ axis is the domain (yellow), the shadow on the $6$ axis is the range (green). The two axes have different scales.
+62	“Exactly one output” becomes a property of the picture: above or below each $1$ there can be only one point.
+63	Vertical line test
+64	A set of points in the plane is the graph of a function $1$ if and only if every vertical line meets it in at most one point.
+65	The circle $1$ fails the test. At $2$ we have $3$, so $4$ or $5$.
+66	The line $1$ meets the circle twice. Each half, taken by itself, meets it once.
+67	Solving for $1$ gives two functions, one for each half: $2$ above and $3$ below, both with domain $4$.
+68	Drawing a graph “point by point”, starting from a table, leaves a question open: what does the curve do between one computed point and the next? Joining them with a smooth line is a gamble. The properties in Part 2, and later limits and derivatives, are there so that you do not have to take it.
+69	#The natural domain of an expression
+70	When only a formula is given, a convention applies: the domain is the set of __all__ real numbers for which the formula makes sense. It is called the **natural domain**. With the operations seen so far there are two obstacles:
+71	a denominator equal to zero;
+72	a negative number under a root of even index.
+73	Chapters 11 and 12 will add two more, for logarithms and for the tangent. The conditions must all hold together, so they are put into a system (Chapter 4, section 3.4). For
+74	we need $1$, that is $2$ or $3$ (Chapter 6, section 3.3), and $4$. The domain is
+75	With a root inside another, start from the innermost one, which is computed first. In $1$ we first need $2$. Then we need $3$, that is $4$, that is $5$. The domain is $6$.
+76	Two warnings:
+77	the conditions are written on the original formula, before simplifying: simplifying cancels exactly the factor that produced them;
+78	a concrete problem can restrict the natural domain. That of $1$ is $2$, that of the box is $3$.
+79	The conditions can even be incompatible: $1$ requires $2$ and $3$. The domain is empty, and the formula describes nothing.
+80	#Piecewise functions
+81	A tax with brackets: 20% on the first €10,000 of income, 30% on the part above 10,000. With $1$ and $2$ in thousands of euros:
+82	Two formulas, a single function: for each $1$ one of the two conditions holds, and only one. A function written this way is said to be **defined piecewise**. The pieces must form a partition of the domain (Chapter 1, section 2.7): if they overlapped, an input could have two outputs.
+83	On the left $1$: at €10,000 the slope changes, not the value. On the right a wrong reading, 30% on the whole income: the tax would jump from €2,000 to €3,000. A filled dot belongs to the graph, an open one does not.
+84	The graph disproves the idea that “moving into the higher bracket” can leave you earning less. Going from €10,000 to €11,000 you pay €300 more and keep €700.
+85	Three piecewise functions come up so often that they have their own symbol.
+86	**Absolute value:** $1$ if $2$, $3$ if $4$. It is the distance from zero (Chapter 6, section 6.1).
+87	**Sign:** $1$ is 1 if $2$, $3$ if $4$, and 0 if $5$.
+88	**Floor:** $1$ is the greatest integer not exceeding $2$. So $3$ and $4$, but $5$: it is the first integer you meet going left, not what is left after erasing the digits after the decimal point. It is a function of a number, and should not be confused with the whole part of an algebraic fraction (Chapter 3, section 4.1), which is a polynomial.
+89	Absolute value, sign, floor. At each jump the filled dot says what the value is: without it, there would be two points on the same vertical line, or none.
+90	#Reading a graph
+91	The running example of this part is $1$. Every property can be read off the picture and can be proved with a calculation. The picture suggests, the calculation confirms.
+92	#Zeros and sign
+93	A **zero** of $1$ is a number $2$ with $3$: there the graph touches the $4$ axis. There can be many zeros. The $5$ axis, instead, is met at most once, at the point $6$, because $7$ has only one output.
+94	To find the zeros, factor:
+95	The zeros are $1$, 0 and $2$. The sign comes from the sign chart of the three factors (Chapter 4, section 3.5).
+96	$1$. Green where the graph is above the $2$ axis, that is $3$; red where it is below, that is $4$.
+97	The inequality $1$ and the question “where is the graph above the $2$ axis?” are the same thing. The answer is $3$.
+98	#Increasing and decreasing
+99	A graph is read from left to right. Let $1$ be an interval contained in the domain.
+100	$1$ is **increasing** on $2$ if for all $3$ and $4$ in $5$: $6$ implies $7$.
+101	It is **decreasing** on $1$ if $2$ implies $3$.
+102	A function that is increasing, or decreasing, is called **monotonic**.
+103	If flat stretches are allowed, with $1$ in place of $2$ between the values, we say **nondecreasing**: this is the case of the floor. Some books use other words, “strictly increasing” for the first and “increasing” for the second.
+104	The definition is about __all__ pairs $1$, so it cannot be checked with a table. We study the sign of $2$. For $3$, using the difference of cubes (Chapter 2, section 4.7):
+105	If $1$ the first factor is positive, and the second decides the sign.
+106	**If $1$:** $2$, while $3$ and $4$ are greater than 1. The sum of the three exceeds 3, the factor is positive: $5$ increases on $6$.
+107	**If $1$:** $2$, $3$ and $4$ are at most 1. The sum reaches 3 only if all three equal 1, that is if $5$ and $6$ coincide, and here they are different. The factor is negative: $7$ decreases on $8$.
+108	**If $1$:** $2$, while $3$ and $4$ are greater than 1. The factor is positive: $5$ increases on $6$.
+109	Three chords of the graph. Where the function increases every chord goes up, where it decreases every chord goes down.
+110	The segment joining two points of a graph is called a **chord**. Its slope is the rise divided by the run:
+111	This ratio is called the **average rate of change** of $1$ between $2$ and $3$: it says how much the output changes, on average, for each unit of input. “Increasing” means that all chords go up. When we let $4$ approach $5$, the average rate of change will become the derivative (Chapter 17, section 1.2).
+112	The words “on an interval” are necessary. The function $1$ is decreasing on $2$ and on $3$, but not on its whole domain: $4$, and yet $5$ is __less__ than $6$. Between one branch and the other the graph breaks off and starts again higher up.
+113	#Maxima, minima, bounded functions
+114	The highest point on the graph of the box is $1$. The number 128, which is a volume, is called the **maximum** of $2$. The number 2, which is a cut, is called a **maximum point**. In general $3$ is the maximum of $4$ if $5$ for every $6$ in the domain, and it is the **minimum** if $7$ for every $8$.
+115	How do we know that the maximum is exactly 128, and not a slightly larger number near $1$? We study how much is missing to reach 128:
+116	For $1$ the difference is zero, so $2$ is a factor. Dividing twice by synthetic division (Chapter 2, section 5.5):
+117	In the domain $1$ is less than 6, so on the right there is a product of numbers that are never negative. Then $2$ always, with equality only for $3$. Here the candidate 2 was suggested by the table; the way to find it without guessing is the derivative (Chapter 17, section 3.1).
+118	The function $1$ has no maximum, because for large $2$ it exceeds any number. But on a whole stretch around $3$ no value is larger than $4$: first the graph goes up, then down. We say that $5$ is a **local maximum** point: $6$ for all $7$ in the domain close enough to $8$. In the same way 1 is a **local minimum** point, with value $9$. When the two need to be told apart, the maximum over the whole domain is called **absolute**.
+119	A function is **bounded** if its graph lies entirely within a horizontal strip: there are two numbers $1$ and $2$ with $3$ for every $4$. If only the second inequality holds it is **bounded above**, if only the first, **bounded below**. Being bounded does not mean having a maximum:
+120	$1$ always stays below the line $2$ and gets as close to it as you like. There is a minimum, and it is 0. There is no maximum. The two axes have different scales.
+121	A positive number is always subtracted from 1, so $1$. But the farther $2$ is from zero, the smaller that number: whatever value you take, farther to the right there is a larger one. The number 1 is not a maximum, because it is never reached. It will get another name, supremum, in Chapter 21, section 2.6.
+122	#Even, odd
+123	The graph of $1$ is identical to the right and to the left of the $2$ axis: $3$ and $4$ give the same output. The graph of $5$ repeats on the left, but upside down: $6$ gives the opposite output.
+124	Let $1$ be a function whose domain contains $2$ whenever it contains $3$.
+125	$1$ is **even** if $2$ for every $3$: graph symmetric about the $4$ axis.
+126	$1$ is **odd** if $2$ for every $3$: graph symmetric about the origin.
+127	On the left an even function: along with $1$ there is $2$. On the right an odd one: along with $3$ there is $4$, on the other side of the origin and at the same distance.
+128	The names come from the exponents: by the rule of signs $1$ is $2$ if $3$ is even, $4$ if $5$ is odd. A sum of even powers is even, a sum of odd powers is odd: $6$ is odd.
+129	Most functions are neither even nor odd. For $1$ we have $2$ and $3$: they are neither equal nor opposite. “Not even” does not mean “odd”, unlike what happens with integers.
+130	If an odd function is defined at 0, its value there is 0. Indeed $1$, and the only number equal to its opposite is 0.
+131	Symmetry halves the work: study the function for $1$ and the rest follows. The axis can also be another vertical line $2$: in that case $3$ for every $4$. The parabola $5$ has axis $6$, because at distance $7$ from 2, on either side, its value is $8$.
+132	#Periodic functions
+133	What day of the week will it be in 100 days? Since $1$, the same as in 2 days. The function that assigns to each date its day of the week repeats every 7.
+134	A function is **periodic** with period $1$ if, for every $2$ in the domain, $3$ is also in the domain and $4$. An example with numbers is the **fractional part**, what remains of a number after removing its floor: $5$.
+135	The fractional part $1$ has period 1. The graph shifted by 1 lands back on itself.
+136	Adding 1 to $1$ also increases the floor by 1, and in the difference the two 1s cancel:
+137	If $1$ is a period, so are $2$, $3$ and so on. “The period” means the smallest one, when it exists. For a constant function every $4$ works, and there is no smallest one.
+138	Knowing a periodic function on a stretch of length $1$ means knowing it everywhere. To compute it far away, subtract $2$ as many times as needed, as in division with remainder. The waves of Chapter 12 are all of this kind.
+139	#The family of powers
+140	Many graphs in the following chapters come from a few basic shapes. The first group is the powers, $1$ with $2$ a positive integer.
+141	On the left even exponents, on the right odd exponents. All the curves pass through $1$, and there they swap places: before 1 the larger exponent is below, after 1 it is above.
+142	They all pass through $1$ because $2$. The swap has a simple reason: to raise the exponent by 1 you multiply by $3$. If $4$ is between 0 and 1 the result decreases, if $5$ is greater than 1 it increases.
+143	**$1$ odd:** $2$ is increasing on all of $3$.
+144	**$1$ even:** $2$ is increasing on $3$ and decreasing on $4$.
+145	The reason, for $1$: in $2$ you multiply $3$ numbers that are all larger than those in $4$, so $5$. To the left of zero, symmetry decides. If $6$ is even the graph is mirrored in the $7$ axis, and a climb seen in the mirror is a descent. If $8$ is odd the graph makes a half-turn around the origin, and a climb rotated by a half-turn is still a climb.
+146	On the left the reciprocals of the powers, on the right the roots.
+147	**$1$** does not exist at 0. The reciprocal of a large number is small, that of a small number is large: for $2$ the curve goes down, far away it flattens onto the $3$ axis, near zero it exceeds any number. To have $4$ it is enough to take $5$. On the left, parity decides again.
+148	**$1$** exists for $2$ if $3$ is even, for every $4$ if $5$ is odd (Chapter 5, section 2.2). It always increases, but with more and more effort: $6$ reaches 2 at $7$, 10 at $8$, 100 at $9$. It has the shape of a power flipped over, and the reason is in section 5.3.
+149	#Solving an equation by looking at two graphs
+150	The equation $1$ asks for which $2$ two functions give the same value. These are the x-coordinates of the points the two graphs have in common.
+151	How many solutions does $1$ have? On the right there is a constant function, whose graph is a horizontal line. As $2$ varies the line goes up and down.
+152	The solutions of $1$ are the points where the curve is at height $2$.
+153	Three solutions if $1$, two if $2$ or $3$, one in the other cases. The numbers 2 and $4$ are the local maximum and minimum. We have counted the solutions without finding them: to find them, Chapter 6 had no method.
+154	Approximate values can also be read from the graph, and a calculation can narrow them down. For $1$ the positive solution is a little below 2: $2$ and $3$, so it lies between 1.87 and 1.88. The reasoning uses the fact that an unbroken curve, to get from below level 1 to above it, must cross it. It seems to need no proof, but it is a theorem, and it is proved in Chapter 16 (section 4.3).
+155	The picture helps even when calculation is enough. For $1$, squaring gives $2$, with solutions 1 and 4. But $3$, while $4$.
+156	The line meets $1$ only at $2$. At $3$ it meets $4$, the other half.
+157	The false solution does not come out of nowhere. Squaring makes $1$ and $2$ the same thing, and the squared equation collects the solutions of both (Chapter 6, section 5.1).
+158	Inequalities can be read this way too: $1$ asks where the curve is above the line, that is $2$.
+159	#Transforming a graph
+160	A ball thrown upwards at 20 meters per second is, after $1$ seconds, at height $2$ meters (the acceleration of gravity is rounded to 10 m/s²). It starts from 0, reaches 20 meters after 2 seconds, is back on the ground after 4: the domain is $3$. Every transformation in this part is something done to the ball, to the clock or to the measuring stick.
+161	#Shifting, and why f(x − h) moves right
+162	A second ball is thrown in the same way, but 3 seconds later. How high is it when the clock reads $1$? It has been in flight for only $2$ seconds, so its height is $3$.
+163	The second ball does the same things as the first, 3 seconds later. The highest point moves from $1$ to $2$. The two axes have different scales.
+164	The graph is the same, shifted to the **right**: everything happens later. The minus sign is in the computation of the flight time, that is in going from the clock to the ball's own stopwatch. On the clock the delay is a plus.
+165	The same reasoning works for any function. Let $1$ be a point on the graph of $2$. At which $3$ does the new function $4$ have the same height? Where the input of $5$ is again $6$:
+166	The formula takes 3 away from the input; to give the same result, the input must start with 3 more. The point $1$ goes to $2$.
+167	Vertically there is nothing to compensate. A ball thrown from a balcony 5 meters high is at height $1$: the 5 is added to the output, after $2$ has already done its work, and $3$ rises to $4$.
+168	Translations
+169	The graph of $1$ is the graph of $2$ shifted $3$ to the right and $4$ up. With negative $5$ or $6$ the shift is to the left or downwards.
+170	The difference in behavior between $1$ and $2$ is only apparent. If we write
+171	the two coordinates are treated in the same way, each reduced by its own shift. The “plus $1$” appears only because $2$ has been isolated.
+172	The domain shifts with the graph: $1$ requires $2$, that is $3$.
+173	Two familiar formulas are cases of this rule. The line $1$ (Chapter 8, section 2.4) is $2$ shifted so that the origin lands at $3$. The parabola $4$ (Chapter 9, section 3.2) is $5$ with its vertex moved to $6$.
+174	#Stretching and squeezing
+175	The throw was filmed, and the film is played at double speed. After $1$ seconds of playback you see the instant $2$ of the throw: on the screen the height is $3$. Everything ends in 2 seconds instead of 4, so the graph is **squeezed** to half its width. In slow motion, at half speed, the height is $4$ and the graph stretches to double the width.
+176	The throw, the film at double speed (green) and the slow-motion one (yellow). The maximum height does not change: what changes is when it is reached.
+177	With a general point: $1$ has height $2$ where $3$, that is $4$. The formula doubles the input, and the input compensates by halving. It is the same mechanism as in section 3.1.
+178	Outside there is again nothing to compensate: $1$ doubles every height, and $2$ goes to $3$.
+179	Stretches
+180	With $1$ and $2$:
+181	$1$: heights are multiplied by $2$. The points on the $3$ axis stay put.
+182	$1$: distances from the $2$ axis are divided by $3$. The point on the $4$ axis stays put.
+183	For some functions the two operations blend into each other. $1$: squeezing the root horizontally to a quarter, or doubling it vertically, gives the same curve. Not so with the ball: $2$ reaches 20 meters, $3$ reaches 40.
+184	A change of units is a stretch. If time is measured in minutes, $1$ minutes are $2$ seconds, and the height is $3$: the same throw, drawn 60 times narrower.
+185	#Reflecting
+186	With a factor of $1$ the same two arguments apply.
+187	**$1$** changes the sign of the output: $2$ goes to $3$. It is the mirror image in the $4$ axis.
+188	**$1$** changes the sign of the input: $2$ gives $3$, and the point goes to $4$. It is the mirror image in the $5$ axis.
+189	**$1$** does both: $2$. It is a half-turn around the origin.
+190	The four versions of $1$, one for each quadrant. The point $2$ goes to $3$, $4$ and $5$.
+191	$1$ is not the root of a negative number. Its domain is $2$, and there $3$ is positive or zero.
+192	The definitions of section 2.4 can be reread like this: a function is even if the mirror image in the $1$ axis leaves it unchanged, odd if the half-turn leaves it unchanged.
+193	#&vert;f(x)&vert; and f(&vert;x&vert;)
+194	The absolute value can be outside or inside. With the example $1$:
+195	**$1$** acts on the output. Where $2$ nothing changes, where $3$ the height changes sign. The part of the graph that was below the $4$ axis is flipped above it.
+196	**$1$** acts on the input. For $2$ nothing changes. For $3$ you compute $4$, that is the value at the opposite point. The left half of the graph is thrown away, and in its place goes the mirror image of the right half.
+197	$1$, then $2$, then $3$. In green the new pieces, dashed in red those that disappear.
+198	$1$ is always an even function, because $2$. What $3$ did on negative numbers no longer matters: $4$ never asks for it.
+199	#Several transformations: order matters
+200	**Outside**, the order is that of the operations. In $1$ every height is first doubled, then raised by 3. In $2$ it is first raised by 3, then doubled: the result is $3$, a different graph.
+201	**Inside**, the order is reversed, and this is where almost all mistakes arise. How do you get $1$ from $2$? Follow a point. The height $3$ is found where $4$, and solving:
+202	They are the same number, but they describe two routes.
+203	**First plus 6, then divided by 2:** shift right by 6, then squeeze to half.
+204	**First divided by 2, then plus 3:** squeeze to half, then shift right by 3.
+205	The wrong route mixes them: squeeze, then shift by 6. It gives $1$.
+206	The throw lasts from 0 to 4 (blue). The first two routes go through different intermediate graphs (yellow) and arrive at the same one, from 3 to 5 (green). The third ends up elsewhere (red).
+207	The film helps to remember it. If it starts with 6 seconds of waiting before the throw and is played at double speed, the waiting is halved too: on the screen it lasts 3 seconds.
+208	So as not to have to think it through every time, factor out the coefficient of $1$ and read the stretches first, then the shifts.
+209	Procedure
+210	Write the function in the form
+211	The point $1$ on the graph of $2$ goes to the point
+212	First divide $1$ by $2$ and multiply $3$ by $4$, then add $5$ and $6$. With negative $7$ or $8$ the reflection is included in the sign.
+213	The reason is the usual calculation: $1$ gives $2$.
+214	An example: $1$. Inside the root factor out $2$, getting $3$. So $4$, $5$, $6$, $7$. Three convenient points of $8$, namely $9$, $10$ and $11$, go to $12$, $13$ and $14$.
+215	From $1$ (blue) to $2$ (green): mirrored, doubled in height, shifted 4 to the right and 1 down.
+216	**Check** on the formula: for $1$ it gives $2$. The domain is $3$, the range $4$, and both can be read from the starting point of the curve.
+217	#Combining functions
+218	#Sum, product, quotient
+219	Operations between functions are carried out one input at a time: $1$, and in the same way for $2$ and $3$. The domain is the set of those $4$ that work for both; for the quotient the zeros of $5$ are also removed.
+220	On the graph, adding two functions means adding the heights.
+221	$1$ for $2$. On top of the line $3$ is placed, at each point, the height of $4$ (yellow).
+222	The picture says where to look. Near zero almost only $1$ counts, far away the curve approaches the line, in between there is a lowest point. For $2$ the value is 2, and it is the minimum:
+223	The **sum** of two increasing functions is increasing: if $1$, adding $2$ and $3$ gives $4$. For the **product** this is not true: $5$ is increasing on $6$, $7$ is not.
+224	With parity the product follows the rule of signs. Odd times odd gives even, because the two minus signs cancel: $1$. Even times odd gives odd.
+225	#Composition
+226	A shop offers a 20% discount, and you also have a €10 voucher. Is it better to apply the discount first or the voucher first? The two functions are $1$ and $2$. Either way the output of the first becomes the input of the second:
+227	With the discount first you pay €2 less, whatever the price. In the other order the discount also shrinks the voucher, which is then worth €8 instead of 10.
+228	Composition
+229	First $1$ acts, then $2$ acts on the output of $3$. It reads “g composed with f”, or “g after f”.
+230	The notation runs from right to left, opposite to the order of execution: the first to act is the one closest to $1$.
+231	To get the formula, put the __whole__ of $1$ in place of the variable of $2$. With $3$ and $4$:
+232	The transformations of Part 3 are compositions too. In $1$ the operations inside act __before__ $2$, on the input, and move the graph horizontally. Those outside act __after__, on the output, and move it vertically.
+233	#Order and domain
+234	$1$ and $2$ are usually two different functions, like the discount and the voucher. The grouping, on the other hand, does not matter: $3$, because on both sides you first apply $4$, then $5$, then $6$.
+235	The domain requires more care. To reach $1$ the number $2$ must pass two checks, one after the other.
+236	Domain of a composite function
+237	$1$ is in the domain of $2$ if:
+238	1. $1$ is in the domain of $2$;
+239	2. the output $1$ is in the domain of $2$.
+240	With $1$ and $2$ everything passes the first check. The second asks for $3$.
+241	The green band is the domain of $1$. The input 1 comes out at height 3, inside the band, and passes. The input 2.5 comes out at $2$, outside, and stops. Those between $3$ and 2 pass: this is the domain of $4$.
+242	The second check is a condition on the outputs of $1$, that is on the heights. But what it restricts are the inputs: you go back to the $2$ axis through the graph.
+243	The domain is decided on the chain of operations, not on the simplified formula. Two cases show the difference.
+244	**Root, then square.** $1$ first of all requires $2$. Where it exists it equals $3$, but for $4$ the chain stops at the first step, while the function $5$ gives $6$. In the other order, $7$ exists for every $8$ and equals $9$ (Chapter 5, section 2.1). The same two operations give two functions with different domains and different values.
+245	**A condition that disappears.** With $1$ and $2$:
+246	The final formula rules out only $1$. The chain also rules out $2$, because $3$ cannot be computed, and what comes after has nothing to work on. The domain is $4$. It is the same reason why the restrictions of an algebraic fraction do not disappear when you simplify (Chapter 3, section 2.4).
+247	#Taking a function apart
+248	To differentiate a composition (Chapter 17, section 2.7) you will need the reverse path: given the formula, find the pieces. The method is to imagine computing it for a number and to note the order of the operations. For $1$ with $2$ you find 9, then 10, then $3$. The **last** operation is the **outer** function, everything that comes before it is the **inner** function:
+249	Formula
+250	Last operation
+251	Outer
+252	Inner
+253	fifth power
+254	reciprocal
+255	cube
+256	a product
+257	two factors: $1$ and $2$
+258	In the last row the final operation joins two quantities that both depend on $1$: it is a product of functions (4.1). Only the second factor, by itself, is a composition.
+259	The decomposition is not unique. $1$ can also be split into three: square, add 1, take the root. You choose the one you need.
+260	The same order, traveled backwards, solves equations. In $1$ the last operation is undone first: subtract 3 and 6 remains, divide by 2 and 3 remains, square and 9 remains, add 1. So $2$. This is what you always do when you isolate the unknown (Chapter 4, section 1.3). Part 5 says when an operation can be undone.
+261	#Going backwards
+262	#Injective, surjective, bijective
+263	A box made from the usual sheet has volume 100 cm³. How big was the cut? The equation is $1$. One solution is 1, already in the table, so the polynomial factors:
+264	The other two solutions are $1$, about 3.21 and 7.79. The last one is outside the domain. Two different cuts remain, 1 cm and about 3.21 cm, with the same volume: **you cannot get from the volume back to the cut**. From a temperature in degrees Fahrenheit, on the other hand, you can always get back to the one in degrees Celsius. What distinguishes the two cases?
+265	Definitions
+266	A function $1$ is:
+267	**injective** if different inputs give different outputs: $1$ implies $2$;
+268	**surjective** if every element of $1$ is the output of some input, that is if the range is the whole codomain;
+269	**bijective** if it is injective and surjective.
+270	The three words count the solutions of an equation. For every $1$ in $2$, the equation $3$ has __at most__ one solution if $4$ is injective, __at least__ one if it is surjective, __exactly__ one if it is bijective. On the graph you count the meetings with horizontal lines.
+271	A horizontal line meets the graph of $1$ in only one point: injective. It can meet that of $2$ in three points: three inputs, the same output.
+272	The __vertical__ line checks that the function is a function. The __horizontal__ one checks that you can go back.
+273	To prove that a function is injective it is convenient to use the contrapositive (Chapter 1, section 3.5): if $1$, then $2$. With $3$ we start from
+274	which is $1$ multiplied by the two denominators. Expanding:
+275	$1$ and $2$ cancel, $3$ remains, so $4$. To disprove injectivity, instead, one pair is enough: for $5$, 3 and $6$.
+276	Surjectivity depends on the declared codomain. The function $1$ from $2$ to $3$ is not surjective, because $4$ is never reached. From $5$ to $6$ it is. Taking the range as the codomain, every function becomes surjective: when you want to go back, the real obstacle is injectivity.
+277	#The inverse function
+278	From Celsius to Fahrenheit: multiply by 1.8, then add 32. To go back, subtract 32, then divide by 1.8. Opposite operations, in reverse order: you take off your shoes first and then your socks.
+279	Inverse function
+280	If $1$ is bijective, its **inverse** $2$ assigns to each $3$ in $4$ the only $5$ in $6$ with $7$:
+281	So $1$ for every $2$ in $3$, and $4$ for every $5$ in $6$.
+282	The hypothesis is exactly what is needed for $1$ to be a function: “surjective” guarantees that there is an $2$, “injective” that there is only one.
+283	To find the formula, solve $1$ for $2$. With the function of the previous section:
+284	The last step requires $1$. For $2$ the second line becomes $3$: the value 2 is never reached. So $4$ is bijective from $5$ to $6$. Usually one goes back to calling the input $7$, and writes $8$. **Check:** $9$ and $10$.
+285	For a single value the formula is not needed, and sometimes one cannot write it. If $1$, which is invertible (section 5.5), $2$ is the number that gives 10. It is 2, because $3$.
+286	Watch the notation: **$1$ is not $2$**. The exponent $3$ indicates the inverse with respect to composition, not with respect to multiplication. For $4$ the inverse is $5$, while $6$ is $7$.
+287	Shoes and socks apply to every composition of invertible functions: $1$. The last to act is the first to be undone.
+288	#The graph of the inverse
+289	$1$ and $2$ are the same information, read in the two directions. So the inverse does not need a new curve: the graph of $3$, read starting from the $4$ axis instead of the $5$ axis, is already its graph.
+290	But by habit the input goes on the horizontal axis. So we swap the two axes, and each point $1$ becomes $2$.
+291	On the left the graph of $1$, with $2$: from 2 to 3 is $3$ (blue), from 3 to 2 is $4$ (green). On the right, in green, the graph of $5$ with the input on the horizontal axis.
+292	Swapping the coordinates is a reflection, and the line that acts as the mirror is $1$. Take $2$ and $3$, with $4$.
+293	The segment joining them has slope $1$. The line $2$ has slope 1. The product is $3$: they are perpendicular (Chapter 8, section 2.7).
+294	The midpoint is $1$, whose two coordinates are equal: it lies on the line $2$.
+295	So the line $1$ cuts the segment in half and at a right angle, which is what a mirror does. If $2$ the point is already on the line, and does not move.
+296	Graph of the inverse
+297	$1$ is on the graph of $2$ if and only if $3$ is on that of $4$. The two graphs are symmetric about the line $5$.
+298	Swapping the axes gives three more things:
+299	the domain of $1$ is the range of $2$, and the range of $3$ is the domain of $4$;
+300	the vertical line test for $1$ is the horizontal line test for $2$;
+301	a line of slope $1$ becomes a line of slope $2$, because rise and run trade places. Where $3$ is almost flat, $4$ is steep: this is why $5$ starts off vertically. It will come back in Chapter 17, section 2.8.
+302	#Restricting the domain
+303	$1$ is not injective on $2$, and it has no inverse: to 9 it would have to assign both 3 and $3$. But each of the two halves of the parabola, taken by itself, passes the horizontal line test.
+304	The right half of the parabola (blue) has $1$ as its inverse. The left half (yellow) has $2$ as its inverse. The whole parabola, with the axes swapped, fails the vertical line test.
+305	Restrict the domain to $1$, or to $2$, and the inverse exists. It is a choice, and the usual one keeps the right half: it is the same choice that defined the square root. With sine, cosine and tangent the same will have to be done (Chapter 12, section 2.4).
+306	The choice explains $1$. The root is the inverse of the right half, and $2$ is not there: the root answers with the only number in the right half whose square is 9.
+307	An example with calculations: $1$ restricted to $2$. The completed square gives $3$, so $4$. The domain decides the sign: if $5$, $6$ is not negative and we take the plus.
+308	Keeping instead $1$ we get $2$. In both cases the domain of the inverse is $3$, that is the range of $4$ found in section 1.2.
+309	#Monotonic, therefore injective
+310	If $1$ is increasing and $2$, one of the two is smaller, say $3$. Then $4$, so the outputs are different. With a decreasing function only the direction changes.
+311	Theorem
+312	A monotonic function is injective. Its inverse, defined on the range, is monotonic in the same sense.
+313	The second part, for $1$ increasing. Let $2$ be two outputs, and $3$, $4$ their inputs. If we had $5$, then $6$, that is $7$: a contradiction. So $8$, and $9$ is increasing.
+314	The theorem lets us solve equations for which there is no method. The function $1$ is the sum of two increasing functions, so it is increasing (section 4.1) and injective: $2$ has at most one solution. The number 2 works, so it is the only one.
+315	The converse is false: $1$ is injective, but it is not monotonic on its domain (section 2.2). It is true for functions defined on an interval and with no breaks in the graph; the proof uses the intermediate value theorem (Chapter 16, section 4.4).
+316	**Composition.** An increasing function preserves order, a decreasing one reverses it. Applying two in a row, you reason as with signs: two reversals cancel, a single one remains. For example, for $1$, $2$ is increasing and the reciprocal, on positive numbers, is decreasing: $3$ is decreasing.
+317	#Applying a function to both sides
+318	In solving an equation you always make the same move: you apply a function to both sides. Adding 3, multiplying by 2, squaring are functions. When is the move legitimate?
+319	From $1$ there always follows $2$, because one input gives only one output. To go back, from $3$ to $4$, you need $5$ to be injective. If it is not, the new equation may have extra solutions (Chapter 1, section 3.6).
+320	With inequalities it is not enough for $1$ to be injective, it must be monotonic. If $2$ is increasing, from $3$ there follows $4$. Conversely, if $5$ it cannot be that $6$, nor that $7$, which would give $8$. That leaves $9$.
+321	Rule
+322	With $1$ and $2$ in the domain of $3$:
+323	$1$ injective: $2$.
+324	$1$ increasing: $2$.
+325	$1$ decreasing: $2$.
+326	The rules learned one at a time are all here:
+327	On both sides
+328	The function
+329	The direction
+330	add $1$
+331	increasing
+332	stays
+333	multiply by $1$
+334	multiply by $1$
+335	decreasing
+336	flips
+337	cube
+338	square
+339	increasing only on $1$
+340	stays, if both sides are $1$
+341	take the reciprocal
+342	decreasing on $1$
+343	flips, if both sides are $1$
+344	The third row is the rule for inequalities (Chapter 4, section 3.2), the fifth is the rule for inequalities with roots (Chapter 6, section 5.4). Chapter 11 will add exponentials and logarithms, with the same question: is the function increasing or decreasing?
+345	#Sequences
+346	#Functions that start from the natural numbers
+347	A **sequence** is a function whose domain is the natural numbers, all of them or from a certain point on. To each position $1$ there corresponds a number, written $2$ instead of $3$. $4$ is called the **index**, $5$ the **term**. The graph consists of isolated points: between $6$ and $7$ there is nothing.
+348	It can be described in two ways.
+349	**Explicit formula:** $1$. The hundredth term is 10,000, without computing the others.
+350	**Recursive formula:** the first term, and the rule for passing from one to the next. With $1$ and $2$ we get 1, 3, 7, 15, 31… For the hundredth you have to go through all of them.
+351	The recursive formula says how the sequence is born, the explicit one how much it is worth. Going from the first to the second is often the real problem. Here the terms are the powers of 2 minus 1, and the guess is $1$. To confirm it we check the same two things that define the sequence. The start: $2$. The step:
+352	Same start and same rule for moving on: all the terms coincide. This way of reasoning is called induction, and it is the subject of Chapter 20 (Part 3).
+353	The first terms, instead, are not enough. 2, 4, 8 can continue with 16, if the rule is $1$, or with 14, if the rule is $2$, with $3$. What is needed is the rule, not the beginning (Chapter 1, section 4.2).
+354	“Increasing” and “bounded” mean the same things as before. For increase it is enough to compare each term with the next, because the inequalities chain together: $1$ An example is $2$:
+355	It is increasing, and it is bounded, because it always stays below 1. Where does it end up? This is the question Chapter 16 begins with.
+356	#Arithmetic progressions
+357	A gym charges a €30 sign-up fee and €12 a month. After $1$ months you have spent $2$ euros. A sequence that adds the same number $3$ every time is called an **arithmetic progression**, and $4$ is its **common difference**.
+358	Arithmetic progression
+359	If you start counting from 1: $1$.
+360	From position 0 to position $1$ there are $2$ steps, from position 1 to position $3$ there are $4$: between 10 posts in a row there are 9 gaps. The points of the graph lie on a line of slope $5$ (Chapter 8, section 2.3).
+361	What is $1$? Let us draw the sum as a staircase, and set next to it a second, identical staircase, turned upside down.
+362	$1$, twice: the blue staircase and the yellow one form a rectangle with base 6 and height 7. Each staircase is worth $2$.
+363	For $1$ it comes to 5050. The story goes that Gauss did the calculation this way, as a child, in class.
+364	Why do the two staircases fit together? Going from one column to the next, the blue staircase goes up one step and the yellow one goes down one step, so the total height stays the same. The same thing happens with any arithmetic progression: one goes up by $1$, the other goes down by $2$. The height of the rectangle can be read in the first column, where you find the first term and, upside down, the last.
+365	Sum of an arithmetic progression
+366	Number of terms, times the average of the first and the last.
+367	For $1$ the common difference is 3. From 5 to 62 there are $2$ steps, so there are 20 terms. The sum is $3$.
+368	The first $1$ odd numbers, from 1 to $2$, give $3$: adding them you always get a square.
+369	#Geometric progressions
+370	A sequence that __multiplies__ every time by the same number $1$ is called a **geometric progression** with common ratio $2$. This is the case of compound interest (Chapter 0, section 6.7), with $3$.
+371	What is $1$? The upside-down staircase does not help here. With 1, 2, 4, 8, 16, pairing first and last gives 17, then $2$, then $3$: the height of the columns changes, and no rectangle comes out.
+372	But the underlying idea can be saved. The sum can be computed if we find a **second copy** of $1$ which, set next to the first, makes almost everything disappear. In an arithmetic progression the right copy is the upside-down one. In a geometric one each term is $2$ times the previous one. So by multiplying the __whole__ sum by $3$, each term takes the place of the next: the right copy is $4$, that is the same sum, slid over by one place.
+373	Multiplying by $1$ slides the row over by one place. In yellow the common terms, which cancel in the subtraction. The two ends remain.
+374	On the left, factor: $1$. If $2$ we can divide.
+375	Sum of a geometric progression
+376	It holds for $1$. The exponent $2$ is the **number of terms**. If the first term is $3$ instead of 1, factor out $4$ and multiply everything by $5$.
+377	For $1$ the formula does not exist, but it is not needed: it is 1 added $2$ times.
+378	With $1$ and $2$: $3$, and $4$. The sliding is not new. It is what turned $5$ into a fraction, by multiplying by 10 (Chapter 0, section 3.3), and the chain of cancellations in $6$ (Chapter 2, section 4.7).
+379	**Regular deposits.** €100 at the start of each year, at 4% compound interest. After 10 years the last deposit has been in for one year and is worth $1$, the one before it $2$, and so on back to the first. There are 10 terms, with first term 104 and common ratio 1.04:
+380	The deposits amounted to €1,000.
+381	**When $1$ lies between $2$ and 1** the powers get smaller and smaller, and it is convenient to write the formula with the signs changed top and bottom, $3$. The case $4$ can be seen by cutting up a square.
+382	A square of area 1. Each piece is half of what was left. What is missing, dashed, is always equal to the last piece placed.
+383	This is the formula with first term $1$ and $2$ terms. The sum never reaches 1, and it gets as close to it as you like. What it means to add __infinitely many__ terms, and in what sense the total is 1, will be told in Chapter 16 (section 1.7).
+384	#Summation notation
+385	The dots leave you to guess the rule. There is a notation that states it:
+386	It reads “the sum, for $1$ from 1 to $2$, of $3$”. Below is the first value of $4$, above the last, on the right the term to be added. The two previous formulas become
+387	The letter $1$ is a temporary name, which does not exist outside the sum: $2$ and $3$ are the same number, which depends only on $4$.
+388	Reordering the terms and factoring out a common factor are properties of ordinary sums. In the new notation they become:
+389	Rules
+390	For example $1$, where 210 is the sum of the numbers from 1 to 20. Products, instead, cannot be split: $2$ for $3$ from 1 to 2 gives $4$, while $5$.
+391	The mechanism that made the geometric sum possible has a name. A sum is **telescoping** if each term is a difference, and each piece cancels with one from the neighboring term. For example $1$ (Chapter 3, section 4.2), so:
+392	What is left open
+393	The arguments with dots, throughout Part 6, are correct but they say “and so on”. The rigorous form is induction, in Chapter 20, section 3.2.
+394	The graphs have been drawn as unbroken curves, and from that we have read that the intermediate values are reached: for example that the volume of the box takes __all__ values between 0 and 128. This is guaranteed by a theorem in Chapter 16, section 4.4.
+395	#Common mistakes
+396	Treating f as a factor
+397	Wrong
+398	With $1$: $2$
+399	Right
+400	How to notice it: with $1$ we have $2$, while $3$.
+401	Confusing “function” and “injective”
+402	$1$ is not a function, because 3 and $2$ give the same value.
+403	It is a function: each input has only one output. It is not injective.
+404	How to notice it: ask which way the points are counted. Vertical line for “function”, horizontal for “injective”.
+405	Shifting in the direction of the sign
+406	The graph of $1$ is the parabola $2$ shifted 3 to the right.
+407	It is shifted 3 to the **left**.
+408	How to notice it: ask where the vertex ends up. $1$ is zero for $2$.
+409	Squeezing, and then shifting by the number written
+410	For $1$ squeeze to half and shift right by 6.
+411	Squeeze to half and shift right by **3**, because $1$.
+412	How to notice it: follow the point with input 0. $1$ gives $2$, not 6.
+413	Reading the domain from the simplified formula
+414	$1$, so the domain is $2$.
+415	$1$ and $2$.
+416	How to notice it: try to compute the __original__ formula for $1$. You get stuck at the first division.
+417	Saying “decreasing” without saying where
+418	The reciprocal is decreasing, so $1$ is equivalent to $2$.
+419	$1$ or $2$. The rule holds only between numbers of the same sign.
+420	How to notice it: try a negative number. With $1$ we have $2$.
+421	Confusing the inverse with the reciprocal
+422	With $1$: $2$
+423	How to notice it: put the result back into $1$. You should get 8, and $2$.
+424	Counting one term too few
+425	How to notice it: the exponents go from 0 to 10, so there are 11 terms. And the sum cannot be smaller than its last term.
+426	#Exercises
+427	Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. For graphs a sketch is enough, with the important points in the right places.
+428	Level 1: mechanical
+429	Let $1$. Compute $2$, $3$, $4$ and $5$.
+430	Solution
+431	Find the natural domain. Why are b) and c) not the same function?|a) $1$|b) $2$|c) $3$
+432	a) $1$, with $2$ and $3$.
+433	b) The fraction must be positive or zero, and the denominator different from zero: $1$ or $2$.
+434	c) We need $1$ and $2$: $3$.
+435	For $1$ the fraction $2$ is positive, so b) exists. In c) the two roots are computed one at a time, and each finds a negative number.
+436	Read from the graph: domain, range, zeros, where $1$, where $2$ is decreasing, maximum and minimum, solutions of $3$.
+437	Three segments. The left endpoint belongs to the graph, the right one does not.
+438	Domain $1$, range $2$.
+439	Zeros: $1$, 4 and 6. $2$ on $3$.
+440	Decreasing on $1$.
+441	The maximum is 3, at the maximum point 1. The minimum is $1$, at the minimum point $2$.
+442	$1$ for $2$ and for $3$. The number 7 does not count: it is not in the domain.
+443	Even, odd or neither?|a) $1$|b) $2$|c) $3$|d) $4$
+444	Compute $1$ and compare.
+445	a) Even: the exponents are all even, and $1$.
+446	b) Odd: $1$.
+447	c) Neither: $1$ and $2$.
+448	d) Odd: $1$. It is odd times even.
+449	Describe how the graph of $1$ is obtained from that of $2$. Then write domain, range and zeros.
+450	In the form of the procedure: $1$, $2$, $3$, $4$. Mirror in the $5$ axis, shift 2 to the left and 3 up.
+451	$1$ goes to $2$, $3$ to $4$, $5$ to $6$.
+452	The curve starts at $1$ and goes down to the right: domain $2$, range $3$.
+453	Zero: $1$, that is $2$.
+454	With $1$ and $2$ write $3$ and $4$, each with its domain.
+455	$1$. The output of $2$ must be $3$: $4$ or $5$.
+456	$1$, but only for $2$.
+457	Find the inverse of $1$. Which value is never reached by $2$? Check with a number.
+458	$1$, so $2$, that is $3$.
+459	$1$, with $2$. The value never reached is 3.
+460	Check: $1$ and $2$.
+461	Compute, counting the terms first:|a) $1$|b) $2$|c) $3$
+462	a) Arithmetic, 100 terms: $1$.
+463	b) Geometric with common ratio 2. $1$, so the exponents go from 0 to 9 and there are 10 terms: $2$.
+464	c) $1$.
+465	Level 2: reasoning
+466	A parking lot charges €2 for each hour started. Let $1$ be the cost of a stay of $2$ hours, with $3$.|a) What are $4$, $5$ and $6$?|b) What is the range of $7$?|c) You paid €6. What do you know about the time?|d) Try to write $8$ using the floor.
+467	a) €2, €2, €6.
+468	b) The positive multiples of 2: 2, 4, 6, 8…
+469	c) That $1$, and nothing more. The function is not injective: you cannot get from the cost back to the time.
+470	d) $1$. We need the first integer to the __right__ of $2$, while the floor looks to the left. Mirror the number line, take the floor, mirror again. For $3$: $4$, and $5$. The formula $6$, instead, is wrong when $7$ is an integer.
+471	Find the range of $1$, by asking for which $2$ the equation $3$ has solutions.
+472	The denominator is never zero. $1$ becomes $2$, with unknown $3$.
+473	If $1$ the solution is $2$. If $3$ it is a quadratic equation, which has solutions when $4$, that is $5$.
+474	The range is $1$. The maximum 1 occurs at $2$, the minimum $3$ at $4$.
+475	How many solutions does $1$ have, as $2$ varies? Answer with a graph, without solving.
+476	The parabola $1$ has vertex $2$ and zeros $3$. With the absolute value the part between $4$ and 2 is flipped up: a peak at $5$, two branches rising from $6$ and $7$.
+477	Horizontal lines: no solution if $1$; 2 if $2$; 4 if $3$; 3 if $4$, because one passes through the peak; 2 if $5$.
+478	The point $1$ is on the graph of $2$. To draw $3$ Carlo squeezes to a third and then shifts left by 6. Anna shifts left by 6 and then squeezes to a third. Who is right? Where does the point go? What did the other one draw?
+479	The height 5 is found where $1$, that is $2$. The point goes to $3$.
+480	Anna: $1$, then $2$. Correct.
+481	Carlo: $1$, then $2$. He drew $3$. After squeezing he should have shifted by 2.
+482	Let $1$ with $2$. Study the sign of $3$ and show that $4$ decreases on $5$ and increases on $6$. What does this say about rectangles of area 4?
+483	With $1$ it is $2$ that decides. If $3$ then $4$: it decreases. If $5$ then $6$: it increases. The minimum is $7$.
+484	A rectangle of area 4 and base $1$ has height $2$, and $3$ is half its perimeter. The smallest perimeter is 8, that of the square.
+485	$1$ is periodic with period 3, and for $2$ it equals $3$. Compute $4$ and $5$. Is it bounded? Does it have a maximum?
+486	$1$, so $2$. And $3$.
+487	In one period the values fill $1$, and the other periods repeat them: it is bounded. There is no maximum. The value 9 would occur at $2$, but $3$.
+488	Let $1$, with $2$. Find the inverse and its domain. Which sign goes in front of the root, and why?
+489	$1$, so $2$. Since $3$, $4$ is not positive: we take the minus.
+490	$1$, with $2$.
+491	Check: $1$ and $2$.
+492	Solve $1$ without squaring.
+493	The two roots are increasing functions, and their sum is increasing: hence injective. The value 5 can be reached at most once.
+494	$1$ gives $2$. It is the only solution.
+495	Write in order the operations that, starting from $1$, give $2$. Then solve $3$ by undoing them one at a time. Why would you have to be more careful with a square in place of the cube?
+496	Root, times 2, minus 1, cube. Undo starting from the last: $1$. So $2$.
+497	Check: $1$.
+498	The cube is injective, the square is not. From $1$ the parenthesis can equal 3 or $2$, and there are two cases to follow.
+499	Every spring 1000 trout are released into a lake. From one spring to the next 40% of those present disappear. Let $1$ be the number of trout right after release number $2$.|a) Write the recursive rule and the first four values.|b) Find the explicit formula.|c) Do the trout grow without limit?
+500	a) $1$, $2$: 1000, 1600, 1960, 2176.
+501	b) Of the first 1000 trout $1$ remain, of the second $2$, of the last all of them. It is a geometric sum of $3$ terms:
+502	c) No: the sequence is increasing, but it always stays below 2500. With 2500 trout the loss in one year would be 1000, exactly as many as are added.
+503	Level 3: challenge
+504	Show that every function defined on a domain symmetric about zero is the sum of an even function and an odd one, in only one way. Find the two parts of $1$, with $2$.
+505	Suppose they exist: $1$, with $2$ even and $3$ odd. Then $4$. Adding and subtracting:
+506	So there is no choice: at most one way. These two functions really do work, because swapping $1$ and $2$ leaves the first unchanged and changes the sign of the second, and their sum is $3$.
+507	For $1$ we find $2$ and $3$.
+508	a) Show that the graph of $1$ is that of $2$ reflected in the mirror $3$.|b) A function on $4$ is even and is also symmetric about the line $5$. Prove that it is periodic. With what period?
+509	a) The height $1$ is found where $2$, that is $3$. The midpoint between $4$ and $5$ is 3.
+510	b) The hypotheses are $1$ and $2$, for every $3$. Then, using the second with $4$ in place of $5$ and then the first:
+511	It is periodic with period 6. Two parallel mirrors at distance 3 repeat the image forever, in steps twice the distance.
+512	Find a formula for $1$. Start from $2$ and sum for $3$ from 1 to $4$.
+513	$1$. Summing, on the left the sum is telescoping and $2$ remains. On the right use the rules of summation:
+514	Isolate $1$ and factor out $2$:
+515	So $1$. For $2$: $3$ and $4$. This sum is used for the area under a parabola (Chapter 18, section 1.2).
+516	#Summary sheet
+517	If the line under a rule no longer says anything to you, go back to the section indicated.
+518	$1$: to each $2$ exactly one $3$
+519	Only one output, because you must be able to use $1$ like a number. (1.1)
+520	$1$ is in the range if $2$ has a solution
+521	The codomain is declared, the range is found. (1.2)
+522	Vertical line: at most one point
+523	It is “exactly one output”, drawn. (1.3)
+524	Natural domain
+525	Denominators $1$, even-index radicands $2$, before simplifying. (1.4)
+526	$1$: average rate of change
+527	Slope of the chord. Increasing: all chords go up. (2.2)
+528	Maximum $1$, maximum point $2$
+529	Proved by studying $1$. Bounded does not mean having a maximum. (2.3)
+530	Even: $1$. Odd: $2$
+531	Mirror in the $1$ axis; half-turn around the origin. (2.4)
+532	A piece of length $1$ copied forever. (2.5)
+533	$1$: common points of the graphs
+534	You count the solutions before finding them. (2.7)
+535	$1$: $2$ to the right, $3$ up
+536	The second ball starts $1$ seconds later: $2$ gives $3$. (3.1)
+537	$1$: distances from the $2$ axis divided by $3$
+538	The film at speed $1$. Outside, $2$ multiplies the heights. (3.2)
+539	$1$ flips upwards, $2$ copies the right onto the left
+540	The first acts on the output, the second on the input. (3.4)
+541	For $1$, after factoring out $2$. (3.5)
+542	The one closest to $1$ acts first. Order matters. (4.2)
+543	Domain of $1$: two checks
+544	$1$ goes into $2$, then $3$ goes into $4$. Look at the chain, not at the simplified formula. (4.3)
+545	Outer: the last operation
+546	Imagine computing it for a number. (4.4)
+547	Injective, surjective, bijective
+548	$1$ has at most, at least, exactly one solution. (5.1)
+549	It exists if $1$ is bijective. It is not $2$. (5.2)
+550	$1$ on $2$, $3$ on $4$
+551	Swap the axes: mirror $1$. (5.3)
+552	Monotonic $1$ injective
+553	If $1$, one is smaller. That is enough to say there is only one solution. (5.5)
+554	On both sides: injective for $1$, monotonic for $2$
+555	Increasing preserves the direction, decreasing reverses it. (5.6)
+556	Two staircases, one upside down, make a rectangle. (6.2)
+557	Multiplying by $1$ slides the sum over by one place. (6.3)
+558	Sums can be rearranged, products cannot. (6.4)
+559	#Final test
+560	Twelve exercises, closed book and without a calculator, in 90 minutes. Each exercise is worth 1 point; where there are several questions, the point is split equally. Where a reason is asked for, an answer without a reason is worth zero.
+561	**You move on to Chapter 11 with at least 10 points out of 12.** With fewer than 10, review the sections listed in the solutions and retake the test with new exercises, which you can ask me for.
+562	Find the natural domain of $1$.
+563	Which of these rules define a function from $1$ to $2$? When the answer is no, say which requirement is missing.|a) to $3$ the numbers whose square is $4$|b) to $5$ the number 5|c) to $6$ the smallest integer greater than $7$
+564	Let $1$. Simplify $2$, with $3$. Which segment is this the slope of?
+565	Find the range of $1$:|a) on all of $2$|b) on the domain $3$
+566	$1$ is defined on $2$, is odd, has period 4, and $3$. What are $4$, $5$, $6$ and $7$?
+567	$1$ has domain $2$ and its highest point is $3$. Find the domain and highest point of:|a) $4$|b) $5$|c) $6$|d) $7$
+568	A friend says: “in $1$ there is a minus, so the graph goes to the left”. Explain where the mistake is, by following a point of the graph. Why, instead, does the minus in $2$ do what he expects?
+569	With $1$ and $2$ write $3$ and $4$, each with its domain.
+570	Find the inverse of $1$, with its domain. What is $2$?
+571	True or false, for all real numbers $1$ and $2$? Justify with a property or with a counterexample.|a) If $3$ then $4$.|b) If $5$ then $6$.|c) If $7$, with $8$ and $9$ different from zero, then $10$.
+572	a) A theater has 20 rows. The first has 18 seats, each row has 2 more than the one before. How many seats are there?|b) A video is watched by 5 people on the first day, and each day by twice as many as the day before. How many views does it have in total after 8 days?
+573	With a sketch of the two graphs, say how many solutions $1$ has. Then find them by calculation, and explain where the extra solution comes from.
+574	When you have finished the test, grade it with the [[solutions]], which are on a separate page.
+575	Mathematics Manual, Chapter 10. The results in the theory, exercises and test are checked by a program.
+576	Final test solutions
+577	Open only after finishing the test. For each exercise you will find the solution and the section to review if you got it wrong.
+578	How to grade
+579	1 point per exercise, split equally among the questions. Where a reason is asked for, no point is given without a reason. Passing mark: 10 out of 12.
+580	$1$ gives $2$. The denominator $3$ is zero at 0 and at 2.
+581	To review: 1.4. The most likely mistake is excluding 6: there the root equals 0, which is allowed.
+582	a) No, and both requirements are missing. To 4 there correspond two numbers, 2 and $1$. To $2$ there corresponds none.
+583	b) Yes, it is a constant function. That all the outputs are equal is not a problem.
+584	c) Yes: for every $1$ that integer exists and there is only one.
+585	To review: 1.1. Whoever ruled out b) checked the arrival points instead of the starting points.
+586	$1$, and $2$.
+587	The ratio is $1$.
+588	It is the slope of the chord between the points of the graph with x-coordinates 3 and $1$.
+589	To review: 1.1 and 2.2. The most likely mistake is writing $1$, which would always give 1.
+590	a) $1$.
+591	b) The vertex is at 3, outside the domain. On $1$ the function increases from $2$ to $3$: the range is $4$.
+592	To review: 1.2 and 2.2. Whoever answers $1$ in b) used the vertex without looking at the domain.
+593	$1$. The only number equal to its opposite is 0, so $2$.
+594	To review: 2.4 and 2.5. The last value is found by using the two properties together.
+595	a) Domain $1$, highest point $2$.
+596	b) Domain $1$, highest point $2$.
+597	c) Domain $1$, highest point $2$.
+598	d) Domain $1$, highest point $2$.
+599	To review: 3.1, 3.2, 3.3 and 3.5. Inside the parentheses you always solve “input of $1$ equal to 2”.
+600	Let $1$ be a point on the graph of $2$. The function $3$ has the same height where $4$, that is at $5$: the point goes right. The minus takes 4 away from the input, and to give the same result the input must be larger by 4.
+601	In $1$ the 4 is taken away from the output, when $2$ has already done its work. There is nothing to compensate, and every height drops by 4.
+602	To review: 3.1. Half a point for each of the two explanations. “It is a rule” is worth zero.
+603	$1$, with $2$.
+604	$1$, with $2$ and $3$.
+605	To review: 4.2 and 4.3. The most likely mistake is reading the domains from the final formulas: $1$ for the first, $2$ for the second.
+606	$1$, so $2$, and the root forces $3$.
+607	$1$, with $2$.
+608	$1$. Indeed $2$.
+609	To review: 5.2 and 5.3. The domain is part of the answer: it is the range of $1$, and without that condition it would be a whole parabola, which is not injective.
+610	a) True: the cube is increasing on $1$.
+611	b) False: $1$ and $2$ give $3$, but $4$. The square is increasing only on $5$.
+612	c) False: $1$ and $2$ give $3$ and 1. The reciprocal is decreasing on the positives and on the negatives, not on the union.
+613	To review: 2.2, 2.6 and 5.6.
+614	a) Arithmetic progression: the last row has $1$ seats. In total $2$.
+615	b) Geometric progression with first term 5, common ratio 2, 8 terms: $1$.
+616	To review: 6.2 and 6.3. In a) there are 19 steps from one row to another, not 20. In b) the exponent is the number of terms.
+617	$1$ goes up, the line $2$ goes down: they meet at most once. At $3$ the root is about 1.7 and the line 3; at $4$ the root is about 2.4 and the line 0. The meeting point is in between: one solution.
+618	Squaring: $1$, that is $2$, with solutions 1 and 6. For $3$: $4$. For $5$: $6$ and $7$, no.
+619	The 6 is the point where the line meets $1$. Squaring is not injective, and does not tell the two halves apart.
+620	To review: 2.7 and 5.6. A third of a point for the number of solutions, one for the calculation, one for the explanation.
+621	Mathematics Manual, Chapter 10, final test solutions. Results checked by a program.
+F1	On the left a square sheet of side 12 with four squares of side x dashed at the corners. On the right the box obtained by folding up the edges, with a base of side 12 minus 2x and height x.
+F2	Three arrow diagrams between two sets. In the first every starting point has one arrow. In the second one point has two. In the third one point has none.
+F3	is a function
+F4	is not a function
+F5	two outputs
+F6	no output
+F7	Graph of the volume of the box as the cut varies between 0 and 6: it rises to 128 at x equal to 2, then drops to zero. Domain and range are highlighted on the axes.
+F8	Circle of radius 5. The vertical line x equal to 3 meets it at two points, with y-coordinates 4 and minus 4.
+F9	Two graphs of the tax as a function of income, in thousands of euros. On the left two segments with different slopes that touch at 10. On the right a jump from 2 to 3 at 10.
+F10	30% of it all
+F11	Three graphs: the absolute value, V-shaped; the sign, which jumps from minus 1 to 1 passing through 0; the floor, a staircase of steps of length 1.
+F12	sign of x
+F13	Graph of x cubed minus 3x. It is above the x axis between minus the square root of 3 and 0 and after the square root of 3; it is below on the other two stretches.
+F14	Graph of x cubed minus 3x with three chords: two that go up, on the stretches outside minus 1 and 1, and one that goes down in the middle stretch.
+F15	up
+F16	down
+F17	Graph of x squared divided by x squared plus 1: it starts from 0 and approaches the line y equal to 1 on both sides, without touching it.
+F18	On the left a graph symmetric about the y axis, with two opposite points joined by a horizontal segment. On the right a graph symmetric about the origin, with two points joined by a segment through the origin.
+F19	even
+F20	odd
+F21	Sawtooth graph: on each interval between two integers it rises from 0 to 1, then starts again from 0.
+F22	On the left x squared and x to the fourth, on the right x cubed and x to the fifth. Between 0 and 1 the power with the larger exponent is below, after 1 it is above.
+F23	On the left the graphs of 1 over x and 1 over x squared, on the right those of the square root and the cube root.
+F24	Graph of x cubed minus 3x cut by three horizontal lines: at height 3 one common point, at height 2 two, at height 1 three.
+F25	k = 3: one
+F26	k = 2: two
+F27	k = 1: three
+F28	Graphs of the square root of x and of the line x minus 2, which meet at (4, 2). The line meets at (1, −1) the dashed graph of minus the square root of x.
+F29	Two identical arches: the height of the first ball, from 0 to 4 seconds, and that of the second, from 3 to 7. Every point is shifted 3 to the right.
+F30	Three arches of height 20: that of the throw, 4 seconds long; that at double speed, 2 long; the slow-motion one, 8 long.
+F31	Four branches of horizontal parabolas starting from the origin, one for each quadrant: square root of x, square root of minus x and their opposites.
+F32	Three graphs. A parabola with zeros 0 and 4. The same one with the part below the x axis flipped above. The right half mirrored to the left, in a W shape.
+F33	Three rows with arches on the time axis. In the first two the arch from 0 to 4 ends up between 3 and 5, going through 6-10 or through 0-2. In the third it ends up between 6 and 8.
+F34	shift by 6, then squeeze
+F35	squeeze, then shift by 3
+F36	squeeze, then shift by 6
+F37	Graph of the square root of x, with points A (0,0), B (1,1), C (4,2), and graph of 2 times the square root of 4 minus x, minus 1, with the corresponding points (4,−1), (3,1), (0,3).
+F38	Graph of x plus 1 over x for positive x. On top of the line y equal to x are placed vertical segments of height 1 over x, shorter and shorter towards the right.
+F39	Parabola 4 minus x squared with the band y greater than or equal to zero highlighted. Inputs between −2 and 2 give outputs inside the band.
+F40	passes
+F41	stops
+F42	outputs that go into √
+F43	The horizontal line at height 1 meets the graph of x cubed at one point and that of x cubed minus 3x at three points.
+F44	x³: injective
+F45	x³ − 3x: no
+F46	On the left the graph of a function, read from the x axis to the y axis and then the other way. On the right the same graph and that of the inverse, symmetric about the line y equal to x, with four pairs of corresponding points.
+F47	On the left a parabola with the right half in blue and the left half in yellow. On the right the same curve with the axes swapped: above the square root of x, below minus the square root of x.
+F48	Two staircases of six steps, one blue and one yellow upside down, form a rectangle of 6 by 7 small squares.
+F49	the sum
+F50	the copy
+F51	flipped
+F52	Two rows of boxes. The first is 1, q, q², up to qⁿ. The second is the same multiplied by q, moved over by one place: it starts with q and ends with qⁿ⁺¹.
+F53	qS
+F54	Square of area 1 filled with rectangles of area one half, one quarter, one eighth, one sixteenth, one thirty-second. A piece as large as the last one remains.
+F55	Graph made of three segments: from (−4, −2), included, to (1, 3), then to (5, −1), then to (7, 1), excluded.
+T1	if 
+T2	or

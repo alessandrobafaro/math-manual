@@ -1,0 +1,380 @@
+1	Mathematics Manual · Part I · Chapter 9
+2	Conics
+3	Circle, ellipse, parabola and hyperbola are defined by a property of distances. Written with Pythagoras, the property becomes an equation. All the formulas in the chapter come from there, and the ones you forget can be recovered the same way.
+4	What it is for
+5	A line has a first-degree equation (Chapter 8). The next step is to ask which curves have a second-degree equation in $1$ and $2$. The answer is surprising: only four, plus a few degenerate cases. And they are curves that show up on their own. A planet travels along an ellipse. A satellite dish is a rotated parabola. Two inversely proportional quantities trace a hyperbola.
+6	The chapter also teaches a method that works for any curve: translating a sentence about distances into an equation, and reading a shape from an equation.
+7	Where it is used later: the graphs of $1$, of $2$ and of linear fractional functions (Chapter 10) are pieces of conics; the circle of radius 1 is the basis of trigonometry (Chapter 12); the sphere has the equation of the circle with one more coordinate (Chapter 14); asymptotes become limits (Chapter 16); tangents, found here with the discriminant, become derivatives (Chapter 17).
+8	Prerequisites
+9	From [[Chapter 2]] and [[Chapter 6]] you need completing the square and the discriminant. From [[Chapter 7]], Pythagoras, the triangle inequality and the tangent to a circle. From [[Chapter 8]], distance, the line, the distance from a point to a line, translations. Then five questions. What counts is the why.
+10	How do you find the center and radius of $1$, if you remember no formula?
+11	Why is the vertex of $1$ located exactly at $2$?
+12	Why do rays parallel to the axis of a parabola, after bouncing, all pass through the same point?
+13	In the ellipse, why is $1$?
+14	Why does a hyperbola approach two lines, and why exactly those?
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 2.2, 3.2, 3.5, 4.2 and 5.2.
+16	In this chapter
+17	[[Four curves, one family]]
+18	[[Circle]]
+19	[[Parabola]]
+20	[[Ellipse]]
+21	[[Hyperbola]]
+22	[[The overall picture]]
+23	[[Common mistakes]]
+24	[[Exercises]]
+25	[[Summary sheet]]
+26	[[Final test]]
+27	#Four curves, one family
+28	#Cutting a cone
+29	Point a flashlight at a wall. If the beam is perpendicular to the wall, the edge of the patch of light is a circle. Tilt the flashlight and the patch gets longer. Tilt it more, and at some point it no longer closes.
+30	The beam is a cone and the wall is a plane that cuts it. The curves you get are called **conics**. The full cone has two nappes, one opposite the other, and is made of lines that all pass through the vertex: the **generators**. Only one thing matters: how steep the plane is compared with them.
+31	The same cone, four increasingly steep planes. The section is in blue. In the parabola and the hyperbola the curve continues beyond the piece of cone drawn.
+32	**Plane perpendicular to the axis:** a circle.
+33	**Plane tilted, but less steep than the generators:** it meets all of them on the same nappe, and the curve closes. It is an ellipse.
+34	**Plane as steep as the generators:** it is parallel to one of them and never meets it. The curve stays open on that side. It is a parabola.
+35	**Steeper plane:** it cuts the other nappe too. The curve is in two pieces. It is a hyperbola.
+36	So the parabola is a borderline case between ellipses and hyperbolas. We will meet it again in the equations (section 6.1).
+37	Deriving an equation from a cone is awkward. Each of these curves, however, has a description that stays in the plane and uses only distances:
+38	Curve
+39	What its points $1$ have in common
+40	Circle
+41	the distance from a fixed point is constant
+42	Parabola
+43	the distance from a fixed point equals the distance from a fixed line
+44	Ellipse
+45	the sum of the distances from two fixed points is constant
+46	Hyperbola
+47	the difference of the distances from two fixed points is constant
+48	That the cuts of a cone have exactly these properties is a theorem. We prove it at the end, in section 6.4. Until then the definitions are the ones in the table.
+49	#From the property to the equation
+50	The set of **all and only** the points that have a certain property is called a **locus**. The perpendicular bisector of a segment, for example, is the locus of points equidistant from the endpoints (Chapter 7, section 1.5).
+51	A problem whose answer you cannot guess: where are the points whose distance from $1$ is **twice** their distance from $2$? On the $3$-axis you find two of them by trial: $4$, with distances 2 and 1, and $5$, with distances 6 and 3. What about the others?
+52	The method has three moves, always the same.
+53	**A generic point.** Call it $1$, without knowing where it is.
+54	**The property written with coordinates.** $1$ becomes, with the distance formula:
+55	**A simpler form, without changing the points.** Square, expand, move everything to one side and divide by 3:
+56	Completing the square, $1$:
+57	On the left is the square of the distance from $1$ to $2$. The equation says that this distance is 2. The locus we want is a circle, with center $3$ and radius 2.
+58	The points whose distance from $1$ is twice the distance from $2$. The center of the circle is not $3$.
+59	One point still needs to be justified. “All and only” requires every step to work in both directions (Chapter 1, section 3.6). Adding and dividing by 3 can be undone. Squaring usually cannot: it can add solutions, because $1$ is also true when $2$ (Chapter 6, section 5.1). Here, though, the two sides are distances, and distances are never negative.
+60	When squaring is reversible
+61	If $1$ and $2$, then $3$.
+62	Reason: $1$ is zero if $2$ or if $3$. The second case, with two nonnegative numbers, is possible only if both are zero, and then they are equal anyway.
+63	We will use this box for every conic. Before squaring we check the sign of both sides, and then there is no need to check the points at the end.
+64	#Circle
+65	#The equation is Pythagoras
+66	Take the circle with center $1$ and radius 5. A point $2$ belongs to it when $3$.
+67	$1$ is the hypotenuse of a right triangle with legs parallel to the axes. As $2$ goes around, the legs change and the hypotenuse stays 5.
+68	The legs measure $1$ and $2$. Inside squares the absolute value is no longer needed:
+69	The circle with center $1$ and radius $2$ is
+70	It is the Pythagorean theorem written for the radius. With the center at the origin it becomes $1$.
+71	It can also be read backward: $1$ has center $2$, because $3$, and radius $4$.
+72	**Inside and outside.** The left side is the square of the distance from the center, for any point. For $1$ it equals $2$, less than 25: the point is inside. For $3$ it equals $4$: it is outside. The filled disk is described by $5$.
+73	**For each $1$, two values of $2$.** Solving for $3$ gives
+74	The $1$ gives the upper semicircle, the $2$ the lower one. The radicand is nonnegative when $3$, that is, for $4$: this is the width of the figure. So a whole circle is not the graph of a single formula of the type $5$; it takes two.
+75	#From the expanded form to the center
+76	Expanding the squares in the example:
+77	The center and radius are no longer visible, but two traces remain: $1$ and $2$ have the same coefficient, and the $3$ term is missing. To go back we rebuild the squares, one for the $4$ terms and one for the $5$ terms (Chapter 2, section 4.6). For example:
+78	Center $1$, radius 3. With letters, starting from $2$ the same calculation gives
+79	The coordinates of the center are half the coefficients of $1$ and of $2$, with the sign changed. For the radius it is not worth memorizing the formula: redoing the two squares takes two lines, and avoids the sign error.
+80	Then there is something the formula hides. The number on the right can also turn out to be zero or negative:
+81	$1$ becomes $2$. A sum of squares is zero only if both are zero: the locus is the single point $3$.
+82	$1$ becomes $2$. There are no points at all.
+83	So an equation of this form is a circle **only if** the number on the right, after completing the squares, is positive.
+84	If $1$ and $2$ have the same number in front, first divide everything by that number. If the two coefficients are different it is not a circle: this is covered from part 4 onward.
+85	#Line and circle
+86	How many points do the circle with center $1$ and radius 5 and the line $2$ have in common? There are two ways to find out.
+87	**With geometry.** All that matters is the distance $1$ from the center to the line (Chapter 8, section 4.1):
+88	$1$ is the point of the line closest to the center. Triangle $2$ has its right angle at $3$.
+89	Let $1$ be the foot of the perpendicular. A point $2$ of the line has distance $3$ from the center, with $4$. It lies on the circle when $5$, that is, when
+90	If $1$ the right side is positive: two points, one on each side of $2$. The line is a **secant**.
+91	If $1$ it is zero: a single point, $2$ itself. The line is **tangent**.
+92	If $1$ it is negative: no points. The line is **exterior**.
+93	Here $1$, so there are two points. We also get the length of the chord: $2$.
+94	**With algebra.** A common point satisfies both equations together: it is a system. From the line $1$, and substituting:
+95	The solutions are $1$ and $2$, and the points $3$ and $4$. **Check:** $5$, the length found above.
+96	Substitution always gives a second-degree equation, and the discriminant tells the number of points. So the two methods must be measuring the same thing. Let us verify this with $1$ and $2$:
+97	$1$ is equivalent to $2$. And $3$ is exactly the distance $4$ from the origin to the line. The discriminant is positive when $5$, zero when $6$.
+98	In practice: if you care about __how many__ points, or about the chord, use the distance; if you need the points, solve the system.
+99	#Tangent lines
+100	**At a point of the circle.** $1$ lies on the circle with center $2$ and radius 5. When $3$ the foot of the perpendicular is the point of contact: the tangent is perpendicular to the radius. The radius $4$ has slope $5$, so the tangent has slope $6$ (Chapter 8, section 2.7):
+101	**Check:** the distance from $1$ to this line is $2$.
+102	With letters we get a form that is easy to remember. Let $1$ be the point of contact. The slope of $2$ is $3$, that of the perpendicular is $4$, and the line through $5$ is
+103	Written this way it also holds if one of the two differences is zero, that is, if the tangent is vertical or horizontal. Now write $1$, and the same for $2$. The expression $3$ appears, which equals $4$ because $5$ lies on the curve:
+104	Tangent at a point of the circle
+105	It is the equation of the circle in which, in each square, one factor is locked onto the point of contact.
+106	In the example: $1$, that is, $2$.
+107	**From an external point.** From $1$ to the same circle. The point of contact is not known. What we know is the condition: the distance from the center equals the radius. The lines through $2$ are $3$, that is, $4$, and the unknown is $5$:
+108	The numerator is $1$. Multiplying by the square root, both sides are nonnegative and we can square:
+109	$1$, and $2$ or $3$. There are two tangents:
+110	The two tangents from $1$. The segments $2$ and $3$ are equal: each is a leg of a right triangle with hypotenuse $4$ and the other leg equal to the radius.
+111	The tangent segment measures $1$.
+112	The tangent that gets lost
+113	From $1$ the same method gives $2$, that is, $3$: the $4$ terms cancel and only the solution $5$ remains. But there are always two tangents from an external point (Chapter 7, section 6.2). The missing one is vertical, $6$: it has no slope, so $7$ cannot describe it. When you find only one $8$ from an external point, the other tangent is the vertical line through that point.
+114	#Three conditions; two circles
+115	A circle is determined by three numbers: $1$, $2$, $3$, or $4$, $5$, $6$ in the expanded form. So three conditions are needed. The most common case is passing through three points, for example $7$, $8$ and $9$.
+116	The expanded form is the better choice, because it is of first degree in $1$, $2$, $3$. Substituting the three points into $4$:
+117	We find $1$, $2$, $3$. The circle is $4$, that is, $5$. This is the calculation that corresponds to the construction with perpendicular bisectors (Chapter 7, section 6.1).
+118	If the three points are collinear the system has no solutions, and the reason is in section 2.3: a line meets a circle in at most two points.
+119	The other conditions are translated by the same rule. “Center on a line”: $1$ and $2$ satisfy its equation. “Tangent to a line”: the distance from the center to that line is $3$.
+120	**Two circles.** We look for the common points of
+121	Two second-degree equations in two unknowns look difficult. But the second-degree terms are the same: **subtracting makes them vanish**. What remains is $1$, that is, the line $2$. Every common point lies on this line, and the system formed by the line and one of the two circles has the same solutions as the original one (Chapter 4, section 4.3). With $3$:
+122	So $1$ or $2$, and the points are $3$ and $4$.
+123	The difference of the two equations is the line of the common chord, perpendicular to the line of the centers.
+124	To know only how many points there are, compare the radii with the distance $1$ between the centers. If there is a common point off the line of the centers, it forms a triangle with sides $2$, $3$, $4$. By the triangle inequality
+125	The converse also holds. With the centers at $1$ and $2$, subtracting the equations gives $3$, and then $4$. This number is positive when $5$, that is, when $6$: these are the same inequalities.
+126	In that case there are two points, one on each side of the line of the centers. If one of the inequalities is an equality the circles are tangent; if $1$ falls outside the interval they do not touch. In the example $2$, between $3$ and $4$.
+127	#Parabola
+128	#A point and a line: where $1$ comes from
+129	Given are a point $1$ and a line $2$ that does not pass through $3$. Where are the points equidistant from both? One is halfway between them. The others, as you move farther to the side, must rise: the distance from $4$ grows horizontally too, and the distance from the line has to keep up.
+130	Definition
+131	The **parabola** with **focus** $1$ and **directrix** $2$ is the locus of points $3$ that have the same distance from $4$ and from $5$.
+132	Each point has two equal yellow segments: one goes to the focus, the other drops perpendicularly to the directrix.
+133	For the equation we place the axes where the calculations are shortest: the origin halfway between $1$ and $2$, the $3$-axis through $4$. Then $5$ and the directrix is $6$. The distance from $7$ to the directrix is $8$, and the property says
+134	Both sides are nonnegative: squaring is reversible (1.2).
+135	The two $1$ terms cancel, which is why $2$ ends up appearing only to the first degree. The result is $3$: the function $4$ from high school, with $5$.
+136	Focus and directrix of $1$
+137	$1$. The focus is $2$, the directrix is $3$.
+138	If $1$ is negative, so is $2$: the focus is below, the directrix above, the curve opens downward.
+139	**Check** with $1$, so $2$. The point $3$ is at distance $4$ from the focus $5$ and at distance $6$ from the directrix $7$.
+140	The $1$-axis is an axis of symmetry, because $2$ and $3$ give the same $4$. It is called the **axis** of the parabola, and the point where the curve meets it is the **vertex**.
+141	**All parabolas have the same shape.** Take $1$ with $2$ (if it is negative, first flip the figure) and enlarge the drawing by a factor $3$, that is, set $4$ and $5$. Then $6$. So $7$, enlarged 4 times, is exactly $8$. A parabola that looks narrower is the same parabola seen from farther away, just as all circles are the same at different scales. It will not be so for ellipses (4.2).
+142	#Vertex, axis, focus and directrix in the general case
+143	Move the vertex to $1$. In a translation we replace $2$ with $3$ and $4$ with $5$ (Chapter 8, section 4.4):
+144	Expanding gives an equation $1$. The real problem is the reverse: from the coefficients to the figure. Take $2$ and complete the square, as in Chapter 6, section 3.1:
+145	The vertex is $1$ and the axis is the line $2$. Translating the curve also moves the focus and directrix with it, at the same distance $3$ from the vertex: $4$ and $5$.
+146	$1$. The two points at the same height 2 are symmetric: the axis passes halfway between them.
+147	**Finding the vertex without a formula.** The curve passes through height $1$ at $2$. Does it pass there again? The rest, $3$, must be zero: this happens for $4$ and for $5$. Two points at the same height are symmetric with respect to the axis, so the axis is halfway:
+148	Vertex of $1$
+149	It is the midpoint between 0 and $1$. For $2$ substitute $3$ into the equation.
+150	Focus and directrix are at distance $1$ from the vertex, on opposite sides. The focus is on the side toward which the curve opens.
+151	In the example: height 2 occurs for $1$ and $2$, so $3$ and $4$.
+152	The formula $1$ is found in books and comes from the same completing of the square. There is no need to remember it.
+153	The three coefficients are read as follows:
+154	$1$ decides the direction and the opening. If $2$ is large, $3$ is small: the focus is close to the vertex and the curve is narrow.
+155	$1$ is the height at which the curve crosses the $2$-axis.
+156	$1$ is the slope with which it crosses it. We will see why in section 3.4.
+157	#Parabolas with a horizontal axis
+158	If the directrix is vertical, $1$ and $2$ swap roles in the formulas. Swapping the coordinates means reflecting the figure across the line $3$ (Chapter 8, section 4.4).
+159	$1$ and its mirror image in $2$. The point $3$ becomes $4$. The upper half of $5$ is $6$.
+160	An equation $1$ is therefore studied with the same calculations, reading $2$ where there was $3$ before. For $4$:
+161	The vertex is $1$: the number subtracted from $2$ is its ordinate. The axis is the horizontal line $3$. The curve opens to the right, because the coefficient of $4$ is positive. With $5$ the focus is $6$ and the directrix $7$.
+162	For every $1$ there are two values of $2$, $3$. As for the circle, the whole curve is not the graph of a single formula $4$, but its two halves are. This is why graphs with a square root are half parabolas.
+163	#Line and parabola, tangents
+164	Take again $1$ and lower a line of slope 1, $2$. At the common points the two $3$ values are equal:
+165	Parallel lines moving down: two common points closer and closer, then only one, then none.
+166	With $1$ there are two points, at $2$ and $3$. With $4$ they have merged into one, at $5$. With $6$ there are none. The line that separates the two cases is the one with $7$.
+167	Tangent line to a conic
+168	It is a line that meets the curve in **two coincident points**: substitution gives a second-degree equation with $1$.
+169	It is not enough to say “only one point in common”. A vertical line, parallel to the axis, meets the parabola in a single point and crosses it: substituting $1$ does not give a second-degree equation, and there is no discriminant at all. For a line with $2$, instead, the difference between curve and line is a square: here $3$. It is never negative: the curve touches the line and stays entirely on one side.
+170	What a tangent is for an arbitrary curve we will see in Chapter 17. For conics this definition gives the same lines.
+171	**At a point of the curve.** What is the slope of the tangent to $1$ at the point with abscissa $2$? A line through that point is $3$, with $4$. The difference between curve and line is
+172	One solution is $1$, and we knew that. The other is the one that makes the square bracket zero. The line is tangent when the other one is also $2$:
+173	Slope of the tangent to a parabola
+174	At the point with abscissa $1$ the tangent to $2$ has slope $3$.
+175	For $1$ in the example: $2$, which is the line found earlier. For $3$ the slope is $4$, as announced. At the vertex it is zero: setting $5$ we recover $6$. In Chapter 17 this expression will be the first derivative we compute.
+176	**From an external point.** From $1$ to the same parabola. The lines through $2$ are $3$. Setting them equal:
+177	$1$ for $2$ and $3$. The tangents are $4$, which touches at $5$, and $6$, which touches at $7$.
+178	#Why the focus is called focus
+179	A mirror shaped like a parabola, turned toward the Sun, concentrates all the rays at one point. It is the point $1$ of the definition, and __focus__ in Latin means the hearth. What do equal distances have to do with bouncing?
+180	Rays parallel to the axis, after bouncing, all pass through the focus.
+181	From physics we need only one thing: a ray bounces off a mirror making equal angles before and after, and a curved mirror behaves, at each point, like its tangent line. So this is what has to be proved.
+182	Theorem
+183	At every point $1$ of the parabola, the tangent makes equal angles with the line $2$ and with the parallel to the axis through $3$.
+184	$1$, so triangle $2$ is isosceles. The tangent (green) is the perpendicular bisector of its base $3$. The three marked angles are equal.
+185	Let $1$ be the foot of the perpendicular from $2$ to the directrix. By definition $3$.
+186	**First step: the tangent at $1$ is the perpendicular bisector of $2$.** $3$ is equidistant from $4$ and from $5$, so it lies on that bisector. The bisector is not vertical, because $6$ is not horizontal: $7$ is on the directrix and $8$ is not. So it meets the vertical through $9$ in the single point $10$.
+187	Take another point $1$ on the bisector, and let $2$ be the foot of its perpendicular to the directrix. By what was just said, $3$ is not $4$. The perpendicular is the shortest segment from a point to a line, so $5$. But $6$, because $7$ lies on the perpendicular bisector of $8$. So $9$: the point $10$ is not equidistant from the focus and the directrix, and is not on the parabola.
+188	The perpendicular bisector of $1$ has only the point $2$ in common with the parabola, and it is not vertical. So substitution gives a second-degree equation with a single solution, that is, $3$. It is the tangent.
+189	**Second step: the angles.** In an isosceles triangle the perpendicular bisector of the base bisects the angle at the apex (Chapter 7, sections 1.4 and 1.5). So the tangent makes equal angles with $1$ and with $2$. The ray coming from above lies on the extension of $3$, and its angle with the tangent is vertically opposite to that of $4$: it is also equal (Chapter 7, section 1.2). The incoming ray and the line $5$ make the same angle with the tangent, so the reflection goes to $6$.
+190	There remains the vertex, where $1$, $2$ and $3$ are collinear and there is no triangle. There the tangent is perpendicular to the axis, and the ray goes back through $4$.
+191	The argument does not depend on $1$: it holds for all rays. And it can be run backward: a lamp at the focus produces a parallel beam, as in a headlight.
+192	**An antenna.** A symmetric satellite dish is 60 cm wide and 9 cm deep. At what distance from the bottom should the receiver be placed? With the vertex at the origin the rim is the point $1$. From $2$ we get $3$, and $4$ cm.
+193	#Finding a parabola from three conditions
+194	$1$ contains three numbers, so three conditions are needed. The system with three unknowns always works, but it is often the long way. It is better to choose the form that already contains what you know.
+195	**The vertex is known** $1$ and a point, $2$. The vertex counts as two conditions: $3$. The point gives $4$, so $5$.
+196	**The intercepts with the $1$-axis are known**, $2$ and 3, and a point, $3$. The roots give the factors (Chapter 2, section 5.4): $4$. The point gives $5$, so $6$.
+197	**Any three points are known**, $1$, $2$, $3$. Then the system:
+198	Subtracting the first from the second, $1$, that is, $2$. There remain $3$ and $4$: $5$, $6$. The parabola is $7$.
+199	For three points with different abscissas there is always a solution: take the line through the first two and add $1$, which is zero at those two points. The number $2$ is chosen so as to pass through the third. And there is only one, because two polynomials of degree at most 2 that agree at three values have the same coefficients (Chapter 2, section 5.6). If the three points are collinear the system answers $3$: the curve found is the line.
+200	Tangency to a line is another condition: $1$ in the equation for the common points.
+201	#Ellipse
+202	#Two nails and a string
+203	Drive two nails into a board, tie to the nails the ends of a string longer than the distance between them, pull the string taut with the tip of a pencil and move it around. The pencil draws an oval. The length of the string does not change, so for every point of the drawing the **sum** of the distances from the two nails is the same.
+204	Nails 6 apart, string 10 long. For $1$ the two segments are 6.8 and 3.2; for $2$, at the top, 5 and 5.
+205	The **ellipse** with **foci** $1$ and $2$ is the locus of points $3$ for which $4$ is a constant, greater than the distance between the foci.
+206	The constant is called $1$ and the distance between the foci $2$: the 2s serve to avoid fractions later. We need $3$, because in a triangle the sum of two sides exceeds the third. With $4$ only the segment $5$ would remain.
+207	We place the foci at $1$ and $2$, and call $3$ and $4$. The property $5$ contains two square roots. We could isolate one and square twice, with long calculations. There is a shorter way: first find $6$ and $7$ one at a time.
+208	I write the squares of the distances and subtract them.
+209	<span class="k">With numbers, $1$, $2$</span>$3$
+210	<span class="k">With letters</span>$1$
+211	$1$, $2$ and $3$ cancel. What remains are the two double products, which have opposite signs.
+212	I divide by the sum, which I know, and find the difference.
+213	<span class="k">With numbers</span>$1$
+214	<span class="k">With letters</span>$1$
+215	$1$, and the first factor is $2$.
+216	Of two numbers I know the sum and the difference: I get them.
+217	<span class="k">With numbers</span>$1$
+218	<span class="k">With letters</span>$1$
+219	Adding the two relations gives $1$, subtracting them $2$.
+220	I square the first and compare it with the first step.
+221	<span class="k">With numbers</span>$1$
+222	<span class="k">With letters</span>$1$
+223	The two double products are equal and cancel.
+224	I factor out $1$ and move the numbers to the right.
+225	<span class="k">With numbers</span>$1$
+226	<span class="k">With letters</span>$1$
+227	$1$ and $2$.
+228	The same number appears twice: I divide everything by it.
+229	<span class="k">With numbers</span>$1$
+230	<span class="k">With letters, $1$</span>$2$
+231	$1$ is positive because $2$, so it can be called $3$, with $4$.
+232	Equation of the ellipse
+233	The foci are $1$ and the sum of the distances is $2$.
+234	The two distances, taken one at a time: $1$ and $2$.
+235	**And conversely?** Does a point that satisfies the equation really have the right sum? Let us go back up. From the equation it follows that $1$, so $2$ lies between $3$ and $4$. Retracing steps 6, 5 and 4 we arrive at $5$. The number in parentheses is at least $6$, hence positive: the square can be removed, and $7$. In the same way $8$. The sum is $9$.
+236	**Check** with $1$: $2$. The distances are $3$ and $4$, with sum 10.
+237	#Semi-axes, foci, eccentricity
+238	In the equation $1$ and $2$ appear only squared: the curve is symmetric with respect to both axes and to the origin, which is the **center**. With $3$ we find $4$, with $5$ we find $6$. These four points are the **vertices**; $7$ and $8$ are the **semi-axes**.
+239	At the vertex $1$ the string is divided into two equal parts, of length $2$. Triangle $3$ has hypotenuse $4$ and legs $5$ and $6$.
+240	So the relation $1$ is Pythagoras in triangle $2$. There is nothing to remember: look at where the hypotenuse is. In the ellipse it is $3$, half the string.
+241	**Foci on the $1$-axis.** In $2$ the larger denominator is under $3$. The curve is taller than it is wide and the foci lie on the $4$-axis, at distance $5$ from the center. The foci always lie on the longer axis, and $6$ is always the large denominator minus the small one.
+242	Before reading off the semi-axes, the right side must be 1. $1$ is divided by 225 and becomes $2$: semi-axes 5 and 3.
+243	**How flattened it is.** This is measured by the ratio between the distance between the foci and the length of the string:
+244	Eccentricity
+245	$1$ is half the distance between the foci, $2$ the longer semi-axis. With $3$ the foci coincide and the ellipse is a circle.
+246	Same string, nails farther and farther apart: $1$, $2$, $3$. The foci move a lot before the curve looks flattened.
+247	From $1$ we get $2$. So the eccentricity decides the ratio of the sides, that is, the **shape**; the size is decided by $3$. With $4$ the ratio is still $5$.
+248	The orbit of the Earth is an ellipse with the Sun at one focus, $1$ million km and $2$. The ratio $3$ is about $4$: to the eye it is a circle. But $5$ is about 2.5 million km: the Sun is not at the center, and the distance varies from $6$ to $7$ million km.
+249	#A flattened circle
+250	Take the circle of radius $1$ and multiply all heights by $2$, keeping the axes fixed. A point $3$ goes to $4$, with $5$ and $6$.
+251	$1$, $2$. Each vertical strip keeps its width and has its height multiplied by $3$.
+252	Which curve do we get? From the second relation $1$. Substituting into $2$ and dividing by $3$:
+253	So every ellipse is a circle flattened in one direction. This is why a circle seen at an angle looks like an ellipse, and the water in a tilted cylindrical glass has an elliptical edge.
+254	**The area.** Cut the disk into thin vertical strips. Under flattening, each strip keeps its width and its height is multiplied by $1$: so is its area. Therefore the total area is $2$.
+255	Area of the ellipse
+256	It is the area of the disk of radius $1$, reduced in the ratio $2$. With $3$ we get back $4$.
+257	The strips are not exactly rectangles, and the argument becomes rigorous with integrals (Chapter 18, section 1.1).
+258	The length of the curve, however, is not obtained this way: under flattening, horizontal segments stay the same and vertical ones shorten, and there is no single factor. There is no formula using elementary operations for the perimeter of the ellipse.
+259	#Tangents, and translated ellipses
+260	Flattening turns lines into lines: multiplying heights by $1$, the line $2$ becomes $3$, and a vertical line stays where it is. Two distinct points remain distinct. So a line that touches the circle in only one point becomes a line that touches the ellipse in only one point: **tangents go to tangents**. For the ellipse “only one point” really is enough: substituting $4$, the coefficient of $5$ is $6$, which is never zero, and a single common point means $7$.
+261	The tangent to the circle at $1$ is $2$ (section 2.4). Substitute $3$, $4$, $5$:
+262	Tangent at a point of the ellipse
+263	At $1$ on $2$: we get $3$, that is, $4$.
+264	**When the point of contact is not known** we use $1$. The tangents of slope $2$ to $3$: substitute $4$.
+265	It is zero for $1$. The lines are $2$, which touches at $3$, and $4$, which touches at $5$. For tangents from an external point the unknown is $6$, as in section 3.4, with the same care for the vertical line.
+266	**Translated ellipses.** With the center at $1$ we substitute $2$ and $3$:
+267	From the expanded form we go back with two completions of the square. Here the coefficients of $1$ and $2$ are different, so we factor them out first:
+268	On the right go $1$ and $2$, not 4 and 1: the numbers inside the brackets are multiplied by the factor taken out. Dividing by 36, the center is $3$ and the semi-axes are 3 and 2. From $4$ we get the foci $5$: they are counted from the center, not from the origin.
+269	#From one focus to the other
+270	The ellipse too has its reflection property: a ray that leaves one focus and bounces off the curve passes through the other. In a hall with an elliptical vault, someone whispering at one focus is heard at the other.
+271	$1$ is on the extension of $2$, with $3$. The green line is the perpendicular bisector of $4$. For any other point $5$ on it the path $6$ is longer.
+272	The proof follows the one for the parabola. Let $1$ be a point of the ellipse off the line of the foci. Extend $2$ to $3$, with $4$. Then $5$. Triangle $6$ is isosceles, and the perpendicular bisector of $7$ passes through $8$ and bisects the angle $9$.
+273	Let $1$ be another point on the bisector. We have $2$, so
+274	by the triangle inequality, since $1$ is not on the line $2$: the bisector meets it only at $3$. Therefore $4$ is not on the ellipse: the bisector meets it only at $5$, and it is the tangent. The angle between the tangent and $6$ equals the one with $7$, which is vertically opposite to the one with $8$. The two rays make equal angles with the tangent.
+275	At the two vertices on the line of the foci the ray goes back along the line itself, and there too it meets the other focus.
+276	#Hyperbola
+277	#A constant difference
+278	Two people, far apart, hear the same bang. One hears it 2 seconds before the other. Where did it happen? Sound travels about 340 meters per second, so the bang is 680 meters closer to the first person. The two distances are not known, but their **difference** is. The possible points form a curve.
+279	The **hyperbola** with foci $1$ and $2$ is the locus of points $3$ for which the difference between $4$ and $5$, in absolute value, is a positive constant, less than the distance between the foci.
+280	Again the constant is $1$ and the distance between the foci $2$. This time $3$: in a triangle each side exceeds the difference of the other two.
+281	$1$, $2$. On the right branch $3$, on the left one $4$.
+282	The calculation is that of the ellipse, with sum and difference swapped. Consider the right branch, where $1$.
+283	$1$, as before. Now we divide by the __difference__ and find the sum: $2$.
+284	From sum and difference: $1$ and $2$.
+285	Squaring the first and comparing with $1$ we arrive at the same line as in step 5:
+286	The only difference is the sign: now $1$ is negative. We call $2$ and divide by $3$:
+287	Equation of the hyperbola
+288	The foci are $1$ and the difference of the distances is $2$.
+289	The left branch is obtained by swapping the foci, that is, by changing $1$ into $2$. The equation does not change, so it describes both.
+290	**Conversely.** The equation can be written $1$, which is at least 1: so $2$ or $3$. In the strip between $4$ and $5$ there are no points. If $6$, the numbers $7$ and $8$ are positive, because $9$. The squares can be removed, and the difference of the distances is $10$.
+291	**Check** with $1$, $2$, so $3$. The point $4$ satisfies $5$. The distances are $6$, that is, $7$ and $8$, with difference 6.
+292	The points $1$ are the **vertices**. With $2$ we get $3$: the $4$-axis is never crossed, and $5$ is not the height of any point. Its role appears in the next section.
+293	If the foci are on the $1$-axis the signs swap: $2$ has its vertices at $3$. What decides the axis of the foci is **the positive term**, not the larger denominator.
+294	#The asymptotes, and why they are there
+295	The left side of the equation is a difference of squares, so it factors:
+296	Two numbers with product 1. Follow the right branch upward: $1$ and $2$ grow together, the second factor becomes huge, and the first, which is its reciprocal, must become tiny. But the first factor is zero exactly on the line $3$. The curve approaches that line without reaching it, because a product equal to 1 cannot have a zero factor.
+297	Downward the roles swap, and the line is $1$.
+298	Asymptotes of the hyperbola
+299	They are recovered by putting 0 in place of 1 in the equation and factoring: $1$.
+300	$1$. The asymptotes are the diagonals of the rectangle with sides $2$ and $3$. The half-diagonal measures $4$: the circle that carries it onto the axis finds the foci.
+301	How close does it get? In the first quadrant the curve is $1$. With $2$ and $3$:
+302	asymptote $1$
+303	curve
+304	gap
+305	The gap can be computed exactly, by multiplying and dividing by the sum (Chapter 5, section 4.2):
+306	It is always positive, and less than $1$: it can be made as small as we like. “Getting as close as we like” will have a precise definition in Chapter 16; a line with this property is called an **asymptote**.
+307	To draw a hyperbola it is best to start from the rectangle: diagonals, vertices, then the two branches that leave the vertices and lean on the diagonals. From $1$ follows $2$. In the hyperbola the hypotenuse is $3$; in the ellipse it was $4$.
+308	The eccentricity $1$ here is greater than 1. The larger it is, the taller the rectangle and the more open the branches.
+309	**A line parallel to an asymptote** meets the hyperbola in only one point, without being tangent. With $1$ in the example, the $2$ terms cancel and what remains is $3$, that is, $4$. It is the same warning as for vertical lines with the parabola: the equation is not of second degree, and there is no $5$ to set to zero.
+310	#The rectangular hyperbola and $1$
+311	If $1$ the hyperbola is called **rectangular**: $2$. The rectangle is a square, and the asymptotes $3$ and $4$ are perpendicular. Then they can be used as axes. What equation does the curve have, seen from them?
+312	The same curve, first with the axes of symmetry horizontal and vertical, then rotated by 45° so that the asymptotes serve as axes. The yellow rectangle has the same area for every $1$.
+313	The coordinates with respect to the new axes are, apart from sign, the distances of $1$ from the two asymptotes. With the formula for the distance from a line (Chapter 8, section 4.1), for $2$ and $3$:
+314	The product of the two distances is constant. Calling $1$ and $2$ again the coordinates with respect to the asymptotes:
+315	Rectangular hyperbola referred to its asymptotes
+316	The asymptotes are the coordinate axes. With $1$ the branches lie in the first and third quadrants, with $2$ in the second and fourth.
+317	**Check** with $1$. Here $2$, so $3$ and $4$. The foci lie on the angle bisector at distance $5$ from the origin: they are $6$ and $7$. The point $8$ of the curve is at distance 1 from the first and $9$ from the second. The difference is $10$.
+318	$1$ is the inverse proportionality of Chapter 0, section 5.3: all rectangles with the same area, for example, or speed and time over a fixed distance. So the graph of $2$ is a true hyperbola, with foci and vertices, not a curve that resembles one.
+319	#The linear fractional function
+320	What curve is $1$? Separate the integer part (Chapter 3, section 4.1): $2$, so
+321	It is $1$ with $2$ and $3$ in place of $4$ and $5$: the same hyperbola, translated with its center at $6$. The asymptotes are $7$ and $8$.
+322	$1$. The center of symmetry is $2$, where the asymptotes cross. The point $3$ has $4$ as its symmetric image.
+323	With letters the calculation is the same. Here $1$, $2$, $3$, $4$ are the coefficients of the fraction, not the semi-axes. If $5$ we take out the right multiple of the denominator, $6$, and divide:
+324	Linear fractional function
+325	If $1$ and $2$, $3$ is a rectangular hyperbola with asymptotes
+326	The first is the value that makes the denominator zero. The second is the ratio of the coefficients of $1$: very far from the origin $2$ and $3$ no longer matter.
+327	So the two asymptotes are found without formulas: where the denominator vanishes, and what value the ratio approaches when $1$ is very large. For the drawing one or two points are then needed.
+328	What do the two conditions mean? If $1$ we are dividing by a number, and it is a line. If $2$ the second piece disappears and a constant remains: numerator and denominator are proportional. For example $3$ equals 2 for every $4$. It is the same $5$ as for linear systems (Chapter 4, section 4.6), where it tells whether two rows are proportional.
+329	#The overall picture
+330	#A single definition: focus, directrix, eccentricity
+331	The parabola is defined by a focus and a line, the ellipse and hyperbola by two foci. They look like definitions of different kinds, but the last two hide a line. Take again the distance from the right focus, found in sections 4.1 and 5.1, and factor out $1$. For the ellipse:
+332	For the hyperbola, on the right branch:
+333	On the left branch the signs swap, and we get back the line for the ellipse. In parentheses is the distance from $1$ to the vertical line $2$. In all cases the distance from the focus is $3$ times the distance from that line. For the parabola the ratio is 1. By symmetry the same holds with the left focus and the line $4$.
+334	A single definition
+335	Given a focus $1$, a directrix $2$ and a number $3$, the locus of points $4$ with
+336	where $1$ is the distance from $2$, is an ellipse if $3$, a parabola if $4$, a hyperbola if $5$.
+337	Same focus and same directrix, three eccentricities: $1$ blue, 1 yellow, 2 green. The parabola separates the closed curves from those in two pieces.
+338	Why is 1 the boundary? Put the focus at the origin and the directrix at $1$, as in the figure. The two sides of $2$ are nonnegative, and we square:
+339	Everything depends on the sign of $1$. If $2$ the coefficients of $3$ and $4$ have the same sign. If $5$ they have opposite signs. If $6$ the $7$ term disappears. This is the test we will use in the next section. For $8$, completing the square, $9$ remains on the right, which is never zero: the locus is always a genuine curve.
+340	The circle is left out: with $1$ the formula would give the single point $2$. It is a limiting case. If in an ellipse $3$ stays fixed and $4$ approaches zero, the directrix $5$ moves away without bound.
+341	The eccentricity decides the shape, the rest decides the size and position. Two conics with the same $1$ are similar: doubling the distance between focus and directrix doubles the whole drawing. Parabolas all have $2$, and this explains again why they are all the same up to scale (3.1).
+342	#Recognizing a conic from its equation
+343	A second-degree equation without an $1$ term is written
+344	with $1$ and $2$ not both zero. The procedure is always the same: complete the squares and look at what remains. For example:
+345	It is a hyperbola with center $1$, with $2$, $3$, $4$. The asymptotes pass through the center with slope $5$.
+346	The type is recognized from the signs of $1$ and $2$. Under translation the coefficients of the squares do not change.
+347	$1$ and $2$
+348	As a rule
+349	Degenerate cases
+350	same sign
+351	ellipse; circle if $1$
+352	a point, no points
+353	opposite signs
+354	hyperbola; rectangular if $1$
+355	two intersecting lines
+356	one of the two is zero
+357	parabola
+358	two parallel lines, one line, no points
+359	The left side has to be examined, because the type alone does not rule out degenerate cases:
+360	$1$ is $2$: the single point $3$.
+361	$1$ is $2$: two lines, by the zero-product property.
+362	$1$ is $2$: the two parallel lines $3$ and $4$. The $5$ is missing altogether, and for this reason it is not a parabola.
+363	In the cone the degenerate cases are obtained with planes through the vertex: a shallow plane touches the cone only there, a steep one cuts it along two generators, one parallel to a generator touches it along that generator. A cone does not give the two parallel lines: they are obtained by cutting a cylinder. Even “no points” happens only in equations, because every plane meets the cone.
+364	What is left open
+365	If there is an $1$ term, the curve is a conic with tilted axes, like $2$ in section 5.3. To straighten it one must rotate the axes. The general method, and the proof that there are no other cases, are in the module Linear algebra and geometry of Part III.
+366	#Intersections, tangents, problems
+367	**A line and a conic** have at most two points in common, unless the line is part of a degenerate conic: substituting $1$ gives an equation of degree at most 2. If the coefficient of $2$ vanishes there is only one point, without tangency: this happens with lines parallel to the axis of a parabola and with lines parallel to the asymptotes of a hyperbola.
+368	**A single rule for the tangent.** So far we have found it in a different way for each curve. There is one idea that covers them all: look at the curve from the point of contact. Let $1$ be a point of $2$. Move the origin there, with $3$ and $4$. Expanding, the terms without $5$ and $6$ give the value of the left side at $7$, which is zero. What remains is
+369	A line through $1$ is $2$. Substituting and factoring out $3$:
+370	One solution is $1$, that is, $2$. The line is tangent when the other is also zero, and this happens when the part inside the parentheses that does not contain $3$ vanishes. Multiplying by $4$, with $5$, the condition is $6$. If the tangent is vertical, $7$, the calculation is the same with the roles swapped.
+371	Tangent at a point of a conic
+372	Move the origin to the point and keep only the first-degree terms.
+373	The reason in words: near $1$ the numbers $2$ and $3$ are small, and their squares are much smaller. What remains after removing them is the line that most resembles the curve. This is already the idea of the derivative.
+374	Let us try it on the hyperbola $1$ at the point $2$:
+375	For $1$ the rule gives $2$, with the same sign as the curve.
+376	**Two conics** can have up to four common points. There is no single method: we try to eliminate an unknown. In $1$ and $2$ it is convenient to eliminate $3$, which equals $4$:
+377	The solutions are $1$ and $2$. The first gives $3$ and the points $4$. The second would give $5$: it must be discarded. By eliminating $6$ we lost the information that it is a square, and we recover it only by going back to $7$.
+378	**A problem.** Two tunnels are 10 meters wide at the base and 4 high at the center. One has the profile of half an ellipse, the other of a parabola. A truck 6 meters wide and 3 high goes through, staying in the center: does it fit?
+379	Same width, same height. The truck passes under the half-ellipse (blue), not under the parabola (green).
+380	With the origin at the center of the base, the top corners of the truck are at $1$.

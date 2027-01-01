@@ -1,11 +1,12 @@
 
 /* Capitolo 7: angoli colorati (trasparenti, si vedono sopra ogni riempimento), lati, superfici trasparenti */
-.w1, .w2, .w3, .w4 { stroke: none; fill-opacity: 0.42; }
+.w1, .w2, .w3, .w4 { stroke: none; fill-opacity: 0.58; }
 .w1 { fill: var(--f1-line); } .w2 { fill: var(--f2-line); } .w3 { fill: var(--f3-line); } .w4 { fill: var(--f4-line); }
 .v1, .v2, .v4 { fill-opacity: 0.18; stroke-width: 1.8; }
 .v1 { fill: var(--f1-line); stroke: var(--f1-line); } .v2 { fill: var(--f2-line); stroke: var(--f2-line); } .v4 { fill: var(--f4-line); stroke: var(--f4-line); }
 .lato { stroke: var(--ink); stroke-width: 1.5; fill: none; }
 .sottile { stroke: var(--ink); stroke-width: 1; fill: none; }
 .arc4 { stroke: var(--f4-line); stroke-width: 1.6; fill: none; }
+.bordo { fill: none; }
 .vela { fill: var(--bg); stroke: none; }
 .acqua { fill: var(--f1-fill); stroke: none; opacity: 0.55; }

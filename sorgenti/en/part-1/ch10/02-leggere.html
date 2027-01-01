@@ -1,0 +1,122 @@
+<section id="leggere">
+<h2><span class="n">2</span>Reading a graph</h2>
+<p>The running example of this part is \(f(x) = x^3 - 3x\). Every property can be read off the picture and can be proved with a calculation. The picture suggests, the calculation confirms.</p>
+
+<h3><span class="n">2.1</span>Zeros and sign</h3>
+<p>A <strong>zero</strong> of \(f\) is a number \(x\) with \(f(x) = 0\): there the graph touches the \(x\) axis. There can be many zeros. The \(y\) axis, instead, is met at most once, at the point \((0, f(0))\), because \(x = 0\) has only one output.</p>
+<p>To find the zeros, factor:</p>
+\[ \begin{aligned} x^3 - 3x &= x(x^2 - 3) \\ &= x(x + \sqrt{3})(x - \sqrt{3}) \end{aligned} \]
+<p>The zeros are \(-\sqrt{3}\), 0 and \(\sqrt{3}\). The sign comes from the sign chart of the three factors (Chapter 4, section 3.5).</p>
+<figure>
+<!--FIG:segno_cubica-->
+<figcaption>\(f(x) = x^3 - 3x\). Green where the graph is above the \(x\) axis, that is \(f(x) &gt; 0\); red where it is below, that is \(f(x) &lt; 0\).</figcaption>
+</figure>
+<p>The inequality \(x^3 - 3x &gt; 0\) and the question “where is the graph above the \(x\) axis?” are the same thing. The answer is \((-\sqrt{3}, 0) \cup (\sqrt{3}, +\infty)\).</p>
+
+<h3><span class="n">2.2</span>Increasing and decreasing</h3>
+<p>A graph is read from left to right. Let \(I\) be an interval contained in the domain.</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>\(f\) is <strong>increasing</strong> on \(I\) if for all \(a\) and \(b\) in \(I\): \(a &lt; b\) implies \(f(a) &lt; f(b)\).</p>
+  <p>It is <strong>decreasing</strong> on \(I\) if \(a &lt; b\) implies \(f(a) &gt; f(b)\).</p>
+  <p>A function that is increasing, or decreasing, is called <strong>monotonic</strong>.</p>
+</div>
+<p>If flat stretches are allowed, with \(\leq\) in place of \(&lt;\) between the values, we say <strong>nondecreasing</strong>: this is the case of the floor. Some books use other words, “strictly increasing” for the first and “increasing” for the second.</p>
+<p>The definition is about <em>all</em> pairs \(a &lt; b\), so it cannot be checked with a table. We study the sign of \(f(b) - f(a)\). For \(x^3 - 3x\), using the difference of cubes (Chapter 2, section 4.7):</p>
+\[ \begin{aligned} & f(b) - f(a) \\ &= (b^3 - a^3) - 3(b - a) \\ &= (b - a)(a^2 + ab + b^2 - 3) \end{aligned} \]
+<p>If \(a &lt; b\) the first factor is positive, and the second decides the sign.</p>
+<ul>
+  <li><strong>If \(1 \leq a &lt; b\):</strong> \(a^2 \geq 1\), while \(ab\) and \(b^2\) are greater than 1. The sum of the three exceeds 3, the factor is positive: \(f\) increases on \([1, +\infty)\).</li>
+  <li><strong>If \(-1 \leq a &lt; b \leq 1\):</strong> \(a^2\), \(ab\) and \(b^2\) are at most 1. The sum reaches 3 only if all three equal 1, that is if \(a\) and \(b\) coincide, and here they are different. The factor is negative: \(f\) decreases on \([-1, 1]\).</li>
+  <li><strong>If \(a &lt; b \leq -1\):</strong> \(b^2 \geq 1\), while \(a^2\) and \(ab\) are greater than 1. The factor is positive: \(f\) increases on \((-\infty, -1]\).</li>
+</ul>
+<figure>
+<!--FIG:corde-->
+<figcaption>Three chords of the graph. Where the function increases every chord goes up, where it decreases every chord goes down.</figcaption>
+</figure>
+<p>The segment joining two points of a graph is called a <strong>chord</strong>. Its slope is the rise divided by the run:</p>
+\[ \frac{f(b) - f(a)}{b - a} = a^2 + ab + b^2 - 3 \]
+<p>This ratio is called the <strong>average rate of change</strong> of \(f\) between \(a\) and \(b\): it says how much the output changes, on average, for each unit of input. “Increasing” means that all chords go up. When we let \(b\) approach \(a\), the average rate of change will become the derivative (Chapter 17, section 1.2).</p>
+<p>The words “on an interval” are necessary. The function \(\frac{1}{x}\) is decreasing on \((-\infty, 0)\) and on \((0, +\infty)\), but not on its whole domain: \(-1 &lt; 1\), and yet \(f(-1) = -1\) is <em>less</em> than \(f(1) = 1\). Between one branch and the other the graph breaks off and starts again higher up.</p>
+
+<h3><span class="n">2.3</span>Maxima, minima, bounded functions</h3>
+<p>The highest point on the graph of the box is \((2, 128)\). The number 128, which is a volume, is called the <strong>maximum</strong> of \(V\). The number 2, which is a cut, is called a <strong>maximum point</strong>. In general \(f(c)\) is the maximum of \(f\) if \(f(x) \leq f(c)\) for every \(x\) in the domain, and it is the <strong>minimum</strong> if \(f(x) \geq f(c)\) for every \(x\).</p>
+<p>How do we know that the maximum is exactly 128, and not a slightly larger number near \(x = 2\)? We study how much is missing to reach 128:</p>
+\[ \begin{aligned} & 128 - x(12 - 2x)^2 \\ &= -4(x^3 - 12x^2 + 36x - 32) \end{aligned} \]
+<p>For \(x = 2\) the difference is zero, so \(x - 2\) is a factor. Dividing twice by synthetic division (Chapter 2, section 5.5):</p>
+\[ 128 - V(x) = 4(x - 2)^2(8 - x) \]
+<p>In the domain \(x\) is less than 6, so on the right there is a product of numbers that are never negative. Then \(V(x) \leq 128\) always, with equality only for \(x = 2\). Here the candidate 2 was suggested by the table; the way to find it without guessing is the derivative (Chapter 17, section 3.1).</p>
+<p>The function \(x^3 - 3x\) has no maximum, because for large \(x\) it exceeds any number. But on a whole stretch around \(-1\) no value is larger than \(f(-1) = 2\): first the graph goes up, then down. We say that \(-1\) is a <strong>local maximum</strong> point: \(f(x) \leq f(c)\) for all \(x\) in the domain close enough to \(c\). In the same way 1 is a <strong>local minimum</strong> point, with value \(-2\). When the two need to be told apart, the maximum over the whole domain is called <strong>absolute</strong>.</p>
+<p>A function is <strong>bounded</strong> if its graph lies entirely within a horizontal strip: there are two numbers \(m\) and \(M\) with \(m \leq f(x) \leq M\) for every \(x\). If only the second inequality holds it is <strong>bounded above</strong>, if only the first, <strong>bounded below</strong>. Being bounded does not mean having a maximum:</p>
+\[ g(x) = \frac{x^2}{x^2 + 1} = 1 - \frac{1}{x^2 + 1} \]
+<figure>
+<!--FIG:limitata-->
+<figcaption>\(g(x)\) always stays below the line \(y = 1\) and gets as close to it as you like. There is a minimum, and it is 0. There is no maximum. The two axes have different scales.</figcaption>
+</figure>
+<p>A positive number is always subtracted from 1, so \(g(x) &lt; 1\). But the farther \(x\) is from zero, the smaller that number: whatever value you take, farther to the right there is a larger one. The number 1 is not a maximum, because it is never reached. It will get another name, supremum, in Chapter 21, section 2.6.</p>
+
+<h3><span class="n">2.4</span>Even, odd</h3>
+<p>The graph of \(x^2\) is identical to the right and to the left of the \(y\) axis: \(x\) and \(-x\) give the same output. The graph of \(x^3\) repeats on the left, but upside down: \(-x\) gives the opposite output.</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>Let \(f\) be a function whose domain contains \(-x\) whenever it contains \(x\).</p>
+  <p>\(f\) is <strong>even</strong> if \(f(-x) = f(x)\) for every \(x\): graph symmetric about the \(y\) axis.</p>
+  <p>\(f\) is <strong>odd</strong> if \(f(-x) = -f(x)\) for every \(x\): graph symmetric about the origin.</p>
+</div>
+<figure>
+<!--FIG:pari_dispari-->
+<figcaption>On the left an even function: along with \((x, y)\) there is \((-x, y)\). On the right an odd one: along with \((x, y)\) there is \((-x, -y)\), on the other side of the origin and at the same distance.</figcaption>
+</figure>
+<p>The names come from the exponents: by the rule of signs \((-x)^n\) is \(x^n\) if \(n\) is even, \(-x^n\) if \(n\) is odd. A sum of even powers is even, a sum of odd powers is odd: \(x^3 - 3x\) is odd.</p>
+<p>Most functions are neither even nor odd. For \(f(x) = x^2 + x\) we have \(f(1) = 2\) and \(f(-1) = 0\): they are neither equal nor opposite. “Not even” does not mean “odd”, unlike what happens with integers.</p>
+<p>If an odd function is defined at 0, its value there is 0. Indeed \(f(0) = f(-0) = -f(0)\), and the only number equal to its opposite is 0.</p>
+<p>Symmetry halves the work: study the function for \(x \geq 0\) and the rest follows. The axis can also be another vertical line \(x = a\): in that case \(f(a + h) = f(a - h)\) for every \(h\). The parabola \((x - 2)^2 + 3\) has axis \(x = 2\), because at distance \(h\) from 2, on either side, its value is \(h^2 + 3\).</p>
+
+<h3><span class="n">2.5</span>Periodic functions</h3>
+<p>What day of the week will it be in 100 days? Since \(100 = 7 \cdot 14 + 2\), the same as in 2 days. The function that assigns to each date its day of the week repeats every 7.</p>
+<p>A function is <strong>periodic</strong> with period \(T &gt; 0\) if, for every \(x\) in the domain, \(x + T\) is also in the domain and \(f(x + T) = f(x)\). An example with numbers is the <strong>fractional part</strong>, what remains of a number after removing its floor: \(x - \lfloor x \rfloor\).</p>
+<figure>
+<!--FIG:dente-->
+<figcaption>The fractional part \(x - \lfloor x \rfloor\) has period 1. The graph shifted by 1 lands back on itself.</figcaption>
+</figure>
+<p>Adding 1 to \(x\) also increases the floor by 1, and in the difference the two 1s cancel:</p>
+\[ (x + 1) - \lfloor x + 1 \rfloor = x - \lfloor x \rfloor \]
+<p>If \(T\) is a period, so are \(2T\), \(3T\) and so on. “The period” means the smallest one, when it exists. For a constant function every \(T\) works, and there is no smallest one.</p>
+<p>Knowing a periodic function on a stretch of length \(T\) means knowing it everywhere. To compute it far away, subtract \(T\) as many times as needed, as in division with remainder. The waves of Chapter 12 are all of this kind.</p>
+
+<h3><span class="n">2.6</span>The family of powers</h3>
+<p>Many graphs in the following chapters come from a few basic shapes. The first group is the powers, \(x^n\) with \(n\) a positive integer.</p>
+<figure>
+<!--FIG:potenze-->
+<figcaption>On the left even exponents, on the right odd exponents. All the curves pass through \((1, 1)\), and there they swap places: before 1 the larger exponent is below, after 1 it is above.</figcaption>
+</figure>
+<p>They all pass through \((1, 1)\) because \(1^n = 1\). The swap has a simple reason: to raise the exponent by 1 you multiply by \(x\). If \(x\) is between 0 and 1 the result decreases, if \(x\) is greater than 1 it increases.</p>
+<ul>
+  <li><strong>\(n\) odd:</strong> \(x^n\) is increasing on all of \(\mathbb{R}\).</li>
+  <li><strong>\(n\) even:</strong> \(x^n\) is increasing on \([0, +\infty)\) and decreasing on \((-\infty, 0]\).</li>
+</ul>
+<p>The reason, for \(0 \leq a &lt; b\): in \(b^n\) you multiply \(n\) numbers that are all larger than those in \(a^n\), so \(a^n &lt; b^n\). To the left of zero, symmetry decides. If \(n\) is even the graph is mirrored in the \(y\) axis, and a climb seen in the mirror is a descent. If \(n\) is odd the graph makes a half-turn around the origin, and a climb rotated by a half-turn is still a climb.</p>
+<figure>
+<!--FIG:reciproche_radici-->
+<figcaption>On the left the reciprocals of the powers, on the right the roots.</figcaption>
+</figure>
+<p><strong>\(\frac{1}{x^n}\)</strong> does not exist at 0. The reciprocal of a large number is small, that of a small number is large: for \(x &gt; 0\) the curve goes down, far away it flattens onto the \(x\) axis, near zero it exceeds any number. To have \(\frac{1}{x^2} &gt; 10{,}000\) it is enough to take \(0 &lt; x &lt; 0.01\). On the left, parity decides again.</p>
+<p><strong>\(\sqrt[n]{x}\)</strong> exists for \(x \geq 0\) if \(n\) is even, for every \(x\) if \(n\) is odd (Chapter 5, section 2.2). It always increases, but with more and more effort: \(\sqrt{x}\) reaches 2 at \(x = 4\), 10 at \(x = 100\), 100 at \(x = 10{,}000\). It has the shape of a power flipped over, and the reason is in section 5.3.</p>
+
+<h3><span class="n">2.7</span>Solving an equation by looking at two graphs</h3>
+<p>The equation \(f(x) = g(x)\) asks for which \(x\) two functions give the same value. These are the x-coordinates of the points the two graphs have in common.</p>
+<p>How many solutions does \(x^3 - 3x = k\) have? On the right there is a constant function, whose graph is a horizontal line. As \(k\) varies the line goes up and down.</p>
+<figure>
+<!--FIG:livelli-->
+<figcaption>The solutions of \(x^3 - 3x = k\) are the points where the curve is at height \(k\).</figcaption>
+</figure>
+<p>Three solutions if \(-2 &lt; k &lt; 2\), two if \(k = 2\) or \(k = -2\), one in the other cases. The numbers 2 and \(-2\) are the local maximum and minimum. We have counted the solutions without finding them: to find them, Chapter 6 had no method.</p>
+<p>Approximate values can also be read from the graph, and a calculation can narrow them down. For \(k = 1\) the positive solution is a little below 2: \(f(1.87) \approx 0.929\) and \(f(1.88) \approx 1.005\), so it lies between 1.87 and 1.88. The reasoning uses the fact that an unbroken curve, to get from below level 1 to above it, must cross it. It seems to need no proof, but it is a theorem, and it is proved in Chapter 16 (section 4.3).</p>
+<p>The picture helps even when calculation is enough. For \(\sqrt{x} = x - 2\), squaring gives \(x^2 - 5x + 4 = 0\), with solutions 1 and 4. But \(\sqrt{1} = 1\), while \(1 - 2 = -1\).</p>
+<figure>
+<!--FIG:due_grafici-->
+<figcaption>The line meets \(\sqrt{x}\) only at \(x = 4\). At \(x = 1\) it meets \(-\sqrt{x}\), the other half.</figcaption>
+</figure>
+<p>The false solution does not come out of nowhere. Squaring makes \(\sqrt{x}\) and \(-\sqrt{x}\) the same thing, and the squared equation collects the solutions of both (Chapter 6, section 5.1).</p>
+<p>Inequalities can be read this way too: \(\sqrt{x} &gt; x - 2\) asks where the curve is above the line, that is \(0 \leq x &lt; 4\).</p>
+</section>

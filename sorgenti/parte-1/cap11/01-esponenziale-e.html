@@ -60,7 +60,7 @@
 <p>«Esponenziale» quindi non vuol dire «veloce». Con il 4% in dieci anni si guadagna il 48%, e in un grafico corto la crescita sembra una retta. Vuol dire che l'aumento di un passo è proporzionale a quanto c'è già:</p>
 \[ a^{n+1} - a^n = a^n \cdot (a - 1) \]
 <p>Con \(a = 2\) l'aumento è proprio \(a^n\), i pezzi gialli della figura. Con \(a = 1{,}04\) è \(0{,}04 \cdot a^n\).</p>
-<p>Quando i passi sono molti, l'intuizione sbaglia. Un foglio spesso 0,1 mm, se si potesse piegare 42 volte, sarebbe spesso \(0{,}1 \cdot 2^{42}\) mm: circa 440&nbsp;000 km, più della distanza media della Luna (384 400 km). Con 41 pieghe si arriva a 220&nbsp;000. Un solo raddoppio aggiunge più di tutti i precedenti messi insieme, perché \(1 + 2 + 4 + \ldots + 2^{n-1} = 2^n - 1\) (Capitolo 2, paragrafo 4.7).</p>
+<p>Quando i passi sono molti, l'intuizione sbaglia. Un foglio spesso 0,1 mm, se si potesse piegare 42 volte, sarebbe spesso \(0{,}1 \cdot 2^{42}\) mm: circa 440&nbsp;000 km, più della distanza media della Luna (384&nbsp;400 km). Con 41 pieghe si arriva a 220&nbsp;000. Un solo raddoppio aggiunge più di tutti i precedenti messi insieme, perché \(1 + 2 + 4 + \ldots + 2^{n-1} = 2^n - 1\) (Capitolo 2, paragrafo 4.7).</p>
 
 <h3><span class="n">1.2</span>Da esponenti interi a esponenti reali</h3>
 <p>\(1{,}04^n\) dà il capitale dopo \(n\) anni interi. E dopo sei mesi? Sia \(k\) il fattore di mezzo anno, uguale per le due metà. Due mezzi anni fanno un anno, quindi</p>
@@ -172,10 +172,10 @@
   <tr><td>mese</td><td>12</td><td>2,613035…</td></tr>
   <tr><td>giorno</td><td>365</td><td>2,714567…</td></tr>
   <tr><td>ora</td><td>8760</td><td>2,718126…</td></tr>
-  <tr><td>minuto</td><td>525 600</td><td>2,718279…</td></tr>
+  <tr><td>minuto</td><td>525&nbsp;600</td><td>2,718279…</td></tr>
 </table>
 </div>
-<p>I valori salgono, ma sempre meno: dal giorno all'ora il guadagno in più è di quattro millesimi di euro. La base \(1 + \frac{1}{n}\) scende verso 1 mentre l'esponente sale, e i due effetti si tengono in equilibrio.</p>
+<p>I valori salgono, ma sempre meno: dal giorno all'ora il guadagno in più è di meno di quattro millesimi di euro. La base \(1 + \frac{1}{n}\) scende verso 1 mentre l'esponente sale, e i due effetti si tengono in equilibrio.</p>
 <p>Che non si possa superare una certa cifra si dimostra ragionando sugli sconti. Prendiamo \(n = 99\) e guardiamo il reciproco della base:</p>
 \[ \frac{1}{1 + \frac{1}{99}} = \frac{99}{100} = 1 - \frac{1}{100} \]
 <p>Dividere per \(1 + \frac{1}{99}\) è fare uno sconto dell'1%. Cinquanta sconti dell'1%, uno dopo l'altro, tolgono meno del 50%, perché dal secondo in poi l'1% si calcola su un prezzo già ribassato (Capitolo 0, paragrafo 6.4). Quindi \(0{,}99^{50} > \frac{1}{2}\), e il suo quadrato \(0{,}99^{100}\) è maggiore di \(\frac{1}{4}\). Passando ai reciproci:</p>
@@ -206,7 +206,7 @@
 <p>Con base 2 la pendenza è circa 0,69, con base 3 circa 1,10. La base che dà 1 sta in mezzo. Che sia proprio \(e\) lo suggerisce la definizione: se \(h = \frac{1}{n}\) è piccolo, \((1 + h)^{1/h} \approx e\). Elevando a \(h\) si ha \(1 + h \approx e^h\), cioè \(\frac{e^h - 1}{h} \approx 1\).</p>
 <figure class="wide">
 <!--FIG:pendenza-->
-<figcaption>A destra, ingrandito dieci volte, ciò che succede vicino a \((0, 1)\). Le tre curve sembrano rette, con pendenze 0,69, 1 e 1,10. La retta gialla è \(y = 1 + x\): \(e^x\) è l'unica che ci si appoggia.</figcaption>
+<figcaption>A destra, ingrandito dieci volte, ciò che succede vicino a \((0, 1)\). Le tre curve sembrano rette, con pendenze 0,69, 1 e 1,10. La retta gialla è \(y = 1 + x\): \(e^x\), la linea continua, è l'unica che ci si appoggia.</figcaption>
 </figure>
 <p>Per gli altri punti non serve rifare la tabella. Partendo da un \(x\) qualsiasi:</p>
 \[ \frac{a^{x + h} - a^x}{h} = a^x \cdot \frac{a^h - 1}{h} \]

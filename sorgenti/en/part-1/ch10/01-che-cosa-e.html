@@ -1,0 +1,155 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 10</p>
+<h1>Functions</h1>
+
+<p class="lead">So far a formula was a way to find a number. From here on the formula itself becomes the object of study: it has a graph, it can be shifted, squeezed, assembled with others, sometimes traveled backwards. All of calculus is about this object.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>The temperature changes with the time of day, a tax with income, the volume of a box with the size of a cut. Each time one quantity determines another, and the questions are always the same. For which inputs does it make sense? When does it increase? What is the largest value? Can you get from the result back to the starting data? The idea of a function lets you answer them with the same tools in every case.</p>
+<p>The most visible gain is in graphs. If you know the shape of \(\sqrt{x}\) you can also draw \(3 - \sqrt{x + 2}\) without computing a table of values, as long as you know what each added number does, and why. The delicate point is that inside the root a “plus” sign shifts to the left. At school it is learned as an oddity; in section 3.1 it has a two-line explanation.</p>
+<p>Where it is used later: the exponential and the logarithm (Chapter 11) are a pair of inverse functions; waves (Chapter 12) are a single graph, shifted and stretched; limits, derivatives and integrals (Chapters 16, 17 and 18) are computed on functions, and the most used rule for derivatives requires knowing how to take a composition apart. The sequences of Part 6 open Chapter 16.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP1}}">Chapter 1</a> you need intervals, ordered pairs, the contrapositive and “there is exactly one”. From <a href="{{CAP3}}">Chapter 3</a> the restrictions, the values for which an expression exists, from <a href="{{CAP5}}">Chapter 5</a> radicals, from <a href="{{CAP6}}">Chapter 6</a> quadratic inequalities and absolute value, from <a href="{{CAP8}}">Chapter 8</a> the coordinate plane and slope. Then five questions. What counts is the why.</p>
+<ol>
+  <li>Why is a circle not the graph of a function \(y = f(x)\)?</li>
+  <li>Why does the graph of \(f(x - 3)\) lie to the right of the graph of \(f(x)\), if there is a minus sign?</li>
+  <li>\((\sqrt{x})^2\) simplifies to \(x\). Why is it not the same function as \(x\)?</li>
+  <li>Why does \(x^2\) have an inverse only if you throw away half of the domain?</li>
+  <li>To add up \(1 + q + q^2 + \ldots + q^n\) you multiply everything by \(q\) and subtract. Where does the idea come from?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 1.3, 3.1, 4.3, 5.4 and 6.3.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#funzione">What a function is</a></li>
+  <li><a href="#leggere">Reading a graph</a></li>
+  <li><a href="#trasformare">Transforming a graph</a></li>
+  <li><a href="#combinare">Combining functions</a></li>
+  <li><a href="#inversa">Going backwards</a></li>
+  <li><a href="#successioni">Sequences</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="funzione">
+<h2><span class="n">1</span>What a function is</h2>
+
+<h3><span class="n">1.1</span>A rule that gives exactly one answer</h3>
+<p>From a square sheet with side 12 cm, four squares of side \(x\) are cut away at the corners. Then the edges are folded up: the result is a box without a lid.</p>
+<figure>
+<!--FIG:scatola-->
+<figcaption>On the left the sheet, with the four corners to be removed. On the right the box: the base has side \(12 - 2x\), the height is \(x\). Here \(x = 2\).</figcaption>
+</figure>
+<p>The volume is the area of the base times the height, and it depends only on the cut:</p>
+\[ V(x) = x(12 - 2x)^2 \]
+<div class="scroll">
+<table>
+  <tr><th>cut \(x\) (cm)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+  <tr><th>volume \(V(x)\) (cm³)</th><td>100</td><td>128</td><td>108</td><td>64</td><td>20</td></tr>
+</table>
+</div>
+<p>With a bigger cut the box gets taller and narrower: the volume first goes up, then down. To each cut there corresponds one volume, and only one.</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>A <strong>function</strong> \(f\) from a set \(A\) to a set \(B\) is a rule that assigns to <strong>every</strong> element of \(A\) <strong>one and only one</strong> element of \(B\).</p>
+  <p>We write \(f \colon A \to B\). The element assigned to \(x\) is written \(f(x)\), “f of x”.</p>
+</div>
+<figure>
+<!--FIG:frecce-->
+<figcaption>From every starting point there must be one arrow, and only one. In the second diagram two arrows leave the same point, in the third one point has none.</figcaption>
+</figure>
+<p>The two requirements concern only the starting points. Nothing is asked of the arrival points: two arrows may end in the same place, and some places may stay empty, as in the first diagram.</p>
+<p>Why only one output? Because you must be able to use \(f(x)\) in calculations like a number. If \(\sqrt{9}\) were both 3 and \(-3\), then \(\sqrt{9} + \sqrt{9}\) could be 6, 0 or \(-6\). The choice of the positive root (Chapter 5, section 2.1) is there precisely to make it a function.</p>
+<p>The rule does not have to be a formula. “To each word, the number of its letters” is a function from the set of words to \(\mathbb{N}\). The temperature shown by a thermometer is a function of time, and nobody knows a formula for it.</p>
+<p>Three warnings about the notation.</p>
+<ul>
+  <li><strong>\(f\) is the rule, \(f(x)\) is the number that comes out.</strong> The parentheses do not indicate a product: \(f(a + b)\) does not expand into \(f(a) + f(b)\).</li>
+  <li><strong>The name of the letter does not matter.</strong> \(f(x) = x^2 - 5x\) and \(f(t) = t^2 - 5t\) are the same rule: “square the input, then subtract five times the input”.</li>
+  <li><strong>The input goes in whole, inside parentheses.</strong> If the input is \(x + 1\):</li>
+</ul>
+\[ \begin{aligned} f(x + 1) &= (x + 1)^2 - 5(x + 1) \\ &= x^2 - 3x - 4 \end{aligned} \]
+<p>which is not \(f(x) + 1 = x^2 - 5x + 1\).</p>
+<p>When we write \(y = f(x)\), \(x\) is called the <strong>independent variable</strong> and \(y\) the <strong>dependent variable</strong>: you choose the first, the second is its consequence.</p>
+
+<h3><span class="n">1.2</span>Domain, codomain, range</h3>
+<p>The set \(A\) of starting points is called the <strong>domain</strong>, and it is part of the function just as much as the rule. In the box the cut must be positive and shorter than half the side: the domain of \(V\) is the interval \((0, 6)\). The formula does not notice. For \(x = 10\) it gives \(10 \cdot (-8)^2 = 640\), the volume of a box with side \(-8\) cm. It is the domain that says which questions make sense.</p>
+<p>The set \(B\) is called the <strong>codomain</strong>: it says where the outputs fall, without guaranteeing that all of it is reached. The values actually reached make up the <strong>range</strong> of \(f\), written \(f(A)\), which is a subset of the codomain.</p>
+<p>Would it not be better to state the range right away? Often you cannot: finding it is a problem in itself. Here is the method. A number \(y\) is in the range when the equation \(f(x) = y\), with \(x\) as the unknown, has at least one solution in the domain.</p>
+<p>Take \(f \colon \mathbb{R} \to \mathbb{R}\), \(f(x) = x^2 - 4x + 7\). Completing the square (Chapter 2, section 4.6), \(f(x) = y\) becomes</p>
+\[ (x - 2)^2 + 3 = y \ \Leftrightarrow\ (x - 2)^2 = y - 3 \]
+<ul>
+  <li>If \(y &lt; 3\) there is a negative number on the right, and a square cannot be negative: no solution.</li>
+  <li>If \(y \geq 3\) there is a solution: \(x = 2 + \sqrt{y - 3}\).</li>
+</ul>
+<p>The range is \([3, +\infty)\). Both lines are needed: the first says that there is nothing below 3, the second that from 3 upwards nothing is missing. It is a double inclusion (Chapter 1, section 2.3).</p>
+<div class="rule-box">
+  <p class="tag">Equal functions</p>
+  <p>Two functions are equal when they have the same domain, the same codomain, and give the same value at every point of the domain.</p>
+</div>
+<p>So \(\frac{x^2 - 9}{x - 3}\) and \(x + 3\) are two different functions, because the first does not exist at 3 (Chapter 3, section 2.4). On the other hand \((x + 1)^2\) and \(x^2 + 2x + 1\) are the same function written in two ways: what counts is the value, not the route taken to compute it.</p>
+
+<h3><span class="n">1.3</span>The graph, and the vertical line test</h3>
+<p>The <strong>graph</strong> of \(f\) is the set of all pairs \((x, f(x))\), with \(x\) in the domain. In the plane these are the points that satisfy the equation \(y = f(x)\) (Chapter 8, section 1.5).</p>
+<figure>
+<!--FIG:grafico_v-->
+<figcaption>The graph of \(V\). Go up from \(x\) to the curve, then sideways to the \(y\) axis: \(V(3) = 108\). The shadow of the curve on the \(x\) axis is the domain (yellow), the shadow on the \(y\) axis is the range (green). The two axes have different scales.</figcaption>
+</figure>
+<p>“Exactly one output” becomes a property of the picture: above or below each \(x\) there can be only one point.</p>
+<div class="rule-box">
+  <p class="tag">Vertical line test</p>
+  <p>A set of points in the plane is the graph of a function \(y = f(x)\) if and only if every vertical line meets it in at most one point.</p>
+</div>
+<p>The circle \(x^2 + y^2 = 25\) fails the test. At \(x = 3\) we have \(y^2 = 16\), so \(y = 4\) or \(y = -4\).</p>
+<figure class="narrow">
+<!--FIG:verticale-->
+<figcaption>The line \(x = 3\) meets the circle twice. Each half, taken by itself, meets it once.</figcaption>
+</figure>
+<p>Solving for \(y\) gives two functions, one for each half: \(y = \sqrt{25 - x^2}\) above and \(y = -\sqrt{25 - x^2}\) below, both with domain \([-5, 5]\).</p>
+<p>Drawing a graph “point by point”, starting from a table, leaves a question open: what does the curve do between one computed point and the next? Joining them with a smooth line is a gamble. The properties in Part 2, and later limits and derivatives, are there so that you do not have to take it.</p>
+
+<h3><span class="n">1.4</span>The natural domain of an expression</h3>
+<p>When only a formula is given, a convention applies: the domain is the set of <em>all</em> real numbers for which the formula makes sense. It is called the <strong>natural domain</strong>. With the operations seen so far there are two obstacles:</p>
+<ul>
+  <li>a denominator equal to zero;</li>
+  <li>a negative number under a root of even index.</li>
+</ul>
+<p>Chapters 11 and 12 will add two more, for logarithms and for the tangent. The conditions must all hold together, so they are put into a system (Chapter 4, section 3.4). For</p>
+\[ f(x) = \frac{\sqrt{x^2 - 4}}{x - 3} \]
+<p>we need \(x^2 - 4 \geq 0\), that is \(x \leq -2\) or \(x \geq 2\) (Chapter 6, section 3.3), and \(x \neq 3\). The domain is</p>
+\[ (-\infty, -2] \cup [2, 3) \cup (3, +\infty) \]
+<p>With a root inside another, start from the innermost one, which is computed first. In \(\sqrt{3 - \sqrt{x}}\) we first need \(x \geq 0\). Then we need \(3 - \sqrt{x} \geq 0\), that is \(\sqrt{x} \leq 3\), that is \(x \leq 9\). The domain is \([0, 9]\).</p>
+<p>Two warnings:</p>
+<ul>
+  <li>the conditions are written on the original formula, before simplifying: simplifying cancels exactly the factor that produced them;</li>
+  <li>a concrete problem can restrict the natural domain. That of \(x(12 - 2x)^2\) is \(\mathbb{R}\), that of the box is \((0, 6)\).</li>
+</ul>
+<p>The conditions can even be incompatible: \(\sqrt{x - 5} + \sqrt{2 - x}\) requires \(x \geq 5\) and \(x \leq 2\). The domain is empty, and the formula describes nothing.</p>
+
+<h3><span class="n">1.5</span>Piecewise functions</h3>
+<p>A tax with brackets: 20% on the first €10,000 of income, 30% on the part above 10,000. With \(x\) and \(T\) in thousands of euros:</p>
+\[ T(x) = \begin{cases} 0.2x & \text{if } 0 \leq x \leq 10 \\ 2 + 0.3(x - 10) & \text{if } x &gt; 10 \end{cases} \]
+<p>Two formulas, a single function: for each \(x\) one of the two conditions holds, and only one. A function written this way is said to be <strong>defined piecewise</strong>. The pieces must form a partition of the domain (Chapter 1, section 2.7): if they overlapped, an input could have two outputs.</p>
+<figure>
+<!--FIG:scaglioni-->
+<figcaption>On the left \(T\): at €10,000 the slope changes, not the value. On the right a wrong reading, 30% on the whole income: the tax would jump from €2,000 to €3,000. A filled dot belongs to the graph, an open one does not.</figcaption>
+</figure>
+<p>The graph disproves the idea that “moving into the higher bracket” can leave you earning less. Going from €10,000 to €11,000 you pay €300 more and keep €700.</p>
+<p>Three piecewise functions come up so often that they have their own symbol.</p>
+<ul>
+  <li><strong>Absolute value:</strong> \(|x| = x\) if \(x \geq 0\), \(|x| = -x\) if \(x &lt; 0\). It is the distance from zero (Chapter 6, section 6.1).</li>
+  <li><strong>Sign:</strong> \(\operatorname{sgn}(x)\) is 1 if \(x &gt; 0\), \(-1\) if \(x &lt; 0\), and 0 if \(x = 0\).</li>
+  <li><strong>Floor:</strong> \(\lfloor x \rfloor\) is the greatest integer not exceeding \(x\). So \(\lfloor 2.7 \rfloor = 2\) and \(\lfloor 5 \rfloor = 5\), but \(\lfloor -2.3 \rfloor = -3\): it is the first integer you meet going left, not what is left after erasing the digits after the decimal point. It is a function of a number, and should not be confused with the whole part of an algebraic fraction (Chapter 3, section 4.1), which is a polynomial.</li>
+</ul>
+<figure>
+<!--FIG:tratti-->
+<figcaption>Absolute value, sign, floor. At each jump the filled dot says what the value is: without it, there would be two points on the same vertical line, or none.</figcaption>
+</figure>
+</section>

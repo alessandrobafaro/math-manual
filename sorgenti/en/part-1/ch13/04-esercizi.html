@@ -1,0 +1,337 @@
+<section id="errori">
+<h2><span class="n">4</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Multiplying square roots of negative numbers</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\sqrt{-4} \cdot \sqrt{-9} = \sqrt{36} = 6\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(2i \cdot 3i = 6i^2 = -6\)</p>
+    <p class="why">How to notice: the rule \(\sqrt{a}\sqrt{b} = \sqrt{ab}\) holds for nonnegative numbers. First switch to \(i\), then calculate.</p>
+  </div>
+  <div class="err">
+    <h3>Putting the \(i\) into the modulus</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(|3 - 4i| = \sqrt{3^2 + (-4i)^2} = \sqrt{-7}\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(|3 - 4i| = \sqrt{3^2 + (-4)^2} = 5\)</p>
+    <p class="why">How to notice: the modulus is a length. The legs are the two real numbers \(a\) and \(b\), without \(i\).</p>
+  </div>
+  <div class="err">
+    <h3>Confusing \(z^2\) with \(|z|^2\)</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\((3 + 2i)^2 = 9 + 4 = 13\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\((3 + 2i)^2 = 9 + 12i - 4 = 5 + 12i\)</p>
+    <p class="why">How to notice: 13 is \((3 + 2i)(3 - 2i)\), the product with the conjugate. Squaring doubles the argument, and \(3 + 2i\) is not on an axis: the square cannot be real.</p>
+  </div>
+  <div class="err">
+    <h3>Trusting the arctangent</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(-1 - i\) has argument \(\arctan 1 = \frac{\pi}{4}\)</p>
+    <p class="verdict yes">Right</p>
+    <p>The argument is \(-\frac{3\pi}{4}\), that is, \(\frac{\pi}{4}\) minus a half turn.</p>
+    <p class="why">How to notice: plot the point. \(-1 - i\) is at the bottom left, the direction \(\frac{\pi}{4}\) goes to the top right.</p>
+  </div>
+  <div class="err">
+    <h3>Treating a negative number as a modulus</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(-2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)\) has argument \(\frac{\pi}{3}\)</p>
+    <p class="verdict yes">Right</p>
+    <p>It has modulus 2 and argument \(\frac{\pi}{3} + \pi = \frac{4\pi}{3}\)</p>
+    <p class="why">How to notice: a modulus is a distance. The minus in front is an extra half turn.</p>
+  </div>
+  <div class="err">
+    <h3>Stopping at the first root</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(z^3 = 8\), so \(z = 2\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(z = 2\), \(z = -1 + i\sqrt{3}\), \(z = -1 - i\sqrt{3}\)</p>
+    <p class="why">How to notice: in \(\mathbb{C}\) an equation of degree 3 has three solutions, counted with multiplicity.</p>
+  </div>
+  <div class="err">
+    <h3>Conjugating when the coefficients are not real</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(z^2 - (4 + 3i)z + 1 + 5i = 0\) has the solution \(3 + 2i\), hence also \(3 - 2i\)</p>
+    <p class="verdict yes">Right</p>
+    <p>The other solution is \(1 + i\)</p>
+    <p class="why">How to notice: the sum of the solutions must be \(4 + 3i\), while two conjugates have a real sum.</p>
+  </div>
+  <div class="err">
+    <h3>Reading the center with the wrong sign</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(|z - 2 + i| = 3\) is a circle with center \(-2 + i\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(|z - (2 - i)| = 3\): the center is \(2 - i\)</p>
+    <p class="why">How to notice: at the center the expression inside the modulus equals 0. Substitute and check.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">5</span>Exercises</h2>
+<p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A drawing of the point in the plane, even a rough one, avoids half of the mistakes.</p>
+<h3>Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Calculate:<br>a) \((4 - 3i) + (-1 + 5i)\)<br>b) \((4 - 3i)(2 + i)\)<br>c) \((1 - 2i)^2\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(3 + 2i\)</p>
+    <p>b) \(8 + 4i - 6i - 3i^2 = 11 - 2i\)</p>
+    <p>c) \(1 - 4i + 4i^2 = -3 - 4i\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Calculate \(i^{35}\), \(i^{-6}\) and \(i^{100} + i^{101} + i^{102} + i^{103}\). Why does the sum of four consecutive powers of \(i\) always come out like this?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(35 = 4 \cdot 8 + 3\), so \(i^{35} = i^3 = -i\). Adding 8 to the exponent, \(i^{-6} = i^2 = -1\).</p>
+    <p>The sum is \(1 + i - 1 - i = 0\). Four consecutive exponents give all four remainders, hence the four directions of the cycle, which are opposite in pairs.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Write \(\dfrac{9 + 2i}{1 - 2i}\) in the form \(a + bi\), and check.</p>
+  <details><summary>Solution</summary><div>
+    <p>Multiply top and bottom by \(1 + 2i\). The denominator is \(1 + 4 = 5\), the numerator \(9 + 18i + 2i - 4 = 5 + 20i\).</p>
+    <p>Result: \(1 + 4i\). Check: \((1 + 4i)(1 - 2i) = 1 - 2i + 4i + 8 = 9 + 2i\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Find the modulus and principal argument of:<br>a) \(-5i\)<br>b) \(-\sqrt{3} - i\)<br>c) \(4 + 3i\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Modulus 5, argument \(-\frac{\pi}{2}\): the point is on the imaginary axis, at the bottom. No formula is needed.</p>
+    <p>b) Modulus \(\sqrt{3 + 1} = 2\). \(\cos\theta = -\frac{\sqrt{3}}{2}\) and \(\sin\theta = -\frac{1}{2}\): at the bottom left, \(-\frac{5\pi}{6}\).</p>
+    <p>c) Modulus 5, argument \(\arctan\frac{3}{4} \approx 0.644\). The point is on the right, so nothing is added.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">\(z\) has modulus 4 and argument \(\frac{5\pi}{12}\), \(w\) has modulus 2 and argument \(\frac{\pi}{12}\). Write \(zw\) and \(\dfrac{z}{w}\) in the form \(a + bi\).</p>
+  <details><summary>Solution</summary><div>
+    <p>\(zw\) has modulus 8 and argument \(\frac{6\pi}{12} = \frac{\pi}{2}\): it is \(8i\).</p>
+    <p>\(\frac{z}{w}\) has modulus 2 and argument \(\frac{4\pi}{12} = \frac{\pi}{3}\): it is \(1 + i\sqrt{3}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Solve \(2z^2 - 2z + 5 = 0\) and check with sum and product.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\Delta = 4 - 40 = -36\), with square roots \(\pm 6i\). So \(z = \frac{2 \pm 6i}{4} = \frac{1}{2} \pm \frac{3}{2}i\).</p>
+    <p>Sum 1, which is \(\frac{2}{2}\). Product \(\frac{1}{4} + \frac{9}{4} = \frac{5}{2}\), which is \(\frac{c}{a}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Find the fourth roots of \(-16\) and draw them.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(-16\) has modulus 16 and argument \(\pi\). The roots have modulus 2 and arguments \(\frac{\pi}{4} + k \cdot \frac{\pi}{2}\).</p>
+    <p>They are the four numbers \(\pm\sqrt{2} \pm i\sqrt{2}\), the vertices of a square. None is real: \(x^4 = -16\) has no solutions over the reals.</p>
+  </div></details>
+</div>
+<h3>Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="8">Instead of \(i^2 = -1\), someone adds to the reals a number \(j\) with \(j^2 = 1\), different from 1 and from \(-1\), and keeps the rules of calculation. Calculate \((1 + j)(1 - j)\). What can no longer be done?</p>
+  <details><summary>Solution</summary><div>
+    <p>\((1 + j)(1 - j) = 1 - j^2 = 0\), but neither factor is zero. The zero product property no longer holds.</p>
+    <p>As a consequence we cannot divide by \(1 + j\): from the equality \((1 + j)(1 - j) = 0\) we would get \(1 - j = 0\), that is, \(j = 1\), which is excluded. \(j\), too, can be built with pairs without contradictions. But equations could no longer be solved by factoring.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">\(5 = 2^2 + 1^2\) and \(13 = 3^2 + 2^2\). Use the moduli of \(2 + i\), \(3 + 2i\) and \(3 - 2i\) to write \(65 = 5 \cdot 13\) as a sum of two squares in two different ways.</p>
+  <details><summary>Solution</summary><div>
+    <p>The squares of the moduli multiply. \((2 + i)(3 + 2i) = 4 + 7i\), so \(65 = 4^2 + 7^2\).</p>
+    <p>\((2 + i)(3 - 2i) = 8 - i\), so \(65 = 8^2 + 1^2\).</p>
+    <p>The method always works: the product of two numbers that are sums of two integer squares is again a sum of two integer squares.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">For each statement say whether it is true, false or meaningless.<br>a) \(|3 - 4i| &lt; 6\)<br>b) \(2i &lt; 3i\)<br>c) \(z^2 \geq 0\) for every complex \(z\)<br>d) \(|z|^2 = z^2\) for every complex \(z\)<br>e) \(\operatorname{Re} z \leq |z|\) for every complex \(z\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) True: it compares two reals, 5 and 6.</p>
+    <p>b) Meaningless: there is no order among non-real numbers.</p>
+    <p>c) Meaningless in general, because \(z^2\) may not be real.</p>
+    <p>d) False: with \(z = i\) we get 1 on the left and \(-1\) on the right. The correct equality is \(|z|^2 = z\overline{z}\).</p>
+    <p>e) True: a leg does not exceed the hypotenuse. In symbols, \(a \leq \sqrt{a^2} \leq \sqrt{a^2 + b^2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Two consecutive vertices of a square are \(1 + i\) and \(4 + 2i\). Find the other two without using lines or distances. How many solutions are there?</p>
+  <details><summary>Solution</summary><div>
+    <p>The side is the arrow \((4 + 2i) - (1 + i) = 3 + i\). The next side is the same arrow turned by a quarter turn: \(i(3 + i) = -1 + 3i\).</p>
+    <p>Add it to the two vertices: \(3 + 5i\) and \(4i\).</p>
+    <p>Turning the other way, that is, multiplying by \(-i\), we add \(1 - 3i\): \(5 - i\) and \(2 - 2i\). There are two squares, one on each side.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">For which positive integers \(n\) is the number \((\sqrt{3} + i)^n\) real? What is the smallest \(n\) for which it is real and positive?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\sqrt{3} + i\) has modulus 2 and argument \(\frac{\pi}{6}\). The power has argument \(\frac{n\pi}{6}\), and it is real when this is a multiple of \(\pi\), that is, when \(n\) is a multiple of 6.</p>
+    <p>With \(n = 6\) the argument is \(\pi\), and the number is \(-64\). It is positive for the first time with \(n = 12\), after a full turn: \(2^{12} = 4096\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Starting from \(\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}\), write \(\cos^3\theta\) as a sum of cosines without powers.</p>
+  <details><summary>Solution</summary><div>
+    <p>With \(u = e^{i\theta}\) and \(v = e^{-i\theta}\) we have \(uv = 1\), so \(u^2v = u\) and \(uv^2 = v\):</p>
+    \[ \begin{aligned} (u + v)^3 &= u^3 + 3u + 3v + v^3 \\ &= (u^3 + v^3) + 3(u + v) \\ &= 2\cos 3\theta + 6\cos\theta \end{aligned} \]
+    <p>Dividing by \(2^3 = 8\): \(\cos^3\theta = \frac{\cos 3\theta + 3\cos\theta}{4}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">\(1 + 2i\) is a root of \(x^4 - 2x^3 + 3x^2 + 4x - 10\). Find the other three roots and factor the polynomial into real factors.</p>
+  <details><summary>Solution</summary><div>
+    <p>The coefficients are real, so \(1 - 2i\) is also a root. The factor is \((x - 1)^2 + 4 = x^2 - 2x + 5\).</p>
+    <p>Dividing gives \(x^2 - 2\), with roots \(\sqrt{2}\) and \(-\sqrt{2}\).</p>
+    <p>In real factors: \((x^2 - 2x + 5)(x + \sqrt{2})(x - \sqrt{2})\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">What figure does each condition describe?<br>a) \(|z - 2 + i| = 3\)<br>b) \(|z - 3| = 2|z|\)<br>c) \(|z - 2| + |z + 2| = 6\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Circle with center \(2 - i\) and radius 3.</p>
+    <p>b) It is not in the list, so we switch to coordinates. Squaring, \((x - 3)^2 + y^2 = 4x^2 + 4y^2\), that is, \(x^2 + y^2 + 2x - 3 = 0\). Completing the square, \((x + 1)^2 + y^2 = 4\): circle with center \(-1\) and radius 2.</p>
+    <p>c) Ellipse with foci \(2\) and \(-2\). The sum of the distances is 6, so the semi-axes are 3 and \(\sqrt{9 - 4} = \sqrt{5}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Find the square roots of \(-5 + 12i\). Then solve \(z^2 - 4z + 9 - 12i = 0\).</p>
+  <details><summary>Solution</summary><div>
+    <p>With \(z = x + yi\): \(x^2 - y^2 = -5\), \(2xy = 12\), \(x^2 + y^2 = \sqrt{25 + 144} = 13\). So \(x^2 = 4\), \(y^2 = 9\), with equal signs: \(2 + 3i\) and \(-2 - 3i\).</p>
+    <p>The equation is \((z - 2)^2 = -5 + 12i\). So \(z - 2 = \pm(2 + 3i)\), that is, \(z = 4 + 3i\) or \(z = -3i\). The coefficients are not all real, and indeed the solutions are not conjugates.</p>
+  </div></details>
+</div>
+<h3>Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="17">Prove that \(\arctan 1 + \arctan 2 + \arctan 3 = \pi\), without a calculator.</p>
+  <details><summary>Solution</summary><div>
+    <p>The three angles are the arguments of \(1 + i\), \(1 + 2i\), \(1 + 3i\). Their sum is an argument of the product.</p>
+    <p>\((1 + i)(1 + 2i) = -1 + 3i\), and \((-1 + 3i)(1 + 3i) = -1 - 9 = -10\). It is a negative real: the sum is \(\pi\), up to whole turns.</p>
+    <p>Whole turns must be ruled out: each angle is between 0 and \(\frac{\pi}{2}\), so the sum is between 0 and \(\frac{3\pi}{2}\), and in there the only possible value is \(\pi\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">On two sides \(AB\) and \(AC\) of any triangle two squares are built, on the outside. \(D\) and \(E\) are the vertices of the squares next to \(A\). Prove that \(BE\) and \(CD\) are equal and perpendicular.</p>
+  <figure class="narrow">
+  <!--FIG:due_quadrati-->
+  <figcaption>The segments \(BE\), in red, and \(CD\), in green.</figcaption>
+  </figure>
+  <details><summary>Solution</summary><div>
+    <p>Put the origin at \(A\), and let \(b\) and \(c\) be the complex numbers of \(B\) and \(C\). \(D\) is obtained by turning \(b\) a quarter turn clockwise, \(E\) by turning \(c\) counterclockwise: \(D = -ib\), \(E = ic\).</p>
+    <p>The arrow from \(B\) to \(E\) is \(ic - b\). The one from \(C\) to \(D\) is \(-ib - c\).</p>
+    <p>But \(i(ic - b) = -c - ib\): the second arrow is the first multiplied by \(i\). They have the same length and are perpendicular.</p>
+    <p>With the geometry of Chapter 7 this is proved by turning the triangle \(ABE\) a quarter turn about \(A\). The calculation does the same thing.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Find the remainder of the division of \(x^{2026} + 3x^5 + 2\) by \(x^2 + 1\), without dividing.</p>
+  <details><summary>Solution</summary><div>
+    <p>The remainder has the form \(mx + q\), with \(m\) and \(q\) real:</p>
+    \[ \begin{aligned} & x^{2026} + 3x^5 + 2 \\ &= (x^2 + 1)Q(x) + mx + q \end{aligned} \]
+    <p>With \(x = i\) the divisor vanishes: \(i^{2026} + 3i^5 + 2 = mi + q\), that is, \(-1 + 3i + 2 = q + mi\).</p>
+    <p>One equality between complex numbers is worth two: \(q = 1\), \(m = 3\). The remainder is \(3x + 1\). A single substitution gave two coefficients.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">A regular polygon with \(n\) sides is inscribed in a circle of radius 1. The distances from one vertex to all the others are measured and multiplied. Prove that the product is \(n\), and check with the hexagon.</p>
+  <details><summary>Solution</summary><div>
+    <p>Put the vertices at the roots of unity \(1, \zeta, \ldots, \zeta^{n-1}\), and choose the vertex 1. The product of the distances is \(|1 - \zeta| \cdot |1 - \zeta^2| \cdots |1 - \zeta^{n-1}|\).</p>
+    <p>\(x^n - 1\) has all the vertices as roots, and leading coefficient 1. Removing the factor \(x - 1\):</p>
+    \[ \begin{aligned} & x^{n-1} + \ldots + x + 1 \\ &= (x - \zeta)(x - \zeta^2) \cdots (x - \zeta^{n-1}) \end{aligned} \]
+    <p>With \(x = 1\), on the left we have the sum of \(n\) copies of 1, that is, \(n\). On the right is the product we want, without the moduli. The modulus of a product is the product of the moduli, and \(|n| = n\).</p>
+    <p>Hexagon: two distances equal to 1, two to \(\sqrt{3}\), one to 2. The product is \(1 \cdot 3 \cdot 2 = 6\).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">6</span>Summary sheet</h2>
+<p>If the line under a rule no longer tells you anything, go back to the section indicated.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\((a, b)(c, d) = (ac - bd,\ ad + bc)\)</div>
+    <p class="from">The only multiplication between pairs that contains the reals, a number with square \(-1\) and the usual rules. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(a + bi = c + di \Leftrightarrow a = c \ \land\ b = d\)</div>
+    <p class="from">One equality between complex numbers is worth two between reals. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(1,\ i,\ -1,\ -i\)</div>
+    <p class="from">The powers of \(i\) repeat every four: what counts is the remainder of the exponent divided by 4. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z\overline{z} = |z|^2 = a^2 + b^2\)</div>
+    <p class="from">Difference of squares in which \(i^2\) changes the sign. To divide, multiply top and bottom by the conjugate. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\overline{zw} = \overline{z}\,\overline{w} \qquad |zw| = |z||w|\)</div>
+    <p class="from">\(i\) and \(-i\) can be swapped; the modulus follows from \(z\overline{z}\). (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">No \(&lt;\) in \(\mathbb{C}\)</div>
+    <p class="from">1 and \(-1\) are both squares: they cannot both be positive. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(|z - w|\)</div>
+    <p class="from">Distance between \(z\) and \(w\), by Pythagoras. The sum is one arrow at the end of the other. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(z = r(\cos\theta + i\sin\theta)\)</div>
+    <p class="from">Polar coordinates. First look at where the point is, then use the arctangent. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(i^2 = -1\)</div>
+    <p class="from">Two quarter turns make a half turn. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">Product: multiply the moduli, add the arguments</div>
+    <p class="from">The triangle of \(w\) enlarged and placed on \(z\); in symbols, the addition formulas. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z^n = r^n(\cos n\theta + i\sin n\theta)\)</div>
+    <p class="from">The same rotation repeated \(n\) times. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">nth roots: \(\frac{\varphi}{n} + k \cdot \frac{2\pi}{n}\)</div>
+    <p class="from">Whole turns, divided by \(n\), become different directions: a regular polygon. (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(e^{i\theta} = \cos\theta + i\sin\theta\)</div>
+    <p class="from">A notation, for now: the arguments add like exponents. A perpendicular interest makes it turn. (2.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(z = \dfrac{-b \pm \delta}{2a}\), with \(\delta^2 = \Delta\)</div>
+    <p class="from">Completing the square uses only the four operations. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">Degree \(n\): exactly \(n\) roots</div>
+    <p class="from">Fundamental theorem, then the factor theorem \(n\) times. Counted with multiplicity. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Real coefficients: roots \(z\) and \(\overline{z}\)</div>
+    <p class="from">Taking the conjugate of \(P(z) = 0\), the coefficients do not change. The real factors have degree 1 or 2. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z' = w + (z - w)(\cos\theta + i\sin\theta)\)</div>
+    <p class="from">Rotation about \(w\): move it to the origin, rotate, move back. (3.4)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">7</span>Final test</h2>
+<p>Twelve exercises, closed book and without a calculator, in 90 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided into equal parts. Where a reason is asked for, an answer without a reason scores zero.</p>
+<p><strong>You move on to Chapter 14 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and retake the test with new exercises, which you can ask me for.</p>
+<ol class="exam">
+  <li><p>Calculate \((3 - 2i)^2 - (1 + i)(4 - i)\).</p></li>
+  <li><p>Write \(\dfrac{3 + i}{1 + i} + i^{23}\) in the form \(a + bi\).</p></li>
+  <li><p>Complex numbers are defined as pairs of real numbers. How are two pairs multiplied? Which pair is \(i\)? Explain why, done this way, \(i^2 = -1\) is not an assumption.</p></li>
+  <li><p>A friend says: “\(i\) is not zero, so it must be positive or negative”. Explain why neither answer is possible.</p></li>
+  <li><p>Write \(z = -2 + 2i\sqrt{3}\) in trigonometric form. Then calculate \(z^3\).</p></li>
+  <li><p>What motion of the plane is multiplication by \(1 + i\)? Find the images of the vertices of the triangle \(0\), \(2\), \(2 + i\), and draw the two triangles. By how much does the area grow?</p></li>
+  <li><p>Find all the solutions of \(z^3 = -27i\), in the form \(a + bi\).</p></li>
+  <li><p>Solve \(z^4 + 3z^2 - 4 = 0\) in \(\mathbb{C}\). Then factor \(x^4 + 3x^2 - 4\) into real factors.</p></li>
+  <li><p>Write the polynomial with real coefficients of lowest degree, with leading coefficient 1, that has 3 and \(1 - i\) among its roots. Why is degree 2 not enough?</p></li>
+  <li><p>What set of the plane does each condition describe?<br>a) \(|z - 1| = |z + i|\), with the equation in \(x\) and \(y\)<br>b) \(1 \leq |z - 2i| \leq 3\)</p></li>
+  <li><p>“\(\sqrt{-4} \cdot \sqrt{-25} = \sqrt{100} = 10\).” Which step is not legitimate, and why? What is the product of \(2i\) and \(5i\)?</p></li>
+  <li><p>For \(x^3 = 6x + 4\) look for \(x = u + v\) with \(uv = 2\) and \(u^3 + v^3 = 4\). Find \(u^3\) and \(v^3\), check that \((-1 + i)^3\) is one of the two, and obtain a solution of the equation. Then find the other two.</p></li>
+</ol>
+<p>When you have finished the test, mark it with the <a href="{{SOLUZIONI}}">solutions</a>, which are on a separate page. Then tell me your score and which exercises you got wrong.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 13. The results of theory, exercises and test are checked by a program.</footer>

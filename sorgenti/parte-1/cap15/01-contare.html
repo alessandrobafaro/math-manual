@@ -1,0 +1,153 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 15</p>
+<h1>Combinatoria, probabilità, statistica</h1>
+
+<p class="lead">Quasi tutto il capitolo si riduce a contare bene. La probabilità è un conteggio diviso per un altro; la statistica guarda i dati all'indietro, per capire quale meccanismo li ha prodotti. Le formule sono poche. Il lavoro sta nel capire che cosa si sta contando, e se lo si è contato una volta sola.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Un esame del sangue dà la risposta giusta 90 volte su 100, sia sui malati sia sui sani. La malattia colpisce una persona su 100. Il tuo esame è positivo. Con quale probabilità sei malato?</p>
+<p>La risposta istintiva è 90%. Quella giusta è circa 8%. Per trovarla non serve una formula: basta contare le persone, e lo si fa nel paragrafo 2.6. Su questo terreno l'istinto sbaglia spesso, e un conto scritto lo corregge.</p>
+<p>Dove si usa dopo: la formula per \((a + b)^n\) serve per il numero \(e\) (Capitolo 16) e per la derivata di \(x^n\) (Capitolo 17); l'area sotto una curva come probabilità torna con gli integrali (Capitolo 18); contare la stessa cosa in due modi diventa una tecnica di dimostrazione nella Parte II. Probabilità e Statistica matematica sono poi due corsi interi, nelle Parti IV e V.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP0}}">Capitolo 0</a> servono frazioni e percentuali. Dal <a href="{{CAP1}}">Capitolo 1</a> gli insiemi e i conteggi della parte 2. Dal <a href="{{CAP2}}">Capitolo 2</a> i prodotti notevoli e il completamento del quadrato. Dal <a href="{{CAP10}}">Capitolo 10</a> l'idea di funzione e il simbolo \(\sum\), paragrafo 6.4. Il numero \(e\) del <a href="{{CAP11}}">Capitolo 11</a> compare solo nel paragrafo 3.5. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Con 8 atleti i podi possibili sono 336. Perché i gruppi di 3 atleti sono 6 volte meno?</li>
+  <li>Perché il coefficiente di \(a^2b^2\) in \((a + b)^4\) è proprio il numero di modi di scegliere 2 oggetti su 4?</li>
+  <li>Perché un esame giusto 90 volte su 100 può dare positivi che sono quasi tutti sani?</li>
+  <li>Perché nella varianza gli scarti si elevano al quadrato, invece di farne la media così come sono?</li>
+  <li>Perché la retta dei minimi quadrati passa per il punto che ha come coordinate le due medie?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.5, 1.6, 2.6, 3.3 e 4.4.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#contare">Contare</a></li>
+  <li><a href="#probabilita">Probabilità</a></li>
+  <li><a href="#variabili">Variabili aleatorie</a></li>
+  <li><a href="#statistica">Statistica</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="contare">
+<h2><span class="n">1</span>Contare</h2>
+
+<h3><span class="n">1.1</span>Moltiplicare le scelte</h3>
+<p>Quanti numeri di tre cifre hanno le cifre tutte diverse? Scriverli è lungo. Si può invece descrivere come si costruisce uno di questi numeri, una scelta alla volta, e contare le possibilità di ogni scelta.</p>
+<ul>
+  <li>Centinaia: 9 possibilità, da 1 a 9. Lo zero è escluso, altrimenti il numero avrebbe due cifre.</li>
+  <li>Decine: di nuovo 9. Lo zero adesso è ammesso, ma la cifra delle centinaia è già usata.</li>
+  <li>Unità: 8, perché due cifre sono già usate.</li>
+</ul>
+\[ 9 \cdot 9 \cdot 8 = 648 \]
+<p>Si moltiplica perché ogni scelta si combina con tutte quelle successive: 9 inizi, ciascuno con 9 seguiti, danno \(9 \cdot 9\) coppie, come le caselle di un rettangolo. Le cifre disponibili per le decine cambiano a seconda delle centinaia scelte. Il loro <em>numero</em> no: è sempre 9, e per moltiplicare basta questo.</p>
+<div class="rule-box">
+  <p class="tag">Principio di moltiplicazione</p>
+  <p>Se un oggetto si costruisce con una prima scelta tra \(m\) possibilità e poi, qualunque sia stata la prima, con una seconda scelta tra \(n\), gli oggetti sono \(m \cdot n\). Vale solo se ogni oggetto si ottiene in un modo solo.</p>
+</div>
+<p>L'ordine delle scelte è libero, ma non tutti gli ordini funzionano. Partendo dalle unità: 10 possibilità, poi 9 per le decine, e poi? Per le centinaia ne restano 8 se lo zero è già stato usato, 7 se non lo è stato. Il numero dipende dalle scelte precedenti e il prodotto non si può fare. Conviene decidere per prima la posizione con più vincoli.</p>
+<p>Quando i vincoli sono due, si divide in casi. Quanti di quei 648 numeri sono pari?</p>
+<ul>
+  <li>Finiscono per 0: \(9 \cdot 8 = 72\).</li>
+  <li>Finiscono per 2, 4, 6 o 8: 4 unità, poi 8 centinaia (né zero né la cifra usata), poi 8 decine. Sono \(4 \cdot 8 \cdot 8 = 256\).</li>
+</ul>
+<p>I due casi formano una partizione (Capitolo 1, paragrafo 2.7), e su una partizione si somma: \(72 + 256 = 328\). <strong>Controllo:</strong> i dispari sono \(5 \cdot 8 \cdot 8 = 320\), e \(328 + 320 = 648\).</p>
+<p class="idea">Una scelta <em>e poi</em> un'altra: si moltiplica. Un caso <em>oppure</em> un altro, senza sovrapposizioni: si somma.</p>
+
+<h3><span class="n">1.2</span>Con ripetizione</h3>
+<p>Un PIN ha 4 cifre, che si possono ripetere. Ogni posizione offre 10 possibilità, sempre le stesse: \(10 \cdot 10 \cdot 10 \cdot 10 = 10^4\).</p>
+<div class="rule-box">
+  <p class="tag">Sequenze con ripetizione</p>
+  <p>Le sequenze lunghe \(k\), con ogni posto scelto tra \(n\) possibilità, sono \(n^k\).</p>
+</div>
+<p>Per non scambiare base ed esponente ci si chiede chi fa la scelta. È il posto che sceglie una cifra: un fattore per ogni posto. Una schedina con 13 partite e 3 risultati possibili ha 13 fattori uguali a 3, cioè \(3^{13} = 1\,594\,323\) compilazioni. I \(2^n\) sottoinsiemi del Capitolo 1, paragrafo 1.4, sono il caso con un posto per ogni elemento e 2 possibilità, dentro o fuori.</p>
+<p>Quanti PIN contengono <em>almeno un</em> 7? I casi sono tanti: uno, due, tre o quattro sette, in posti diversi. I PIN <em>senza</em> nessun 7 invece si contano subito, perché ogni posto ha 9 possibilità. Si sottrae:</p>
+\[ 10^4 - 9^4 = 10\,000 - 6561 = 3439 \]
+<p>Contare il complementare conviene quasi sempre quando nella domanda c'è «almeno uno».</p>
+
+<h3><span class="n">1.3</span>Ordinare: il fattoriale</h3>
+<p>In quanti modi 5 persone si mettono in fila? Il primo posto ha 5 possibilità, il secondo 4, poi 3, 2, 1. Ogni persona sistemata toglie una possibilità al posto successivo: \(5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120\).</p>
+<div class="rule-box">
+  <p class="tag">Permutazioni</p>
+  <p>Gli ordinamenti di \(n\) oggetti diversi, detti <strong>permutazioni</strong>, sono</p>
+  \[ n! = n \cdot (n - 1) \cdot \ldots \cdot 2 \cdot 1 \]
+  <p>Si legge «\(n\) fattoriale». Inoltre \(0! = 1\).</p>
+</div>
+<p>\(0! = 1\) è una scelta, e ha due motivi. Da \(4!\) a \(5!\) si passa moltiplicando per 5: in generale \((n + 1)! = (n + 1) \cdot n!\). Perché la regola valga anche per \(n = 0\), cioè \(1! = 1 \cdot 0!\), deve essere \(0! = 1\). E di file con nessuno dentro ce n'è una, quella vuota, come di sottoinsiemi del vuoto ce n'è uno.</p>
+<p>Un esponenziale moltiplica a ogni passo per lo stesso numero. Il fattoriale moltiplica per un numero ogni volta più grande, quindi cresce ancora più in fretta. \(10!\) è circa 3,6 milioni. \(20!\) è circa \(2{,}4 \cdot 10^{18}\). Gli ordini possibili di un mazzo di 52 carte sono circa \(8 \cdot 10^{67}\): un mazzo mescolato bene è, quasi certamente, in un ordine mai comparso prima.</p>
+
+<h3><span class="n">1.4</span>Scegliere in ordine</h3>
+<p>In una gara con 8 atleti, quanti podi sono possibili? Oro, argento e bronzo sono tre scelte diverse: \(8 \cdot 7 \cdot 6 = 336\). È un fattoriale che si ferma dopo tre fattori.</p>
+<p>Per scriverlo in modo compatto si completa \(8!\) e si toglie ciò che si è aggiunto:</p>
+\[ 8 \cdot 7 \cdot 6 = \frac{8 \cdot 7 \cdot 6 \cdot 5!}{5!} = \frac{8!}{5!} \]
+<div class="rule-box">
+  <p class="tag">Disposizioni</p>
+  <p>Le scelte <em>ordinate</em> di \(k\) oggetti diversi su \(n\), dette <strong>disposizioni</strong>, sono</p>
+  \[ \underbrace{n (n - 1) \ldots (n - k + 1)}_{k \text{ fattori}} = \frac{n!}{(n - k)!} \]
+</div>
+<p>L'ultimo fattore è \(n - k + 1\) e non \(n - k\): quando si sceglie il \(k\)-esimo oggetto, quelli già presi sono \(k - 1\). Con \(k = n\) si ottiene \(\frac{n!}{0!} = n!\), come deve essere.</p>
+
+<h3><span class="n">1.5</span>Scegliere senza ordine</h3>
+<p>Se agli 8 atleti si danno 3 biglietti uguali, oro, argento e bronzo non ci sono più: conta solo <em>chi</em> è stato scelto. I podi erano 336. I gruppi sono meno, perché lo stesso gruppo sale sul podio in più modi. Quanti? Conviene guardare un caso piccolo: 3 persone scelte tra 4.</p>
+<figure>
+<!--FIG:gruppi-->
+<figcaption>Le \(4 \cdot 3 \cdot 2 = 24\) scelte ordinate di 3 lettere tra A, B, C, D. Ogni colonna contiene gli ordini di uno stesso gruppo, e sono sempre \(3! = 6\). Le colonne sono \(24 : 6 = 4\).</figcaption>
+</figure>
+<p>Ogni gruppo di 3 compare \(3! = 6\) volte nell'elenco dei podi, né più né meno. Quindi i gruppi di 3 atleti su 8 sono \(336 : 6 = 56\).</p>
+<div class="rule-box">
+  <p class="tag">Combinazioni</p>
+  <p>I gruppi di \(k\) oggetti su \(n\), senza ordine, si dicono <strong>combinazioni</strong>. Il loro numero è il <strong>coefficiente binomiale</strong></p>
+  \[ \binom{n}{k} = \frac{n!}{k! \, (n - k)!} \]
+  <p>Si legge «\(n\) su \(k\)». Le disposizioni sono \(\frac{n!}{(n - k)!}\), e ogni gruppo vi è contato \(k!\) volte.</p>
+</div>
+<p>Dividere è lecito perché ogni gruppo è contato lo <em>stesso</em> numero di volte. È un metodo generale: si conta con più ordine del necessario, poi si divide per le ripetizioni.</p>
+<p>Nei conti si usa la forma corta, \(k\) fattori sopra e \(k\) sotto: \(\binom{8}{3} = \frac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} = 56\).</p>
+<p>Tre valori da controllare con il significato, senza formula. \(\binom{n}{0} = 1\): il gruppo vuoto. \(\binom{n}{n} = 1\): il gruppo intero. E \(\binom{n}{k} = \binom{n}{n - k}\), perché scegliere chi entra è scegliere chi resta fuori. Così \(\binom{20}{18} = \binom{20}{2} = \frac{20 \cdot 19}{2} = 190\).</p>
+
+<h3><span class="n">1.6</span>Il triangolo di Tartaglia e \((a + b)^n\)</h3>
+<p>I numeri del triangolo di Tartaglia erano nati come coefficienti di \((a + b)^n\) (Capitolo 2, paragrafo 4.5). Gli stessi numeri contano i sottoinsiemi. Il motivo sta nel modo in cui si sviluppa un prodotto:</p>
+\[ (a + b)(a + b)(a + b)(a + b) \]
+<p>«Ogni termine per ogni termine» significa prendere da ciascuna parentesi la \(a\) o la \(b\), in tutti i modi possibili, e sommare i \(2^4 = 16\) prodotti. Un prodotto vale \(a^2b^2\) quando la \(b\) è stata presa in due parentesi, e la \(a\) nelle altre due. Quanti sono? Tanti quanti i modi di scegliere 2 parentesi su 4: \(\binom{4}{2} = 6\). Scegliere le parentesi da cui prendere \(b\) è scegliere un sottoinsieme delle parentesi.</p>
+<div class="rule-box">
+  <p class="tag">Binomio di Newton</p>
+  \[ (a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k \]
+  <p>\(\binom{n}{k}\) conta le scelte delle \(k\) parentesi che danno \(b\).</p>
+</div>
+<p>Il Capitolo 2 aveva lasciato in sospeso \((a + b)^{20}\). Ora il coefficiente di \(a^{17}b^3\) si trova senza scrivere venti righe: \(\binom{20}{3} = \frac{20 \cdot 19 \cdot 18}{6} = 1140\). I primi termini di \((x + h)^n\) sono \(x^n + n x^{n-1} h\), perché la \(h\) presa una volta sola può venire da \(n\) parentesi: il Capitolo 17 ne ricaverà la derivata di \(x^n\).</p>
+<p>Resta la regola «ogni numero è la somma dei due sopra». Anche questa si legge sui sottoinsiemi. Si guarda un solo elemento, \(d\), e si divide in due casi: il sottoinsieme lo contiene, oppure no.</p>
+<figure class="wide">
+<!--FIG:sottoinsiemi-->
+<figcaption>I 16 sottoinsiemi di \(\{a, b, c, d\}\), in colonna secondo il numero di elementi. In blu quelli senza \(d\), che sono i sottoinsiemi di \(\{a, b, c\}\): 1, 3, 3, 1. In giallo quelli con \(d\): gli stessi, con un elemento in più, quindi spostati di una colonna.</figcaption>
+</figure>
+<p>Un sottoinsieme di \(k\) elementi senza \(d\) è scelto tra i 3 elementi rimasti: \(\binom{3}{k}\). Se contiene \(d\), gli altri \(k - 1\) sono scelti tra quei 3: \(\binom{3}{k-1}\). In generale, con \(n + 1\) elementi:</p>
+\[ \binom{n + 1}{k} = \binom{n}{k - 1} + \binom{n}{k} \]
+<p>Sommando tutte le colonne si contano tutti i sottoinsiemi. È il motivo per cui la riga \(n\) ha somma \(2^n\), come si era visto nel Capitolo 2 mettendo \(a = b = 1\): due modi di contare la stessa cosa.</p>
+
+<h3><span class="n">1.7</span>Oggetti ripetuti</h3>
+<p>Quanti anagrammi ha ANNA, compresi quelli senza senso? Con quattro lettere diverse sarebbero \(4! = 24\). Coloriamo le copie per distinguerle, \(A_1 N_1 N_2 A_2\), e poi togliamo i colori. Lo stesso anagramma compare più volte: le due A si possono scambiare in \(2!\) modi, le due N in altri \(2!\). Ogni anagramma è contato \(2! \cdot 2! = 4\) volte:</p>
+\[ \frac{4!}{2! \cdot 2!} = 6 \]
+<div class="rule-box">
+  <p class="tag">Permutazioni con ripetizione</p>
+  <p>Con \(n\) oggetti, di cui \(r\) uguali tra loro, altri \(s\) uguali tra loro e così via, gli ordinamenti distinti sono \(\dfrac{n!}{r! \cdot s! \cdot \ldots}\)</p>
+</div>
+<p>MATEMATICA ha 10 lettere, con 2 M, 3 A e 2 T: gli anagrammi sono \(\frac{10!}{2! \cdot 3! \cdot 2!} = 151\,200\).</p>
+<p>Con due soli tipi si ritrova il coefficiente binomiale: una fila di \(k\) lettere \(b\) e \(n - k\) lettere \(a\) è decisa dai posti delle \(b\), e infatti \(\frac{n!}{k! (n - k)!} = \binom{n}{k}\).</p>
+<p>Da qui viene l'ultimo caso, quello in cui si può ripetere e l'ordine non conta. In quanti modi si dividono 6 monete uguali tra 3 persone, anche lasciando qualcuno senza? Si mettono le monete in fila e si separano le tre parti con due sbarre. La fila «●●|●●●●|» significa 2 monete alla prima persona, 4 alla seconda, nessuna alla terza. A ogni divisione corrisponde una fila di 6 palline e 2 sbarre, e viceversa. Le file si contano scegliendo i posti delle sbarre tra 8: \(\binom{8}{2} = 28\).</p>
+<p>In generale, \(k\) oggetti uguali tra \(n\) persone danno \(k\) palline e \(n - 1\) sbarre. I quattro modi di scegliere \(k\) volte tra \(n\) possibilità sono questi:</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>L'ordine conta</th><th>L'ordine non conta</th></tr>
+  <tr><th>Si può ripetere</th><td>\(n^k\)<br>PIN</td><td>\(\binom{n + k - 1}{k}\)<br>monete</td></tr>
+  <tr><th>Non si può ripetere</th><td>\(\frac{n!}{(n - k)!}\)<br>podio</td><td>\(\binom{n}{k}\)<br>gruppo</td></tr>
+</table>
+</div>
+<p>Prima di usare una formula conviene fare due domande. Scambiando due scelte ottengo un oggetto diverso? La stessa scelta può tornare?</p>
+</section>

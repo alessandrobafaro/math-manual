@@ -1,0 +1,29 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap10/figure.py",
+  "uscita": "chapters/part-1",
+  "pagine": [
+    {
+      "file": "ch10-functions.html",
+      "titolo": "Chapter 10 Functions",
+      "cerca": "Chapter 10 of a mathematics manual in English: domain, range, graph, increasing and decreasing, symmetries, transformations of graphs, composition, inverse function, sequences and progressions. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test.",
+      "pezzi": [
+        "01-che-cosa-e.html",
+        "02-leggere.html",
+        "03-trasformare.html",
+        "04-combinare.html",
+        "05-inversa.html",
+        "06-successioni.html",
+        "07-esercizi.html"
+      ]
+    },
+    {
+      "file": "ch10-test-solutions.html",
+      "titolo": "Chapter 10 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 10, functions, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

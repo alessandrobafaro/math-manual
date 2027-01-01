@@ -130,7 +130,7 @@
   <p class="q" data-n="7">Calcola il valore esatto di \(\tan 15°\).</p>
   <details><summary>Soluzione</summary><div>
     <p>\(15° = 45° - 30°\), e \(\tan 30° = \frac{1}{\sqrt{3}}\):</p>
-    \[ \frac{1 - \frac{1}{\sqrt{3}}}{1 + \frac{1}{\sqrt{3}}} = \frac{\sqrt{3} - 1}{\sqrt{3} + 1} = \frac{(\sqrt{3} - 1)^2}{2} = 2 - \sqrt{3} \]
+    \[ \begin{aligned} \frac{1 - \frac{1}{\sqrt{3}}}{1 + \frac{1}{\sqrt{3}}} &= \frac{\sqrt{3} - 1}{\sqrt{3} + 1} \\ &= \frac{(\sqrt{3} - 1)^2}{2} = 2 - \sqrt{3} \end{aligned} \]
     <p>Nel penultimo passaggio si è moltiplicato sopra e sotto per \(\sqrt{3} - 1\) (Capitolo 5, paragrafo 4.2).</p>
   </div></details>
 </div>
@@ -174,7 +174,7 @@
   <p class="q" data-n="12">Dimostra che \(\tan x + \frac{1}{\tan x} = \frac{2}{\sin 2x}\). Per quali \(x\) vale?</p>
   <details><summary>Soluzione</summary><div>
     <p>Dal primo membro, con seno e coseno:</p>
-    \[ \begin{aligned} \frac{\sin x}{\cos x} + \frac{\cos x}{\sin x} &= \frac{\sin^2 x + \cos^2 x}{\sin x\cos x} \\ &= \frac{1}{\sin x\cos x} = \frac{2}{2\sin x\cos x} \end{aligned} \]
+    \[ \begin{aligned} & \frac{\sin x}{\cos x} + \frac{\cos x}{\sin x} \\ &\quad = \frac{\sin^2 x + \cos^2 x}{\sin x\cos x} \\ &\quad = \frac{1}{\sin x\cos x} = \frac{2}{2\sin x\cos x} \end{aligned} \]
     <p>L'ultimo denominatore è \(\sin 2x\).</p>
     <p>Servono \(\sin x \neq 0\) e \(\cos x \neq 0\), cioè \(x \neq \frac{k\pi}{2}\). La stessa condizione rende diverso da zero \(\sin 2x\).</p>
   </div></details>
@@ -265,8 +265,8 @@
   <details><summary>Soluzione</summary><div>
     <p>Due triangoli hanno il lato \(AB\) e due angoli noti. In \(ABC\) il terzo angolo è 60°, e il teorema dei seni dà \(AC = \frac{100\sin 45°}{\sin 60°} \approx 81{,}6\). In \(ABD\) il terzo angolo è di nuovo 60°, e \(AD = \frac{100\sin 80°}{\sin 60°} \approx 113{,}7\).</p>
     <p>Nel triangolo \(ACD\) ora si conoscono due lati e l'angolo compreso, \(75° - 40° = 35°\):</p>
-    \[ CD = \sqrt{AC^2 + AD^2 - 2 \cdot AC \cdot AD\cos 35°} \]
-    <p>Il risultato è circa 66,2 metri.</p>
+    \[ \begin{aligned} CD^2 &= AC^2 + AD^2 \\ &\quad - 2 \cdot AC \cdot AD\cos 35° \end{aligned} \]
+    <p>Ne viene \(CD \approx 66{,}2\) metri.</p>
     <p>C'è una scorciatoia. \(C\) e \(D\) vedono \(AB\) sotto lo stesso angolo di 60°, quindi i quattro punti stanno sulla stessa circonferenza, di diametro \(\frac{100}{\sin 60°}\). \(CD\) è la corda vista da \(A\) sotto 35°: \(CD = \frac{100\sin 35°}{\sin 60°} \approx 66{,}2\).</p>
   </div></details>
 </div>

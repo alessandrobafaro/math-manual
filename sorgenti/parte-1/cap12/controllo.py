@@ -174,7 +174,7 @@ vero(ident(torre(10, 25, 1), 1 / (cot(G(10)) - cot(G(25))), x), "5.5 altra via")
 vero(sin(pi / 2 + pi / 2) == 0 and num(sin(30), -0.988) and num(asin(F(4, 5)), 0.927) and num(1 / S(0.5), 2.086) and num(math.asin(0.5), 0.524), "errori")
 vero(gr(acos(F(3**2 + 5**2 - 7**2, 30))) == 120, "errori: angolo ottuso")
 stesse(lambda s: S(s) * C(s) - S(s), [0, pi], "errori: semplificare")
-vero(num(5 * sin(G(120)) / 7, 0.6186, 4) and num(gr(math.asin(7 * math.sin(math.radians(38.2)) / 5)), 60, 0), "errori: angolo acuto al posto di 120")
+vero(F(7**2 + 8**2 - 13**2, 112) == -F(1, 2) and num(sin(G(120)), 0.866) and 7**2 + 8**2 < 13**2, "errori: lati 7, 8, 13, 120 gradi e non 60")
 
 # ---------------------------------------------------------------- esercizi
 vero(8**2 + 15**2 == 17**2, "es 1")

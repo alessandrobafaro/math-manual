@@ -254,6 +254,7 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 - 4.2 Semiassi, fuochi, eccentricità
 - 4.3 Una circonferenza schiacciata (e l'area \(\pi a b\))
 - 4.4 Tangenti, ed ellissi traslate
+- 4.5 Da un fuoco all'altro (riflessione)
 
 **5 Iperbole**
 - 5.1 Una differenza costante
@@ -264,7 +265,8 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 **6 Visione d'insieme**
 - 6.1 Una sola definizione: fuoco, direttrice, eccentricità
 - 6.2 Riconoscere una conica dall'equazione (senza termine xy; casi degeneri)
-- 6.3 Intersezioni e problemi
+- 6.3 Intersezioni, tangenti, problemi
+- 6.4 Perché il cono dà proprio queste curve (sfera di Dandelin)
 
 ## Capitolo 10. Funzioni (30 ore)
 
@@ -323,6 +325,7 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 **2 Il numero e**
 - 2.1 Capitalizzare sempre più spesso
 - 2.2 Perché questa base è speciale (pendenza 1 nell'origine: anticipo, dimostrazione nei Capitoli 16 e 17)
+- 2.3 Un tasso qualsiasi (\(C e^{rt}\), \(e^x \geq 1 + x\))
 
 **3 Il logaritmo**
 - 3.1 La domanda inversa
@@ -336,6 +339,7 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 - 4.2 Basi diverse: prendere il logaritmo
 - 4.3 Sostituzioni
 - 4.4 Equazioni logaritmiche, e le condizioni
+- 4.5 Quando non c'è una formula
 
 **5 Disequazioni**
 - 5.1 Esponenziali: quando il verso cambia

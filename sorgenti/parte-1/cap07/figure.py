@@ -63,7 +63,7 @@ class Foglio:
     """Disegna in coordinate geometriche: l'origine sta nel pixel (ox, oy), un'unità vale u pixel."""
 
     def __init__(self, ox, oy, u):
-        self.ox, self.oy, self.u, self.p = ox, oy, u, []
+        self.ox, self.oy, self.u, self.p, self.angoli = ox, oy, u, [], False
 
     def xy(self, z):
         z = complex(z)
@@ -106,7 +106,8 @@ class Foglio:
                 self.p.append(line(cx - 5 * w[0], cy - 5 * w[1], cx + 5 * w[0], cy + 5 * w[1], "segno"))
 
     def ang(self, a, v, b, cls="w1", r=18, s="", d=None, t="", grande=False):
-        """Settore colorato dell'angolo avb; s è la scritta, a d pixel dal vertice."""
+        """Settore colorato dell'angolo avb; s è la scritta, a d pixel dal vertice.
+        Va sotto le linee e ha un fondo opaco: lo stesso colore resta uguale su ogni riempimento."""
         g1, g2 = degrees(phase(complex(a - v))), degrees(phase(complex(b - v)))
         if ((g2 - g1) % 360 > 180) != grande:
             g1, g2 = g2, g1
@@ -114,7 +115,10 @@ class Foglio:
         x, y = self.xy(v)
         P = lambda g, q: (x + q * cos(radians(g)), y - q * cos(radians(90 - g)))
         (xa, ya), (xb, yb) = P(g1, r), P(g2, r)
-        self.p.append(path(f"M{_f(x)} {_f(y)}L{_f(xa)} {_f(ya)}A{_f(r)} {_f(r)} 0 {int(g2 - g1 > 180)} 0 {_f(xb)} {_f(yb)}Z", cls))
+        d_ = f"M{_f(x)} {_f(y)}L{_f(xa)} {_f(ya)}A{_f(r)} {_f(r)} 0 {int(g2 - g1 > 180)} 0 {_f(xb)} {_f(yb)}Z"
+        k = max((i for i, q in enumerate(self.p) if q.startswith("<polygon") or '"acqua"' in q), default=-1) + 1
+        self.p[k:k] = [path(d_, "vela"), path(d_, cls)]
+        self.angoli = True
         if s:
             x, y = P((g1 + g2) / 2, d or r + 11)
             self.p.append(text(x, y + 4.5, s, t))
@@ -145,39 +149,34 @@ class Foglio:
 
 
 def foglio_svg(w, h, label, *fogli, prima=()):
+    for f in fogli:
+        if f.angoli:          # i contorni dei poligoni si ridisegnano sopra gli angoli colorati
+            bordi = [q.replace('<polygon class="', '<polygon class="bordo ') for q in f.p if q.startswith("<polygon") and '"hole"' not in q]
+            k = max(i for i, q in enumerate(f.p) if "vela" in q) + 2
+            f.p[k:k] = bordi
     return svg(w, h, list(prima) + [q for f in fogli for q in f.p], label)
 
 
 # ---------- 1. Triangoli ----------
 def mappa():
-    R = {"lal": (8, 8, 100, "primo criterio"), "par": (170, 8, 122, "una sola parallela"), "are": (360, 8, 72, "aree"),
+    R = {"lal": (8, 8, 100, "primo criterio"), "par": (170, 8, 122, "una sola parallela"), "are": (262, 170, 52, "aree"),
          "iso": (8, 62, 74, "isoscele"), "est": (104, 62, 104, "angolo esterno"),
-         "alt": (150, 116, 104, "angoli alterni"), "lll": (8, 116, 96, "terzo criterio"),
-         "som": (96, 170, 120, "angoli: somma 180°"), "pgr": (250, 170, 110, "parallelogrammi"),
+         "alt": (150, 116, 104, "angoli alterni"), "lll": (8, 116, 90, "terzo criterio"),
+         "som": (112, 170, 132, "angoli: somma 180°"), "pgr": (326, 170, 110, "parallelogrammi"),
          "cir": (8, 224, 126, "angoli nel cerchio"), "pit": (176, 224, 74, "Pitagora"), "art": (306, 224, 126, "area del triangolo"),
          "tal": (338, 278, 62, "Talete"), "cor": (40, 332, 116, "corde e secanti"), "sim": (318, 332, 102, "similitudine")}
-    E = [("lal", "iso", 0), ("lal", "est", 0), ("iso", "lll", 0), ("est", "alt", 0), ("par", "alt", 0), ("alt", "som", 0), ("alt", "pgr", 0),
-         ("som", "cir", 0), ("iso", "cir", 1), ("som", "pit", 0), ("are", "pit", 2), ("pgr", "art", 0), ("are", "art", 0), ("art", "tal", 0),
-         ("tal", "sim", 0), ("sim", "cor", 3), ("cir", "cor", 0)]
-    p, h = [punta("m7-1", "arrowhead1")], 27
-    for a, b, tipo in E:
+    fine = {("are", "art"): -24, ("pgr", "art"): 12, ("are", "pit"): 14, ("som", "pit"): -10, ("som", "cir"): 30, ("par", "alt"): 12, ("est", "alt"): -12}
+    E = ["lal iso", "lal est", "iso lll", "est alt", "par alt", "alt som", "alt pgr", "som cir", "som pit", "are pit", "pgr art", "are art",
+         "art tal", "tal sim", "cir cor"]
+    p, h, m = [punta("m7-1", "arrowhead1")], 27, ' marker-end="url(#m7-1)"'
+    for a, b in map(str.split, E):
         (xa, ya, wa, _), (xb, yb, wb, _) = R[a], R[b]
-        x1, y1, x2, y2 = xa + wa / 2, ya + h, xb + wb / 2, yb
-        if tipo == 1:      # corre lungo il bordo sinistro
-            p.append(path(f"M{x1 + 26} {y1}C{x1 + 64} {y1 + 30} {x1 + 64} {yb - 50} {x1 + 40} {yb - 1}", "arc1", ' marker-end="url(#m7-1)"'))
-            continue
-        if tipo == 2:
-            x1, x2, y2 = xa + 12, xb + wb - 1, yb + 6
-            p.append(path(f"M{x1} {y1}C{x1 - 10} {y1 + 90} {x1 - 60} {yb - 14} {x2} {y2}", "arc1", ' marker-end="url(#m7-1)"'))
-            continue
-        if tipo == 3:
-            x1, y1, x2, y2 = xa, ya + h / 2, xb + wb, yb + h / 2
-        if (a, b) == ("are", "art"):
-            x1 = x2 = xa + 48
-        p.append(line(x1, y1, x2, y2 - (0 if tipo == 3 else 1), "arc1").replace("/>", ' marker-end="url(#m7-1)"/>'))
+        p.append(line(xa + wa / 2, ya + h, xb + wb / 2 + fine.get((a, b), 0), yb - 1, "arc1").replace("/>", m + "/>"))
+    p.append(line(318, 345.5, 157, 345.5, "arc1").replace("/>", m + "/>"))         # similitudine -> corde e secanti
+    p.append(path("M71 89C120 112 112 185 88 223", "arc1", m))                      # isoscele -> angoli nel cerchio
     for k, (x, y, w, s) in R.items():
         p += [rect(x, y, w, h, "f2" if k in ("lal", "par", "are") else "f1"), text(x + w / 2, y + 18, s)]
-    return svg(440, 368, p, "Schema delle dipendenze: dai tre assiomi in giallo si ricavano isoscele, angolo esterno, angoli alterni, "
+    return svg(444, 368, p, "Schema delle dipendenze: dai tre assiomi in giallo si ricavano isoscele, angolo esterno, angoli alterni, "
                             "somma degli angoli, parallelogrammi, aree, Pitagora, Talete, similitudine, angoli nel cerchio, corde e secanti.")
 
 
@@ -250,7 +249,7 @@ def non_bastano():
     g.pol([A, B, C2], "v1"); g.pol([A, B, C1], "v2")
     g.ang(C1, A, B, "w3", 26, "35°", 42, "small")
     g.retta(A, C2, 0, 0.9, "sottile")
-    g.arco(B, 5, 270 - degrees(phase(h + 1j * q)) - 14, 270 + degrees(phase(h + 1j * q)) + 14, "arc tratt")
+    g.arco(B, 5, 270 - degrees(phase(h + 1j * q)) - 4, 270 + degrees(phase(h + 1j * q)) + 14, "arc tratt")
     g.seg(B, C1, "curve2"); g.seg(B, C2, "curve"); g.seg(A, B)
     g.pt(A, B, C1, C2)
     g.nome(A, "A", 200); g.nome(B, "B", 90); g.nome(C1, "C", 245, 15); g.nome(C2, "C", 300, 14)
@@ -291,7 +290,7 @@ def quattro_segmenti():
     B, C, A = 0j, 8 + 0j, 1.5 + 4.3j
     K = C * abs(A) / (abs(A) + abs(A - C))
     H, M = piede(A, B, C), medio(B, C)
-    f = Foglio(26, 200, 44)
+    f = Foglio(26, 208, 44)
     f.pol([A, B, C], "f0")
     f.ang(B, A, K, "w2", 30); f.ang(K, A, C, "w2", 30)
     f.seg(A, H, "curve"); f.seg(A, K, "curve2"); f.seg(A, M, "curve3")
@@ -302,7 +301,7 @@ def quattro_segmenti():
     f.nome(A, "A", 90); f.nome(B, "B", 180); f.nome(C, "C", 0)
     f.nome(H, "H", 270, 15, "t1"); f.nome(K, "K", 270, 15, "t2"); f.nome(M, "M", 225, 18, "t3")
     f.scritta(M + 3.8j + 0.16, "asse di BC", "t4", "start")
-    return foglio_svg(406, 226, "Un triangolo con altezza AH, bisettrice AK e mediana AM dal vertice A, e l'asse del lato BC.", f)
+    return foglio_svg(406, 234, "Un triangolo con altezza AH, bisettrice AK e mediana AM dal vertice A, e l'asse del lato BC.", f)
 
 
 def asse_bisettrice():
@@ -330,7 +329,7 @@ def asse_bisettrice():
 def perpendicolare_unica():
     A, P, H, K = 0j, 4 + 2.7j, 4 + 0j, 6 + 0j
     Q = P.conjugate()
-    f = Foglio(36, 106, 34)
+    f = Foglio(36, 112, 34)
     f.pol([A, P, H], "f1"); f.pol([A, Q, H], "f2")
     f.ang(P, A, H, "w3", 30); f.ang(Q, A, H, "w3", 30)
     f.seg(P, K, "lato tratt"); f.seg(K, Q, "lato tratt")
@@ -339,14 +338,14 @@ def perpendicolare_unica():
     f.tac((A, P), (A, Q)); f.tac((P, H), (H, Q), n=2)
     f.pt(A, P, Q, H, K)
     f.nome(A, "A", 130, 14); f.nome(P, "P", 90); f.nome(Q, "P′", 270, 13); f.nome(H, "H", -45, 15); f.nome(K, "K", 50, 14)
-    return foglio_svg(290, 218, "Il punto P e il suo ribaltato P′ rispetto a una retta. PP′ taglia la retta in H ad angolo retto.", f)
+    return foglio_svg(290, 230, "Il punto P e il suo ribaltato P′ rispetto a una retta. PP′ taglia la retta in H ad angolo retto.", f)
 
 
 def esterno():
     B, C, A, E = 0j, 5 + 0j, 1.5 + 3.5j, 8 + 0j
     M = medio(A, C)
     D = 2 * M - B
-    f = Foglio(24, 152, 40)
+    f = Foglio(24, 162, 40)
     f.pol([A, B, M], "f1"); f.pol([C, D, M], "f2")
     f.seg(B, E); f.seg(A, C); f.seg(C, D)
     f.ang(B, A, M, "w3", 24); f.ang(M, C, D, "w3", 24)
@@ -356,7 +355,7 @@ def esterno():
     for z, s, g in ((A, "A", 90), (B, "B", 215), (C, "C", 270), (D, "D", 60), (M, "M", 100)):
         f.nome(z, s, g, 13)
     f.scritta(C + 1.0 + 0.62j, "angolo esterno", "t4", "start")
-    return foglio_svg(372, 178, "Un triangolo ABC con il lato BC prolungato. L'angolo in A è ricopiato in C, dentro l'angolo esterno.", f)
+    return foglio_svg(372, 188, "Un triangolo ABC con il lato BC prolungato. L'angolo in A è ricopiato in C, dentro l'angolo esterno.", f)
 
 
 def lato_maggiore():
@@ -399,7 +398,7 @@ def si_incontrano():
     f.ang(A - (P - A), A, B, "w1", 24, "3", 34); f.ang(P, B, A, "w1", 24, "5", 34)
     f.retta(A, P, 2.2, 0.5); f.retta(B, P, 1.5, 0.5); f.retta(B, A, 0.9, 0.7)
     f.pt(A, B, P)
-    f.nome(A, "A", 50, 15); f.nome(B, "B", 300, 14); f.nome(P, "P", 90)
+    f.nome(A, "A", 30, 17); f.nome(B, "B", 300, 14); f.nome(P, "P", 90)
     return foglio_svg(310, 140, "Due rette che si incontrano in P: con la trasversale formano un triangolo ABP, con l'angolo 3 esterno e il 5 interno.", f)
 
 
@@ -458,7 +457,6 @@ def costruzioni():
     # bisettrice
     O, w = 0j, 54
     A, B, r = cis(2.7, 0), cis(2.7, w), 2.2
-    P = cerchi(A, r, B, r)[1]
     P = max(cerchi(A, r, B, r), key=abs)
     b.seg(O, 5.2 + 0j); b.seg(O, cis(4.6, w))
     b.arco(O, 2.7, -8, w + 8)
@@ -467,7 +465,7 @@ def costruzioni():
         b.arco(z, r, t - 14, t + 14)
     b.retta(O, P, 0, 0.9, "curve4")
     b.pt(O, A, B, P)
-    b.nome(O, "O", 200); b.nome(A, "A", 270, 14); b.nome(B, "B", 140, 14); b.nome(P, "P", -40, 15)
+    b.nome(O, "O", 200); b.nome(A, "A", 240, 16); b.nome(B, "B", 185, 15); b.nome(P, "P", -63, 17)
     # perpendicolare
     P = 2.4 + 2.5j
     q = sqrt(3.1**2 - 2.5**2)
@@ -480,7 +478,7 @@ def costruzioni():
         c.arco(z, r, t - 14, t + 14)
     c.seg(-0.5 + 0j, 5.3 + 0j); c.retta(P, Q, 0.4, 0.5, "curve4")
     c.pt(A, B, P, Q)
-    c.nome(A, "A", 130, 14); c.nome(B, "B", 50, 14); c.nome(P, "P", 0, 14); c.nome(Q, "Q", 0, 16)
+    c.nome(A, "A", 240, 15); c.nome(B, "B", 300, 15); c.nome(P, "P", 0, 14); c.nome(Q, "Q", 0, 16)
     # parallela
     A, B, P = 0j, 3 + 0j, 1.1 + 2.1j
     Q = P + B
@@ -488,9 +486,9 @@ def costruzioni():
     d.seg(-0.5 + 0j, 4.8 + 0j); d.seg(P, B, "lato tratt"); d.seg(A, P, "sottile"); d.seg(B, Q, "sottile")
     d.seg(P - 1.2, Q + 1.2, "curve4")
     d.pt(A, B, P, Q)
-    d.nome(A, "A", 225, 14); d.nome(B, "B", 290, 14); d.nome(P, "P", 120, 14); d.nome(Q, "Q", 60, 15)
-    tit = [text(112, 172, "asse di AB", "small"), text(330, 172, "bisettrice", "small"), text(102, 340, "perpendicolare da P", "small"), text(330, 340, "parallela per P", "small")]
-    return foglio_svg(440, 350, "Quattro costruzioni con riga e compasso: asse di un segmento, bisettrice di un angolo, perpendicolare da un punto, parallela per un punto.",
+    d.nome(A, "A", 225, 14); d.nome(B, "B", 290, 14); d.nome(P, "P", 120, 14); d.nome(Q, "Q", 42, 18)
+    tit = [text(112, 176, "asse di AB", "small"), text(330, 176, "bisettrice", "small"), text(102, 344, "perpendicolare da P", "small"), text(330, 344, "parallela per P", "small")]
+    return foglio_svg(440, 354, "Quattro costruzioni con riga e compasso: asse di un segmento, bisettrice di un angolo, perpendicolare da un punto, parallela per un punto.",
                       *F, prima=tit)
 
 
@@ -530,7 +528,6 @@ def diagonali():
 
 
 def mediana_ipotenusa():
-    C, A, B = 0j, 3 + 0j, 0j
     C, A, B, D = 0j, 3.1j, 5.2 + 0j, 5.2 + 3.1j
     M = medio(A, B)
     f = Foglio(28, 138, 38)
@@ -560,7 +557,7 @@ def parallele_uguali():
     A, B, C = 1.6 + 2 * h * 1j, 1.15 + h * 1j, 0.7 + 0j
     a, b, c = 4 + 2 * h * 1j, 5.5 + h * 1j, 7 + 0j
     D, E = a + (B - A), b + (C - B)
-    f = Foglio(24, 170, 42)
+    f = Foglio(24, 181, 42)
     for k in range(3):
         f.seg(h * k * 1j, 7.9 + h * k * 1j, "sottile")
     f.pol([a, D, b], "f2"); f.pol([b, E, c], "f2")
@@ -570,7 +567,7 @@ def parallele_uguali():
     for z, s, g in ((A, "A", 150), (B, "B", 150), (C, "C", 150), (a, "A′", 25), (b, "B′", 35), (c, "C′", 35), (D, "D", 225), (E, "E", 240)):
         f.nome(z, s, g, 14)
     f.nome(A + 0.5 * (A - C) / abs(A - C), "t", 20, 11, "v"); f.nome(a + 0.5 * (a - c) / abs(a - c), "u", 170, 11, "v")
-    return foglio_svg(378, 204, "Tre parallele a distanza uguale tagliano la retta t in segmenti uguali e la retta u in segmenti uguali; due triangoli congruenti lo mostrano.", f)
+    return foglio_svg(378, 215, "Tre parallele a distanza uguale tagliano la retta t in segmenti uguali e la retta u in segmenti uguali; due triangoli congruenti lo mostrano.", f)
 
 
 def punti_medi():
@@ -596,7 +593,7 @@ def area_parallelogramma():
     f.mis(d + 0j, D, "h", -10); f.scritta(2.3 - 0.55j, "b")
     h, w, s = 2.3, 3, 4.1
     A, B, E, F, D, C = 0j, w + 0j, h * 1j, w + h * 1j, s + h * 1j, s + w + h * 1j
-    a, b = Foglio(262, 74, 23), Foglio(262, 156, 23)
+    a, b = Foglio(262, 70, 23), Foglio(262, 160, 23)
     a.pol([A, B, F, E], "f4"); a.pol([B, F, C], "f2")
     b.pol([A, E, D], "f2"); b.pol([A, B, C, D], "f1")
     for g in (a, b):
@@ -614,7 +611,7 @@ def scivola():
         f.pt(x + h)
     f.pt(B, C)
     f.nome(B, "B", 250, 14); f.nome(C, "C", 290, 14)
-    return foglio_svg(376, 172, "Tre triangoli con la stessa base BC e il terzo vertice su una parallela alla base: hanno la stessa area.", f)
+    return foglio_svg(376, 176, "Tre triangoli con la stessa base BC e il terzo vertice su una parallela alla base: hanno la stessa area.", f)
 
 
 def area_trapezio_rombo():
@@ -680,8 +677,8 @@ def triangoli_notevoli():
     M = L / 2 + 0j
     g.pol([A, M, C], "hole"); g.pol([A, B, M], "f1")
     g.ang(M, B, A, "w3", 22, "60°", 37, "small"); g.ang(B, A, M, "w4", 30, "30°", 44, "small"); g.retto(A, M, B)
-    g.mis(B, A, "ℓ", 11); g.mis(B, M, "ℓ/2", -14); g.mis(A, M, "ℓ√3/2", 24)
-    return foglio_svg(430, 172, "Mezzo quadrato con angoli di 45 gradi e diagonale ℓ√2; mezzo triangolo equilatero con angoli di 60 e 30 gradi.", f, g)
+    g.mis(B, A, "ℓ", 11); g.mis(B, M, "ℓ/2", -14); g.nome(M + 0.26 * (A - M), "ℓ√3/2", 0, 25)
+    return foglio_svg(430, 176, "Mezzo quadrato con angoli di 45 gradi e diagonale ℓ√2; mezzo triangolo equilatero con angoli di 60 e 30 gradi.", f, g)
 
 
 def euclide():
@@ -726,7 +723,7 @@ def talete_fascio():
     h = (0, 2.3, 3.7)
     t = lambda y: 0.5 + 0.24 * y + y * 1j
     u = lambda y: 7.4 - 0.85 * y + y * 1j
-    f = Foglio(20, 166, 40)
+    f = Foglio(20, 174, 40)
     for y in h:
         f.seg(y * 1j, 8 + y * 1j, "sottile")
     A, B, C = (t(y) for y in reversed(h))
@@ -738,7 +735,7 @@ def talete_fascio():
     for z, s, g in ((A, "A", 150), (B, "B", 150), (C, "C", 150), (a, "A′", 30), (b, "B′", 30), (c, "C′", 30)):
         f.nome(z, s, g, 14)
     f.nome(t(4.15), "t", 0, 12, "v"); f.nome(u(4.05), "u", 180, 12, "v")
-    return foglio_svg(360, 194, "Tre parallele tagliano le rette t e u in parti proporzionali. Una copia di u parte da A.", f)
+    return foglio_svg(360, 202, "Tre parallele tagliano le rette t e u in parti proporzionali. Una copia di u parte da A.", f)
 
 
 def simili():
@@ -761,19 +758,19 @@ def simili():
 
 def euclide_simili():
     A, B, H, C = 0j, 5 + 0j, 1.8 + 0j, 1.8 + 2.4j
-    f = Foglio(22, 112, 31)
+    f = Foglio(22, 112, 29)
     f.pol([A, H, C], "f2"); f.pol([H, B, C], "f4")
     f.ang(H, A, C, "w3", 17); f.ang(H, C, B, "w3", 17); f.ang(H, B, C, "w1", 24); f.ang(H, C, A, "w1", 24)
     f.retto(C, H, B); f.pt(A, B, C, H)
     f.nome(A, "A", 215); f.nome(B, "B", -35); f.nome(C, "C", 90); f.nome(H, "H", 270, 13)
-    fs, x = [f], 222
+    fs, x = [f], 206
     for k, cl, n in ((1, "f1", "CBA"), (0.8, "f4", "HBC"), (0.6, "f2", "HCA")):
-        g = Foglio(x, 112, 22)
+        g = Foglio(x, 112, 19)
         v, r, t = 0j, 4 * k + 0j, 3 * k * 1j
         g.pol([v, r, t], cl); g.retto(r, v, t, 6)
         g.ang(v, r, t, "w1", 20 if k > .7 else 17); g.ang(v, t, r, "w3", 14)
-        g.nome(v, n[0], 250, 12); g.nome(r, n[1], 290, 12); g.nome(t, n[2], 90)
-        x += 88 * k + 18
+        g.nome(v, n[0], 285, 13); g.nome(r, n[1], 255, 13); g.nome(t, n[2], 90)
+        x += 76 * k + 28
         fs.append(g)
     return foglio_svg(460, 136, "Un triangolo rettangolo diviso dall'altezza in due triangoli, e i tre triangoli disegnati nella stessa posizione: hanno gli stessi angoli.", *fs)
 
@@ -787,7 +784,7 @@ def aree_simili():
             f.pol([p, p + u, p + v], "f2" if (i, j) == (2, 0) else "f1")
             if j < 2 - i:
                 f.pol([p + u, p + u + v, p + v], "f0")
-    f.mis(0j, 3 + 0j, "3b", -12); f.nome(medio(2 * v, 3 * v), "a", 150); f.nome(medio(0j, 3 * v), "", 150)
+    f.mis(0j, 3 + 0j, "3b", -12); f.nome(medio(2 * v, 3 * v), "a", 150);
     f.nome(2 * v + u / 2, "b", 270, 9)
     f.mis(0j, v, "a", 11); f.mis(v, 2 * v, "a", 11)
     return foglio_svg(300, 200, "Un triangolo con i lati tre volte più lunghi contiene nove copie del triangolo piccolo.", f)
@@ -825,7 +822,6 @@ def baricentro():
 # ---------- 6. Circonferenza ----------
 def corde():
     f, g, r = Foglio(108, 106, 34), Foglio(338, 106, 34), 2.6
-    a, b = cis(r, 205), cis(r, 325)
     A, B = cis(r, 212), cis(r, 328)
     M = medio(A, B)
     f.circ(0j, r); f.pol([0j, A, M], "f1"); f.seg(A, B); f.seg(0j, B, "lato tratt")
@@ -838,7 +834,7 @@ def corde():
         g.retta(m, 0j, 0.9, 1.1, "curve4 tratt"); g.retto(0j, m, v, 7)
     g.tac((A, medio(A, B)), (medio(A, B), B)); g.tac((B, medio(B, C)), (medio(B, C), C), n=2)
     g.pt(A, B, C, 0j)
-    g.nome(A, "A", 200); g.nome(B, "B", 120); g.nome(C, "C", 15); g.nome(0j, "O", 0, 15)
+    g.nome(A, "A", 200); g.nome(B, "B", 120); g.nome(C, "C", 15); g.nome(0j, "O", 24, 17)
     return foglio_svg(446, 212, "A sinistra una corda AB con la perpendicolare dal centro. A destra la circonferenza per tre punti A, B, C: il centro è l'incontro di due assi.", f, g)
 
 
@@ -933,7 +929,7 @@ def _secante(P, w, r):
 
 
 def potenza():
-    f, g, r = Foglio(92, 96, 33), Foglio(360, 96, 33), 2.3
+    f, g, r = Foglio(88, 96, 31), Foglio(376, 96, 31), 2.3
     P = -0.55 + 0.35j
     A, B = _secante(P, 20, r)
     C, D = _secante(P, 118, r)
@@ -984,7 +980,7 @@ def punti_notevoli():
                 f.seg(v, piede(v, u, w), "curve2"); f.retto(v, piede(v, u, w), u, 6)
         z, s = ((O, "O"), (I, "I"), (G, "G"), (H, "H"))[k]
         f.pt(z, cls="pt3", r=4.6)
-        f.nome(z, s, (0, -20, 0, 10)[k], (16, 16, 15, 15)[k], "t3")
+        f.nome(z, s, (8, 4, 0, 8)[k], 18, "t3")
         for v, s, g in T:
             f.nome(v, s, g)
         f.p.append(text(f.xy(2.5)[0], f.oy + 30, ("assi", "bisettrici", "mediane", "altezze")[k], "small"))
@@ -1001,7 +997,7 @@ def ortocentro():
         f.seg(v, piede(v, u, w), "curve4"); f.retto(H, v, c if v != C else a, 7)
     f.tac((c, A), (A, b)); f.tac((c, B), (B, a), n=2); f.tac((a, C), (C, b), n=3)
     f.pt(A, B, C); f.pt(H, cls="pt3", r=4.4)
-    f.nome(A, "A", 90); f.nome(B, "B", 200); f.nome(C, "C", 0); f.nome(H, "H", 210, 14, "t3")
+    f.nome(A, "A", 90); f.nome(B, "B", 200); f.nome(C, "C", 0); f.nome(H, "H", 188, 16, "t3")
     return foglio_svg(290, 212, "Il triangolo ABC dentro il triangolo grande ottenuto con le parallele ai lati: le altezze del piccolo sono gli assi del grande.", f)
 
 
@@ -1073,7 +1069,7 @@ def regolari():
 
 
 def pentagono():
-    f = Foglio(112, 104, 88)
+    f = Foglio(112, 109, 88)
     A, B, C, D, E = (cis(1, w) for w in (162, 90, 18, -54, -126))
     P = inter(A, C, B, E)
     f.circ(0j, 1, "sottile tratt"); f.pol([A, B, C, D, E], "f0")
@@ -1083,9 +1079,9 @@ def pentagono():
         f.ang(a, v, b, "w3", 24)
     f.ang(C, B, P, "w4", 20); f.ang(B, P, C, "w4", 16)
     f.pt(A, B, C, D, E, P)
-    for z, s, w in ((A, "A", 162), (B, "B", 90), (C, "C", 18), (D, "D", -54), (E, "E", -126), (P, "P", 232)):
-        f.nome(z, s, w, 13)
-    return foglio_svg(224, 200, "Pentagono regolare ABCDE con le diagonali AC e BE che si tagliano in P.", f)
+    for z, s, w in ((A, "A", 162), (B, "B", 90), (C, "C", 18), (D, "D", -54), (E, "E", -126), (P, "P", 216)):
+        f.nome(z, s, w, 13 if z != P else 16)
+    return foglio_svg(224, 205, "Pentagono regolare ABCDE con le diagonali AC e BE che si tagliano in P.", f)
 
 
 # ---------- 7. Movimenti ----------
@@ -1102,8 +1098,6 @@ def movimenti():
     for z in S:
         g.arco(0j, abs(z), degrees(phase(z)), degrees(phase(z)) + 80, "sottile tratt")
     g.pt(0j, cls="pt3"); g.nome(0j, "O", 225)
-    S = [z + 1.55 + 0.9j for z in T]
-    a, b = 1.4 - 0.4j, 1.4 + 0j
     a, b = 1.25 - 0.3j, 2.0 + 3j
     S = [-0.3 + 1j, 0.9 + 0.5j, 0.5 + 2j]
     h.seg(a, b, "curve3")
@@ -1124,7 +1118,6 @@ def due_simmetrie():
     R2 = [ribalta(z, 4.6 + 0j, 4.6 + 1j) for z in R1]
     for U, c in ((S, "f1"), (R1, "f2"), (R2, "f4")):
         f.pol(U, c)
-    f.freccia(-0.0 + 2.2j, 5.2 + 2.2j, "ds-1", "arc4") if False else None
     f.p.append(path("M{} {}h{}".format(*(_f(v) for v in f.xy(2 - 0.85j)), _f(2.6 * 28)), "tick"))
     f.scritta(3.3 - 1.2j, "m")
     w = 38
@@ -1144,7 +1137,7 @@ def cammino():
     b = B.conjugate()
     P = inter(A, b, 0j, 1 + 0j)
     Q = 5.1 + 0j
-    f = Foglio(20, 148, 42)
+    f = Foglio(20, 152, 42)
     x, y = f.xy(0j)
     f.p.append(f'<rect class="acqua" x="{x}" y="{y}" width="{8 * 42}" height="26"/>')
     f.seg(0j, 8 + 0j, "curve")
@@ -1154,18 +1147,18 @@ def cammino():
     f.retto(B, B.real + 0j, 0j); f.tac((B, B.real + 0j), (B.real + 0j, b), n=2)
     f.pt(A, B, b, P, Q)
     f.nome(A, "A", 90); f.nome(B, "B", 90); f.nome(b, "B′", 270, 13); f.nome(P, "P", 250, 15); f.nome(8 + 0j, "r", 60, 13, "v")
-    return foglio_svg(376, 306, "Due punti A e B dalla stessa parte di una retta. Il segmento da A al simmetrico B′ taglia la retta nel punto P del cammino più breve.", f)
+    return foglio_svg(376, 312, "Due punti A e B dalla stessa parte di una retta. Il segmento da A al simmetrico B′ taglia la retta nel punto P del cammino più breve.", f)
 
 
 def omotetia():
-    S = [2 + 0.5j, 3.5 + 0.9j, 2.3 + 1.8j]
+    S = [2 + 0.2j, 3.3 + 1.2j, 1.9 + 1.9j]
     f = Foglio(96, 176, 42)
     for z in S:
         f.seg(-0.5 * z, 2 * z, "sottile tratt")
     f.pol([2 * z for z in S], "f2"); f.pol(S, "f1"); f.pol([-0.5 * z for z in S], "f4")
     f.pt(0j, cls="pt3"); f.nome(0j, "O", 125, 13)
     f.pt(*S); f.pt(*[2 * z for z in S])
-    f.nome(S[0], "P", -50, 13); f.nome(S[1], "Q", -30, 13); f.nome(2 * S[0], "P′", -50, 14); f.nome(2 * S[1], "Q′", -30, 14)
+    f.nome(S[0], "P", -60, 13); f.nome(S[1], "Q", -60, 14); f.nome(2 * S[0], "P′", -60, 14); f.nome(2 * S[1], "Q′", -30, 14)
     return foglio_svg(420, 226, "Un triangolo blu, la sua immagine doppia in giallo e quella dimezzata e capovolta in verde, rispetto al centro O.", f)
 
 

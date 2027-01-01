@@ -230,7 +230,7 @@
 230	**The perpendicular bisector of a segment** is the set of points equidistant from its endpoints. For $1$ and $2$ write $3$:
 231	On expanding, $1$ and $2$ appear on both sides and cancel. This is why the locus is a line and not a curve:
 232	The points of the line $1$ are at the same distance from $2$ and from $3$. For $4$ both distances are $5$.
-233	**Check:** the midpoint $1$ lies on the line, and the slope $2$ is perpendicular to that of $3$, which is $4$. With letters you can see that it is always so. What is left is $5$, and the two coefficients are, apart from the 2, the displacement from $6$ to $7$: by section 2.7 the line is perpendicular to $8$.
+233	**Check:** the midpoint $1$ lies on the line, and the slope $2$ times that of $3$, which is $4$, gives $5$. With letters you can see that it is always so. What is left is $6$, and the two coefficients are, apart from the 2, the displacement from $7$ to $8$: by section 2.7 the line is perpendicular to $9$.
 234	**The bisectors of the angles between two lines** are made of the points equidistant from the two lines. Take the x-axis, that is, $1$, and the line $2$:
 235	Two numbers have the same absolute value when they are equal or opposite. From $1$ we get $2$, from $3$ we get $4$.
 236	Two lines form four angles, equal in pairs. There are two bisectors, perpendicular to each other. The point $1$ is at distance 2 from each of the two lines.

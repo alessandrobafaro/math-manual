@@ -28,6 +28,8 @@ Chapters ready:
 - Chapter 5, Radicals and real numbers: [chapters/part-1/ch05-radicals-and-real-numbers.html](chapters/part-1/ch05-radicals-and-real-numbers.html) (test solutions: [chapters/part-1/ch05-test-solutions.html](chapters/part-1/ch05-test-solutions.html))
 - Chapter 6, Second degree and beyond: [chapters/part-1/ch06-second-degree.html](chapters/part-1/ch06-second-degree.html) (test solutions: [chapters/part-1/ch06-test-solutions.html](chapters/part-1/ch06-test-solutions.html))
 - Chapter 8, Coordinate plane and line: [chapters/part-1/ch08-coordinate-plane-and-line.html](chapters/part-1/ch08-coordinate-plane-and-line.html) (test solutions: [chapters/part-1/ch08-test-solutions.html](chapters/part-1/ch08-test-solutions.html))
+- Chapter 10, Functions: [chapters/part-1/ch10-functions.html](chapters/part-1/ch10-functions.html) (test solutions: [chapters/part-1/ch10-test-solutions.html](chapters/part-1/ch10-test-solutions.html))
+- Chapter 13, Complex numbers: [chapters/part-1/ch13-complex-numbers.html](chapters/part-1/ch13-complex-numbers.html) (test solutions: [chapters/part-1/ch13-test-solutions.html](chapters/part-1/ch13-test-solutions.html))
 
 <!-- /capitoli -->
 
