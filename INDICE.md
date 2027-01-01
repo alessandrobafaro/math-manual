@@ -26,6 +26,7 @@ Capitoli pronti:
 - Capitolo 3, Frazioni algebriche: [capitoli/parte-1/cap03-frazioni-algebriche.html](capitoli/parte-1/cap03-frazioni-algebriche.html) (soluzioni della verifica: [capitoli/parte-1/cap03-soluzioni-verifica.html](capitoli/parte-1/cap03-soluzioni-verifica.html))
 - Capitolo 4, Primo grado: [capitoli/parte-1/cap04-primo-grado.html](capitoli/parte-1/cap04-primo-grado.html) (soluzioni della verifica: [capitoli/parte-1/cap04-soluzioni-verifica.html](capitoli/parte-1/cap04-soluzioni-verifica.html))
 - Capitolo 5, Radicali e numeri reali: [capitoli/parte-1/cap05-radicali-e-numeri-reali.html](capitoli/parte-1/cap05-radicali-e-numeri-reali.html) (soluzioni della verifica: [capitoli/parte-1/cap05-soluzioni-verifica.html](capitoli/parte-1/cap05-soluzioni-verifica.html))
+- Capitolo 8, Piano cartesiano e retta: [capitoli/parte-1/cap08-piano-cartesiano-e-retta.html](capitoli/parte-1/cap08-piano-cartesiano-e-retta.html) (soluzioni della verifica: [capitoli/parte-1/cap08-soluzioni-verifica.html](capitoli/parte-1/cap08-soluzioni-verifica.html))
 
 <!-- /capitoli -->
 

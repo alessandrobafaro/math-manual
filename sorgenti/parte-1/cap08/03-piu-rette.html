@@ -1,0 +1,80 @@
+<section id="piu-rette">
+<h2><span class="n">3</span>Più rette</h2>
+
+<h3><span class="n">3.1</span>Intersezioni e sistemi</h3>
+<p>Un punto sta su due rette quando soddisfa tutte e due le equazioni. Cercare l'intersezione e risolvere il sistema (Capitolo 4, parte 4) sono quindi la stessa operazione.</p>
+<p>I due accordi del paragrafo 2.3 diventano uguali quando \(1000 + 40n = 1200 + 20n\), cioè \(n = 10\): dopo dieci anni valgono tutti e due 1400&nbsp;€. Prima conviene il secondo, dopo il primo.</p>
+<p>Le coordinate spiegano anche che cosa fa il metodo di riduzione. Prendiamo il sistema</p>
+\[ \begin{cases} x + 2y = 8 \\ 3x - 2y = 0 \end{cases} \]
+<p>Sommando le due equazioni la \(y\) si cancella: \(4x = 8\), cioè \(x = 2\). Sottraendo la seconda dal triplo della prima si cancella la \(x\): \(8y = 24\), cioè \(y = 3\). Ma \(x = 2\) e \(y = 3\) sono anch'esse rette.</p>
+<figure>
+<!--FIG:riduzione-->
+<figcaption>La riduzione sostituisce due rette oblique con una verticale e una orizzontale che passano per lo stesso punto. Da quelle le coordinate si leggono.</figcaption>
+</figure>
+<p>Perché la retta ottenuta passa proprio per l'intersezione? In quel punto le due equazioni sono vere entrambe. Se sono vere entrambe è vera anche la loro somma, o la somma di due loro multipli. La verticale e l'orizzontale trovate sono due casi di una famiglia molto più ampia, che è l'argomento del prossimo paragrafo.</p>
+<p>Per sapere se tre rette passano per lo stesso punto si intersecano le prime due e si controlla se il punto trovato soddisfa la terza equazione.</p>
+
+<h3><span class="n">3.2</span>Fasci di rette</h3>
+<p>Una famiglia di rette che dipende da un numero si chiama <strong>fascio</strong>. Ce ne sono di due tipi.</p>
+<ul>
+  <li><strong>Fascio improprio:</strong> tutte le rette parallele a una retta data. Per esempio \(y = 2x + k\), una retta per ogni \(k\).</li>
+  <li><strong>Fascio proprio:</strong> tutte le rette che passano per un punto \((x_0, y_0)\), detto <strong>punto base</strong>. Sono le rette \(y - y_0 = m(x - x_0)\), una per ogni \(m\), più la verticale \(x = x_0\), che nessun \(m\) produce.</li>
+</ul>
+<p>Il secondo tipo si può descrivere anche senza conoscere il punto base, a partire da due sue rette. Scriviamole \(R = 0\) e \(S = 0\), dove \(R\) e \(S\) sono i due primi membri, e consideriamo tutte le combinazioni</p>
+\[ \lambda R + \mu S = 0 \]
+<p>con \(\lambda\) e \(\mu\) («lambda» e «mi») numeri non entrambi zero.</p>
+<ul>
+  <li><strong>Ognuna passa per il punto base.</strong> Lì \(R\) e \(S\) valgono zero, e \(\lambda \cdot 0 + \mu \cdot 0 = 0\).</li>
+  <li><strong>Ognuna è davvero una retta.</strong> È un'equazione di primo grado, a meno che spariscano sia la \(x\) sia la \(y\). Per questo servirebbero coefficienti proporzionali, cioè due rette parallele, mentre le nostre si incontrano.</li>
+  <li><strong>Ci sono tutte.</strong> Si prenda una retta qualsiasi per il punto base, e un altro suo punto \(Q\). Siano \(R(Q)\) e \(S(Q)\) i valori delle due espressioni in \(Q\). Con \(\lambda = S(Q)\) e \(\mu = -R(Q)\) l'equazione è soddisfatta anche in \(Q\): quella combinazione passa per il punto base e per \(Q\), quindi è la retta scelta.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Fascio generato da due rette</p>
+  <p>Se \(R = 0\) e \(S = 0\) si incontrano in un punto, le rette per quel punto sono tutte e sole le \(\lambda R + \mu S = 0\).</p>
+</div>
+<p>L'ultimo ragionamento è anche un metodo. Cerchiamo la retta che passa per \(Q(5, 1)\) e per l'intersezione di \(x + 2y - 8 = 0\) e \(3x - 2y = 0\), senza calcolare l'intersezione. In \(Q\) la prima espressione vale \(5 + 2 - 8 = -1\), la seconda \(15 - 2 = 13\). Quindi \(\lambda = 13\) e \(\mu = 1\):</p>
+\[ \begin{aligned} 13(x + 2y - 8) + (3x - 2y) &= 0 \\ 16x + 24y - 104 &= 0 \\ 2x + 3y - 13 &= 0 \end{aligned} \]
+<p><strong>Controllo:</strong> in \((5, 1)\) si ha \(10 + 3 = 13\), in \((2, 3)\) si ha \(4 + 9 = 13\).</p>
+<p><strong>Leggere un fascio già scritto.</strong> L'equazione \((k + 1)x + (k - 2)y - 3 = 0\) è una retta diversa per ogni \(k\). Che cosa hanno in comune? Si separa ciò che contiene \(k\) da ciò che non lo contiene:</p>
+\[ (x - 2y - 3) + k(x + y) = 0 \]
+<p>Se le due parentesi valgono zero, l'equazione è vera qualunque sia \(k\). Da \(x + y = 0\) e \(x - 2y - 3 = 0\) si trova \((1, -1)\): è il punto base.</p>
+<figure>
+<!--FIG:fascio-->
+<figcaption>Alcune rette del fascio, con il loro \(k\). In rosso, tratteggiata, \(x + y = 0\): al crescere di \(k\) le rette le si avvicinano, ma nessun \(k\) la produce.</figcaption>
+</figure>
+<p>La retta tratteggiata manca perché per averla il primo pezzo dovrebbe avere coefficiente zero, mentre qui il suo coefficiente è sempre 1. In un problema con un parametro è una soluzione che si può perdere: conviene controllarla a parte.</p>
+<p>Se le due parentesi danno due rette parallele, il punto base non esiste, e il fascio è improprio.</p>
+
+<h3><span class="n">3.3</span>Semipiani e disequazioni in due incognite</h3>
+<p>Una retta divide il piano in due parti, dette <strong>semipiani</strong>. Nella figura del paragrafo 2.2, sulla verticale di ascissa \(x\) la retta sta all'altezza \(mx + q\). I punti di quella verticale con \(y\) maggiore stanno sopra, quelli con \(y\) minore stanno sotto. Vale su ogni verticale, quindi \(y > mx + q\) è il semipiano sopra la retta e \(y &lt; mx + q\) quello sotto.</p>
+<p>Se la disequazione è scritta in un'altra forma si ricava \(y\), ricordando che dividendo per un numero negativo il verso cambia (Capitolo 4, paragrafo 3.2):</p>
+\[ \begin{aligned} 2x - y &&lt; 3 \\ -y &&lt; -2x + 3 \\ y &> 2x - 3 \end{aligned} \]
+<p>C'è una scorciatoia. Tutti i punti dello stesso semipiano rendono vera la disequazione, o la rendono falsa tutti. Quindi <strong>basta provare un punto</strong>, purché fuori dalla retta. L'origine è il più comodo: \(2 \cdot 0 - 0 &lt; 3\) è vera, quindi la soluzione è il semipiano che contiene l'origine. Qui un solo esempio è una prova, perché che gli altri punti si comportino allo stesso modo è già stato dimostrato.</p>
+<div class="rule-box">
+  <p class="tag">Disequazione di primo grado in due incognite</p>
+  <p>Le soluzioni sono uno dei due semipiani separati dalla retta che si ottiene mettendo \(=\) al posto del verso. Per sapere quale, si prova un punto. Con \(\leq\) e \(\geq\) la retta è compresa, con \(&lt;\) e \(>\) no.</p>
+</div>
+<p>La retta esclusa si disegna tratteggiata.</p>
+<p>Quando le condizioni sono più di una, i punti buoni sono l'intersezione dei semipiani.</p>
+<figure>
+<!--FIG:regione-->
+<figcaption>Quattro condizioni: \(x \geq 0\), \(y \geq 0\), \(x + 2y \leq 8\), \(3x + 2y \leq 12\). Le soluzioni sono i punti del quadrilatero, bordo compreso.</figcaption>
+</figure>
+<p>I vertici si trovano intersecando le rette a due a due: \((0, 0)\), \((4, 0)\), \((2, 3)\), \((0, 4)\). Attenzione a prendere le coppie giuste. Anche \(x + 2y = 8\) e \(y = 0\) si incontrano, in \((8, 0)\), ma quel punto non rispetta la quarta condizione.</p>
+
+<h3><span class="n">3.4</span>Il punto migliore di una regione</h3>
+<p>Una falegnameria produce tavoli e librerie. Un tavolo richiede 1 pannello e 3 ore di lavoro, una libreria 2 pannelli e 2 ore. Sono disponibili 8 pannelli e 12 ore. Un tavolo rende 50&nbsp;€, una libreria 40&nbsp;€. Quanti pezzi di ogni tipo conviene produrre?</p>
+<p>Con \(x\) tavoli e \(y\) librerie i vincoli sono quelli della figura precedente. Il guadagno è \(50x + 40y\). I punti che danno lo stesso guadagno \(G\) stanno sulla retta \(50x + 40y = G\), e al variare di \(G\) queste rette formano un fascio improprio.</p>
+<figure>
+<!--FIG:livelli-->
+<figcaption>Più il guadagno è alto, più la retta è lontana dall'origine. L'ultima che tocca ancora la regione la tocca nel vertice \((2, 3)\).</figcaption>
+</figure>
+<p>Che il massimo stia in un vertice non dipende da questi numeri. Spostandosi di \(t\) volte \((u, v)\), il guadagno cambia di \(t(50u + 40v)\): lungo una retta cresce sempre nello stesso verso, oppure è costante. Da un punto interno, quindi, si può camminare senza mai perdere guadagno fino a toccare il bordo, e poi lungo il lato fino a un vertice. Per ogni punto della regione c'è dunque un vertice che rende almeno altrettanto, e basta confrontare i vertici:</p>
+<div class="scroll">
+<table>
+  <tr><th>Vertice</th><td>\((0, 0)\)</td><td>\((4, 0)\)</td><td>\((2, 3)\)</td><td>\((0, 4)\)</td></tr>
+  <tr><th>\(50x + 40y\)</th><td>0</td><td>200</td><td class="hl3">220</td><td>160</td></tr>
+</table>
+</div>
+<p>Conviene produrre 2 tavoli e 3 librerie. Il ragionamento vale per una regione chiusa da tutti i lati: se è aperta, il guadagno potrebbe crescere senza fine. E se il vertice migliore non avesse coordinate intere, servirebbe un'altra ricerca, perché mezzo tavolo non si vende. Problemi così, con migliaia di incognite, sono l'oggetto della <em>programmazione lineare</em>.</p>
+</section>

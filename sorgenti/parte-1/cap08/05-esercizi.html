@@ -1,0 +1,383 @@
+<section id="errori">
+<h2><span class="n">5</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Mescolare l'ordine dei punti nella pendenza</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Per \(A(1, 5)\) e \(B(4, -1)\): \(m = \dfrac{5 - (-1)}{4 - 1} = 2\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(m = \dfrac{-1 - 5}{4 - 1} = -2\)</p>
+    <p class="why">Come accorgersene: andando da \(A\) a \(B\) ci si sposta a destra e si scende, quindi la pendenza è negativa.</p>
+  </div>
+  <div class="err">
+    <h3>Leggere la pendenza nella forma generale</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(3x + 2y = 6\) ha pendenza 3.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(y = -\frac{3}{2}x + 3\): la pendenza è \(-\frac{3}{2}\).</p>
+    <p class="why">Come accorgersene: la retta passa per \((0, 3)\) e \((2, 0)\), quindi scende. Il coefficiente di \(x\) è la pendenza solo quando \(y\) è da sola.</p>
+  </div>
+  <div class="err">
+    <h3>Fare metà del lavoro per la perpendicolare</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>La perpendicolare a \(y = 2x\) per l'origine è \(y = -2x\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>È \(y = -\frac{1}{2}x\).</p>
+    <p class="why">Come accorgersene: il prodotto delle pendenze deve fare \(-1\), e \(2 \cdot (-2) = -4\). Cambiando solo il segno si ottiene la retta simmetrica rispetto all'asse x.</p>
+  </div>
+  <div class="err">
+    <h3>Dare pendenza zero a una retta verticale</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>La retta per \((3, 1)\) e \((3, 7)\) ha \(\Delta x = 0\), quindi \(m = 0\) e l'equazione è \(y = 3\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>La pendenza non esiste. L'equazione è \(x = 3\).</p>
+    <p class="why">Come accorgersene: i due punti devono soddisfare l'equazione, e \((3, 1)\) non soddisfa \(y = 3\).</p>
+  </div>
+  <div class="err">
+    <h3>Sommare i cateti invece di applicare Pitagora</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sqrt{8^2 + 6^2} = 8 + 6 = 14\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\sqrt{8^2 + 6^2} = \sqrt{100} = 10\)</p>
+    <p class="why">Come accorgersene: 14 è la strada lungo i due cateti. Quella diritta deve essere più corta.</p>
+  </div>
+  <div class="err">
+    <h3>Usare la differenza nel punto medio</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Tra \(A(2, 3)\) e \(B(8, 5)\): \(M\left(\frac{8 - 2}{2}, \frac{5 - 3}{2}\right) = (3, 1)\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(M\left(\frac{2 + 8}{2}, \frac{3 + 5}{2}\right) = (5, 4)\)</p>
+    <p class="why">Come accorgersene: l'ordinata del punto medio deve stare tra 3 e 5. La semidifferenza è metà del cammino, e va ancora sommata al punto di partenza.</p>
+  </div>
+  <div class="err">
+    <h3>Usare la formula della distanza sulla forma sbagliata</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Distanza di \((4, 1)\) da \(y = 2x + 3\): \(\dfrac{|2 \cdot 4 + 1 + 3|}{\sqrt{5}}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>La retta è \(2x - y + 3 = 0\): \(\dfrac{|8 - 1 + 3|}{\sqrt{5}} = 2\sqrt{5}\)</p>
+    <p class="why">Come accorgersene: un punto della retta deve dare zero. Con \((0, 3)\) il primo numeratore vale 6, il secondo 0.</p>
+  </div>
+  <div class="err">
+    <h3>Scegliere il semipiano dal verso della disequazione</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(2x - y &lt; 3\): c'è «minore», quindi i punti stanno sotto la retta.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(y > 2x - 3\): i punti stanno sopra.</p>
+    <p class="why">Come accorgersene: l'origine soddisfa la disequazione, e sta sopra il punto \((0, -3)\) della retta.</p>
+  </div>
+  <div class="err">
+    <h3>Spostare con il segno sbagliato</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(y = 2x\) spostata di 3 a destra diventa \(y = 2(x + 3)\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Diventa \(y = 2(x - 3)\).</p>
+    <p class="why">Come accorgersene: l'origine stava sulla retta e deve finire in \((3, 0)\). Si sostituisce quel punto nella nuova equazione.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">6</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Un disegno su carta a quadretti, anche approssimativo, scopre quasi tutti gli errori di segno.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Di che tipo è il triangolo \(A(1, 1)\), \(B(5, 3)\), \(C(3, 7)\)? Calcolane l'area in due modi.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(AB^2 = 16 + 4 = 20\), \(BC^2 = 4 + 16 = 20\), \(CA^2 = 4 + 36 = 40\).</p>
+    <p>Due lati sono uguali e \(20 + 20 = 40\): è isoscele e rettangolo, con l'angolo retto in \(B\).</p>
+    <p>Primo modo, con i cateti: \(\frac{1}{2} \cdot \sqrt{20} \cdot \sqrt{20} = 10\). Secondo modo, con gli spostamenti da \(A\), \((4, 2)\) e \((2, 6)\): \(\frac{1}{2}(24 - 4) = 10\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Dati \(A(-4, 5)\) e \(B(8, -1)\), trova:<br>a) il punto medio di \(AB\)<br>b) il punto del segmento che dista da \(A\) un terzo di \(AB\)<br>c) il punto \(C\) tale che \(B\) sia il punto medio di \(AC\)<br>d) il baricentro del triangolo di vertici \(A\), \(B\) e \((2, 5)\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \((2, 2)\).</p>
+    <p>b) Lo spostamento da \(A\) a \(B\) è \((12, -6)\), un terzo è \((4, -2)\): si arriva in \((0, 3)\).</p>
+    <p>c) Da \(B\) si ripete lo stesso spostamento: \((8 + 12, -1 - 6) = (20, -7)\).</p>
+    <p>d) \(\left(\frac{-4 + 8 + 2}{3}, \frac{5 - 1 + 5}{3}\right) = (2, 3)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Per quale \(k\) i punti \((1, 2)\), \((3, 5)\) e \((k, 11)\) sono allineati? Quanto vale l'area del triangolo quando \(k = 1\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Gli spostamenti dal primo punto sono \((2, 3)\) e \((k - 1, 9)\). La condizione è \(2 \cdot 9 - 3(k - 1) = 0\), cioè \(21 - 3k = 0\): \(k = 7\).</p>
+    <p>Con \(k = 1\) l'area è \(\frac{1}{2} \cdot |18 - 0| = 9\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Scrivi l'equazione della retta:<br>a) per \((2, -1)\) con pendenza 3<br>b) per \((-3, 4)\) e \((1, 2)\)<br>c) per \((5, 1)\) e \((5, -2)\)<br>d) orizzontale per \((4, -3)\)<br>e) che taglia gli assi in \((-2, 0)\) e \((0, 6)\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(y + 1 = 3(x - 2)\), cioè \(y = 3x - 7\).</p>
+    <p>b) \(m = \frac{2 - 4}{1 + 3} = -\frac{1}{2}\), quindi \(y - 2 = -\frac{1}{2}(x - 1)\), cioè \(y = -\frac{1}{2}x + \frac{5}{2}\).</p>
+    <p>c) \(x = 5\). Le ascisse sono uguali: la pendenza non esiste.</p>
+    <p>d) \(y = -3\).</p>
+    <p>e) Da \((-2, 0)\) a \((0, 6)\) si va di 2 a destra e di 6 in alto: \(y = 3x + 6\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Della retta \(2x - 3y + 12 = 0\) trova la pendenza e le intersezioni con gli assi. Poi scrivi, senza ricavare \(y\), la parallela e la perpendicolare che passano per \((3, 1)\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Pendenza \(-\frac{a}{b} = \frac{2}{3}\). Con \(y = 0\) si ha \(x = -6\), con \(x = 0\) si ha \(y = 4\).</p>
+    <p>Parallela: \(2x - 3y = 2 \cdot 3 - 3 \cdot 1 = 3\).</p>
+    <p>Perpendicolare: si scambiano i coefficienti e si cambia un segno, \(3x + 2y = 3 \cdot 3 + 2 \cdot 1 = 11\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Calcola:<br>a) la distanza di \((4, 1)\) dalla retta \(5x + 12y - 6 = 0\)<br>b) la distanza tra le rette \(y = 2x + 1\) e \(y = 2x - 9\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(\frac{|20 + 12 - 6|}{\sqrt{25 + 144}} = \frac{26}{13} = 2\).</p>
+    <p>b) In forma generale: \(2x - y + 1 = 0\) e \(2x - y - 9 = 0\). La distanza è \(\frac{|1 + 9|}{\sqrt{4 + 1}} = \frac{10}{\sqrt{5}} = 2\sqrt{5}\). Non è 10, che è il dislivello misurato in verticale.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Disegna la regione dei punti che soddisfano \(y \geq 0\), \(y \leq 2x\), \(x + y \leq 6\). Trovane i vertici e l'area. Quali di questi punti le appartengono: \((1, 1)\), \((3, 3)\), \((1, 3)\), \((4, -1)\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>È un triangolo. I vertici sono le intersezioni delle tre rette a due a due: \((0, 0)\), \((6, 0)\), \((2, 4)\).</p>
+    <p>La base sull'asse x è 6, l'altezza 4: area 12.</p>
+    <p>\((1, 1)\) sì. \((3, 3)\) sì, è sul bordo: \(3 + 3 = 6\). \((1, 3)\) no, perché \(3 > 2\). \((4, -1)\) no, perché l'ordinata è negativa.</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="8">Che insieme di punti del piano descrive ciascuna condizione?<br>a) \(x^2 = 9\)<br>b) \(xy > 0\)<br>c) \((x - 1)^2 + (y + 2)^2 = 0\)<br>d) \(x^2 - y^2 = 0\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(x = 3\) oppure \(x = -3\): due rette verticali.</p>
+    <p>b) Le coordinate hanno lo stesso segno: il primo e il terzo quadrante, senza gli assi.</p>
+    <p>c) È il quadrato della distanza da \((1, -2)\). Vale zero solo in quel punto.</p>
+    <p>d) \((x + y)(x - y) = 0\): le due rette \(y = x\) e \(y = -x\) insieme.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">Quali di queste tabelle vengono da una crescita lineare? Per quelle, scrivi l'equazione.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>I</th><th>\(x\)</th><td>0</td><td>2</td><td>5</td><td>9</td></tr>
+    <tr><th></th><th>\(y\)</th><td>7</td><td>13</td><td>22</td><td>34</td></tr>
+    <tr><th>II</th><th>\(x\)</th><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+    <tr><th></th><th>\(y\)</th><td>10</td><td>12</td><td>16</td><td>24</td></tr>
+    <tr><th>III</th><th>\(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+    <tr><th></th><th>\(y\)</th><td>5</td><td>6</td><td>8</td><td>11</td></tr>
+  </table>
+  </div>
+  <details><summary>Soluzione</summary><div>
+    <p>I passi in \(x\) non sono uguali, quindi si guardano i rapporti \(\frac{\Delta y}{\Delta x}\).</p>
+    <p>I: \(\frac{6}{2}, \frac{9}{3}, \frac{12}{4}\), sempre 3. È lineare: \(y = 3x + 7\).</p>
+    <p>II: \(\frac{2}{1}, \frac{4}{2}, \frac{8}{4}\), sempre 2. Gli aumenti raddoppiano, ma raddoppiano anche i passi: è lineare, \(y = 2x + 8\).</p>
+    <p>III: passi tutti uguali a 1, aumenti 1, 2, 3. Non è lineare.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Una candela brucia in modo regolare. Dopo un'ora è alta 17 cm, dopo tre ore 13 cm. Scrivi l'altezza in funzione del tempo. Che cosa significano la pendenza e le intersezioni con gli assi? Con \(t = 12\) la formula dà un numero: che valore ha?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La pendenza è \(\frac{13 - 17}{3 - 1} = -2\): la candela perde 2 cm all'ora. Da \(h - 17 = -2(t - 1)\) si ha \(h = 19 - 2t\).</p>
+    <p>L'intersezione con l'asse verticale, 19 cm, è l'altezza iniziale. Quella con l'asse del tempo, \(t = 9{,}5\) ore, è il momento in cui la candela finisce.</p>
+    <p>Con \(t = 12\) si ottiene \(-5\), che non significa niente. La retta descrive la candela solo per \(0 \leq t \leq 9{,}5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Per quali \(k\) le rette \((k - 1)x + 2y - 3 = 0\) e \(3x + ky + 1 = 0\) sono parallele? Per quali sono perpendicolari?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Parallele: \(ab' - a'b = (k - 1)k - 3 \cdot 2 = k^2 - k - 6 = (k - 3)(k + 2)\). È zero per \(k = 3\) e per \(k = -2\).</p>
+    <p>Bisogna escludere che coincidano. Con \(k = 3\) sono \(2x + 2y - 3 = 0\) e \(3x + 3y + 1 = 0\), con \(k = -2\) sono \(-3x + 2y - 3 = 0\) e \(3x - 2y + 1 = 0\): in nessuno dei due casi una è un multiplo dell'altra.</p>
+    <p>Perpendicolari: \(aa' + bb' = 3(k - 1) + 2k = 5k - 3 = 0\), cioè \(k = \frac{3}{5}\).</p>
+    <p>Le condizioni senza pendenze evitano di dover trattare a parte i casi in cui una retta è verticale.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Tre vertici di un parallelogramma sono \(A(-1, 0)\), \(B(5, 2)\), \(C(4, 5)\). Dove può stare il quarto? Trova tutte le possibilità, e di' se una dà un rettangolo.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Le diagonali di un parallelogramma hanno lo stesso punto medio. Quindi la somma delle coordinate di due vertici opposti è uguale a quella degli altri due. Il quarto vertice \(D\) può essere opposto a \(A\), a \(B\) o a \(C\): le possibilità sono tre.</p>
+    <p>Opposto a \(B\): \(D = A + C - B = (-1 + 4 - 5,\ 0 + 5 - 2) = (-2, 3)\).</p>
+    <p>Opposto a \(C\): \(D = A + B - C = (0, -3)\). Opposto a \(A\): \(D = B + C - A = (10, 7)\).</p>
+    <p>\(AB\) ha pendenza \(\frac{1}{3}\) e \(BC\) ha pendenza \(-3\): l'angolo in \(B\) è retto. Con \(D(-2, 3)\) i lati per \(B\) sono proprio \(AB\) e \(BC\), quindi si ha un rettangolo. Negli altri due casi uno di quei segmenti è una diagonale.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">L'equazione \((k + 2)x + (1 - k)y - (k + 5) = 0\) descrive un fascio. Trova il punto base, la retta verticale del fascio, quella che passa per l'origine, e la retta per il punto base che nessun \(k\) produce.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Separando \(k\): \((2x + y - 5) + k(x - y - 1) = 0\). Le due parentesi sono zero insieme in \((2, 1)\): è il punto base.</p>
+    <p>Verticale: manca la \(y\), quindi \(k = 1\) e la retta è \(3x - 6 = 0\), cioè \(x = 2\).</p>
+    <p>Per l'origine: manca il termine noto, quindi \(k = -5\) e la retta è \(-3x + 6y = 0\), cioè \(y = \frac{1}{2}x\).</p>
+    <p>Manca \(x - y - 1 = 0\): per averla la prima parentesi dovrebbe avere coefficiente zero.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Ritrova la regola \(mm' = -1\) senza ruotare niente. Sulle rette \(y = mx\) e \(y = m'x\), con \(m \neq m'\), prendi i punti di ascissa 1 e applica il teorema di Pitagora al triangolo che formano con l'origine. Perché questa strada dà subito tutti e due i versi del «se e solo se»?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I punti sono \((1, m)\) e \((1, m')\). I quadrati dei lati sono \(1 + m^2\), \(1 + m'^2\) e \((m - m')^2\).</p>
+    <p>L'angolo in \(O\) è retto quando la somma dei primi due è uguale al terzo:</p>
+    \[ \begin{aligned} 2 + m^2 + m'^2 &= m^2 - 2mm' + m'^2 \\ mm' &= -1 \end{aligned} \]
+    <p>I due versi ci sono entrambi perché valgono sia il teorema di Pitagora sia il suo inverso, e i passaggi algebrici si possono percorrere anche all'indietro.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Trova gli errori.<br>a) La retta di pendenza 2 forma con l'asse x un angolo doppio di quella di pendenza 1.<br>b) \(3x - 2y = 0\) e \(6x - 4y = 5\) sono la stessa retta, perché i coefficienti della seconda sono il doppio.<br>c) In \((2, 5)\) l'espressione \(3x - y - 4\) vale \(-3\), un numero negativo: quindi il punto sta sotto la retta \(3x - y - 4 = 0\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Pendenza 1 è un angolo di 45°. Il doppio è 90°, la verticale, che non ha pendenza. Quella di pendenza 2 è una retta obliqua: il suo angolo è maggiore di 45° e minore di 90°.</p>
+    <p>b) Raddoppiando la prima si ottiene \(6x - 4y = 0\), non 5. Hanno la stessa pendenza e nessun punto in comune: sono parallele distinte.</p>
+    <p>c) Da \(3x - y - 4 &lt; 0\) si ricava \(y > 3x - 4\): il punto sta sopra. Il segno dell'espressione dice da che parte si è, ma quale sia il lato positivo dipende dal segno di \(b\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Trova il punto equidistante da \(A(-2, 4)\), \(B(5, 5)\) e \(C(2, -4)\). Quanto dista da ognuno?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Sta sull'asse di \(AB\) e su quello di \(AC\). Uguagliando i quadrati delle distanze, \(x^2\) e \(y^2\) si cancellano.</p>
+    <p>Da \(PA^2 = PB^2\): \(4x - 8y + 20 = -10x - 10y + 50\), cioè \(7x + y = 15\).</p>
+    <p>Da \(PA^2 = PC^2\): \(4x - 8y + 20 = -4x + 8y + 20\), cioè \(x = 2y\).</p>
+    <p>Sostituendo, \(15y = 15\): il punto è \((2, 1)\). La distanza da \(A\) è \(\sqrt{16 + 9} = 5\), e così dagli altri due. È il centro della circonferenza per i tre punti.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Che figura formano i punti che distano 2 dalla retta \(3x - 4y + 1 = 0\)? Scrivi l'equazione.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La condizione è \(\frac{|3x - 4y + 1|}{5} = 2\), cioè \(|3x - 4y + 1| = 10\).</p>
+    <p>Un numero con valore assoluto 10 è \(10\) o \(-10\): \(3x - 4y - 9 = 0\) oppure \(3x - 4y + 11 = 0\).</p>
+    <p>Sono due rette parallele a quella data, una per parte. Chi toglie il valore assoluto senza pensarci ne trova una sola.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="18">Da \(A(1, 2)\) si vuole arrivare a \(B(7, 4)\) toccando l'asse x lungo la strada. In quale punto conviene toccarlo perché il cammino sia il più corto possibile? Quanto è lungo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Sia \(A'(1, -2)\) il simmetrico di \(A\) rispetto all'asse x. Per ogni punto \(P\) dell'asse \(PA = PA'\), quindi il cammino \(AP + PB\) è lungo quanto \(A'P + PB\).</p>
+    <p>Da \(A'\) a \(B\) la strada più corta è diritta. La retta \(A'B\) ha pendenza \(\frac{4 + 2}{7 - 1} = 1\), cioè \(y = x - 3\), e taglia l'asse in \((3, 0)\).</p>
+    <p>La lunghezza è \(A'B = \sqrt{36 + 36} = 6\sqrt{2}\), circa 8,49. È anche la strada che fa la luce su uno specchio.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Uno spettacolo ha biglietti da 3&nbsp;€ e da 5&nbsp;€, e l'incasso è di 47&nbsp;€. Quanti biglietti di ogni tipo possono essere stati venduti? Interpreta le soluzioni come punti di una retta. Poi spiega perché la retta \(6x + 9y = 10\) non passa per nessun punto a coordinate intere.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si cercano i punti a coordinate intere e non negative della retta \(3x + 5y = 47\). Provando con \(y = 1\) si trova \(x = 14\).</p>
+    <p>La pendenza è \(-\frac{3}{5}\): da un punto intero se ne raggiunge un altro andando di 5 in orizzontale e di 3 in verticale. Passi più piccoli non ce ne sono. Se lo spostamento è \((u, v)\) si ha \(3u = -5v\), quindi 5 divide \(3u\), e siccome 5 e 3 non hanno fattori comuni 5 divide \(u\).</p>
+    <p>Le soluzioni sono \((14, 1)\), \((9, 4)\) e \((4, 7)\). La successiva avrebbe \(x = -1\).</p>
+    <p>In \(6x + 9y = 10\), con \(x\) e \(y\) interi, il primo membro è multiplo di 3. 10 non lo è.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Dimostra con le coordinate che in ogni parallelogramma la somma dei quadrati delle diagonali è uguale alla somma dei quadrati dei quattro lati.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si sceglie l'origine in un vertice e l'asse x lungo un lato: \(A(0, 0)\), \(B(a, 0)\), \(D(b, c)\). Il quarto vertice è \(C(a + b, c)\), perché \(DC\) è parallelo e uguale ad \(AB\).</p>
+    <p>Diagonali: \(AC^2 = (a + b)^2 + c^2\) e \(BD^2 = (b - a)^2 + c^2\). I doppi prodotti sono opposti, e la somma è \(2a^2 + 2b^2 + 2c^2\).</p>
+    <p>Lati: due sono lunghi \(a\), due hanno quadrato \(b^2 + c^2\). La somma dei quadrati è \(2a^2 + 2(b^2 + c^2)\): la stessa.</p>
+    <p>In un rettangolo (\(b = 0\)) le diagonali sono uguali, e si ritrova il teorema di Pitagora.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">7</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}\)</div>
+    <p class="from">Pitagora, con i cateti paralleli agli assi. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(M\left(\frac{x_A + x_B}{2}, \frac{y_A + y_B}{2}\right)\)</div>
+    <p class="from">Metà del cammino su ogni asse, per Talete. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(x = x_A + t(x_B - x_A)\), e così \(y\)</div>
+    <p class="from">Una frazione \(t\) dello spostamento. Con ogni \(t\): tutta la retta. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">Baricentro: media dei tre vertici</div>
+    <p class="from">Due terzi di una mediana. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">Area \(= \frac{1}{2}|ad - bc|\)</div>
+    <p class="from">Rettangolo meno ciò che avanza. Zero: punti allineati. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Equazione di una figura</div>
+    <p class="from">Ogni punto è soluzione, ogni soluzione è un punto. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(m = \frac{\Delta y}{\Delta x}\)</div>
+    <p class="from">Triangoli simili: lo stesso numero per ogni coppia di punti. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(y = mx + q\)</div>
+    <p class="from">\(q\) altezza sull'asse y, \(m\) aumento per ogni passo. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">Lineare: a passi uguali, aumenti uguali</div>
+    <p class="from">L'aumento è \(mh\), qualunque sia \(x\). (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(y - y_0 = m(x - x_0)\)</div>
+    <p class="from">La definizione di pendenza senza la divisione. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(ax + by + c = 0\)</div>
+    <p class="from">Tutte le rette, anche le verticali. Pendenza \(-\frac{a}{b}\). (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">Parallele: \(m = m'\), o \(ab' - a'b = 0\)</div>
+    <p class="from">Il dislivello non cambia, quindi non arriva a zero. (2.6)</p>
+  </div>
+  <div>
+    <div class="formula">Perpendicolari: \(mm' = -1\), o \(aa' + bb' = 0\)</div>
+    <p class="from">Una rotazione di 90° scambia i cateti e ne capovolge uno. (2.7)</p>
+  </div>
+  <div>
+    <div class="formula">\((a, b)\) è perpendicolare ad \(ax + by + c = 0\)</div>
+    <p class="from">Pendenze \(\frac{b}{a}\) e \(-\frac{a}{b}\). (2.7)</p>
+  </div>
+  <div>
+    <div class="formula">Fascio: \(\lambda R + \mu S = 0\)</div>
+    <p class="from">Dove sono zero \(R\) e \(S\) è zero ogni combinazione. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(y > mx + q\): sopra la retta</div>
+    <p class="from">Verticale per verticale. Per scegliere il lato basta un punto. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">Il massimo sta in un vertice</div>
+    <p class="from">Si cammina senza perdere fino al bordo, poi fino a un vertice. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(d = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}\)</div>
+    <p class="from">Il segmento verticale, corretto con il triangolo della pendenza. (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">Asse: \(PA^2 = PB^2\)</div>
+    <p class="from">I quadrati si cancellano e resta una retta. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">Bisettrici: distanze uguali, due segni</div>
+    <p class="from">Due rette perpendicolari, non la pendenza media. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">Simmetria rispetto a \(y = x\): \((x, y) \to (y, x)\)</div>
+    <p class="from">Punto medio sulla retta, pendenza \(-1\). (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">Figura traslata: \(x - h\) e \(y - k\)</div>
+    <p class="from">Si torna al punto di partenza. (4.4)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">8</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 9 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Dati \(A(-1, 2)\) e \(B(3, 5)\), trova la distanza \(AB\), il punto medio di \(AB\) e il punto \(P\) tale che \(B\) sia il punto medio di \(AP\).</p></li>
+  <li><p>a) Calcola l'area del triangolo di vertici \((1, 1)\), \((7, 3)\), \((3, 8)\).<br>b) I punti \((-2, 0)\), \((4, 2)\), \((13, 5)\) sono allineati?</p></li>
+  <li><p>Scrivi la retta per \((-2, 5)\) e \((4, 2)\) nella forma \(y = mx + q\) e in forma generale. Dove taglia gli assi?</p></li>
+  <li><p>La pendenza di una retta si calcola scegliendo due suoi punti. Spiega perché il risultato non dipende dalla scelta.</p></li>
+  <li><p>Scrivi la parallela e la perpendicolare alla retta \(3x - 2y + 4 = 0\) che passano per \((6, -1)\).</p></li>
+  <li><p>Spiega con un disegno perché le pendenze di due rette perpendicolari moltiplicate danno \(-1\). Quale coppia di rette perpendicolari resta fuori dalla regola?</p></li>
+  <li><p>Una cisterna contiene 120 litri e ne perde 5 al minuto. Un'altra ne contiene 30 e ne riceve 4 al minuto. Quando contengono la stessa quantità d'acqua, e quanta? Quando si svuota la prima?</p></li>
+  <li><p>Trova il punto base del fascio \((k + 1)x + (2k - 1)y - 7k - 1 = 0\) e il valore di \(k\) che dà la retta orizzontale.</p></li>
+  <li><p>Calcola la distanza di \(P(2, -3)\) dalla retta \(4x + 3y - 9 = 0\) e trova il simmetrico di \(P\) rispetto a quella retta.</p></li>
+  <li><p>Disegna la regione \(x \geq 0\), \(y \geq 0\), \(x + y \leq 6\), \(2x + y \leq 10\) e trovane i vertici. Qual è il valore massimo di \(3x + 2y\) sulla regione, e perché basta guardare i vertici?</p></li>
+  <li><p>Scrivi l'equazione dell'asse del segmento di estremi \(A(1, -2)\) e \(B(5, 4)\). Quale punto dell'asse x è equidistante da \(A\) e da \(B\)?</p></li>
+  <li><p>Dimostra con le coordinate che in un triangolo rettangolo la mediana relativa all'ipotenusa è lunga metà dell'ipotenusa. Spiega come hai scelto gli assi.</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 8. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

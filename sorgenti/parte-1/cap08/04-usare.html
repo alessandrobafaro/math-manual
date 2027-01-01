@@ -1,0 +1,124 @@
+<section id="usare">
+<h2><span class="n">4</span>Usare le coordinate</h2>
+
+<h3><span class="n">4.1</span>Distanza di un punto da una retta</h3>
+<p>Quanto dista \(P(3, 9)\) dalla retta \(r\) di equazione \(3x - 4y + 7 = 0\)? La distanza è la lunghezza del segmento perpendicolare \(PH\), ed è il percorso più corto: per ogni altro punto \(K\) di \(r\), \(PK\) è l'ipotenusa del triangolo rettangolo \(PHK\), quindi è più lungo di \(PH\).</p>
+<p>Si potrebbe scrivere la perpendicolare per \(P\), intersecarla con \(r\) e calcolare la distanza da \(H\). Funziona, ma il conto va rifatto ogni volta. Partiamo invece da un segmento più facile, quello <strong>verticale</strong>. Il punto \(Q\) di \(r\) sotto \(P\) ha ascissa 3, e da \(9 - 4y + 7 = 0\) viene \(y = 4\). Quindi \(PQ = 9 - 4 = 5\).</p>
+<p>La distanza è più corta della verticale. Di quanto? Lo dice la pendenza della retta.</p>
+<figure>
+<!--FIG:punto_retta-->
+<figcaption>In giallo il triangolo della pendenza di \(r\): 8 in orizzontale, 6 in verticale, 10 lungo la retta. In rosso il triangolo della distanza. Hanno in \(Q\) lo stesso angolo.</figcaption>
+</figure>
+<p>I due triangoli sono rettangoli, uno in \(B\) e uno in \(H\). In \(Q\) hanno angoli opposti al vertice, quindi uguali. Sono simili. \(PH\) è il lato di fronte all'angolo in \(Q\), e nel triangolo giallo di fronte a quell'angolo c'è il cateto orizzontale. Le due ipotenuse sono \(PQ\) e il tratto di retta. Allora</p>
+\[ \frac{PH}{PQ} = \frac{8}{10} \;\Longrightarrow\; PH = 5 \cdot \frac{8}{10} = 4 \]
+<p>Con le lettere si può prendere il triangolo della pendenza con cateto orizzontale 1. Quello verticale è lungo \(|m|\) e l'ipotenusa \(\sqrt{1 + m^2}\). Il segmento verticale dal punto \(P(x_0, y_0)\) alla retta è lungo \(|y_0 - mx_0 - q|\). Quindi:</p>
+\[ d = \frac{|y_0 - mx_0 - q|}{\sqrt{1 + m^2}} \]
+<p>Per passare alla forma generale si mettono \(m = -\frac{a}{b}\) e \(q = -\frac{c}{b}\):</p>
+\[ \begin{aligned} |y_0 - mx_0 - q| &= \frac{|ax_0 + by_0 + c|}{|b|} \\ \sqrt{1 + m^2} &= \frac{\sqrt{a^2 + b^2}}{|b|} \end{aligned} \]
+<p>Dividendo, \(|b|\) si semplifica.</p>
+<div class="rule-box">
+  <p class="tag">Distanza di un punto da una retta</p>
+  \[ d = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}} \]
+  <p>Il numeratore viene dal segmento verticale, il denominatore dall'inclinazione della retta.</p>
+</div>
+<p>Con una retta verticale il ragionamento non si può fare, perché \(b = 0\). La formula però dà \(\frac{|ax_0 + c|}{|a|} = \left|x_0 - \left(-\frac{c}{a}\right)\right|\), che è la distanza giusta da \(x = -\frac{c}{a}\).</p>
+<p><strong>Controllo</strong> sull'esempio: \(\frac{|9 - 36 + 7|}{\sqrt{9 + 16}} = \frac{20}{5} = 4\).</p>
+<p><strong>Un secondo modo, che trova anche \(H\).</strong> Il numero \(ax_0 + by_0 + c\) è zero sulla retta, e il suo segno dice da che parte si trova il punto (3.3). Partiamo da \(P\) e camminiamo perpendicolarmente a \(r\), cioè nella direzione \((a, b)\) del paragrafo 2.7. Dopo \(t\) volte quello spostamento siamo in \((x_0 + ta,\ y_0 + tb)\), e lì l'espressione vale</p>
+\[ \begin{aligned} & a(x_0 + ta) + b(y_0 + tb) + c \\ &= (ax_0 + by_0 + c) + t(a^2 + b^2) \end{aligned} \]
+<p>Si arriva in \(H\) quando questo numero diventa zero:</p>
+\[ t = -\frac{ax_0 + by_0 + c}{a^2 + b^2} \]
+<p>Il cammino è lungo \(|t|\sqrt{a^2 + b^2}\), che è di nuovo la formula della distanza, stavolta senza casi da separare. Nell'esempio \(t = \frac{20}{25} = 0{,}8\), e \(H\) è \((3 + 0{,}8 \cdot 3;\ 9 - 0{,}8 \cdot 4) = (5{,}4;\ 5{,}8)\).</p>
+<p><strong>Distanza tra due parallele.</strong> Si scrivono con gli stessi \(a\) e \(b\): \(ax + by + c = 0\) e \(ax + by + c' = 0\). Un punto della seconda ha \(ax_0 + by_0 = -c'\), quindi la distanza dalla prima è</p>
+\[ d = \frac{|c - c'|}{\sqrt{a^2 + b^2}} \]
+<p><strong>L'area del triangolo, senza disegno.</strong> È la dimostrazione rimandata dal paragrafo 1.4. Spostiamo \(A\) nell'origine: gli altri due vertici sono \((a, b)\) e \((c, d)\). La base dall'origine ad \((a, b)\) è lunga \(\sqrt{a^2 + b^2}\) e sta sulla retta \(bx - ay = 0\). L'altezza è la distanza di \((c, d)\) da questa retta:</p>
+\[ \begin{aligned} \text{Area} &= \frac{1}{2}\sqrt{a^2 + b^2} \cdot \frac{|bc - ad|}{\sqrt{a^2 + b^2}} \\ &= \frac{1}{2}\,|ad - bc| \end{aligned} \]
+<p>Non si è usato nessun segno delle coordinate, quindi la formula vale in ogni posizione.</p>
+
+<h3><span class="n">4.2</span>Asse di un segmento, bisettrici</h3>
+<p>Due luoghi del Capitolo 7, paragrafo 1.5, sono definiti da un'uguaglianza tra distanze. Ora le distanze sono formule, e l'uguaglianza diventa un'equazione.</p>
+<p><strong>L'asse di un segmento</strong> è l'insieme dei punti equidistanti dagli estremi. Per \(A(-1, 1)\) e \(B(5, 3)\) si scrive \(PA^2 = PB^2\):</p>
+\[ \begin{aligned} & (x + 1)^2 + (y - 1)^2 \\ &= (x - 5)^2 + (y - 3)^2 \end{aligned} \]
+<p>Sviluppando, \(x^2\) e \(y^2\) compaiono da tutte e due le parti e si cancellano. Per questo il luogo è una retta e non una curva:</p>
+\[ \begin{aligned} 2x - 2y + 2 &= -10x - 6y + 34 \\ 12x + 4y - 32 &= 0 \\ 3x + y - 8 &= 0 \end{aligned} \]
+<figure>
+<!--FIG:asse-->
+<figcaption>I punti della retta \(3x + y - 8 = 0\) hanno la stessa distanza da \(A\) e da \(B\). Per \(P(1, 5)\) le due distanze sono \(\sqrt{20}\).</figcaption>
+</figure>
+<p><strong>Controllo:</strong> il punto medio \((2, 2)\) sta sulla retta, e la pendenza \(-3\) è perpendicolare a quella di \(AB\), che è \(\frac{1}{3}\). Con le lettere si vede che è sempre così. Resta \(2(x_B - x_A)x + 2(y_B - y_A)y + \ldots = 0\), e i due coefficienti sono, a parte il 2, lo spostamento da \(A\) a \(B\): per il paragrafo 2.7 la retta è perpendicolare ad \(AB\).</p>
+<p><strong>Le bisettrici degli angoli tra due rette</strong> sono formate dai punti equidistanti dalle due rette. Prendiamo l'asse x, cioè \(y = 0\), e la retta \(4x - 3y = 0\):</p>
+\[ \frac{|4x - 3y|}{5} = |y| \]
+<p>Due numeri hanno lo stesso valore assoluto quando sono uguali o opposti. Da \(4x - 3y = 5y\) viene \(y = \frac{1}{2}x\), da \(4x - 3y = -5y\) viene \(y = -2x\).</p>
+<figure>
+<!--FIG:bisettrici-->
+<figcaption>Due rette formano quattro angoli, a due a due uguali. Le bisettrici sono due, e perpendicolari tra loro. Il punto \((4, 2)\) dista 2 da ognuna delle due rette.</figcaption>
+</figure>
+<p>La bisettrice non ha la pendenza media: tra 0 e \(\frac{4}{3}\) la media è \(\frac{2}{3}\), la bisettrice ha \(\frac{1}{2}\). Si divide a metà l'angolo, non la pendenza.</p>
+<p>Che le bisettrici siano sempre perpendicolari si controlla una volta per tutte. Si dividono le equazioni delle due rette per \(\sqrt{a^2 + b^2}\) e per \(\sqrt{a'^2 + b'^2}\), così che \(a^2 + b^2 = 1\) e \(a'^2 + b'^2 = 1\). Le distanze sono allora \(|ax + by + c|\) e \(|a'x + b'y + c'|\), e le bisettrici sono</p>
+\[ \begin{aligned} (a - a')x + (b - b')y + c - c' &= 0 \\ (a + a')x + (b + b')y + c + c' &= 0 \end{aligned} \]
+<p>La condizione di perpendicolarità chiede che sia zero la somma \((a - a')(a + a') + (b - b')(b + b')\). Per il prodotto «somma per differenza» vale \(a^2 + b^2 - a'^2 - b'^2 = 1 - 1 = 0\).</p>
+<p>Per sapere quale delle due serve si guarda il segno delle espressioni. Nell'angolo tra il semiasse x positivo e la retta \(4x - 3y = 0\) sono positive sia \(y\) sia \(4x - 3y\), quindi vale l'equazione senza cambio di segno: \(y = \frac{1}{2}x\).</p>
+
+<h3><span class="n">4.3</span>Dimostrare la geometria con l'algebra</h3>
+<p>Quando i vertici hanno coordinate scritte con le lettere, un calcolo vale per tutte le figure di quel tipo insieme. Vediamo due casi.</p>
+<p><strong>I punti medi dei lati di un quadrilatero qualsiasi formano un parallelogramma.</strong></p>
+<figure>
+<!--FIG:quadrilatero-->
+<figcaption>Il quadrilatero \(ABCD\) non ha niente di regolare. Quello dei punti medi ha i lati opposti paralleli, e le sue diagonali si incontrano nel loro punto medio.</figcaption>
+</figure>
+<p>Prendiamo i punti medi di \(AB\) e di \(CD\), che sono due vertici opposti del quadrilatero interno, e calcoliamo il punto a metà tra loro. La sua ascissa è</p>
+\[ \begin{aligned} & \frac{1}{2}\left(\frac{x_A + x_B}{2} + \frac{x_C + x_D}{2}\right) \\ &= \frac{x_A + x_B + x_C + x_D}{4} \end{aligned} \]
+<p>Le quattro lettere hanno lo stesso ruolo. Partendo dagli altri due punti medi, quelli di \(BC\) e \(DA\), viene lo stesso numero, e lo stesso succede con le ordinate. Le due diagonali del quadrilatero interno hanno quindi lo stesso punto medio, e un quadrilatero le cui diagonali si dividono a metà è un parallelogramma (Capitolo 7, paragrafo 3.1).</p>
+<p><strong>Le tre altezze di un triangolo passano per uno stesso punto.</strong></p>
+<p>Qui conviene scegliere gli assi. Il triangolo è dato, ma gli assi li mettiamo noi, dove fanno comodo: distanze, parallele e angoli retti non cambiano se si sposta o si gira il sistema di riferimento. Mettiamo l'asse x lungo \(AB\) e l'asse y attraverso \(C\). I vertici diventano \(A(a, 0)\), \(B(b, 0)\), \(C(0, c)\), con \(c \neq 0\).</p>
+<figure>
+<!--FIG:altezze-->
+<figcaption>L'altezza da \(C\) sta sull'asse y. Resta da vedere dove lo tagliano le altre due. Nel disegno \(a = -3\), \(b = 5\), \(c = 5\).</figcaption>
+</figure>
+<ol>
+  <li>L'altezza da \(C\) è perpendicolare ad \(AB\), quindi è l'asse y, \(x = 0\).</li>
+  <li>L'altezza da \(A\) è perpendicolare a \(BC\). Lo spostamento da \(B\) a \(C\) è \((-b, c)\), quindi per il paragrafo 2.7 la retta ha la forma \(-bx + cy + k = 0\). Passa per \((a, 0)\) se \(k = ab\).</li>
+  <li>Questa retta taglia l'asse y dove \(cy + ab = 0\), cioè in \(y = -\frac{ab}{c}\).</li>
+  <li>Per l'altezza da \(B\) il conto è lo stesso con \(a\) e \(b\) scambiati. Taglia l'asse y in \(-\frac{ba}{c}\): è lo stesso numero.</li>
+</ol>
+<p>Le tre altezze passano dunque per \(\left(0, -\frac{ab}{c}\right)\), l'ortocentro. Nel disegno è \((0, 3)\). Nel Capitolo 7, paragrafo 6.6, serviva l'idea di un triangolo più grande. Qui l'idea è la scelta degli assi, e il calcolo dice anche dove cade il punto.</p>
+<p class="idea">Gli assi si possono scegliere, la figura no.</p>
+<p>Mettere \(C\) sopra il punto medio di \(AB\) renderebbe i conti più corti, ma dimostrerebbe il teorema solo per i triangoli isosceli.</p>
+
+<h3><span class="n">4.4</span>Traslazioni e simmetrie in coordinate</h3>
+<p>I movimenti del Capitolo 7, parte 7, diventano regole sulle coppie. La <strong>traslazione</strong> che sposta tutto di \(h\) verso destra e di \(k\) verso l'alto porta \((x, y)\) in \((x + h, y + k)\).</p>
+<p>In una <strong>simmetria</strong> rispetto a un punto, il punto è a metà tra \((x, y)\) e la sua immagine \((x', y')\). Se il centro è \((h, k)\), da \(\frac{x + x'}{2} = h\) si ricava \(x' = 2h - x\), e allo stesso modo \(y' = 2k - y\). Rispetto a una retta verticale \(x = h\) succede solo in orizzontale: \((2h - x, y)\).</p>
+<p>Il caso meno prevedibile è la simmetria rispetto alla retta \(y = x\).</p>
+<figure>
+<!--FIG:scambio-->
+<figcaption>Rispetto alla retta \(y = x\) le due coordinate si scambiano: \((5, 2)\) va in \((2, 5)\).</figcaption>
+</figure>
+<p>Per dimostrare che l'immagine di \((x, y)\) è \((y, x)\) si controllano due cose. Il punto medio \(\left(\frac{x + y}{2}, \frac{x + y}{2}\right)\) ha le coordinate uguali, quindi sta sulla retta. La pendenza del segmento è \(\frac{x - y}{y - x} = -1\), quindi il segmento è perpendicolare alla retta, che ha pendenza 1. Se \(x = y\) il punto è già sulla retta, e resta fermo.</p>
+<div class="scroll">
+<table>
+  <tr><th>Movimento</th><th>\((x, y)\) va in</th></tr>
+  <tr><td class="l">Traslazione di \(h\) e \(k\)</td><td>\((x + h,\ y + k)\)</td></tr>
+  <tr><td class="l">Simmetria rispetto all'asse x</td><td>\((x,\ {-y})\)</td></tr>
+  <tr><td class="l">Simmetria rispetto all'asse y</td><td>\((-x,\ y)\)</td></tr>
+  <tr><td class="l">Simmetria rispetto all'origine</td><td>\((-x,\ {-y})\)</td></tr>
+  <tr><td class="l">Simmetria rispetto al punto \((h, k)\)</td><td>\((2h - x,\ 2k - y)\)</td></tr>
+  <tr><td class="l">Simmetria rispetto a \(x = h\)</td><td>\((2h - x,\ y)\)</td></tr>
+  <tr><td class="l">Simmetria rispetto a \(y = x\)</td><td>\((y,\ x)\)</td></tr>
+  <tr><td class="l">Rotazione di 90° antioraria intorno a \(O\)</td><td>\((-y,\ x)\)</td></tr>
+</table>
+</div>
+<p>L'ultima riga è la rotazione del paragrafo 2.7. Tutti questi movimenti conservano le distanze. Nella traslazione le differenze \(x_B - x_A\) e \(y_B - y_A\) non cambiano; negli altri casi cambiano al più di segno, o si scambiano, e la somma dei loro quadrati resta la stessa.</p>
+<p>Per la simmetria rispetto a una retta qualsiasi si usa il cammino del paragrafo 4.1: con \(t\) si arriva in \(H\), con \(2t\) si arriva dall'altra parte. L'immagine di \(P(3, 9)\) rispetto a \(3x - 4y + 7 = 0\) è \((3 + 1{,}6 \cdot 3;\ 9 - 1{,}6 \cdot 4) = (7{,}8;\ 2{,}6)\).</p>
+<p><strong>Che cosa succede all'equazione.</strong> Spostiamo la retta \(y = 2x\) di 3 verso destra e di 1 verso l'alto. Che equazione ha la retta spostata?</p>
+<figure>
+<!--FIG:traslazione-->
+<figcaption>Un punto \((x, y)\) sta sulla retta spostata se il punto da cui proviene, \((x - 3, y - 1)\), sta su quella di partenza.</figcaption>
+</figure>
+<p>L'equazione che conosciamo parla dei punti di partenza. Un punto \((x, y)\) della retta spostata proviene da \((x - 3, y - 1)\), ed è quest'ultimo che deve soddisfare \(y = 2x\). Quindi \(y - 1 = 2(x - 3)\).</p>
+<div class="rule-box">
+  <p class="tag">Equazione di una figura traslata</p>
+  <p>Per spostare una figura di \(h\) verso destra e di \(k\) verso l'alto, nell'equazione si mette \(x - h\) al posto di \(x\) e \(y - k\) al posto di \(y\).</p>
+  <p>Il meno c'è perché si torna indietro, al punto di partenza.</p>
+</div>
+<p>Vale per qualunque figura, non solo per le rette: il ragionamento non usa la forma dell'equazione. Il Capitolo 10 ci costruirà le trasformazioni dei grafici. E la formula \(y - y_0 = m(x - x_0)\) del paragrafo 2.4 si può rileggere così: è la retta \(y = mx\), portata dall'origine al punto \((x_0, y_0)\).</p>
+<p>Allo stesso modo, scambiando \(x\) e \(y\) in un'equazione si ottiene la figura simmetrica rispetto a \(y = x\). Da \(y = 2x\) si passa a \(x = 2y\), cioè \(y = \frac{1}{2}x\): la pendenza si capovolge ma non cambia segno, perché questa è una simmetria e non una rotazione.</p>
+</section>

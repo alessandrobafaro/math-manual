@@ -1,0 +1,3 @@
+
+/* Capitolo 8: scritta con un alone, leggibile anche sopra una retta */
+svg text.alone { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
