@@ -1,0 +1,223 @@
+<section id="radice">
+<h2><span class="n">2</span>La radice</h2>
+
+<h3><span class="n">2.1</span>Radice quadrata: due condizioni, un numero solo</h3>
+<p>I numeri con quadrato 9 sono due, 3 e \(-3\). Il simbolo \(\sqrt{9}\) ne indica uno solo: 3. È una convenzione, e il motivo è che un simbolo deve indicare un numero. Se \(\sqrt{9}\) potesse valere a piacere 3 o \(-3\), e \(\sqrt{16}\) a piacere 4 o \(-4\), la somma \(\sqrt{9} + \sqrt{16}\) potrebbe valere 7, 1, \(-1\) o \(-7\), e scriverla non direbbe quale numero si intende. Si sceglie il positivo perché è quello delle lunghezze. L'altro si scrive \(-\sqrt{9}\).</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>Per \(a \geq 0\), la <strong>radice quadrata</strong> \(\sqrt{a}\) è il numero che soddisfa due condizioni:</p>
+  \[ \sqrt{a} \geq 0 \qquad (\sqrt{a})^2 = a \]
+  <p>Il numero \(a\) sotto la radice si chiama <strong>radicando</strong>.</p>
+</div>
+<p>Che ce ne sia uno lo garantisce la completezza (1.5). Che non ce ne siano due dipende dal segno: se \(0 \leq x &lt; y\), allora \(x \cdot x \leq x \cdot y &lt; y \cdot y\). Due numeri non negativi diversi hanno quadrati diversi.</p>
+<p>Se \(a\) è negativo, \(\sqrt{a}\) non esiste tra i reali, perché nessun quadrato è negativo. Il Capitolo 13 costruirà numeri nuovi per avere anche quelle radici.</p>
+<p>Le due condizioni sono tutto ciò che si sa di una radice, e bastano. Per controllare che un numero sia la radice di un altro si guardano <strong>il segno e il quadrato</strong>. Tutte le regole della parte 3 si dimostrano così.</p>
+<p>Quanto fa allora \(\sqrt{a^2}\)? Verrebbe da rispondere \(a\). Proviamo con \(a = -3\): il quadrato è 9, e \(\sqrt{9} = 3\). Il risultato non è \(a\), è il suo opposto.</p>
+<figure>
+<!--FIG:andata_ritorno-->
+<figcaption>Elevare al quadrato piega la retta: \(-3\) e 3 arrivano nello stesso punto. La radice parte da 9 e non può sapere da quale dei due si era partiti. Torna sempre al positivo.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  \[ \sqrt{a^2} = |a| \]
+  <p>Vale per ogni \(a\), positivo o negativo.</p>
+</div>
+<p>Controlliamo segno e quadrato. \(|a|\) non è mai negativo. E \(|a|^2 = a^2\), perché \(|a|\) è \(a\) oppure \(-a\), e i due hanno lo stesso quadrato. Quindi \(|a|\) è la radice di \(a^2\).</p>
+<p>Con le espressioni è lo stesso: \(\sqrt{(x - 3)^2} = |x - 3|\). Per \(x = 1\) fa 2, non \(-2\).</p>
+<p>Nell'ordine opposto il problema non c'è: \((\sqrt{a})^2 = a\), sempre. È la seconda condizione, e per scrivere \(\sqrt{a}\) si è già chiesto \(a \geq 0\).</p>
+
+<h3><span class="n">2.2</span>Radice ennesima: indice pari e indice dispari</h3>
+<p>Con i cubi la situazione cambia: \(2^3 = 8\) e \((-2)^3 = -8\). Il segno si conserva.</p>
+<figure>
+<!--FIG:cubi-->
+<figcaption>Elevare al cubo non piega la retta: numeri diversi arrivano in punti diversi, i negativi tra i negativi. Si può sempre tornare indietro in un modo solo.</figcaption>
+</figure>
+<p>Quindi \(\sqrt[3]{-8} = -2\) è una scrittura corretta: \(-2\) è l'unico numero il cui cubo è \(-8\). Con tutti gli esponenti dispari succede la stessa cosa. Con quelli pari si torna al caso del quadrato: \((-2)^4 = 2^4 = 16\).</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p><strong>Indice \(n\) pari.</strong> Per \(a \geq 0\), \(\sqrt[n]{a}\) è il numero <strong>non negativo</strong> la cui potenza \(n\)-esima è \(a\). Per \(a &lt; 0\) non esiste.</p>
+  <p><strong>Indice \(n\) dispari.</strong> Per ogni \(a\), \(\sqrt[n]{a}\) è il numero la cui potenza \(n\)-esima è \(a\). Ha lo stesso segno di \(a\).</p>
+</div>
+<p>L'indice 2 non si scrive. Esempi: \(\sqrt[4]{81} = 3\), \(\sqrt[5]{-32} = -2\), \(\sqrt[3]{\frac{27}{8}} = \frac{3}{2}\), mentre \(\sqrt[4]{-16}\) non esiste.</p>
+<p>Perché il numero è uno solo? Prendiamo \(0 \leq x &lt; y\) e scomponiamo la differenza delle potenze (Capitolo 2, paragrafo 4.7):</p>
+\[ \begin{aligned} y^n - x^n = (y - x)(& y^{n-1} + y^{n-2}x + \ldots \\ & + x^{n-1}) \end{aligned} \]
+<p>I due fattori sono positivi, quindi \(x^n &lt; y^n\). Tra numeri non negativi, a base più grande corrisponde potenza più grande: due basi diverse non danno mai lo stesso risultato.</p>
+<p>Con indice dispari i negativi si riportano ai positivi, perché il meno si può portare fuori:</p>
+\[ \sqrt[3]{-8} = -\sqrt[3]{8} \]
+<p>In generale \(\sqrt[n]{-a} = -\sqrt[n]{a}\) per \(n\) dispari: il numero a destra, elevato a \(n\), dà proprio \(-a\).</p>
+<p>La regola di \(\sqrt{a^2}\) diventa: \(\sqrt[n]{a^n} = |a|\) se \(n\) è pari, \(\sqrt[n]{a^n} = a\) se \(n\) è dispari.</p>
+<p>Alcuni libri italiani, quando parlano di radicali «aritmetici», ammettono solo radicandi non negativi anche con indice dispari. Qui \(\sqrt[3]{-8}\) si può scrivere.</p>
+
+<h3><span class="n">2.3</span>Dove esiste un radicale con le lettere</h3>
+<p>Se il radicando contiene lettere, il suo segno dipende dai valori. Con indice pari si chiede che sia maggiore o uguale a zero: è una disequazione (Capitolo 4, parte 3). Con indice dispari non si chiede niente.</p>
+<div class="scroll">
+<table>
+  <tr><th>Radicale</th><th>Condizione</th><th>Esiste per</th></tr>
+  <tr><td>\(\sqrt{2x - 6}\)</td><td>\(2x - 6 \geq 0\)</td><td>\(x \geq 3\)</td></tr>
+  <tr><td>\(\sqrt[3]{x - 1}\)</td><td>nessuna</td><td>ogni \(x\)</td></tr>
+  <tr><td>\(\sqrt{x^2 + 1}\)</td><td>sempre vera</td><td>ogni \(x\)</td></tr>
+  <tr><td>\(\sqrt{-x}\)</td><td>\(-x \geq 0\)</td><td>\(x \leq 0\)</td></tr>
+</table>
+</div>
+<p>L'ultima riga merita attenzione. Il meno non rende negativo il radicando: per \(x = -4\) si ha \(\sqrt{4}\).</p>
+<p>Quando le condizioni sono più di una devono valere insieme, quindi si intersecano. \(\sqrt{x - 1} + \sqrt{4 - x}\) chiede \(x \geq 1\) e \(x \leq 4\): esiste in \([1, 4]\).</p>
+<p>In \(\frac{1}{\sqrt{x - 2}}\) il radicando deve essere non negativo, e il denominatore diverso da zero. Insieme: \(x &gt; 2\).</p>
+<p>Se sotto la radice c'è una frazione serve il suo segno (Capitolo 4, paragrafo 3.6). \(\sqrt{\frac{x + 2}{x - 1}}\) esiste per \(x \leq -2\) e per \(x &gt; 1\). Nel secondo tratto numeratore e denominatore sono positivi; nel primo sono tutti e due negativi, salvo in \(-2\) dove il numeratore è zero.</p>
+<p>Le condizioni si scrivono all'inizio. Dopo aver trasformato l'espressione possono non vedersi più: succede nel paragrafo 3.7.</p>
+
+<h3><span class="n">2.4</span>Le equazioni \(x^n = a\)</h3>
+<p>\(\sqrt{9}\) vale solo 3, eppure \(x^2 = 9\) ha due soluzioni. Non c'è contraddizione: \(\sqrt{9}\) è il nome di un numero, \(x^2 = 9\) è una domanda. Alla domanda rispondono tutti i numeri che la rendono vera.</p>
+<p>Per \(a &gt; 0\) scriviamo \(a\) come \((\sqrt{a})^2\) e scomponiamo:</p>
+\[ \begin{aligned} x^2 = a \ &\Leftrightarrow\ x^2 - (\sqrt{a})^2 = 0 \\ &\Leftrightarrow\ (x + \sqrt{a})(x - \sqrt{a}) = 0 \end{aligned} \]
+<p>Un prodotto è zero quando lo è uno dei fattori (Capitolo 4, paragrafo 1.7). Quindi \(x = -\sqrt{a}\) oppure \(x = \sqrt{a}\), e nient'altro. Si scrive \(x = \pm\sqrt{a}\). Il \(\pm\) va messo a mano, perché la radice da sola dà un numero solo.</p>
+<p>Con \(a = 2\) la seconda riga è la scomposizione annunciata nel Capitolo 2, paragrafo 6.8:</p>
+\[ x^2 - 2 = (x + \sqrt{2})(x - \sqrt{2}) \]
+<p>Con i soli numeri razionali \(x^2 - 2\) non si scompone: un fattore di primo grado darebbe una radice razionale, e per il paragrafo 1.2 non c'è. Con i reali sì. «Irriducibile» dipende dai numeri che si ammettono.</p>
+<p>Per le altre potenze il conto delle soluzioni segue dal paragrafo 2.2. Con \(n\) pari \(x^n = |x|^n\), quindi l'equazione dice solo quanto vale \(|x|\): \(|x| = \sqrt[n]{a}\). Con \(n\) dispari c'è un solo numero che va bene.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x^n = a\)</th><th>\(a &gt; 0\)</th><th>\(a = 0\)</th><th>\(a &lt; 0\)</th></tr>
+  <tr><th>\(n\) pari</th><td>due: \(\pm\sqrt[n]{a}\)</td><td>una: 0</td><td>nessuna</td></tr>
+  <tr><th>\(n\) dispari</th><td>una: \(\sqrt[n]{a}\)</td><td>una: 0</td><td>una: \(\sqrt[n]{a}\)</td></tr>
+</table>
+</div>
+<ul>
+  <li>\(x^4 = 81\): due soluzioni, \(\pm 3\).</li>
+  <li>\(x^3 = -27\): una soluzione, \(-3\).</li>
+  <li>\(x^4 = -16\): nessuna.</li>
+  <li>\((x - 1)^2 = 5\): il numero elevato al quadrato è \(x - 1\), quindi \(x - 1 = \pm\sqrt{5}\) e \(x = 1 \pm \sqrt{5}\).</li>
+</ul>
+<p>L'ultimo caso è il passo finale della formula di secondo grado, nel Capitolo 6.</p>
+
+<h3><span class="n">2.5</span>Radici e disuguaglianze</h3>
+<p>Nel paragrafo 2.2 si è visto che, tra numeri non negativi, chi è più grande ha la potenza più grande. Vale anche il ritorno: se \(x^n &lt; y^n\), non può essere \(x \geq y\), perché allora sarebbe \(x^n \geq y^n\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Per \(a, b \geq 0\):</p>
+  \[ a &lt; b \ \Leftrightarrow\ \sqrt[n]{a} &lt; \sqrt[n]{b} \]
+  <p>Tra numeri non negativi si può elevare a potenza, o estrarre la radice, senza cambiare l'ordine.</p>
+</div>
+<p>È il modo più semplice di confrontare un radicale con un decimale: \(2{,}6\) è minore di \(\sqrt{7}\), perché \(2{,}6^2 = 6{,}76\).</p>
+<p>Se il segno non è noto, la regola non si può applicare a \(x\), ma si può applicare a \(|x|\), che ha lo stesso quadrato. Per \(a &gt; 0\):</p>
+\[ \begin{aligned} x^2 &lt; a \ &\Leftrightarrow\ |x| &lt; \sqrt{a} \\ &\Leftrightarrow\ -\sqrt{a} &lt; x &lt; \sqrt{a} \end{aligned} \]
+<figure>
+<!--FIG:disuguaglianza-->
+<figcaption>\(x^2 &lt; a\) chiede di stare vicino allo zero, in verde. \(x^2 &gt; a\) chiede di starne lontano, in rosso: da una parte o dall'altra.</figcaption>
+</figure>
+<p>Da \(x^2 &lt; 5\) non segue soltanto \(x &lt; \sqrt{5}\): \(-10\) è minore di \(\sqrt{5}\), ma il suo quadrato è 100. E \(x^2 &gt; 5\) ha per soluzioni \(x &lt; -\sqrt{5}\) e \(x &gt; \sqrt{5}\), due tratti staccati.</p>
+<p>Con gli esponenti dispari il problema non c'è, perché l'ordine si conserva su tutta la retta: \(x^3 &lt; a\) equivale a \(x &lt; \sqrt[3]{a}\), per ogni \(a\).</p>
+</section>
+
+<section id="calcolo">
+<h2><span class="n">3</span>Calcolare con i radicali</h2>
+<p>Dove non è detto altro, i radicandi di questa parte sono non negativi. Il metodo di dimostrazione è sempre lo stesso: per mostrare che un numero è \(\sqrt[n]{a}\) si controlla che non sia negativo e che la sua potenza \(n\)-esima sia \(a\).</p>
+
+<h3><span class="n">3.1</span>Prodotto e quoziente</h3>
+<p>\(\sqrt{2} \cdot \sqrt{3}\) è \(\sqrt{6}\)? Controlliamo le due condizioni. Non è negativo, perché è un prodotto di numeri positivi. Il suo quadrato è</p>
+\[ (\sqrt{2} \cdot \sqrt{3})^2 = (\sqrt{2})^2 \cdot (\sqrt{3})^2 = 6 \]
+<p>Quindi è \(\sqrt{6}\): c'è un solo numero con queste due proprietà. Il conto usa soltanto \((xy)^2 = x^2y^2\), e con qualunque indice è identico. Lo stesso per il quoziente.</p>
+<div class="rule-box">
+  <p class="tag">Prodotto e quoziente</p>
+  \[ \sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{ab} \qquad \frac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\frac{a}{b}} \]
+  <p>Con \(a \geq 0\) e \(b \geq 0\); nel quoziente \(b \neq 0\). L'indice deve essere lo stesso.</p>
+</div>
+<p>Si usano nei due versi: \(\sqrt{2} \cdot \sqrt{8} = \sqrt{16} = 4\), e \(\frac{\sqrt{50}}{\sqrt{2}} = \sqrt{25} = 5\); al contrario, \(\sqrt{\frac{9}{16}} = \frac{\sqrt{9}}{\sqrt{16}} = \frac{3}{4}\).</p>
+<p>La condizione sui segni serve davvero: \(\sqrt{(-4) \cdot (-9)}\) è \(\sqrt{36} = 6\), mentre \(\sqrt{-4}\) e \(\sqrt{-9}\) non esistono. Con indice dispari invece i radicandi negativi non disturbano, perché lì la condizione sul segno non c'è: conta solo la potenza.</p>
+
+<h3><span class="n">3.2</span>La radice di una somma non si spezza</h3>
+<p>\(\sqrt{9 + 16} = \sqrt{25} = 5\), mentre \(\sqrt{9} + \sqrt{16} = 3 + 4 = 7\). Il prodotto si spezza, la somma no. Come mai?</p>
+<figure>
+<!--FIG:somma_radici-->
+<figcaption>In scala, un quadretto vale 1. A sinistra il quadrato di area \(9 + 16 = 25\): lato 5. A destra il quadrato di lato \(3 + 4\): contiene il 9 e il 16, ma anche due rettangoli da 12. La sua area è 49.</figcaption>
+</figure>
+<p>Con le lettere è il quadrato di un binomio (Capitolo 2, paragrafo 4.1):</p>
+\[ (\sqrt{a} + \sqrt{b})^2 = a + b + 2\sqrt{ab} \]
+<p>Per essere \(\sqrt{a + b}\), la somma delle radici dovrebbe avere per quadrato \(a + b\). Ha in più il doppio prodotto \(2\sqrt{ab}\), i due rettangoli gialli. Con quadrato più grande, è più grande (2.5). I rettangoli spariscono solo se uno dei due numeri è zero.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>\(\sqrt{a + b} &lt; \sqrt{a} + \sqrt{b}\), se \(a\) e \(b\) sono positivi.</p>
+</div>
+<p>Per la differenza il verso è opposto: \(\sqrt{25 - 9} = 4\), e \(\sqrt{25} - \sqrt{9} = 2\). Segue dalla regola: se \(a &gt; b &gt; 0\), scrivendo \(a = (a - b) + b\) si ha \(\sqrt{a} &lt; \sqrt{a - b} + \sqrt{b}\), cioè \(\sqrt{a} - \sqrt{b} &lt; \sqrt{a - b}\).</p>
+<p>In pratica \(\sqrt{x^2 + 9}\) resta com'è. Non è \(x + 3\), e non è un calcolo lasciato a metà.</p>
+
+<h3><span class="n">3.3</span>Portare fuori, portare dentro</h3>
+<p>Se nel radicando c'è un fattore che è un quadrato, la regola del prodotto permette di estrarlo: \(\sqrt{12} = \sqrt{4 \cdot 3} = \sqrt{4} \cdot \sqrt{3} = 2\sqrt{3}\).</p>
+<figure>
+<!--FIG:tessere-->
+<figcaption>Ogni tessera ha area 2 e lato \(\sqrt{2}\). Con quattro tessere si fa un quadrato di area 8, con nove uno di area 18. I lati si leggono contando le tessere.</figcaption>
+</figure>
+<p>Con la scomposizione in primi non serve indovinare il quadrato. Per \(\sqrt{1440}\):</p>
+\[ \begin{aligned} \sqrt{1440} &= \sqrt{2^5 \cdot 3^2 \cdot 5} \\ &= \sqrt{(2^2)^2 \cdot 2 \cdot 3^2 \cdot 5} \\ &= 2^2 \cdot 3 \cdot \sqrt{2 \cdot 5} = 12\sqrt{10} \end{aligned} \]
+<p>Ogni esponente si divide per l'indice: il quoziente esce, il resto rimane dentro. Per il 2 è \(5 = 2 \cdot 2 + 1\). Con le radici cubiche si divide per 3: \(\sqrt[3]{54} = \sqrt[3]{2 \cdot 3^3} = 3\sqrt[3]{2}\).</p>
+<div class="rule-box">
+  <p class="tag">Portare fuori e portare dentro</p>
+  \[ \sqrt[n]{a^n \cdot b} = a\sqrt[n]{b} \]
+  <p>Con \(a \geq 0\) e \(b \geq 0\). Uscendo il fattore perde l'esponente \(n\), entrando lo prende.</p>
+</div>
+<p>Portare dentro serve per confrontare. È più grande \(3\sqrt{2}\) o \(\sqrt{17}\)? \(3\sqrt{2} = \sqrt{9 \cdot 2} = \sqrt{18}\), quindi il primo.</p>
+<p>Con indice pari un numero negativo non può entrare con il suo segno: \(-2\sqrt{3} = -\sqrt{12}\). Se si scrivesse \(\sqrt{(-2)^2 \cdot 3} = \sqrt{12}\) si trasformerebbe un numero negativo in uno positivo. Con indice dispari il segno può entrare: \(-2\sqrt[3]{3} = \sqrt[3]{(-2)^3 \cdot 3} = \sqrt[3]{-24}\).</p>
+
+<h3><span class="n">3.4</span>Cambiare indice e confrontare</h3>
+<p>È più grande \(\sqrt{2}\) o \(\sqrt[3]{3}\)? Gli indici sono diversi, e guardare i radicandi non dice niente. Si cerca una potenza che tolga tutte e due le radici. L'esponente 6 va bene, perché è multiplo di 2 e di 3:</p>
+\[ \begin{aligned} (\sqrt{2})^6 &= \big((\sqrt{2})^2\big)^3 = 2^3 = 8 \\ (\sqrt[3]{3})^6 &= \big((\sqrt[3]{3})^3\big)^2 = 3^2 = 9 \end{aligned} \]
+<p>Per il paragrafo 2.5 l'ordine delle potenze è l'ordine dei numeri: \(\sqrt{2} &lt; \sqrt[3]{3}\).</p>
+<p>Lo stesso conto dice che \(\sqrt{2} = \sqrt[6]{8}\) e \(\sqrt[3]{3} = \sqrt[6]{9}\). In generale \(\sqrt[n]{a}\), elevato a \(nk\), dà \(a^k\):</p>
+<div class="rule-box">
+  <p class="tag">Cambiare indice</p>
+  \[ \sqrt[n]{a} = \sqrt[nk]{a^k} \qquad \text{con } a \geq 0 \]
+  <p>Indice ed esponente si moltiplicano, o si dividono, per lo stesso numero.</p>
+</div>
+<p>Somiglia alla regola delle frazioni equivalenti, e nella parte 5 si vedrà che <em>è</em> quella regola. Serve a moltiplicare radicali con indici diversi, e a semplificare:</p>
+\[ \begin{aligned} \sqrt{2} \cdot \sqrt[3]{3} &= \sqrt[6]{8} \cdot \sqrt[6]{9} = \sqrt[6]{72} \\ \sqrt[4]{9} &= \sqrt[4]{3^2} = \sqrt{3} \end{aligned} \]
+<p>Con un numero negativo la semplificazione è sbagliata. \(\sqrt[6]{(-8)^2} = \sqrt[6]{64} = 2\), mentre \(\sqrt[3]{-8} = -2\). Se il segno di una lettera non è noto si passa dal valore assoluto: \(\sqrt[4]{x^2} = \sqrt{|x|}\).</p>
+<p>Per confrontare delle somme si eleva al quadrato, purché siano positive. \(\sqrt{2} + \sqrt{5}\) o \(\sqrt{3} + 2\)?</p>
+\[ \begin{aligned} (\sqrt{2} + \sqrt{5})^2 &= 7 + 2\sqrt{10} \\ (\sqrt{3} + 2)^2 &= 7 + 4\sqrt{3} = 7 + 2\sqrt{12} \end{aligned} \]
+<p>Il secondo quadrato è maggiore, quindi lo è anche il secondo numero.</p>
+
+<h3><span class="n">3.5</span>Somme di radicali e prodotti notevoli</h3>
+<p>\(3\sqrt{2} + 5\sqrt{2} = 8\sqrt{2}\) per la distributiva, come \(3x + 5x = 8x\). \(\sqrt{2} + \sqrt{3}\) invece resta com'è, come \(x + y\).</p>
+<p>Prima di dire che due radicali non si sommano bisogna averli semplificati:</p>
+\[ \sqrt{8} + \sqrt{18} = 2\sqrt{2} + 3\sqrt{2} = 5\sqrt{2} \]
+<p>Nella figura delle tessere sono due lati affiancati: due tessere più tre tessere. Due radicali che alla fine hanno la stessa radice si dicono <strong>simili</strong>, come i monomi.</p>
+<p>Nei prodotti un radicale si tratta come una lettera, con una regola in più: \(\sqrt{2} \cdot \sqrt{2} = 2\). I prodotti notevoli valgono tutti.</p>
+\[ \begin{aligned} (\sqrt{3} + 1)^2 &= 3 + 2\sqrt{3} + 1 \\ &= 4 + 2\sqrt{3} \end{aligned} \]
+\[ \begin{aligned} (2\sqrt{3} - \sqrt{2})^2 &= 12 - 4\sqrt{6} + 2 \\ &= 14 - 4\sqrt{6} \end{aligned} \]
+\[ (\sqrt{5} + \sqrt{2})(\sqrt{5} - \sqrt{2}) = 5 - 2 = 3 \]
+<p>L'ultimo è il più utile: due numeri irrazionali con prodotto intero. Ci si torna nel paragrafo 4.2.</p>
+<p><strong>I numeri della forma \(a + b\sqrt{2}\)</strong>, con \(a\) e \(b\) razionali, restano della stessa forma quando si sommano e quando si moltiplicano:</p>
+\[ \begin{aligned} & (a + b\sqrt{2})(c + d\sqrt{2}) \\ &= (ac + 2bd) + (ad + bc)\sqrt{2} \end{aligned} \]
+<p>Per esempio \((1 + \sqrt{2})^3 = 1 + 3\sqrt{2} + 3 \cdot 2 + 2\sqrt{2} = 7 + 5\sqrt{2}\). E ognuno di questi numeri si scrive in un modo solo. Se fosse \(a + b\sqrt{2} = c + d\sqrt{2}\) con \(b \neq d\), si avrebbe \(\sqrt{2} = \frac{a - c}{d - b}\), che è una frazione. Quindi \(b = d\), e di conseguenza \(a = c\).</p>
+
+<h3><span class="n">3.6</span>Radice di una radice, potenza di una radice</h3>
+<p>\(\sqrt[3]{64} = 4\), e \(\sqrt{4} = 2\). Anche \(\sqrt[6]{64}\) è 2. Non è un caso. Elevando alla sesta una radice quadrata di una radice cubica, il quadrato toglie la prima e il cubo toglie la seconda:</p>
+\[ \left(\sqrt{\sqrt[3]{a}}\right)^6 = \left(\sqrt[3]{a}\right)^3 = a \]
+<p>Per una potenza, elevando \((\sqrt[n]{a})^m\) alla \(n\) si ottiene \((\sqrt[n]{a})^{mn} = a^m\). Il segno è a posto in tutti e due i casi, perché \(a \geq 0\).</p>
+<div class="rule-box">
+  <p class="tag">Radici e potenze di una radice</p>
+  \[ \sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a} \qquad \left(\sqrt[n]{a}\right)^m = \sqrt[n]{a^m} \]
+  <p>Con \(a \geq 0\).</p>
+</div>
+<p>Nella seconda uguaglianza conviene scegliere il lato con i numeri più piccoli: \((\sqrt[3]{8})^4 = 2^4 = 16\), mentre \(\sqrt[3]{8^4}\) passa per 4096. Allo stesso modo \((\sqrt{3})^5 = (\sqrt{3})^4 \cdot \sqrt{3} = 9\sqrt{3}\).</p>
+<p>Se tra le due radici c'è un fattore, prima lo si porta dentro: \(\sqrt{2\sqrt{3}} = \sqrt{\sqrt{12}} = \sqrt[4]{12}\). Se in mezzo c'è una somma, come in \(\sqrt{7 + 2\sqrt{10}}\), questa regola non serve: ne parla il paragrafo 4.3.</p>
+
+<h3><span class="n">3.7</span>Quando ci sono lettere, il segno conta</h3>
+<p>Con i numeri il segno si vede. Con le lettere no, e le regole di questa parte chiedono radicandi e fattori non negativi. I punti in cui si sbaglia sono tre.</p>
+<p><strong>Portare fuori.</strong> Un fattore che esce da un indice pari esce con il valore assoluto, perché \(\sqrt{a^2} = |a|\):</p>
+\[ \begin{aligned} \sqrt{a^2b} &= |a|\sqrt{b} \\ \sqrt{x^2 - 6x + 9} &= \sqrt{(x - 3)^2} = |x - 3| \end{aligned} \]
+<p>Il valore assoluto si può togliere quando il segno è noto per un altro motivo:</p>
+<ul>
+  <li>\(\sqrt{x^4} = x^2\), perché \(x^2\) non è mai negativo. Ma \(\sqrt{x^6} = |x^3|\).</li>
+  <li>\(\sqrt{x^3} = x\sqrt{x}\), perché \(\sqrt{x^3}\) esiste solo per \(x \geq 0\).</li>
+  <li>\(\sqrt[3]{x^3} = x\), perché l'indice è dispari.</li>
+</ul>
+<p><strong>Portare dentro.</strong> \(x\sqrt{3} = \sqrt{3x^2}\) solo per \(x \geq 0\). Per \(x &lt; 0\) il primo membro è negativo, e il meno deve restare fuori: \(x\sqrt{3} = -\sqrt{3x^2}\).</p>
+<p><strong>Spezzare un prodotto.</strong> \(\sqrt{xy}\) esiste anche quando \(x\) e \(y\) sono tutti e due negativi; \(\sqrt{x} \cdot \sqrt{y}\) no. L'uguaglianza che vale ogni volta che \(\sqrt{xy}\) esiste è \(\sqrt{xy} = \sqrt{|x|} \cdot \sqrt{|y|}\).</p>
+<p>Un esempio con tutto insieme:</p>
+\[ \begin{aligned} \sqrt{4x^3 - 4x^2} &= \sqrt{4x^2(x - 1)} \\ &= 2|x|\sqrt{x - 1} \end{aligned} \]
+<ol>
+  <li><strong>Dove esiste.</strong> \(4x^2(x - 1) \geq 0\). Il fattore \(4x^2\) non è mai negativo, quindi serve \(x \geq 1\), oppure \(x = 0\) che annulla tutto.</li>
+  <li><strong>Portare fuori.</strong> Per \(x \geq 1\) i due fattori sono non negativi, e la regola del prodotto si applica.</li>
+  <li><strong>Togliere il valore assoluto.</strong> Per \(x \geq 1\) si ha \(|x| = x\): il risultato è \(2x\sqrt{x - 1}\).</li>
+</ol>
+<p>Il punto \(x = 0\) si è perso per strada. L'espressione di partenza lì vale 0, quella di arrivo non esiste, perché contiene \(\sqrt{-1}\). È il motivo per cui le condizioni si scrivono prima di cominciare.</p>
+</section>

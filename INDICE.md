@@ -25,6 +25,7 @@ Capitoli pronti:
 - Capitolo 2, Calcolo letterale: [capitoli/parte-1/cap02-calcolo-letterale.html](capitoli/parte-1/cap02-calcolo-letterale.html) (soluzioni della verifica: [capitoli/parte-1/cap02-soluzioni-verifica.html](capitoli/parte-1/cap02-soluzioni-verifica.html))
 - Capitolo 3, Frazioni algebriche: [capitoli/parte-1/cap03-frazioni-algebriche.html](capitoli/parte-1/cap03-frazioni-algebriche.html) (soluzioni della verifica: [capitoli/parte-1/cap03-soluzioni-verifica.html](capitoli/parte-1/cap03-soluzioni-verifica.html))
 - Capitolo 4, Primo grado: [capitoli/parte-1/cap04-primo-grado.html](capitoli/parte-1/cap04-primo-grado.html) (soluzioni della verifica: [capitoli/parte-1/cap04-soluzioni-verifica.html](capitoli/parte-1/cap04-soluzioni-verifica.html))
+- Capitolo 5, Radicali e numeri reali: [capitoli/parte-1/cap05-radicali-e-numeri-reali.html](capitoli/parte-1/cap05-radicali-e-numeri-reali.html) (soluzioni della verifica: [capitoli/parte-1/cap05-soluzioni-verifica.html](capitoli/parte-1/cap05-soluzioni-verifica.html))
 
 <!-- /capitoli -->
 

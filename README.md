@@ -15,6 +15,7 @@ Un manuale che parte dall'aritmetica e arriva al livello di una laurea triennale
 | 2 | [Calcolo letterale](capitoli/parte-1/cap02-calcolo-letterale.html) · [soluzioni](capitoli/parte-1/cap02-soluzioni-verifica.html) | [Algebraic expressions](chapters/part-1/ch02-algebraic-expressions.html) · [solutions](chapters/part-1/ch02-test-solutions.html) |
 | 3 | [Frazioni algebriche](capitoli/parte-1/cap03-frazioni-algebriche.html) · [soluzioni](capitoli/parte-1/cap03-soluzioni-verifica.html) | being translated |
 | 4 | [Primo grado](capitoli/parte-1/cap04-primo-grado.html) · [soluzioni](capitoli/parte-1/cap04-soluzioni-verifica.html) | being translated |
+| 5 | [Radicali e numeri reali](capitoli/parte-1/cap05-radicali-e-numeri-reali.html) · [soluzioni](capitoli/parte-1/cap05-soluzioni-verifica.html) | being translated |
 
 <!-- /capitoli -->
 

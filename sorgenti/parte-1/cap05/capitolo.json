@@ -1,0 +1,29 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap05-radicali-e-numeri-reali.html",
+      "titolo": "Capitolo 5 Radicali e numeri reali",
+      "cerca": "Capitolo 5 di un manuale di matematica in italiano: numeri irrazionali, numeri reali, radice quadrata e radice ennesima, calcolo con i radicali, razionalizzazione, radicali doppi, potenze a esponente razionale e reale. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-numeri-reali.html",
+        "02-radice-calcolo.html",
+        "03-riscrivere-esponenti.html",
+        "04-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap05-soluzioni-verifica.html",
+      "titolo": "Capitolo 5 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 5, radicali e numeri reali, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.1 2.3 3.1 3.3 3.5 4.1 5.1",
+    "2": "1.2 1.4 2.1 2.2 2.4 2.5 3.2 3.4 3.6 4.2 4.4 5.2",
+    "3": "1.3 1.5 1.6 3.7 4.3 5.3"
+  }
+}
