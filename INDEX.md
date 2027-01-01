@@ -23,6 +23,11 @@ Chapters ready:
 - Chapter 0, Basic arithmetic: [chapters/part-1/ch00-basic-arithmetic.html](chapters/part-1/ch00-basic-arithmetic.html) (test solutions: [chapters/part-1/ch00-test-solutions.html](chapters/part-1/ch00-test-solutions.html))
 - Chapter 1, Sets and basic logic: [chapters/part-1/ch01-sets-and-logic.html](chapters/part-1/ch01-sets-and-logic.html) (test solutions: [chapters/part-1/ch01-test-solutions.html](chapters/part-1/ch01-test-solutions.html))
 - Chapter 2, Algebraic expressions: [chapters/part-1/ch02-algebraic-expressions.html](chapters/part-1/ch02-algebraic-expressions.html) (test solutions: [chapters/part-1/ch02-test-solutions.html](chapters/part-1/ch02-test-solutions.html))
+- Chapter 3, Algebraic fractions: [chapters/part-1/ch03-algebraic-fractions.html](chapters/part-1/ch03-algebraic-fractions.html) (test solutions: [chapters/part-1/ch03-test-solutions.html](chapters/part-1/ch03-test-solutions.html))
+- Chapter 4, First degree: [chapters/part-1/ch04-first-degree.html](chapters/part-1/ch04-first-degree.html) (test solutions: [chapters/part-1/ch04-test-solutions.html](chapters/part-1/ch04-test-solutions.html))
+- Chapter 5, Radicals and real numbers: [chapters/part-1/ch05-radicals-and-real-numbers.html](chapters/part-1/ch05-radicals-and-real-numbers.html) (test solutions: [chapters/part-1/ch05-test-solutions.html](chapters/part-1/ch05-test-solutions.html))
+- Chapter 6, Second degree and beyond: [chapters/part-1/ch06-second-degree.html](chapters/part-1/ch06-second-degree.html) (test solutions: [chapters/part-1/ch06-test-solutions.html](chapters/part-1/ch06-test-solutions.html))
+- Chapter 8, Coordinate plane and line: [chapters/part-1/ch08-coordinate-plane-and-line.html](chapters/part-1/ch08-coordinate-plane-and-line.html) (test solutions: [chapters/part-1/ch08-test-solutions.html](chapters/part-1/ch08-test-solutions.html))
 
 <!-- /capitoli -->
 

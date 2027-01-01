@@ -23,7 +23,7 @@
 </div>
 <p><strong>Controllo</strong> con \(y = \frac{1}{4}x^2\), quindi \(p = 1\). Il punto \((4, 4)\) dista \(\sqrt{16 + 9} = 5\) dal fuoco \((0, 1)\) e \(4 + 1 = 5\) dalla direttrice \(y = -1\).</p>
 <p>L'asse \(y\) è un asse di simmetria, perché \(x\) e \(-x\) danno la stessa \(y\). Si chiama <strong>asse</strong> della parabola, e il punto in cui la curva lo incontra è il <strong>vertice</strong>.</p>
-<p><strong>Tutte le parabole hanno la stessa forma.</strong> In \(y = ax^2\) ingrandiamo il disegno di un fattore \(a\), cioè poniamo \(X = ax\) e \(Y = ay\). Allora \(Y = a \cdot ax^2 = (ax)^2 = X^2\). Quindi \(y = 4x^2\), ingrandita 4 volte, è esattamente \(y = x^2\). Una parabola che sembra più stretta è la stessa parabola vista da più lontano, come tutte le circonferenze sono la stessa a scale diverse. Per le ellissi non sarà così (4.2).</p>
+<p><strong>Tutte le parabole hanno la stessa forma.</strong> Prendiamo \(y = ax^2\) con \(a > 0\) (se è negativo, prima si ribalta la figura) e ingrandiamo il disegno di un fattore \(a\), cioè poniamo \(X = ax\) e \(Y = ay\). Allora \(Y = a \cdot ax^2 = (ax)^2 = X^2\). Quindi \(y = 4x^2\), ingrandita 4 volte, è esattamente \(y = x^2\). Una parabola che sembra più stretta è la stessa parabola vista da più lontano, come tutte le circonferenze sono la stessa a scale diverse. Per le ellissi non sarà così (4.2).</p>
 
 <h3><span class="n">3.2</span>Vertice, asse, fuoco e direttrice nel caso generale</h3>
 <p>Spostiamo il vertice in \((h, k)\). In una traslazione si sostituiscono \(x\) con \(x - h\) e \(y\) con \(y - k\) (Capitolo 8, paragrafo 4.4):</p>
@@ -106,9 +106,10 @@
 </figure>
 <p>Sia \(H\) il piede della perpendicolare da \(P\) alla direttrice. Per definizione \(PF = PH\).</p>
 <p><strong>Primo passo: la tangente in \(P\) è l'asse di \(FH\).</strong> \(P\) è equidistante da \(F\) e da \(H\), quindi sta su quell'asse. L'asse non è verticale, perché \(FH\) non è orizzontale: \(H\) sta sulla direttrice e \(F\) no. Dunque incontra la verticale per \(H\) nel solo punto \(P\).</p>
-<p>Prendiamo sull'asse un altro punto \(Q\), e sia \(K\) il piede della sua perpendicolare alla direttrice. Per quanto appena detto \(K\) non è \(H\), e il triangolo \(QKH\) è rettangolo in \(K\). L'ipotenusa è più lunga del cateto: \(QH > QK\). Ma \(QF = QH\), perché \(Q\) sta sull'asse di \(FH\). Quindi \(QF > QK\): il punto \(Q\) non è equidistante dal fuoco e dalla direttrice, e non sta sulla parabola.</p>
+<p>Prendiamo sull'asse un altro punto \(Q\), e sia \(K\) il piede della sua perpendicolare alla direttrice. Per quanto appena detto \(K\) non è \(H\). La perpendicolare è il tratto più corto da un punto a una retta, quindi \(QH > QK\). Ma \(QF = QH\), perché \(Q\) sta sull'asse di \(FH\). Quindi \(QF > QK\): il punto \(Q\) non è equidistante dal fuoco e dalla direttrice, e non sta sulla parabola.</p>
 <p>L'asse di \(FH\) ha con la parabola il solo punto \(P\) in comune, e non è verticale. La sostituzione dà perciò un'equazione di secondo grado con una sola soluzione, cioè \(\Delta = 0\). È la tangente.</p>
 <p><strong>Secondo passo: gli angoli.</strong> In un triangolo isoscele l'asse della base divide a metà l'angolo al vertice (Capitolo 7, paragrafi 1.4 e 1.5). La tangente forma quindi angoli uguali con \(PF\) e con \(PH\). Il raggio che arriva dall'alto sta sul prolungamento di \(HP\), e il suo angolo con la tangente è opposto al vertice a quello di \(PH\): è uguale anche lui (Capitolo 7, paragrafo 1.2). Il raggio in arrivo e la retta \(PF\) formano con la tangente lo stesso angolo, quindi il rimbalzo va in \(F\).</p>
+<p>Resta il vertice, dove \(F\), \(P\) e \(H\) sono allineati e il triangolo non c'è. Lì la tangente è perpendicolare all'asse, e il raggio torna indietro passando per \(F\).</p>
 <p>Il ragionamento non dipende da \(P\): vale per tutti i raggi. E si può percorrere all'indietro: una lampada nel fuoco produce un fascio parallelo, come in un faro.</p>
 <p><strong>Un'antenna.</strong> Un'antenna satellitare simmetrica è larga 60 cm e profonda 9 cm. A che distanza dal fondo va messo il ricevitore? Con il vertice nell'origine il bordo è il punto \((30, 9)\). Da \(9 = a \cdot 900\) si ricava \(a = \frac{1}{100}\), e \(p = \frac{1}{4a} = 25\) cm.</p>
 
@@ -121,6 +122,6 @@
 </ul>
 \[ \begin{aligned} a - b + c &= 6 \\ a + b + c &= 2 \\ 4a + 2b + c &= 3 \end{aligned} \]
 <p>Togliendo la prima dalla seconda, \(2b = -4\), cioè \(b = -2\). Restano \(a + c = 4\) e \(4a + c = 7\): \(a = 1\), \(c = 3\). La parabola è \(y = x^2 - 2x + 3\).</p>
-<p>Per tre punti con ascisse diverse la soluzione è una sola. Due polinomi di grado al massimo 2 che coincidono in tre valori hanno gli stessi coefficienti (Capitolo 2, paragrafo 5.6). Se i tre punti sono allineati il sistema risponde \(a = 0\): la curva trovata è la retta.</p>
+<p>Per tre punti con ascisse diverse la soluzione c'è sempre: si prende la retta per i primi due e le si aggiunge \(a(x - x_1)(x - x_2)\), che in quei due punti vale zero. Il numero \(a\) si sceglie in modo da passare per il terzo. Ed è una sola, perché due polinomi di grado al massimo 2 che coincidono in tre valori hanno gli stessi coefficienti (Capitolo 2, paragrafo 5.6). Se i tre punti sono allineati il sistema risponde \(a = 0\): la curva trovata è la retta.</p>
 <p>La tangenza a una retta è un'altra condizione: \(\Delta = 0\) nell'equazione dei punti comuni.</p>
 </section>

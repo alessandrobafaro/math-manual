@@ -303,11 +303,13 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 - 5.3 Il grafico dell'inversa
 - 5.4 Restringere il dominio
 - 5.5 Monotona, quindi iniettiva
+- 5.6 Applicare una funzione ai due lati
 
 **6 Successioni**
 - 6.1 Funzioni che partono dai naturali (formula esplicita e ricorsiva)
 - 6.2 Progressioni aritmetiche, e la somma di Gauss
 - 6.3 Progressioni geometriche, e la loro somma (usate nei Capitoli 11 e 16)
+- 6.4 Il simbolo di sommatoria
 
 ## Capitolo 11. Esponenziali e logaritmi (35 ore)
 
@@ -408,6 +410,7 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 - 3.2 Il teorema fondamentale dell'algebra (enunciato, idea, dove si dimostra)
 - 3.3 Polinomi a coefficienti reali (radici coniugate; fattori di grado 1 e 2)
 - 3.4 Luoghi nel piano complesso
+- 3.5 Le tre soluzioni di \(x^3 = 15x + 4\) (chiude il problema di 1.1)
 
 ## Capitolo 14. Geometria dello spazio e vettori (30 ore)
 

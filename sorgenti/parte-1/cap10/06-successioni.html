@@ -5,7 +5,7 @@
 <p>Una <strong>successione</strong> è una funzione che ha per dominio i numeri naturali, tutti o da un certo punto in poi. A ogni posto \(n\) corrisponde un numero, che si scrive \(a_n\) invece di \(a(n)\). \(n\) si chiama <strong>indice</strong>, \(a_n\) <strong>termine</strong>. Il grafico è fatto di punti isolati: tra \(n\) e \(n + 1\) non c'è niente.</p>
 <p>Si può descrivere in due modi.</p>
 <ul>
-  <li><strong>Formula esplicita:</strong> \(a_n = n^2\). Il centesimo termine è 10 000, senza calcolare gli altri.</li>
+  <li><strong>Formula esplicita:</strong> \(a_n = n^2\). Il centesimo termine è 10&nbsp;000, senza calcolare gli altri.</li>
   <li><strong>Formula ricorsiva:</strong> il primo termine, e la regola per passare da uno al successivo. Con \(a_0 = 1\) e \(a_{n+1} = 2a_n + 1\) si ottiene 1, 3, 7, 15, 31… Per il centesimo bisogna passare da tutti.</li>
 </ul>
 <p>La ricorsiva dice come nasce la successione, l'esplicita quanto vale. Passare dalla prima alla seconda è spesso il vero problema. Qui i termini sono le potenze di 2 meno 1, e l'ipotesi è \(a_n = 2^{n+1} - 1\). Per confermarla si controllano le stesse due cose che definiscono la successione. La partenza: \(2^1 - 1 = 1\). Il passaggio:</p>
@@ -73,7 +73,7 @@
 <p>I puntini lasciano indovinare la regola. C'è una scrittura che la dichiara:</p>
 \[ \sum_{k=1}^{n} a_k = a_1 + a_2 + \ldots + a_n \]
 <p>Si legge «somma, per \(k\) da 1 a \(n\), di \(a_k\)». Sotto c'è il primo valore di \(k\), sopra l'ultimo, a destra il termine da sommare. Le due formule precedenti diventano</p>
-\[ \sum_{k=1}^{n} k = \frac{n(n + 1)}{2}, \qquad \sum_{k=0}^{n} q^k = \frac{q^{n+1} - 1}{q - 1} \]
+\[ \begin{aligned} \sum_{k=1}^{n} k &= \frac{n(n + 1)}{2} \\ \sum_{k=0}^{n} q^k &= \frac{q^{n+1} - 1}{q - 1} \end{aligned} \]
 <p>La lettera \(k\) è un nome provvisorio, che fuori dalla somma non esiste: \(\sum_{k=1}^{n} k^2\) e \(\sum_{j=1}^{n} j^2\) sono lo stesso numero, che dipende solo da \(n\).</p>
 <p>Riordinare gli addendi e raccogliere un fattore comune sono proprietà delle somme ordinarie. Con la nuova scrittura diventano:</p>
 <div class="rule-box">
@@ -82,7 +82,7 @@
 </div>
 <p>Per esempio \(\sum_{k=1}^{20} (3k - 1) = 3 \cdot 210 - 20 = 610\), dove 210 è la somma dei numeri da 1 a 20. I prodotti invece non si spezzano: \(\sum k \cdot k\) per \(k\) da 1 a 2 fa \(1 + 4 = 5\), mentre \((1 + 2) \cdot (1 + 2) = 9\).</p>
 <p>Il meccanismo che ha reso possibile la somma geometrica ha un nome. Una somma è <strong>telescopica</strong> se ogni termine è una differenza, e ogni pezzo si cancella con quello del termine accanto. Per esempio \(\frac{1}{k(k + 1)} = \frac{1}{k} - \frac{1}{k + 1}\) (Capitolo 3, paragrafo 4.2), quindi:</p>
-\[ \begin{aligned} & \sum_{k=1}^{n} \frac{1}{k(k + 1)} \\ &= \left(1 - \tfrac{1}{2}\right) + \left(\tfrac{1}{2} - \tfrac{1}{3}\right) + \ldots + \left(\tfrac{1}{n} - \tfrac{1}{n + 1}\right) \\ &= 1 - \frac{1}{n + 1} \end{aligned} \]
+\[ \begin{aligned} & \sum_{k=1}^{n} \frac{1}{k(k + 1)} \\ &= \left(1 - \tfrac{1}{2}\right) + \left(\tfrac{1}{2} - \tfrac{1}{3}\right) + \ldots \\ &\quad + \left(\tfrac{1}{n} - \tfrac{1}{n + 1}\right) \\ &= 1 - \frac{1}{n + 1} \end{aligned} \]
 <div class="note">
   <p class="tag">Che cosa resta aperto</p>
   <p>I ragionamenti con i puntini, in tutta la parte 6, sono corretti ma dicono «e così via». La forma rigorosa è l'induzione, nel Capitolo 20, paragrafo 3.2.</p>

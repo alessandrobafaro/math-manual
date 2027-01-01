@@ -106,7 +106,8 @@
 <div class="rule-box">
   <p class="tag">Radici ennesime</p>
   <p>Un numero \(w \neq 0\), di modulo \(s\) e argomento \(\varphi\), ha esattamente \(n\) radici ennesime. Hanno tutte modulo \(\sqrt[n]{s}\), e argomenti</p>
-  \[ \theta_k = \frac{\varphi}{n} + k \cdot \frac{2\pi}{n} \qquad k = 0, 1, \ldots, n - 1 \]
+  \[ \theta_k = \frac{\varphi}{n} + k \cdot \frac{2\pi}{n} \]
+  <p>con \(k = 0, 1, \ldots, n - 1\).</p>
   <p>Per \(n \geq 3\) sono i vertici di un poligono regolare di \(n\) lati con centro in 0.</p>
 </div>
 <p>Anche i numeri reali hanno radici che non si vedevano. Le radici cubiche di 8 sono 2, \(-1 + i\sqrt{3}\) e \(-1 - i\sqrt{3}\). Le ultime due sono le soluzioni di \(x^2 + 2x + 4 = 0\), il trinomio irriducibile che nel Capitolo 2 compare in \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</p>
@@ -118,7 +119,7 @@
 <ul>
   <li><strong>Trovata una radice di \(w\), le altre si ottengono moltiplicandola per le radici dell'unità.</strong> I prodotti hanno la stessa potenza ennesima, perché si moltiplica per 1, e sono \(n\) numeri diversi.</li>
   <li><strong>La somma delle radici dell'unità è zero</strong>, per \(n \geq 2\). Se \(\zeta\) (zeta) è quella di argomento \(\frac{2\pi}{n}\), le radici sono \(1, \zeta, \zeta^2, \ldots, \zeta^{n-1}\). Per il Capitolo 2, paragrafo 4.7,
-  \[ (\zeta - 1)(1 + \zeta + \ldots + \zeta^{n-1}) = \zeta^n - 1 = 0 \]
+  \[ \begin{aligned} & (\zeta - 1)(1 + \zeta + \ldots + \zeta^{n-1}) \\ &= \zeta^n - 1 = 0 \end{aligned} \]
   Il primo fattore non è zero, quindi è zero la somma. Le frecce dal centro ai vertici si compensano.</li>
 </ul>
 <h4>Radici quadrate senza angoli</h4>
@@ -137,7 +138,7 @@
 <p>Qui è un'abbreviazione: moltiplicare \(e\) per sé stesso \(i\theta\) volte non vuol dire niente. La regola \(e^{i\alpha} \cdot e^{i\beta} = e^{i(\alpha + \beta)}\) però è vera, ed è il prodotto del paragrafo 2.3. De Moivre diventa \((e^{i\theta})^n = e^{in\theta}\). Il coniugato di \(e^{i\theta}\) è \(e^{-i\theta}\).</p>
 <p>Perché proprio la base \(e\), e non 2 o 10? La risposta è nell'interesse composto (Capitolo 11, paragrafo 2.1). Un capitale 1, con interesse \(x\) diviso in \(n\) rate reinvestite, diventa \(\left(1 + \frac{x}{n}\right)^n\), che al crescere di \(n\) si avvicina a \(e^x\). Proviamo con un interesse immaginario, \(i\theta\). A ogni rata \(z\) diventa</p>
 \[ z\left(1 + \frac{i\theta}{n}\right) = z + \frac{\theta}{n} \cdot iz \]
-<p>Il pezzo aggiunto non ha la direzione di \(z\): è perpendicolare. Un capitale così non cresce, gira.</p>
+<p>Il pezzo aggiunto non ha la direzione di \(z\): è perpendicolare. Un capitale così, se le rate sono piccole, quasi non cresce: gira.</p>
 <figure>
 <!--FIG:capitale-->
 <figcaption>Si parte da 1 con \(\theta = \pi\), diviso in 5, 10 e 40 rate. Ogni passo è perpendicolare alla freccia dall'origine. Con molti passi piccoli la spezzata diventa mezza circonferenza e arriva in \(-1\).</figcaption>

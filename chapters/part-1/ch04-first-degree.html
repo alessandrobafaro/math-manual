@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" data-radice="../../" data-cap="c04">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 4 First degree</title>
+<meta name="claude:search" content="Chapter 4 of a mathematics manual in English: linear equations and inequalities, rational equations, the zero product property, word problems, the sign of a product, linear systems, Cramer's rule. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stile comune a tutte le pagine del manuale.
+   Layout: una sola colonna di lettura; ogni figura sta subito dopo la frase che la annuncia.
+   Colori dei pezzi nelle figure: f1 blu, f2 giallo, f3 rosso, f4 verde. Lo stesso oggetto
+   tiene lo stesso colore in tutto il capitolo. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f6f8fc;
+  --paper: #ffffff;
+  --ink: #1b2536;
+  --muted: #566275;
+  --rule: #d3dbe8;
+  --grid: #e1e8f3;
+  --accent: #2446c9;
+  --f1-fill: #cfdcff; --f1-line: #2446c9;
+  --f2-fill: #ffe2a3; --f2-line: #9a6100;
+  --f3-fill: #ffc9c4; --f3-line: #bf3327;
+  --f4-fill: #c5ecd6; --f4-line: #1a7449;
+  --ok: #1a7449;
+  --bad: #bf3327;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+    --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+    --f1-fill: #24356e; --f1-line: #93abff;
+    --f2-fill: #574112; --f2-line: #f0bd55;
+    --f3-fill: #5c2522; --f3-line: #ff9288;
+    --f4-fill: #1b5a3c; --f4-line: #63d39d;
+    --ok: #63d39d; --bad: #ff9288;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+  --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+  --f1-fill: #24356e; --f1-line: #93abff;
+  --f2-fill: #574112; --f2-line: #f0bd55;
+  --f3-fill: #5c2522; --f3-line: #ff9288;
+  --f4-fill: #1b5a3c; --f4-line: #63d39d;
+  --ok: #63d39d; --bad: #ff9288;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.page > *, section > * { margin: 0; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.55rem; font-weight: 700; margin-top: 2.2rem !important;
+  padding-top: 1.4rem; border-top: 1px solid var(--rule);
+}
+h2 .n, h3 .n { color: var(--accent); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1rem !important; }
+h4 { font-size: 1rem; font-weight: 700; }
+.lead { font-size: 1.15rem; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+li > ul, li > ol { margin-top: 0.35rem; }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.3em 0 !important; padding: 0.15em 0; font-size: 1.1em; }
+
+/* Riquadri */
+.note, .rule-box {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.note > *, .rule-box > * { margin: 0; min-width: 0; }
+.rule-box { border-color: var(--accent); }
+.tag {
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.idea { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.08rem; }
+.why { font-size: 0.95rem; color: var(--muted); }
+
+/* Indice del capitolo */
+.toc { font-family: var(--font-ui); columns: 2 14rem; column-gap: 2rem; display: block; padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+/* Figure */
+figure { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin: 0.3rem 0 !important; }
+figure > svg { width: 100%; max-width: 28rem; height: auto; display: block; }
+figure.wide > svg { max-width: 36rem; }
+figure.narrow > svg { max-width: 20rem; }
+figcaption { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); text-align: center; max-width: 34rem; line-height: 1.4; }
+svg text { font-family: var(--font-ui); font-size: 13px; fill: var(--ink); }
+svg text.v { font-family: var(--font-body); font-style: italic; font-size: 15px; }
+svg text.big { font-size: 16px; font-weight: 700; }
+svg text.small { font-size: 11px; fill: var(--muted); }
+svg text.tiny { font-size: 10px; fill: var(--muted); }
+svg text.t1 { fill: var(--f1-line); font-weight: 700; }
+svg text.t2 { fill: var(--f2-line); font-weight: 700; }
+svg text.t3 { fill: var(--f3-line); font-weight: 700; }
+svg text.t4 { fill: var(--f4-line); font-weight: 700; }
+.f0 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1 { fill: var(--f1-fill); stroke: var(--f1-line); stroke-width: 1.4; }
+.f2 { fill: var(--f2-fill); stroke: var(--f2-line); stroke-width: 1.4; }
+.f3 { fill: var(--f3-fill); stroke: var(--f3-line); stroke-width: 1.4; }
+.f4 { fill: var(--f4-fill); stroke: var(--f4-line); stroke-width: 1.4; }
+.hole { fill: none; stroke: var(--f3-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cells { stroke: var(--ink); stroke-width: 0.6; opacity: 0.3; fill: none; }
+.tick { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fracbar { stroke: var(--ink); stroke-width: 1; fill: none; }
+.axis { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.gridline { stroke: var(--grid); stroke-width: 1; fill: none; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.curve { stroke: var(--f1-line); stroke-width: 2.2; fill: none; }
+.arc { stroke: var(--f2-line); stroke-width: 1.6; fill: none; }
+.arc1 { stroke: var(--f1-line); stroke-width: 1.6; fill: none; }
+.arc3 { stroke: var(--f3-line); stroke-width: 1.6; fill: none; }
+.arrowhead { fill: var(--f2-line); }
+.arrowhead1 { fill: var(--f1-line); }
+.arrowhead3 { fill: var(--f3-line); }
+.band { stroke: var(--f2-line); stroke-width: 4; fill: none; }
+.pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.pt1 { fill: var(--f1-line); stroke: var(--paper); stroke-width: 1.5; }
+.pt3 { fill: var(--f3-line); stroke: var(--paper); stroke-width: 1.5; }
+
+/* Passi con numeri e lettere affiancati */
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 0.9rem; }
+.steps > li {
+  counter-increment: s; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+}
+.steps > li > * { margin: 0; }
+.steps .what::before { content: "Step " counter(s) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+.pair > div { min-width: 0; overflow-x: auto; }
+.pair .k { display: block; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+
+/* Tabelle */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0 auto; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+th { background: var(--paper); font-weight: 700; }
+td.hl1 { background: var(--f1-fill); }
+td.hl2 { background: var(--f2-fill); }
+td.hl3 { background: var(--f3-fill); }
+
+/* Errori tipici */
+.errors { display: flex; flex-direction: column; gap: 0.9rem; }
+.err { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.err > * { margin: 0; min-width: 0; }
+.err h3 { margin-top: 0 !important; font-size: 1.05rem; }
+.verdict { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.verdict.no { color: var(--bad); }
+.verdict.yes { color: var(--ok); }
+.err .row { overflow-x: auto; }
+
+/* Esercizi */
+.ex { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex > * { margin: 0; min-width: 0; }
+.ex .q::before { content: attr(data-n) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 1rem; }
+summary { font-family: var(--font-ui); font-weight: 500; cursor: pointer; color: var(--accent); }
+details > div { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.6rem; }
+details > div > * { margin: 0; min-width: 0; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scheda di sintesi */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.sheet > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.sheet > div > * { margin: 0; min-width: 0; }
+.sheet .from { font-size: 0.9rem; color: var(--muted); }
+.sheet .formula { overflow-x: auto; }
+
+/* Verifica */
+.exam { counter-reset: e; list-style: none; padding: 0; gap: 0.9rem; }
+.exam > li { counter-increment: e; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.exam > li > * { margin: 0; min-width: 0; }
+.exam > li::before { content: "Exercise " counter(e); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+footer { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); }
+
+/* Classi usate dal Capitolo 1: diagrammi di Venn, alberi, intervalli */
+.res { fill: var(--f4-fill); stroke: none; }
+.ca, .cb, .cc { fill: none; stroke-width: 1.8; }
+.ca { stroke: var(--f1-line); }
+.cb { stroke: var(--f2-line); }
+.cc { stroke: var(--f4-line); }
+.ramo_si { stroke: var(--f1-line); stroke-width: 1.6; }
+.ramo_no { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.band4 { stroke: var(--f4-line); stroke-width: 4; }
+.band3 { stroke: var(--f3-line); stroke-width: 4; }
+.pieno4 { fill: var(--f4-line); stroke: var(--f4-line); stroke-width: 2; }
+.vuoto4 { fill: var(--bg); stroke: var(--f4-line); stroke-width: 2; }
+.pieno3 { fill: var(--f3-line); stroke: var(--f3-line); stroke-width: 2; }
+.vuoto3 { fill: var(--bg); stroke: var(--f3-line); stroke-width: 2; }
+.grigio { fill: var(--muted); }
+.pt2, .p2 { fill: var(--f2-line); }
+.p1 { fill: var(--f1-line); }
+svg text.ins { fill: var(--ink); }
+td.no { background: var(--f3-fill); font-weight: 700; }
+td.si { background: var(--f4-fill); font-weight: 700; }
+td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+/* Capitolo 4: tratti di retta blu e gialli, con gli estremi compresi o esclusi */
+.band1 { stroke: var(--f1-line); stroke-width: 4; fill: none; }
+.pieno1 { fill: var(--f1-line); stroke: var(--f1-line); stroke-width: 2; }
+.vuoto1 { fill: var(--bg); stroke: var(--f1-line); stroke-width: 2; }
+.pieno2 { fill: var(--f2-line); stroke: var(--f2-line); stroke-width: 2; }
+.vuoto2 { fill: var(--bg); stroke: var(--f2-line); stroke-width: 2; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        /* Tiene la punteggiatura attaccata alla formula. */
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+          var n = m.nextSibling;
+          var hit = n && n.nodeType === 3 && n.data.match(/^[.,;:?!)»”’]+/);
+          var q = m.previousSibling;
+          var apre = q && q.nodeType === 3 && /[«“(]$/.test(q.data);
+          if (!hit && !apre) return;
+          var s = document.createElement('span');
+          s.style.whiteSpace = 'nowrap';
+          m.parentNode.insertBefore(s, m);
+          if (apre) { s.appendChild(document.createTextNode(q.data.slice(-1))); q.data = q.data.slice(0, -1); }
+          s.appendChild(m);
+          if (hit) { s.appendChild(document.createTextNode(hit[0])); n.data = n.data.slice(hit[0].length); }
+        });
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<nav class="avanza"><a href="../../index-en.html">Program</a><span class="binario"><i id="p-cap-barra"></i></span><span id="p-cap" class="cifra"></span></nav>
+<main class="page">
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 4</p>
+<h1>First degree</h1>
+
+<p class="lead">“Move it to the other side and change the sign”, “divide by a negative and reverse the inequality”, “\(ad\) minus \(bc\)”: three little rules to learn by heart. Behind them there is a single question: if I do this operation on both sides, can I get back?</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>An equation is useful when we know what a number does, but not how much it is. You write down what you know and work on what you have written until the number is left on its own. An inequality does the same with conditions such as “at least” or “less than”. A system puts several conditions together.</p>
+<p>First degree is the case in which the method always gets to the end. That makes it the right place to understand the part that still matters later: which steps keep the solutions, which add new ones, which make some disappear.</p>
+<p>Where it is used later: equations of higher degree (Chapter 6) are brought back to this chapter through a product equal to zero, section 1.7; intersections of lines (Chapter 8) and the search for a parabola from three conditions (Chapter 9) are systems; domains of functions (Chapter 10) are inequalities; limits (Chapter 16) rest on the inequalities of part 3. In Part III linear systems become a whole subject, Linear Algebra.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="ch00-basic-arithmetic.html">Chapter 0</a> you need the order of numbers and fractions. From <a href="ch01-sets-and-logic.html">Chapter 1</a>, “if and only if” (section 3.6) and intervals (1.5). From <a href="ch02-algebraic-expressions.html">Chapter 2</a>, factoring. From <a href="ch03-algebraic-fractions.html">Chapter 3</a>, restrictions, the values for which an expression exists. Then five questions. What counts is the why.</p>
+<ol>
+  <li>Why can a term “move to the other side and change sign”, while a factor cannot?</li>
+  <li>Why can dividing both sides by \(x - 3\) lose a solution?</li>
+  <li>Why is the inequality reversed when you multiply it by a negative number?</li>
+  <li>Why can you not, in \(\frac{x + 1}{x - 2} > 3\), multiply everything by \(x - 2\) and carry on?</li>
+  <li>Where does \(ad - bc\) come from, and what does it say when it equals zero?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 1.3, 1.7, 3.2, 3.6 and 4.6.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#equazioni">Equations</a></li>
+  <li><a href="#problemi">From words to equations</a></li>
+  <li><a href="#disequazioni">Inequalities</a></li>
+  <li><a href="#sistemi">Linear systems</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="equazioni">
+<h2><span class="n">1</span>Equations</h2>
+
+<h3 id="c04-1-1"><span class="n">1.1</span>A question, not a statement</h3>
+<p>At a swimming pool, admission costs €5. With a membership card, which costs €12, each admission costs €2. After how many visits have you spent the same either way?</p>
+<p>For \(x\) visits you pay \(5x\) euros without the card and \(2x + 12\) with it. The question becomes</p>
+\[ 5x = 2x + 12 \]
+<p>This equality does not state that the two amounts are equal. It asks <em>when</em> they are. It is a predicate (Chapter 1, section 3.1): once a value of \(x\) is chosen, it becomes true or false.</p>
+<figure>
+<svg viewBox="0 0 382 290" role="img" aria-label="Two lines starting from 0 and from 12. The vertical distance between them is 12, 9, 6, 3 for 0, 1, 2, 3 visits, and vanishes at 4 visits, where the amount spent is 20 euros."><line class="gridline" x1="37" y1="253" x2="37" y2="37"/><line class="gridline" x1="81" y1="253" x2="81" y2="37"/><line class="gridline" x1="125" y1="253" x2="125" y2="37"/><line class="gridline" x1="169" y1="253" x2="169" y2="37"/><line class="gridline" x1="213" y1="253" x2="213" y2="37"/><line class="gridline" x1="257" y1="253" x2="257" y2="37"/><line class="gridline" x1="301" y1="253" x2="301" y2="37"/><line class="gridline" x1="345" y1="253" x2="345" y2="37"/><line class="gridline" x1="37" y1="253" x2="345" y2="253"/><line class="gridline" x1="37" y1="193" x2="345" y2="193"/><line class="gridline" x1="37" y1="133" x2="345" y2="133"/><line class="gridline" x1="37" y1="73" x2="345" y2="73"/><defs><marker id="pi-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="29" y1="253" x2="359" y2="253" marker-end="url(#pi-a)"/><line class="axis" x1="37" y1="261" x2="37" y2="23" marker-end="url(#pi-a)"/><text class="v" x="357" y="270" text-anchor="middle"></text><text class="v" x="25" y="29" text-anchor="middle">€</text><line class="tick" x1="81" y1="249" x2="81" y2="257"/><text class="small" x="81" y="270" text-anchor="middle">1</text><line class="tick" x1="125" y1="249" x2="125" y2="257"/><text class="small" x="125" y="270" text-anchor="middle">2</text><line class="tick" x1="169" y1="249" x2="169" y2="257"/><text class="small" x="169" y="270" text-anchor="middle">3</text><line class="tick" x1="213" y1="249" x2="213" y2="257"/><text class="small" x="213" y="270" text-anchor="middle">4</text><line class="tick" x1="257" y1="249" x2="257" y2="257"/><text class="small" x="257" y="270" text-anchor="middle">5</text><line class="tick" x1="301" y1="249" x2="301" y2="257"/><text class="small" x="301" y="270" text-anchor="middle">6</text><line class="tick" x1="345" y1="249" x2="345" y2="257"/><text class="small" x="345" y="270" text-anchor="middle">7</text><line class="tick" x1="33" y1="193" x2="41" y2="193"/><text class="small" x="29" y="197" text-anchor="end">10</text><line class="tick" x1="33" y1="133" x2="41" y2="133"/><text class="small" x="29" y="137" text-anchor="end">20</text><line class="tick" x1="33" y1="73" x2="41" y2="73"/><text class="small" x="29" y="77" text-anchor="end">30</text><line class="curve" x1="37" y1="253" x2="345" y2="43"/><line class="curve2" x1="37" y1="181" x2="345" y2="97"/><text class="t1" x="303.2" y="49" text-anchor="end">5x</text><text class="t2" x="342.8" y="129.6" text-anchor="end">2x + 12</text><text class="small" x="345" y="285" text-anchor="end">visits</text><line class="segno" x1="37" y1="253" x2="37" y2="181"/><text class="small" x="42" y="221" text-anchor="start">12</text><line class="segno" x1="81" y1="223" x2="81" y2="169"/><text class="small" x="86" y="200" text-anchor="start">9</text><line class="segno" x1="125" y1="193" x2="125" y2="157"/><text class="small" x="130" y="179" text-anchor="start">6</text><line class="segno" x1="169" y1="163" x2="169" y2="145"/><text class="small" x="165" y="158" text-anchor="end">3</text><line class="guide" x1="213" y1="253" x2="213" y2="133"/><line class="guide" x1="37" y1="133" x2="213" y2="133"/><circle class="pt4" cx="213" cy="133" r="4"/><text class="t4" x="222" y="147" text-anchor="start">4 visits, €20</text></svg>
+<figcaption>Number of visits on the horizontal axis, euros spent on the vertical one. In blue the cost without the card, in yellow the cost with it. The gap between the two starts at €12 and shrinks by €3 with each visit: it closes after 4.</figcaption>
+</figure>
+<p>The letter whose value we are looking for is the <strong>unknown</strong>. The two expressions on either side of the equals sign are the <strong>left-hand side</strong> and the <strong>right-hand side</strong>. A <strong>solution</strong> is a number that, put in place of the unknown, makes the equality true: here 4, because \(20 = 20\). To <strong>solve</strong> means to find them all, that is, to find the set \(S\) of solutions. Here \(S = \{4\}\).</p>
+<p>In Chapters 2 and 3 almost all the equalities were of another kind: \(2(x + 1) = 2x + 2\) is true for every \(x\), it is an <strong>identity</strong>. Identities and equations are written the same way, but they serve different purposes.</p>
+<ul>
+  <li>An identity lets you <em>rewrite</em> an expression: the form changes, the value stays the same.</li>
+  <li>An equation sets two different expressions side by side and asks for which numbers their values coincide.</li>
+</ul>
+<p>To solve, you do both things: you rewrite each side using identities, and you operate on the two sides together. The first move does not change the value of anything. The second does, and it needs a reason.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-1-1" data-w="6.0"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c04-1-2"><span class="n">1.2</span>Equivalent equations</h3>
+<p>\(5x = 2x + 12\), \(3x = 12\) and \(x = 4\) are three different equations with the same solutions. They are called <strong>equivalent</strong>. The last one can be read without any calculation. Solving means going from the first to the last while staying among equivalent equations all the way.</p>
+<figure>
+<svg viewBox="0 0 440 148" role="img" aria-label="Three balanced scales. First five x blocks against two x blocks and a 12. Then three x blocks against 12. Then one x block against 4."><defs><marker id="bil-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><polygon class="f0" points="64,95 53,116 75,116"/><line class="segno" x1="5" y1="92" x2="123" y2="92"/><rect class="f1" x="7" y="74" width="17" height="17"/><text class="t1" x="15.5" y="86" text-anchor="middle">x</text><rect class="f1" x="24" y="74" width="17" height="17"/><text class="t1" x="32.5" y="86" text-anchor="middle">x</text><rect class="f1" x="41" y="74" width="17" height="17"/><text class="t1" x="49.5" y="86" text-anchor="middle">x</text><rect class="f1" x="15.5" y="57" width="17" height="17"/><text class="t1" x="24" y="69" text-anchor="middle">x</text><rect class="f1" x="32.5" y="57" width="17" height="17"/><text class="t1" x="41" y="69" text-anchor="middle">x</text><rect class="f2" x="70" y="74" width="51" height="17"/><text class="t2" x="95.5" y="86.5" text-anchor="middle">12</text><rect class="f1" x="78.5" y="57" width="17" height="17"/><text class="t1" x="87" y="69" text-anchor="middle">x</text><rect class="f1" x="95.5" y="57" width="17" height="17"/><text class="t1" x="104" y="69" text-anchor="middle">x</text><polygon class="f0" points="220,95 209,116 231,116"/><line class="segno" x1="161" y1="92" x2="279" y2="92"/><rect class="f1" x="163" y="74" width="17" height="17"/><text class="t1" x="171.5" y="86" text-anchor="middle">x</text><rect class="f1" x="180" y="74" width="17" height="17"/><text class="t1" x="188.5" y="86" text-anchor="middle">x</text><rect class="f1" x="197" y="74" width="17" height="17"/><text class="t1" x="205.5" y="86" text-anchor="middle">x</text><rect class="f2" x="226" y="74" width="51" height="17"/><text class="t2" x="251.5" y="86.5" text-anchor="middle">12</text><polygon class="f0" points="376,95 365,116 387,116"/><line class="segno" x1="317" y1="92" x2="435" y2="92"/><rect class="f1" x="336" y="74" width="17" height="17"/><text class="t1" x="344.5" y="86" text-anchor="middle">x</text><rect class="f2" x="399" y="74" width="17" height="17"/><text class="t2" x="407.5" y="86.5" text-anchor="middle">4</text><line class="arc" x1="128" y1="92" x2="156" y2="92" marker-end="url(#bil-1)"/><text x="142" y="80" text-anchor="middle">− 2x</text><line class="arc" x1="284" y1="92" x2="312" y2="92" marker-end="url(#bil-1)"/><text x="298" y="80" text-anchor="middle">÷ 3</text><text x="64" y="138" text-anchor="middle">5x = 2x + 12</text><text x="220" y="138" text-anchor="middle">3x = 12</text><text class="t4" x="376" y="138" text-anchor="middle">x = 4</text></svg>
+<figcaption>Blue blocks: the unknown number \(x\). Yellow block: the known number. The same weight, \(2x\), is taken from both pans; then one third of each pan is kept. The balance is not upset, and from each picture you can go back to the one before.</figcaption>
+</figure>
+<p>The balance gives the idea but does not cover every case: there are no pans with \(-7\) on them. The argument that always holds is this one. Let us fix a value of \(x\): the two sides become two numbers, \(A\) and \(B\).</p>
+<ul>
+  <li><strong>Forward.</strong> If \(A = B\), they are the same number. Adding \(c\) to the same number gives the same result: \(A + c = B + c\). For the same reason \(cA = cB\).</li>
+  <li><strong>Back.</strong> If \(A + c = B + c\), add \(-c\) to both and you are back at \(A = B\). If \(cA = cB\), multiply by \(\frac{1}{c}\) and you are back at \(A = B\). But \(\frac{1}{c}\) exists only if \(c\) is not zero.</li>
+</ul>
+<p>Forward and back together make an “if and only if” (Chapter 1, section 3.6): for every \(x\) the two equalities are both true or both false. So they have the same solutions.</p>
+<div class="rule-box">
+  <p class="tag">Principles of equivalence</p>
+  \[ \begin{aligned} A = B &\;{}\Leftrightarrow{}\; A + c = B + c \\ A = B &\;{}\Leftrightarrow{}\; cA = cB \quad \text{ if } c \neq 0 \end{aligned} \]
+  <p>Subtracting is adding the opposite, dividing is multiplying by the reciprocal: they are already included.</p>
+</div>
+<p>What breaks with \(c = 0\)? The forward direction holds: from \(A = B\) it follows that \(0 = 0\). The way back does not. \(0 = 0\) is true for every \(x\), and no longer remembers anything about the original equation.</p>
+<p class="idea">A step keeps the solutions if it can be undone. Instead of asking “is this allowed?”, it is better to ask “can I get back?”.</p>
+<p>The term \(c\) may also contain \(x\): once \(x\) is fixed, it is a number like any other. It must exist, though, and to multiply by it, it must not be zero. Sections 1.6 and 1.7 come out of these two conditions.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-1-2" data-w="14.1"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-1-3"><span class="n">1.3</span>Solving means isolating the unknown</h3>
+<p>Faced with \(5x - 7 = 2x + 8\), the school rule says: “the \(-7\) moves to the other side and becomes \(+7\)”. Let us see what really happens. To make the \(-7\) disappear, add 7 to both sides:</p>
+\[ \begin{aligned} 5x - 7 + 7 &= 2x + 8 + 7 \\ 5x &= 2x + 15 \end{aligned} \]
+<p>On the left \(-7\) and \(+7\) cancel. On the right the \(+7\) stays. Someone who looks only at the first and last lines sees a \(-7\) vanish on one side and a \(+7\) appear on the other. But nothing has moved: 7 was added twice, and one of the two can no longer be seen.</p>
+<p>With \(2x\) it is the same. Take it away from both sides: \(3x = 15\). Finally divide by 3: \(x = 5\). <strong>Check</strong> in the original equation: \(25 - 7 = 18\) and \(10 + 8 = 18\).</p>
+<p>Why does the 3 “go underneath” without changing sign? Because it is tied to \(x\) by a multiplication, not by an addition. It is untied by the inverse operation, division, and the sign has nothing to do with it. In \(-3x = 12\) you divide by \(-3\), sign included: \(x = -4\).</p>
+<div class="rule-box">
+  <p class="tag">What the two little rules are short for</p>
+  <p>“A <strong>term</strong> moves to the other side and changes sign”: its opposite is added to both sides.</p>
+  <p>“A <strong>factor</strong> moves across and divides”: both sides are divided by that factor, which must not be zero.</p>
+</div>
+<p>A term or factor <em>of the whole side</em>. In \(2(x + 3) = 10\) the 3 cannot move to the other side: it is not a term of the side, it is shut inside brackets multiplied by 2. First divide by 2, or else remove the brackets.</p>
+<p>In what order are the operations undone? In \(2(x - 3) + 5 = 13\) the \(x\) has gone through three of them: \(-3\), then \(\cdot 2\), then \(+5\). You go back starting from the last one, like someone who takes off their shoes first and then their socks.</p>
+<figure>
+<svg viewBox="0 0 434 136" role="img" aria-label="From x we go to x−3, to 2(x−3), to 2(x−3)+5 by subtracting 3, multiplying by 2, adding 5. Backwards from 13 we subtract 5, divide by 2, add 3: 13, 8, 4, 7."><defs><marker id="mac-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="mac-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f0" x="6" y="46" width="34" height="36"/><text x="23" y="69" text-anchor="middle">x</text><text class="t4" x="23" y="108" text-anchor="middle">7</text><line class="arc1" x1="45" y1="56" x2="89" y2="56" marker-end="url(#mac-2)"/><line class="arc" x1="89" y1="72" x2="45" y2="72" marker-end="url(#mac-1)"/><text class="t1" x="67" y="45" text-anchor="middle">− 3</text><text class="t2" x="67" y="92" text-anchor="middle">+ 3</text><rect class="f0" x="94" y="46" width="58" height="36"/><text x="123" y="69" text-anchor="middle">x − 3</text><text x="123" y="108" text-anchor="middle">4</text><line class="arc1" x1="157" y1="56" x2="201" y2="56" marker-end="url(#mac-2)"/><line class="arc" x1="201" y1="72" x2="157" y2="72" marker-end="url(#mac-1)"/><text class="t1" x="179" y="45" text-anchor="middle">· 2</text><text class="t2" x="179" y="92" text-anchor="middle">÷ 2</text><rect class="f0" x="206" y="46" width="72" height="36"/><text x="242" y="69" text-anchor="middle">2(x − 3)</text><text x="242" y="108" text-anchor="middle">8</text><line class="arc1" x1="283" y1="56" x2="327" y2="56" marker-end="url(#mac-2)"/><line class="arc" x1="327" y1="72" x2="283" y2="72" marker-end="url(#mac-1)"/><text class="t1" x="305" y="45" text-anchor="middle">+ 5</text><text class="t2" x="305" y="92" text-anchor="middle">− 5</text><rect class="f0" x="332" y="46" width="96" height="36"/><text x="380" y="69" text-anchor="middle">2(x − 3) + 5</text><text class="t2" x="380" y="108" text-anchor="middle">13</text><text class="small" x="6" y="18" text-anchor="start">forward: calculate</text><text class="small" x="428" y="128" text-anchor="end">back: undo</text></svg>
+<figcaption>Above, the operations in the order in which the left-hand side is calculated. Below, the inverse operations in the opposite order: from 13 you climb back to \(x = 7\).</figcaption>
+</figure>
+<p>When \(x\) appears more than once this route is not enough: first you have to gather it into one place. The complete procedure is:</p>
+<ol>
+  <li>remove the brackets and combine like terms on each side;</li>
+  <li>bring the terms with \(x\) to one side and the numbers to the other;</li>
+  <li>divide by the coefficient of \(x\);</li>
+  <li>check in the original equation.</li>
+</ol>
+\[ \begin{aligned} 3(x - 2) - (x - 5) &= 4x + 7 \\ 3x - 6 - x + 5 &= 4x + 7 \\ 2x - 1 &= 4x + 7 \\ -2x &= 8 \\ x &= -4 \end{aligned} \]
+<p><strong>Check:</strong> \(3 \cdot (-6) - (-9) = -9\) and \(4 \cdot (-4) + 7 = -9\).</p>
+<p>The check does not complete the argument: every step can be undone, so we already know that \(-4\) is a solution, and that it is the only one. The check is there to catch calculation errors.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-1-3" data-w="14.1"><span>Studied</span><span class="peso">difficulty 1 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-1-4"><span class="n">1.4</span>One solution, none, all</h3>
+<p>After combining terms, the equations seen so far take the form \(ax = b\). If \(a\) is not zero we divide, and there is exactly one solution: \(\frac{b}{a}\). In this case the equation is said to be <strong>of the first degree</strong>. But the terms with \(x\) can also cancel out. Take</p>
+\[ 2(x + 3) = 2x + 2 \]
+<p>Taking \(2x\) away from both sides leaves \(6 = 2\). The \(x\) is gone, and what remains is false. The steps were equivalences, so the original equation is false too, whatever \(x\) is. There are no solutions: \(S = \varnothing\), and the equation is called <strong>inconsistent</strong>.</p>
+<p>With \(3(x - 1) = 3x - 3\), on the other hand, we are left with \(-3 = -3\), which is true. So the first equality is also true for every \(x\): \(S = \mathbb{R}\). It was an identity disguised as a question. Many books call it an <strong>indeterminate</strong> equation.</p>
+<figure>
+<svg viewBox="0 0 440 194" role="img" aria-label="Three graphs. Two lines crossing at a point; two parallel lines; two lines on top of each other."><g transform="translate(4 0)"><defs><marker id="tc-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="8" y1="106" x2="138" y2="106" marker-end="url(#tc-0)"/><line class="axis" x1="43" y1="150" x2="43" y2="2" marker-end="url(#tc-0)"/><text class="v" x="136" y="123" text-anchor="middle">x</text><text class="v" x="31" y="8" text-anchor="middle"></text><path class="curve" d="M16 133L16.45 132.55L16.9 132.1L17.35 131.65L17.8 131.2L18.25 130.75L18.7 130.3L19.15 129.85L19.6 129.4L20.05 128.95L20.5 128.5L20.95 128.05L21.4 127.6L21.85 127.15L22.3 126.7L22.75 126.25L23.2 125.8L23.65 125.35L24.1 124.9L24.55 124.45L25 124L25.45 123.55L25.9 123.1L26.35 122.65L26.8 122.2L27.25 121.75L27.7 121.3L28.15 120.85L28.6 120.4L29.05 119.95L29.5 119.5L29.95 119.05L30.4 118.6L30.85 118.15L31.3 117.7L31.75 117.25L32.2 116.8L32.65 116.35L33.1 115.9L33.55 115.45L34 115L34.45 114.55L34.9 114.1L35.35 113.65L35.8 113.2L36.25 112.75L36.7 112.3L37.15 111.85L37.6 111.4L38.05 110.95L38.5 110.5L38.95 110.05L39.4 109.6L39.85 109.15L40.3 108.7L40.75 108.25L41.2 107.8L41.65 107.35L42.1 106.9L42.55 106.45L43 106L43.45 105.55L43.9 105.1L44.35 104.65L44.8 104.2L45.25 103.75L45.7 103.3L46.15 102.85L46.6 102.4L47.05 101.95L47.5 101.5L47.95 101.05L48.4 100.6L48.85 100.15L49.3 99.7L49.75 99.25L50.2 98.8L50.65 98.35L51.1 97.9L51.55 97.45L52 97L52.45 96.55L52.9 96.1L53.35 95.65L53.8 95.2L54.25 94.75L54.7 94.3L55.15 93.85L55.6 93.4L56.05 92.95L56.5 92.5L56.95 92.05L57.4 91.6L57.85 91.15L58.3 90.7L58.75 90.25L59.2 89.8L59.65 89.35L60.1 88.9L60.55 88.45L61 88L61.45 87.55L61.9 87.1L62.35 86.65L62.8 86.2L63.25 85.75L63.7 85.3L64.15 84.85L64.6 84.4L65.05 83.95L65.5 83.5L65.95 83.05L66.4 82.6L66.85 82.15L67.3 81.7L67.75 81.25L68.2 80.8L68.65 80.35L69.1 79.9L69.55 79.45L70 79L70.45 78.55L70.9 78.1L71.35 77.65L71.8 77.2L72.25 76.75L72.7 76.3L73.15 75.85L73.6 75.4L74.05 74.95L74.5 74.5L74.95 74.05L75.4 73.6L75.85 73.15L76.3 72.7L76.75 72.25L77.2 71.8L77.65 71.35L78.1 70.9L78.55 70.45L79 70L79.45 69.55L79.9 69.1L80.35 68.65L80.8 68.2L81.25 67.75L81.7 67.3L82.15 66.85L82.6 66.4L83.05 65.95L83.5 65.5L83.95 65.05L84.4 64.6L84.85 64.15L85.3 63.7L85.75 63.25L86.2 62.8L86.65 62.35L87.1 61.9L87.55 61.45L88 61L88.45 60.55L88.9 60.1L89.35 59.65L89.8 59.2L90.25 58.75L90.7 58.3L91.15 57.85L91.6 57.4L92.05 56.95L92.5 56.5L92.95 56.05L93.4 55.6L93.85 55.15L94.3 54.7L94.75 54.25L95.2 53.8L95.65 53.35L96.1 52.9L96.55 52.45L97 52L97.45 51.55L97.9 51.1L98.35 50.65L98.8 50.2L99.25 49.75L99.7 49.3L100.15 48.85L100.6 48.4L101.05 47.95L101.5 47.5L101.95 47.05L102.4 46.6L102.85 46.15L103.3 45.7L103.75 45.25L104.2 44.8L104.65 44.35L105.1 43.9L105.55 43.45L106 43L106.45 42.55L106.9 42.1L107.35 41.65L107.8 41.2L108.25 40.75L108.7 40.3L109.15 39.85L109.6 39.4L110.05 38.95L110.5 38.5L110.95 38.05L111.4 37.6L111.85 37.15L112.3 36.7L112.75 36.25L113.2 35.8L113.65 35.35L114.1 34.9L114.55 34.45L115 34L115.45 33.55L115.9 33.1L116.35 32.65L116.8 32.2L117.25 31.75L117.7 31.3L118.15 30.85L118.6 30.4L119.05 29.95L119.5 29.5L119.95 29.05L120.4 28.6L120.85 28.15L121.3 27.7L121.75 27.25L122.2 26.8L122.65 26.35L123.1 25.9L123.55 25.45L124 25"/><path class="curve2" d="M16 79L16.45 78.85L16.9 78.7L17.35 78.55L17.8 78.4L18.25 78.25L18.7 78.1L19.15 77.95L19.6 77.8L20.05 77.65L20.5 77.5L20.95 77.35L21.4 77.2L21.85 77.05L22.3 76.9L22.75 76.75L23.2 76.6L23.65 76.45L24.1 76.3L24.55 76.15L25 76L25.45 75.85L25.9 75.7L26.35 75.55L26.8 75.4L27.25 75.25L27.7 75.1L28.15 74.95L28.6 74.8L29.05 74.65L29.5 74.5L29.95 74.35L30.4 74.2L30.85 74.05L31.3 73.9L31.75 73.75L32.2 73.6L32.65 73.45L33.1 73.3L33.55 73.15L34 73L34.45 72.85L34.9 72.7L35.35 72.55L35.8 72.4L36.25 72.25L36.7 72.1L37.15 71.95L37.6 71.8L38.05 71.65L38.5 71.5L38.95 71.35L39.4 71.2L39.85 71.05L40.3 70.9L40.75 70.75L41.2 70.6L41.65 70.45L42.1 70.3L42.55 70.15L43 70L43.45 69.85L43.9 69.7L44.35 69.55L44.8 69.4L45.25 69.25L45.7 69.1L46.15 68.95L46.6 68.8L47.05 68.65L47.5 68.5L47.95 68.35L48.4 68.2L48.85 68.05L49.3 67.9L49.75 67.75L50.2 67.6L50.65 67.45L51.1 67.3L51.55 67.15L52 67L52.45 66.85L52.9 66.7L53.35 66.55L53.8 66.4L54.25 66.25L54.7 66.1L55.15 65.95L55.6 65.8L56.05 65.65L56.5 65.5L56.95 65.35L57.4 65.2L57.85 65.05L58.3 64.9L58.75 64.75L59.2 64.6L59.65 64.45L60.1 64.3L60.55 64.15L61 64L61.45 63.85L61.9 63.7L62.35 63.55L62.8 63.4L63.25 63.25L63.7 63.1L64.15 62.95L64.6 62.8L65.05 62.65L65.5 62.5L65.95 62.35L66.4 62.2L66.85 62.05L67.3 61.9L67.75 61.75L68.2 61.6L68.65 61.45L69.1 61.3L69.55 61.15L70 61L70.45 60.85L70.9 60.7L71.35 60.55L71.8 60.4L72.25 60.25L72.7 60.1L73.15 59.95L73.6 59.8L74.05 59.65L74.5 59.5L74.95 59.35L75.4 59.2L75.85 59.05L76.3 58.9L76.75 58.75L77.2 58.6L77.65 58.45L78.1 58.3L78.55 58.15L79 58L79.45 57.85L79.9 57.7L80.35 57.55L80.8 57.4L81.25 57.25L81.7 57.1L82.15 56.95L82.6 56.8L83.05 56.65L83.5 56.5L83.95 56.35L84.4 56.2L84.85 56.05L85.3 55.9L85.75 55.75L86.2 55.6L86.65 55.45L87.1 55.3L87.55 55.15L88 55L88.45 54.85L88.9 54.7L89.35 54.55L89.8 54.4L90.25 54.25L90.7 54.1L91.15 53.95L91.6 53.8L92.05 53.65L92.5 53.5L92.95 53.35L93.4 53.2L93.85 53.05L94.3 52.9L94.75 52.75L95.2 52.6L95.65 52.45L96.1 52.3L96.55 52.15L97 52L97.45 51.85L97.9 51.7L98.35 51.55L98.8 51.4L99.25 51.25L99.7 51.1L100.15 50.95L100.6 50.8L101.05 50.65L101.5 50.5L101.95 50.35L102.4 50.2L102.85 50.05L103.3 49.9L103.75 49.75L104.2 49.6L104.65 49.45L105.1 49.3L105.55 49.15L106 49L106.45 48.85L106.9 48.7L107.35 48.55L107.8 48.4L108.25 48.25L108.7 48.1L109.15 47.95L109.6 47.8L110.05 47.65L110.5 47.5L110.95 47.35L111.4 47.2L111.85 47.05L112.3 46.9L112.75 46.75L113.2 46.6L113.65 46.45L114.1 46.3L114.55 46.15L115 46L115.45 45.85L115.9 45.7L116.35 45.55L116.8 45.4L117.25 45.25L117.7 45.1L118.15 44.95L118.6 44.8L119.05 44.65L119.5 44.5L119.95 44.35L120.4 44.2L120.85 44.05L121.3 43.9L121.75 43.75L122.2 43.6L122.65 43.45L123.1 43.3L123.55 43.15L124 43"/><circle class="pt4" cx="97" cy="52" r="4"/><text x="70" y="170" text-anchor="middle">3x = x + 4</text><text class="t4" x="70" y="188" text-anchor="middle">one solution</text></g><g transform="translate(152 0)"><defs><marker id="tc-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="8" y1="106" x2="138" y2="106" marker-end="url(#tc-1)"/><line class="axis" x1="43" y1="150" x2="43" y2="2" marker-end="url(#tc-1)"/><text class="v" x="136" y="123" text-anchor="middle">x</text><text class="v" x="31" y="8" text-anchor="middle"></text><path class="curve" d="M16 70L16.45 69.7L16.9 69.4L17.35 69.1L17.8 68.8L18.25 68.5L18.7 68.2L19.15 67.9L19.6 67.6L20.05 67.3L20.5 67L20.95 66.7L21.4 66.4L21.85 66.1L22.3 65.8L22.75 65.5L23.2 65.2L23.65 64.9L24.1 64.6L24.55 64.3L25 64L25.45 63.7L25.9 63.4L26.35 63.1L26.8 62.8L27.25 62.5L27.7 62.2L28.15 61.9L28.6 61.6L29.05 61.3L29.5 61L29.95 60.7L30.4 60.4L30.85 60.1L31.3 59.8L31.75 59.5L32.2 59.2L32.65 58.9L33.1 58.6L33.55 58.3L34 58L34.45 57.7L34.9 57.4L35.35 57.1L35.8 56.8L36.25 56.5L36.7 56.2L37.15 55.9L37.6 55.6L38.05 55.3L38.5 55L38.95 54.7L39.4 54.4L39.85 54.1L40.3 53.8L40.75 53.5L41.2 53.2L41.65 52.9L42.1 52.6L42.55 52.3L43 52L43.45 51.7L43.9 51.4L44.35 51.1L44.8 50.8L45.25 50.5L45.7 50.2L46.15 49.9L46.6 49.6L47.05 49.3L47.5 49L47.95 48.7L48.4 48.4L48.85 48.1L49.3 47.8L49.75 47.5L50.2 47.2L50.65 46.9L51.1 46.6L51.55 46.3L52 46L52.45 45.7L52.9 45.4L53.35 45.1L53.8 44.8L54.25 44.5L54.7 44.2L55.15 43.9L55.6 43.6L56.05 43.3L56.5 43L56.95 42.7L57.4 42.4L57.85 42.1L58.3 41.8L58.75 41.5L59.2 41.2L59.65 40.9L60.1 40.6L60.55 40.3L61 40L61.45 39.7L61.9 39.4L62.35 39.1L62.8 38.8L63.25 38.5L63.7 38.2L64.15 37.9L64.6 37.6L65.05 37.3L65.5 37L65.95 36.7L66.4 36.4L66.85 36.1L67.3 35.8L67.75 35.5L68.2 35.2L68.65 34.9L69.1 34.6L69.55 34.3L70 34L70.45 33.7L70.9 33.4L71.35 33.1L71.8 32.8L72.25 32.5L72.7 32.2L73.15 31.9L73.6 31.6L74.05 31.3L74.5 31L74.95 30.7L75.4 30.4L75.85 30.1L76.3 29.8L76.75 29.5L77.2 29.2L77.65 28.9L78.1 28.6L78.55 28.3L79 28L79.45 27.7L79.9 27.4L80.35 27.1L80.8 26.8L81.25 26.5L81.7 26.2L82.15 25.9L82.6 25.6L83.05 25.3L83.5 25L83.95 24.7L84.4 24.4L84.85 24.1L85.3 23.8L85.75 23.5L86.2 23.2L86.65 22.9L87.1 22.6L87.55 22.3L88 22L88.45 21.7L88.9 21.4L89.35 21.1L89.8 20.8L90.25 20.5L90.7 20.2L91.15 19.9L91.6 19.6L92.05 19.3L92.5 19L92.95 18.7L93.4 18.4L93.85 18.1L94.3 17.8L94.75 17.5L95.2 17.2L95.65 16.9L96.1 16.6L96.55 16.3L97 16"/><path class="curve2" d="M16 106L16.45 105.7L16.9 105.4L17.35 105.1L17.8 104.8L18.25 104.5L18.7 104.2L19.15 103.9L19.6 103.6L20.05 103.3L20.5 103L20.95 102.7L21.4 102.4L21.85 102.1L22.3 101.8L22.75 101.5L23.2 101.2L23.65 100.9L24.1 100.6L24.55 100.3L25 100L25.45 99.7L25.9 99.4L26.35 99.1L26.8 98.8L27.25 98.5L27.7 98.2L28.15 97.9L28.6 97.6L29.05 97.3L29.5 97L29.95 96.7L30.4 96.4L30.85 96.1L31.3 95.8L31.75 95.5L32.2 95.2L32.65 94.9L33.1 94.6L33.55 94.3L34 94L34.45 93.7L34.9 93.4L35.35 93.1L35.8 92.8L36.25 92.5L36.7 92.2L37.15 91.9L37.6 91.6L38.05 91.3L38.5 91L38.95 90.7L39.4 90.4L39.85 90.1L40.3 89.8L40.75 89.5L41.2 89.2L41.65 88.9L42.1 88.6L42.55 88.3L43 88L43.45 87.7L43.9 87.4L44.35 87.1L44.8 86.8L45.25 86.5L45.7 86.2L46.15 85.9L46.6 85.6L47.05 85.3L47.5 85L47.95 84.7L48.4 84.4L48.85 84.1L49.3 83.8L49.75 83.5L50.2 83.2L50.65 82.9L51.1 82.6L51.55 82.3L52 82L52.45 81.7L52.9 81.4L53.35 81.1L53.8 80.8L54.25 80.5L54.7 80.2L55.15 79.9L55.6 79.6L56.05 79.3L56.5 79L56.95 78.7L57.4 78.4L57.85 78.1L58.3 77.8L58.75 77.5L59.2 77.2L59.65 76.9L60.1 76.6L60.55 76.3L61 76L61.45 75.7L61.9 75.4L62.35 75.1L62.8 74.8L63.25 74.5L63.7 74.2L64.15 73.9L64.6 73.6L65.05 73.3L65.5 73L65.95 72.7L66.4 72.4L66.85 72.1L67.3 71.8L67.75 71.5L68.2 71.2L68.65 70.9L69.1 70.6L69.55 70.3L70 70L70.45 69.7L70.9 69.4L71.35 69.1L71.8 68.8L72.25 68.5L72.7 68.2L73.15 67.9L73.6 67.6L74.05 67.3L74.5 67L74.95 66.7L75.4 66.4L75.85 66.1L76.3 65.8L76.75 65.5L77.2 65.2L77.65 64.9L78.1 64.6L78.55 64.3L79 64L79.45 63.7L79.9 63.4L80.35 63.1L80.8 62.8L81.25 62.5L81.7 62.2L82.15 61.9L82.6 61.6L83.05 61.3L83.5 61L83.95 60.7L84.4 60.4L84.85 60.1L85.3 59.8L85.75 59.5L86.2 59.2L86.65 58.9L87.1 58.6L87.55 58.3L88 58L88.45 57.7L88.9 57.4L89.35 57.1L89.8 56.8L90.25 56.5L90.7 56.2L91.15 55.9L91.6 55.6L92.05 55.3L92.5 55L92.95 54.7L93.4 54.4L93.85 54.1L94.3 53.8L94.75 53.5L95.2 53.2L95.65 52.9L96.1 52.6L96.55 52.3L97 52L97.45 51.7L97.9 51.4L98.35 51.1L98.8 50.8L99.25 50.5L99.7 50.2L100.15 49.9L100.6 49.6L101.05 49.3L101.5 49L101.95 48.7L102.4 48.4L102.85 48.1L103.3 47.8L103.75 47.5L104.2 47.2L104.65 46.9L105.1 46.6L105.55 46.3L106 46L106.45 45.7L106.9 45.4L107.35 45.1L107.8 44.8L108.25 44.5L108.7 44.2L109.15 43.9L109.6 43.6L110.05 43.3L110.5 43L110.95 42.7L111.4 42.4L111.85 42.1L112.3 41.8L112.75 41.5L113.2 41.2L113.65 40.9L114.1 40.6L114.55 40.3L115 40L115.45 39.7L115.9 39.4L116.35 39.1L116.8 38.8L117.25 38.5L117.7 38.2L118.15 37.9L118.6 37.6L119.05 37.3L119.5 37L119.95 36.7L120.4 36.4L120.85 36.1L121.3 35.8L121.75 35.5L122.2 35.2L122.65 34.9L123.1 34.6L123.55 34.3L124 34"/><text x="70" y="170" text-anchor="middle">2(x + 3) = 2x + 2</text><text class="t3" x="70" y="188" text-anchor="middle">none</text></g><g transform="translate(300 0)"><defs><marker id="tc-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="8" y1="106" x2="138" y2="106" marker-end="url(#tc-2)"/><line class="axis" x1="43" y1="150" x2="43" y2="2" marker-end="url(#tc-2)"/><text class="v" x="136" y="123" text-anchor="middle">x</text><text class="v" x="31" y="8" text-anchor="middle"></text><path class="curve" d="M34 142L34.45 141.55L34.9 141.1L35.35 140.65L35.8 140.2L36.25 139.75L36.7 139.3L37.15 138.85L37.6 138.4L38.05 137.95L38.5 137.5L38.95 137.05L39.4 136.6L39.85 136.15L40.3 135.7L40.75 135.25L41.2 134.8L41.65 134.35L42.1 133.9L42.55 133.45L43 133L43.45 132.55L43.9 132.1L44.35 131.65L44.8 131.2L45.25 130.75L45.7 130.3L46.15 129.85L46.6 129.4L47.05 128.95L47.5 128.5L47.95 128.05L48.4 127.6L48.85 127.15L49.3 126.7L49.75 126.25L50.2 125.8L50.65 125.35L51.1 124.9L51.55 124.45L52 124L52.45 123.55L52.9 123.1L53.35 122.65L53.8 122.2L54.25 121.75L54.7 121.3L55.15 120.85L55.6 120.4L56.05 119.95L56.5 119.5L56.95 119.05L57.4 118.6L57.85 118.15L58.3 117.7L58.75 117.25L59.2 116.8L59.65 116.35L60.1 115.9L60.55 115.45L61 115L61.45 114.55L61.9 114.1L62.35 113.65L62.8 113.2L63.25 112.75L63.7 112.3L64.15 111.85L64.6 111.4L65.05 110.95L65.5 110.5L65.95 110.05L66.4 109.6L66.85 109.15L67.3 108.7L67.75 108.25L68.2 107.8L68.65 107.35L69.1 106.9L69.55 106.45L70 106L70.45 105.55L70.9 105.1L71.35 104.65L71.8 104.2L72.25 103.75L72.7 103.3L73.15 102.85L73.6 102.4L74.05 101.95L74.5 101.5L74.95 101.05L75.4 100.6L75.85 100.15L76.3 99.7L76.75 99.25L77.2 98.8L77.65 98.35L78.1 97.9L78.55 97.45L79 97L79.45 96.55L79.9 96.1L80.35 95.65L80.8 95.2L81.25 94.75L81.7 94.3L82.15 93.85L82.6 93.4L83.05 92.95L83.5 92.5L83.95 92.05L84.4 91.6L84.85 91.15L85.3 90.7L85.75 90.25L86.2 89.8L86.65 89.35L87.1 88.9L87.55 88.45L88 88L88.45 87.55L88.9 87.1L89.35 86.65L89.8 86.2L90.25 85.75L90.7 85.3L91.15 84.85L91.6 84.4L92.05 83.95L92.5 83.5L92.95 83.05L93.4 82.6L93.85 82.15L94.3 81.7L94.75 81.25L95.2 80.8L95.65 80.35L96.1 79.9L96.55 79.45L97 79L97.45 78.55L97.9 78.1L98.35 77.65L98.8 77.2L99.25 76.75L99.7 76.3L100.15 75.85L100.6 75.4L101.05 74.95L101.5 74.5L101.95 74.05L102.4 73.6L102.85 73.15L103.3 72.7L103.75 72.25L104.2 71.8L104.65 71.35L105.1 70.9L105.55 70.45L106 70L106.45 69.55L106.9 69.1L107.35 68.65L107.8 68.2L108.25 67.75L108.7 67.3L109.15 66.85L109.6 66.4L110.05 65.95L110.5 65.5L110.95 65.05L111.4 64.6L111.85 64.15L112.3 63.7L112.75 63.25L113.2 62.8L113.65 62.35L114.1 61.9L114.55 61.45L115 61L115.45 60.55L115.9 60.1L116.35 59.65L116.8 59.2L117.25 58.75L117.7 58.3L118.15 57.85L118.6 57.4L119.05 56.95L119.5 56.5L119.95 56.05L120.4 55.6L120.85 55.15L121.3 54.7L121.75 54.25L122.2 53.8L122.65 53.35L123.1 52.9L123.55 52.45L124 52"/><path class="curve2 tratt" d="M34 142L34.45 141.55L34.9 141.1L35.35 140.65L35.8 140.2L36.25 139.75L36.7 139.3L37.15 138.85L37.6 138.4L38.05 137.95L38.5 137.5L38.95 137.05L39.4 136.6L39.85 136.15L40.3 135.7L40.75 135.25L41.2 134.8L41.65 134.35L42.1 133.9L42.55 133.45L43 133L43.45 132.55L43.9 132.1L44.35 131.65L44.8 131.2L45.25 130.75L45.7 130.3L46.15 129.85L46.6 129.4L47.05 128.95L47.5 128.5L47.95 128.05L48.4 127.6L48.85 127.15L49.3 126.7L49.75 126.25L50.2 125.8L50.65 125.35L51.1 124.9L51.55 124.45L52 124L52.45 123.55L52.9 123.1L53.35 122.65L53.8 122.2L54.25 121.75L54.7 121.3L55.15 120.85L55.6 120.4L56.05 119.95L56.5 119.5L56.95 119.05L57.4 118.6L57.85 118.15L58.3 117.7L58.75 117.25L59.2 116.8L59.65 116.35L60.1 115.9L60.55 115.45L61 115L61.45 114.55L61.9 114.1L62.35 113.65L62.8 113.2L63.25 112.75L63.7 112.3L64.15 111.85L64.6 111.4L65.05 110.95L65.5 110.5L65.95 110.05L66.4 109.6L66.85 109.15L67.3 108.7L67.75 108.25L68.2 107.8L68.65 107.35L69.1 106.9L69.55 106.45L70 106L70.45 105.55L70.9 105.1L71.35 104.65L71.8 104.2L72.25 103.75L72.7 103.3L73.15 102.85L73.6 102.4L74.05 101.95L74.5 101.5L74.95 101.05L75.4 100.6L75.85 100.15L76.3 99.7L76.75 99.25L77.2 98.8L77.65 98.35L78.1 97.9L78.55 97.45L79 97L79.45 96.55L79.9 96.1L80.35 95.65L80.8 95.2L81.25 94.75L81.7 94.3L82.15 93.85L82.6 93.4L83.05 92.95L83.5 92.5L83.95 92.05L84.4 91.6L84.85 91.15L85.3 90.7L85.75 90.25L86.2 89.8L86.65 89.35L87.1 88.9L87.55 88.45L88 88L88.45 87.55L88.9 87.1L89.35 86.65L89.8 86.2L90.25 85.75L90.7 85.3L91.15 84.85L91.6 84.4L92.05 83.95L92.5 83.5L92.95 83.05L93.4 82.6L93.85 82.15L94.3 81.7L94.75 81.25L95.2 80.8L95.65 80.35L96.1 79.9L96.55 79.45L97 79L97.45 78.55L97.9 78.1L98.35 77.65L98.8 77.2L99.25 76.75L99.7 76.3L100.15 75.85L100.6 75.4L101.05 74.95L101.5 74.5L101.95 74.05L102.4 73.6L102.85 73.15L103.3 72.7L103.75 72.25L104.2 71.8L104.65 71.35L105.1 70.9L105.55 70.45L106 70L106.45 69.55L106.9 69.1L107.35 68.65L107.8 68.2L108.25 67.75L108.7 67.3L109.15 66.85L109.6 66.4L110.05 65.95L110.5 65.5L110.95 65.05L111.4 64.6L111.85 64.15L112.3 63.7L112.75 63.25L113.2 62.8L113.65 62.35L114.1 61.9L114.55 61.45L115 61L115.45 60.55L115.9 60.1L116.35 59.65L116.8 59.2L117.25 58.75L117.7 58.3L118.15 57.85L118.6 57.4L119.05 56.95L119.5 56.5L119.95 56.05L120.4 55.6L120.85 55.15L121.3 54.7L121.75 54.25L122.2 53.8L122.65 53.35L123.1 52.9L123.55 52.45L124 52"/><text x="70" y="170" text-anchor="middle">3(x − 1) = 3x − 3</text><text class="t4" x="70" y="188" text-anchor="middle">all numbers</text></g></svg>
+<figcaption>The values of the two sides as \(x\) varies: the left side in blue, the right side in yellow. If they grow at different rates they meet once. If they grow at the same rate the gap between them never changes: either it is always zero, or it never is.</figcaption>
+</figure>
+<div class="scroll">
+<table>
+  <tr><th>\(ax = b\)</th><th>Solutions</th><th>Why</th></tr>
+  <tr><td>\(a \neq 0\)</td><td>one, \(\frac{b}{a}\)</td><td class="l">we can divide by \(a\)</td></tr>
+  <tr><td>\(a = 0,\ b \neq 0\)</td><td>none</td><td class="l">\(0 \cdot x\) equals 0, never \(b\)</td></tr>
+  <tr><td>\(a = 0,\ b = 0\)</td><td>all numbers</td><td class="l">\(0 \cdot x = 0\) is always true</td></tr>
+</table>
+</div>
+<p>“The solution is zero” and “there are no solutions” are different answers. \(5x = 0\) has one solution, the number 0: \(S = \{0\}\). \(0 \cdot x = 5\) has none: \(S = \varnothing\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-1-4" data-w="12.9"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-1-5"><span class="n">1.5</span>Numerical fractions</h3>
+<p>The two principles are still enough when the coefficients are fractions:</p>
+\[ \frac{x + 1}{2} - \frac{x - 3}{4} = \frac{x}{3} \]
+<p>You could work with the fractions all the way through. It is more convenient to get rid of them at once, with the second principle: multiply both sides by a number that is a multiple of all the denominators. Any common multiple will do; the least one, 12, gives the smallest numbers.</p>
+\[ \begin{aligned} 12 \cdot \frac{x + 1}{2} - 12 \cdot \frac{x - 3}{4} &= 12 \cdot \frac{x}{3} \\[4pt] 6(x + 1) - 3(x - 3) &= 4x \\ 6x + 6 - 3x + 9 &= 4x \\ 3x + 15 &= 4x \\ 15 &= x \end{aligned} \]
+<p><strong>Check:</strong> \(\frac{16}{2} - \frac{12}{4} = 8 - 3 = 5\) and \(\frac{15}{3} = 5\).</p>
+<p>Two warnings. The fraction bar works like a pair of brackets: the minus sign in front of \(\frac{x - 3}{4}\) applies to the whole numerator, so the brackets must be written. And you multiply <em>every</em> term, including those without a denominator.</p>
+<p>“Clearing the denominators” can be done only in an equation. In an expression on its own, such as \(\frac{x + 1}{2} - \frac{x - 3}{4}\), multiplying by 4 would change its value: there is no second side changing along with the first. There you need a common denominator (Chapter 3, section 3.4).</p>
+<p>With decimals you do the same, multiplying by a power of 10. From \(0.3x - 1.2 = 0.05x + 0.8\), times 100:</p>
+\[ \begin{aligned} 30x - 120 &= 5x + 80 \\ 25x &= 200 \\ x &= 8 \end{aligned} \]
+
+<label class="fatto"><input type="checkbox" data-sez="c04-1-5" data-w="9.2"><span>Studied</span><span class="peso">difficulty 1 out of 3 · 1% of the chapter</span></label>
+<h3 id="c04-1-6"><span class="n">1.6</span>The unknown in the denominator</h3>
+<p>Does anything change if \(x\) is below the fraction bar?</p>
+\[ \frac{3}{x - 2} = \frac{5}{x + 4} \]
+<p>An equation of this kind is called a <strong>rational equation</strong>. The first thing to ask is where it makes sense: \(x\) cannot be 2 or \(-4\), because a denominator would be zero (Chapter 3, section 1.2). Those two numbers cannot be solutions.</p>
+<p>Excluding them at the start also solves another difficulty. To clear the denominators we multiply by \((x - 2)(x + 4)\), and the second principle requires that it not be zero. It is zero only for 2 and \(-4\), that is, for the values already excluded.</p>
+\[ \begin{aligned} 3(x + 4) &= 5(x - 2) \\ 3x + 12 &= 5x - 10 \\ 22 &= 2x \\ x &= 11 \end{aligned} \]
+<p>11 is not among the excluded values, so it is the solution. <strong>Check:</strong> \(\frac{3}{9}\) and \(\frac{5}{15}\) are both \(\frac{1}{3}\).</p>
+<p>Another case:</p>
+\[ \frac{x}{x - 3} = 2 + \frac{3}{x - 3} \]
+<p>The condition is \(x \neq 3\). Multiplying every term by \(x - 3\):</p>
+\[ \begin{aligned} x &= 2(x - 3) + 3 \\ x &= 2x - 3 \\ x &= 3 \end{aligned} \]
+<p>3 was excluded, so it must be thrown out: \(S = \varnothing\). Where did it come from? For \(x = 3\) the multiplication is by zero, which is exactly the case in which there is no way back. The equation without denominators has a solution that the original one cannot have.</p>
+<div class="rule-box">
+  <p class="tag">Rational equations</p>
+  \[ \frac{A}{B} = C \;\Leftrightarrow\; A = BC \ \text{ and } \ B \neq 0 \]
+  <p>The restrictions are half of the equation. The final comparison with the excluded values is not a check on the arithmetic: it is part of the solution.</p>
+</div>
+<p>With several denominators, factor them and use the least common multiple, not the product of all of them. Here \(x^2 - 1 = (x + 1)(x - 1)\), which already contains the other two:</p>
+\[ \frac{1}{x - 1} + \frac{2}{x + 1} = \frac{4}{x^2 - 1} \]
+<p>Conditions: \(x \neq 1\) and \(x \neq -1\). Multiplying by \((x + 1)(x - 1)\) gives \((x + 1) + 2(x - 1) = 4\), that is, \(3x = 5\). The solution is \(\frac{5}{3}\), which is allowed.</p>
+<p>Finally, even “all solutions” must be read together with the restrictions. \(\frac{2x - 4}{x - 2} = 2\) becomes \(2x - 4 = 2x - 4\), which is always true: but the solutions are all numbers except 2.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-1-6" data-w="20.3"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 3% of the chapter</span></label>
+<h3 id="c04-1-7"><span class="n">1.7</span>A product that equals zero</h3>
+<p>\((x - 2)(x + 5) = 0\) is not of the first degree: expanding it, \(x^2\) appears. Yet it can be solved at once, thanks to a property of zero (Chapter 2, section 6.1): a product is zero if and only if at least one of the factors is zero. Let us prove the two directions.</p>
+<ul>
+  <li><strong>If one of the factors is zero, the product is zero.</strong> We have to show that \(0 \cdot b = 0\). Since \(0 = 0 + 0\), by the distributive property \(0 \cdot b = 0 \cdot b + 0 \cdot b\). Taking \(0 \cdot b\) away from both sides leaves \(0 = 0 \cdot b\).</li>
+  <li><strong>If the product is zero, at least one factor is zero.</strong> By cases. If \(a = 0\) there is nothing more to say. If \(a \neq 0\), then \(\frac{1}{a}\) exists, and multiplying \(ab = 0\) by \(\frac{1}{a}\) gives \(b = 0\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Zero product property</p>
+  \[ a \cdot b = 0 \;\Leftrightarrow\; a = 0 \ \lor\ b = 0 \]
+</div>
+<p>With more than two factors the argument is repeated: a product is zero if and only if at least one of the factors is. So \((x - 2)(x + 5) = 0\) is equivalent to “\(x - 2 = 0\) or \(x + 5 = 0\)”, and \(S = \{2, -5\}\). The “or” puts together the solutions of the individual factors.</p>
+<p>This explains why it pays to bring everything to one side and factor. It works in any degree, if you can find the factors:</p>
+\[ \begin{aligned} x^3 &= 4x \\ x^3 - 4x &= 0 \\ x(x + 2)(x - 2) &= 0 \end{aligned} \]
+<p>The solutions are \(0\), \(-2\) and \(2\).</p>
+<p><strong>The canceled factor.</strong> Now an equation where one is tempted to simplify:</p>
+\[ (x - 3)(x + 2) = 4(x - 3) \]
+<p>Dividing by \(x - 3\) we find \(x + 2 = 4\), that is, \(x = 2\). But 3 is a solution too: with \(x = 3\) both sides equal 0. It was lost because for \(x = 3\) the division was by zero. If instead we bring everything to one side and factor out, nothing is lost:</p>
+\[ \begin{aligned} (x - 3)(x + 2) - 4(x - 3) &= 0 \\ (x - 3)(x + 2 - 4) &= 0 \\ (x - 3)(x - 2) &= 0 \end{aligned} \]
+<p>The same calculation with letters gives the rule for common factors, because \(AC = BC\) is equivalent to \((A - B) \cdot C = 0\):</p>
+<div class="rule-box">
+  <p class="tag">Canceling a common factor</p>
+  \[ A \cdot C = B \cdot C \;\Leftrightarrow\; A = B \ \lor\ C = 0 \]
+  <p>The factor does not vanish: it becomes the second possibility.</p>
+</div>
+<p>For a fraction there is a similar rule: \(\frac{N}{D} = 0\) if and only if \(N = 0\) <em>and</em> \(D \neq 0\). Multiplying by \(D\), which is not zero, leaves \(N = 0\).</p>
+<p>Here are the steps met so far, with what they do to the solutions.</p>
+<div class="scroll">
+<table>
+  <tr><th>Operation on both sides</th><th>Direction</th><th>Solutions</th></tr>
+  <tr><td class="l">adding or subtracting the same quantity</td><td>\(\Leftrightarrow\)</td><td class="l">the same ones</td></tr>
+  <tr><td class="l">multiplying or dividing by a number other than 0</td><td>\(\Leftrightarrow\)</td><td class="l">the same ones</td></tr>
+  <tr><td class="l">multiplying by an expression that can be 0</td><td>\(\Rightarrow\)</td><td class="l">there may be more: compare them with the restrictions</td></tr>
+  <tr><td class="l">dividing by an expression that can be 0</td><td>\(\Leftarrow\)</td><td class="l">there may be fewer: the case 0 is treated separately</td></tr>
+  <tr><td class="l">squaring</td><td>\(\Rightarrow\)</td><td class="l">there may be more (Chapter 6)</td></tr>
+</table>
+</div>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-1-7" data-w="34.8"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 5% of the chapter</span></label>
+<h3 id="c04-1-8"><span class="n">1.8</span>Equations with other letters</h3>
+<p><strong>Isolating a letter in a formula.</strong> Degrees Fahrenheit are obtained from degrees Celsius with \(F = \frac{9}{5}C + 32\). To go back, treat \(C\) as the unknown and \(F\) as a known number. The moves are the same:</p>
+\[ \begin{aligned} F - 32 &= \tfrac{9}{5}C \\ C &= \tfrac{5}{9}(F - 32) \end{aligned} \]
+<p>If the letter appears more than once, gather it by factoring it out. The surface area of a box with edges \(a\), \(b\), \(c\) is \(S = 2ab + 2ac + 2bc\). To solve for \(a\):</p>
+\[ \begin{aligned} S - 2bc &= 2ab + 2ac \\ S - 2bc &= 2a(b + c) \\[4pt] a &= \frac{S - 2bc}{2(b + c)} \end{aligned} \]
+<p>The last step divides by \(2(b + c)\), which here is positive because \(b\) and \(c\) are lengths. With letters the question “am I dividing by zero?” must be asked every time, because the answer is not visible.</p>
+<p><strong>Discussing a parameter.</strong> Sometimes the extra letter is a number that is fixed but not specified, and the solution depends on it. Let us solve for \(x\):</p>
+\[ \begin{aligned} k(kx - 1) &= x - 1 \\ k^2x - k &= x - 1 \\ (k^2 - 1)x &= k - 1 \end{aligned} \]
+<p>This is the form \(ax = b\) of section 1.4, with \(a = k^2 - 1\). Before dividing we need to know whether it is zero, and it is for \(k = 1\) and for \(k = -1\). There are three cases.</p>
+<ul>
+  <li><strong>\(k \neq 1\) and \(k \neq -1\).</strong> We divide: \(x =\) \(\frac{k - 1}{(k + 1)(k - 1)} =\) \(\frac{1}{k + 1}\). One solution.</li>
+  <li><strong>\(k = 1\).</strong> The equation is \(0 \cdot x = 0\). Every number is a solution.</li>
+  <li><strong>\(k = -1\).</strong> The equation is \(0 \cdot x = -2\). No solution.</li>
+</ul>
+<p>This is what discussing means: listing the values of the parameter that make a step unlawful, and for each of them going back to look at the equation. Watch out for the last formula: \(\frac{1}{k + 1}\) for \(k = 1\) would give \(\frac{1}{2}\), which is only one of the infinitely many solutions.</p>
+<label class="fatto"><input type="checkbox" data-sez="c04-1-8" data-w="23.8"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 4% of the chapter</span></label>
+</section>
+
+<section id="problemi">
+<h2><span class="n">2</span>From words to equations</h2>
+
+<h3 id="c04-2-1"><span class="n">2.1</span>The same quantity written in two ways</h3>
+<p>Faced with a problem, the hard part is not solving the equation, it is writing it. An equation says that two expressions have the same value. So you have to look in the text for <strong>a quantity that can be written in two ways</strong>.</p>
+<p>Anna is three times as old as Bruno. In 10 years she will be twice as old as he is. How old are they?</p>
+<ul>
+  <li><strong>Unknown.</strong> \(x\) is Bruno's age today, in years.</li>
+  <li><strong>The other quantities, written with \(x\).</strong> Anna today: \(3x\). In 10 years: Anna \(3x + 10\), Bruno \(x + 10\).</li>
+  <li><strong>One quantity, two ways.</strong> Anna's age in 10 years is \(3x + 10\), starting from her age today. And it is \(2(x + 10)\), starting from Bruno's.</li>
+</ul>
+\[ 3x + 10 = 2(x + 10) \]
+<figure>
+<svg viewBox="0 0 410 130" role="img" aria-label="Two bars of equal length. Above: three x blocks and one 10 block. Below: two x blocks and two 10 blocks. Removing the common blocks leaves x above and 10 below."><text x="82" y="35" text-anchor="end">3x + 10</text><rect class="f1" x="90" y="14" width="78" height="32"/><text class="t1" x="129" y="35" text-anchor="middle">x</text><rect class="f1" x="168" y="14" width="78" height="32"/><text class="t1" x="207" y="35" text-anchor="middle">x</text><rect class="f2" x="246" y="14" width="78" height="32"/><text class="t2" x="285" y="35" text-anchor="middle">10</text><rect class="f1" x="324" y="14" width="78" height="32"/><text class="t1" x="363" y="35" text-anchor="middle">x</text><text x="82" y="83" text-anchor="end">2(x + 10)</text><rect class="f1" x="90" y="62" width="78" height="32"/><text class="t1" x="129" y="83" text-anchor="middle">x</text><rect class="f1" x="168" y="62" width="78" height="32"/><text class="t1" x="207" y="83" text-anchor="middle">x</text><rect class="f2" x="246" y="62" width="78" height="32"/><text class="t2" x="285" y="83" text-anchor="middle">10</text><rect class="f2" x="324" y="62" width="78" height="32"/><text class="t2" x="363" y="83" text-anchor="middle">10</text><line class="guide" x1="324" y1="4" x2="324" y2="104"/><path class="tick" d="M92 100 v6 H322 v-6"/><text class="small" x="207" y="121" text-anchor="middle">in common: 2x + 10</text><text class="t4" x="363" y="121" text-anchor="middle">x = 10</text></svg>
+<figcaption>Anna's age in 10 years, written in the two ways. The two bars are the same length. Removing the common pieces, \(2x\) and 10, leaves a block \(x\) above and a 10 below.</figcaption>
+</figure>
+<p>So \(x = 10\): Bruno is 10 and Anna is 30. <strong>Check against the text:</strong> 30 is three times 10; in 10 years they will be 40 and 20, and 40 is twice 20.</p>
+<p>Three things to keep in mind.</p>
+<ul>
+  <li><strong>The unknown can be chosen in different ways.</strong> If \(x\) were Anna's age, Bruno's would be \(\frac{x}{3}\) and the equation \(x + 10 = 2\left(\frac{x}{3} + 10\right)\). It gives \(x = 30\), the same answer with more awkward calculations. It is usually best to call \(x\) the quantity on which the others depend.</li>
+  <li><strong>The two sides measure the same thing.</strong> Euros equal to euros, years equal to years. If there are kilometers on one side and hours on the other, the equation is wrong even before you solve it.</li>
+  <li><strong>The check is made against the text</strong>, not against the equation. If the equation translates the problem badly, its solution satisfies it all the same.</li>
+</ul>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-2-1" data-w="6.6"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c04-2-2"><span class="n">2.2</span>Motion, mixtures, work</h3>
+<p>These three types of problem look different and have the same structure. There is a total quantity made of pieces, and each piece is a rate multiplied by how long it lasts.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>Rate</th><th>For how long</th><th>Quantity</th></tr>
+  <tr><th>Motion</th><td>km/h</td><td>hours</td><td>km</td></tr>
+  <tr><th>Mixtures</th><td>concentration</td><td>grams of solution</td><td>grams of salt</td></tr>
+  <tr><th>Work</th><td>part done in one hour</td><td>hours</td><td>part done</td></tr>
+</table>
+</div>
+<p>Quantities add. Rates in general do not, as we saw with average speed (Chapter 0, section 5.5).</p>
+<p><strong>Motion.</strong> Two stations are 380 km apart. At 9 a train leaves the first at 80 km/h. At 10 another leaves the second, heading toward the first, at 120 km/h. When do they meet?</p>
+<p>Let \(t\) be the travel time of the first train, in hours, up to the meeting. The second has traveled one hour less, \(t - 1\). At the moment they meet, the two stretches covered, put together, make up the whole distance.</p>
+<figure>
+<svg viewBox="0 0 440 104" role="img" aria-label="A 380 km segment divided at the meeting point: 200 km covered by the first train, 180 by the second."><defs><marker id="tr-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="tr-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="30" y="62" width="200" height="14"/><rect class="f2" x="230" y="62" width="180" height="14"/><line class="arc1" x1="34" y1="53" x2="224" y2="53" marker-end="url(#tr-1)"/><line class="arc" x1="406" y1="53" x2="236" y2="53" marker-end="url(#tr-2)"/><text x="130" y="30" text-anchor="middle">80 km/h for 2.5 hours</text><text class="t1" x="130" y="46" text-anchor="middle">200 km</text><text x="320" y="30" text-anchor="middle">120 km/h for 1.5 hours</text><text class="t2" x="320" y="46" text-anchor="middle">180 km</text><circle class="pt4" cx="230" cy="69" r="5"/><text class="t4" x="230" y="96" text-anchor="middle">meeting, 11:30</text><text class="small" x="30" y="96" text-anchor="start">leaves at 9</text><text class="small" x="410" y="96" text-anchor="end">leaves at 10</text></svg>
+<figcaption>At the moment of meeting, the two distances cover the 380 km without overlapping. To scale.</figcaption>
+</figure>
+\[ \begin{aligned} 80t + 120(t - 1) &= 380 \\ 200t &= 500 \\ t &= 2.5 \end{aligned} \]
+<p>Two and a half hours after 9: they meet at 11:30, 200 km from the first station. <strong>Check:</strong> \(80 \cdot 2.5 = 200\) and \(120 \cdot 1.5 = 180\), 380 in all.</p>
+<p><strong>Mixtures.</strong> I have 300 g of a solution containing 10% salt. How many grams of a 40% solution must I add to get to 20%?</p>
+<p>The quantity to write in two ways is the salt. If I add \(x\) grams, the salt is that of the two solutions added together; but it is also 20% of the mixture, which weighs \(300 + x\).</p>
+\[ \begin{aligned} 0.10 \cdot 300 + 0.40 \cdot x &= 0.20 \cdot (300 + x) \\ 30 + 0.4x &= 60 + 0.2x \\ 0.2x &= 30 \\ x &= 150 \end{aligned} \]
+<figure>
+<svg viewBox="0 0 424 218" role="img" aria-label="Two rectangles side by side: base 300 and height 10 percent, base x and height 40 percent. A line at 20 percent: what sticks out above it on the second fills the gap above the first."><defs><marker id="mi-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead3" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="48" y="146" width="240" height="40"/><rect class="f2" x="288" y="26" width="120" height="160"/><rect class="hole" x="48" y="106" width="240" height="40"/><rect class="hole" x="288" y="26" width="120" height="80"/><line class="curve4" x1="42" y1="106" x2="416" y2="106"/><text class="small" x="38" y="150" text-anchor="end">10%</text><text class="t4" x="38" y="110" text-anchor="end">20%</text><text class="small" x="280" y="37" text-anchor="end">40%</text><text class="t3" x="168" y="131" text-anchor="middle">gap: 300 · 10</text><text class="t3" x="348" y="71" text-anchor="middle">x · 20</text><text class="t1" x="168" y="171" text-anchor="middle">salt: 300 · 10%</text><path class="arc3" d="M302.0 50 Q260.0 34 240.0 102" marker-end="url(#mi-1)"/><path class="tick" d="M49 190 v6 H287 v-6"/><path class="tick" d="M289 190 v6 H407 v-6"/><text x="168" y="212" text-anchor="middle">300 g</text><text x="348" y="212" text-anchor="middle">x grams</text></svg>
+<figcaption>Base: the grams of solution. Height: the concentration. The area is the salt. Mixing levels everything off at 20%: the piece sticking out on the right fills the gap on the left, so the two areas with the dashed red border are equal.</figcaption>
+</figure>
+<p>The figure gives the same result by another route. The gap is \(300 \cdot 10\), the excess is \(x \cdot 20\). They are equal if \(x = 150\): less is needed of the solution that is farther from the final concentration.</p>
+<p><strong>Work.</strong> One tap fills a tank in 6 hours, a second one in 4 hours. The first is opened, and one hour later the second as well. How much longer does it take?</p>
+<p>Adding 6 and 4 makes no sense: together they must take less than 4 hours. What you add are the parts of the tank filled, that is, you switch to rates. In one hour the first fills \(\frac{1}{6}\) of the tank, the second \(\frac{1}{4}\). If \(x\) is the number of hours with both open, the first works for \(x + 1\) hours.</p>
+\[ \begin{aligned} \frac{x + 1}{6} + \frac{x}{4} &= 1 \\[4pt] 2(x + 1) + 3x &= 12 \\ 5x &= 10 \\ x &= 2 \end{aligned} \]
+<figure>
+<svg viewBox="0 0 372 192" role="img" aria-label="Three tanks divided into 12 layers. After one hour 2 layers are full, after two hours 7, after three hours 12. In each hour 2 layers come from the first tap and, from the second hour on, 3 from the second."><rect class="f1" x="14" y="135" width="96" height="11"/><rect class="f1" x="14" y="124" width="96" height="11"/><rect class="tick" x="14" y="113" width="96" height="11"/><rect class="tick" x="14" y="102" width="96" height="11"/><rect class="tick" x="14" y="91" width="96" height="11"/><rect class="tick" x="14" y="80" width="96" height="11"/><rect class="tick" x="14" y="69" width="96" height="11"/><rect class="tick" x="14" y="58" width="96" height="11"/><rect class="tick" x="14" y="47" width="96" height="11"/><rect class="tick" x="14" y="36" width="96" height="11"/><rect class="tick" x="14" y="25" width="96" height="11"/><rect class="tick" x="14" y="14" width="96" height="11"/><text class="small" x="62" y="166" text-anchor="middle">after 1 hour</text><text x="62" y="184" text-anchor="middle">2 out of 12</text><rect class="f1" x="138" y="135" width="96" height="11"/><rect class="f1" x="138" y="124" width="96" height="11"/><rect class="f1" x="138" y="113" width="96" height="11"/><rect class="f1" x="138" y="102" width="96" height="11"/><rect class="f2" x="138" y="91" width="96" height="11"/><rect class="f2" x="138" y="80" width="96" height="11"/><rect class="f2" x="138" y="69" width="96" height="11"/><rect class="tick" x="138" y="58" width="96" height="11"/><rect class="tick" x="138" y="47" width="96" height="11"/><rect class="tick" x="138" y="36" width="96" height="11"/><rect class="tick" x="138" y="25" width="96" height="11"/><rect class="tick" x="138" y="14" width="96" height="11"/><text class="small" x="186" y="166" text-anchor="middle">after 2 hours</text><text x="186" y="184" text-anchor="middle">7 out of 12</text><rect class="f1" x="262" y="135" width="96" height="11"/><rect class="f1" x="262" y="124" width="96" height="11"/><rect class="f1" x="262" y="113" width="96" height="11"/><rect class="f1" x="262" y="102" width="96" height="11"/><rect class="f2" x="262" y="91" width="96" height="11"/><rect class="f2" x="262" y="80" width="96" height="11"/><rect class="f2" x="262" y="69" width="96" height="11"/><rect class="f1" x="262" y="58" width="96" height="11"/><rect class="f1" x="262" y="47" width="96" height="11"/><rect class="f2" x="262" y="36" width="96" height="11"/><rect class="f2" x="262" y="25" width="96" height="11"/><rect class="f2" x="262" y="14" width="96" height="11"/><text class="small" x="310" y="166" text-anchor="middle">after 3 hours</text><text class="t4" x="310" y="184" text-anchor="middle">12 out of 12</text></svg>
+<figcaption>The same tank after 1, 2 and 3 hours, divided into twelfths. In one hour the first tap fills 2 of them (blue), the second 3 (yellow). After one hour alone and two together: \(2 + 5 + 5 = 12\).</figcaption>
+</figure>
+<p>The 1 on the right is the whole tank: it is the quantity written in the second way.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-2-2" data-w="30.2"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 5% of the chapter</span></label>
+<h3 id="c04-2-3"><span class="n">2.3</span>Does the solution of the equation answer the problem?</h3>
+<p>The equation contains only part of what the text says. The rest (it is a whole number, it is positive, it does not exceed a certain limit) has to be checked afterwards.</p>
+<p><strong>A number that will not do.</strong> In a parking lot there are 40 vehicles, cars and motorcycles, and 135 wheels. How many cars? With \(x\) cars there are \(40 - x\) motorcycles:</p>
+\[ \begin{aligned} 4x + 2(40 - x) &= 135 \\ 2x &= 55 \\ x &= 27.5 \end{aligned} \]
+<p>The equation has a solution, the problem does not. The reason could be seen beforehand: cars and motorcycles have an even number of wheels, so the total cannot be 135. Either the data are wrong, or there is a vehicle with three wheels.</p>
+<p><strong>A number that seems not to do.</strong> A father is 44, his son is 16. In how many years will the father be three times as old as the son?</p>
+\[ \begin{aligned} 44 + x &= 3(16 + x) \\ 44 + x &= 48 + 3x \\ x &= -2 \end{aligned} \]
+<p>A negative answer should not be thrown away at once: it has to be interpreted. “In \(-2\) years” means two years ago. Indeed they were 42 and 14. The answer is: it will not happen, it has already happened.</p>
+<p>The same \(-2\) would have to be discarded if \(x\) were a length or a number of people. What decides is the meaning of the unknown, and that is why it must be written down at the start.</p>
+<div class="rule-box">
+  <p class="tag">In practice</p>
+  <p>Write down what \(x\) is and in what unit. Write the other quantities with \(x\). Look for a quantity that can be written in two ways. Solve. Go back to the text: does the number make sense, does it satisfy every sentence, does it answer the question asked?</p>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c04-2-3" data-w="11.5"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+</section>
+
+<section id="disequazioni">
+<h2><span class="n">3</span>Inequalities</h2>
+
+<h3 id="c04-3-1"><span class="n">3.1</span>The solutions form an interval</h3>
+<p>Back to the pool. The most useful question is not when the amounts are equal, it is when the card pays off:</p>
+\[ 5x > 2x + 12 \]
+<p>This is an <strong>inequality</strong> with an unknown, and it too is a question. The solutions are the numbers that make it true.</p>
+<figure>
+<svg viewBox="0 0 382 342" role="img" aria-label="The two cost lines. To the right of 4 the line 5x is above the line 2x+12. Below, on the number line, the stretch to the right of 4, with 4 excluded."><line class="gridline" x1="37" y1="253" x2="37" y2="37"/><line class="gridline" x1="81" y1="253" x2="81" y2="37"/><line class="gridline" x1="125" y1="253" x2="125" y2="37"/><line class="gridline" x1="169" y1="253" x2="169" y2="37"/><line class="gridline" x1="213" y1="253" x2="213" y2="37"/><line class="gridline" x1="257" y1="253" x2="257" y2="37"/><line class="gridline" x1="301" y1="253" x2="301" y2="37"/><line class="gridline" x1="345" y1="253" x2="345" y2="37"/><line class="gridline" x1="37" y1="253" x2="345" y2="253"/><line class="gridline" x1="37" y1="193" x2="345" y2="193"/><line class="gridline" x1="37" y1="133" x2="345" y2="133"/><line class="gridline" x1="37" y1="73" x2="345" y2="73"/><polygon class="res" points="213,133 214.65,131.88 216.3,130.75 217.95,129.62 219.6,128.5 221.25,127.38 222.9,126.25 224.55,125.12 226.2,124 227.85,122.88 229.5,121.75 231.15,120.62 232.8,119.5 234.45,118.38 236.1,117.25 237.75,116.12 239.4,115 241.05,113.88 242.7,112.75 244.35,111.62 246,110.5 247.65,109.38 249.3,108.25 250.95,107.12 252.6,106 254.25,104.88 255.9,103.75 257.55,102.62 259.2,101.5 260.85,100.38 262.5,99.25 264.15,98.12 265.8,97 267.45,95.88 269.1,94.75 270.75,93.62 272.4,92.5 274.05,91.38 275.7,90.25 277.35,89.12 279,88 280.65,86.88 282.3,85.75 283.95,84.62 285.6,83.5 287.25,82.38 288.9,81.25 290.55,80.12 292.2,79 293.85,77.88 295.5,76.75 297.15,75.62 298.8,74.5 300.45,73.38 302.1,72.25 303.75,71.12 305.4,70 307.05,68.88 308.7,67.75 310.35,66.62 312,65.5 313.65,64.38 315.3,63.25 316.95,62.12 318.6,61 320.25,59.88 321.9,58.75 323.55,57.62 325.2,56.5 326.85,55.38 328.5,54.25 330.15,53.12 331.8,52 333.45,50.88 335.1,49.75 336.75,48.62 338.4,47.5 340.05,46.38 341.7,45.25 343.35,44.12 345,43 345,97 343.35,97.45 341.7,97.9 340.05,98.35 338.4,98.8 336.75,99.25 335.1,99.7 333.45,100.15 331.8,100.6 330.15,101.05 328.5,101.5 326.85,101.95 325.2,102.4 323.55,102.85 321.9,103.3 320.25,103.75 318.6,104.2 316.95,104.65 315.3,105.1 313.65,105.55 312,106 310.35,106.45 308.7,106.9 307.05,107.35 305.4,107.8 303.75,108.25 302.1,108.7 300.45,109.15 298.8,109.6 297.15,110.05 295.5,110.5 293.85,110.95 292.2,111.4 290.55,111.85 288.9,112.3 287.25,112.75 285.6,113.2 283.95,113.65 282.3,114.1 280.65,114.55 279,115 277.35,115.45 275.7,115.9 274.05,116.35 272.4,116.8 270.75,117.25 269.1,117.7 267.45,118.15 265.8,118.6 264.15,119.05 262.5,119.5 260.85,119.95 259.2,120.4 257.55,120.85 255.9,121.3 254.25,121.75 252.6,122.2 250.95,122.65 249.3,123.1 247.65,123.55 246,124 244.35,124.45 242.7,124.9 241.05,125.35 239.4,125.8 237.75,126.25 236.1,126.7 234.45,127.15 232.8,127.6 231.15,128.05 229.5,128.5 227.85,128.95 226.2,129.4 224.55,129.85 222.9,130.3 221.25,130.75 219.6,131.2 217.95,131.65 216.3,132.1 214.65,132.55 213,133"/><defs><marker id="co-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="29" y1="253" x2="359" y2="253" marker-end="url(#co-a)"/><line class="axis" x1="37" y1="261" x2="37" y2="23" marker-end="url(#co-a)"/><text class="v" x="357" y="270" text-anchor="middle"></text><text class="v" x="25" y="29" text-anchor="middle">€</text><line class="tick" x1="81" y1="249" x2="81" y2="257"/><text class="small" x="81" y="270" text-anchor="middle">1</text><line class="tick" x1="125" y1="249" x2="125" y2="257"/><text class="small" x="125" y="270" text-anchor="middle">2</text><line class="tick" x1="169" y1="249" x2="169" y2="257"/><text class="small" x="169" y="270" text-anchor="middle">3</text><line class="tick" x1="213" y1="249" x2="213" y2="257"/><text class="small" x="213" y="270" text-anchor="middle">4</text><line class="tick" x1="257" y1="249" x2="257" y2="257"/><text class="small" x="257" y="270" text-anchor="middle">5</text><line class="tick" x1="301" y1="249" x2="301" y2="257"/><text class="small" x="301" y="270" text-anchor="middle">6</text><line class="tick" x1="345" y1="249" x2="345" y2="257"/><text class="small" x="345" y="270" text-anchor="middle">7</text><line class="tick" x1="33" y1="193" x2="41" y2="193"/><text class="small" x="29" y="197" text-anchor="end">10</text><line class="tick" x1="33" y1="133" x2="41" y2="133"/><text class="small" x="29" y="137" text-anchor="end">20</text><line class="tick" x1="33" y1="73" x2="41" y2="73"/><text class="small" x="29" y="77" text-anchor="end">30</text><line class="curve" x1="37" y1="253" x2="345" y2="43"/><line class="curve2" x1="37" y1="181" x2="345" y2="97"/><text class="t1" x="303.2" y="49" text-anchor="end">5x</text><text class="t2" x="342.8" y="129.6" text-anchor="end">2x + 12</text><text class="small" x="345" y="285" text-anchor="end">visits</text><line class="guide" x1="213" y1="253" x2="213" y2="133"/><line class="guide" x1="213" y1="275" x2="213" y2="306"/><circle class="pt4" cx="213" cy="133" r="4"/><line class="axis" x1="25" y1="312" x2="357" y2="312"/><line class="tick" x1="37" y1="307" x2="37" y2="317"/><line class="tick" x1="81" y1="307" x2="81" y2="317"/><line class="tick" x1="125" y1="307" x2="125" y2="317"/><line class="tick" x1="169" y1="307" x2="169" y2="317"/><line class="tick" x1="213" y1="307" x2="213" y2="317"/><line class="tick" x1="257" y1="307" x2="257" y2="317"/><line class="tick" x1="301" y1="307" x2="301" y2="317"/><line class="tick" x1="345" y1="307" x2="345" y2="317"/><text class="small" x="37" y="332" text-anchor="middle">0</text><text class="small" x="81" y="332" text-anchor="middle">1</text><text class="small" x="125" y="332" text-anchor="middle">2</text><text class="small" x="169" y="332" text-anchor="middle">3</text><text class="small" x="213" y="332" text-anchor="middle">4</text><text class="small" x="257" y="332" text-anchor="middle">5</text><text class="small" x="301" y="332" text-anchor="middle">6</text><text class="small" x="345" y="332" text-anchor="middle">7</text><line class="band4" x1="213" y1="312" x2="357" y2="312"/><circle class="vuoto4" cx="213" cy="312" r="5"/><text class="t4" x="279" y="301" text-anchor="middle">x &gt; 4</text></svg>
+<figcaption>The same two lines as in section 1.1. Where the blue one is above the yellow one, you spend more without the card. This happens for all values to the right of 4: at the bottom, on the number line, it is the green ray.</figcaption>
+</figure>
+<p>A first-degree equation has one solution. A first-degree inequality has infinitely many, and they form an interval (Chapter 1, section 1.5): here \(S = (4, +\infty)\). With 4 visits the amounts are equal, so 4 is excluded. If the question were “\(5x \geq 2x + 12\)”, 4 would be included: \(S = [4, +\infty)\).</p>
+<p>The 4, that is, the solution of the equation, is the boundary between the numbers that work and those that do not. The problem adds that visits are whole numbers: the card pays off from 5 up.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-3-1" data-w="4.2"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c04-3-2"><span class="n">3.2</span>Why the inequality reverses</h3>
+<p>An inequality is solved like an equation, with steps that can be undone. But we need to understand which operations respect order.</p>
+<p>\(A &lt; B\) means that \(A\) is to the left of \(B\), that is, that the difference \(B - A\) is positive. So it is enough to look at what happens to the difference.</p>
+<ul>
+  <li><strong>Adding \(c\) to both sides.</strong> \((B + c) - (A + c) = B - A\). The difference is the same: the order stays. The whole line slides, nobody overtakes anybody.</li>
+  <li><strong>Multiplying by \(c\).</strong> \(cB - cA = c(B - A)\). The number \(B - A\) is positive, so the product has the sign of \(c\). If \(c\) is positive the difference stays positive: \(cA &lt; cB\). If \(c\) is negative it becomes negative: \(cA > cB\).</li>
+</ul>
+<figure>
+<svg viewBox="0 0 440 182" role="img" aria-label="Two pairs of number lines. On the left 1 and 2 go to 2 and 4, in the same order. On the right they go to −2 and −4, in swapped order."><defs><marker id="ve-0g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="grigio" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="ve-01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="ve-02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="16" y1="40" x2="204" y2="40"/><line class="tick" x1="30" y1="36" x2="30" y2="44"/><line class="tick" x1="50" y1="36" x2="50" y2="44"/><line class="tick" x1="70" y1="36" x2="70" y2="44"/><line class="tick" x1="90" y1="36" x2="90" y2="44"/><line class="tick" x1="110" y1="36" x2="110" y2="44"/><line class="tick" x1="130" y1="36" x2="130" y2="44"/><line class="tick" x1="150" y1="36" x2="150" y2="44"/><line class="tick" x1="170" y1="36" x2="170" y2="44"/><line class="tick" x1="190" y1="36" x2="190" y2="44"/><line class="axis" x1="16" y1="130" x2="204" y2="130"/><line class="tick" x1="30" y1="126" x2="30" y2="134"/><line class="tick" x1="50" y1="126" x2="50" y2="134"/><line class="tick" x1="70" y1="126" x2="70" y2="134"/><line class="tick" x1="90" y1="126" x2="90" y2="134"/><line class="tick" x1="110" y1="126" x2="110" y2="134"/><line class="tick" x1="130" y1="126" x2="130" y2="134"/><line class="tick" x1="150" y1="126" x2="150" y2="134"/><line class="tick" x1="170" y1="126" x2="170" y2="134"/><line class="tick" x1="190" y1="126" x2="190" y2="134"/><line class="tick" x1="90" y1="45" x2="70" y2="124" marker-end="url(#ve-0g)"/><text class="small" x="90" y="31" text-anchor="middle">−1</text><text class="small" x="70" y="149" text-anchor="middle">−2</text><line class="tick" x1="110" y1="45" x2="110" y2="124" marker-end="url(#ve-0g)"/><text class="small" x="110" y="31" text-anchor="middle">0</text><text class="small" x="110" y="149" text-anchor="middle">0</text><line class="arc1" x1="130" y1="45" x2="150" y2="124" marker-end="url(#ve-01)"/><text class="t1" x="130" y="31" text-anchor="middle">1</text><text class="t1" x="150" y="149" text-anchor="middle">2</text><line class="arc" x1="150" y1="45" x2="190" y2="124" marker-end="url(#ve-02)"/><text class="t2" x="150" y="31" text-anchor="middle">2</text><text class="t2" x="190" y="149" text-anchor="middle">4</text><text class="big" x="110" y="14" text-anchor="middle">multiply by 2</text><defs><marker id="ve-1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="grigio" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="ve-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="ve-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="236" y1="40" x2="424" y2="40"/><line class="tick" x1="250" y1="36" x2="250" y2="44"/><line class="tick" x1="270" y1="36" x2="270" y2="44"/><line class="tick" x1="290" y1="36" x2="290" y2="44"/><line class="tick" x1="310" y1="36" x2="310" y2="44"/><line class="tick" x1="330" y1="36" x2="330" y2="44"/><line class="tick" x1="350" y1="36" x2="350" y2="44"/><line class="tick" x1="370" y1="36" x2="370" y2="44"/><line class="tick" x1="390" y1="36" x2="390" y2="44"/><line class="tick" x1="410" y1="36" x2="410" y2="44"/><line class="axis" x1="236" y1="130" x2="424" y2="130"/><line class="tick" x1="250" y1="126" x2="250" y2="134"/><line class="tick" x1="270" y1="126" x2="270" y2="134"/><line class="tick" x1="290" y1="126" x2="290" y2="134"/><line class="tick" x1="310" y1="126" x2="310" y2="134"/><line class="tick" x1="330" y1="126" x2="330" y2="134"/><line class="tick" x1="350" y1="126" x2="350" y2="134"/><line class="tick" x1="370" y1="126" x2="370" y2="134"/><line class="tick" x1="390" y1="126" x2="390" y2="134"/><line class="tick" x1="410" y1="126" x2="410" y2="134"/><line class="tick" x1="310" y1="45" x2="370" y2="124" marker-end="url(#ve-1g)"/><text class="small" x="310" y="31" text-anchor="middle">−1</text><text class="small" x="370" y="149" text-anchor="middle">2</text><line class="tick" x1="330" y1="45" x2="330" y2="124" marker-end="url(#ve-1g)"/><text class="small" x="330" y="31" text-anchor="middle">0</text><text class="small" x="330" y="149" text-anchor="middle">0</text><line class="arc1" x1="350" y1="45" x2="290" y2="124" marker-end="url(#ve-11)"/><text class="t1" x="350" y="31" text-anchor="middle">1</text><text class="t1" x="290" y="149" text-anchor="middle">−2</text><line class="arc" x1="370" y1="45" x2="250" y2="124" marker-end="url(#ve-12)"/><text class="t2" x="370" y="31" text-anchor="middle">2</text><text class="t2" x="250" y="149" text-anchor="middle">−4</text><text class="big" x="330" y="14" text-anchor="middle">multiply by −2</text><text x="110" y="172" text-anchor="middle">1 &lt; 2 becomes 2 &lt; 4</text><text x="330" y="172" text-anchor="middle">1 &lt; 2 becomes −2 &gt; −4</text></svg>
+<figcaption>Each number on the upper line goes to its product, below. Multiplying by 2, distances double and the order stays. Multiplying by \(-2\), all the arrows cross: every pair swaps places.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Principles for inequalities</p>
+  \[ \begin{aligned} A &lt; B &\;{}\Leftrightarrow{}\; A + c &lt; B + c \\ A &lt; B &\;{}\Leftrightarrow{}\; cA &lt; cB \quad \text{ if } c > 0 \\ A &lt; B &\;{}\Leftrightarrow{}\; cA > cB \quad \text{ if } c &lt; 0 \end{aligned} \]
+  <p>They also hold with \(\leq\). They are equivalences: to go back you multiply by \(\frac{1}{c}\), which has the same sign as \(c\).</p>
+</div>
+<p>The inequality reverses only when you multiply or divide by a negative number. “Moving a term” is an addition, and never reverses it.</p>
+<p>If you wish, you can do without the rule. For \(-3x &lt; 12\), add \(3x\) to both sides and subtract 12 from both, then divide by a positive number:</p>
+\[ \begin{aligned} -12 &&lt; 3x \\ -4 &&lt; x \end{aligned} \]
+<p>It is the same result you get by dividing by \(-3\) and reversing the inequality, \(x > -4\). The rule is a shortcut for these two steps.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-3-2" data-w="15.2"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-3-3"><span class="n">3.3</span>Solving an inequality</h3>
+<p>Let us put the two principles together on a complete case:</p>
+\[ \frac{x}{2} - \frac{2x - 1}{3} &lt; 1 \]
+<p>The procedure is the same as for equations. Multiply by 6, which is positive:</p>
+\[ \begin{aligned} 3x - 2(2x - 1) &&lt; 6 \\ 3x - 4x + 2 &&lt; 6 \\ -x &&lt; 4 \\ x &> -4 \end{aligned} \]
+<p>Only the last step reverses the inequality, because it multiplies by \(-1\). \(S = (-4, +\infty)\).</p>
+<p><strong>Check.</strong> There are infinitely many solutions and they cannot all be tried. Three trials are enough:</p>
+<ul>
+  <li>the boundary, \(-4\), must give equality: \(-2 - (-3) = 1\);</li>
+  <li>a number inside, for example 0, must give a true sentence: \(\frac{1}{3} &lt; 1\);</li>
+  <li>a number outside, for example \(-10\), must give a false one: \(-5 - (-7) = 2\), which is not less than 1.</li>
+</ul>
+<p>The first catches calculation errors, the other two catch errors in the direction of the inequality.</p>
+<p><strong>When \(x\) disappears.</strong> From \(2x + 3 &lt; 2x + 5\) we are left with \(3 &lt; 5\), true: \(S = \mathbb{R}\). From \(2x + 5 &lt; 2x + 3\) we are left with \(5 &lt; 3\), false: \(S = \varnothing\).</p>
+<p><strong>When the coefficient is a letter.</strong> For \(kx > 1\) it is not enough to know whether \(k\) is zero: we need its sign.</p>
+<ul>
+  <li>\(k > 0\): \(x > \frac{1}{k}\).</li>
+  <li>\(k &lt; 0\): \(x &lt; \frac{1}{k}\).</li>
+  <li>\(k = 0\): \(0 > 1\), no solution.</li>
+</ul>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-3-3" data-w="11.9"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-3-4"><span class="n">3.4</span>Systems of inequalities</h3>
+<p>A <strong>system</strong> requires several conditions to be true together. It is an “and”, so the set of solutions is the <strong>intersection</strong> (Chapter 1, section 3.2). It is written with a brace:</p>
+\[ \begin{cases} 2x + 1 > -3 \\ 3x - 2 \leq x + 4 \end{cases} \]
+<p>The two inequalities are solved separately: \(x > -2\) and \(x \leq 3\).</p>
+<figure>
+<svg viewBox="0 0 404 152" role="img" aria-label="Three number lines. At the top the stretch to the right of −2, in the middle the stretch up to 3 included, at the bottom the common part: from −2 excluded to 3 included."><line class="guide" x1="173.45" y1="22" x2="173.45" y2="124"/><line class="guide" x1="302.55" y1="22" x2="302.55" y2="124"/><line class="axis" x1="84" y1="34" x2="392" y2="34"/><line class="tick" x1="96" y1="31" x2="96" y2="37"/><line class="tick" x1="121.82" y1="31" x2="121.82" y2="37"/><line class="tick" x1="147.64" y1="31" x2="147.64" y2="37"/><line class="tick" x1="173.45" y1="31" x2="173.45" y2="37"/><line class="tick" x1="199.27" y1="31" x2="199.27" y2="37"/><line class="tick" x1="225.09" y1="31" x2="225.09" y2="37"/><line class="tick" x1="250.91" y1="31" x2="250.91" y2="37"/><line class="tick" x1="276.73" y1="31" x2="276.73" y2="37"/><line class="tick" x1="302.55" y1="31" x2="302.55" y2="37"/><line class="tick" x1="328.36" y1="31" x2="328.36" y2="37"/><line class="tick" x1="354.18" y1="31" x2="354.18" y2="37"/><line class="tick" x1="380" y1="31" x2="380" y2="37"/><line class="band1" x1="173.45" y1="34" x2="390.33" y2="34"/><circle class="vuoto1" cx="173.45" cy="34" r="5"/><text class="t1" x="8" y="39" text-anchor="start">x &gt; −2</text><line class="axis" x1="84" y1="76" x2="392" y2="76"/><line class="tick" x1="96" y1="73" x2="96" y2="79"/><line class="tick" x1="121.82" y1="73" x2="121.82" y2="79"/><line class="tick" x1="147.64" y1="73" x2="147.64" y2="79"/><line class="tick" x1="173.45" y1="73" x2="173.45" y2="79"/><line class="tick" x1="199.27" y1="73" x2="199.27" y2="79"/><line class="tick" x1="225.09" y1="73" x2="225.09" y2="79"/><line class="tick" x1="250.91" y1="73" x2="250.91" y2="79"/><line class="tick" x1="276.73" y1="73" x2="276.73" y2="79"/><line class="tick" x1="302.55" y1="73" x2="302.55" y2="79"/><line class="tick" x1="328.36" y1="73" x2="328.36" y2="79"/><line class="tick" x1="354.18" y1="73" x2="354.18" y2="79"/><line class="tick" x1="380" y1="73" x2="380" y2="79"/><line class="band" x1="85.67" y1="76" x2="302.55" y2="76"/><circle class="pieno2" cx="302.55" cy="76" r="5"/><text class="t2" x="8" y="81" text-anchor="start">x ≤ 3</text><line class="axis" x1="84" y1="124" x2="392" y2="124"/><line class="tick" x1="96" y1="121" x2="96" y2="127"/><line class="tick" x1="121.82" y1="121" x2="121.82" y2="127"/><line class="tick" x1="147.64" y1="121" x2="147.64" y2="127"/><line class="tick" x1="173.45" y1="121" x2="173.45" y2="127"/><line class="tick" x1="199.27" y1="121" x2="199.27" y2="127"/><line class="tick" x1="225.09" y1="121" x2="225.09" y2="127"/><line class="tick" x1="250.91" y1="121" x2="250.91" y2="127"/><line class="tick" x1="276.73" y1="121" x2="276.73" y2="127"/><line class="tick" x1="302.55" y1="121" x2="302.55" y2="127"/><line class="tick" x1="328.36" y1="121" x2="328.36" y2="127"/><line class="tick" x1="354.18" y1="121" x2="354.18" y2="127"/><line class="tick" x1="380" y1="121" x2="380" y2="127"/><text class="small" x="96" y="144" text-anchor="middle">−5</text><text class="small" x="121.82" y="144" text-anchor="middle">−4</text><text class="small" x="147.64" y="144" text-anchor="middle">−3</text><text class="small" x="173.45" y="144" text-anchor="middle">−2</text><text class="small" x="199.27" y="144" text-anchor="middle">−1</text><text class="small" x="225.09" y="144" text-anchor="middle">0</text><text class="small" x="250.91" y="144" text-anchor="middle">1</text><text class="small" x="276.73" y="144" text-anchor="middle">2</text><text class="small" x="302.55" y="144" text-anchor="middle">3</text><text class="small" x="328.36" y="144" text-anchor="middle">4</text><text class="small" x="354.18" y="144" text-anchor="middle">5</text><text class="small" x="380" y="144" text-anchor="middle">6</text><line class="band4" x1="173.45" y1="124" x2="302.55" y2="124"/><circle class="vuoto4" cx="173.45" cy="124" r="5"/><circle class="pieno4" cx="302.55" cy="124" r="5"/><text class="t4" x="8" y="129" text-anchor="start">together</text></svg>
+<figcaption>In blue the solutions of the first, in yellow those of the second. In green the numbers covered by both. Filled dot: endpoint included. Empty dot: excluded.</figcaption>
+</figure>
+<p>\(S = (-2, 3]\). If the two stretches do not overlap, as in “\(x &lt; 1\) and \(x > 3\)”, the system is inconsistent and \(S = \varnothing\).</p>
+<p>A double inequality is a system written on one line. \(-1 \leq 2x + 3 &lt; 9\) means \(-1 \leq 2x + 3\) and \(2x + 3 &lt; 9\). If \(x\) is only in the middle, you can operate on the three parts together:</p>
+\[ \begin{aligned} -1 \leq 2x + 3 &&lt; 9 \\ -4 \leq 2x &&lt; 6 \\ -2 \leq x &&lt; 3 \end{aligned} \]
+
+<label class="fatto"><input type="checkbox" data-sez="c04-3-4" data-w="11.6"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-3-5"><span class="n">3.5</span>The sign of a product</h3>
+<p>This inequality is not of the first degree, but it comes down to the first degree:</p>
+\[ (x + 2)(x - 1) > 0 \]
+<p>There is no need to expand. A product of two numbers is positive when they have the same sign, and the sign of each factor is a first-degree inequality. There are two possibilities:</p>
+<ul>
+  <li>both positive: \(x > -2\) and \(x > 1\), that is, \(x > 1\);</li>
+  <li>both negative: \(x &lt; -2\) and \(x &lt; 1\), that is, \(x &lt; -2\).</li>
+</ul>
+<p>Either the first <em>or</em> the second will do: \(S = (-\infty, -2) \cup (1, +\infty)\).</p>
+<p>With three factors there are four combinations, with four factors eight. It is better to arrange the signs in a chart, which handles them all together. For</p>
+\[ (x + 2)(x - 1)(4 - x) \geq 0 \]
+<p>we look for where each factor is positive:</p>
+\[ \begin{aligned} x + 2 > 0 &\;{}\Leftrightarrow{}\; x > -2 \\ x - 1 > 0 &\;{}\Leftrightarrow{}\; x > 1 \\ 4 - x > 0 &\;{}\Leftrightarrow{}\; x &lt; 4 \end{aligned} \]
+<p>The three zeros, \(-2\), 1 and 4, divide the line into four stretches. Within a stretch no factor changes sign, so the product does not either.</p>
+<figure>
+<svg viewBox="0 0 438 174" role="img" aria-label="Sign chart for x+2, x−1 and 4−x on the four stretches separated by −2, 1 and 4. The product is positive to the left of −2 and between 1 and 4."><rect class="res" x="96" y="136" width="82" height="30"/><rect class="res" x="260" y="136" width="82" height="30"/><line class="axis" x1="92" y1="34" x2="432" y2="34"/><text x="178" y="22" text-anchor="middle">−2</text><text x="260" y="22" text-anchor="middle">1</text><text x="342" y="22" text-anchor="middle">4</text><line class="tick" x1="178" y1="29" x2="178" y2="168"/><line class="tick" x1="260" y1="29" x2="260" y2="168"/><line class="tick" x1="342" y1="29" x2="342" y2="168"/><text x="6" y="58" text-anchor="start">x + 2</text><text class="big" x="137" y="58" text-anchor="middle">−</text><text class="big" x="219" y="58" text-anchor="middle">+</text><text class="big" x="301" y="58" text-anchor="middle">+</text><text class="big" x="383" y="58" text-anchor="middle">+</text><circle class="f0" cx="178" cy="53" r="8"/><text class="small" x="178" y="57.5" text-anchor="middle">0</text><text x="6" y="90" text-anchor="start">x − 1</text><text class="big" x="137" y="90" text-anchor="middle">−</text><text class="big" x="219" y="90" text-anchor="middle">−</text><text class="big" x="301" y="90" text-anchor="middle">+</text><text class="big" x="383" y="90" text-anchor="middle">+</text><circle class="f0" cx="260" cy="85" r="8"/><text class="small" x="260" y="89.5" text-anchor="middle">0</text><text x="6" y="122" text-anchor="start">4 − x</text><text class="big" x="137" y="122" text-anchor="middle">+</text><text class="big" x="219" y="122" text-anchor="middle">+</text><text class="big" x="301" y="122" text-anchor="middle">+</text><text class="big" x="383" y="122" text-anchor="middle">−</text><circle class="f0" cx="342" cy="117" r="8"/><text class="small" x="342" y="121.5" text-anchor="middle">0</text><line class="axis" x1="6" y1="136" x2="432" y2="136"/><text class="t4" x="6" y="157" text-anchor="start">product</text><text class="big" x="137" y="157" text-anchor="middle">+</text><text class="big" x="219" y="157" text-anchor="middle">−</text><text class="big" x="301" y="157" text-anchor="middle">+</text><text class="big" x="383" y="157" text-anchor="middle">−</text><circle class="f0" cx="178" cy="152" r="8"/><text class="small" x="178" y="156.5" text-anchor="middle">0</text><circle class="f0" cx="260" cy="152" r="8"/><text class="small" x="260" y="156.5" text-anchor="middle">0</text><circle class="f0" cx="342" cy="152" r="8"/><text class="small" x="342" y="156.5" text-anchor="middle">0</text></svg>
+<figcaption>One row for each factor. In each column count the minus signs: if there is an even number of them the product is positive, if an odd number it is negative. The 0 marks where a factor vanishes.</figcaption>
+</figure>
+<p>\(S = (-\infty, -2] \cup [1, 4]\). The zeros are included because the requirement is \(\geq\); with \(>\) they would be excluded.</p>
+<p>The third factor has first the plus and then the minus, because the coefficient of \(x\) is negative. To avoid mistakes, solve “factor greater than zero” instead of relying on memory.</p>
+<p>The chart works only if there is a product on one side and zero on the other. It is the same situation as in section 1.7: from the signs of the factors you can tell whether a product is greater than 0, not whether it is greater than 5.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-3-5" data-w="13.8"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-3-6"><span class="n">3.6</span>Rational inequalities</h3>
+<p>Now the unknown is also in the denominator:</p>
+\[ \frac{x + 1}{x - 2} > 3 \]
+<p>Multiplying by \(x - 2\) we would get \(x + 1 > 3x - 6\), that is, \(x &lt; \frac{7}{2}\). But 0 is less than \(\frac{7}{2}\) and is not a solution: \(\frac{1}{-2}\) is not greater than 3.</p>
+<p>The mistake is in the second principle. In an equation it is enough that \(x - 2\) not be zero. Here the sign matters too, and it changes with \(x\): for some values the direction stays, for others it reverses. We can proceed by cases.</p>
+<ul>
+  <li><strong>If \(x > 2\)</strong> we multiply by a positive number: \(x + 1 > 3x - 6\), that is, \(x &lt; \frac{7}{2}\). Together with the condition of the case: \(2 &lt; x &lt; \frac{7}{2}\).</li>
+  <li><strong>If \(x &lt; 2\)</strong> we multiply by a negative number: \(x + 1 &lt; 3x - 6\), that is, \(x > \frac{7}{2}\). With \(x &lt; 2\) this is impossible.</li>
+</ul>
+<p>So \(S = \left(2, \frac{7}{2}\right)\). The method is correct, but with more factors in the denominator the cases multiply. There is one that avoids them: bring everything to one side, reduce to a single fraction and study the sign.</p>
+\[ \begin{aligned} \frac{x + 1}{x - 2} - 3 &> 0 \\[6pt] \frac{x + 1 - 3(x - 2)}{x - 2} &> 0 \\[6pt] \frac{7 - 2x}{x - 2} &> 0 \end{aligned} \]
+<p>A fraction has the same sign as the product of numerator and denominator. Indeed \(\frac{N}{D} \cdot D^2 = N \cdot D\), and \(D^2\) is positive if \(D \neq 0\): multiplying by \(D^2\) never reverses the inequality. So we use the sign chart.</p>
+<figure>
+<svg viewBox="0 0 398 142" role="img" aria-label="Sign chart for 7−2x and x−2 on the three stretches separated by 2 and 7/2. The fraction is positive only between 2 and 7/2, and at 2 it does not exist."><rect class="res" x="192" y="104" width="96" height="30"/><line class="axis" x1="92" y1="34" x2="392" y2="34"/><text x="192" y="22" text-anchor="middle">2</text><text x="288" y="22" text-anchor="middle">7/2</text><line class="tick" x1="192" y1="29" x2="192" y2="136"/><line class="tick" x1="288" y1="29" x2="288" y2="136"/><text x="6" y="58" text-anchor="start">7 − 2x</text><text class="big" x="144" y="58" text-anchor="middle">+</text><text class="big" x="240" y="58" text-anchor="middle">+</text><text class="big" x="336" y="58" text-anchor="middle">−</text><circle class="f0" cx="288" cy="53" r="8"/><text class="small" x="288" y="57.5" text-anchor="middle">0</text><text x="6" y="90" text-anchor="start">x − 2</text><text class="big" x="144" y="90" text-anchor="middle">−</text><text class="big" x="240" y="90" text-anchor="middle">+</text><text class="big" x="336" y="90" text-anchor="middle">+</text><circle class="f0" cx="192" cy="85" r="8"/><text class="small" x="192" y="89.5" text-anchor="middle">0</text><line class="axis" x1="6" y1="104" x2="392" y2="104"/><text class="t4" x="6" y="125" text-anchor="start">fraction</text><text class="big" x="144" y="125" text-anchor="middle">−</text><text class="big" x="240" y="125" text-anchor="middle">+</text><text class="big" x="336" y="125" text-anchor="middle">−</text><circle class="f0" cx="192" cy="120" r="8"/><text class="small" x="192" y="124.5" text-anchor="middle">×</text><circle class="f0" cx="288" cy="120" r="8"/><text class="small" x="288" y="124.5" text-anchor="middle">0</text></svg>
+<figcaption>Numerator positive for \(x &lt; \frac{7}{2}\), denominator positive for \(x > 2\). The cross indicates that for \(x = 2\) the fraction does not exist.</figcaption>
+</figure>
+<p>We find again \(S = \left(2, \frac{7}{2}\right)\).</p>
+<div class="rule-box">
+  <p class="tag">Rational inequalities</p>
+  <p>Do not multiply by a denominator whose sign you do not know. Bring everything to one side, reduce to a single fraction, study the signs of numerator and denominator.</p>
+  <p>With \(\geq\) or \(\leq\) the zeros of the numerator are included, those of the denominator <strong>never</strong>.</p>
+</div>
+<p>With \(\geq 3\) in place of \(> 3\) the solution would be \(\left(2, \frac{7}{2}\right]\): \(\frac{7}{2}\), where the fraction is exactly 3, gets in, and 2, where it has no value, stays out.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-3-6" data-w="22.3"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 3% of the chapter</span></label>
+<h3 id="c04-3-7"><span class="n">3.7</span>Combining inequalities</h3>
+<p>Later on, inequalities will also be used to estimate: knowing between which values two numbers lie, between which values does their sum lie, or their product? Some operations can be done side by side, others cannot.</p>
+<p><strong>Adding: yes.</strong> If \(a &lt; b\) and \(c &lt; d\), then \(a + c &lt; b + d\). One step at a time: \(a + c &lt; b + c\), adding \(c\) to the first; and \(b + c &lt; b + d\), adding \(b\) to the second.</p>
+<p><strong>Subtracting: no.</strong> \(5 &lt; 6\) and \(1 &lt; 4\), but \(5 - 1 = 4\) is greater than \(6 - 4 = 2\). Subtracting the larger number takes away more. First pass to the opposites, which swap places: from \(c &lt; d\) it follows that \(-d &lt; -c\), and adding we get \(a - d &lt; b - c\). For example, if \(4 &lt; x &lt; 5\) and \(1 &lt; y &lt; 2\), the difference \(x - y\) lies between \(4 - 2 = 2\) and \(5 - 1 = 4\).</p>
+<p><strong>Multiplying: only between positive numbers.</strong> If \(0 &lt; a &lt; b\) and \(0 &lt; c &lt; d\), then \(ac &lt; bc &lt; bd\). If the base of a rectangle measures between \(4.9\) and \(5.1\) m and the height between \(1.9\) and \(2.1\) m, the area lies between \(9.31\) and \(10.71\) m².</p>
+<p><strong>Squaring: only between nonnegative numbers.</strong> There the order is preserved in both directions: \(a &lt; b \Leftrightarrow a^2 &lt; b^2\). The forward direction is the previous case with \(c = a\) and \(d = b\) (if \(a = 0\) it just says that \(b^2\) is positive). For the way back: if we had \(a \geq b\) we would have \(a^2 \geq b^2\). With negative numbers it does not work: \(-3 &lt; 2\), but \(9 > 4\).</p>
+<p><strong>Taking reciprocals: between positive numbers, the inequality reverses.</strong> If \(0 &lt; a &lt; b\), dividing both sides by \(ab\), which is positive, leaves \(\frac{1}{b} &lt; \frac{1}{a}\). The larger the denominator, the smaller the fraction.</p>
+<p>Finally, a method for <em>proving</em> an inequality: bring everything to one side and look at the sign. For example, for all \(a\) and \(b\) we have \(a^2 + b^2 \geq 2ab\), because the difference is a square:</p>
+\[ a^2 + b^2 - 2ab = (a - b)^2 \geq 0 \]
+<p>Equality holds only when \(a = b\).</p>
+<label class="fatto"><input type="checkbox" data-sez="c04-3-7" data-w="17.5"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 3% of the chapter</span></label>
+</section>
+
+<section id="sistemi">
+<h2><span class="n">4</span>Linear systems</h2>
+
+<h3 id="c04-4-1"><span class="n">4.1</span>One condition, two unknowns</h3>
+<p>At the museum, two adults and three children pay €12. How much is an adult ticket? With \(x\) the price for adults and \(y\) the price for children, the condition is</p>
+\[ 2x + 3y = 12 \]
+<p>It is not enough to answer. If the adult ticket costs €3, the child ticket costs €2. If the first costs 6, the second is free. In general you can choose \(x\) as you like and obtain \(y = \frac{12 - 2x}{3}\). A solution here is not a number, it is an <strong>ordered pair</strong> \((x, y)\), and there are infinitely many pairs.</p>
+<p>The pairs can be drawn. A point in the plane is specified by two numbers: the first says how far to move horizontally, the second how far vertically. Chapter 8 builds this idea from scratch; here this is enough to see what happens.</p>
+<figure>
+<svg viewBox="0 0 412 292" role="img" aria-label="The pairs (0,4), (3,2), (6,0) and others lie on one line going down: every 3 units to the right it drops by 2."><line class="gridline" x1="26" y1="266" x2="26" y2="26"/><line class="gridline" x1="66" y1="266" x2="66" y2="26"/><line class="gridline" x1="106" y1="266" x2="106" y2="26"/><line class="gridline" x1="146" y1="266" x2="146" y2="26"/><line class="gridline" x1="186" y1="266" x2="186" y2="26"/><line class="gridline" x1="226" y1="266" x2="226" y2="26"/><line class="gridline" x1="266" y1="266" x2="266" y2="26"/><line class="gridline" x1="306" y1="266" x2="306" y2="26"/><line class="gridline" x1="346" y1="266" x2="346" y2="26"/><line class="gridline" x1="386" y1="266" x2="386" y2="26"/><line class="gridline" x1="26" y1="266" x2="386" y2="266"/><line class="gridline" x1="26" y1="226" x2="386" y2="226"/><line class="gridline" x1="26" y1="186" x2="386" y2="186"/><line class="gridline" x1="26" y1="146" x2="386" y2="146"/><line class="gridline" x1="26" y1="106" x2="386" y2="106"/><line class="gridline" x1="26" y1="66" x2="386" y2="66"/><line class="gridline" x1="26" y1="26" x2="386" y2="26"/><defs><marker id="re-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="226" x2="400" y2="226" marker-end="url(#re-a)"/><line class="axis" x1="66" y1="274" x2="66" y2="12" marker-end="url(#re-a)"/><text class="v" x="398" y="243" text-anchor="middle">x</text><text class="v" x="54" y="18" text-anchor="middle">y</text><line class="tick" x1="186" y1="222" x2="186" y2="230"/><text class="small" x="186" y="243" text-anchor="middle">3</text><line class="tick" x1="306" y1="222" x2="306" y2="230"/><text class="small" x="306" y="243" text-anchor="middle">6</text><line class="tick" x1="62" y1="146" x2="70" y2="146"/><text class="small" x="58" y="150" text-anchor="end">2</text><line class="curve tratt" x1="26" y1="39.33" x2="66" y2="66"/><line class="curve" x1="66" y1="66" x2="306" y2="226"/><line class="curve tratt" x1="306" y1="226" x2="366" y2="266"/><defs><marker id="re-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="arc" x1="71" y1="66" x2="186" y2="66" marker-end="url(#re-1)"/><line class="arc" x1="186" y1="66" x2="186" y2="140" marker-end="url(#re-1)"/><line class="arc" x1="191" y1="146" x2="306" y2="146" marker-end="url(#re-1)"/><line class="arc" x1="306" y1="146" x2="306" y2="220" marker-end="url(#re-1)"/><text class="t2" x="146" y="59" text-anchor="middle">+3</text><text class="t2" x="193" y="110" text-anchor="start">−2</text><text class="t2" x="246" y="139" text-anchor="middle">+3</text><text class="t2" x="313" y="190" text-anchor="start">−2</text><circle class="pt1" cx="66" cy="66" r="4"/><circle class="pt1" cx="126" cy="106" r="4"/><circle class="pt1" cx="186" cy="146" r="4"/><circle class="pt1" cx="246" cy="186" r="4"/><circle class="pt1" cx="306" cy="226" r="4"/><text class="t1" x="74" y="57" text-anchor="start">(0, 4)</text><text class="t1" x="182" y="164" text-anchor="end">(3, 2)</text><text class="t1" x="315" y="218" text-anchor="start">(6, 0)</text></svg>
+<figcaption>Each point is a pair that satisfies \(2x + 3y = 12\). The pairs are lined up: every time \(x\) grows by 3, \(y\) drops by 2, always in the same proportion. For the problem only the points with nonnegative prices count.</figcaption>
+</figure>
+<p>Another family, four adults and one child, pays €14. Now there are two conditions, and they must hold together:</p>
+\[ \begin{cases} 2x + 3y = 12 \\ 4x + y = 14 \end{cases} \]
+<p>This is a <strong>linear system</strong>: “linear” because the unknowns appear only to the first degree, with no products between them. Its solutions are the pairs that belong to both sets, that is, the intersection. In the plane it is the point the two lines have in common.</p>
+<figure>
+<svg viewBox="0 0 388 346" role="img" aria-label="Two lines in the plane, 2x+3y=12 and 4x+y=14. They meet at the point (3, 2)."><line class="gridline" x1="26" y1="320" x2="26" y2="26"/><line class="gridline" x1="68" y1="320" x2="68" y2="26"/><line class="gridline" x1="110" y1="320" x2="110" y2="26"/><line class="gridline" x1="152" y1="320" x2="152" y2="26"/><line class="gridline" x1="194" y1="320" x2="194" y2="26"/><line class="gridline" x1="236" y1="320" x2="236" y2="26"/><line class="gridline" x1="278" y1="320" x2="278" y2="26"/><line class="gridline" x1="320" y1="320" x2="320" y2="26"/><line class="gridline" x1="362" y1="320" x2="362" y2="26"/><line class="gridline" x1="26" y1="320" x2="362" y2="320"/><line class="gridline" x1="26" y1="278" x2="362" y2="278"/><line class="gridline" x1="26" y1="236" x2="362" y2="236"/><line class="gridline" x1="26" y1="194" x2="362" y2="194"/><line class="gridline" x1="26" y1="152" x2="362" y2="152"/><line class="gridline" x1="26" y1="110" x2="362" y2="110"/><line class="gridline" x1="26" y1="68" x2="362" y2="68"/><line class="gridline" x1="26" y1="26" x2="362" y2="26"/><defs><marker id="du-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="278" x2="376" y2="278" marker-end="url(#du-a)"/><line class="axis" x1="68" y1="328" x2="68" y2="12" marker-end="url(#du-a)"/><text class="v" x="374" y="295" text-anchor="middle">x</text><text class="v" x="56" y="18" text-anchor="middle">y</text><line class="tick" x1="110" y1="274" x2="110" y2="282"/><text class="small" x="110" y="295" text-anchor="middle">1</text><line class="tick" x1="152" y1="274" x2="152" y2="282"/><text class="small" x="152" y="295" text-anchor="middle">2</text><line class="tick" x1="194" y1="274" x2="194" y2="282"/><text class="small" x="194" y="295" text-anchor="middle">3</text><line class="tick" x1="236" y1="274" x2="236" y2="282"/><text class="small" x="236" y="295" text-anchor="middle">4</text><line class="tick" x1="278" y1="274" x2="278" y2="282"/><text class="small" x="278" y="295" text-anchor="middle">5</text><line class="tick" x1="320" y1="274" x2="320" y2="282"/><text class="small" x="320" y="295" text-anchor="middle">6</text><line class="tick" x1="64" y1="236" x2="72" y2="236"/><text class="small" x="60" y="240" text-anchor="end">1</text><line class="tick" x1="64" y1="194" x2="72" y2="194"/><text class="small" x="60" y="198" text-anchor="end">2</text><line class="tick" x1="64" y1="152" x2="72" y2="152"/><text class="small" x="60" y="156" text-anchor="end">3</text><line class="tick" x1="64" y1="110" x2="72" y2="110"/><text class="small" x="60" y="114" text-anchor="end">4</text><line class="tick" x1="64" y1="68" x2="72" y2="68"/><text class="small" x="60" y="72" text-anchor="end">5</text><line class="curve" x1="26" y1="82" x2="362" y2="306"/><line class="curve2" x1="152" y1="26" x2="225.5" y2="320"/><text class="t1" x="284.2" y="243.8" text-anchor="start">2x + 3y = 12</text><text class="t2" x="172.5" y="72" text-anchor="start">4x + y = 14</text><line class="guide" x1="194" y1="278" x2="194" y2="194"/><line class="guide" x1="68" y1="194" x2="194" y2="194"/><circle class="pt4" cx="194" cy="194" r="4"/><text class="t4" x="204" y="190" text-anchor="start">(3, 2)</text></svg>
+<figcaption>In blue the pairs that satisfy the first equation, in yellow those that satisfy the second. Only one pair lies on both lines: \((3, 2)\).</figcaption>
+</figure>
+<p>The drawing shows how many solutions to expect, but to find them precisely we need a calculation. All the methods have the same aim: to arrive at <strong>an equation with a single unknown</strong>, which is a problem already solved.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-4-1" data-w="9.2"><span>Studied</span><span class="peso">difficulty 1 out of 3 · 1% of the chapter</span></label>
+<h3 id="c04-4-2"><span class="n">4.2</span>Substitution</h3>
+<p>In the second equation \(y\) is almost isolated: \(y = 14 - 4x\). For every pair that solves the system, \(y\) and \(14 - 4x\) are the same number. So in the first equation we can put one in place of the other:</p>
+\[ \begin{aligned} 2x + 3(14 - 4x) &= 12 \\ 2x + 42 - 12x &= 12 \\ -10x &= -30 \\ x &= 3 \end{aligned} \]
+<p>Then we go back to the equation used to obtain \(y\): \(y = 14 - 12 = 2\). The solution is the pair \((3, 2)\): €3 for adults, €2 for children.</p>
+<p><strong>Check</strong> in both equations: \(6 + 6 = 12\) and \(12 + 2 = 14\).</p>
+<p>The new system, made of \(y = 14 - 4x\) and the equation obtained by substituting, is equivalent to the original one: putting \(y\) back in place of \(14 - 4x\) takes us back. This is why the equation used for the substitution must not be forgotten: it is part of the system.</p>
+<p>The method is convenient when a letter has coefficient 1 or \(-1\). Otherwise fractions appear.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-4-2" data-w="5.8"><span>Studied</span><span class="peso">difficulty 1 out of 3 · &lt; 1% of the chapter</span></label>
+<h3 id="c04-4-3"><span class="n">4.3</span>Elimination, and why two equations can be added</h3>
+<p>What sense does it make to add two equations? Take a pair \((x, y)\) that solves the system. For that pair \(4x + y\) and 14 are the same number. So adding \(4x + y\) to the left-hand side and 14 to the right-hand side is adding the same quantity to both sides: it is the first principle of equivalence.</p>
+<p>Can we go back? Yes, if the second equation has stayed in the system: just subtract it from the sum. If instead we keep only the sum, we lose a condition.</p>
+<div class="rule-box">
+  <p class="tag">Elimination</p>
+  \[ \begin{cases} A = B \\ C = D \end{cases} \;\Leftrightarrow\; \begin{cases} A + kC = B + kD \\ C = D \end{cases} \]
+  <p>A multiple of another equation may be added to an equation, provided that <strong>the other one stays in the system</strong>. An equation may also be multiplied by a nonzero number.</p>
+</div>
+<p>The multiple is chosen so as to make a letter disappear. To eliminate \(x\) we double the first equation, so that \(4x\) appears in both, and then subtract the second:</p>
+\[ \begin{array}{rcrcr} 4x &+& 6y &=& 24 \\ 4x &+& y &=& 14 \\ \hline & & 5y &=& 10 \end{array} \]
+<p>So \(y = 2\). To find \(x\) we can substitute, or repeat the process eliminating \(y\): three times the second minus the first gives \(10x = 30\), that is, \(x = 3\).</p>
+<figure>
+<svg viewBox="0 0 388 346" role="img" aria-label="Five lines all passing through (3, 2): the two of the system, their sum, the horizontal line y=2 and the vertical line x=3."><line class="gridline" x1="26" y1="320" x2="26" y2="26"/><line class="gridline" x1="68" y1="320" x2="68" y2="26"/><line class="gridline" x1="110" y1="320" x2="110" y2="26"/><line class="gridline" x1="152" y1="320" x2="152" y2="26"/><line class="gridline" x1="194" y1="320" x2="194" y2="26"/><line class="gridline" x1="236" y1="320" x2="236" y2="26"/><line class="gridline" x1="278" y1="320" x2="278" y2="26"/><line class="gridline" x1="320" y1="320" x2="320" y2="26"/><line class="gridline" x1="362" y1="320" x2="362" y2="26"/><line class="gridline" x1="26" y1="320" x2="362" y2="320"/><line class="gridline" x1="26" y1="278" x2="362" y2="278"/><line class="gridline" x1="26" y1="236" x2="362" y2="236"/><line class="gridline" x1="26" y1="194" x2="362" y2="194"/><line class="gridline" x1="26" y1="152" x2="362" y2="152"/><line class="gridline" x1="26" y1="110" x2="362" y2="110"/><line class="gridline" x1="26" y1="68" x2="362" y2="68"/><line class="gridline" x1="26" y1="26" x2="362" y2="26"/><defs><marker id="du-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="278" x2="376" y2="278" marker-end="url(#du-b)"/><line class="axis" x1="68" y1="328" x2="68" y2="12" marker-end="url(#du-b)"/><text class="v" x="374" y="295" text-anchor="middle">x</text><text class="v" x="56" y="18" text-anchor="middle">y</text><line class="tick" x1="110" y1="274" x2="110" y2="282"/><text class="small" x="110" y="295" text-anchor="middle">1</text><line class="tick" x1="152" y1="274" x2="152" y2="282"/><text class="small" x="152" y="295" text-anchor="middle">2</text><line class="tick" x1="236" y1="274" x2="236" y2="282"/><text class="small" x="236" y="295" text-anchor="middle">4</text><line class="tick" x1="278" y1="274" x2="278" y2="282"/><text class="small" x="278" y="295" text-anchor="middle">5</text><line class="tick" x1="320" y1="274" x2="320" y2="282"/><text class="small" x="320" y="295" text-anchor="middle">6</text><line class="tick" x1="64" y1="236" x2="72" y2="236"/><text class="small" x="60" y="240" text-anchor="end">1</text><line class="tick" x1="64" y1="152" x2="72" y2="152"/><text class="small" x="60" y="156" text-anchor="end">3</text><line class="tick" x1="64" y1="110" x2="72" y2="110"/><text class="small" x="60" y="114" text-anchor="end">4</text><line class="tick" x1="64" y1="68" x2="72" y2="68"/><text class="small" x="60" y="72" text-anchor="end">5</text><line class="guide" x1="139.4" y1="112.1" x2="278" y2="320"/><line class="curve" x1="26" y1="82" x2="362" y2="306"/><line class="curve2" x1="152" y1="26" x2="225.5" y2="320"/><line class="curve4" x1="194" y1="320" x2="194" y2="26"/><line class="curve4" x1="26" y1="194" x2="362" y2="194"/><circle class="pt4" cx="194" cy="194" r="4"/><text class="t1" x="284.2" y="243.8" text-anchor="start">2x + 3y = 12</text><text class="t2" x="153.4" y="63.6" text-anchor="end">4x + y = 14</text><text class="t4" x="357.8" y="186" text-anchor="end">y = 2</text><text class="t4" x="202" y="46.8" text-anchor="start">x = 3</text><text class="small" x="283" y="315.8" text-anchor="start">6x + 4y = 26</text></svg>
+<figcaption>In blue and yellow the two lines of the system, and three more obtained by combining them. The sum of the two equations, \(6x + 4y = 26\), is the dashed line. They all pass through \((3, 2)\), because that pair satisfies every combination. Among all of them, elimination looks for the two simplest: \(y = 2\) and \(x = 3\).</figcaption>
+</figure>
+<p class="idea">Operations on the equations change the lines, not the point where they meet.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-4-3" data-w="15.0"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-4-4"><span class="n">4.4</span>Which method to choose</h3>
+<p>The methods are equivalences, so they all give the same answer. Only the effort differs. In every case, first remove brackets and denominators and write each equation as \(ax + by = c\).</p>
+<ul>
+  <li><strong>A letter has coefficient \(\pm 1\):</strong> substitution.</li>
+  <li><strong>Both equations give the same letter already isolated</strong>, such as \(y = 3x - 1\) and \(y = x + 5\): set the right-hand sides equal, \(3x - 1 = x + 5\). At school this is called the <strong>comparison</strong> method. It is substitution in a special case.</li>
+  <li><strong>In the other cases:</strong> elimination, which produces no fractions halfway through.</li>
+</ul>
+<p>An example of the last type:</p>
+\[ \begin{cases} 3x + 5y = 1 \\ 2x - 3y = 7 \end{cases} \]
+<p>To eliminate \(y\) we need opposite coefficients. The least common multiple of 5 and 3 is 15: multiply the first by 3, the second by 5, and add.</p>
+\[ \begin{array}{rcrcr} 9x &+& 15y &=& 3 \\ 10x &-& 15y &=& 35 \\ \hline 19x & & &=& 38 \end{array} \]
+<p>So \(x = 2\), and from the first equation \(6 + 5y = 1\), that is, \(y = -1\). The solution is \((2, -1)\). <strong>Check:</strong> \(6 - 5 = 1\) and \(4 + 3 = 7\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-4-4" data-w="10.0"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 1% of the chapter</span></label>
+<h3 id="c04-4-5"><span class="n">4.5</span>No solution, infinitely many solutions</h3>
+<p>Back to the museum, and let us change the second family: four adults and six children pay €18.</p>
+\[ \begin{cases} 2x + 3y = 12 \\ 4x + 6y = 18 \end{cases} \]
+<p>Doubling the first gives \(4x + 6y = 24\). Subtracting the second leaves \(0 = 6\), which is false. No pair can satisfy both equations, and the reason can be read in the data: a group twice as large should pay twice as much, €24. The system is <strong>inconsistent</strong>.</p>
+<p>If instead the double group pays exactly €24, we are left with \(0 = 0\). The second equation repeats the first and adds no information. The solutions are all the pairs that satisfy \(2x + 3y = 12\): the system is <strong>dependent</strong>.</p>
+<figure>
+<svg viewBox="0 0 436 196" role="img" aria-label="On the left two parallel lines with no points in common. On the right two lines on top of each other."><g transform="translate(4 7)"><line class="gridline" x1="18" y1="150" x2="18" y2="18"/><line class="gridline" x1="40" y1="150" x2="40" y2="18"/><line class="gridline" x1="62" y1="150" x2="62" y2="18"/><line class="gridline" x1="84" y1="150" x2="84" y2="18"/><line class="gridline" x1="106" y1="150" x2="106" y2="18"/><line class="gridline" x1="128" y1="150" x2="128" y2="18"/><line class="gridline" x1="150" y1="150" x2="150" y2="18"/><line class="gridline" x1="172" y1="150" x2="172" y2="18"/><line class="gridline" x1="194" y1="150" x2="194" y2="18"/><line class="gridline" x1="18" y1="150" x2="194" y2="150"/><line class="gridline" x1="18" y1="128" x2="194" y2="128"/><line class="gridline" x1="18" y1="106" x2="194" y2="106"/><line class="gridline" x1="18" y1="84" x2="194" y2="84"/><line class="gridline" x1="18" y1="62" x2="194" y2="62"/><line class="gridline" x1="18" y1="40" x2="194" y2="40"/><line class="gridline" x1="18" y1="18" x2="194" y2="18"/><defs><marker id="cr-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="10" y1="128" x2="208" y2="128" marker-end="url(#cr-0)"/><line class="axis" x1="40" y1="158" x2="40" y2="4" marker-end="url(#cr-0)"/><text class="v" x="206" y="145" text-anchor="middle">x</text><text class="v" x="28" y="10" text-anchor="middle">y</text><line class="curve" x1="18" y1="25.33" x2="194" y2="142.67"/><line class="curve2" x1="18" y1="47.33" x2="172" y2="150"/><text class="t1" x="79.2" y="57.47" text-anchor="start">2x + 3y = 12</text><text class="t2" x="147.8" y="144.5" text-anchor="end">4x + 6y = 18</text><text class="t3" x="106" y="180" text-anchor="middle">no solution</text></g><g transform="translate(224 7)"><line class="gridline" x1="18" y1="150" x2="18" y2="18"/><line class="gridline" x1="40" y1="150" x2="40" y2="18"/><line class="gridline" x1="62" y1="150" x2="62" y2="18"/><line class="gridline" x1="84" y1="150" x2="84" y2="18"/><line class="gridline" x1="106" y1="150" x2="106" y2="18"/><line class="gridline" x1="128" y1="150" x2="128" y2="18"/><line class="gridline" x1="150" y1="150" x2="150" y2="18"/><line class="gridline" x1="172" y1="150" x2="172" y2="18"/><line class="gridline" x1="194" y1="150" x2="194" y2="18"/><line class="gridline" x1="18" y1="150" x2="194" y2="150"/><line class="gridline" x1="18" y1="128" x2="194" y2="128"/><line class="gridline" x1="18" y1="106" x2="194" y2="106"/><line class="gridline" x1="18" y1="84" x2="194" y2="84"/><line class="gridline" x1="18" y1="62" x2="194" y2="62"/><line class="gridline" x1="18" y1="40" x2="194" y2="40"/><line class="gridline" x1="18" y1="18" x2="194" y2="18"/><defs><marker id="cr-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="10" y1="128" x2="208" y2="128" marker-end="url(#cr-1)"/><line class="axis" x1="40" y1="158" x2="40" y2="4" marker-end="url(#cr-1)"/><text class="v" x="206" y="145" text-anchor="middle">x</text><text class="v" x="28" y="10" text-anchor="middle">y</text><line class="curve" x1="18" y1="25.33" x2="194" y2="142.67"/><line class="curve2 tratt" x1="18" y1="25.33" x2="194" y2="142.67"/><text class="t1" x="71.4" y="35.6" text-anchor="start">2x + 3y = 12</text><text class="t2" x="71.4" y="51.6" text-anchor="start">4x + 6y = 24</text><text class="t4" x="106" y="180" text-anchor="middle">infinitely many solutions</text></g></svg>
+<figcaption>On the left, two parallel lines: no point in common. On the right, the two equations describe the same line: every point on it is a solution.</figcaption>
+</figure>
+<p>“Infinitely many solutions” does not mean “any pair”: \((0, 0)\) will not do. The solutions are described with a parameter. Choosing \(x = 3t\), we obtain \(y = 4 - 2t\), and so</p>
+\[ S = \{ (3t,\ 4 - 2t) \mid t \in \mathbb{R} \} \]
+<p>For \(t = 0\), 1, 2 we get back \((0, 4)\), \((3, 2)\), \((6, 0)\).</p>
+<p>There are always only three possible cases: one solution, none, infinitely many. The reason is in section 1.4. Once a letter has been eliminated, what remains is an equation of the type \(ax = b\), which can behave only in those three ways. A linear system with exactly two solutions does not exist.</p>
+<p>The special case occurs when the left-hand sides are <strong>proportional</strong>, that is, one is obtained by multiplying the other by a number (the reason is in section 4.6). Then we look at the constant terms: if they are in the same ratio there are infinitely many solutions, otherwise there are none.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-4-5" data-w="11.4"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+<h3 id="c04-4-6"><span class="n">4.6</span>Cramer's rule, and where \(ad - bc\) comes from</h3>
+<p>Instead of repeating elimination with different numbers, let us do it once with letters. Given the coefficients \(a, b, c, d\) and the constant terms \(p, q\):</p>
+\[ \begin{cases} ax + by = p \\ cx + dy = q \end{cases} \]
+<p>To eliminate \(y\), multiply each equation by the coefficient of \(y\) in the other one, the first by \(d\) and the second by \(b\), then subtract:</p>
+\[ \begin{array}{rcrcr} adx &+& bdy &=& pd \\ bcx &+& bdy &=& bq \\ \hline (ad - bc)\,x & & &=& pd - bq \end{array} \]
+<p>To eliminate \(x\), multiply the second by \(a\) and the first by \(c\), and subtract the first from the second:</p>
+\[ \begin{array}{rcrcr} acx &+& ady &=& aq \\ acx &+& bcy &=& cp \\ \hline & & (ad - bc)\,y &=& aq - cp \end{array} \]
+<p>In both cases the same number appears in front of the unknown, \(D = ad - bc\). It is called the <strong>determinant</strong> because it determines how many solutions there are. It is also written with the coefficients in a table: the product along one diagonal minus the product along the other.</p>
+<div class="rule-box">
+  <p class="tag">Cramer's rule</p>
+  \[ D = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc \]
+  <p>If \(D \neq 0\) the system has exactly one solution:</p>
+  \[ x = \frac{pd - bq}{ad - bc} \qquad y = \frac{aq - cp}{ad - bc} \]
+  <p>If \(D = 0\) the system is inconsistent or else has infinitely many solutions.</p>
+</div>
+<p>In the numerator of \(x\) there is \(\begin{vmatrix} p & b \\ q & d \end{vmatrix}\), in the numerator of \(y\) there is \(\begin{vmatrix} a & p \\ c & q \end{vmatrix}\): the constant terms take the place of the column of the unknown being sought. In the museum system \(D = 2 \cdot 1 - 3 \cdot 4 = -10\), and</p>
+\[ \begin{aligned} x &= \frac{12 \cdot 1 - 3 \cdot 14}{-10} = \frac{-30}{-10} = 3 \\[6pt] y &= \frac{2 \cdot 14 - 4 \cdot 12}{-10} = \frac{-20}{-10} = 2 \end{aligned} \]
+<p><strong>Is the proof complete?</strong> Not yet. So far we know that <em>if</em> a pair solves the system, then it is the one given by the formula: we multiplied by letters that may be zero, so the way back is not guaranteed. That the pair really is a solution can be seen by substituting it. For the first equation:</p>
+\[ \begin{aligned} & a \cdot \frac{pd - bq}{D} + b \cdot \frac{aq - cp}{D} \\[6pt] &= \frac{apd - abq + abq - bcp}{D} \\[6pt] &= \frac{p(ad - bc)}{D} = p \end{aligned} \]
+<p>For the second the calculation is the same.</p>
+<p><strong>And if \(D = 0\)?</strong> If there are no solutions there is nothing more to say. If there is one, \((x_0, y_0)\), there is also another: \((x_0 + b,\ y_0 - a)\). Indeed in the first equation we are adding \(ab - ba = 0\), and in the second \(cb - da = -D = 0\). Repeating the shift we find infinitely many. (If \(a\) and \(b\) are both zero the shift does not move anything: then use \((x_0 + d,\ y_0 - c)\). If all four coefficients are zero, the equations contain no unknowns and either all pairs work or none does.)</p>
+<p>This number also has a geometric meaning, which in Linear Algebra will become the center of the discussion.</p>
+<figure>
+<svg viewBox="0 0 384 240" role="img" aria-label="A rectangle with sides a+c and b+d. Inside, the parallelogram built on the two arrows. Outside the parallelogram: two rectangles bc, two triangles each of area ab halved, two each of area cd halved."><defs><marker id="de-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="de-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="p2" d="M0 0L10 5L0 10z"/></marker></defs><polygon class="f3" points="264,214 356,214 356,168 264,168"/><polygon class="f3" points="34,76 126,76 126,30 34,30"/><polygon class="f1" points="34,214 264,214 264,168"/><polygon class="f1" points="126,76 356,30 126,30"/><polygon class="f2" points="34,214 126,76 34,76"/><polygon class="f2" points="264,168 356,168 356,30"/><polygon class="f4" points="34,214 264,168 356,30 126,76"/><text class="t3" x="310" y="196" text-anchor="middle">bc</text><text class="t3" x="80" y="58" text-anchor="middle">bc</text><text class="t1" x="199.6" y="205.2" text-anchor="middle">ab ÷ 2</text><text class="t1" x="190.4" y="48.8" text-anchor="middle">ab ÷ 2</text><text class="t2" x="63.44" y="125.16" text-anchor="middle">cd ÷ 2</text><text class="t2" x="326.56" y="128.84" text-anchor="middle">cd ÷ 2</text><text class="big" x="195" y="127" text-anchor="middle">ad − bc</text><line class="curve" x1="34" y1="214" x2="264" y2="168" marker-end="url(#de-1)"/><line class="curve2" x1="34" y1="214" x2="126" y2="76" marker-end="url(#de-2)"/><text class="v" x="149" y="232" text-anchor="middle">a</text><text class="v" x="310" y="232" text-anchor="middle">c</text><text class="v" x="364" y="196" text-anchor="start">b</text><text class="v" x="364" y="104" text-anchor="start">d</text><text class="v" x="26" y="150" text-anchor="end">d</text><text class="v" x="26" y="58" text-anchor="end">b</text><text class="v" x="80" y="22" text-anchor="middle">c</text><text class="v" x="241" y="22" text-anchor="middle">a</text></svg>
+<figcaption>Two arrows: the first goes \(a\) across and \(b\) up, the second \(c\) across and \(d\) up. From the rectangle with sides \(a + c\) and \(b + d\) we remove two rectangles \(bc\) (red), two triangles that together make \(ab\) (blue) and two that together make \(cd\) (yellow). What is left, the green parallelogram, has area \(ad - bc\).</figcaption>
+</figure>
+<p>The calculation is \((a + c)(b + d) - ab - cd - 2bc =\) \(ad - bc\). If the area is zero the two arrows are aligned, one is a multiple of the other: the left-hand sides are proportional. The calculation confirms it: if \(a \neq 0\) and we set \(k = \frac{c}{a}\), then \(c = ka\), and from \(ad = bc\) we get \(d = \frac{bc}{a} = kb\). (If \(a = 0\) and \(b \neq 0\), do the same with \(k = \frac{d}{b}\).) It is the special case of section 4.5, recognized by a single number. Swapping the two arrows changes the sign of the result, as in the museum system: the area is 10, the determinant \(-10\).</p>
+<p>With numbers, elimination is usually quicker. Cramer pays off when the coefficients contain letters, or when all you want to know is how many solutions there are.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-4-6" data-w="50.4"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 8% of the chapter</span></label>
+<h3 id="c04-4-7"><span class="n">4.7</span>Three unknowns: eliminating step by step</h3>
+<p>Elimination also works with more unknowns. With three we need three conditions:</p>
+\[ \begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases} \]
+<p>The idea does not change: reduce the number of unknowns, one at a time. We use the first equation to remove \(x\) from the other two.</p>
+<ul>
+  <li>Second minus twice the first: \(-3y - z = -9\).</li>
+  <li>Third minus the first: \(y - 2z = -4\).</li>
+</ul>
+<p>The last two form a system with two unknowns. It is best to put first the one in which \(y\) has coefficient 1, and use it to remove \(y\) from the other: \(-3y - z = -9\) plus three times \(y - 2z = -4\) gives \(-7z = -21\). The system has become</p>
+\[ \begin{array}{rcrcrcr} x &+& y &+& z &=& 6 \\ & & y &-& 2z &=& -4 \\ & & &-& 7z &=& -21 \end{array} \]
+<p>A form like this is called <strong>echelon</strong> (staircase) form: each row has one unknown fewer than the one above. It is solved from the bottom, where there is only one unknown: \(z = 3\), then \(y = 2 \cdot 3 - 4 = 2\), then \(x = 6 - 2 - 3 = 1\).</p>
+<p><strong>Check:</strong> \(1 + 2 + 3 = 6\), \(2 - 2 + 3 = 3\), \(1 + 4 - 3 = 2\).</p>
+<div class="rule-box">
+  <p class="tag">Gaussian elimination</p>
+  <p>Three moves, all reversible: swap two equations; multiply one by a nonzero number; add to one a multiple of another.</p>
+  <p>With these moves we reach echelon form, and work back up from the last row.</p>
+</div>
+<p>The method does not depend on the number of unknowns. It carries the name of Gauss, and this is how computers solve systems with thousands of equations. Here too the special cases are recognized from the rows without unknowns: a row \(0 = 5\) says that the system is inconsistent; a row \(0 = 0\) says that one equation was superfluous, and if the others are not enough to fix all the unknowns, one stays free.</p>
+<p>With three unknowns an equation describes a plane in space, and the system looks for the point common to three planes: this is discussed in Chapter 14.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c04-4-7" data-w="18.8"><span>Studied</span><span class="peso">difficulty 3 out of 3 · 3% of the chapter</span></label>
+<h3 id="c04-4-8"><span class="n">4.8</span>Problems with two unknowns</h3>
+<p>When the text contains two unknown quantities, you can give both of them a name. Then you need two conditions, each bringing a new piece of information.</p>
+<p><strong>Sum and difference.</strong> A boat covers 24 km going with the current in 2 hours, and returns in 3. How fast does the boat go in still water, and how fast is the current?</p>
+<p>Let \(b\) and \(c\) be the two speeds in km/h. With the current they add, against it they subtract:</p>
+\[ \begin{cases} b + c = 12 \\ b - c = 8 \end{cases} \]
+<p>Adding, \(2b = 20\); subtracting, \(2c = 4\): the boat goes at 10 km/h, the current at 2. In general: two numbers with sum \(s\) and difference \(d\) are \(\frac{s + d}{2}\) and \(\frac{s - d}{2}\).</p>
+<p><strong>The digits of a number.</strong> A number has two digits, with sum 12. Swapping them increases the number by 18. With tens digit \(d\) and units digit \(u\) the number is \(10d + u\) (Chapter 2, section 1.4):</p>
+\[ \begin{cases} d + u = 12 \\ 10u + d = 10d + u + 18 \end{cases} \]
+<p>The second becomes \(9u - 9d = 18\), that is, \(u - d = 2\). Again sum and difference: \(u = 7\) and \(d = 5\). The number is 57, and indeed \(75 - 57 = 18\).</p>
+<p><strong>One unknown or two?</strong> The mixture of section 2.2 can also be written with two unknowns. If we need 450 g at 20%, and use \(x\) grams at 10% and \(y\) at 40%:</p>
+\[ \begin{cases} x + y = 450 \\ 0.10x + 0.40y = 90 \end{cases} \]
+<p>The solution is \((300, 150)\), the same as before. With two unknowns it is easier to write the equations, with one it is quicker to solve them: the substitution is done in your head, by writing \(450 - x\) in place of \(y\).</p>
+<div class="note">
+  <p class="tag">What is still open</p>
+  <p>That the pairs \((x, y)\) with \(ax + by = c\) form a line has been seen here in an example. The proof is in Chapter 8, part 2.</p>
+  <p>The determinant also exists for three or more unknowns, but the formula soon grows long. Its general construction, and a theory of systems with any number of equations, are in the Linear Algebra module of Part III.</p>
+  <p>The whole chapter rests on a few properties of numbers: you can add the opposite, you can multiply by the reciprocal if the number is not zero, the product of two positive numbers is positive. That the real numbers have them is proved in Chapter 22, by constructing them.</p>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c04-4-8" data-w="15.8"><span>Studied</span><span class="peso">difficulty 2 out of 3 · 2% of the chapter</span></label>
+</section>
+
+<section id="errori">
+<h2 id="c04-err"><span class="n">5</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Subtracting instead of dividing</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(5x = 20\), so \(x = 20 - 5 = 15\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(5x = 20\), so \(x = \frac{20}{5} = 4\)</p>
+    <p class="why">How to notice: \(5 \cdot 15 = 75\). The 5 holds \(x\) by a multiplication, and is untied by a division.</p>
+  </div>
+  <div class="err">
+    <h3>Forgetting a term when clearing the denominators</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\frac{x}{2} + 3 = \frac{x}{3}\), so \(3x + 3 = 2x\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(3x + 18 = 2x\), so \(x = -18\)</p>
+    <p class="why">How to notice: the whole side is multiplied by 6, hence each of its terms. Test: \(-9 + 3 = -6\) and \(\frac{-18}{3} = -6\).</p>
+  </div>
+  <div class="err">
+    <h3>Losing the brackets hidden in the fraction bar</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x - \frac{x - 3}{2} = 4\), so \(2x - x - 3 = 8\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(2x - (x - 3) = 8\), that is, \(2x - x + 3 = 8\) and \(x = 5\)</p>
+    <p class="why">How to notice: the numerator has two terms, and the minus sign changes both.</p>
+  </div>
+  <div class="err">
+    <h3>Dividing by the unknown</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x(x - 3) = 4x\), so \(x - 3 = 4\) and \(x = 7\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(x(x - 3) - 4x = 0\), that is, \(x(x - 7) = 0\): the solutions are 0 and 7.</p>
+    <p class="why">How to notice: 0 satisfies the original equation. Every time you cancel a factor you have to ask when it is zero.</p>
+  </div>
+  <div class="err">
+    <h3>Accepting an excluded value</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\frac{x^2 - 4}{x - 2} = 4\), so \(x + 2 = 4\) and \(x = 2\)</p>
+    <p class="verdict yes">Right</p>
+    <p>The condition is \(x \neq 2\), so \(S = \varnothing\).</p>
+    <p class="why">How to notice: with \(x = 2\) the left-hand side is \(\frac{0}{0}\). The restrictions are written down before simplifying.</p>
+  </div>
+  <div class="err">
+    <h3>Dividing by a negative number without reversing the inequality</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(-2x > 6\), so \(x > -3\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(x &lt; -3\)</p>
+    <p class="why">How to notice: 0 is greater than \(-3\), but \(-2 \cdot 0 = 0\) is not greater than 6.</p>
+  </div>
+  <div class="err">
+    <h3>Using the zero product property in inequalities</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\((x - 1)(x - 4) > 0\), so \(x > 1\) and \(x > 4\)</p>
+    <p class="verdict yes">Right</p>
+    <p>The two factors must have the same sign: \(x &lt; 1\) or \(x > 4\).</p>
+    <p class="why">How to notice: with \(x = 0\) the product is \((-1) \cdot (-4) = 4\), positive. Two negatives work too.</p>
+  </div>
+  <div class="err">
+    <h3>Multiplying an inequality by a denominator</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\frac{1}{x} &lt; 1\), so \(1 &lt; x\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\frac{1 - x}{x} &lt; 0\), so \(x &lt; 0\) or \(x > 1\)</p>
+    <p class="why">How to notice: with \(x = -1\) we have \(-1 &lt; 1\), true, and \(-1\) was not among the solutions.</p>
+  </div>
+  <div class="err">
+    <h3>Reading \(0 = 0\) as a solution</h3>
+    <p class="verdict no">Wrong</p>
+    <p>From \(x + 2y = 3\) and \(2x + 4y = 6\) we get \(0 = 0\), so the solution is \((0, 0)\).</p>
+    <p class="verdict yes">Right</p>
+    <p>The two equations say the same thing. The solutions are all the pairs with \(x + 2y = 3\), that is, \((3 - 2t,\ t)\).</p>
+    <p class="why">How to notice: \((0, 0)\) in the first equation gives \(0 = 3\).</p>
+  </div>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c04-err" data-w="14.2"><span>Read and understood</span><span class="peso">2% of the chapter</span></label>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">6</span>Exercises</h2>
+<p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A check is always available: substitute the result into the original requirement.</p>
+<h3 id="c04-es1">Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Solve \(4 - 3(x - 2) = 2x - 5\). Next to each line write whether you rewrote one side or operated on both, and how.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(4 - 3x + 6 = 2x - 5\): left-hand side rewritten, with the distributive property.</p>
+    <p>\(10 - 3x = 2x - 5\): left-hand side rewritten.</p>
+    <p>\(15 = 5x\): \(3x + 5\) added to both sides.</p>
+    <p>\(x = 3\): both sides divided by 5.</p>
+    <p>Check: \(4 - 3 = 1\) and \(6 - 5 = 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Solve \(\frac{x - 1}{3} - \frac{x + 2}{6} = 1\).</p>
+  <details><summary>Solution</summary><div>
+    <p>Times 6: \(2(x - 1) - (x + 2) = 6\). The 1 on the right has been multiplied too.</p>
+    <p>\(2x - 2 - x - 2 = 6\), so \(x = 10\).</p>
+    <p>Check: \(3 - 2 = 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Find the solution set:<br>a) \(5x - 1 = 5(x - 1)\)<br>b) \(5x = 2x\)<br>c) \(4(x + 3) - x = 3(x + 4)\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(5x - 1 = 5x - 5\), that is, \(-1 = -5\): false. \(S = \varnothing\).</p>
+    <p>b) \(3x = 0\), so \(S = \{0\}\). Dividing by \(x\) we would get \(5 = 2\), and the solution would be lost.</p>
+    <p>c) \(3x + 12 = 3x + 12\): always true. \(S = \mathbb{R}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Solve:<br>a) \(\frac{2}{x - 1} + \frac{1}{x + 1} = \frac{4}{x^2 - 1}\)<br>b) \(\frac{x}{x + 2} = \frac{x - 1}{x - 2}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Conditions: \(x \neq 1\) and \(x \neq -1\). Times \((x + 1)(x - 1)\): \(2(x + 1) + (x - 1) = 4\), that is, \(3x = 3\) and \(x = 1\). It is excluded: \(S = \varnothing\).</p>
+    <p>b) Conditions: \(x \neq -2\) and \(x \neq 2\). \(x(x - 2) = (x - 1)(x + 2)\), that is, \(x^2 - 2x = x^2 + x - 2\). The squares are removed from both sides: \(-3x = -2\) and \(x = \frac{2}{3}\), allowed.</p>
+    <p>Check: \(\frac{2}{3} \div \frac{8}{3} = \frac{1}{4}\) and \(-\frac{1}{3} \div \left(-\frac{4}{3}\right) = \frac{1}{4}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Solve for the letter indicated, with the necessary conditions:<br>a) \(b\) from \(A = \frac{(B + b)h}{2}\)<br>b) \(x\) from \(y = \frac{x + 1}{x - 2}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(2A = (B + b)h\), then \(\frac{2A}{h} = B + b\), with \(h \neq 0\). So \(b = \frac{2A}{h} - B\).</p>
+    <p>b) With \(x \neq 2\): \(y(x - 2) = x + 1\), that is, \(xy - 2y = x + 1\). The \(x\) appears twice: gather it, \(xy - x = 2y + 1\), and factor it out, \(x(y - 1) = 2y + 1\).</p>
+    <p>If \(y \neq 1\), \(x = \frac{2y + 1}{y - 1}\). If \(y = 1\) the equation is \(0 = 3\): no \(x\) gives 1 as a result.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Solve \(\frac{5 - 3x}{2} \leq 7 + x\). Write the solution as an interval and check it with the boundary and with another number.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(5 - 3x \leq 14 + 2x\), so \(-5x \leq 9\). Divide by \(-5\) and the inequality reverses: \(x \geq -\frac{9}{5}\).</p>
+    <p>\(S = \left[-\frac{9}{5}, +\infty\right)\).</p>
+    <p>Boundary: with \(-\frac{9}{5}\) both sides equal \(\frac{26}{5}\). With 0: \(\frac{5}{2} \leq 7\), true.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">How many whole numbers satisfy the system?</p>
+  \[ \begin{cases} 2(x - 1) &lt; 3x + 1 \\[4pt] \dfrac{x + 1}{2} \leq 3 \end{cases} \]
+  <details><summary>Solution</summary><div>
+    <p>First: \(2x - 2 &lt; 3x + 1\), that is, \(x > -3\). Second: \(x + 1 \leq 6\), that is, \(x \leq 5\).</p>
+    <p>\(S = (-3, 5]\). The whole numbers go from \(-2\) to 5: there are 8 of them.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">Solve the system by elimination, then recover the solution with Cramer's rule.</p>
+  \[ \begin{cases} 3x - 2y = 16 \\ 2x + 5y = -2 \end{cases} \]
+  <details><summary>Solution</summary><div>
+    <p>Twice the first is \(6x - 4y = 32\), three times the second \(6x + 15y = -6\). Subtracting the first from the second: \(19y = -38\), that is, \(y = -2\). From the first equation \(3x + 4 = 16\), so \(x = 4\).</p>
+    <p>Cramer: \(D = 3 \cdot 5 - (-2) \cdot 2 = 19\).</p>
+    <p>\(x =\) \(\frac{16 \cdot 5 - (-2) \cdot (-2)}{19} =\) \(\frac{76}{19} =\) \(4\)</p>
+    <p>\(y =\) \(\frac{3 \cdot (-2) - 2 \cdot 16}{19} =\) \(\frac{-38}{19} =\) \(-2\)</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c04-es1" data-w="32"><span>Exercises done</span><span class="peso">5% of the chapter</span></label>
+<h3 id="c04-es2">Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="9">Put the right symbol between the two sentences, \(\Leftrightarrow\), \(\Rightarrow\) or \(\Leftarrow\). Where it is not an equivalence, say which number makes the difference.<br>a) \(x - 4 = 3\) and \(x = 7\)<br>b) \(x^2 = 6x\) and \(x = 6\)<br>c) \(\frac{x}{x - 1} = \frac{1}{x - 1}\) and \(x = 1\)<br>d) \(-x &lt; 2\) and \(x > -2\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(\Leftrightarrow\).</p>
+    <p>b) \(\Leftarrow\). 0 satisfies the first and not the second.</p>
+    <p>c) \(\Rightarrow\). The first has no solutions, because 1 is excluded. An implication whose hypothesis is always false is true. The converse is not: 1 satisfies the second and not the first.</p>
+    <p>d) \(\Leftrightarrow\): multiply by \(-1\) and reverse the inequality.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Solve \(x^3 + 2x^2 = 9x + 18\). The left-hand side is \(x^2(x + 2)\), the right-hand side \(9(x + 2)\): what happens to someone who divides by \(x + 2\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(x^2(x + 2) - 9(x + 2) = 0\), that is, \((x + 2)(x^2 - 9) = 0\), that is, \((x + 2)(x + 3)(x - 3) = 0\).</p>
+    <p>\(S = \{-2, -3, 3\}\). Whoever divides by \(x + 2\) finds \(x^2 = 9\) and loses \(-2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Discuss the equation \(ax + 2 = 2x + a\) as \(a\) varies. Is there a value of \(a\) for which it is inconsistent?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(ax - 2x = a - 2\), that is, \((a - 2)x = a - 2\).</p>
+    <p>If \(a \neq 2\) we divide: \(x = 1\), always the same number. If \(a = 2\) we have \(0 \cdot x = 0\): all numbers.</p>
+    <p>It is never inconsistent: that would take a zero coefficient with a nonzero constant term, and here the two vanish together. Besides, with \(x = 1\) the two sides are \(a + 2\) and \(2 + a\): 1 is always a solution.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">If I buy 5 notebooks I have €3 left over. To buy 7 I am €1 short. How much does a notebook cost, and how much money do I have? What is the quantity written in two ways?</p>
+  <details><summary>Solution</summary><div>
+    <p>The quantity is the money I have in my pocket. With \(x\) the price of a notebook, it is \(5x + 3\) and also \(7x - 1\).</p>
+    <p>\(5x + 3 = 7x - 1\), so \(x = 2\). A notebook costs €2 and I have €13.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">At 8 a cyclist sets off at 18 km/h. At 9 a car leaves from the same point at 54 km/h, on the same road. At what time does it catch up with her, and at what distance? Then find the time again using only the difference of the speeds.</p>
+  <details><summary>Solution</summary><div>
+    <p>When the car catches up with her, the two distances from the starting point are equal. With \(t\) the hours the cyclist has traveled: \(18t = 54(t - 1)\), that is, \(36t = 54\) and \(t = 1.5\).</p>
+    <p>At 9:30, after 27 km.</p>
+    <p>At 9 the gap is 18 km. Each hour the car recovers \(54 - 18 = 36\) of it. The gap vanishes in \(18 \div 36 = 0.5\) hours.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">How much water must be added to 500 g of a solution containing 12% salt to bring it down to 8%? What does not change during the operation?</p>
+  <details><summary>Solution</summary><div>
+    <p>The salt does not change: it is 60 g before and after.</p>
+    <p>\(0.08(500 + x) = 60\), so \(500 + x = 750\) and \(x = 250\) g.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">In three exams I got 24, 26 and 27. The highest mark is 30. What mark do I need in the fourth exam to have an average of at least 26? And of at least 27?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\frac{77 + x}{4} \geq 26\) gives \(77 + x \geq 104\), that is, \(x \geq 27\). Together with the condition \(x \leq 30\): a mark from 27 to 30.</p>
+    <p>\(\frac{77 + x}{4} \geq 27\) gives \(x \geq 31\). The inequality has infinitely many solutions, but none respects \(x \leq 30\): it cannot be done.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">To solve \(x^2 &lt; 4x\) a friend divides by \(x\) and finds \(x &lt; 4\). Which numbers has he included by mistake, and why? Solve it correctly.</p>
+  <details><summary>Solution</summary><div>
+    <p>For negative numbers the division should have reversed the inequality, and for 0 it cannot be done. So all the \(x \leq 0\) are wrong: with \(-1\) we would have \(1 &lt; -4\).</p>
+    <p>Correctly: \(x(x - 4) &lt; 0\). The factors must have opposite signs. \(x > 0\) and \(x &lt; 4\) works; \(x &lt; 0\) and \(x > 4\) together are impossible. \(S = (0, 4)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Solve \(\frac{x}{x + 3} \leq 2\). Watch the endpoints.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\frac{x}{x + 3} - 2 =\) \(\frac{x - 2x - 6}{x + 3} =\) \(\frac{-x - 6}{x + 3} \leq 0\).</p>
+    <p>Changing the sign of both sides: \(\frac{x + 6}{x + 3} \geq 0\). The numerator is positive for \(x > -6\), the denominator for \(x > -3\).</p>
+    <p>The signs are the same to the left of \(-6\) and to the right of \(-3\): \(S = (-\infty, -6] \cup (-3, +\infty)\).</p>
+    <p>\(-6\) is included because there the fraction is exactly 2. \(-3\) is excluded because there it does not exist.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">For which values of \(a\) and \(b\) does the system have one solution, none, infinitely many?</p>
+  \[ \begin{cases} 2x - 3y = 5 \\ 4x + ay = b \end{cases} \]
+  <details><summary>Solution</summary><div>
+    <p>Twice the first is \(4x - 6y = 10\). Subtracting it from the second leaves \((a + 6)y = b - 10\).</p>
+    <p>The unknown is \(y\), and the cases are those of section 1.4:</p>
+    <ul>
+      <li>\(a \neq -6\): one solution, whatever \(b\) is;</li>
+      <li>\(a = -6\) and \(b \neq 10\): none;</li>
+      <li>\(a = -6\) and \(b = 10\): infinitely many.</li>
+    </ul>
+    <p>With the determinant: \(D = 2a + 12\), which is zero precisely for \(a = -6\).</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c04-es2" data-w="80"><span>Exercises done</span><span class="peso">12% of the chapter</span></label>
+<h3 id="c04-es3">Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="19">Find a polynomial \(P(x) = ax^2 + bx + c\) with \(P(1) = 2\), \(P(2) = 3\) and \(P(-1) = 6\). Why can there be no other?</p>
+  <details><summary>Solution</summary><div>
+    <p>The three conditions are a system in the unknowns \(a, b, c\):</p>
+    \[ \begin{cases} a + b + c = 2 \\ 4a + 2b + c = 3 \\ a - b + c = 6 \end{cases} \]
+    <p>The first minus the third gives \(2b = -4\), that is, \(b = -2\). What remains is \(a + c = 4\) and \(4a + c = 7\): subtracting, \(3a = 3\), so \(a = 1\) and \(c = 3\).</p>
+    <p>\(P(x) = x^2 - 2x + 3\).</p>
+    <p>It is unique because every step can be undone, so the system has this solution only. It can also be said with the identity principle (Chapter 2, section 5.6): two polynomials of degree at most 2 that agree at 3 points are equal.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Two pumps together empty a tank in 6 hours. If the first works for 4 hours and the second for 9, the tank is emptied all the same. How long would each take on its own? Choose the unknowns well: with the times the system is not linear.</p>
+  <details><summary>Solution</summary><div>
+    <p>The convenient unknowns are the rates: \(u\) and \(v\) are the parts of the tank emptied in one hour by the first and by the second pump.</p>
+    \[ \begin{cases} 6u + 6v = 1 \\ 4u + 9v = 1 \end{cases} \]
+    <p>Three times the second minus twice the first eliminates \(u\): \(15v = 1\), that is, \(v = \frac{1}{15}\). Then \(6u = 1 - \frac{6}{15} = \frac{3}{5}\), that is, \(u = \frac{1}{10}\).</p>
+    <p>On its own: 10 hours for the first, 15 for the second.</p>
+    <p>With the times \(x\) and \(y\) we would have \(\frac{6}{x} + \frac{6}{y} = 1\). It is solved by setting \(u = \frac{1}{x}\) and \(v = \frac{1}{y}\), that is, by going back to the rates.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">In the system \(ax + by = p\), \(cx + dy = q\) all the coefficients and constant terms are integers. Prove that if \(ad - bc\) equals 1 or \(-1\), the solution is a pair of integers. Can the same happen if \(ad - bc = 2\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>By Cramer's rule the solution exists, is unique, and is \(x = \frac{pd - bq}{D}\), \(y = \frac{aq - cp}{D}\). The numerators are integers, because they are sums and products of integers. Dividing by 1 or by \(-1\) leaves them integers.</p>
+    <p>With \(D = 2\) it depends on the constant terms. In \(x - y = p\), \(x + y = q\) we have \(D = 2\) and \(x = \frac{p + q}{2}\): with \(p = 1\) and \(q = 3\) the solution is \((2, 1)\), with \(p = 1\) and \(q = 2\) it is \(\left(\frac{3}{2}, \frac{1}{2}\right)\).</p>
+    <p>So \(D = \pm 1\) is a sufficient condition, not a necessary one (Chapter 1, section 3.5).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="22">Adding the same number to the top and the bottom changes a fraction: \(\frac{2}{5}\) becomes \(\frac{3}{6}\), \(\frac{4}{7}\)… Prove that if \(0 &lt; a &lt; b\) and \(c > 0\) the fraction increases:</p>
+  \[ \frac{a + c}{b + c} > \frac{a}{b} \]
+  <details><summary>Solution</summary><div>
+    <p>Bring everything to one side and look at the sign:</p>
+    \[ \begin{aligned} \frac{a + c}{b + c} - \frac{a}{b} &= \frac{b(a + c) - a(b + c)}{b(b + c)} \\[6pt] &= \frac{c(b - a)}{b(b + c)} \end{aligned} \]
+    <p>\(c\), \(b\) and \(b + c\) are positive by hypothesis, and \(b - a\) is positive because \(a &lt; b\). The difference is positive.</p>
+    <p>The same line also tells us the rest: if \(a > b\) the fraction decreases, if \(a = b\) it stays 1. Since \(a + c\) and \(b + c\) are in the same order as \(a\) and \(b\), the fraction always stays on the same side of 1: in every case it gets closer to it.</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c04-es3" data-w="56"><span>Exercises done</span><span class="peso">8% of the chapter</span></label>
+</section>
+
+<section id="scheda">
+<h2><span class="n">7</span>Summary sheet</h2>
+<p>If the line under a rule no longer tells you anything, go back to the section indicated.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(A = B \Leftrightarrow A + c = B + c\)</div>
+    <p class="from">You go back by adding \(-c\). This is what “moving across and changing sign” is. (1.2, 1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = B \Leftrightarrow cA = cB\), with \(c \neq 0\)</div>
+    <p class="from">You go back with \(\frac{1}{c}\), which does not exist for zero. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(ax = b\): one, none, all</div>
+    <p class="from">It depends on whether \(a = 0\), then on whether \(b = 0\). (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Denominators: times the LCM, every term</div>
+    <p class="from">It is the second principle. Only in equations, not in expressions. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} = C \Leftrightarrow A = BC\) and \(B \neq 0\)</div>
+    <p class="from">The comparison with the excluded values is part of the solution. (1.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(ab = 0 \Leftrightarrow a = 0\) or \(b = 0\)</div>
+    <p class="from">If \(a \neq 0\) we multiply by \(\frac{1}{a}\). (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(AC = BC \Leftrightarrow A = B\) or \(C = 0\)</div>
+    <p class="from">A canceled factor is a possible solution. (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">Parameter: when is the coefficient zero?</div>
+    <p class="from">For those values, look at the equation again. (1.8)</p>
+  </div>
+  <div>
+    <div class="formula">Problems: one quantity, two ways</div>
+    <p class="from">Quantities add, rates do not. The check is made against the text. (2.1, 2.2, 2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(A &lt; B \Leftrightarrow cA > cB\), with \(c &lt; 0\)</div>
+    <p class="from">\(cB - cA = c(B - A)\) has the sign of \(c\): the line flips over. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">System of inequalities: intersection</div>
+    <p class="from">It is an “and”. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Sign of a product: count the minus signs</div>
+    <p class="from">The product on one side, zero on the other. (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">Rational: everything to one side, then the sign</div>
+    <p class="from">The denominator may be negative, so do not multiply. (3.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(0 &lt; a &lt; b \Rightarrow a^2 &lt; b^2,\ \frac{1}{a} > \frac{1}{b}\)</div>
+    <p class="from">Only between positive numbers. Inequalities can be added, not subtracted. (3.7)</p>
+  </div>
+  <div>
+    <div class="formula">Substitution</div>
+    <p class="from">For the solutions the two sides are the same number: they can be swapped in. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">Elimination</div>
+    <p class="from">Adding an equation is adding the same quantity to both sides. The other equation stays. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(0 = 6\): none. \(0 = 0\): infinitely many</div>
+    <p class="from">Parallel lines, coincident lines. (4.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(D = ad - bc\)</div>
+    <p class="from">It is the coefficient that remains after eliminating a letter. If it is zero we cannot divide. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(x = \frac{pd - bq}{D},\ y = \frac{aq - cp}{D}\)</div>
+    <p class="from">Elimination done once, with letters. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">Echelon form</div>
+    <p class="from">One unknown fewer in each row; work back up from the bottom. (4.7)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2 id="c04-ver"><span class="n">8</span>Final test</h2>
+<p>Twelve exercises, closed book and no calculator, in 100 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 5 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises, which you can ask me for.</p>
+<ol class="exam">
+  <li><p>Solve \(\frac{2x + 1}{3} - \frac{x - 1}{2} = 2\).</p></li>
+  <li><p>In \(4x + 9 = 1\) the 9 “moves to the other side and changes sign”, while the 4 “goes underneath” without changing it. Explain what is really done in the two cases, and why the two numbers are treated differently.</p></li>
+  <li><p>Solve \(\frac{x + 1}{x - 2} = 2 + \frac{3}{x - 2}\). Explain where the number you find comes from.</p></li>
+  <li><p>Solve \(x(x - 4) = 3(x - 4)\). Which solution is lost by someone who divides by \(x - 4\)?</p></li>
+  <li><p>From \(I = \frac{V}{R + r}\) solve for \(R\), with the necessary conditions.</p></li>
+  <li><p>How many liters of a drink with 10% juice must be mixed with 6 liters of one with 30% to obtain one with 15%?</p></li>
+  <li><p>Solve the system and write the solution as an interval:</p>
+  \[ \begin{cases} \dfrac{x - 4}{3} \geq 2x - 3 \\[8pt] 2x + 5 > -1 \end{cases} \]</li>
+  <li><p>Prove that if \(a &lt; b\) and \(c &lt; 0\), then \(ca > cb\). An example is not enough.</p></li>
+  <li><p>Solve \(\frac{x + 5}{x - 1} \leq 4\).</p></li>
+  <li><p>Three adults and four teenagers spend €51 to enter an exhibition. Five adults and two teenagers spend €57. How much are the two tickets?</p></li>
+  <li><p>Solve by bringing the system to echelon form:</p>
+  \[ \begin{cases} x + y + z = 4 \\ 2x + y - z = 0 \\ x - 2y + 3z = 13 \end{cases} \]</li>
+  <li><p>How many solutions does the system have as \(k\) varies? Find them. What do the lines \(x + ky = 2\) have in common, in the plane?</p>
+  \[ \begin{cases} x + ky = 2 \\ 3x - 6y = 6 \end{cases} \]</li>
+</ol>
+<p>When you have finished the test, mark it with the <a href="ch04-test-solutions.html">solutions</a>, which are on a separate page.</p>
+<label class="fatto"><input type="checkbox" data-sez="c04-ver" data-w="72"><span>Test passed, at least 10 out of 12</span><span class="peso">11% of the chapter</span></label>
+</section>
+
+<footer>Mathematics Manual, Chapter 4. The results of theory, exercises and test are checked by a program.</footer>
+
+</main>
+<script src="../../comune/programma.js"></script>
+<script src="../../comune/progressi.js"></script>
+</body>
+</html>

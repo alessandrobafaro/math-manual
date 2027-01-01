@@ -1,0 +1,223 @@
+<section id="radice">
+<h2><span class="n">2</span>The root</h2>
+
+<h3><span class="n">2.1</span>Square root: two conditions, only one number</h3>
+<p>There are two numbers with square 9, namely 3 and \(-3\). The symbol \(\sqrt{9}\) denotes only one of them: 3. It is a convention, and the reason is that a symbol must denote one number. If \(\sqrt{9}\) could be 3 or \(-3\) as you please, and \(\sqrt{16}\) could be 4 or \(-4\) as you please, the sum \(\sqrt{9} + \sqrt{16}\) could be 7, 1, \(-1\) or \(-7\), and writing it would not say which number is meant. We choose the positive one because it is the one for lengths. The other is written \(-\sqrt{9}\).</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>For \(a \geq 0\), the <strong>square root</strong> \(\sqrt{a}\) is the number that satisfies two conditions:</p>
+  \[ \sqrt{a} \geq 0 \qquad (\sqrt{a})^2 = a \]
+  <p>The number \(a\) under the root sign is called the <strong>radicand</strong>.</p>
+</div>
+<p>Completeness guarantees that there is one (1.5). That there are not two depends on the sign: if \(0 \leq x &lt; y\), then \(x \cdot x \leq x \cdot y &lt; y \cdot y\). Two different nonnegative numbers have different squares.</p>
+<p>If \(a\) is negative, \(\sqrt{a}\) does not exist among the real numbers, because no square is negative. Chapter 13 will build new numbers in order to have those roots as well.</p>
+<p>The two conditions are all that is known about a root, and they are enough. To check that a number is the root of another you look at <strong>the sign and the square</strong>. All the rules in part 3 are proved this way.</p>
+<p>So what is \(\sqrt{a^2}\)? The tempting answer is \(a\). Let us try with \(a = -3\): the square is 9, and \(\sqrt{9} = 3\). The result is not \(a\), it is its opposite.</p>
+<figure>
+<!--FIG:andata_ritorno-->
+<figcaption>Squaring folds the line: \(-3\) and 3 land on the same point. The root starts from 9 and cannot know which of the two we started from. It always goes back to the positive one.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  \[ \sqrt{a^2} = |a| \]
+  <p>It holds for every \(a\), positive or negative.</p>
+</div>
+<p>Let us check sign and square. \(|a|\) is never negative. And \(|a|^2 = a^2\), because \(|a|\) is \(a\) or \(-a\), and the two have the same square. So \(|a|\) is the root of \(a^2\).</p>
+<p>With expressions it is the same: \(\sqrt{(x - 3)^2} = |x - 3|\). For \(x = 1\) it equals 2, not \(-2\).</p>
+<p>In the opposite order there is no problem: \((\sqrt{a})^2 = a\), always. It is the second condition, and in order to write \(\sqrt{a}\) we have already required \(a \geq 0\).</p>
+
+<h3><span class="n">2.2</span>nth root: even index and odd index</h3>
+<p>With cubes the situation changes: \(2^3 = 8\) and \((-2)^3 = -8\). The sign is preserved.</p>
+<figure>
+<!--FIG:cubi-->
+<figcaption>Cubing does not fold the line: different numbers land on different points, and negatives land among the negatives. You can always go back in just one way.</figcaption>
+</figure>
+<p>So \(\sqrt[3]{-8} = -2\) is a correct statement: \(-2\) is the only number whose cube is \(-8\). The same thing happens with all odd exponents. With even ones we are back to the case of the square: \((-2)^4 = 2^4 = 16\).</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p><strong>Even index \(n\).</strong> For \(a \geq 0\), \(\sqrt[n]{a}\) is the <strong>nonnegative</strong> number whose \(n\)th power is \(a\). For \(a &lt; 0\) it does not exist.</p>
+  <p><strong>Odd index \(n\).</strong> For every \(a\), \(\sqrt[n]{a}\) is the number whose \(n\)th power is \(a\). It has the same sign as \(a\).</p>
+</div>
+<p>The index 2 is not written. Examples: \(\sqrt[4]{81} = 3\), \(\sqrt[5]{-32} = -2\), \(\sqrt[3]{\frac{27}{8}} = \frac{3}{2}\), while \(\sqrt[4]{-16}\) does not exist.</p>
+<p>Why is there only one such number? Take \(0 \leq x &lt; y\) and factor the difference of the powers (Chapter 2, section 4.7):</p>
+\[ \begin{aligned} y^n - x^n = (y - x)(& y^{n-1} + y^{n-2}x + \ldots \\ & + x^{n-1}) \end{aligned} \]
+<p>Both factors are positive, so \(x^n &lt; y^n\). Among nonnegative numbers, a larger base gives a larger power: two different bases never give the same result.</p>
+<p>With an odd index the negatives are brought back to the positives, because the minus sign can be moved outside:</p>
+\[ \sqrt[3]{-8} = -\sqrt[3]{8} \]
+<p>In general \(\sqrt[n]{-a} = -\sqrt[n]{a}\) for \(n\) odd: the number on the right, raised to the power \(n\), gives exactly \(-a\).</p>
+<p>The rule for \(\sqrt{a^2}\) becomes: \(\sqrt[n]{a^n} = |a|\) if \(n\) is even, \(\sqrt[n]{a^n} = a\) if \(n\) is odd.</p>
+<p>Some Italian textbooks, when they speak of “arithmetic” radicals, allow only nonnegative radicands even with an odd index. Here \(\sqrt[3]{-8}\) may be written.</p>
+
+<h3><span class="n">2.3</span>Where a radical with letters exists</h3>
+<p>If the radicand contains letters, its sign depends on their values. With an even index we require it to be greater than or equal to zero: this is an inequality (Chapter 4, part 3). With an odd index nothing is required.</p>
+<div class="scroll">
+<table>
+  <tr><th>Radical</th><th>Condition</th><th>Exists for</th></tr>
+  <tr><td>\(\sqrt{2x - 6}\)</td><td>\(2x - 6 \geq 0\)</td><td>\(x \geq 3\)</td></tr>
+  <tr><td>\(\sqrt[3]{x - 1}\)</td><td>none</td><td>every \(x\)</td></tr>
+  <tr><td>\(\sqrt{x^2 + 1}\)</td><td>always true</td><td>every \(x\)</td></tr>
+  <tr><td>\(\sqrt{-x}\)</td><td>\(-x \geq 0\)</td><td>\(x \leq 0\)</td></tr>
+</table>
+</div>
+<p>The last row deserves attention. The minus sign does not make the radicand negative: for \(x = -4\) we get \(\sqrt{4}\).</p>
+<p>When there is more than one condition they must hold together, so we take their intersection. \(\sqrt{x - 1} + \sqrt{4 - x}\) requires \(x \geq 1\) and \(x \leq 4\): it exists on \([1, 4]\).</p>
+<p>In \(\frac{1}{\sqrt{x - 2}}\) the radicand must be nonnegative, and the denominator different from zero. Together: \(x &gt; 2\).</p>
+<p>If there is a fraction under the root we need its sign (Chapter 4, section 3.6). \(\sqrt{\frac{x + 2}{x - 1}}\) exists for \(x \leq -2\) and for \(x &gt; 1\). On the second part numerator and denominator are positive; on the first they are both negative, except at \(-2\) where the numerator is zero.</p>
+<p>The conditions are written down at the beginning. After the expression has been transformed they may no longer be visible: this happens in section 3.7.</p>
+
+<h3><span class="n">2.4</span>The equations \(x^n = a\)</h3>
+<p>\(\sqrt{9}\) is only 3, yet \(x^2 = 9\) has two solutions. There is no contradiction: \(\sqrt{9}\) is the name of a number, \(x^2 = 9\) is a question. The question is answered by all the numbers that make it true.</p>
+<p>For \(a &gt; 0\) we write \(a\) as \((\sqrt{a})^2\) and factor:</p>
+\[ \begin{aligned} x^2 = a \ &\Leftrightarrow\ x^2 - (\sqrt{a})^2 = 0 \\ &\Leftrightarrow\ (x + \sqrt{a})(x - \sqrt{a}) = 0 \end{aligned} \]
+<p>A product is zero when one of its factors is (Chapter 4, section 1.7). So \(x = -\sqrt{a}\) or \(x = \sqrt{a}\), and nothing else. We write \(x = \pm\sqrt{a}\). The \(\pm\) has to be put in by hand, because the root on its own gives only one number.</p>
+<p>With \(a = 2\) the second line is the factorization announced in Chapter 2, section 6.8:</p>
+\[ x^2 - 2 = (x + \sqrt{2})(x - \sqrt{2}) \]
+<p>With rational numbers only, \(x^2 - 2\) does not factor: a first-degree factor would give a rational root, and by section 1.2 there is none. With real numbers it does. “Irreducible” depends on which numbers are allowed.</p>
+<p>For the other powers the number of solutions follows from section 2.2. With \(n\) even, \(x^n = |x|^n\), so the equation only says what \(|x|\) is: \(|x| = \sqrt[n]{a}\). With \(n\) odd there is only one number that works.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x^n = a\)</th><th>\(a &gt; 0\)</th><th>\(a = 0\)</th><th>\(a &lt; 0\)</th></tr>
+  <tr><th>\(n\) even</th><td>two: \(\pm\sqrt[n]{a}\)</td><td>one: 0</td><td>none</td></tr>
+  <tr><th>\(n\) odd</th><td>one: \(\sqrt[n]{a}\)</td><td>one: 0</td><td>one: \(\sqrt[n]{a}\)</td></tr>
+</table>
+</div>
+<ul>
+  <li>\(x^4 = 81\): two solutions, \(\pm 3\).</li>
+  <li>\(x^3 = -27\): one solution, \(-3\).</li>
+  <li>\(x^4 = -16\): none.</li>
+  <li>\((x - 1)^2 = 5\): the number being squared is \(x - 1\), so \(x - 1 = \pm\sqrt{5}\) and \(x = 1 \pm \sqrt{5}\).</li>
+</ul>
+<p>The last case is the final step of the quadratic formula, in Chapter 6.</p>
+
+<h3><span class="n">2.5</span>Roots and inequalities</h3>
+<p>In section 2.2 we saw that, among nonnegative numbers, the larger one has the larger power. The converse holds too: if \(x^n &lt; y^n\), then \(x \geq y\) is impossible, because then \(x^n \geq y^n\) would hold.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>For \(a, b \geq 0\):</p>
+  \[ a &lt; b \ \Leftrightarrow\ \sqrt[n]{a} &lt; \sqrt[n]{b} \]
+  <p>Among nonnegative numbers you can raise to a power, or take a root, without changing the order.</p>
+</div>
+<p>It is the simplest way to compare a radical with a decimal: \(2.6\) is less than \(\sqrt{7}\), because \(2.6^2 = 6.76\).</p>
+<p>If the sign is not known, the rule cannot be applied to \(x\), but it can be applied to \(|x|\), which has the same square. For \(a &gt; 0\):</p>
+\[ \begin{aligned} x^2 &lt; a \ &\Leftrightarrow\ |x| &lt; \sqrt{a} \\ &\Leftrightarrow\ -\sqrt{a} &lt; x &lt; \sqrt{a} \end{aligned} \]
+<figure>
+<!--FIG:disuguaglianza-->
+<figcaption>\(x^2 &lt; a\) means staying close to zero, in green. \(x^2 &gt; a\) means staying far from it, in red: on one side or the other.</figcaption>
+</figure>
+<p>From \(x^2 &lt; 5\) it does not follow only that \(x &lt; \sqrt{5}\): \(-10\) is less than \(\sqrt{5}\), but its square is 100. And the solutions of \(x^2 &gt; 5\) are \(x &lt; -\sqrt{5}\) and \(x &gt; \sqrt{5}\), two separate pieces.</p>
+<p>With odd exponents there is no problem, because the order is preserved on the whole line: \(x^3 &lt; a\) means \(x &lt; \sqrt[3]{a}\), for every \(a\).</p>
+</section>
+
+<section id="calcolo">
+<h2><span class="n">3</span>Calculating with radicals</h2>
+<p>Unless stated otherwise, the radicands in this part are nonnegative. The method of proof is always the same: to show that a number is \(\sqrt[n]{a}\), we check that it is not negative and that its \(n\)th power is \(a\).</p>
+
+<h3><span class="n">3.1</span>Product and quotient</h3>
+<p>Is \(\sqrt{2} \cdot \sqrt{3}\) equal to \(\sqrt{6}\)? Let us check the two conditions. It is not negative, because it is a product of positive numbers. Its square is</p>
+\[ (\sqrt{2} \cdot \sqrt{3})^2 = (\sqrt{2})^2 \cdot (\sqrt{3})^2 = 6 \]
+<p>So it is \(\sqrt{6}\): there is only one number with these two properties. The calculation uses only \((xy)^2 = x^2y^2\), and with any index it is identical. The same goes for the quotient.</p>
+<div class="rule-box">
+  <p class="tag">Product and quotient</p>
+  \[ \sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{ab} \qquad \frac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\frac{a}{b}} \]
+  <p>With \(a \geq 0\) and \(b \geq 0\); in the quotient \(b \neq 0\). The index must be the same.</p>
+</div>
+<p>They are used in both directions: \(\sqrt{2} \cdot \sqrt{8} = \sqrt{16} = 4\), and \(\frac{\sqrt{50}}{\sqrt{2}} = \sqrt{25} = 5\); the other way round, \(\sqrt{\frac{9}{16}} = \frac{\sqrt{9}}{\sqrt{16}} = \frac{3}{4}\).</p>
+<p>The condition on the signs really is needed: \(\sqrt{(-4) \cdot (-9)}\) equals \(\sqrt{36} = 6\), while \(\sqrt{-4}\) and \(\sqrt{-9}\) do not exist. With an odd index, on the other hand, negative radicands cause no trouble, because there is no sign condition: only the power counts.</p>
+
+<h3><span class="n">3.2</span>The root of a sum does not split</h3>
+<p>\(\sqrt{9 + 16} = \sqrt{25} = 5\), while \(\sqrt{9} + \sqrt{16} = 3 + 4 = 7\). The product splits, the sum does not. Why?</p>
+<figure>
+<!--FIG:somma_radici-->
+<figcaption>To scale, one small square is 1. On the left the square of area \(9 + 16 = 25\): side 5. On the right the square of side \(3 + 4\): it contains the 9 and the 16, but also two rectangles of 12. Its area is 49.</figcaption>
+</figure>
+<p>With letters it is the square of a binomial (Chapter 2, section 4.1):</p>
+\[ (\sqrt{a} + \sqrt{b})^2 = a + b + 2\sqrt{ab} \]
+<p>To be \(\sqrt{a + b}\), the sum of the roots would need to have square \(a + b\). It has in addition the middle term \(2\sqrt{ab}\), the two yellow rectangles. Having a larger square, it is larger (2.5). The rectangles vanish only if one of the two numbers is zero.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>\(\sqrt{a + b} &lt; \sqrt{a} + \sqrt{b}\), if \(a\) and \(b\) are positive.</p>
+</div>
+<p>For the difference the direction is reversed: \(\sqrt{25 - 9} = 4\), and \(\sqrt{25} - \sqrt{9} = 2\). It follows from the rule: if \(a &gt; b &gt; 0\), writing \(a = (a - b) + b\) we get \(\sqrt{a} &lt; \sqrt{a - b} + \sqrt{b}\), that is, \(\sqrt{a} - \sqrt{b} &lt; \sqrt{a - b}\).</p>
+<p>In practice \(\sqrt{x^2 + 9}\) stays as it is. It is not \(x + 3\), and it is not a calculation left half done.</p>
+
+<h3><span class="n">3.3</span>Taking out, bringing in</h3>
+<p>If the radicand has a factor that is a perfect square, the product rule lets you extract it: \(\sqrt{12} = \sqrt{4 \cdot 3} = \sqrt{4} \cdot \sqrt{3} = 2\sqrt{3}\).</p>
+<figure>
+<!--FIG:tessere-->
+<figcaption>Each tile has area 2 and side \(\sqrt{2}\). Four tiles make a square of area 8, nine make one of area 18. The sides can be read by counting tiles.</figcaption>
+</figure>
+<p>With prime factorization there is no need to guess the square. For \(\sqrt{1440}\):</p>
+\[ \begin{aligned} \sqrt{1440} &= \sqrt{2^5 \cdot 3^2 \cdot 5} \\ &= \sqrt{(2^2)^2 \cdot 2 \cdot 3^2 \cdot 5} \\ &= 2^2 \cdot 3 \cdot \sqrt{2 \cdot 5} = 12\sqrt{10} \end{aligned} \]
+<p>Each exponent is divided by the index: the quotient comes out, the remainder stays inside. For the 2 we have \(5 = 2 \cdot 2 + 1\). With cube roots we divide by 3: \(\sqrt[3]{54} = \sqrt[3]{2 \cdot 3^3} = 3\sqrt[3]{2}\).</p>
+<div class="rule-box">
+  <p class="tag">Taking out and bringing in</p>
+  \[ \sqrt[n]{a^n \cdot b} = a\sqrt[n]{b} \]
+  <p>With \(a \geq 0\) and \(b \geq 0\). On the way out the factor loses the exponent \(n\), on the way in it gains it.</p>
+</div>
+<p>Bringing in is useful for comparing. Which is larger, \(3\sqrt{2}\) or \(\sqrt{17}\)? \(3\sqrt{2} = \sqrt{9 \cdot 2} = \sqrt{18}\), so the first.</p>
+<p>With an even index a negative number cannot go in along with its sign: \(-2\sqrt{3} = -\sqrt{12}\). Writing \(\sqrt{(-2)^2 \cdot 3} = \sqrt{12}\) would turn a negative number into a positive one. With an odd index the sign can go in: \(-2\sqrt[3]{3} = \sqrt[3]{(-2)^3 \cdot 3} = \sqrt[3]{-24}\).</p>
+
+<h3><span class="n">3.4</span>Changing the index and comparing</h3>
+<p>Which is larger, \(\sqrt{2}\) or \(\sqrt[3]{3}\)? The indices are different, and looking at the radicands says nothing. We look for a power that removes both roots. The exponent 6 works, because it is a multiple of 2 and of 3:</p>
+\[ \begin{aligned} (\sqrt{2})^6 &= \big((\sqrt{2})^2\big)^3 = 2^3 = 8 \\ (\sqrt[3]{3})^6 &= \big((\sqrt[3]{3})^3\big)^2 = 3^2 = 9 \end{aligned} \]
+<p>By section 2.5 the order of the powers is the order of the numbers: \(\sqrt{2} &lt; \sqrt[3]{3}\).</p>
+<p>The same calculation says that \(\sqrt{2} = \sqrt[6]{8}\) and \(\sqrt[3]{3} = \sqrt[6]{9}\). In general \(\sqrt[n]{a}\), raised to the power \(nk\), gives \(a^k\):</p>
+<div class="rule-box">
+  <p class="tag">Changing the index</p>
+  \[ \sqrt[n]{a} = \sqrt[nk]{a^k} \qquad \text{with } a \geq 0 \]
+  <p>Index and exponent are multiplied, or divided, by the same number.</p>
+</div>
+<p>It resembles the rule for equivalent fractions, and in part 5 we will see that it <em>is</em> that rule. It is used to multiply radicals with different indices, and to simplify:</p>
+\[ \begin{aligned} \sqrt{2} \cdot \sqrt[3]{3} &= \sqrt[6]{8} \cdot \sqrt[6]{9} = \sqrt[6]{72} \\ \sqrt[4]{9} &= \sqrt[4]{3^2} = \sqrt{3} \end{aligned} \]
+<p>With a negative number the simplification is wrong. \(\sqrt[6]{(-8)^2} = \sqrt[6]{64} = 2\), while \(\sqrt[3]{-8} = -2\). If the sign of a letter is not known we go through the absolute value: \(\sqrt[4]{x^2} = \sqrt{|x|}\).</p>
+<p>To compare sums we square them, provided they are positive. \(\sqrt{2} + \sqrt{5}\) or \(\sqrt{3} + 2\)?</p>
+\[ \begin{aligned} (\sqrt{2} + \sqrt{5})^2 &= 7 + 2\sqrt{10} \\ (\sqrt{3} + 2)^2 &= 7 + 4\sqrt{3} = 7 + 2\sqrt{12} \end{aligned} \]
+<p>The second square is larger, so the second number is larger too.</p>
+
+<h3><span class="n">3.5</span>Sums of radicals and special products</h3>
+<p>\(3\sqrt{2} + 5\sqrt{2} = 8\sqrt{2}\) by the distributive property, just as \(3x + 5x = 8x\). \(\sqrt{2} + \sqrt{3}\), on the other hand, stays as it is, like \(x + y\).</p>
+<p>Before saying that two radicals cannot be added, you need to have simplified them:</p>
+\[ \sqrt{8} + \sqrt{18} = 2\sqrt{2} + 3\sqrt{2} = 5\sqrt{2} \]
+<p>In the tile figure these are two sides placed end to end: two tiles plus three tiles. Two radicals that end up with the same root are called <strong>like radicals</strong>, as with monomials.</p>
+<p>In products a radical is treated like a letter, with one extra rule: \(\sqrt{2} \cdot \sqrt{2} = 2\). All the special products hold.</p>
+\[ \begin{aligned} (\sqrt{3} + 1)^2 &= 3 + 2\sqrt{3} + 1 \\ &= 4 + 2\sqrt{3} \end{aligned} \]
+\[ \begin{aligned} (2\sqrt{3} - \sqrt{2})^2 &= 12 - 4\sqrt{6} + 2 \\ &= 14 - 4\sqrt{6} \end{aligned} \]
+\[ (\sqrt{5} + \sqrt{2})(\sqrt{5} - \sqrt{2}) = 5 - 2 = 3 \]
+<p>The last one is the most useful: two irrational numbers whose product is an integer. We come back to it in section 4.2.</p>
+<p><strong>Numbers of the form \(a + b\sqrt{2}\)</strong>, with \(a\) and \(b\) rational, keep the same form when they are added and when they are multiplied:</p>
+\[ \begin{aligned} & (a + b\sqrt{2})(c + d\sqrt{2}) \\ &= (ac + 2bd) + (ad + bc)\sqrt{2} \end{aligned} \]
+<p>For example \((1 + \sqrt{2})^3 = 1 + 3\sqrt{2} + 3 \cdot 2 + 2\sqrt{2} = 7 + 5\sqrt{2}\). And each of these numbers can be written in only one way. If we had \(a + b\sqrt{2} = c + d\sqrt{2}\) with \(b \neq d\), then \(\sqrt{2} = \frac{a - c}{d - b}\), which is a fraction. So \(b = d\), and consequently \(a = c\).</p>
+
+<h3><span class="n">3.6</span>Root of a root, power of a root</h3>
+<p>\(\sqrt[3]{64} = 4\), and \(\sqrt{4} = 2\). \(\sqrt[6]{64}\) is also 2. This is no coincidence. Raising to the sixth power a square root of a cube root, the square removes the first and the cube removes the second:</p>
+\[ \left(\sqrt{\sqrt[3]{a}}\right)^6 = \left(\sqrt[3]{a}\right)^3 = a \]
+<p>For a power, raising \((\sqrt[n]{a})^m\) to the \(n\)th power gives \((\sqrt[n]{a})^{mn} = a^m\). The sign is right in both cases, because \(a \geq 0\).</p>
+<div class="rule-box">
+  <p class="tag">Roots and powers of a root</p>
+  \[ \sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a} \qquad \left(\sqrt[n]{a}\right)^m = \sqrt[n]{a^m} \]
+  <p>With \(a \geq 0\).</p>
+</div>
+<p>In the second equality it is best to choose the side with the smaller numbers: \((\sqrt[3]{8})^4 = 2^4 = 16\), while \(\sqrt[3]{8^4}\) goes through 4096. In the same way \((\sqrt{3})^5 = (\sqrt{3})^4 \cdot \sqrt{3} = 9\sqrt{3}\).</p>
+<p>If there is a factor between the two roots, first bring it inside: \(\sqrt{2\sqrt{3}} = \sqrt{\sqrt{12}} = \sqrt[4]{12}\). If there is a sum in between, as in \(\sqrt{7 + 2\sqrt{10}}\), this rule is of no use: section 4.3 deals with it.</p>
+
+<h3><span class="n">3.7</span>When there are letters, the sign matters</h3>
+<p>With numbers the sign is visible. With letters it is not, and the rules of this part require nonnegative radicands and factors. There are three places where mistakes happen.</p>
+<p><strong>Taking out.</strong> A factor that leaves an even index comes out with the absolute value, because \(\sqrt{a^2} = |a|\):</p>
+\[ \begin{aligned} \sqrt{a^2b} &= |a|\sqrt{b} \\ \sqrt{x^2 - 6x + 9} &= \sqrt{(x - 3)^2} = |x - 3| \end{aligned} \]
+<p>The absolute value can be removed when the sign is known for some other reason:</p>
+<ul>
+  <li>\(\sqrt{x^4} = x^2\), because \(x^2\) is never negative. But \(\sqrt{x^6} = |x^3|\).</li>
+  <li>\(\sqrt{x^3} = x\sqrt{x}\), because \(\sqrt{x^3}\) exists only for \(x \geq 0\).</li>
+  <li>\(\sqrt[3]{x^3} = x\), because the index is odd.</li>
+</ul>
+<p><strong>Bringing in.</strong> \(x\sqrt{3} = \sqrt{3x^2}\) only for \(x \geq 0\). For \(x &lt; 0\) the left side is negative, and the minus sign must stay outside: \(x\sqrt{3} = -\sqrt{3x^2}\).</p>
+<p><strong>Splitting a product.</strong> \(\sqrt{xy}\) exists even when \(x\) and \(y\) are both negative; \(\sqrt{x} \cdot \sqrt{y}\) does not. The equality that holds whenever \(\sqrt{xy}\) exists is \(\sqrt{xy} = \sqrt{|x|} \cdot \sqrt{|y|}\).</p>
+<p>An example with everything together:</p>
+\[ \begin{aligned} \sqrt{4x^3 - 4x^2} &= \sqrt{4x^2(x - 1)} \\ &= 2|x|\sqrt{x - 1} \end{aligned} \]
+<ol>
+  <li><strong>Where it exists.</strong> \(4x^2(x - 1) \geq 0\). The factor \(4x^2\) is never negative, so we need \(x \geq 1\), or else \(x = 0\), which makes everything zero.</li>
+  <li><strong>Taking out.</strong> For \(x \geq 1\) both factors are nonnegative, and the product rule applies.</li>
+  <li><strong>Removing the absolute value.</strong> For \(x \geq 1\) we have \(|x| = x\): the result is \(2x\sqrt{x - 1}\).</li>
+</ol>
+<p>The point \(x = 0\) got lost along the way. The starting expression is 0 there, while the final one does not exist, because it contains \(\sqrt{-1}\). This is why the conditions are written down before starting.</p>
+</section>

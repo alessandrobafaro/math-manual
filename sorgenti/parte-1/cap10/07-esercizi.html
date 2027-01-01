@@ -241,7 +241,7 @@
   <details><summary>Soluzione</summary><div>
     <p>a) L'altezza \(f(a)\) si trova dove \(6 - x = a\), cioè \(x = 6 - a\). Il punto medio tra \(a\) e \(6 - a\) è 3.</p>
     <p>b) Le ipotesi sono \(f(-x) = f(x)\) e \(f(6 - x) = f(x)\), per ogni \(x\). Allora, usando la seconda con \(-x\) al posto di \(x\) e poi la prima:</p>
-    \[ f(x + 6) = f(6 - (-x)) = f(-x) = f(x) \]
+    \[ \begin{aligned} f(x + 6) &= f(6 - (-x)) \\ &= f(-x) = f(x) \end{aligned} \]
     <p>È periodica di periodo 6. Due specchi paralleli a distanza 3 ripetono l'immagine all'infinito, a passi doppi della distanza.</p>
   </div></details>
 </div>
@@ -249,9 +249,9 @@
   <p class="q" data-n="21">Trova una formula per \(Q = 1^2 + 2^2 + \ldots + n^2\). Parti da \((k + 1)^3 - k^3\) e somma per \(k\) da 1 a \(n\).</p>
   <details><summary>Soluzione</summary><div>
     <p>\((k + 1)^3 - k^3 = 3k^2 + 3k + 1\). Sommando, a sinistra la somma è telescopica e resta \((n + 1)^3 - 1\). A destra si usano le regole della sommatoria:</p>
-    \[ (n + 1)^3 - 1 = 3Q + 3 \cdot \frac{n(n + 1)}{2} + n \]
+    \[ \begin{aligned} & (n + 1)^3 - 1 \\ &= 3Q + \frac{3n(n + 1)}{2} + n \end{aligned} \]
     <p>Si isola \(3Q\) e si raccoglie \(n + 1\):</p>
-    \[ \begin{aligned} 3Q &= (n + 1)^3 - (n + 1) - \frac{3n(n + 1)}{2} \\ &= (n + 1)\left(n^2 + 2n - \frac{3n}{2}\right) \\ &= \frac{n(n + 1)(2n + 1)}{2} \end{aligned} \]
+    \[ \begin{aligned} 3Q &= (n + 1)^3 - (n + 1) \\ &\quad - \frac{3n(n + 1)}{2} \\ &= (n + 1)\left(n^2 + 2n - \frac{3n}{2}\right) \\ &= \frac{n(n + 1)(2n + 1)}{2} \end{aligned} \]
     <p>Quindi \(Q = \frac{n(n + 1)(2n + 1)}{6}\). Per \(n = 3\): \(1 + 4 + 9 = 14\) e \(\frac{3 \cdot 4 \cdot 7}{6} = 14\). Questa somma serve per l'area sotto una parabola (Capitolo 18, paragrafo 1.2).</p>
   </div></details>
 </div>

@@ -1,0 +1,401 @@
+<section id="errori">
+<h2><span class="n">6</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Forgetting the absolute value</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\sqrt{(x - 5)^2} = x - 5\)</p>
+    <p class="verdict yes">Correct</p>
+    <p>\(\sqrt{(x - 5)^2} = |x - 5|\)</p>
+    <p class="why">How to notice: with \(x = 1\) the left side is \(\sqrt{16} = 4\), the right side \(-4\). A square root is never negative.</p>
+  </div>
+  <div class="err">
+    <h3>Splitting the root of a sum</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\sqrt{x^2 + 9} = x + 3\)</p>
+    <p class="verdict yes">Correct</p>
+    <p>\(\sqrt{x^2 + 9}\) stays as it is.</p>
+    <p class="why">How to notice: with \(x = 4\) we have \(\sqrt{25} = 5\), not 7. Or square the result: \((x + 3)^2\) has an extra \(6x\).</p>
+  </div>
+  <div class="err">
+    <h3>Confusing the root with the equation</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\sqrt{9} = \pm 3\). Or: \(x^2 = 7\), so \(x = \sqrt{7}\).</p>
+    <p class="verdict yes">Correct</p>
+    <p>\(\sqrt{9} = 3\). And \(x^2 = 7\) has two solutions, \(x = \pm\sqrt{7}\).</p>
+    <p class="why">How to notice: the symbol \(\sqrt{\ }\) is a single number. The solutions of an equation with \(x^2\) must be looked for on both sides of zero.</p>
+  </div>
+  <div class="err">
+    <h3>Bringing a minus sign inside</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(-2\sqrt{3} = \sqrt{(-2)^2 \cdot 3} = \sqrt{12}\)</p>
+    <p class="verdict yes">Correct</p>
+    <p>\(-2\sqrt{3} = -\sqrt{12}\)</p>
+    <p class="why">How to notice: on the left there is a negative number, on the right a positive one.</p>
+  </div>
+  <div class="err">
+    <h3>Multiplying radicands with different indices</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\sqrt{2} \cdot \sqrt[3]{3} = \sqrt[6]{6}\)</p>
+    <p class="verdict yes">Correct</p>
+    <p>\(\sqrt{2} \cdot \sqrt[3]{3} = \sqrt[6]{2^3} \cdot \sqrt[6]{3^2} = \sqrt[6]{72}\)</p>
+    <p class="why">How to notice: the product, raised to the sixth power, must give \(8 \cdot 9\). When the index changes, the exponent of the radicand changes too.</p>
+  </div>
+  <div class="err">
+    <h3>Dividing inside the root as if it were outside</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{\sqrt{10}}{2} = \sqrt{5}\)</p>
+    <p class="verdict yes">Correct</p>
+    <p>\(\dfrac{\sqrt{10}}{2} = \dfrac{\sqrt{10}}{\sqrt{4}} = \sqrt{\dfrac{5}{2}}\)</p>
+    <p class="why">How to notice: \(\sqrt{10}\) is about \(3.16\) and half of it is \(1.58\), while \(\sqrt{5}\) is about \(2.24\). Going under the root the 2 becomes 4.</p>
+  </div>
+  <div class="err">
+    <h3>Rationalizing with the same binomial</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{1}{\sqrt{5} - 2} = \dfrac{\sqrt{5} - 2}{(\sqrt{5} - 2)^2} = \dfrac{\sqrt{5} - 2}{5 - 4}\)</p>
+    <p class="verdict yes">Correct</p>
+    <p>\(\dfrac{1}{\sqrt{5} - 2} = \dfrac{\sqrt{5} + 2}{(\sqrt{5} - 2)(\sqrt{5} + 2)} = \sqrt{5} + 2\)</p>
+    <p class="why">How to notice: \((\sqrt{5} - 2)^2 = 9 - 4\sqrt{5}\), with the middle term. The mixed terms cancel only if the signs are different.</p>
+  </div>
+  <div class="err">
+    <h3>Reading a fractional exponent as a division</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(16^{\frac{1}{2}} = 8\)</p>
+    <p class="verdict yes">Correct</p>
+    <p>\(16^{\frac{1}{2}} = \sqrt{16} = 4\)</p>
+    <p class="why">How to notice: two half steps must make one step, that is, the result times itself must give 16. With 8 it would give 64.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">7</span>Exercises</h2>
+<p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A good check, almost always: raise the result to a power, or compare approximate values.</p>
+<h3>Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Rational or irrational? If it is rational, write it as a fraction.<br>a) \(\sqrt{50}\)<br>b) \(\sqrt{0.16}\)<br>c) \(\sqrt{\frac{27}{48}}\)<br>d) \(\sqrt[3]{64}\)<br>e) \(0.121212\ldots\)<br>f) \(5 - 2\sqrt{3}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Irrational: \(50 = 2 \cdot 5^2\), and the exponent of 2 is odd.</p>
+    <p>b) \(\sqrt{\frac{16}{100}} = \frac{4}{10} = \frac{2}{5}\)</p>
+    <p>c) Reduced, the fraction is \(\frac{9}{16}\). The root is \(\frac{3}{4}\).</p>
+    <p>d) 4</p>
+    <p>e) It is repeating, so rational: \(\frac{12}{99} = \frac{4}{33}\).</p>
+    <p>f) Irrational: \(\sqrt{3}\) is, and multiplying by \(-2\) and adding 5 changes nothing (1.6).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Find the first two decimal digits of \(\sqrt{7}\) using only multiplication. How do you know they are right?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(2.6^2 = 6.76\) and \(2.7^2 = 7.29\): the first digit is 6.</p>
+    <p>\(2.64^2 = 6.9696\) and \(2.65^2 = 7.0225\): the second is 4.</p>
+    <p>\(\sqrt{7}\) lies between \(2.64\) and \(2.65\), because among positive numbers the order of the squares is the order of the numbers. The error is less than one hundredth.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Calculate, or say that it does not exist:<br>a) \(\sqrt{(-5)^2}\)<br>b) \(-\sqrt{25}\)<br>c) \(\sqrt{-25}\)<br>d) \(\sqrt[3]{-125}\)<br>e) \(\sqrt[4]{16}\)<br>f) \(\sqrt{12.25}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) 5, not \(-5\).</p>
+    <p>b) \(-5\): the minus sign is outside the root.</p>
+    <p>c) Does not exist among the real numbers.</p>
+    <p>d) \(-5\)</p>
+    <p>e) 2. The other number with fourth power 16 is \(-2\), but the symbol denotes the positive one.</p>
+    <p>f) \(\sqrt{\frac{49}{4}} = \frac{7}{2} = 3.5\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">For which \(x\) do these exist?<br>a) \(\sqrt{12 - 3x}\)<br>b) \(\sqrt[3]{12 - 3x}\)<br>c) \(\dfrac{\sqrt{x + 1}}{\sqrt{5 - x}}\Rule{0pt}{1.65em}{1.15em}\)<br>d) \(\sqrt{x^2 - 3x}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(12 - 3x \geq 0\), that is, \(x \leq 4\).</p>
+    <p>b) For every \(x\): the index is odd.</p>
+    <p>c) \(x + 1 \geq 0\) and \(5 - x &gt; 0\), because the denominator cannot be zero: \([-1, 5)\).</p>
+    <p>d) \(x(x - 3) \geq 0\): the two factors have the same sign, or one is zero. So \(x \leq 0\) or \(x \geq 3\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Solve:<br>a) \(x^2 = 45\)<br>b) \(x^3 = -64\)<br>c) \(x^4 = -1\)<br>d) \((x - 2)^2 = 3\)<br>e) \(x^2 &gt; 10\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(x = \pm\sqrt{45} = \pm 3\sqrt{5}\)</p>
+    <p>b) \(x = -4\), and no other.</p>
+    <p>c) No solution: a fourth power is never negative.</p>
+    <p>d) \(x - 2 = \pm\sqrt{3}\), so \(x = 2 \pm \sqrt{3}\).</p>
+    <p>e) \(|x| &gt; \sqrt{10}\), that is, \(x &lt; -\sqrt{10}\) or \(x &gt; \sqrt{10}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Calculate:<br>a) \(\sqrt{12} - \sqrt{27} + \sqrt{75}\)<br>b) \(\sqrt[3]{16} + \sqrt[3]{54}\)<br>c) \(\sqrt{6} \cdot \sqrt{15}\)<br>d) \((\sqrt{6} - \sqrt{2})^2\)<br>e) \((3 + 2\sqrt{2})(3 - 2\sqrt{2})\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(2\sqrt{3} - 3\sqrt{3} + 5\sqrt{3} = 4\sqrt{3}\)</p>
+    <p>b) \(2\sqrt[3]{2} + 3\sqrt[3]{2} = 5\sqrt[3]{2}\), because \(16 = 2^3 \cdot 2\) and \(54 = 3^3 \cdot 2\).</p>
+    <p>c) \(\sqrt{90} = 3\sqrt{10}\)</p>
+    <p>d) \(6 - 2\sqrt{12} + 2 = 8 - 4\sqrt{3}\)</p>
+    <p>e) \(9 - 8 = 1\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Write as a single radical, as simple as possible:<br>a) \(\sqrt{2} \cdot \sqrt[3]{2}\)<br>b) \(\sqrt{\sqrt[3]{16}}\)<br>c) \(\sqrt[4]{25}\)<br>d) \((\sqrt{5})^3\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(\sqrt[6]{2^3} \cdot \sqrt[6]{2^2} = \sqrt[6]{32}\)</p>
+    <p>b) \(\sqrt[6]{16} = \sqrt[6]{4^2} = \sqrt[3]{4}\)</p>
+    <p>c) \(\sqrt[4]{5^2} = \sqrt{5}\)</p>
+    <p>d) \((\sqrt{5})^2 \cdot \sqrt{5} = 5\sqrt{5}\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">Rationalize the denominator:<br>a) \(\dfrac{15}{\sqrt{5}}\Rule{0pt}{1.65em}{1.15em}\)<br>b) \(\dfrac{1}{\sqrt[3]{9}}\Rule{0pt}{1.65em}{1.15em}\)<br>c) \(\dfrac{2}{\sqrt{7} - \sqrt{5}}\Rule{0pt}{1.65em}{1.15em}\)<br>d) \(\dfrac{\sqrt{3}}{2 + \sqrt{3}}\Rule{0pt}{1.65em}{1.15em}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(\frac{15\sqrt{5}}{5} = 3\sqrt{5}\)</p>
+    <p>b) \(\sqrt[3]{3^2}\) is missing \(\sqrt[3]{3}\): \(\frac{\sqrt[3]{3}}{\sqrt[3]{27}} = \frac{\sqrt[3]{3}}{3}\).</p>
+    <p>c) \(\frac{2(\sqrt{7} + \sqrt{5})}{7 - 5} = \sqrt{7} + \sqrt{5}\)</p>
+    <p>d) \(\frac{\sqrt{3}(2 - \sqrt{3})}{4 - 3} = 2\sqrt{3} - 3\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">Calculate:<br>a) \(25^{\frac{3}{2}}\)<br>b) \(8^{-\frac{2}{3}}\)<br>c) \(\left(\frac{1}{9}\right)^{-\frac{1}{2}}\)<br>Then, with exponents:<br>d) write \(\sqrt{a} \cdot \sqrt[3]{a^2}\) as a single power<br>e) take everything possible out of \(3^{\frac{7}{2}}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \((\sqrt{25})^3 = 125\)</p>
+    <p>b) \(\frac{1}{(\sqrt[3]{8})^2} = \frac{1}{4}\)</p>
+    <p>c) \(9^{\frac{1}{2}} = 3\)</p>
+    <p>d) \(a^{\frac{1}{2} + \frac{2}{3}} = a^{\frac{7}{6}}\)</p>
+    <p>e) \(3^{3 + \frac{1}{2}} = 27\sqrt{3}\)</p>
+  </div></details>
+</div>
+<h3>Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="10">A friend writes \(\sqrt{x^2 + 16} = x + 4\). Is there a value of \(x\) for which he is right? Find them all.</p>
+  <details><summary>Solution</summary><div>
+    <p>If the two sides are equal, their squares are equal too: \(x^2 + 16 = x^2 + 8x + 16\), that is, \(8x = 0\).</p>
+    <p>The only candidate is \(x = 0\), and it works: \(\sqrt{16} = 4\). In all other cases the middle term \(8x\) makes the difference.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Put in increasing order, without a calculator: \(\sqrt{13}\), \(2\sqrt{3}\), \(\frac{7}{2}\), \(\sqrt[3]{45}\).</p>
+  <details><summary>Solution</summary><div>
+    <p>The first three are compared through their squares: \(13\), \(12\), \(\frac{49}{4} = 12.25\). So \(2\sqrt{3} &lt; \frac{7}{2} &lt; \sqrt{13}\).</p>
+    <p>For \(\sqrt[3]{45}\) we compare sixth powers, that is, the cubes of those squares: \(12.25^3 \approx 1838\) and \(13^3 = 2197\). The sixth power of \(\sqrt[3]{45}\) is \(45^2 = 2025\), in between.</p>
+    \[ 2\sqrt{3} &lt; \frac{7}{2} &lt; \sqrt[3]{45} &lt; \sqrt{13} \]
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Simplify \(\sqrt{x^2 - 10x + 25} + \sqrt{x^2}\) for \(x\) between 0 and 5. What changes if \(x &gt; 5\)? Interpret the first result on the number line.</p>
+  <details><summary>Solution</summary><div>
+    <p>It is \(|x - 5| + |x|\).</p>
+    <p>Between 0 and 5 the first is \(5 - x\), the second \(x\): the sum is 5, whatever \(x\) is.</p>
+    <p>For \(x &gt; 5\) it is \(x - 5 + x = 2x - 5\).</p>
+    <p>\(|x - 5|\) and \(|x|\) are the distances of \(x\) from 5 and from 0. If \(x\) is in between, the two distances together cover the whole segment, which has length 5.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">In which step is the error?</p>
+  \[ \begin{aligned} -5 &= (-5)^1 = (-5)^{2 \cdot \frac{1}{2}} \\ &= \big((-5)^2\big)^{\frac{1}{2}} = 25^{\frac{1}{2}} = 5 \end{aligned} \]
+  <p>With 5 in place of \(-5\) the same chain would be correct. Why?</p>
+  <details><summary>Solution</summary><div>
+    <p>The error is in the step from \((-5)^{2 \cdot \frac{1}{2}}\) to \(\big((-5)^2\big)^{\frac{1}{2}}\). The rule \(a^{rs} = (a^r)^s\), with fractional exponents, holds only for a positive base.</p>
+    <p>The reason is \(\sqrt{a^2} = |a|\): squaring and then taking the root gives back the absolute value, not the number. For 5 the absolute value is 5, and the chain works out.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Solve:<br>a) \(x\sqrt{5} = x + 4\)<br>b) \((\sqrt{5} - 3)x &gt; 2\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(x(\sqrt{5} - 1) = 4\), so \(x = \frac{4}{\sqrt{5} - 1} = \frac{4(\sqrt{5} + 1)}{4} = \sqrt{5} + 1\).</p>
+    <p>b) \(\sqrt{5} &lt; 3\), so the coefficient is negative and dividing reverses the inequality sign:</p>
+    \[ \begin{aligned} x &lt; \frac{2}{\sqrt{5} - 3} &= \frac{2(\sqrt{5} + 3)}{5 - 9} \\ &= -\frac{\sqrt{5} + 3}{2} \end{aligned} \]
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Write without one root inside another:<br>a) \(\sqrt{8 - 2\sqrt{15}}\)<br>b) \(\sqrt{6 + \sqrt{20}}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Sum 8, product 15: they are 5 and 3. The result must be positive, so \(\sqrt{5} - \sqrt{3}\).</p>
+    <p>b) \(\sqrt{20} = 2\sqrt{5}\). Sum 6, product 5: they are 5 and 1. The result is \(\sqrt{5} + 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Do the differences between the roots of two consecutive integers, \(\sqrt{n + 1} - \sqrt{n}\), increase or decrease as \(n\) increases? From which \(n\) on are they smaller than one hundredth?</p>
+  <details><summary>Solution</summary><div>
+    <p>Multiplying and dividing by the conjugate:</p>
+    \[ \begin{aligned} \sqrt{n + 1} - \sqrt{n} &= \frac{(n + 1) - n}{\sqrt{n + 1} + \sqrt{n}} \\ &= \frac{1}{\sqrt{n + 1} + \sqrt{n}} \end{aligned} \]
+    <p>The denominator increases with \(n\), so the difference decreases. This could not be seen in the original form, because both terms increase.</p>
+    <p>It is less than \(\frac{1}{100}\) when \(\sqrt{n + 1} + \sqrt{n} &gt; 100\). With \(n = 2500\) the sum is \(\sqrt{2501} + 50\), greater than 100. With \(n = 2499\) it is \(50 + \sqrt{2499}\), less than 100. So from 2500 on.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">True or false? Prove it or give a counterexample.<br>a) If \(x\) is irrational, \(\frac{1}{x}\) is irrational.<br>b) If \(x\) and \(y\) are irrational, \(x + y\) is irrational.<br>c) If \(x\) is irrational, at least one of \(x + y\) and \(x - y\) is irrational, whatever \(y\) is.</p>
+  <details><summary>Solution</summary><div>
+    <p>a) True. If \(\frac{1}{x}\) were a fraction \(\frac{m}{n}\), it would not be zero, and \(x = \frac{n}{m}\) would be a fraction.</p>
+    <p>b) False: \(\sqrt{2}\) and \(1 - \sqrt{2}\) have sum 1.</p>
+    <p>c) True. If both were rational, so would be their sum, which is \(2x\), and therefore \(x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">An A4 sheet cut in half, parallel to the short side, gives two A5 sheets that have the same shape: the same ratio between long side and short side.<br>a) What is the ratio?<br>b) An A4 sheet is 21 cm wide. How tall is it, with \(\sqrt{2} \approx 1.414\)?<br>c) An A0 sheet has the same shape and area 1 m². Write its sides, in meters, as powers of 2.</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Let \(L\) and \(l\) be the sides. The half has long side \(l\) and short side \(\frac{L}{2}\). Same shape means</p>
+    \[ \frac{L}{l} = \frac{l}{L/2} = 2 \cdot \frac{l}{L} \]
+    <p>Multiplying by \(\frac{L}{l}\) gives \(\left(\frac{L}{l}\right)^2 = 2\). The ratio is positive, so it is \(\sqrt{2}\).</p>
+    <p>b) \(21 \cdot 1.414 \approx 29.7\) cm.</p>
+    <p>c) The sides are \(l\) and \(l\sqrt{2}\), so \(l^2 \cdot 2^{\frac{1}{2}} = 1\) and \(l^2 = 2^{-\frac{1}{2}}\). The short side is \(2^{-\frac{1}{4}}\) m, about 84 cm; the long one is \(2^{-\frac{1}{4}} \cdot 2^{\frac{1}{2}} = 2^{\frac{1}{4}}\) m, about 119 cm.</p>
+  </div></details>
+</div>
+<h3>Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="19">a) Prove that \(\sqrt{2} + \sqrt{3}\) is irrational. Hint: square it.<br>b) Find an equation with integer coefficients that it is a solution of.</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Let \(x = \sqrt{2} + \sqrt{3}\). Then \(x^2 = 5 + 2\sqrt{6}\). If \(x\) were rational then \(x^2\) would be too, and therefore \(\sqrt{6} = \frac{x^2 - 5}{2}\). But 6 is not the square of an integer, and its root is irrational (1.3).</p>
+    <p>Knowing that \(\sqrt{2}\) and \(\sqrt{3}\) are irrational was not enough on its own: the sum of two irrationals can be rational.</p>
+    <p>b) From \(x^2 - 5 = 2\sqrt{6}\), squaring again: \(x^4 - 10x^2 + 25 = 24\), that is, \(x^4 - 10x^2 + 1 = 0\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Another proof for \(\sqrt{2}\), without even and odd. Suppose there are positive integers with \(m^2 = 2n^2\), and choose the pair with the smallest \(m\). In a square of side \(m\) we place two squares of side \(n\), in two opposite corners.</p>
+  <figure class="narrow">
+<!--FIG:due_quadrati-->
+<figcaption>The two squares of side \(n\) overlap in the middle and leave two corners uncovered.</figcaption>
+</figure>
+  <p>a) How long are the sides of the yellow square and of the two red squares?<br>b) Why does the yellow one have the same area as the two red ones together?<br>c) Where is the contradiction?</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Along a side of the large square the red square takes up what \(n\) leaves free: \(m - n\). The yellow square is what remains of \(n\) after removing one red: \(n - (m - n) = 2n - m\).</p>
+    <p>b) The two squares of side \(n\) have total area \(2n^2 = m^2\), the same as the large square. The yellow part is covered twice, the red parts not at all. If the total area is right, what is counted twice must make up for what is missing.</p>
+    <p>c) We have obtained \((2n - m)^2 = 2(m - n)^2\): another pair of positive integers with the same property. They are positive because \(m^2 = 2n^2\) lies between \(n^2\) and \(4n^2\), so \(n &lt; m &lt; 2n\). But \(2n - m\) is less than \(m\), which was the smallest possible. Contradiction.</p>
+    <p>The only delicate part is the start: among positive integers there is always a smallest one.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">An ancient method for computing \(\sqrt{2}\). A rectangle of area 2 has one side \(x\) and the other \(\frac{2}{x}\). To bring it closer to a square we take as the new side the average of the two, \(y = \frac{1}{2}\left(x + \frac{2}{x}\right)\), and repeat.</p>
+  <figure>
+<!--FIG:rettangoli-->
+<figcaption>To scale, three rectangles of area 2. In the third the difference between the sides is barely visible.</figcaption>
+</figure>
+  <p>a) Start from \(x = 1\) and compute the first three steps, as fractions.<br>b) Prove that \(y^2 - 2 = \left(\frac{x^2 - 2}{2x}\right)^2\).<br>c) What does this equality say about the error?</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(\frac{3}{2}\), then \(\frac{1}{2}\left(\frac{3}{2} + \frac{4}{3}\right) = \frac{17}{12}\), then \(\frac{1}{2}\left(\frac{17}{12} + \frac{24}{17}\right) = \frac{577}{408}\).</p>
+    <p>b) \(y = \frac{x^2 + 2}{2x}\), so</p>
+    \[ \begin{aligned} y^2 - 2 &= \frac{(x^2 + 2)^2 - 8x^2}{4x^2} \\ &= \frac{x^4 - 4x^2 + 4}{4x^2} = \frac{(x^2 - 2)^2}{4x^2} \end{aligned} \]
+    <p>c) On the right there is a square: from the first step on, \(y^2\) is always greater than 2, that is, we stay above \(\sqrt{2}\). And the error \(x^2 - 2\) gets squared: if it is small, it becomes tiny. For the three steps it equals \(\frac{1}{4}\), \(\frac{1}{144}\), \(\frac{1}{166{,}464}\).</p>
+    <p>\(\frac{577}{408} \approx 1.4142157\) and \(\sqrt{2} \approx 1.4142136\). At each step the number of correct digits roughly doubles. It is a case of Newton's method (Chapter 17, section 5.3).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="22">Are there two irrational numbers \(x\) and \(y\) such that \(x^y\) is rational? Hint: compute \(\left(\sqrt{2}^{\sqrt{2}}\right)^{\sqrt{2}}\), and argue by cases.</p>
+  <details><summary>Solution</summary><div>
+    <p>By the rules for powers:</p>
+    \[ \left(\sqrt{2}^{\sqrt{2}}\right)^{\sqrt{2}} = \sqrt{2}^{\sqrt{2} \cdot \sqrt{2}} = \sqrt{2}^{\,2} = 2 \]
+    <p>Let \(z = \sqrt{2}^{\sqrt{2}}\). There are two cases.</p>
+    <p>If \(z\) is rational, then \(x = \sqrt{2}\) and \(y = \sqrt{2}\) work.</p>
+    <p>If \(z\) is irrational, then \(x = z\) and \(y = \sqrt{2}\) work, because \(z^{\sqrt{2}} = 2\).</p>
+    <p>In either case two such numbers exist, even though the argument does not say which of the two pairs works. It is known that \(z\) is irrational, but the proof is much harder.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">8</span>Summary sheet</h2>
+<p>If the line under a rule no longer tells you anything, go back to the section indicated.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(\sqrt{2}\) is not a fraction</div>
+    <p class="from">From \(m^2 = 2n^2\) it follows that \(m\) and \(n\) are both even. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt{N}\) is an integer or irrational</div>
+    <p class="from">In a perfect square the exponents of the primes are even. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">Irrational: infinitely many digits, no repeating block</div>
+    <p class="from">Terminating and repeating decimals are already all the fractions. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Completeness</div>
+    <p class="from">Intervals one inside another, as short as we like, have a real number in common. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">Rational \(+\) irrational: irrational</div>
+    <p class="from">Otherwise the irrational would be a difference of fractions. (1.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt{a}\): nonnegative, with square \(a\)</div>
+    <p class="from">Two conditions, sign and square. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt{a^2} = |a|\)</div>
+    <p class="from">Squaring folds the line and forgets the sign. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt[3]{-8} = -2\)</div>
+    <p class="from">With an odd index the line does not fold. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">Even index: radicand \(\geq 0\)</div>
+    <p class="from">With letters it is an inequality, to be written at the beginning. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 = a \Leftrightarrow x = \pm\sqrt{a}\), with \(a &gt; 0\)</div>
+    <p class="from">Difference of squares and the zero-product property. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 &lt; a \Leftrightarrow -\sqrt{a} &lt; x &lt; \sqrt{a}\)</div>
+    <p class="from">Among nonnegative numbers powers preserve order; the sign is removed with \(|x|\). (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt[n]{a}\,\sqrt[n]{b} = \sqrt[n]{ab}\), with \(a, b \geq 0\)</div>
+    <p class="from">It is \((xy)^n = x^ny^n\) read with roots. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt{a + b} &lt; \sqrt{a} + \sqrt{b}\), with \(a, b &gt; 0\)</div>
+    <p class="from">The two rectangles \(\sqrt{ab}\) are missing. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt[n]{a^nb} = a\sqrt[n]{b}\), with \(a, b \geq 0\)</div>
+    <p class="from">Exponent divided by index: the quotient comes out, the remainder stays. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt[n]{a} = \sqrt[nk]{a^k}\), with \(a \geq 0\)</div>
+    <p class="from">Radicals are compared and multiplied with the same index. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a}\) &nbsp;with \(a \geq 0\)</div>
+    <p class="from">One power removes the first root, the other the second. (3.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt{a^2b} = |a|\sqrt{b}\)</div>
+    <p class="from">The absolute value is removed only if the sign is known. (3.7)</p>
+  </div>
+  <div>
+    <div class="formula">\((\sqrt{a} - \sqrt{b})(\sqrt{a} + \sqrt{b}) = a - b\)</div>
+    <p class="from">The mixed terms cancel: the root is removed from the bottom, or from the top. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt{s + 2\sqrt{p}}\): sum \(s\), product \(p\)</div>
+    <p class="from">It is the square of a sum of roots read backwards. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^{\frac{m}{n}} = \sqrt[n]{a^m}\), with \(a &gt; 0\)</div>
+    <p class="from">A choice that saves \(a^r \cdot a^s = a^{r + s}\). With a negative base it would depend on how the fraction is written. (5.1, 5.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(2^{\sqrt{2}}\)</div>
+    <p class="from">The only number squeezed between the powers with rational exponent close to \(\sqrt{2}\). (5.3)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">9</span>Final test</h2>
+<p>Twelve exercises, closed book and without a calculator, in 90 minutes. Each exercise is worth 1 point; where there are several parts, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 6 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises, which you can ask me for.</p>
+<ol class="exam">
+  <li><p>Calculate, or say that it does not exist:<br>a) \(\sqrt{(-7)^2}\)<br>b) \(\sqrt[3]{-64}\)<br>c) \(-\sqrt{\frac{4}{25}}\)<br>d) \(\sqrt[4]{-81}\)</p></li>
+  <li><p>True or false, and why?<br>a) \(0.12112111211112\ldots\), where each group of 1s has one more than the previous one, is irrational.<br>b) The product of two irrational numbers is irrational.<br>c) \(\sqrt{\frac{18}{50}}\) is irrational.</p></li>
+  <li><p>Prove that \(\sqrt{5}\) is irrational.</p></li>
+  <li><p>For which \(x\) does \(\sqrt{2x - 7} + \frac{1}{\sqrt{6 - x}}\) exist?</p></li>
+  <li><p>With a drawing, explain why \(\sqrt{a + b}\) is less than \(\sqrt{a} + \sqrt{b}\) when \(a\) and \(b\) are positive. By how much do the squares of the two numbers differ?</p></li>
+  <li><p>Solve:<br>a) \(x^2 = 20\)<br>b) \(x^3 = -125\)<br>c) \((x + 1)^2 = 6\)<br>d) \(x^2 &lt; 8\)</p></li>
+  <li><p>Calculate:<br>a) \(\sqrt{48} - \sqrt{75} + 2\sqrt{27}\)<br>b) \(\sqrt{18} \cdot \sqrt{10}\)<br>c) \((\sqrt{10} - 2)^2\)</p></li>
+  <li><p>Which is larger, \(\sqrt{5}\) or \(\sqrt[3]{11}\)? Show the comparison.</p></li>
+  <li><p>Rationalize the denominator:<br>a) \(\dfrac{10}{\sqrt{8}}\Rule{0pt}{1.65em}{1.15em}\)<br>b) \(\dfrac{9}{4 - \sqrt{7}}\Rule{0pt}{1.65em}{1.15em}\)</p></li>
+  <li><p>Simplify \(\sqrt{x^2 + 2x + 1}\) for \(x &lt; -1\). Then explain, without formulas, why the root of the square of a number is not always that number.</p></li>
+  <li><p>a) Calculate \(27^{\frac{2}{3}}\).<br>b) Calculate \(4^{-\frac{3}{2}}\).<br>c) Write \(\sqrt{a} \cdot \sqrt[4]{a}\) as a single power.<br>d) \(\sqrt[3]{-27} = -3\). Why, then, do we not set \((-27)^{\frac{1}{3}} = -3\)?</p></li>
+  <li><p>Write \(\sqrt{9 - 4\sqrt{5}}\) without one root inside another, and check the result.</p></li>
+</ol>
+<p>When you have finished the test, correct it with the <a href="{{SOLUZIONI}}">solutions</a>, which are on a separate page.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 5. The results of theory, exercises and test are checked by a program.</footer>

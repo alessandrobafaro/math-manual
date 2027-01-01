@@ -1,0 +1,132 @@
+<section id="equazioni">
+<h2><span class="n">3</span>Equazioni nello spazio</h2>
+
+<h3><span class="n">3.1</span>Il piano</h3>
+<p>Nel piano una retta si fissa con un punto e una direzione. Un piano nello spazio di direzioni ne contiene infinite. Ma di direzione perpendicolare ne ha una sola, ed è quella che lo individua.</p>
+<figure>
+<!--FIG:piano_normale-->
+<figcaption>\(\vec{n}\) è perpendicolare al piano. Per il punto \(P\), che sta nel piano, \(\overrightarrow{P_0P}\) è perpendicolare a \(\vec{n}\). Per il punto \(Q\), che sta fuori, no.</figcaption>
+</figure>
+<p>Siano \(P_0(x_0, y_0, z_0)\) un punto del piano e \(\vec{n} = (a, b, c)\) un vettore perpendicolare al piano, detto <strong>vettore normale</strong>. Un punto \(P(x, y, z)\) sta nel piano se e solo se \(\vec{n} \cdot \overrightarrow{P_0P} = 0\):</p>
+\[ a(x - x_0) + b(y - y_0) + c(z - z_0) = 0 \]
+<p>Svolgendo, i numeri senza lettera si raccolgono in uno solo, che si chiama \(d\).</p>
+<div class="rule-box">
+  <p class="tag">Equazione di un piano</p>
+  \[ ax + by + cz + d = 0 \]
+  <p>con \(a\), \(b\), \(c\) non tutti nulli. I tre coefficienti sono le componenti di un vettore perpendicolare al piano.</p>
+</div>
+<p>Il piano per \(P_0(1, 1, 1)\) perpendicolare a \((2, -1, 2)\) è \(2(x - 1) - (y - 1) + 2(z - 1) = 0\), cioè \(2x - y + 2z - 3 = 0\). Si può scrivere anche \(2x - y + 2z = 3\).</p>
+<p>Vale il viceversa: ogni equazione di questo tipo è un piano. Uno dei coefficienti non è zero, per esempio \(c\): il punto \(\left(0, 0, -\frac{d}{c}\right)\) è una soluzione, e lo chiamiamo \(P_0\). Sottraendo \(ax_0 + by_0 + cz_0 + d = 0\) dall'equazione si torna a \(\vec{n} \cdot \overrightarrow{P_0P} = 0\).</p>
+<p><strong>Il piano per tre punti.</strong> Siano \(A(6, 0, 0)\), \(B(0, 4, 0)\), \(C(0, 0, 2)\). I vettori \(\overrightarrow{AB} = (-6, 4, 0)\) e \(\overrightarrow{AC} = (-6, 0, 2)\) stanno nel piano, quindi \(\overrightarrow{AB} \times \overrightarrow{AC}\) gli è perpendicolare. È il prodotto del paragrafo 2.5, \((8, 12, 24)\). Al suo posto va bene anche il vettore parallelo \((2, 3, 6)\). Passando per \(A\):</p>
+\[ \begin{aligned} 2(x - 6) + 3y + 6z &= 0 \\ 2x + 3y + 6z &= 12 \end{aligned} \]
+<figure>
+<!--FIG:piano_assi-->
+<figcaption>Il piano \(2x + 3y + 6z = 12\) taglia gli assi in 6, 4 e 2. \(\vec{n}\) ha la direzione \((2, 3, 6)\).</figcaption>
+</figure>
+<p><strong>Controllo:</strong> \(B\) dà \(3 \cdot 4 = 12\), \(C\) dà \(6 \cdot 2 = 12\).</p>
+<p><strong>Quando manca una lettera.</strong> Nel piano \(x + 2y = 4\) è una retta. Nello spazio la stessa equazione non dice niente su \(z\), che resta libera: è il piano verticale che si alza da quella retta. La normale \((1, 2, 0)\) è orizzontale. Nello spazio una sola equazione di primo grado è un piano, mai una retta.</p>
+<p><strong>I due lati.</strong> Fuori dal piano \(ax + by + cz + d\) non è zero, e il segno dice da che parte sta il punto. Dalla parte verso cui punta \(\vec{n}\) l'angolo tra \(\vec{n}\) e \(\overrightarrow{P_0P}\) è acuto e il valore è positivo; dall'altra è negativo. È la regola dei semipiani (Capitolo 8, paragrafo 3.3).</p>
+<p>Moltiplicando l'equazione per un numero diverso da zero il piano non cambia, perché cambia solo la lunghezza di \(\vec{n}\).</p>
+
+<h3><span class="n">3.2</span>La retta</h3>
+<p>Una retta si fissa con un punto \(P_0\) e una direzione \(\vec{v}\). Si parte da \(P_0\) e si aggiunge \(t\) volte \(\vec{v}\). Il numero \(t\) si può leggere come un tempo.</p>
+<figure>
+<!--FIG:retta_t-->
+<figcaption>La retta per \(P_0(3, 1, 1)\) con direzione \(\vec{v} = (-1, 2, 1)\). A ogni unità di \(t\) si avanza di un vettore \(\vec{v}\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Equazioni parametriche di una retta</p>
+  \[ \begin{cases} x = x_0 + t\,v_x \\ y = y_0 + t\,v_y \\ z = z_0 + t\,v_z \end{cases} \]
+  <p>\(t\), il <strong>parametro</strong>, prende tutti i valori reali. Ogni valore dà un punto della retta.</p>
+</div>
+<p>In figura il punto generico è \((3 - t,\ 1 + 2t,\ 1 + t)\): con \(t = 1\) si è in \((2, 3, 2)\), con \(t = 2\) in \((1, 5, 3)\).</p>
+<p>Per la retta che passa per due punti \(A\) e \(B\) si prende \(\vec{v} = \overrightarrow{AB}\). I valori di \(t\) tra 0 e 1 danno il segmento \(AB\), e \(t = \frac{1}{2}\) il punto medio (1.3).</p>
+<p>Una stessa retta ha infinite scritture: si può partire da un altro suo punto, e usare un multiplo di \(\vec{v}\). Due scritture danno la stessa retta quando le direzioni sono parallele e un punto della prima sta nella seconda.</p>
+<p>Anche nel piano si può fare così. La retta \(y = mx + q\) passa per \((0, q)\) e ha direzione \((1, m)\): \(x = t\), \(y = q + mt\).</p>
+<p><strong>Una retta come intersezione.</strong> Due piani non paralleli hanno in comune una retta, cioè le soluzioni di un sistema di due equazioni:</p>
+\[ \begin{cases} x + y + z = 6 \\ x - y + z = 2 \end{cases} \]
+<p>Sottraendo: \(2y = 4\), quindi \(y = 2\), e resta \(x + z = 4\). Posto \(z = t\) i punti sono \((4 - t,\ 2,\ t)\): è di nuovo la forma parametrica, con direzione \((-1, 0, 1)\). Questa direzione è perpendicolare a entrambe le normali, perché la retta sta in entrambi i piani. Infatti \((1, 1, 1) \times (1, -1, 1) = (2, 0, -2)\), che le è parallelo.</p>
+<p class="idea">Nello spazio un punto ha tre libertà, e ogni equazione ne toglie una. Con un'equazione ne restano due, ed è un piano. Con due equazioni ne resta una, ed è una retta.</p>
+
+<h3><span class="n">3.3</span>Posizioni reciproche</h3>
+<p>Ogni caso del paragrafo 2.1 diventa un sistema, e la figura si legge dal numero delle soluzioni.</p>
+<p><strong>Retta e piano.</strong> Si sostituiscono le coordinate del punto generico della retta nell'equazione del piano. Con la retta \((3 - t,\ 1 + 2t,\ 1 + t)\) e il piano \(2x - y + 2z = 3\):</p>
+\[ \begin{aligned} 2(3 - t) - (1 + 2t) + 2(1 + t) &= 3 \\ 7 - 2t &= 3 \\ t &= 2 \end{aligned} \]
+<p>Il punto comune è \((1, 5, 3)\). Il coefficiente di \(t\), \(-2\), è \(\vec{n} \cdot \vec{v} = 2 \cdot (-1) + (-1) \cdot 2 + 2 \cdot 1\). Se fosse zero la retta sarebbe perpendicolare alla normale, cioè parallela al piano. In quel caso \(t\) sparisce, e l'equazione è sempre vera (retta contenuta nel piano) o sempre falsa (nessun punto comune). Sono i casi «tutte» e «nessuna» del Capitolo 4, paragrafo 1.4.</p>
+<p><strong>Due rette.</strong> Siano \(r\) la retta di prima e \(s\) quella dei punti \((s,\ 3,\ 3 + s)\). I due parametri devono avere nomi diversi: interessa se i due percorsi si incrociano, non se due viaggiatori ci passano nello stesso momento.</p>
+\[ \begin{cases} 3 - t = s \\ 1 + 2t = 3 \\ 1 + t = 3 + s \end{cases} \]
+<p>La seconda dà \(t = 1\), la prima \(s = 2\), e la terza diventa \(2 = 5\), falsa. Le rette non si incontrano, e le direzioni \((-1, 2, 1)\) e \((1, 0, 1)\) non sono parallele: sono sghembe. Tre equazioni per due incognite spiegano perché, nello spazio, due rette prese a caso di solito non si toccano.</p>
+<p><strong>Due piani.</strong> Se le normali non sono parallele, i piani si tagliano in una retta. Se sono parallele, i piani sono paralleli o coincidono: coincidono quando le equazioni intere sono proporzionali, termine noto compreso.</p>
+<p><strong>Tre piani.</strong> È il sistema di tre equazioni in tre incognite (Capitolo 4, paragrafo 4.7). Aggiungiamo un terzo piano ai due di prima, che si tagliano nella retta \((4 - t,\ 2,\ t)\):</p>
+<ul>
+  <li>\(z = 1\): resta il solo punto \((3, 2, 1)\);</li>
+  <li>\(x + z = 4\): è già vera su tutta la retta, e le soluzioni restano infinite;</li>
+  <li>\(x + z = 5\): non è vera in nessun punto della retta, e il sistema è impossibile.</li>
+</ul>
+<figure>
+<!--FIG:tre_piani-->
+<figcaption>Una soluzione, infinite, nessuna. Nel terzo caso i piani si incontrano a due a due, in tre rette parallele, ma nessun punto sta in tutti e tre.</figcaption>
+</figure>
+<p>Quando si elimina a scala e si arriva a \(0 = 0\) si è nel secondo caso; quando si arriva a \(0 = 1\), nel terzo. Un sistema impossibile può venire anche da piani paralleli.</p>
+<p>Parallelismo e perpendicolarità si leggono dai vettori, senza risolvere niente. Attenzione all'ultima riga: con una retta e un piano le condizioni si scambiano, perché \(\vec{n}\) è perpendicolare al piano.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>paralleli</th><th>perpendicolari</th></tr>
+  <tr><th>due rette</th><td>\(\vec{v}\) parallelo a \(\vec{w}\)</td><td>\(\vec{v} \cdot \vec{w} = 0\)</td></tr>
+  <tr><th>due piani</th><td>\(\vec{n}\) parallelo a \(\vec{m}\)</td><td>\(\vec{n} \cdot \vec{m} = 0\)</td></tr>
+  <tr><th>retta e piano</th><td>\(\vec{n} \cdot \vec{v} = 0\)</td><td>\(\vec{n}\) parallelo a \(\vec{v}\)</td></tr>
+</table>
+</div>
+<p>Anche gli angoli del paragrafo 2.3 si calcolano così. Quello tra due piani è l'angolo tra le normali, oppure il suo supplementare: guardando il diedro lungo lo spigolo, ogni normale è una delle due semirette girata di 90°. Quello tra una retta e un piano è il complementare dell'angolo tra la retta e la normale, quindi al posto del coseno compare il seno:</p>
+\[ \sin\theta = \frac{|\vec{n} \cdot \vec{v}|}{|\vec{n}||\vec{v}|} \]
+
+<h3><span class="n">3.4</span>Distanze</h3>
+<p>In tutti i casi la distanza è l'ombra di un vettore facile da scrivere su una direzione perpendicolare.</p>
+<p><strong>Un punto e un piano.</strong> Il piede \(H\) della perpendicolare non si conosce. Ma un punto \(P_0\) qualunque del piano è facile da trovare.</p>
+<figure>
+<!--FIG:distanza_piano-->
+<figcaption>La distanza \(h\) di \(P\) dal piano è uguale alla lunghezza dell'ombra di \(\overrightarrow{P_0P}\) sulla direzione di \(\vec{n}\), da qualunque \(P_0\) si parta.</figcaption>
+</figure>
+<p>La lunghezza di una proiezione è il prodotto scalare diviso il modulo (1.5): \(h = \frac{|\vec{n} \cdot \overrightarrow{P_0P}|}{|\vec{n}|}\). Il numeratore è il primo membro dell'equazione del piano, calcolato nelle coordinate \((x_P, y_P, z_P)\) di \(P\).</p>
+<div class="rule-box">
+  <p class="tag">Distanza di un punto da un piano</p>
+  \[ h = \frac{|ax_P + by_P + cz_P + d|}{\sqrt{a^2 + b^2 + c^2}} \]
+</div>
+<p>È la formula della retta nel piano (Capitolo 8, paragrafo 4.1) con una coordinata in più. Per \(P(4, -3, 5)\) e il piano \(2x - y + 2z - 3 = 0\): \(h = \frac{|8 + 3 + 10 - 3|}{\sqrt{9}} = \frac{18}{3} = 6\).</p>
+<p>Per trovare anche \(H\) si parte da \(P\) e si scende lungo \(\vec{n}\). Il modulo di \(\vec{n}\) è 3 e la distanza è 6, quindi servono due passi: \(H = (4, -3, 5) - 2 \cdot (2, -1, 2) = (0, -1, 1)\). <strong>Controllo:</strong> \(0 + 1 + 2 = 3\), \(H\) sta nel piano.</p>
+<p>La distanza tra due piani paralleli è quella di un punto qualunque del primo dal secondo.</p>
+<p><strong>Un punto e una retta.</strong> Sia \(A\) un punto della retta e \(\vec{v}\) la direzione. Il parallelogramma di lati \(\vec{v}\) e \(\overrightarrow{AP}\) ha base \(|\vec{v}|\), e la sua altezza è la distanza cercata. Dividendo l'area per la base:</p>
+\[ h = \frac{|\overrightarrow{AP} \times \vec{v}|}{|\vec{v}|} \]
+<p>Con \(P(3, 4, 1)\) e la retta per \(A(3, 1, 1)\) di direzione \((-1, 2, 1)\): \(\overrightarrow{AP} = (0, 3, 0)\), il prodotto vettoriale è \((3, 0, 3)\) e \(h = \frac{\sqrt{18}}{\sqrt{6}} = \sqrt{3}\). <strong>Controllo</strong> con la proiezione di \(\overrightarrow{AP}\) su \(\vec{v}\): \(t = \frac{6}{6} = 1\), il piede è \((2, 3, 2)\), e da \(P\) il vettore è \((-1, -1, 1)\), di modulo \(\sqrt{3}\).</p>
+<p><strong>Due rette sghembe.</strong> Siano \(\vec{v}\) e \(\vec{w}\) le direzioni. Il vettore \(\vec{v} \times \vec{w}\) è perpendicolare a entrambe, quindi le due rette stanno in due piani paralleli, con quella normale.</p>
+<figure>
+<!--FIG:sghembe-->
+<figcaption>La distanza tra le rette \(r\) e \(s\) è quella tra i due piani paralleli. Si misura con l'ombra di \(\overrightarrow{AB}\) sulla perpendicolare comune, per \(A\) e \(B\) qualunque.</figcaption>
+</figure>
+<p>Guardando dall'alto, lungo la perpendicolare, le due rette si incrociano in un punto. Lì il segmento che le unisce è perpendicolare a entrambe ed è il più corto possibile. La sua lunghezza è l'ombra di \(\overrightarrow{AB}\):</p>
+\[ h = \frac{|\overrightarrow{AB} \cdot (\vec{v} \times \vec{w})|}{|\vec{v} \times \vec{w}|} \]
+<p>Per le due rette sghembe del paragrafo 3.3, \(A(3, 1, 1)\) e \(B(0, 3, 3)\) danno \(\overrightarrow{AB} = (-3, 2, 2)\), e \((-1, 2, 1) \times (1, 0, 1) = (2, 2, -2)\). Il prodotto scalare è \(-6\), il modulo è \(\sqrt{12} = 2\sqrt{3}\): la distanza è \(\frac{6}{2\sqrt{3}} = \sqrt{3}\).</p>
+<p>Se il numeratore è zero i due piani coincidono, e le rette si incontrano. È il modo più rapido per saperlo.</p>
+
+<h3><span class="n">3.5</span>La sfera</h3>
+<p>La <strong>superficie sferica</strong> di centro \(C\) e raggio \(R\) è l'insieme dei punti a distanza \(R\) da \(C\). La <strong>sfera</strong> è il solido che sta dentro; spesso si usa questa parola per entrambe. Con \(C(x_C, y_C, z_C)\):</p>
+\[ \begin{aligned} (x - x_C)^2 + (y - y_C)^2 & \\ {} + (z - z_C)^2 &= R^2 \end{aligned} \]
+<p>È Pitagora, come per la circonferenza (Capitolo 9, paragrafo 2.1). Anche il ritorno dalla forma sviluppata si fa come lì, completando i quadrati:</p>
+\[ \begin{aligned} x^2 + y^2 + z^2 - 2x + 4y - 20 &= 0 \\ (x - 1)^2 - 1 + (y + 2)^2 - 4 & \\ {} + z^2 - 20 &= 0 \\ (x - 1)^2 + (y + 2)^2 + z^2 &= 25 \end{aligned} \]
+<p>Il centro è \((1, -2, 0)\), il raggio 5. Se a destra risultasse zero ci sarebbe un punto solo; con un numero negativo, nessuno.</p>
+<p><strong>Una sfera tagliata da un piano.</strong></p>
+<figure>
+<!--FIG:sfera_piano-->
+<figcaption>\(H\) è il piede della perpendicolare dal centro \(C\) al piano, \(h\) la sua distanza. I lati \(h\), \(r\), \(R\) formano un triangolo rettangolo.</figcaption>
+</figure>
+<p>Un punto \(Q\) del piano sta sulla superficie quando \(CQ = R\). Il triangolo \(CHQ\) è rettangolo in \(H\), quindi \(HQ^2 = R^2 - h^2\): la stessa distanza da \(H\) per tutti i punti \(Q\).</p>
+<div class="rule-box">
+  <p class="tag">Sezione di una sfera</p>
+  <p>Un piano a distanza \(h &lt; R\) dal centro taglia la sfera in un cerchio di raggio</p>
+  \[ r = \sqrt{R^2 - h^2} \]
+  <p>Se \(h = R\) il punto in comune è uno solo: il piano è <strong>tangente</strong>, e perpendicolare al raggio in quel punto. Se \(h > R\) non ce n'è nessuno.</p>
+</div>
+<p>Il piano \(2x - y + 2z = 13\) dista da \((1, -2, 0)\) \(\frac{|2 + 2 - 13|}{3} = 3\): taglia la sfera dell'esempio in un cerchio di raggio \(\sqrt{25 - 9} = 4\).</p>
+<p>Il piano tangente in un punto \(T\) si scrive subito, perché la sua normale è \(\overrightarrow{CT}\). Per \(x^2 + y^2 + z^2 = 9\) e \(T(1, 2, 2)\) è \(x + 2y + 2z = 9\).</p>
+<p>Per una retta e una sfera si sostituiscono le equazioni parametriche: viene un'equazione di secondo grado in \(t\), e il discriminante dice se i punti comuni sono due, uno o nessuno (Capitolo 6, paragrafo 1.4).</p>
+</section>

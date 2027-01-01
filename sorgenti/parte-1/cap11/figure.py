@@ -39,12 +39,12 @@ def infittire():
     parti, x = [], 0
     for k, (den, nome) in enumerate([(1, "passo 1"), (2, "passo 1/2"), (8, "passo 1/8")]):
         p = Piano(-2, 3, 0, 8, u=20, uy=17, margine=22)
-        q = [p.griglia(1, 2), p.assi(tacche_x=(-2, 1, 3) if k == 0 else (1, 3), tacche_y=(1, 4, 8), mid=f"inf-{k}")]
+        q = [p.griglia(1, 2), p.assi(tacche_x=(-2, 1, 3) if k == 0 else (1, 3), tacche_y=(4, 8), mid=f"inf-{k}")]
         q += [circle(p.X(i / den), p.Y(2 ** (i / den)), 3.4 if den < 8 else 2.3, "pt1") for i in range(-2 * den, 3 * den + 1)]
-        q.append(text(p.X(-1.1), p.Y(7.2), nome, "small"))
+        q.append(text(p.X(0.5), p.h + 12, nome))
         parti.append(g(x, q))
         x += p.w + 8
-    return svg(x - 8, p.h, parti, "I punti del grafico di 2 alla x con passo 1, poi 1/2, poi 1/8: si infittiscono lungo la stessa curva.")
+    return svg(x - 8, p.h + 18, parti, "I punti del grafico di 2 alla x con passo 1, poi 1/2, poi 1/8: si infittiscono lungo la stessa curva.")
 
 
 def grafici_esp():
@@ -80,14 +80,14 @@ def raddoppio():
 
 def spezzate():
     p = Piano(0, 1, 1, 2.8, u=270, uy=150)
-    q = [p.assi("anni", "€", tacche_x=((0, "0"), (0.5, "1/2"), (1, "1")), tacche_y=((1.5, "1,5"), (2, "2"), (2.5, "2,5")), mid="sp-1"), p.curva(exp)]
+    q = [p.assi("", "€", tacche_x=((0, "0"), (0.5, "1/2"), (1, "1")), tacche_y=((1.5, "1,5"), (2, "2"), (2.5, "2,5")), mid="sp-1"), p.curva(exp)]
     for m in (1, 2, 4):
         pt = [(i / m, (1 + 1 / m) ** i) for i in range(m + 1)]
         q += [p.retta(*pt[i], *pt[i + 1], "curve2") for i in range(m)] + [p.punto(*c, cls="pt2") for c in pt[1:]]
         v = pt[-1][1]
         q.append(p.scritta(1, v, f"{m} accredit{'o' if m == 1 else 'i'}: {n(round(v, 2))}", "t2", "start", 9, 4))
-    q += [p.punto(1, e, cls="pt1"), p.punto(0, 1), p.scritta(1, e, "di continuo: 2,718…", "t1", "start", 9, 2)]
-    return svg(p.w + 106, p.h, q, "Tre spezzate che partono da 1 e dopo un anno arrivano a 2, a 2,25 e a 2,44; sopra, la curva limite, che arriva a circa 2,718.")
+    q += [p.scritta(1, 1, "anni", "small", "start", 16, 17), p.punto(1, e, cls="pt1"), p.punto(0, 1), p.scritta(1, e, "di continuo: 2,718…", "t1", "start", 9, 2)]
+    return svg(p.w + 118, p.h, q, "Tre spezzate che partono da 1 e dopo un anno arrivano a 2, a 2,25 e a 2,44; sopra, la curva limite, che arriva a circa 2,718.")
 
 
 def pendenza():
@@ -104,14 +104,14 @@ def pendenza():
     z += [d.punto(0, 1), d.scritta(a, 2**a, esp(2), "t1", "start", 6, 7), d.scritta(a, e**a, esp("e"), "t1", "start", 6, 6), d.scritta(a, 3**a, esp(3), "t1", "start", 6, 0)]
     yz = (s.h - d.h) / 2
     lega = [line(s.X(0.11), s.Y(1.11), s.w + 22 + d.X(-a), yz + d.Y(1 + a), "guide"), line(s.X(0.11), s.Y(0.89), s.w + 22 + d.X(-a), yz + d.Y(1 - a), "guide")]
-    et = [s.scritta(0.97, 3.05, esp(3), "t1", "end"), s.scritta(1.15, 2.3, esp(2), "t1", "start", -2, 16)]
+    et = [s.scritta(0.97, 3.05, esp(3), "t1", "end"), s.scritta(1.0, 1.5, esp(2), "t1")]
     return svg(s.w + 22 + d.w + 22, s.h, lega + [g(0, q + et), g(s.w + 22, z, yz)],
                "A sinistra 2 alla x, e alla x, 3 alla x e la retta 1 più x, tutte per il punto (0, 1). A destra l'ingrandimento vicino a quel punto: la retta coincide quasi con e alla x.")
 
 
 def tangenti():
     p = Piano(-1.6, 2.35, 0, 8, u=84, uy=32)
-    q = [p.assi(tacche_x=(-1, 1, 2), tacche_y=((1, "1"), (e, "e"), (e * e, "e²")), mid="ta-1")]
+    q = [p.assi(tacche_x=(-1, 1, 2), tacche_y=((e, "e"), (e * e, "e²")), mid="ta-1"), p.scritta(0, 1, "1", "small", "end", -7, -8)]
     for k, a in enumerate((0, 1, 2)):
         y = exp(a)
         q += [p.poligono([(a - 1, 0), (a, 0), (a, y)], "f2"), p.retta(a - 1, 0, a + 0.3 / (1 + 2 * k), y + 0.3 * y / (1 + 2 * k), "arc")]
@@ -127,7 +127,7 @@ def due_letture():
     f = lambda a, b, c, d, m, cl: freccia(X(a), Y(b), X(c), Y(d), m, cl)
     q = [punta("dl-1", "arrowhead1"), '<defs><marker id="dl-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
          '<path class="p4" style="fill:var(--f4-line)" d="M0 0L10 5L0 10z"/></marker></defs>',
-         p.griglia(), p.assi(tacche_x=(1, 2, 3), tacche_y=(1, 2, 5, 8), mid="dl-0"), p.curva(lambda x: 2**x)]
+         p.griglia(), p.assi(tacche_x=(1, 3), tacche_y=(2, 5, 8), mid="dl-0"), p.curva(lambda x: 2**x)]
     q += [f(3, 0, 3, 7.85, "dl-1", "arc1"), f(3, 8, 0.06, 8, "dl-1", "arc1")]
     v4 = f(0, 5, v - 0.05, 5, "dl-4", "arc1") + f(v, 5, v, 0.1, "dl-4", "arc1")
     q.append(v4.replace('class="arc1"', 'class="arc1" style="stroke:var(--f4-line)"'))
@@ -154,8 +154,8 @@ def regolo():
     p = [line(x0 - 6, y, x0 + L + 6, y, "axis")]
     p += [line(X(v), y - 5, X(v), y + 5) + text(X(v), y + 21, v, "big" if v in (1, 2, 3, 6) else "") for v in range(1, 11)]
     p += [rect(X(1), y - 54, X(2) - X(1), 18, "f4"), rect(X(2), y - 54, X(3) - X(1), 18, "f2"),
-          line(X(1), y - 36, X(1), y - 6, "guide"), line(X(2), y - 36, X(2), y - 6, "guide"), line(X(6), y - 36, X(6), y - 6, "guide")]
-    p += [text((X(1) + X(2)) / 2, y - 62, "log 2 = 0,301", "t4"), text((X(2) + X(6)) / 2, y - 62, "log 3 = 0,477", "t2"), text((X(1) + X(6)) / 2, y - 17, "0,301 + 0,477 = 0,778", "small")]
+          line(X(1), y - 36, X(1), y - 6, "guide"), line(X(6), y - 36, X(6), y - 6, "guide")]
+    p += [text((X(1) + X(2)) / 2, y - 62, "log₁₀ 2 = 0,301", "t4"), text((X(2) + X(6)) / 2, y - 62, "log₁₀ 3 = 0,477", "t2"), text((X(1) + X(6)) / 2, y - 17, "0,301 + 0,477 = 0,778", "small")]
     return svg(422, 126, p, "Scala logaritmica da 1 a 10. Il segmento da 1 a 2 e, di seguito, un segmento lungo come quello da 1 a 3 arrivano al 6.")
 
 
@@ -193,10 +193,10 @@ def scale():
 def due_grafici():
     p = Piano(-4, 4, 0, 9, u=42, uy=25)
     a, b = 2.444907554610207, -2.8625003712202988
-    q = [p.griglia(), p.assi(tacche_x=(-3, 2, 3), tacche_y=(3, 5, 8), mid="dg-1"), p.curva(lambda x: 2**x), p.curva(lambda x: x + 3, cls="curve2")]
+    q = [p.griglia(), p.assi(tacche_x=(-3, 2, 3), tacche_y=(5, 8), mid="dg-1"), p.curva(lambda x: 2**x), p.curva(lambda x: x + 3, cls="curve2")]
     for x in (a, b):
         q += [p.retta(x, 0, x, x + 3, "guide"), p.punto(x, x + 3)]
-    q += [p.scritta(3.1, 7.9, esp(2), "t1", "end", -4), p.scritta(3.35, 5.75, "x + 3", "t2", "start", -2, 4)]
+    q += [p.scritta(2.8, 7.9, esp(2), "t1", "end", -4), p.scritta(3.35, 5.75, "x + 3", "t2", "start", -2, 4)]
     return svg(p.w + 20, p.h, q, "I grafici di 2 alla x e di x + 3 si incontrano in due punti, di ascissa circa −2,86 e 2,44.")
 
 
@@ -204,7 +204,9 @@ def _verso(nomi, curve, k, sol, riq, tacche_x, tacche_y, mid, vuoti, lab):
     parti, x = [], 0
     for j in range(2):
         p = Piano(*riq, u=34 if riq[1] - riq[0] < 6 else 29, uy=22 if riq[3] > 4 else 30, margine=22)
-        q = [p.griglia(), p.assi(tacche_x=tacche_x[j], tacche_y=tacche_y, mid=f"{mid}-{j}"), p.retta(riq[0], k, riq[1], k, "guide")]
+        q = [p.griglia(), p.assi(tacche_x=tacche_x[j], tacche_y=tacche_y, mid=f"{mid}-{j}"), p.retta(min(0, riq[0]) if riq[0] < -1 else 0, k, riq[1], k, "guide")]
+        if riq[0] < -1:
+            q.append(p.scritta(0, k, k, "small", "end", -5, -5))
         q += [banda(p, *sol[j]), p.curva(curve[j][0], *(curve[j][2:] or (None, None)), cls=curve[j][1], passi=900)]
         q += [p.retta(v, 0, v, k, "guide") for v in vuoti[j] if curve[j][0](v or 9) == k] + [p.vuoto(v, 0, "var(--f2-line)") for v in vuoti[j]]
         q.append(p.scritta(*lab[j], nomi[j], "t1" if curve[j][1] == "curve" else "t4" if curve[j][1] == "curve4" else "t3"))
@@ -215,7 +217,7 @@ def _verso(nomi, curve, k, sol, riq, tacche_x, tacche_y, mid, vuoti, lab):
 
 def verso():
     m = '(1/2)<tspan dy="-5" font-size="10">x</tspan>'
-    w, h, q = _verso([esp(2), m], [(lambda x: 2.0**x, "curve"), (lambda x: 0.5**x, "curve3")], 4, [(-3, 2), (-2, 3)], (-3, 3, 0, 8), [(1, 2), (-2, -1)], (4, 8), "ve",
+    w, h, q = _verso([esp(2), m], [(lambda x: 2.0**x, "curve"), (lambda x: 0.5**x, "curve3")], 4, [(-3, 2), (-2, 3)], (-3, 3, 0, 8), [(1, 2), (-2, -1)], (8,), "ve",
                      [(2,), (-2,)], [(1.9, 6.6), (-1.55, 6.6)])
     return svg(w, h, q, "A sinistra 2 alla x sta sotto 4 per x minore di 2. A destra un mezzo alla x sta sotto 4 per x maggiore di −2.")
 
@@ -233,7 +235,7 @@ def raffreddamento():
     q = [p.assi("t", "", tacche_x=(5, 10, 20, 30), tacche_y=(20, 40, 70, 90), mid="rf-1"), p.retta(0, 20, 40, 20, "curve2 tratt"), p.curva(f, cls="curve3")]
     for a, b in ((5, 70), (t, 40)):
         q += [p.guide(a, b), p.punto(a, b, cls="pt3")]
-    q += [p.punto(0, 90, cls="pt3"), p.scritta(40, 20, "stanza", "t2", "end", 0, -6), p.scritta(8.5, 66, "caffè", "t3", "start"), p.scritta(t, 40, "18,6 minuti", "small", "start", 8, -5),
+    q += [p.punto(0, 90, cls="pt3"), p.scritta(40, 20, "stanza", "t2", "end", 0, 16), p.scritta(8.5, 66, "caffè", "t3", "start"), p.scritta(t, 40, "18,6 minuti", "small", "start", 8, -5),
           p.scritta(40, 0, "minuti", "small", "end", 0, 30), p.scritta(0, 100, "°C", "small", "end", -8, 2)]
     return svg(p.w, p.h, q, "Temperatura del caffè: 90 gradi all'inizio, 70 dopo 5 minuti, 40 dopo circa 18,6 minuti. La curva si avvicina a 20 senza raggiungerlo.")
 
@@ -246,7 +248,7 @@ def linearizza():
     q = [s.griglia(1, 5), s.assi("x", "y", tacche_x=(1, 3, 4, 6), tacche_y=(5, 10, 20), mid="li-0"), s.curva(lambda x: 5 * 1.3**x, 0, 6.2, cls="curve tratt")]
     q += [s.punto(*c, cls="pt1") for c in DATI]
     d = Piano(0, 6.5, 0, 3.5, u=25, uy=49, margine=27)
-    r = [d.griglia(1, 0.5), d.assi("x", "ln y", tacche_x=(1, 3, 4, 6), tacche_y=(1, 2, 3), mid="li-1"), d.retta(0, log(5), 6.3, log(5) + 6.3 * log(1.3), "curve4 tratt")]
+    r = [d.griglia(1, 0.5), d.assi("x", "", tacche_x=(1, 3, 4, 6), tacche_y=(1, 2, 3), mid="li-1"), d.scritta(0, 3.5, "ln y", "v", "end", -8, -8), d.retta(0, log(5), 6.3, log(5) + 6.3 * log(1.3), "curve4 tratt")]
     r += [d.punto(x, log(y), cls="pt4") for x, y in DATI]
     return svg(s.w + d.w + 6, s.h, [g(0, q), g(s.w + 6, r)], "Cinque misure. A sinistra stanno su una curva che sale sempre più in fretta; a destra, con il logaritmo naturale di y in verticale, sono allineate.")
 
@@ -255,7 +257,7 @@ PIANETI = [("Mercurio", 0.387, 0.241), ("Venere", 0.723, 0.615), ("Terra", 1, 1)
 
 
 def keplero():
-    p = Piano(-0.6, 1.2, -0.85, 1.7, u=140, margine=36)
+    p = Piano(-0.6, 1.2, -0.85, 1.7, u=125, margine=36)
     x0, y0 = p.x0, p.y0
     tx, ty = (0.3, 0.5, 1, 2, 5, 10), (0.2, 0.5, 1, 2, 5, 10, 20)
     q = [p.retta(log10(v), y0, log10(v), p.y1, "gridline") for v in tx] + [p.retta(x0, log10(v), p.x1, log10(v), "gridline") for v in ty]

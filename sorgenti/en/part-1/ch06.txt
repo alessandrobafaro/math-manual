@@ -1,0 +1,661 @@
+1	Mathematics Manual · Part I · Chapter 6
+2	Second degree and beyond
+3	The formula $1$ is a square with a corner missing, completed once and for all with letters in place of numbers. Each of its pieces has a precise origin. The same calculation also tells you how many solutions there are, where the trinomial is positive and when it can be factored.
+4	What it is for
+5	A rectangle is 6 meters longer than it is wide, and its area is 16 square meters. How wide is it? If $1$ is the width, the condition is $2$, that is, $3$. The methods of Chapter 4 get stuck at once: $4$ appears twice, once squared and once not, and it cannot be isolated.
+6	Equations like this arise whenever two related quantities are multiplied: the sides of a figure, a speed and a time, a price and the number of people who pay it. The chapter solves them, and then uses the same idea for inequalities, for higher degrees, for equations with roots and with absolute values.
+7	Where it is used later: a line and a circle meet at two points, at one or at none according to the sign of a discriminant (Chapter 9); many equations with exponentials, logarithms and sines become quadratic after a substitution (Chapters 11 and 12); the case in which the formula gives no solutions opens the way to complex numbers (Chapter 13); the intervals $1$ are the language of limits (Chapter 16).
+8	Prerequisites
+9	From [[Chapter 2]] you need completing the square, the factor theorem and factoring. From [[Chapter 4]], equivalent equations, the zero-product property and the sign table. From [[Chapter 5]], calculating with roots. Then five questions. What counts is the why.
+10	Someone who solves $1$ by dividing by $2$ loses a solution. Which one, and why?
+11	In the quadratic formula, where do the $1$ in the denominator and the $2$ under the root come from?
+12	Why is the sum of the two solutions $1$, with no roots?
+13	Why does a trinomial with a negative discriminant always have the same sign?
+14	Why can false solutions appear when you square both sides of an equation?
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 1.1, 1.3, 2.1, 3.2 and 5.1.
+16	In this chapter
+17	[[The quadratic equation]]
+18	[[Roots and coefficients]]
+19	[[The graph and the sign]]
+20	[[Higher degree]]
+21	[[Equations and inequalities with roots]]
+22	[[Absolute value]]
+23	[[Systems and problems]]
+24	[[Common mistakes]]
+25	[[Exercises]]
+26	[[Summary sheet]]
+27	[[Final test]]
+28	#The quadratic equation
+29	An equation is **quadratic**, or of the second degree, if, after moving everything to the left and combining like terms, it takes the form
+30	If $1$ were zero the $2$ term would disappear, and the equation would be of the first degree. The left side is called a quadratic trinomial, even when $3$ or $4$ is zero. The solutions of the equation are the roots of the trinomial (Chapter 2, section 5.4): two names for the same numbers. There are at most two, because a polynomial of degree 2 cannot have more than two roots.
+31	#Two cases that need nothing new
+32	**The $1$ term is missing.** In $2$ the letter appears only once, and it is isolated as in the first degree: $3$. The numbers whose square is 4 are 2 and $4$.
+33	In general $1$ has two opposite solutions, $2$ and $3$, if $4$. It has one, zero, if $5$. It has none if $6$, because no square is negative (Chapter 5, section 2.4). So $7$ gives $8$, while $9$, that is, $10$, has no solution.
+34	Watch where the $1$ goes. The expression $2$ stands for a single number, 2. There are two solutions because two different numbers have square 4, not because the root has two values.
+35	The same reasoning works if in place of $1$ there is a whole expression. In $2$ the number in parentheses is 3 or $3$, so $4$ or $5$. Expanding the square would be a step backwards.
+36	**The constant term is missing.** In $1$ the temptation is to divide by $2$ and conclude $3$. But 0 is also a solution: $4$. It is the equation of Chapter 1, section 3.6. To divide, $5$ must not be zero, so whoever divides rules out zero without saying so, and zero was one of the solutions.
+37	The way that loses nothing is to move everything to the left and factor:
+38	A product is zero when one of the factors is zero (Chapter 4, section 1.7): $1$ or $2$.
+39	Incomplete equations
+40	$1$: isolate $2$. Two opposite solutions, zero, or none, according to the sign of $3$.
+41	$1$: factor out $2$. The solutions are always $3$ and $4$.
+42	#Completing the square
+43	Back to the rectangle: $1$. With $2$ you get 7, with $3$ you get 27, with $4$ exactly 16. So there is a solution. But trial and error works only with convenient numbers, and does not say whether there are others.
+44	$1$ and $2$ can be solved because $3$ appears only once, and the operations are undone one at a time. Here it appears twice, in two different forms.
+45	The idea that solves everything: rewrite the equation so that $1$ appears only once, inside a square. We already know how to solve the form $2$.
+46	$1$ is a square with side $2$, $3$ a rectangle with sides $4$ and 6. Together they cover an area of 16.
+47	Not to scale, because $1$ is not yet known. The rectangle $2$ is cut into two strips of width 3; one strip goes under the square; the missing corner completes the figure.
+48	In the first two drawings the pieces are only moved, so the area is still 16. The missing corner is as wide as one strip and as tall as the other: its area is $1$. Adding it gives a square with side $2$ and area $3$. The side is 5, so $4$.
+49	The same figure to scale, with $1$. The small squares colored blue and yellow number $2$, those of the corner 9: 25 in all.
+50	In symbols, each move is one line:
+51	The last lines say more than the drawing. In the drawing the sides are lengths, and $1$ can only be 5. The equation instead asks which numbers have square 25, and there are two. **Check** of the second solution: $2$. The rectangle problem has just one answer, 2 meters, because a width cannot be $3$. The equation has two solutions.
+52	Are these all of them? Yes. Each line is equivalent to the one before: the 9 that was added can be removed, the square can be expanded, and the numbers with square 25 are only 5 and $1$. Nothing was lost and nothing was added.
+53	The 9 does not have to be guessed: it is half of 6, squared. This is the completing the square of Chapter 2, section 4.6, used to solve an equation.
+54	Solving by completing the square
+55	In $1$, add to both sides the square of half of $2$:
+56	$1$ is the width of one strip, its square is the missing corner.
+57	#The formula, one step at a time
+58	The moves are always the same. If you make them once with letters, the result holds for every quadratic equation: that result is the formula. Below, each step is written twice, with the numbers of $1$ and with letters.
+59	Move the constant term to the right.
+60	<span class="k">With numbers</span>$1$
+61	<span class="k">With letters</span>$1$
+62	Divide everything by the coefficient of $1$.
+63	<span class="k">With numbers</span>$1$
+64	<span class="k">With letters</span>$1$
+65	The drawing starts from a single square $1$, not two. Dividing is allowed because $2$.
+66	Work out the missing corner: half the coefficient of $1$, squared.
+67	<span class="k">With numbers</span>$1$
+68	<span class="k">With letters</span>$1$
+69	Half of $1$ is $2$. This is where the 2 in the denominator is born.
+70	Add the corner to both sides.
+71	<span class="k">With numbers</span>$1$
+72	<span class="k">With letters</span>$1$
+73	On the left, write the square; on the right, a single fraction.
+74	<span class="k">With numbers</span>$1$
+75	<span class="k">With letters</span>$1$
+76	The common denominator is $1$, so $2$ becomes $3$. This is where the $4$ comes from: it is the constant term, written with the same denominator as the corner. With numbers: $5$.
+77	Remove the square. There are two cases.
+78	<span class="k">With numbers</span>$1$
+79	<span class="k">With letters</span>$1$
+80	This can be done if the right side is not negative; the other case is in section 1.4. The root of $1$ is $2$ (Chapter 5, section 2.1), which equals $3$ when $4$ is negative. The result does not change: in front there is $5$, which takes both signs anyway.
+81	Isolate $1$.
+82	<span class="k">With numbers</span>$1$
+83	<span class="k">With letters</span>$1$
+84	With numbers: $1$ and $2$. **Check:** $3$ and $4$.
+85	With letters, the two fractions have the same denominator and are written as one.
+86	Quadratic formula
+87	It holds when $1$.
+88	Each piece has its origin:
+89	$1$ is the width of one strip, moved to the other side. The $2$ comes from the initial division, the 2 from the cut in half.
+90	$1$ is the corner that was added, $2$ is the constant term.
+91	The root undoes the square. The $1$ is there because two opposite numbers have the same square.
+92	**Reading the formula.** The last step, before joining the fractions, is easier to read:
+93	You start from a point, the center, and take the same step once to the right and once to the left. In $1$ the center is $2$. Under the root there is $3$, so the step is $4$.
+94	From the center $1$, a step of 5 in each direction: $2$ and 2. The 3 was the width of one strip, the 5 the side of the completed square.
+95	**The same road without fractions.** If you multiply both sides by $1$ at the start, you get $2$. The first term is the square of $3$, the second is the double product $4$. To have $5$, only $6$ is missing:
+96	From here you reach the formula again. But it is worth remembering the identity underneath, true for every $1$ and not only for the solutions:
+97	You can check it by expanding the square: $1$ cancels and $2$ remains. It will be needed twice more, in sections 2.3 and 3.2.
+98	#What the discriminant says
+99	The number $1$ is called the **discriminant** and is written $2$, the Greek letter “delta”. It decides how many solutions there are. The reason is in step 5:
+100	The denominator is positive, so the sign on the right is that of $1$.
+101	**$1$.** Two opposite numbers have that square: **two solutions**.
+102	**$1$.** A square is zero only if the base is zero: **one solution**, $2$. It is called a **double** solution, because the step has length zero and the two solutions have landed on top of each other.
+103	**$1$.** A square would have to be negative: **no solution** among the real numbers. With the complex numbers of Chapter 13 this case too will have its two solutions.
+104	The equations $1$, for four values of $2$. The center does not move, because $3$ does not contain $4$. The step gets shorter, vanishes at $5$, then no longer exists.
+105	One case is decided with no calculation. If $1$ and $2$ have opposite signs, $3$ is positive; $4$ is never negative; so $5$. The equation $6$ certainly has two solutions.
+106	#Awkward coefficients: even b, fractions, radicals
+107	**Simplify first.** Multiplying or dividing both sides by a nonzero number does not change the solutions. Aim for small integer coefficients, with the first one positive. Multiplying by 6:
+108	Now $1$, and $2$: the solutions are 1 and $3$.
+109	**When $1$ is even.** If $2$, under the root there is $3$. The 4 comes out of the root as 2, and cancels with the 2 in the denominator:
+110	It is not a new formula, it is the usual one divided by 2, with smaller numbers. The number $1$ is $2$ and has the same sign as $3$. In $4$ we have $5$ and $6$:
+111	With the full formula you would have had to take the square root of 1936.
+112	**When the root is not a whole number.** For $1$ we have $2$ and $3$, so $4$. This is the exact result; the decimals, about 5.24 and 0.76, are an approximation. The full formula would give $5$. It simplifies by dividing both terms of the numerator by 2, because $6$ is a product.
+113	**When the coefficients contain radicals** the formula does not change, but a nested radical may appear under the root (Chapter 5, section 4.3). In $1$:
+114	So $1$, that is, $2$ and 1. Section 2.1 shows how to find them in your head.
+115	#Rational equations of the second degree
+116	With the unknown in the denominator, proceed as in Chapter 4, section 1.6. First the restrictions, the values for which the expression exists; then multiply by the common denominator; then check which solutions satisfy the restrictions.
+117	We need $1$ and $2$. Multiplying by $3$:
+118	$1$, and $2$: the numbers are 2 and $3$. The 2 must be rejected, because with $4$ the original equation has no meaning. The solution is $5$. **Check:** on the left $6$, on the right $7$.
+119	The 2 did not appear because of a calculation error. Multiplying by $1$ is a reversible step only where that factor is nonzero. For $2$ both sides were multiplied by zero, and from then on the equation no longer knows anything about that value.
+120	In the second degree you find up to two numbers, and the restrictions can reject none, one or both of them. Check each one.
+121	#Roots and coefficients
+122	#Sum and product of the solutions
+123	The two solutions, $1$ and $2$, are center plus step and center minus step. If you add them, the step cancels and what remains is twice the center:
+124	If you multiply them, you get a sum times a difference: the square of the center minus the square of the step.
+125	Sum and product
+126	If $1$ has solutions $2$ and $3$, then
+127	A double solution is counted twice.
+128	The square roots always disappear: $1$ and $2$ have sum 6 and product 4. The sum and product can be read from the coefficients without solving, and they are useful for four things.
+129	**Checking.** For $1$ we had found $2$ and $3$. The sum is $4$, the product $5$: they agree.
+130	**Finding the second solution from the first.** In $1$ the coefficients add up to zero. Substituting $2$ is exactly adding the coefficients, so 1 is a solution. The product is $3$, so the other one is $4$.
+131	**Knowing the signs.** If the product is negative, the solutions have opposite signs. If it is positive, they have the same sign, that of the sum. In $1$ the product is 3 and the sum 7: both are positive.
+132	**Calculating symmetric expressions**, which do not change when $1$ and $2$ are swapped. In the last example $3$.
+133	First, though, the solutions must exist. $1$ would seem to have sum 1 and product 3, but $2$: there are no two real numbers like that.
+134	#Factoring a trinomial with its roots
+135	If the roots are known, the factorization can be written at once. Factor out $1$, and in place of $2$ and $3$ put the sum and the product:
+136	Factoring a trinomial
+137	$1$: it cannot be factored with real numbers.
+138	In the last case the reason is in Chapter 2, section 6.8: a first-degree factor would have a root, and the trinomial has none.
+139	The $1$ in front cannot be forgotten. Without it, the product would start with $2$ instead of $3$. It is often used to get rid of fractions:
+140	With $1$ the factor appears twice: this is why the solution is called double. For example, $2$.
+141	The method also works where trial and error does not reach. No pair of integers has sum $1$ and product 4, and yet $2$.
+142	#When a trinomial with integer coefficients factors
+143	In Chapter 2, section 6.5, to factor $1$ we looked for two integers with sum $2$ and product $3$. We claimed, without proving it, that if they do not exist the trinomial does not factor with rational coefficients. Now it can be proved, and we gain a criterion that needs no trial and error.
+144	Theorem
+145	Let $1$, $2$, $3$ be integers, with $4$. The following three statements are equivalent: either they are all true, or they are all false.
+146	**A.** $1$ is the product of two first-degree polynomials with rational coefficients.
+147	**B.** $1$ is the square of an integer.
+148	**C.** There are two integers $1$ and $2$ with $3$ and $4$.
+149	The proof goes around a circle: A implies B, B implies C, C implies A. So from each of the three you reach all the others.
+150	**From A to B.**
+151	A first-degree factor $1$, with $2$ and $3$ rational and $4$, vanishes at $5$. This is a rational number, and it is a root of the trinomial.
+152	Put $1$ into the identity of section 1.3. The left side is zero, so $2$.
+153	$1$ is rational, because it is obtained from rational numbers with products and sums. So $2$, which is an integer, is the square of a rational number.
+154	A rational number whose square is an integer is itself an integer. In Chapter 5, section 1.3, we saw this by counting primes; here is the short version. Write it as $1$, in lowest terms, with $2$. From $3$ it follows that $4$. If $5$ had a prime factor, that prime would divide $6$, hence also $7$. But $8$ and $9$ have no primes in common. So $10$.
+155	**From B to C.**
+156	Let $1$, with $2$ an integer. Two numbers $3$ and $4$ with sum $5$ and product $6$ are the roots of $7$.
+157	The discriminant of this trinomial in $1$ is $2$: **it is the same $3$**. So the two numbers are $4$ and $5$.
+158	It remains to check the denominators: $1$ and $2$ must be even. From $3$ we see that $4$ and $5$ differ by an even number, so they are both even or both odd. The square of an even number is even, that of an odd number is odd: then $6$ and $7$ are also both even or both odd. In either case the sum and the difference are even.
+159	**From C to A.** Multiply the trinomial by $1$ and substitute for $2$ and $3$:
+160	Dividing the first factor by $1$ gives $2$, with rational coefficients. The circle is closed.
+161	In particular, if the two integers do not exist, C is false, and then A is false too. This is what Chapter 2 had left open.
+162	**In practice** the two integers are not searched for, they are calculated. For $1$ the product is $2$, and trying the pairs takes a long time. The discriminant is $3$. It is a square, so the two integers exist and are $4$ and $5$:
+163	For $1$ the discriminant is 1417, between $2$ and $3$. It is not a square: it does not factor with rational coefficients, and there is no need to try.
+164	**Why the fractions disappear in the end.** In the example the factors have integer coefficients, not just rational ones. This always happens. Let $1$ be the GCD of $2$ and $3$: we can write $4$ and $5$, where $6$ and $7$ have no primes in common. From $8$, dividing by $9$, we get $10$. So $11$ divides $12$, and since it has no primes in common with $13$ it divides $14$: $15$, and consequently $16$. Then
+165	This is the factoring by grouping of Chapter 2. The two parentheses come out equal not by luck, but because $1$.
+166	Twice we reasoned about primes: “it divides $1$, so it divides $2$” and “it divides $3$, so it divides $4$”. Both steps use the fact that prime factorization is unique, accepted in Chapter 0, section 1.6, and proved in the Algebra 1 module of Part III.
+167	#Two numbers with known sum and product
+168	A rectangle has perimeter 26 and area 40. How long are the sides? They have sum 13 and product 40. Two numbers with sum $1$ and product $2$ are the roots of $3$, so they are found by solving an equation.
+169	From sum and product to the numbers
+170	Two numbers with sum $1$ and product $2$ are the solutions of $3$.
+171	Here $1$, with $2$: the sides are 8 and 5.
+172	And with area 45? $1$ is negative: no rectangle with perimeter 26 has area 45. There is a limit, and you can see where it comes from by writing the two numbers starting from half the sum. One exceeds it by an amount $2$, the other falls short by the same amount:
+173	The square with side 6.5 and the 8 by 5 rectangle have the same perimeter, 26. The yellow strip moved to the right does not fill everything: the area loses $1$, the dashed corner.
+174	The farther apart the two numbers are, the smaller the product. The maximum is reached with $1$.
+175	Maximum product
+176	If two numbers have sum $1$, their product is at most $2$, and it reaches this only when they are equal.
+177	Among the rectangles with perimeter 26, the one with the largest area is the square, with $1$. The condition $2$ is the same thing as $3$.
+178	For two positive numbers, taking the root of both sides of $1$, we get $2$. On the left is the **geometric mean**, on the right the **arithmetic mean**: the first never exceeds the second.
+179	#Equations with a parameter
+180	A parameter is a number that is fixed but not specified (Chapter 2, section 1.1). The question changes: not “what is $1$”, but “for which values of the parameter does a certain thing happen”. You answer without solving, using the discriminant, the sum and the product.
+181	**How many solutions?** For $1$ the discriminant is $2$. With the sign table (Chapter 4, section 3.5) we find that it is positive for $3$ and for $4$: two solutions. It is zero for $5$: one double solution. Between $6$ and 6 it is negative: none.
+182	**The hidden case.** For which $1$ does the equation $2$ have solutions? With $3$ we get $4$. But the discriminant makes sense only if the equation is quadratic, and with $5$ it is not: it becomes $6$, with the single solution $7$. The complete answer is:
+183	two solutions for $1$ with $2$;
+184	one solution for $1$ (first degree) and for $2$ (double solution);
+185	none for $1$.
+186	When the parameter is in front of $1$, the value that makes it zero is treated separately, before everything else.
+187	**A condition on the solutions.** For which $1$ is one solution of $2$ twice the other? Calling them $3$ and $4$, the sum is $5$, so they are 4 and 8. The product gives $6$.
+188	Other conditions translate in the same way. One solution is zero when the product is zero, that is, $1$. The solutions are opposites when the sum is zero, that is, $2$. They are reciprocals of each other when the product is 1, that is, $3$. In every case, check that $4$ is not negative.
+189	#The graph and the sign
+190	#The parabola, and why it has that shape
+191	To know where a trinomial is positive, it helps to see it all at once. On a horizontal line we put the values of $1$; above each one, at height $2$, the value of the trinomial. The points form a curve, the **graph**. It lies above the line where the trinomial is positive, below it where it is negative, and meets it at the roots. The coordinate plane is the subject of Chapter 8; here the idea that the value is a height is enough.
+192	**The simplest case: $1$.** The shape of the curve follows from four facts.
+193	Opposite numbers have the same square: the curve is symmetric about the vertical line through 0.
+194	$1$ is never negative and equals 0 only at 0: that is where the lowest point is.
+195	Moving away from 0 one step at a time, the heights are 0, 1, 4, 9, 16 and the increases 1, 3, 5, 7. From $1$ to $2$ the increase is $3$, each time 2 more. This is why the curve climbs more and more steeply.
+196	Near 0 the opposite happens. At distance 0.1 the height is 0.01: the square of a small number is much smaller than the number. At the bottom the curve is flat, with no corner.
+197	$1$. One step to the right after another, the curve rises by 1, then by 3, then by 5. On the left it is the same, mirrored.
+198	This curve is called a **parabola**. The point where it stops falling and starts rising again is the **vertex**.
+199	**With a coefficient: $1$.** Every height is multiplied by $2$. If $3$ is positive the curve becomes narrower or wider. If $4$ is negative all the heights change sign: the parabola flips over, and the vertex becomes the highest point.
+200	**The general case.** Here completing the square comes back. Take $1$, that is, $2$. Moving by $3$ from 2, with $4$, the height is $5$. This is the height that $6$ has at distance $7$ from 0, decreased by 1. So the curve is the same, with the vertex carried from 0 to 2 and lowered by 1.
+201	Dashed $1$, solid $2$: the same curve, shifted 2 to the right and 1 down. The roots 1 and 3 are at the same distance from the center 2.
+202	With letters, divide the identity of section 1.3 by $1$. Since $2$, we get:
+203	Graph of the trinomial
+204	$1$ is the parabola $2$ shifted. The vertex is at $3$, at height $4$.
+205	With $1$ the parabola opens upward and the vertex is the lowest point. With $2$ it opens downward and the vertex is the highest.
+206	The position of the vertex is the center of the quadratic formula: by symmetry the two roots are at the same distance from there, and that distance is the step. There is no need to remember the height; you find it by putting $1$ in place of $2$.
+207	Here the parabola is used only for the sign. Where its name comes from, and why it concentrates light at a point, is in Chapter 9, part 3. The general rule for shifting a graph is in Chapter 10, section 3.1.
+208	#The sign of the trinomial
+209	The parabola can open upward or downward, and can meet the horizontal line at two points, at one or at none. There are six cases.
+210	In green the parts where the trinomial is positive, in red those where it is negative. In yellow the roots.
+211	Sign of the trinomial
+212	$1$ has **the sign of $2$**, except at the roots, where it is zero, and between the two roots, where it has the opposite sign.
+213	If $1$ there is no “between the two roots”: the opposite sign never appears.
+214	The drawing suggests, the calculation proves. Take again the identity $1$. Where the right side is positive, the trinomial has the same sign as $2$.
+215	**$1$.** On the right there is a square plus a positive number: always positive. The trinomial always has the sign of $2$.
+216	**$1$.** On the right there is only the square, positive everywhere except at $2$, where it is zero.
+217	**$1$.** The trinomial is $2$, with $3$. To the left of $4$ the two parentheses are negative and their product is positive. To the right of $5$ they are positive, and so is the product. In between they have opposite signs, and the product is negative.
+218	The case that will come up most often: **a trinomial is positive for every $1$ if and only if $2$ and $3$**. This is so for $4$, where $5$. On the other hand $6$, with $7$, is always negative.
+219	#Quadratic inequalities
+220	A quadratic inequality asks for which $1$ the trinomial has a certain sign. So move everything to one side, find the roots, sketch the parabola and read off the answer.
+221	For $1$ write $2$. The roots are $3$ and 4 (sum 2, product $4$), and $5$ is positive.
+222	$1$, with the vertical axis compressed. In yellow, on the horizontal line, the solutions of $2$: the values of $3$ where the curve is above.
+223	The solutions are $1$ or $2$, that is, $3$. With the opposite direction, $4$, you read the red part: $5$. With $6$ and $7$ the endpoints are included, because there the trinomial equals zero.
+224	In Italian schools students learn the word DICE, for “discordi interni, concordi esterni”: opposite signs, inside; same signs, outside. It compares the sign of $1$ with the direction of the inequality, and it is this drawing summed up in four letters. It works only if there are two roots.
+225	**If $1$ is negative** you can work with the flipped parabola, or change all the signs and the direction. From $2$ we pass to $3$. The roots are $4$, and the solution is the interval $5$.
+226	**If there are not two roots** the drawing is even simpler, but the answers are unusual:
+227	every $1$
+228	none
+229	There is nothing to memorize: the first trinomial is $1$, the second $2$.
+230	**A shortcut that does not work.** From $1$ it does not follow that $2$: $3$ is less than 3, but its square is 25. The right form is $4$, with roots $5$ and 3: the solutions are $6$. In the same way $7$ gives $8$ or $9$.
+231	Inequalities also serve to find where an expression exists. $1$ exists where the radicand is not negative: $2$ or $3$.
+232	#Rational inequalities and systems
+233	**Rational inequalities.** The sign of a quotient comes from the signs of the numerator and denominator, as in Chapter 4, section 3.6. The only new thing is that the signs are read with the rule for the trinomial.
+234	The numerator has roots $1$ and 4, the denominator $2$ and 2. Both have $3$: they are positive outside the roots, negative inside.
+235	One row for the numerator, one for the denominator, and below them the sign of the quotient: plus with equal signs, minus with different signs. In yellow the solutions.
+236	The solutions are $1$. At $2$ and at 4 the numerator is zero, the fraction equals zero, and zero is fine. At $3$ and at 2 the fraction does not exist, so those endpoints are excluded even though the sign is $4$.
+237	The denominator cannot be eliminated by multiplying both sides, because its sign changes with $1$, and with it the direction. If the right side is not zero, move everything to the left and make a single fraction.
+238	**Systems.** A system asks for several inequalities to be true together: solve them one at a time and take the intersection. For example $1$ together with $2$:
+239	The solutions of the first, of the second, and the common part: $1$. Filled dot: endpoint included.
+240	The two diagrams look alike, but they answer different questions. In the rational inequality the rows are the **signs** of two pieces of the same expression, and the signs combine: even minus with minus can be fine. In the system the rows are **solution sets**, and a number is fine only if it is in all of them.
+241	#Higher degree
+242	#Factor and set to zero
+243	For degrees higher than the second the normal road is the zero-product property. An equation written as a product equal to zero splits into simpler equations, one for each factor.
+244	Integer roots are sought among the divisors of 4 (Chapter 2, section 6.6). 2 works: $1$. Synthetic division gives the quotient $2$, so
+245	The first factor gives $1$. The second does not factor with rational coefficients, because its discriminant is 12, but that does not matter for the equation: the formula gives $2$. There are three solutions.
+246	Here too, do not divide by an expression that can be zero. $1$ is written $2$ and has solutions $3$, 0 and 2. Dividing by $4$ would lose the zero.
+247	How many solutions can you expect? At most as many as the degree (Chapter 2, section 5.6). If the degree is odd there is at least one: the reason is in Chapter 16, section 4.3.
+248	#Substitutions: biquadratic equations and the like
+249	In $1$ only $2$ and its square appear. Such an equation is called **biquadratic**. Giving a name to $3$, as in Chapter 2, section 6.7, turns it into a quadratic:
+250	The solutions in $1$ are 9 and $2$. But the question was about $3$, so we have to go back:
+251	$1$ gives $2$ and $3$;
+252	$1$ gives nothing.
+253	The method loses no solutions and adds none, because $1$ solves the first equation exactly when its square solves the second. Each positive $2$ produces two solutions, $3$ produces one, each negative $4$ none. This is why a biquadratic equation can have from zero to four.
+254	The name can be given to any piece, as long as $1$ appears nowhere else. Two cases:
+255	$1$. With $2$ we have $3$, so $4$ or $5$. Every number has exactly one cube root: $6$ and $7$.
+256	$1$. With $2$ we have $3$, so $4$ or $5$. Two quadratic equations remain: $6$ gives 4 and $7$, $8$ gives 1 and 2.
+257	In the second case, expanding the squares would have hidden the structure, and left a polynomial of degree 4 to factor by trial and error.
+258	#Higher-degree inequalities: multiplicity and sign
+259	Consider $1$. To find where it is positive you could make the sign table, one factor per row. There is a quicker way, and it comes from a question: what happens to the sign when $2$ crosses a root?
+260	Passing through 3, the factor $1$ changes sign and the others do not. So the sign of $2$ changes. Passing through 1, the factor $3$ changes sign, but it appears squared: $4$ is positive both before and after. The sign of $5$ does not change.
+261	The **multiplicity** of a root $1$ is the number of times the factor $2$ appears in the factorization. Here 1 has multiplicity 2, $3$ and 3 have multiplicity 1.
+262	Sign and multiplicity
+263	Crossing a root of **odd** multiplicity, the polynomial changes sign. Crossing a root of **even** multiplicity, it keeps it.
+264	So it is enough to know the sign at one point, and then cross the roots one at a time. The convenient point is far to the right: there all the factors $1$ are positive, and the sign is that of the leading coefficient.
+265	$1$, with the vertical axis compressed. At $2$ and at 3 the curve crosses the line. At 1 it touches it and turns back.
+266	Starting from the right: plus, down to 3; minus, down to 1; still minus, down to $1$; then plus. So:
+267	$1$ for $2$ or $3$;
+268	$1$ for $2$, or $3$, or $4$.
+269	The isolated solution $1$ is easy to forget. At 1 the polynomial equals zero, and zero satisfies the sign $2$, even though just before and just after the values are negative.
+270	If the factorization leaves a trinomial with $1$, its sign is always that of the first coefficient: if it is positive you can ignore it. For example $2$ is positive exactly when $3$.
+271	The rule also holds for the factors of a denominator, because $1$ and its reciprocal have the same sign. The only change is that those roots are excluded from the solutions.
+272	The quadratic trinomial fits the rule. With $1$ there are two roots of multiplicity 1, and the sign changes twice. With $2$ there is one root of multiplicity 2, and the sign does not change.
+273	#Is there a formula for the third degree?
+274	Yes, and for the fourth too. They were found in Italy in the sixteenth century, by Scipione del Ferro, Tartaglia, Cardano and Ferrari. In practice they are little used: they are long, and often write simple numbers in a complicated way. Applied to $1$, which has the solution 4, the cubic formula goes through square roots of negative numbers. Complex numbers were born from that obstacle: Chapter 13 starts there.
+275	From the fifth degree on, a general formula made only of the four operations and roots **does not exist**. It is not that no one has found it: one proves that there can be none. Ruffini nearly got there, and Abel proved it in 1824. The full explanation is Galois theory, in the Algebra 2 module of Part IV.
+276	Not having a formula does not mean not having solutions. In $1$ the left side is about $2$ at $3$ and about $4$ at $5$: between the two there is a value where it is zero. By splitting the interval you can find it to as many decimal places as you like. Chapter 16, section 4.3, explains why that value certainly exists.
+277	#Equations and inequalities with roots
+278	An equation with the unknown under a root is called a **radical equation**. To remove the root you square both sides, but this step must be understood before using it.
+279	#Why squaring adds solutions
+280	If $1$, then $2$. The converse does not hold: two numbers with the same square can be equal or opposite.
+281	So by squaring, the equation $1$ gets mixed with another one, $2$, which we will call its **twin**. The solutions of the twin are the false solutions. For $3$:
+282	With 3 we have $1$: correct. With $2$ we have $3$, which is not $4$. The number $5$ solves the twin $6$.
+283	The curve is $1$, the lines are $2$ and, dashed, $3$. The square does not tell the two lines apart, and finds both intersections: 3, true, and $4$, false.
+284	Squaring
+285	If $1$ and $2$ are both greater than or equal to zero, $3$. Otherwise squaring can add solutions, and every result must be checked.
+286	The reason for the first sentence: if $1$ and $2$ are not negative, $3$ can hold only when both are zero, and then $4$ is true too.
+287	With the cube the problem does not exist, because opposite numbers have opposite cubes and every number has exactly one cube root (Chapter 5, section 2.2). $1$ is equivalent to $2$, that is, $3$.
+288	#One root
+289	When can $1$ hold? A root is never negative, so $2$ must be greater than or equal to zero. If it is, the two sides are not negative, and by the previous section you can square without adding anything.
+290	Equation with one root
+291	The condition $1$ is missing, and it is not an oversight. If $2$ equals a square, it cannot be negative.
+292	To use the rule the root must be **alone** on one side. In $1$ isolate it first: $2$. If you squared right away, the double product $3$ would still contain the root. Now we need $4$, that is, $5$, and
+293	The solutions are 3 and 11. The condition $1$ leaves only 3. **Check:** $2$. With 11 instead you would get $3$.
+294	The rejected number is not random. 11 solves the twin $1$: indeed $2$. The two equations become the same after squaring, and the condition $3$ is what tells them apart.
+295	False solutions are detected in two ways: with the condition, or by substituting into the **original** equation. Substituting after squaring is no use, because there they are true solutions. And $1$ is settled with no calculation: a root does not equal $2$.
+296	#Two roots
+297	The simple case is $1$. The two sides are not negative, so it is equivalent to $2$, with the condition that they are greater than or equal to zero. One of the two conditions is enough, since $3$ and $4$ are equal.
+298	If there is also a number, both sides are squared twice. It is best to put one root on each side, so that the two sides are not negative:
+299	The roots exist for $1$. The first squaring removes one, and the other stays in the double product:
+300	For $1$ here too the two sides are not negative. Second squaring:
+301	The solutions are $1$ and 3. **Check:** $2$ and $3$.
+302	Two things to notice. Whoever divides by $1$ in the last equation loses the solution $2$. And since every squaring was done between nonnegative sides, no false solutions could appear here. When you are not sure you have respected this, the final check is compulsory.
+303	#Inequalities with one root
+304	Squaring preserves order only between nonnegative numbers. If $1$ and $2$ are not negative, $3$ has the same sign as $4$, so $5$. With negative numbers it does not: $6$, but $7$. So before squaring, look at the sign of the side without the root.
+305	**$1$.** The root must exist, so $2$. A number greater than a root is positive, so $3$. At that point the two sides are not negative, and you can square: $4$. All three conditions are needed.
+306	**$1$.** Here there are two cases.
+307	If $1$ is negative, the inequality is true whenever the root exists: $2$.
+308	If $1$, square: $2$. The condition $3$ is already included, because $4$ exceeds a square.
+309	Inequalities with one root
+310	$1$ is equivalent to the system $2$, $3$, $4$.
+311	$1$ is equivalent to the **union** of two systems: $2$ and $3$; or $4$ and $5$.
+312	In the earlier example, $1$, the expression $2$ is $3$.
+313	For $1$ we only need $2$: the solutions are $3$.
+314	For $1$ we need $2$, that is, $3$, that is, $4$. What remains is $5$.
+315	Altogether $1$. The drawing confirms it.
+316	The curve $1$ starts at $2$ and stays above the line $3$ up to 3. In yellow the solutions.
+317	Whoever squares without distinguishing the cases finds $1$ and loses the part from $2$ to $3$. There $4$ is negative and the root is not: the inequality is true, but squaring reverses it.
+318	The opposite inequality, $1$, requires $2$, $3$ and $4$: the solutions are $5$.
+319	With two roots the rules are the same: write where they exist, put one root on each side so that the sides are not negative, and only then square.
+320	#Absolute value
+321	#A distance
+322	$1$ is the distance between $2$ and $3$ (Chapter 0, section 1.7). Read this way, an equation with an absolute value needs no rules. $4$ asks which numbers are at distance 3 from 5: they are 2 and 8. $5$ asks which are at a distance less than 3: those in between. $6$ those farther away.
+323	The numbers whose distance from 5 is exactly 3, less than 3, more than 3.
+324	Absolute value and distance
+325	For every number $1$:
+326	$1$ or $2$
+327	$1$ or $2$
+328	A distance is not negative. So $1$ and $2$ have no solutions, while $3$ is true for every $4$.
+329	Two adaptations:
+330	$1$ is $2$, the distance from $3$. So $4$ gives $5$.
+331	$1$ is $2$, twice the distance from 2.5. So $3$ means being less than 0.5 away from 2.5: $4$.
+332	You can also go the other way. The interval $1$ has center $2$ and half-length 3, so it is $3$. A part that must measure 12 millimeters with a tolerance of 0.3 is accepted if $4$. In Chapter 16, “getting as close to $5$ as you like” will be written precisely as $6$, with $7$ as small as you please.
+333	#Removing the absolute value by cases
+334	When distance is not enough, go back to the definition: $1$ if $2$, $3$ if $4$. Each case gives an equation without absolute values, **valid only in its own region**. Take $5$.
+335	**Region $1$ or $2$**, where $3$. The equation is $4$, with solutions 4 and $5$. Only 4 is in the region.
+336	**Region $1$**, where $2$. The equation is $3$, that is, $4$, with solutions 1 and $5$. Only 1 is in the region.
+337	The solutions are 1 and 4. **Check:** $1$ and $2$.
+338	$1$ is the parabola with the negative part flipped upward. The line $2$ meets it at 1 and at 4. The dashed part shows where the flipped piece was: the line meets it at $3$, the rejected number.
+339	There is a shorter way when there is only one absolute value. $1$ means that $2$ is $3$ or its opposite, and that $4$ is not negative:
+340	Here the condition is $1$, and it immediately rejects $2$ and $3$. If instead there are two absolute values equal to each other, $4$, the distances from zero coincide and you only need $5$ or $6$, with no conditions.
+341	**A sum of distances.** $1$ asks for which numbers the distances from 1 and from 4 add up to 5. The two points are 3 apart.
+342	Between 1 and 4 the sum of the distances is always 3. Outside, each step counts twice.
+343	A number in between has sum 3, wherever it is: what you gain on one side you lose on the other. A number outside moves away from both points at once. Going out by 1, the sum becomes $1$: the solutions are 0 and 5.
+344	By cases there are three regions, because each absolute value changes form at one point:
+345	sum
+346	$1$ gives 0, $2$ gives 5, and 3 is never 5. The same solutions. The table is longer, but it works even when the expressions are not distances.
+347	#Inequalities, and the triangle inequality
+348	Putting an expression $1$ in place of $2$, the rules of section 6.1 say how far $3$ is from zero:
+349	Inequalities with absolute values
+350	$1$: a system, both must hold.
+351	$1$ or $2$: a union, one is enough.
+352	They also hold when $1$ contains $2$ and can be negative. If $3$, the first is impossible on the left, and also on the right, because no number lies above $4$ and below $5$. The second is always true on the left, and on the right too: since $6$, every number is less than $7$ or greater than $8$.
+353	For $1$ write $2$, that is, $3$. There are two conditions: $4$, which excludes $5$, and $6$, which leaves $7$. The solutions are $8$.
+354	**The triangle inequality.** How are $1$ and $2$ related? With 5 and 3 they are equal, 8 and 8. With 5 and $3$ they are not: 2 and 8.
+355	Two steps in the same direction add up. In opposite directions the second undoes part of the first.
+356	Triangle inequality
+357	Equality holds when $1$ and $2$ have the same sign, or when one of the two is zero.
+358	Proof. Every number lies between its absolute value and the opposite of it: $1$ and $2$. Adding:
+359	So $1$ is at most $2$ away from zero, which is the conclusion.
+360	The name comes from the form with three points. With $1$ and $2$ the sum is $3$, and it reads:
+361	To go from $1$ to $2$, passing through $3$ never shortens the road. In the plane it becomes: one side of a triangle is less than the sum of the other two (Chapter 7, section 1.6).
+362	It is useful for controlling errors. If two measurements are off by at most 0.1 and 0.2, their sum is off by at most 0.3, whatever the signs of the two errors. With this reasoning Chapter 16 will prove that the limit of a sum is the sum of the limits.
+363	There is also a version that bounds from below. From $1$ we get $2$. Swapping the two numbers we get $3$, because $4$. The two together give
+364	The absolute values of two numbers are never farther apart than the numbers themselves.
+365	#Systems and problems
+366	#Second-degree systems and symmetric systems
+367	In a system with two unknowns, if one equation is of the first degree, solve it for one letter and substitute into the other (Chapter 4, section 4.2).
+368	Substituting, $1$, that is, $2$, that is, $3$. The solutions are $4$ and $5$. To each corresponds its own $6$, taken from the first-degree equation: the solutions of the system are two **pairs**, $7$ and $8$.
+369	The points with $1$ form a circle of radius 5, those with $2$ a line. The two pairs are the points they have in common.
+370	The discriminant of the final equation says at how many points the two curves meet: two, one if the line just grazes the curve, none. Chapter 9 will use this tool all the time.
+371	A system is called **symmetric** if swapping $1$ and $2$ leaves it unchanged. The basic case is knowing sum and product, and it is section 2.4. The others are reduced to that one with $3$.
+372	We have $1$, so $2$. The two numbers solve $3$: they are 2 and 5. The solutions are $4$ and $5$. Symmetry guarantees that if one pair works, the swapped one works too.
+373	If $1$ and $2$ are known, the sum comes from its square: $3$. So $4$ equals 5 **or** $5$, and there are four solutions: $6$, $7$, $8$, $9$.
+374	#Problems
+375	Second-degree equations often give two solutions, and the problem decides what to do with them: reject one, keep both, or notice that they are the same answer said in two ways. Three examples.
+376	**One to reject.** A train covers 240 km. If it went 20 km/h faster, it would take one hour less. How fast does it go? Time is distance divided by speed (Chapter 4, section 2.2):
+377	Multiplying by $1$ we get $2$, that is, $3$. With the reduced formula $4$: 60 and $5$. A speed here is positive, so 60 km/h. **Check:** $6$ hours, $7$ hours.
+378	**Two to keep.** A stone thrown upward at 20 meters per second is, after $1$ seconds, at a height of about $2$ meters. The law comes from physics (Physics 1 module), with some rounding and without air resistance. When is it at 15 meters? $3$ becomes $4$, with solutions 1 and 3. Both are right: the stone passes there on the way up and then on the way down. The maximum height is at the vertex, halfway between the two instants: for $5$ it is $6$ meters. It does not reach 25 meters, and indeed $7$ has $8$.
+379	**The golden section.** Is there a rectangle that, after a square is removed, keeps the same shape? Take the short side of length 1 and the long side $1$. Removing a square of side 1 leaves a rectangle with sides 1 and $2$. Its long side is 1: if it were $3$, to have the same shape we would need $4$, which is impossible. The shape is the same if the ratio of the long side to the short side does not change:
+380	The whole rectangle and the yellow one have the same shape. So a square can be removed from the yellow one too, giving the same shape again, and so on without end.
+381	We get $1$, that is, $2$. The positive solution is
+382	It is called the **golden ratio**, and the division of the long side into 1 and $1$ is the **golden section**. Two curious properties can be read from its equation: $2$ and $3$. The square and the reciprocal of $4$ have the same digits after the decimal point as it does: 2.618… and 0.618…
+383	The figure also explains why $1$ is not a fraction. Removing squares from a rectangle is Euclid's algorithm (Chapter 0, section 1.12). If the two sides were whole multiples of the same length, the procedure would end. Here, after each square, a rectangle of the same shape remains, and it never ends.
+384	#Common mistakes
+385	Forgetting that $1$ changes the sign of $2$
+386	Wrong
+387	$1$, so $2$: $3$ and $4$.
+388	Correct
+389	$1$, so $2$ and $3$: 3 and 2.
+390	How to notice: the sum of the solutions must be $1$, not $2$.
+391	Dividing only the root by $1$
+392	$1$, so $2$: $3$ and $4$.
+393	$1$: 2 and $2$.
+394	How to notice: center plus or minus step. The center too is divided by $1$.
+395	Losing a sign in $1$
+396	In $1$: $2$, no solution.
+397	How to notice: with $1$ and $2$ of opposite sign the discriminant is always positive.
+398	Dividing by an expression that can be zero
+399	$1$, so $2$.
+400	$1$, so $2$ or $3$.
+401	How to notice: if the constant term is missing, zero is always a solution.
+402	Forgetting the $1$ in the factorization
+403	How to notice: the first term of the product must be $1$.
+404	Taking the root in an inequality
+405	$1$, so $2$.
+406	$1$ or $2$.
+407	How to notice: $1$ means nothing. And $2$ is a solution, because $3$.
+408	Eliminating the denominator in an inequality
+409	$1$, so $2$, so $3$.
+410	$1$, so $2$ or $3$.
+411	How to notice: with $1$ the left side is $2$, less than 2. Multiplying by $3$ lost all the negative numbers.
+412	Not checking after squaring
+413	$1$, so $2$, so 3 and $3$.
+414	Only 3, because we need $1$.
+415	How to notice: with $1$ the root equals 2 and the right side $2$.
+416	Joining two separate intervals in one chain
+417	$1$, so $2$.
+418	How to notice: the chain asks for both conditions together, and would also say $1$. Here one is enough.
+419	#Exercises
+420	Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A check that almost always works: put the numbers you found back into the original equation, or compare the sum and the product.
+421	Level 1: mechanical
+422	Solve without the formula:|a) $1$|b) $2$|c) $3$|d) $4$
+423	Solution
+424	a) $1$, so $2$.
+425	b) $1$, so $2$ or $3$.
+426	c) $1$: no solution.
+427	d) $1$, so $2$. The square is already there: expanding it makes things harder.
+428	Solve $1$ by completing the square, without the formula. Which number must be added to both sides, and why that one?
+429	$1$. Add 25, the square of half of $2$: then on the left there is $3$.
+430	$1$, so $2$.
+431	Before solving, say how many solutions there are.|a) $1$|b) $2$|c) $3$
+432	a) Two, because $1$ and $2$ have opposite signs. $3$, $4$: $5$ and $6$.
+433	b) $1$: only one, $2$. The trinomial is $3$.
+434	c) $1$: none.
+435	Solve $1$, with the smallest possible numbers.
+436	Multiply by 6 and move everything to the left: $1$.
+437	$1$ is even: $2$ and $3$.
+438	Solve $1$.
+439	Restrictions: $1$ and $2$.
+440	Multiplying by $1$: $2$, that is, $3$.
+441	The numbers found are 0 and 3, and the restrictions rule out both. The equation has no solutions.
+442	Decide with a calculation, without trial and error, whether the trinomial factors with rational coefficients. Then factor it, with real numbers if necessary.|a) $1$|b) $2$
+443	a) $1$: it factors. The roots are $2$, that is, $3$ and $4$.
+444	b) $1$ is not a square: not with rational numbers. With real numbers the roots are $2$, and the trinomial is $3$.
+445	Solve:|a) $1$|b) $2$|c) $3$
+446	a) $1$, roots $2$ and 3. The trinomial is negative between the roots: $3$.
+447	b) It is $1$: true for every $2$ except 3, where the trinomial equals zero.
+448	c) $1$, with $2$ and $3$: true for every $4$.
+449	Solve $1$.
+450	Do not multiply by $1$, whose sign is unknown. Move everything to the left:
+451	The numerator has roots $1$ and 3 and is positive between the roots. The denominator is positive for $2$.
+452	The signs of the quotient, from the left: plus, minus, plus, minus, with changes at $1$, 0 and 3. The solutions are $2$ or $3$.
+453	Solve with a substitution:|a) $1$|b) $2$
+454	a) With $1$: $2$. The coefficients add up to zero, so $3$ and $4$. The solutions are $5$ and $6$.
+455	b) With $1$ we have $2$: $3$, so $4$ or $5$. A root is not negative, so what remains is $6$, that is, $7$.
+456	Solve $1$. Which other equation is the rejected number a solution of?
+457	We need $1$. Squaring: $2$, that is, $3$, that is, 0 and 7.
+458	7 remains: $1$.
+459	0 solves the twin $1$: indeed $2$.
+460	Read each expression as a distance and solve:|a) $1$|b) $2$|c) $3$|Then write with an absolute value: “the weight $4$ of a 250 gram package can be off by at most 4 grams”.
+461	a) Distance 9 from 4: $1$ and 13.
+462	b) Distance at least 3 from $1$: $2$ or $3$.
+463	c) It is $1$: $2$.
+464	Level 2: reasoning
+465	Find the mistakes and correct them.|a) $1$, so $2$, so $3$.|b) $4$, so $5$, so every $6$ works.
+466	a) Dividing by $1$ lost the solution 3. Moving everything to the left: $2$, so 3 and 0.
+467	b) Both sides were multiplied by $1$ without knowing its sign. Instead $2$, which is positive only for $3$. Indeed with $4$ the left side is $5$.
+468	Without calculating the solutions of $1$, say how many there are and what sign they have. Then find the sum of their squares and the sum of their reciprocals. Finally write an equation with integer coefficients whose solutions are the two reciprocals.
+469	$1$: there are two. The product 2 is positive, and so is the sum 5: both are positive.
+470	Sum of the squares: $1$.
+471	Sum of the reciprocals: $1$.
+472	The product of the reciprocals is $1$, so the equation is $2$, that is, $3$. The coefficients are the same in reverse order.
+473	For which values of $1$ is the trinomial $2$ positive for every $3$?
+474	The first coefficient is positive, so we need $1$. With $2$ even: $3$.
+475	It is a trinomial in $1$, with roots $2$ and 3, negative in between: $3$.
+476	The sign rule is used twice, first for $1$ and then for $2$.
+477	With 40 meters of fencing you enclose a rectangular vegetable garden against a long wall, so the fence is needed on only three sides. Which dimensions give the largest area?
+478	If $1$ is the depth, the fenced sides are $2$, $3$ and $4$. The area is $5$.
+479	It is a parabola that opens downward: the maximum is at the vertex, $1$. The garden is 10 by 20, with an area of 200 square meters.
+480	It does not come out square, because the long side is paid for only once. What comes out equal is the fencing used: 20 meters for the two short sides, 20 for the long one.
+481	For which numbers is the cube greater than or equal to the square?
+482	$1$ becomes $2$.
+483	Starting from the right the sign is plus, it changes at 1, it does not change at 0 because the multiplicity is 2. So the product is positive for $1$ and zero at 1 and at 0.
+484	The solutions are $1$ or $2$. Zero is an isolated solution.
+485	Explain, without squaring, why these equations have no solutions.|a) $1$|b) $2$|c) $3$
+486	a) A square root is never negative.
+487	b) The first root exists for $1$, the second for $2$: they never exist together.
+488	c) $1$ cannot be negative. If it is not, $2$, and $3$ is larger, because the radicand is.
+489	Solve $1$. Then deduce, with no further calculation, the solutions of $2$.
+490	We need $1$, that is, $2$, then $3$, then $4$.
+491	The last one is $1$, with roots $2$ and 5: $3$ or $4$. Together with the others, what remains is $5$.
+492	Where the root exists, that is, for $1$, exactly one of “less”, “equal” and “greater” holds. “Less” holds for $2$, “equal” for $3$. So “greater” holds for $4$.
+493	A right triangle has perimeter 30 and hypotenuse 13. Find the legs.
+494	The legs $1$ and $2$ have sum 17, and by the Pythagorean theorem $3$. The system is symmetric.
+495	$1$, so $2$.
+496	$1$, with $2$: 12 and 5.
+497	Level 3: challenge
+498	Prove that if $1$, $2$ and $3$ are all three odd, the equation $4$ has no rational solutions. Hint: use condition C of section 2.3.
+499	By contradiction, suppose there is a rational solution $1$. Then the trinomial is divisible by $2$, and the quotient is of the first degree with rational coefficients. Condition A of the theorem holds, hence also C: there are two integers $3$ and $4$ with $5$ and $6$.
+500	$1$ is a product of odd numbers, so it is odd. Then $2$ and $3$ are both odd, because with an even factor the product would be even.
+501	But the sum of two odd numbers is even, and $1$ is odd. Contradiction.
+502	For example $1$ does not factor with rational numbers, and there is no need to calculate the discriminant.
+503	Solve $1$. Hint: the coefficients read the same in both directions. Divide by $2$ and set $3$.
+504	Dividing is allowed, because 0 is not a solution: with $1$ the left side equals 2. Grouping the terms with the same coefficient:
+505	The square of $1$ is $2$, so the first parenthesis is $3$. The equation becomes $4$, with solutions 1 and $5$.
+506	$1$ gives $2$, that is, 2 and $3$. $4$ gives $5$, which has no solutions.
+507	The solutions are 2 and $1$: if a number solves an equation like this, so does its reciprocal.
+508	Along a straight road there are three houses, at kilometers 1, 4 and 9. Where is it best to dig a well so that the sum of the distances from the three houses is as small as possible? And if a fourth house is added at kilometer 11?
+509	The sum is $1$. Take the two outermost houses together: $2$ equals 8 for every point between the two, and more outside (section 6.2). The distance from the middle house is at least zero, and is zero only at 4.
+510	At $1$ the two parts are smallest together. The well goes at kilometer 4, and the sum is 8. It is not the halfway point: all that counts is which house is in the middle.
+511	With four houses, pair the first with the last, and the two inner ones. $1$ is smallest, 10, between 1 and 11; $2$ is smallest, 5, between 4 and 9. Any point between 4 and 9 will do, with sum 15.
+512	#Summary sheet
+513	If the line under a rule no longer tells you anything, go back to the section indicated.
+514	$1$, with $2$
+515	Two opposite numbers have the same square. (1.1)
+516	$1$: factor out $2$
+517	Dividing by $1$ loses the zero. (1.1)
+518	$1$: add $2$
+519	The corner missing from the square, after cutting the rectangle in two. (1.2)
+520	Completing the square done with letters: center plus or minus step. (1.3)
+521	The same thing without fractions, true for every $1$. (1.3)
+522	$1$: two, one, none
+523	It says whether the square equals a positive number, zero or a negative one. (1.4)
+524	The formula simplified by 2. (1.5)
+525	In the sum the step cancels, in the product $1$ cancels. (2.1)
+526	From sum and product. The $1$ stays in front. (2.2)
+527	$1$ square $2$ factors with rational numbers
+528	Integer coefficients. The two numbers with sum $1$ and product $2$ have the same $3$. (2.3)
+529	Sum $1$, product $2$: $3$
+530	The maximum product is $1$, with equal numbers. (2.4)
+531	Parameter in front of $1$
+532	The value that makes it zero gives a first-degree equation: treat it separately. (2.5)
+533	Vertex at $1$
+534	The parabola $1$, shifted. It is the center of the formula. (3.1)
+535	The trinomial has the sign of $1$
+536	Except between the two roots, if there are any. (3.2)
+537	Rational inequality: signs of top and bottom
+538	The denominator is not eliminated. Its roots are excluded. (3.4)
+539	Biquadratic: $1$
+540	Each positive $1$ gives two solutions, each negative $2$ none. (4.2)
+541	Odd multiplicity: the sign changes
+542	Even: it does not, because the factor is a square. (4.3)
+543	$1$ or $2$
+544	The false solutions come from the twin equation. (5.1)
+545	A root is not negative. $1$ is included. (5.2)
+546	Squaring preserves order only between nonnegative numbers. With $1$ there are two cases. (5.4)
+547	The points at a distance from $1$ less than $2$. (6.1)
+548	Two steps in opposite directions get you less far. (6.3)
+549	Reduce symmetric systems to sum and product. (7.1)
+550	#Final test
+551	Twelve exercises, closed book and without a calculator, in 100 minutes. Each exercise is worth 1 point; where there are several parts, the point is split equally. Where a reason is asked for, an answer without a reason is worth zero.
+552	**You move on to Chapter 7 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises, which you can ask me for.
+553	Solve $1$ and $2$. Then explain why in the first equation you cannot divide by $3$.
+554	Solve $1$ with the drawing of the square to be completed: give the width of one strip and the area of the missing corner. Which solution does the drawing not show?
+555	Derive the quadratic formula starting from $1$, with the reason for each step. Say at which point you need $2$ and at which $3$.
+556	Solve $1$ and check the result with the sum and the product of the solutions.
+557	Decide with a calculation whether they factor with rational coefficients, and factor when possible:|a) $1$|b) $2$
+558	For which values of $1$ does the equation $2$ have two different solutions?
+559	Solve:|a) $1$|b) $2$|c) $3$
+560	Solve $1$.
+561	Solve:|a) $1$|b) $2$
+562	Solve $1$. Explain where the rejected number comes from.
+563	Solve, and for the first say what it means in terms of distance:|a) $1$|b) $2$
+564	A group of friends rents a minibus for €480, splitting the cost equally. If there were two more of them, each would pay €8 less. How many are they?
+565	When you have finished the test, correct it with the [[solutions]], which are on a separate page.
+566	Mathematics Manual, Chapter 6. The results of theory, exercises and test are checked by a program.
+567	Final test solutions
+568	Open only after finishing the test. For each exercise you find the solution and the section to review if you made a mistake.
+569	How to mark
+570	1 point per exercise, split equally among the parts. Where a reason is asked for, no point without the reason. Passing mark: 10 out of 12.
+571	$1$: the solutions are 0 and $2$.
+572	$1$: the solutions are $2$, that is, $3$.
+573	Dividing by $1$ is allowed only if $2$. Whoever divides rules out zero, which is a solution.
+574	To review: 1.1. A third of a point for each part.
+575	The rectangle $1$ is cut into two strips of width 6. The missing corner has area 36.
+576	$1$, so $2$ or $3$: the solutions are 1 and $4$.
+577	The drawing shows only 1, because the sides are lengths and $1$ cannot be $2$.
+578	To review: 1.2. If you added the corner on the left and not on the right you get $1$.
+579	One way: move $1$ to the right and divide by $2$, which is possible because $3$.
+580	Add to both sides the square of half of $1$, to have a square on the left:
+581	If $1$ there are two numbers with that square, opposites (only one if it is zero). Isolate $2$:
+582	The road without fractions is fine too: multiply by $1$, add $2$, get $3$.
+583	To review: 1.3 and 1.4. Half a point for the steps with their reasons, a quarter for each of the two conditions.
+584	$1$ is even: $2$, $3$, $4$. The solutions are 2 and $5$.
+585	Sum: $1$, equal to $2$. Product: $3$, equal to $4$.
+586	To review: 1.3, 1.5 and 2.1.
+587	a) $1$: it factors. The two integers are $2$, that is, 14 and $3$.
+588	b) $1$, between $2$ and $3$. It is not a square: it does not factor.
+589	To review: 2.2 and 2.3. Going through the roots $1$ and $2$ is fine too, without forgetting the 8 in front.
+590	To have two solutions the equation must be quadratic: $1$.
+591	Then we need $1$, that is, $2$.
+592	Answer: $1$ with $2$.
+593	To review: 2.5. If you did not exclude zero you get half a point.
+594	a) $1$, with roots 0 and $2$: $3$.
+595	b) The roots are $1$ and 5, the parabola opens downward: $2$.
+596	c) $1$ and $2$: the trinomial is always positive, no solution.
+597	To review: 3.2 and 3.3. In a), if you divided by $1$ you find $2$, which also includes the negative numbers.
+598	Far to the right the sign is plus. At 4 it changes. At 1 it does not change, because the multiplicity is 2. At $1$ it changes, and $2$ is excluded because it makes the denominator zero.
+599	The quotient is positive for $1$ and for $2$, and equals zero at 1 and at 4.
+600	Answer: $1$, or $2$, or $3$.
+601	To review: 3.4 and 4.3. The most likely mistake is forgetting the isolated solution 1.
+602	a) Among the divisors of 4, 4 works: $1$. Synthetic division gives $2$. The solutions are 4 and $3$.
+603	b) With $1$: $2$, so $3$ or $4$. The first gives $5$, the second nothing.
+604	To review: 4.1 and 4.2.
+605	We need $1$. Squaring: $2$, that is, $3$, that is, 6 and $4$. The solution is 6: $5$.
+606	$1$ comes from squaring, which does not tell $2$ apart from $3$. It solves the second: $4$.
+607	To review: 5.1 and 5.2. Half a point for the solution, half for the explanation.
+608	a) The numbers at a distance from 5 less than 2: $1$.
+609	b) $1$ or $2$: $3$ or $4$.
+610	To review: 6.1 and 6.3. In b) “or” is needed: no number satisfies both conditions together.
+611	If there are $1$ of them, $2$.
+612	Multiplying by $1$: $2$, that is, $3$. The solutions are 10 and $4$.
+613	A number of people is positive: there are 10. They pay €48 each, and with twelve they would pay €40.
+614	To review: 1.6 and 7.2.
+615	Mathematics Manual, Chapter 6, final test solutions. Results checked by a program.
+F1	Three drawings. A square x² with two strips 3x beside it; the same square with one strip on the right and one below, and an empty corner; the completed square with side x+3, with the corner of area 9.
+F2	area 16
+F3	area 16 + 9 = 25
+F4	Square of 5 by 5 small squares: 4 blue, two yellow strips of 6, 9 green in the corner.
+F5	Number line. From the center minus 3 a step of 5 to the left leads to minus 8, a step of 5 to the right leads to 2.
+F6	center
+F7	Four number lines with the same center minus 3. With c minus 16 the solutions are minus 8 and 2, with c 5 they are minus 5 and minus 1, with c 9 only minus 3, with c 10 none.
+F8	center −3
+F9	no solution
+F10	On the left a square with side 6.5 divided into a rectangle, a strip and a corner of side 1.5. On the right the 8 by 5 rectangle made with the first two pieces: the corner is left out.
+F11	Parabola y equals x². At the points 0, 1, 2, 3 the heights are 0, 1, 4, 9; the increases are 1, 3, 5.
+F12	The parabola y=x² dashed and the parabola y=(x−2)²−1, the same but with the vertex at the point with coordinates 2 and minus 1. It meets the horizontal line at 1 and at 3.
+F13	vertex
+F14	Six parabolas. With a positive and two roots the sign is plus, minus, plus; with one root or none it is always plus. With a negative the signs are opposite.
+F15	Δ &gt; 0
+F16	Δ &lt; 0
+F17	a &gt; 0
+F18	a &lt; 0
+F19	Parabola y=x²−2x−8: above the horizontal line to the left of minus 2 and to the right of 4, below in between.
+F20	Sign diagram with minus 2, minus 1, 2 and 4. Numerator: plus, plus, minus, minus, plus. Denominator: plus, minus, minus, plus, plus. Quotient: plus, minus, plus, minus, plus.
+F21	numerator
+F22	denominator
+F23	quotient
+F24	solutions
+F25	Three number lines. First: between minus 2 and 4, excluded. Second: up to minus 1 and from 1 on, included. Together: from minus 2 excluded to minus 1, and from 1 to 4 excluded.
+F26	first
+F27	second
+F28	together
+F29	Graph of a polynomial of degree 4: positive to the left of minus 2, negative between minus 2 and 3, where it touches zero at 1, positive to the right of 3.
+F30	changes
+F31	no change
+F32	Curve y=√(x+6) and two lines, y=x and y=−x. The first line meets the curve at 3, the second at minus 2.
+F33	The curve y=√(x+6) is above the line y=x for x from minus 6 to 3.
+F34	Three number lines with center 5: the two points 2 and 8, the part between 2 and 8, the two outer parts.
+F35	|x − 5| &lt; 3
+F36	|x − 5| &gt; 3
+F37	Graph of y equals the absolute value of x²−4, with the hump between minus 2 and 2 turned upward, and the line y=3x meeting it at 1 and at 4.
+F38	Two number lines with the points 1 and 4. From 3 the distances are 2 and 1, sum 3. From 5 they are 4 and 1, sum 5.
+F39	Two number lines. From 0 a step of 5 and then one of 3 in the same direction reach 8; a step of 5 and then one of 3 backwards reach 2.
+F40	Circle with center at the origin and radius 5, and the line y=x+1: they meet at the points (3, 4) and (−4, −3).
+F41	Golden rectangle divided into a square and a smaller rectangle of the same shape, which is divided in the same way.
+F42	square
+T1	number
+T2	center
+T3	step
+T4	 and

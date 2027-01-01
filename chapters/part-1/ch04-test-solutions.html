@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-radice="../../" data-cap="c04">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 4 Test solutions</title>
+<meta name="claude:search" content="Solutions to the final test of Chapter 4, first-degree equations, inequalities and systems, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stile comune a tutte le pagine del manuale.
+   Layout: una sola colonna di lettura; ogni figura sta subito dopo la frase che la annuncia.
+   Colori dei pezzi nelle figure: f1 blu, f2 giallo, f3 rosso, f4 verde. Lo stesso oggetto
+   tiene lo stesso colore in tutto il capitolo. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f6f8fc;
+  --paper: #ffffff;
+  --ink: #1b2536;
+  --muted: #566275;
+  --rule: #d3dbe8;
+  --grid: #e1e8f3;
+  --accent: #2446c9;
+  --f1-fill: #cfdcff; --f1-line: #2446c9;
+  --f2-fill: #ffe2a3; --f2-line: #9a6100;
+  --f3-fill: #ffc9c4; --f3-line: #bf3327;
+  --f4-fill: #c5ecd6; --f4-line: #1a7449;
+  --ok: #1a7449;
+  --bad: #bf3327;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+    --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+    --f1-fill: #24356e; --f1-line: #93abff;
+    --f2-fill: #574112; --f2-line: #f0bd55;
+    --f3-fill: #5c2522; --f3-line: #ff9288;
+    --f4-fill: #1b5a3c; --f4-line: #63d39d;
+    --ok: #63d39d; --bad: #ff9288;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+  --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+  --f1-fill: #24356e; --f1-line: #93abff;
+  --f2-fill: #574112; --f2-line: #f0bd55;
+  --f3-fill: #5c2522; --f3-line: #ff9288;
+  --f4-fill: #1b5a3c; --f4-line: #63d39d;
+  --ok: #63d39d; --bad: #ff9288;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.page > *, section > * { margin: 0; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.55rem; font-weight: 700; margin-top: 2.2rem !important;
+  padding-top: 1.4rem; border-top: 1px solid var(--rule);
+}
+h2 .n, h3 .n { color: var(--accent); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1rem !important; }
+h4 { font-size: 1rem; font-weight: 700; }
+.lead { font-size: 1.15rem; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+li > ul, li > ol { margin-top: 0.35rem; }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.3em 0 !important; padding: 0.15em 0; font-size: 1.1em; }
+
+/* Riquadri */
+.note, .rule-box {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.note > *, .rule-box > * { margin: 0; min-width: 0; }
+.rule-box { border-color: var(--accent); }
+.tag {
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.idea { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.08rem; }
+.why { font-size: 0.95rem; color: var(--muted); }
+
+/* Indice del capitolo */
+.toc { font-family: var(--font-ui); columns: 2 14rem; column-gap: 2rem; display: block; padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+/* Figure */
+figure { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin: 0.3rem 0 !important; }
+figure > svg { width: 100%; max-width: 28rem; height: auto; display: block; }
+figure.wide > svg { max-width: 36rem; }
+figure.narrow > svg { max-width: 20rem; }
+figcaption { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); text-align: center; max-width: 34rem; line-height: 1.4; }
+svg text { font-family: var(--font-ui); font-size: 13px; fill: var(--ink); }
+svg text.v { font-family: var(--font-body); font-style: italic; font-size: 15px; }
+svg text.big { font-size: 16px; font-weight: 700; }
+svg text.small { font-size: 11px; fill: var(--muted); }
+svg text.tiny { font-size: 10px; fill: var(--muted); }
+svg text.t1 { fill: var(--f1-line); font-weight: 700; }
+svg text.t2 { fill: var(--f2-line); font-weight: 700; }
+svg text.t3 { fill: var(--f3-line); font-weight: 700; }
+svg text.t4 { fill: var(--f4-line); font-weight: 700; }
+.f0 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1 { fill: var(--f1-fill); stroke: var(--f1-line); stroke-width: 1.4; }
+.f2 { fill: var(--f2-fill); stroke: var(--f2-line); stroke-width: 1.4; }
+.f3 { fill: var(--f3-fill); stroke: var(--f3-line); stroke-width: 1.4; }
+.f4 { fill: var(--f4-fill); stroke: var(--f4-line); stroke-width: 1.4; }
+.hole { fill: none; stroke: var(--f3-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cells { stroke: var(--ink); stroke-width: 0.6; opacity: 0.3; fill: none; }
+.tick { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fracbar { stroke: var(--ink); stroke-width: 1; fill: none; }
+.axis { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.gridline { stroke: var(--grid); stroke-width: 1; fill: none; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.curve { stroke: var(--f1-line); stroke-width: 2.2; fill: none; }
+.arc { stroke: var(--f2-line); stroke-width: 1.6; fill: none; }
+.arc1 { stroke: var(--f1-line); stroke-width: 1.6; fill: none; }
+.arc3 { stroke: var(--f3-line); stroke-width: 1.6; fill: none; }
+.arrowhead { fill: var(--f2-line); }
+.arrowhead1 { fill: var(--f1-line); }
+.arrowhead3 { fill: var(--f3-line); }
+.band { stroke: var(--f2-line); stroke-width: 4; fill: none; }
+.pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.pt1 { fill: var(--f1-line); stroke: var(--paper); stroke-width: 1.5; }
+.pt3 { fill: var(--f3-line); stroke: var(--paper); stroke-width: 1.5; }
+
+/* Passi con numeri e lettere affiancati */
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 0.9rem; }
+.steps > li {
+  counter-increment: s; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+}
+.steps > li > * { margin: 0; }
+.steps .what::before { content: "Step " counter(s) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+.pair > div { min-width: 0; overflow-x: auto; }
+.pair .k { display: block; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+
+/* Tabelle */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0 auto; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+th { background: var(--paper); font-weight: 700; }
+td.hl1 { background: var(--f1-fill); }
+td.hl2 { background: var(--f2-fill); }
+td.hl3 { background: var(--f3-fill); }
+
+/* Errori tipici */
+.errors { display: flex; flex-direction: column; gap: 0.9rem; }
+.err { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.err > * { margin: 0; min-width: 0; }
+.err h3 { margin-top: 0 !important; font-size: 1.05rem; }
+.verdict { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.verdict.no { color: var(--bad); }
+.verdict.yes { color: var(--ok); }
+.err .row { overflow-x: auto; }
+
+/* Esercizi */
+.ex { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex > * { margin: 0; min-width: 0; }
+.ex .q::before { content: attr(data-n) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 1rem; }
+summary { font-family: var(--font-ui); font-weight: 500; cursor: pointer; color: var(--accent); }
+details > div { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.6rem; }
+details > div > * { margin: 0; min-width: 0; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scheda di sintesi */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.sheet > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.sheet > div > * { margin: 0; min-width: 0; }
+.sheet .from { font-size: 0.9rem; color: var(--muted); }
+.sheet .formula { overflow-x: auto; }
+
+/* Verifica */
+.exam { counter-reset: e; list-style: none; padding: 0; gap: 0.9rem; }
+.exam > li { counter-increment: e; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.exam > li > * { margin: 0; min-width: 0; }
+.exam > li::before { content: "Exercise " counter(e); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+footer { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); }
+
+/* Classi usate dal Capitolo 1: diagrammi di Venn, alberi, intervalli */
+.res { fill: var(--f4-fill); stroke: none; }
+.ca, .cb, .cc { fill: none; stroke-width: 1.8; }
+.ca { stroke: var(--f1-line); }
+.cb { stroke: var(--f2-line); }
+.cc { stroke: var(--f4-line); }
+.ramo_si { stroke: var(--f1-line); stroke-width: 1.6; }
+.ramo_no { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.band4 { stroke: var(--f4-line); stroke-width: 4; }
+.band3 { stroke: var(--f3-line); stroke-width: 4; }
+.pieno4 { fill: var(--f4-line); stroke: var(--f4-line); stroke-width: 2; }
+.vuoto4 { fill: var(--bg); stroke: var(--f4-line); stroke-width: 2; }
+.pieno3 { fill: var(--f3-line); stroke: var(--f3-line); stroke-width: 2; }
+.vuoto3 { fill: var(--bg); stroke: var(--f3-line); stroke-width: 2; }
+.grigio { fill: var(--muted); }
+.pt2, .p2 { fill: var(--f2-line); }
+.p1 { fill: var(--f1-line); }
+svg text.ins { fill: var(--ink); }
+td.no { background: var(--f3-fill); font-weight: 700; }
+td.si { background: var(--f4-fill); font-weight: 700; }
+td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+/* Capitolo 4: tratti di retta blu e gialli, con gli estremi compresi o esclusi */
+.band1 { stroke: var(--f1-line); stroke-width: 4; fill: none; }
+.pieno1 { fill: var(--f1-line); stroke: var(--f1-line); stroke-width: 2; }
+.vuoto1 { fill: var(--bg); stroke: var(--f1-line); stroke-width: 2; }
+.pieno2 { fill: var(--f2-line); stroke: var(--f2-line); stroke-width: 2; }
+.vuoto2 { fill: var(--bg); stroke: var(--f2-line); stroke-width: 2; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        /* Tiene la punteggiatura attaccata alla formula. */
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+          var n = m.nextSibling;
+          var hit = n && n.nodeType === 3 && n.data.match(/^[.,;:?!)»”’]+/);
+          var q = m.previousSibling;
+          var apre = q && q.nodeType === 3 && /[«“(]$/.test(q.data);
+          if (!hit && !apre) return;
+          var s = document.createElement('span');
+          s.style.whiteSpace = 'nowrap';
+          m.parentNode.insertBefore(s, m);
+          if (apre) { s.appendChild(document.createTextNode(q.data.slice(-1))); q.data = q.data.slice(0, -1); }
+          s.appendChild(m);
+          if (hit) { s.appendChild(document.createTextNode(hit[0])); n.data = n.data.slice(hit[0].length); }
+        });
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<nav class="avanza"><a href="../../index-en.html">Program</a><a href="ch04-first-degree.html">Chapter 4</a></nav>
+<main class="page">
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 4</p>
+<h1>Final test solutions</h1>
+<p class="lead">Open only after finishing the test. For each exercise you will find the solution and the section to review in case of a mistake.</p>
+<div class="note">
+  <p class="tag">How to mark</p>
+  <p>1 point per exercise, divided equally among the requests. Where a reason is asked for, no reason means no point. Pass mark: 10 out of 12.</p>
+</div>
+<ol class="exam">
+  <li>
+    <p>Times 6: \(2(2x + 1) - 3(x - 1) = 12\), that is, \(4x + 2 - 3x + 3 = 12\) and \(x = 7\).</p>
+    <p>Check: \(5 - 3 = 2\).</p>
+    <p class="why">To review: 1.5. If you find 13 you wrote \(-3x - 3\): the brackets are missing. If you find \(-3\) you did not multiply the 2 on the right.</p>
+  </li>
+  <li>
+    <p>The 9 is a term: 9 is subtracted from both sides. On the left it cancels, on the right \(1 - 9\) appears. The \(-9\) on the right is the other half of the same operation.</p>
+    <p>The 4 is a factor: both sides are divided by 4, and from \(4x = -8\) we get \(x = -2\).</p>
+    <p>They are treated differently because the 9 is tied by an addition and the 4 by a multiplication. Each is untied by the inverse operation.</p>
+    <p class="why">To review: 1.2 and 1.3. The answer must name an operation done on <em>both</em> sides.</p>
+  </li>
+  <li>
+    <p>Condition: \(x \neq 2\). Multiplying by \(x - 2\): \(x + 1 = 2(x - 2) + 3\), that is, \(x + 1 = 2x - 1\) and \(x = 2\). It is excluded: \(S = \varnothing\).</p>
+    <p>The 2 appears because for \(x = 2\) we multiplied by zero, and that step cannot be undone: the new equation has a solution that the first one cannot have.</p>
+    <p class="why">To review: 1.6. Half a point for \(S = \varnothing\), half for the explanation.</p>
+  </li>
+  <li>
+    <p>\((x - 4)(x - 3) = 0\), so \(S = \{3, 4\}\). Dividing by \(x - 4\) loses 4.</p>
+    <p class="why">To review: 1.7.</p>
+  </li>
+  <li>
+    <p>With \(R + r \neq 0\): \(I(R + r) = V\), then \(R + r = \frac{V}{I}\) and \(R = \frac{V}{I} - r\), with \(I \neq 0\).</p>
+    <p class="why">To review: 1.8. \(R = \frac{V - Ir}{I}\) is also fine. Without the condition \(I \neq 0\), half a point.</p>
+  </li>
+  <li>
+    <p>The juice written in two ways: \(0.10x + 0.30 \cdot 6 =\) \(0.15(x + 6)\).</p>
+    <p>\(0.1x + 1.8 = 0.15x + 0.9\), so \(0.05x = 0.9\) and \(x = 18\) liters.</p>
+    <p>Check: 24 liters with \(1.8 + 1.8 = 3.6\) of juice, that is, 15%.</p>
+    <p class="why">To review: 2.1 and 2.2. The most likely mistake is writing \(0.15x\) on the right-hand side, forgetting the 6 liters.</p>
+  </li>
+  <li>
+    <p>First: \(x - 4 \geq 6x - 9\), that is, \(-5x \geq -5\) and \(x \leq 1\). Second: \(2x > -6\), that is, \(x > -3\).</p>
+    <p>\(S = (-3, 1]\).</p>
+    <p class="why">To review: 3.3 and 3.4. If you find \([1, +\infty)\) you did not reverse the inequality when dividing by \(-5\).</p>
+  </li>
+  <li>
+    <p>\(a &lt; b\) means that \(b - a\) is positive. The difference \(cb - ca\) is equal to \(c(b - a)\): a negative times a positive, so it is negative. If \(cb - ca &lt; 0\), then \(cb &lt; ca\), that is, \(ca > cb\).</p>
+    <p class="why">To review: 3.2. Only numerical examples, or only “the rule says so”: zero points.</p>
+  </li>
+  <li>
+    <p>\(\frac{x + 5}{x - 1} - 4 =\) \(\frac{x + 5 - 4x + 4}{x - 1} =\) \(\frac{9 - 3x}{x - 1} \leq 0\).</p>
+    <p>The numerator is positive for \(x &lt; 3\), the denominator for \(x > 1\). The fraction is positive between 1 and 3, negative outside.</p>
+    <p>\(S = (-\infty, 1) \cup [3, +\infty)\).</p>
+    <p class="why">To review: 3.6. If you find only \([3, +\infty)\) you multiplied by \(x - 1\). If you include 1 you forgot that the fraction does not exist there.</p>
+  </li>
+  <li>
+    <p>\(3a + 4r = 51\) and \(5a + 2r = 57\). Twice the second minus the first: \(7a = 63\), so \(a = 9\). Then \(2r = 57 - 45 = 12\) and \(r = 6\).</p>
+    <p>€9 for adults, €6 for teenagers. Check: \(27 + 24 = 51\).</p>
+    <p class="why">To review: 4.3 and 4.8.</p>
+  </li>
+  <li>
+    <p>Second minus twice the first: \(-y - 3z = -8\). Third minus the first: \(-3y + 2z = 9\). The latter minus three times the former: \(11z = 33\).</p>
+    \[ \begin{array}{rcrcrcr} x &+& y &+& z &=& 4 \\ & & -y &-& 3z &=& -8 \\ & & & & 11z &=& 33 \end{array} \]
+    <p>From the bottom: \(z = 3\), \(y = 8 - 9 = -1\), \(x = 4 + 1 - 3 = 2\). The solution is \((2, -1, 3)\).</p>
+    <p class="why">To review: 4.7. The echelon form may come out differently, if the order of elimination changes; the solution may not.</p>
+  </li>
+  <li>
+    <p>\(D = 1 \cdot (-6) - k \cdot 3 = -6 - 3k\), which is zero for \(k = -2\).</p>
+    <p>If \(k \neq -2\) there is exactly one solution. Three times the first minus the second gives \((3k + 6)y = 0\), so \(y = 0\) and \(x = 2\): always \((2, 0)\).</p>
+    <p>If \(k = -2\) the second equation is three times the first: infinitely many solutions, the pairs \((2 + 2t,\ t)\).</p>
+    <p>The lines \(x + ky = 2\) all pass through the point \((2, 0)\), because with \(y = 0\) the parameter disappears.</p>
+    <p class="why">To review: 4.5 and 4.6, and the family of lines in the figure of 4.3.</p>
+  </li>
+</ol>
+<footer>Mathematics Manual, Chapter 4, final test solutions. Results checked by a program.</footer>
+
+</main>
+<script src="../../comune/programma.js"></script>
+<script src="../../comune/progressi.js"></script>
+</body>
+</html>

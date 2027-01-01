@@ -53,8 +53,8 @@ def _contorno(P, t, H, alto, giro):
 
 
 def cono():
-    t, H, giro, alto, S = 0.6, 1.2, 38, 17, 72
-    W, K = 215, 222
+    t, H, giro, alto, S = 0.6, 1.2, -48, 20, 72
+    W, K = 215, 238
     pezzi = []
     nomi = [("circonferenza", "piano perpendicolare all'asse"), ("ellisse", "meno ripido delle generatrici"),
             ("parabola", "ripido quanto le generatrici"), ("iperbole", "più ripido delle generatrici")]
@@ -66,11 +66,11 @@ def cono():
         for h in (-H, H):
             pezzi.append(poli(bordo(h), "f0 vela"))
             a, b = _contorno(P, t, h, alto, giro)
-            pezzi.append(poli([a, V, b], "f0 vela"))
+            pezzi.append(spezzata([a, V, b], "f0 vela"))
         if nome == "circonferenza":
             pezzi.append(poli(bordo(-0.8), "f1 vela") + poli(bordo(-0.8), "curve"))
         elif nome in ("ellisse", "parabola"):
-            m, z0 = (0.75, -0.7) if nome == "ellisse" else (1 / t, -0.62)
+            m, z0 = (0.6, -0.72) if nome == "ellisse" else (1 / t, -0.62)
             q = []
             for k in range(-180, 181):
                 c = 1 + m * t * cos(radians(k))
@@ -79,43 +79,43 @@ def cono():
                     q.append(P(-t * z * cos(radians(k)), -t * z * sin(radians(k)), z))
             pezzi.append(poli(q, "f1 vela") + (poli if nome == "ellisse" else spezzata)(q, "curve"))
         else:
-            x0 = 0.26
+            x0 = -0.26
             T = sqrt((t * H) ** 2 - x0**2)
             for s in (-1, 1):
                 q = [P(x0, T * k / 60, s * hypot(x0, T * k / 60) / t) for k in range(-60, 61)]
                 pezzi.append(poli(q, "f1 vela") + spezzata(q, "curve"))
-        pezzi += [text(ox, oy + 103, nome, "t1"), text(ox, oy + 117, sotto, "small")]
+        pezzi += [text(ox, oy + 114, nome, "t1"), text(ox, oy + 129, sotto, "small")]
     return svg(2 * W, 2 * K + 4, pezzi, "Un doppio cono tagliato da quattro piani sempre più ripidi: circonferenza, ellisse, parabola, iperbole in due pezzi.")
 
 
 def dandelin():
-    t, m, giro, alto = 0.6, 0.6, 24, 16
+    t, m, giro, alto = 0.6, 0.6, -30, 17
     th = atan(t)
-    D, H = 1.0, 2.7
+    D, H, S = 1.0, 2.62, 94
     r = D * sin(th)
     z0 = -D - r * sqrt(1 + m * m)
     zc, rc = -D * cos(th) ** 2, D * cos(th) * sin(th)
     F = (r * m / sqrt(1 + m * m), 0, -D - r / sqrt(1 + m * m))
     assert abs(F[2] - (z0 + m * F[0])) < 1e-9
     xd = (zc - z0) / m
-    P = vista(190, 34, 104, giro, alto)
-    a = radians(62)
+    P = vista(202, 20, S, giro, alto)
+    a = radians(78)
     zp = z0 / (1 + m * t * cos(a))
     Pp = (-t * zp * cos(a), -t * zp * sin(a), zp)
     A = (rc * cos(a), rc * sin(a), zc)
     Hp = (xd, Pp[1], zc)
     d = lambda u, v: sqrt(sum((i - j) ** 2 for i, j in zip(u, v)))
     assert abs(d(Pp, F) - d(Pp, A)) < 1e-9 and abs(d(Pp, F) / d(Pp, Hp) - sqrt(1 + t * t) * m / sqrt(1 + m * m)) < 1e-9
-    p, y1 = [], 1.45
-    x1 = -1.75
+    p, y1 = [], 1.2
+    x1 = -1.5
     p.append(poli([P(x1, -y1, z0 + m * x1), P(xd, -y1, zc), P(xd, y1, zc), P(x1, y1, z0 + m * x1)], "f0 vela"))
-    p.append(spezzata([P(-0.75, -y1, zc), P(xd, -y1, zc)], "guide") + spezzata([P(-0.75, y1, zc), P(xd, y1, zc)], "guide") + spezzata([P(-0.75, -y1, zc), P(-0.75, y1, zc)], "guide"))
+    p.append(spezzata([P(xd, -y1, zc), P(-0.75, -y1, zc), P(-0.75, y1, zc), P(xd, y1, zc)], "guide"))
     giro_c = lambda R, z: [P(R * cos(2 * pi * k / 90), R * sin(2 * pi * k / 90), z) for k in range(91)]
     c1, c2 = _contorno(P, t, -H, alto, giro)
     V = P(0, 0, 0)
-    p.append(poli([c1, V, c2], "f0 vela") + poli(giro_c(t * H, -H), "f0 vela"))
+    p.append(spezzata([c1, V, c2], "f0 vela") + poli(giro_c(t * H, -H), "f0 vela"))
     C = P(0, 0, -D)
-    p.append(f'<circle class="f4 vela" cx="{_f(C[0])}" cy="{_f(C[1])}" r="{_f(r * 104)}"/>')
+    p.append(f'<circle class="f4 vela" cx="{_f(C[0])}" cy="{_f(C[1])}" r="{_f(r * S)}"/>')
     p.append(spezzata(giro_c(rc, zc), "curve4 sottile tratt"))
     sez = []
     for k in range(0, 361, 3):
@@ -132,9 +132,9 @@ def dandelin():
         p.append(circle(X, Y, 4, cls) + text(X + dx, Y + dy, nome, ct, an))
     X, Y = P(xd, -y1, zc)
     p.append(text(X + 8, Y + 2, "d", "t3", "start"))
-    X, Y = P(x1, y1, z0 + m * x1)
-    p.append(text(X + 6, Y + 17, "piano di taglio", "small", "start"))
-    return svg(400, 336, p, "Un cono con il vertice in alto, una sfera che lo tocca lungo un parallelo e tocca il piano di taglio nel punto F. "
+    X, Y = P(x1, -y1, z0 + m * x1)
+    p.append(text(X + 2, Y + 66, "piano di taglio", "small", "start"))
+    return svg(412, 318, p, "Un cono con il vertice in alto, una sfera che lo tocca lungo un parallelo e tocca il piano di taglio nel punto F. "
                             "Dal punto P della sezione partono PF, PA lungo la generatrice e PH fino alla retta d.")
 
 
@@ -143,22 +143,27 @@ def dandelin():
 def doppia_distanza():
     p = Piano(-1, 7, -3, 3, u=42)
     x, y = 5, sqrt(3)
-    s = [p.griglia(), p.assi(tacche_x=(2, 6), mid="c9a"), cerchio_p(p, 4, 0, 2), p.retta(0, 0, x, y, "curve2"), p.retta(3, 0, x, y, "curve2"),
+    s = [p.griglia(), p.assi(tacche_x=((2, ""), (6, "")), mid="c9a"), p.scritta(2, 0, "2", "small", dx=-8, dy=17), p.scritta(6, 0, "6", "small", dx=8, dy=17), cerchio_p(p, 4, 0, 2), p.retta(0, 0, x, y, "curve2"), p.retta(3, 0, x, y, "curve2"),
          p.punto(x, y, "P", 7, -7, "pt1"), p.punto(0, 0, "O", -8, 18, "pt3", "t3", "end"), p.punto(3, 0, "A", -2, 18, "pt3", "t3", "middle"),
-         p.punto(4, 0, "centro", 2, 18, "pt", "small", "middle"), p.scritta(2.3, 0.8, "5,3", "t2", dy=-12), p.scritta(4, 0.87, "2,65", "t2", "end", dx=-4, dy=-4)]
+         p.punto(4, 0, "centro", 2, 18, "pt", "small", "middle"), p.scritta(1.3, 0.45, "5,3", "t2", dx=-4, dy=-9), p.scritta(4, 0.87, "2,65", "t2", "start", dx=6, dy=8)]
     return svg(p.w, p.h, s, "Circonferenza di centro (4, 0) e raggio 2. Un suo punto P dista circa 5,3 da O e 2,65 da A(3, 0).")
+
+
+def _tacche(p, sx, dx, y=17):
+    """Due valori sull'asse x, scritti fuori dalla curva che passa lì."""
+    return p.scritta(sx, 0, f"{MENO if sx < 0 else ''}{abs(sx)}", "small", dx=-10, dy=y) + p.scritta(dx, 0, str(dx), "small", dx=10, dy=y)
 
 
 def _base(u=26, mid="c9b"):
     p = Piano(-4, 8, -5, 7, u=u)
-    return p, [p.griglia(), p.assi(tacche_x=(-3, 7), tacche_y=(-4, 6), mid=mid), cerchio_p(p, 2, 1, 5)]
+    return p, [p.griglia(), p.assi(mid=mid), _tacche(p, -3, 7), cerchio_p(p, 2, 1, 5)]
 
 
 def cerchio():
     p, s = _base(mid="c9b")
     s += [p.poligono([(2, 1), (6, 1), (6, 4)], "f2 vela"), p.retta(2, 1, 6, 1, "curve2"), p.retta(6, 1, 6, 4, "curve2"), p.retta(2, 1, 6, 4, "curve2"),
           p.punto(2, 1, "C(2, 1)", -8, 16, "pt", "", "end"), p.punto(6, 4, "P(x, y)", 7, -7, "pt1"),
-          p.scritta(4, 1, "|x − 2|", "t2", dy=17), p.scritta(6, 2.3, "|y − 1|", "t2", "start", dx=5, dy=-2), p.scritta(4, 2.5, "5", "t2", "end", dx=-5, dy=-4)]
+          p.scritta(4, 1, "|x − 2|", "t2", dy=17), p.scritta(6, 1.7, "|y − 1|", "t2", "end", dx=-5, dy=0), p.scritta(4, 2.5, "5", "t2", "end", dx=-5, dy=-4)]
     return svg(p.w, p.h, s, "Circonferenza di centro (2, 1) e raggio 5, con il triangolo rettangolo di cateti |x − 2| e |y − 1| e ipotenusa 5.")
 
 
@@ -173,18 +178,18 @@ def secante():
 
 def tangenti():
     p = Piano(-4, 11, -5, 7, u=25)
-    s = [p.griglia(), p.assi(tacche_x=(-3, 7), mid="c9d"), cerchio_p(p, 2, 1, 5), p.retta(2, 1, 9, 2, "guide"),
+    s = [p.griglia(), p.assi(mid="c9d"), _tacche(p, -3, 7), cerchio_p(p, 2, 1, 5), p.retta(2, 1, 9, 2, "guide"),
          p.retta(7 / 3, 7, 11, .5, "curve4"), p.retta(3.75, -5, 11, 14 / 3, "curve4"), p.retta(2, 1, 5, 5, "curve2"), p.retta(2, 1, 6, -2, "curve2"),
          angolo_retto(p.X(5), p.Y(5), degrees(atan2(-4, -3))), angolo_retto(p.X(6), p.Y(-2), degrees(atan2(4, 3)) - 0),
-         p.punto(2, 1, "C", -8, 5, "pt", "", "end"), p.punto(5, 5, "T", 4, -9, "pt1"), p.punto(6, -2, "S", 8, 12, "pt1"), p.punto(9, 2, "E(9, 2)", 9, 5)]
+         p.punto(2, 1, "C", -8, 5, "pt", "", "end"), p.punto(5, 5, "T", 4, -9, "pt1"), p.punto(6, -2, "S", 8, 12, "pt1"), p.punto(9, 2, "E(9, 2)", 15, 5)]
     return svg(p.w, p.h, s, "Dal punto E(9, 2) le due tangenti toccano la circonferenza in T(5, 5) e S(6, −2), perpendicolari ai raggi.")
 
 
 def due_cerchi():
     p = Piano(-6, 10, -6, 7, u=23)
-    s = [p.griglia(), p.assi(tacche_x=(-5, 5), mid="c9e"), cerchio_p(p, 0, 0, 5), cerchio_p(p, 6, 3, sqrt(10)), p.retta(0, 0, 6, 3, "guide"),
-         p.retta(1.5, 7, 8, -6, "curve4"), angolo_retto(p.X(4), p.Y(2), degrees(atan2(1, 2))), p.punto(0, 0), p.punto(6, 3), p.punto(3, 4, "(3, 4)", -9, -5, "pt1", "", "end"),
-         p.punto(5, 0, "", cls="pt1"), p.scritta(7.3, -4.6, "2x + y = 10", "t4", "start", dx=6)]
+    s = [p.griglia(), p.assi(mid="c9e"), p.scritta(-5, 0, "−5", "small", dx=-10, dy=17), cerchio_p(p, 0, 0, 5), cerchio_p(p, 6, 3, sqrt(10)), p.retta(0, 0, 6, 3, "guide"),
+         p.retta(1.5, 7, 8, -6, "curve4"), angolo_retto(p.X(4), p.Y(2), degrees(atan2(1, 2))), p.punto(0, 0), p.punto(6, 3), p.punto(3, 4, "(3, 4)", 10, -8, "pt1"),
+         p.punto(5, 0, "(5, 0)", 15, 20, "pt1"), p.scritta(7.3, -4.6, "2x + y = 10", "t4", "start", dx=6)]
     return svg(p.w, p.h, s, "Due circonferenze che si tagliano in (3, 4) e (5, 0), con la retta 2x + y = 10 per i due punti, perpendicolare alla retta dei centri.")
 
 
@@ -196,15 +201,15 @@ def parabola_def():
     s = [p.assi(tacche_x=(), mid="c9f"), p.retta(-5, -1, 5, -1, "curve3 tratt"), p.curva(f)]
     for x in (-3, 2, 4):
         s += [p.retta(x, f(x), 0, 1, "curve2"), p.retta(x, f(x), x, -1, "curve2"), angolo_retto(p.X(x), p.Y(-1), 90 if x < 0 else 0), p.punto(x, f(x), cls="pt1")]
-    s += [p.punto(0, 1, "F", -8, -6, "pt3", "t3", "end"), p.scritta(4, 4, "P", "", "start", dx=9, dy=5), p.scritta(4, -1, "H", dy=18), p.scritta(-4.6, -1, "d", "t3", dy=18),
-          p.scritta(2, 2.5, "5", "t2", dx=-4, dy=-8), p.scritta(4, 1.5, "5", "t2", "start", dx=7), p.scritta(-3, 2.25, "", "")]
+    s += [p.punto(0, 1, "F", 8, 18, "pt3", "t3"), p.scritta(4, 4, "P", "", "start", dx=9, dy=5), p.scritta(4, -1, "H", dy=18), p.scritta(-4.6, -1, "d", "t3", dy=18),
+          p.scritta(2, 2.5, "5", "t2", dx=-4, dy=-8), p.scritta(4, 1.5, "5", "t2", "start", dx=7)]
     return svg(p.w, p.h, s, "Parabola con fuoco F(0, 1) e direttrice y = −1. Da tre punti della curva, due tratti uguali: uno al fuoco, uno alla direttrice.")
 
 
 def parabola_gen():
     p = Piano(-1, 9.5, -4, 4, u=36)
     f = lambda x: x * x / 4 - 2 * x + 2
-    s = [p.griglia(), p.assi(tacche_x=(4, 8), tacche_y=(2,), mid="c9g"), p.retta(-1, -3, 9.5, -3, "curve3 tratt"), p.retta(4, -4, 4, 4, "guide"), p.curva(f),
+    s = [p.griglia(), p.assi(tacche_x=(8,), tacche_y=(2,), mid="c9g"), p.scritta(4, 0, "4", "small", dx=9, dy=15), p.retta(-1, -3, 9.5, -3, "curve3 tratt"), p.retta(4, -4, 4, 4, "guide"), p.curva(f),
          p.retta(0, 2, 8, 2, "curve2 sottile"), p.retta(8, 0, 8, 2, "guide"), p.punto(0, 2, cls="pt1"), p.punto(8, 2, cls="pt1"), p.punto(4, -2, "V", 8, 14, "pt1"), p.punto(4, -1, "F", 8, -3, "pt3", "t3"),
          p.scritta(8.9, -3, "d", "t3", dy=17), p.scritta(4, 3.6, "asse", "small", "start", dx=6), p.scritta(2, 2, "4", "t2", dy=-7), p.scritta(6, 2, "4", "t2", dy=-7)]
     return svg(p.w, p.h, s, "Parabola con vertice (4, −2), fuoco (4, −1), direttrice y = −3. I punti (0, 2) e (8, 2) sono a distanza 4 dall'asse x = 4.")
@@ -214,7 +219,7 @@ def parabola_oriz():
     p = Piano(-3, 5, -3, 5, u=38)
     s = [p.griglia(), p.assi(tacche_x=(2, 4), tacche_y=(2, 4), mid="c9h"), p.retta(-3, -3, 5, 5, "guide"), p.retta(2, 4, 4, 2, "guide"),
          p.curva(lambda x: x * x, cls="curve tratt"), p.parametrica(lambda t: t * t, lambda t: t, -sqrt(5), 0, "curve"), p.parametrica(lambda t: t * t, lambda t: t, 0, sqrt(5), "curve"),
-         p.punto(2, 4, "(2, 4)", 8, -4, "pt1"), p.punto(4, 2, "(4, 2)", 2, 18, "pt1"), p.scritta(-1.45, 2.6, "y = x²", "t1", "end", dx=-10), p.scritta(3, -1.7, "x = y²", "t1", "start", dx=0, dy=22),
+         p.punto(2, 4, "(2, 4)", 8, -4, "pt1"), p.punto(4, 2, "(4, 2)", 2, 18, "pt1"), p.scritta(-1.8, 2.6, "y = x²", "t1", "end", dx=-8), p.scritta(2.6, -2.5, "x = y²", "t1"),
          p.scritta(-2.1, -2.1, "y = x", "small", "start", dx=10, dy=6), p.scritta(1.2, 1.1, "y = √x", "t1", "start", dx=14, dy=14)]
     return svg(p.w, p.h, s, "La parabola y = x², tratteggiata, e la sua riflessa x = y² rispetto alla retta y = x. Il punto (2, 4) va in (4, 2).")
 
@@ -222,7 +227,7 @@ def parabola_oriz():
 def rette_parabola():
     p = Piano(-1, 11, -4, 5, u=32)
     f = lambda x: x * x / 4 - 2 * x + 2
-    s = [p.griglia(), p.assi(tacche_x=(4, 6, 8), mid="c9i"), p.curva(f)]
+    s = [p.griglia(), p.assi(tacche_x=(4, (6, ""), 8), mid="c9i"), p.scritta(6, 0, "6", "small", dx=-7, dy=-7), p.curva(f)]
     for q, a, cls in ((-6, 2, "curve4"), (-7, 3, "curve4"), (-9, 5, "curve4 tratt")):
         s += [p.retta(a, a + q, 9.6, 9.6 + q, cls), p.scritta(9.6, 9.6 + q, f"q = {MENO}{-q}", "t4", "start", dx=5, dy=3)]
     s += [p.punto(4, -2, cls="pt1"), p.punto(8, 2, cls="pt1"), p.punto(6, -1, cls="pt1")]
@@ -241,17 +246,17 @@ def antenna():
 
 
 def riflessione():
-    p = Piano(-2.2, 6, -2.6, 6.6, u=40, margine=14)
+    p = Piano(-2.2, 7, -2.6, 6.6, u=40, margine=14)
     f = lambda x: x * x / 4
     X, Y = p.X, p.Y
-    s = [punta("c9k", "arrowhead"), p.retta(-2.2, -1, 6, -1, "curve3 tratt"), p.curva(f, -2.2, 5.1), p.poligono([(0, 1), (4, 4), (4, -1)], "f2 vela"),
+    s = [punta("c9k", "arrowhead"), p.retta(-2.2, -1, 7, -1, "curve3 tratt"), p.poligono([(0, 1), (4, 4), (4, -1)], "f2 vela"), p.curva(f, -2.2, 5.1),
          p.retta(0.85, -2.3, 5.3, 6.6, "curve4"), p.retta(4, 4, 0, 1, "curve2"), p.retta(4, 4, 4, -1, "curve2"), p.retta(0, 1, 4, -1, "guide"),
          freccia(X(4), Y(6.6), X(4), Y(5.5), "c9k"), line(X(4), Y(6.6), X(4), Y(4), "arc"),
          p.retta(1, -2, 0, 1, "guide"), p.retta(1, -2, 4, -1, "guide"), p.retta(1, -2, 1, -1, "guide")]
     g = degrees(atan(2))
     s += [arco_angolo(X(4), Y(4), 34, 180 + degrees(atan2(3, 4)), 180 + g, "arc3"), arco_angolo(X(4), Y(4), 38, 180 + g, 270, "arc3"), arco_angolo(X(4), Y(4), 36, g, 90, "arc3")]
-    s += [p.punto(4, 4, "P", 9, 8, "pt1"), p.punto(0, 1, "F", -9, 2, "pt3", "t3", "end"), p.punto(4, -1, "H", 4, 18, "pt"), p.punto(1, -2, "Q", 8, 13, "pt4", "t4"), p.punto(1, -1, "K", -7, -6, "pt", "", "end"),
-          p.scritta(5.7, -1, "d", "t3", dy=-7), p.scritta(5.0, 5.6, "tangente", "t4", "start", dx=7, dy=2), p.scritta(4, 6.2, "raggio", "t2", "end", dx=-8)]
+    s += [p.punto(4, 4, "P", 9, 8, "pt1"), p.punto(0, 1, "F", -9, 2, "pt3", "t3", "end"), p.punto(4, -1, "H", 4, 18, "pt"), p.punto(1, -2, "Q", 8, 13, "pt4", "t4"), p.punto(1, -1, "K", 5, -7),
+          p.scritta(6.7, -1, "d", "t3", dy=-7), p.scritta(5.0, 5.4, "tangente", "t4", "start", dx=14, dy=2), p.scritta(4, 6.2, "raggio", "t2", "end", dx=-8)]
     return svg(p.w, p.h, s, "Parabola con P, il fuoco F e il piede H sulla direttrice. La tangente in P è perpendicolare a FH nel suo punto medio e divide a metà l'angolo in P.")
 
 
@@ -343,20 +348,20 @@ def asintoti():
 
 
 def equilatera():
-    p = Piano(-4.6, 4.6, -4.6, 4.6, u=22, margine=16)
+    e = 4.3
+    p = Piano(-e, e, -e, e, u=20, margine=24)
     a = 2
     x, y = a * cosh(.75), a * sinh(.75)
     r = sqrt(2)
-    s1 = [p.assi(mid="c9p"), p.poligono([(0, 0), ((x + y) / 2, (x + y) / 2), (x, y), ((x - y) / 2, -(x - y) / 2)], "f2 vela"), p.retta(-4.6, -4.6, 4.6, 4.6, "curve4 tratt"), p.retta(-4.6, 4.6, 4.6, -4.6, "curve4 tratt"),
-          ramo(p, 0, 0, a, a, 1, 4.1), ramo(p, 0, 0, a, a, -1, 4.1), p.punto(x, y, "P", 8, 9, "pt1"), p.scritta(0, -4.6, "x² − y² = a²", "t1", dy=30)]
+    s1 = [p.assi(mid="c9p"), p.poligono([(0, 0), ((x + y) / 2, (x + y) / 2), (x, y), ((x - y) / 2, -(x - y) / 2)], "f2 vela"), p.retta(-e, -e, e, e, "curve4 tratt"), p.retta(-e, e, e, -e, "curve4 tratt"),
+          ramo(p, 0, 0, a, a, 1, 3.8), ramo(p, 0, 0, a, a, -1, 3.8), p.punto(x, y, "P", 8, 9, "pt1"), p.scritta(0, -e, "x² − y² = a²", "t1", dy=28)]
     u, v = (x - y) / r, (x + y) / r
     k = a * a / 2
     assert abs(u * v - k) < 1e-9
-    e = 4.6
     s2 = [p.assi(mid="c9q"), p.poligono([(0, 0), (u, 0), (u, v), (0, v)], "f2 vela"), p.retta(-e, 0, e, 0, "curve4 tratt"), p.retta(0, -e, 0, e, "curve4 tratt"),
-          p.curva(lambda t: k / t, k / e, e), p.curva(lambda t: k / t, -e, -k / e), p.retta(-3.4, -3.4, 3.4, 3.4, "guide"), p.punto(u, v, "P", 8, -2, "pt1"), p.scritta(0, -4.6, "xy = k", "t1", dy=30)]
-    W = p.w + 6
-    return svg(2 * p.w + 6, p.h + 20, s1 + [f'<g transform="translate({W} 0)">'] + s2 + ["</g>"],
+          p.curva(lambda t: k / t, k / e, e), p.curva(lambda t: k / t, -e, -k / e), p.retta(-3.4, -3.4, 3.4, 3.4, "guide"), p.punto(u, v, "P", 8, -2, "pt1"), p.scritta(0, -e, "xy = k", "t1", dy=28)]
+    W = p.w
+    return svg(2 * p.w, p.h + 14, s1 + [f'<g transform="translate({W} 0)">'] + s2 + ["</g>"],
                "A sinistra l'iperbole x² − y² = a² con gli asintoti inclinati di 45°; a destra la stessa curva girata, con gli asintoti sugli assi. Il rettangolo con vertice opposto in P ha la stessa area nei due disegni.")
 
 
@@ -364,7 +369,7 @@ def omografica():
     p = Piano(-6, 8, -5, 9, u=25)
     f = lambda x: (2 * x + 1) / (x - 1)
     s = [p.griglia(), p.assi(tacche_x=((1, ""),), tacche_y=((2, ""),), mid="c9r"), p.retta(1, -5, 1, 9, "curve4 tratt"), p.retta(-6, 2, 8, 2, "curve4 tratt"), p.curva(f, -6, 0.999, passi=900), p.curva(f, 1.001, 8, passi=900),
-         p.retta(0, -1, 2, 5, "guide"), p.punto(2, 5, "(2, 5)", 8, -3, "pt1"), p.punto(0, -1, "(0, −1)", -9, 14, "pt1", "", "end"), p.punto(1, 2, cls="pt4"), p.scritta(1, 8.4, "x = 1", "t4", "start", dx=32 - 24 + 20), p.scritta(6.6, 2, "y = 2", "t4", dy=17)]
+         p.retta(0, -1, 2, 5, "guide"), p.punto(2, 5, "(2, 5)", 8, -3, "pt1"), p.punto(0, -1, "(0, −1)", -9, 14, "pt1", "", "end"), p.punto(1, 2, cls="pt4"), p.scritta(1, 8.4, "x = 1", "t4", "start", dx=28), p.scritta(6.6, 2, "y = 2", "t4", dy=17)]
     return svg(p.w, p.h, s, "Iperbole y = (2x + 1)/(x − 1) con asintoti x = 1 e y = 2. I punti (2, 5) e (0, −1) sono simmetrici rispetto al centro (1, 2).")
 
 
@@ -374,7 +379,7 @@ def una_famiglia():
     p = Piano(-11, 6, -6.6, 6.6, u=23, margine=14)
     s = [p.retta(-11, 0, 6, 0, "guide"), p.retta(-3, -6.6, -3, 6.6, "curve3 tratt"), ell(p, 1, 0, 2, sqrt(3)),
          p.parametrica(lambda t: (t * t - 9) / 6, lambda t: t, -6.6, 6.6, "curve2"), ramo(p, -4, 0, 2, sqrt(12), 1, 6.6, "curve4"), ramo(p, -4, 0, 2, sqrt(12), -1, 6.6, "curve4"),
-         p.punto(0, 0, "F", 7, 16, "pt3", "t3"), p.scritta(-3, 6, "d", "t3", "end", dx=-7), p.scritta(2.2, 0, "e = ½", "t1", dy=-10), p.scritta(4.4, 4.4, "e = 1", "t2"), p.scritta(-9.3, 3.2, "e = 2", "t4"), p.scritta(-0.9, 5.9, "e = 2", "t4", "end", dx=8, dy=0)]
+         p.punto(0, 0, "F", 7, 16, "pt3", "t3"), p.scritta(-3, 6, "d", "t3", "end", dx=-7), p.scritta(1.45, 0, "e = ½", "t1", dy=-9), p.scritta(4.4, 4.4, "e = 1", "t2"), p.scritta(-9.3, 3.2, "e = 2", "t4"), p.scritta(-0.9, 5.9, "e = 2", "t4", "end", dx=8, dy=0)]
     return svg(p.w, p.h, s, "Con lo stesso fuoco e la stessa direttrice: un'ellisse con eccentricità un mezzo, una parabola, un'iperbole in due rami con eccentricità 2.")
 
 
@@ -382,6 +387,6 @@ def gallerie():
     p = Piano(-5.4, 5.4, -0.9, 4.3, u=39, margine=12)
     E, Q = (lambda x: 4 * sqrt(max(0, 1 - x * x / 25))), (lambda x: 4 - 4 * x * x / 25)
     s = [p.retta(-5.4, 0, 5.4, 0, "axis"), p.poligono([(-3, 0), (3, 0), (3, 3), (-3, 3)], "f2 vela"), p.parametrica(lambda t: 5 * cos(t), lambda t: 4 * sin(t), 0, pi), p.curva(Q, -5, 5, "curve4"),
-         p.punto(3, 3, cls="pt3"), p.punto(-3, 3, cls="pt3"), graffa_o(p.X(-3), p.X(3), p.Y(0) + 5), p.scritta(0, 0, "6 m", "", dy=26), p.scritta(0, 1.4, "camion, alto 3 m", "t2"),
-         p.scritta(4.1, 2.6, "3,2 m", "t1", "start", dx=2, dy=-14), p.scritta(3, 2.56, "2,56 m", "t4", "end", dx=-8, dy=12), p.retta(3, 3.2, 4.1, 3.3, "tick") if False else ""]
+         p.punto(3, 3.2, cls="pt1"), p.punto(3, 2.56, cls="pt4"), graffa_o(p.X(-3), p.X(3), p.Y(0) + 5), p.scritta(0, 0, "6 m", "", dy=26), p.scritta(0, 1.4, "camion, alto 3 m", "t2"),
+         p.scritta(4.1, 2.6, "3,2 m", "t1", "start", dx=2, dy=-14), p.scritta(3, 2.56, "2,56 m", "t4", "end", dx=-8, dy=12)]
     return svg(p.w, p.h, s, "Un rettangolo largo 6 e alto 3 sta sotto la semiellisse, ma i suoi spigoli escono dalla parabola con la stessa base e la stessa altezza.")

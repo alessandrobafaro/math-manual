@@ -1,0 +1,27 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap08/figure.py",
+  "uscita": "chapters/part-1",
+  "pagine": [
+    {
+      "file": "ch08-coordinate-plane-and-line.html",
+      "titolo": "Chapter 8 Coordinate plane and line",
+      "pezzi": [
+        "01-coordinate.html",
+        "02-retta.html",
+        "03-piu-rette.html",
+        "04-usare.html",
+        "05-esercizi.html"
+      ],
+      "cerca": "Chapter 8 of a mathematics manual in English: coordinates, distance, midpoint, area from coordinates, equation of a line, slope, parallel and perpendicular lines, families of lines, half-planes, distance from a point to a line, angle bisectors, symmetries. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch08-test-solutions.html",
+      "titolo": "Chapter 8 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 8, coordinate plane and line, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

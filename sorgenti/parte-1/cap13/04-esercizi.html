@@ -128,7 +128,7 @@
   <p class="q" data-n="8">Invece di \(i^2 = -1\), qualcuno aggiunge ai reali un numero \(j\) con \(j^2 = 1\), diverso da 1 e da \(-1\), e conserva le regole di calcolo. Calcola \((1 + j)(1 - j)\). Che cosa non si può più fare?</p>
   <details><summary>Soluzione</summary><div>
     <p>\((1 + j)(1 - j) = 1 - j^2 = 0\), ma nessuno dei due fattori è zero. La legge di annullamento del prodotto non vale più.</p>
-    <p>Di conseguenza non si può dividere per \(1 + j\): dividendo per \(1 + j\) si otterrebbe \(1 - j = 0\). Anche \(j\) si può costruire con le coppie senza contraddizioni. Ma le equazioni non si risolverebbero più scomponendo.</p>
+    <p>Di conseguenza non si può dividere per \(1 + j\): dall'uguaglianza \((1 + j)(1 - j) = 0\) si otterrebbe \(1 - j = 0\), cioè \(j = 1\), che è escluso. Anche \(j\) si può costruire con le coppie senza contraddizioni. Ma le equazioni non si risolverebbero più scomponendo.</p>
   </div></details>
 </div>
 <div class="ex">
@@ -221,7 +221,7 @@
   <p class="q" data-n="19">Trova il resto della divisione di \(x^{2026} + 3x^5 + 2\) per \(x^2 + 1\), senza dividere.</p>
   <details><summary>Soluzione</summary><div>
     <p>Il resto ha la forma \(mx + q\), con \(m\) e \(q\) reali:</p>
-    \[ x^{2026} + 3x^5 + 2 = (x^2 + 1)Q(x) + mx + q \]
+    \[ \begin{aligned} & x^{2026} + 3x^5 + 2 \\ &= (x^2 + 1)Q(x) + mx + q \end{aligned} \]
     <p>Con \(x = i\) il divisore si annulla: \(i^{2026} + 3i^5 + 2 = mi + q\), cioè \(-1 + 3i + 2 = q + mi\).</p>
     <p>Un'uguaglianza tra complessi ne vale due: \(q = 1\), \(m = 3\). Il resto è \(3x + 1\). Una sola sostituzione ha dato due coefficienti.</p>
   </div></details>

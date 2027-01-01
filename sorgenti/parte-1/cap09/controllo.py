@@ -77,6 +77,9 @@ ug((G2, (x - 6) ** 2 + (y - 3) ** 2 - 10), (G1 - G2, 12 * x + 6 * y - 60), (G1.s
 vero(sist(G1, G2) == {(3, 4), (5, 0)} and 5 - sqrt(10) < sqrt(45) < 5 + sqrt(10), "2.5 punti")
 vero(isclose(float(sqrt(45)), 6.7, abs_tol=.05) and isclose(float(5 + sqrt(10)), 8.2, abs_tol=.05) and isclose(float(5 - sqrt(10)), 1.8, abs_tol=.05), "2.5 approssimazioni")
 
+D_, r1, r2 = symbols("D_ r1 r2", positive=True)
+ug((expand(r1**2 - ((D_**2 + r1**2 - r2**2) / (2 * D_)) ** 2) * 4 * D_**2, ((D_ + r1) ** 2 - r2**2) * (r2**2 - (D_ - r1) ** 2)), cosa="2.5 quando si toccano")
+
 # 3.1
 ug((x**2 + (y - p) ** 2 - (y + p) ** 2, x**2 - 4 * p * y), cosa="3.1")
 vero(all(dist((X0, F(X0**2, 4)), (0, 1)) == F(X0**2, 4) + 1 for X0 in (-4, -2, 0, 2, 3, 4)) and dist((4, 4), (0, 1)) == 5, "3.1 p=1")
@@ -102,7 +105,6 @@ ug((m * (x - 3) - 4 + 3 * m + 4 - m * x, 0), (P2 - (m * (x - 3) - 4), x**2 / 4 -
 # 3.5
 vero(F(9, 900) == F(1, 100) and 1 / (4 * F(1, 100)) == 25, "3.5 antenna")
 # 3.6
-vero(solve([a - 1], [a]) == {a: 1} or True, "3.6")
 ug(((x - 2) ** 2 - 1, x**2 - 4 * x + 3), (2 * (x + 1) * (x - 3), 2 * x**2 - 4 * x - 6), cosa="3.6")
 vero(((4 - 2) ** 2 - 1, 2 * 2 * (1 - 3)) == (3, -8), "3.6 punti")
 s = solve([u - v + t - 6, u + v + t - 2, 4 * u + 2 * v + t - 3], [u, v, t], dict=True)[0]
@@ -161,11 +163,11 @@ ug((a - c * x / a, c / a * (a**2 / c - x)), (c * x / a - a, c / a * (x - a**2 / 
 e = symbols("e", positive=True)
 ug((x**2 + y**2 - e**2 * (x + 3) ** 2, (1 - e**2) * x**2 + y**2 - 6 * e**2 * x - 9 * e**2), cosa="6.1 famiglia")
 ug((4 * (x**2 + y**2 - F(1, 4) * (x + 3) ** 2), 3 * (x - 1) ** 2 + 4 * y**2 - 12), (x**2 + y**2 - (x + 3) ** 2, y**2 - 6 * x - 9), (x**2 + y**2 - 4 * (x + 3) ** 2, -(3 * (x + 4) ** 2 - y**2 - 12)), cosa="6.1 tre curve")
+ug(((1 - e**2) * (x - 3 * e**2 / (1 - e**2)) ** 2 + y**2 - 9 * e**2 / (1 - e**2), (1 - e**2) * x**2 + y**2 - 6 * e**2 * x - 9 * e**2), cosa="6.1 mai degenere")
 # 6.2
 ug((4 * x**2 - y**2 - 8 * x - 4 * y - 4, 4 * (x - 1) ** 2 - (y + 2) ** 2 - 4), (x**2 + 4 * y**2 - 2 * x + 1, (x - 1) ** 2 + 4 * y**2), (x**2 - 4 * y**2, (x - 2 * y) * (x + 2 * y)),
    (y**2 - 4 * y + 3, (y - 1) * (y - 3)), cosa="6.2")
 # 6.3
-ug((4 * (16 - (x**2 - 9) * F(16, 9)) * 0, 0), cosa="6.3 vuoto")
 An, Cn, Dn, En, Fn = symbols("An Cn Dn En Fn", real=True)
 Q = lambda s, w: An * s**2 + Cn * w**2 + Dn * s + En * w + Fn
 ug((expand(Q(x0 + u, y0 + v) - Q(x0, y0)), An * u**2 + Cn * v**2 + (2 * An * x0 + Dn) * u + (2 * Cn * y0 + En) * v), cosa="6.3 origine spostata")
@@ -178,6 +180,13 @@ vero(4 * sqrt(1 - F(9, 25)) == F(16, 5) and 4 - F(4, 25) * 9 == F(64, 25), "6.3 
 # errori
 ug(((x + 3) ** 2 + (y - 2) ** 2 - 16, x**2 + y**2 + 6 * x - 4 * y - 3), (4 * x**2 - 16 * x, 4 * (x - 2) ** 2 - 16), (x**2 + y**2 - 2 * x + 4 * y + 8, (x - 1) ** 2 + (y + 2) ** 2 + 3), (4 * (x - 2) ** 2 - 4, 4 * x**2 - 16 * x + 12), cosa="errori")
 vero((x**2 - 4 * x + 5).subs(x, 3) == 2 and 1 / (4 * F(2)) == F(1, 8), "errori parabola")
+
+vero(dist((1, 2), (0, F(1, 8))) == F(17, 8) == 2 + F(1, 8), "errori fuoco")
+ug((x**2 - 4 * x + 5 - (2 * x - 4), (x - 3) ** 2), cosa="errori tangente in (3, 2)")
+
+ug((-2 * x + 4 + (x + 1) * (x - 1), x**2 - 2 * x + 3), cosa="3.6 retta piu' correzione")
+z_, t_ = symbols("z_ t_", positive=True)
+ug(((z_ - D_) ** 2 + t_**2 * z_**2 - D_**2 * t_**2 / (1 + t_**2), (1 + t_**2) * (z_ - D_ / (1 + t_**2)) ** 2), cosa="6.4 distanza dal centro alla quota z")
 
 # esercizi, livello 1
 vero(dist((1, 5), (-2, 1)) == dist((1, 5), (4, 9)) == 5 and 1 + 25 == 26, "es 1")
@@ -210,7 +219,7 @@ ug((x**2 + y**2 + 4 * x - 6 * y, (x + 2) ** 2 + (y - 3) ** 2 - 13), cosa="es 17"
 ug((-p - (x0 * t / (2 * p) - x0**2 / (4 * p)), (x0**2 - 2 * t * x0 - 4 * p**2) / (4 * p)), (-4 * p**2 / (2 * p) ** 2, -1), cosa="es 18")
 ug(((3 * x / 2) ** 2 + (3 * y) ** 2 - 9, 9 * (x**2 / 4 + y**2 - 1)), ((2 * x) ** 2 + (2 * y) ** 2 - 9, 4 * (x**2 + y**2 - F(9, 4))), cosa="es 19")
 vero((6 / 2) ** 2 - 1 == 8, "es 20")
-ug((discriminant(m * x**2 + q * x - k, x), q**2 + 4 * m * k), (((x + 2 * 0) * 0), 0), cosa="es 21")
+ug((discriminant(m * x**2 + q * x - k, x), q**2 + 4 * m * k), cosa="es 21")
 ug((k / x + (-k / x**2) * (2 * x - x), 0), (F(1, 2) * (2 * x) * (2 * k / x), 2 * k), cosa="es 21 area")
 
 # verifica

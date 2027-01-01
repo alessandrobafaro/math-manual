@@ -1,0 +1,27 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap04/figure.py",
+  "uscita": "chapters/part-1",
+  "pagine": [
+    {
+      "file": "ch04-first-degree.html",
+      "titolo": "Chapter 4 First degree",
+      "pezzi": [
+        "01-equazioni.html",
+        "02-problemi.html",
+        "03-disequazioni.html",
+        "04-sistemi.html",
+        "05-esercizi.html"
+      ],
+      "cerca": "Chapter 4 of a mathematics manual in English: linear equations and inequalities, rational equations, the zero product property, word problems, the sign of a product, linear systems, Cramer's rule. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch04-test-solutions.html",
+      "titolo": "Chapter 4 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 4, first-degree equations, inequalities and systems, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

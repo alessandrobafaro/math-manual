@@ -1,0 +1,129 @@
+<section id="superiore">
+<h2><span class="n">4</span>Higher degree</h2>
+
+<h3><span class="n">4.1</span>Factor and set to zero</h3>
+<p>For degrees higher than the second the normal road is the zero-product property. An equation written as a product equal to zero splits into simpler equations, one for each factor.</p>
+\[ x^3 - 4x^2 + 2x + 4 = 0 \]
+<p>Integer roots are sought among the divisors of 4 (Chapter 2, section 6.6). 2 works: \(8 - 16 + 4 + 4 = 0\). Synthetic division gives the quotient \(x^2 - 2x - 2\), so</p>
+\[ (x - 2)(x^2 - 2x - 2) = 0 \]
+<p>The first factor gives \(x = 2\). The second does not factor with rational coefficients, because its discriminant is 12, but that does not matter for the equation: the formula gives \(x = 1 \pm \sqrt{3}\). There are three solutions.</p>
+<p>Here too, do not divide by an expression that can be zero. \(x^3 = 4x\) is written \(x(x^2 - 4) = 0\) and has solutions \(-2\), 0 and 2. Dividing by \(x\) would lose the zero.</p>
+<p>How many solutions can you expect? At most as many as the degree (Chapter 2, section 5.6). If the degree is odd there is at least one: the reason is in Chapter 16, section 4.3.</p>
+
+<h3><span class="n">4.2</span>Substitutions: biquadratic equations and the like</h3>
+<p>In \(x^4 - 5x^2 - 36 = 0\) only \(x^2\) and its square appear. Such an equation is called <strong>biquadratic</strong>. Giving a name to \(x^2\), as in Chapter 2, section 6.7, turns it into a quadratic:</p>
+\[ t = x^2 \qquad t^2 - 5t - 36 = 0 \]
+<p>The solutions in \(t\) are 9 and \(-4\). But the question was about \(x\), so we have to go back:</p>
+<ul>
+  <li>\(x^2 = 9\) gives \(x = 3\) and \(x = -3\);</li>
+  <li>\(x^2 = -4\) gives nothing.</li>
+</ul>
+<p>The method loses no solutions and adds none, because \(x\) solves the first equation exactly when its square solves the second. Each positive \(t\) produces two solutions, \(t = 0\) produces one, each negative \(t\) none. This is why a biquadratic equation can have from zero to four.</p>
+<p>The name can be given to any piece, as long as \(x\) appears nowhere else. Two cases:</p>
+<ul>
+  <li>\(x^6 - 7x^3 - 8 = 0\). With \(t = x^3\) we have \(t^2 - 7t - 8 = 0\), so \(t = 8\) or \(t = -1\). Every number has exactly one cube root: \(x = 2\) and \(x = -1\).</li>
+  <li>\((x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0\). With \(t = x^2 - 3x\) we have \(t^2 - 2t - 8 = 0\), so \(t = 4\) or \(t = -2\). Two quadratic equations remain: \(x^2 - 3x - 4 = 0\) gives 4 and \(-1\), \(x^2 - 3x + 2 = 0\) gives 1 and 2.</li>
+</ul>
+<p>In the second case, expanding the squares would have hidden the structure, and left a polynomial of degree 4 to factor by trial and error.</p>
+
+<h3><span class="n">4.3</span>Higher-degree inequalities: multiplicity and sign</h3>
+<p>Consider \(P(x) = (x + 2)(x - 1)^2(x - 3)\). To find where it is positive you could make the sign table, one factor per row. There is a quicker way, and it comes from a question: what happens to the sign when \(x\) crosses a root?</p>
+<p>Passing through 3, the factor \(x - 3\) changes sign and the others do not. So the sign of \(P\) changes. Passing through 1, the factor \(x - 1\) changes sign, but it appears squared: \((x - 1)^2\) is positive both before and after. The sign of \(P\) does not change.</p>
+<p>The <strong>multiplicity</strong> of a root \(r\) is the number of times the factor \(x - r\) appears in the factorization. Here 1 has multiplicity 2, \(-2\) and 3 have multiplicity 1.</p>
+<div class="rule-box">
+  <p class="tag">Sign and multiplicity</p>
+  <p>Crossing a root of <strong>odd</strong> multiplicity, the polynomial changes sign. Crossing a root of <strong>even</strong> multiplicity, it keeps it.</p>
+</div>
+<p>So it is enough to know the sign at one point, and then cross the roots one at a time. The convenient point is far to the right: there all the factors \(x - r\) are positive, and the sign is that of the leading coefficient.</p>
+<figure>
+<!--FIG:molteplicita-->
+<figcaption>\(P(x) = (x + 2)(x - 1)^2(x - 3)\), with the vertical axis compressed. At \(-2\) and at 3 the curve crosses the line. At 1 it touches it and turns back.</figcaption>
+</figure>
+<p>Starting from the right: plus, down to 3; minus, down to 1; still minus, down to \(-2\); then plus. So:</p>
+<ul>
+  <li>\(P(x) &gt; 0\) for \(x &lt; -2\) or \(x &gt; 3\);</li>
+  <li>\(P(x) \geq 0\) for \(x \leq -2\), or \(x \geq 3\), or \(x = 1\).</li>
+</ul>
+<p>The isolated solution \(x = 1\) is easy to forget. At 1 the polynomial equals zero, and zero satisfies the sign \(\geq\), even though just before and just after the values are negative.</p>
+<p>If the factorization leaves a trinomial with \(\Delta &lt; 0\), its sign is always that of the first coefficient: if it is positive you can ignore it. For example \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\) is positive exactly when \(x &gt; 2\).</p>
+<p>The rule also holds for the factors of a denominator, because \((x - r)^n\) and its reciprocal have the same sign. The only change is that those roots are excluded from the solutions.</p>
+<p>The quadratic trinomial fits the rule. With \(\Delta &gt; 0\) there are two roots of multiplicity 1, and the sign changes twice. With \(\Delta = 0\) there is one root of multiplicity 2, and the sign does not change.</p>
+
+<h3><span class="n">4.4</span>Is there a formula for the third degree?</h3>
+<p>Yes, and for the fourth too. They were found in Italy in the sixteenth century, by Scipione del Ferro, Tartaglia, Cardano and Ferrari. In practice they are little used: they are long, and often write simple numbers in a complicated way. Applied to \(x^3 = 15x + 4\), which has the solution 4, the cubic formula goes through square roots of negative numbers. Complex numbers were born from that obstacle: Chapter 13 starts there.</p>
+<p>From the fifth degree on, a general formula made only of the four operations and roots <strong>does not exist</strong>. It is not that no one has found it: one proves that there can be none. Ruffini nearly got there, and Abel proved it in 1824. The full explanation is Galois theory, in the Algebra 2 module of Part IV.</p>
+<p>Not having a formula does not mean not having solutions. In \(x^5 - x - 1 = 0\) the left side is about \(-0.49\) at \(x = 1.1\) and about \(0.29\) at \(x = 1.2\): between the two there is a value where it is zero. By splitting the interval you can find it to as many decimal places as you like. Chapter 16, section 4.3, explains why that value certainly exists.</p>
+</section>
+
+<section id="irrazionali">
+<h2><span class="n">5</span>Equations and inequalities with roots</h2>
+<p>An equation with the unknown under a root is called a <strong>radical equation</strong>. To remove the root you square both sides, but this step must be understood before using it.</p>
+
+<h3><span class="n">5.1</span>Why squaring adds solutions</h3>
+<p>If \(A = B\), then \(A^2 = B^2\). The converse does not hold: two numbers with the same square can be equal or opposite.</p>
+\[ \begin{aligned} A^2 = B^2 \ &\Leftrightarrow\ (A - B)(A + B) = 0 \\ &\Leftrightarrow\ A = B \ \lor\ A = -B \end{aligned} \]
+<p>So by squaring, the equation \(A = B\) gets mixed with another one, \(A = -B\), which we will call its <strong>twin</strong>. The solutions of the twin are the false solutions. For \(\sqrt{x + 6} = x\):</p>
+\[ \begin{aligned} x + 6 &= x^2 \\ x^2 - x - 6 &= 0 \\ x = 3 \ &\lor\ x = -2 \end{aligned} \]
+<p>With 3 we have \(\sqrt{9} = 3\): correct. With \(-2\) we have \(\sqrt{4} = 2\), which is not \(-2\). The number \(-2\) solves the twin \(\sqrt{x + 6} = -x\).</p>
+<figure>
+<!--FIG:gemella-->
+<figcaption>The curve is \(y = \sqrt{x + 6}\), the lines are \(y = x\) and, dashed, \(y = -x\). The square does not tell the two lines apart, and finds both intersections: 3, true, and \(-2\), false.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Squaring</p>
+  <p>If \(A\) and \(B\) are both greater than or equal to zero, \(A = B \Leftrightarrow A^2 = B^2\). Otherwise squaring can add solutions, and every result must be checked.</p>
+</div>
+<p>The reason for the first sentence: if \(A\) and \(B\) are not negative, \(A = -B\) can hold only when both are zero, and then \(A = B\) is true too.</p>
+<p>With the cube the problem does not exist, because opposite numbers have opposite cubes and every number has exactly one cube root (Chapter 5, section 2.2). \(\sqrt[3]{x - 1} = -2\) is equivalent to \(x - 1 = -8\), that is, \(x = -7\).</p>
+
+<h3><span class="n">5.2</span>One root</h3>
+<p>When can \(\sqrt{A} = B\) hold? A root is never negative, so \(B\) must be greater than or equal to zero. If it is, the two sides are not negative, and by the previous section you can square without adding anything.</p>
+<div class="rule-box">
+  <p class="tag">Equation with one root</p>
+  \[ \sqrt{A} = B \ \Leftrightarrow\ B \geq 0 \ \land\ A = B^2 \]
+</div>
+<p>The condition \(A \geq 0\) is missing, and it is not an oversight. If \(A\) equals a square, it cannot be negative.</p>
+<p>To use the rule the root must be <strong>alone</strong> on one side. In \(x + \sqrt{2x + 3} = 6\) isolate it first: \(\sqrt{2x + 3} = 6 - x\). If you squared right away, the double product \(2x\sqrt{2x + 3}\) would still contain the root. Now we need \(6 - x \geq 0\), that is, \(x \leq 6\), and</p>
+\[ \begin{aligned} 2x + 3 &= (6 - x)^2 \\ x^2 - 14x + 33 &= 0 \end{aligned} \]
+<p>The solutions are 3 and 11. The condition \(x \leq 6\) leaves only 3. <strong>Check:</strong> \(3 + \sqrt{9} = 6\). With 11 instead you would get \(11 + \sqrt{25} = 16\).</p>
+<p>The rejected number is not random. 11 solves the twin \(\sqrt{2x + 3} = x - 6\): indeed \(\sqrt{25} = 5 = 11 - 6\). The two equations become the same after squaring, and the condition \(B \geq 0\) is what tells them apart.</p>
+<p>False solutions are detected in two ways: with the condition, or by substituting into the <strong>original</strong> equation. Substituting after squaring is no use, because there they are true solutions. And \(\sqrt{x + 1} = -3\) is settled with no calculation: a root does not equal \(-3\).</p>
+
+<h3><span class="n">5.3</span>Two roots</h3>
+<p>The simple case is \(\sqrt{A} = \sqrt{B}\). The two sides are not negative, so it is equivalent to \(A = B\), with the condition that they are greater than or equal to zero. One of the two conditions is enough, since \(A\) and \(B\) are equal.</p>
+<p>If there is also a number, both sides are squared twice. It is best to put one root on each side, so that the two sides are not negative:</p>
+\[ \begin{aligned} \sqrt{2x + 3} - \sqrt{x + 1} &= 1 \\ \sqrt{2x + 3} &= 1 + \sqrt{x + 1} \end{aligned} \]
+<p>The roots exist for \(x \geq -1\). The first squaring removes one, and the other stays in the double product:</p>
+\[ \begin{aligned} 2x + 3 &= 1 + 2\sqrt{x + 1} + x + 1 \\ x + 1 &= 2\sqrt{x + 1} \end{aligned} \]
+<p>For \(x \geq -1\) here too the two sides are not negative. Second squaring:</p>
+\[ \begin{aligned} (x + 1)^2 &= 4(x + 1) \\ (x + 1)(x + 1 - 4) &= 0 \end{aligned} \]
+<p>The solutions are \(-1\) and 3. <strong>Check:</strong> \(\sqrt{1} - \sqrt{0} = 1\) and \(\sqrt{9} - \sqrt{4} = 1\).</p>
+<p>Two things to notice. Whoever divides by \(x + 1\) in the last equation loses the solution \(-1\). And since every squaring was done between nonnegative sides, no false solutions could appear here. When you are not sure you have respected this, the final check is compulsory.</p>
+
+<h3><span class="n">5.4</span>Inequalities with one root</h3>
+<p>Squaring preserves order only between nonnegative numbers. If \(A\) and \(B\) are not negative, \(B^2 - A^2 = (B - A)(B + A)\) has the same sign as \(B - A\), so \(A &lt; B \Leftrightarrow A^2 &lt; B^2\). With negative numbers it does not: \(-5 &lt; 2\), but \(25 &gt; 4\). So before squaring, look at the sign of the side without the root.</p>
+<p><strong>\(\sqrt{A} &lt; B\).</strong> The root must exist, so \(A \geq 0\). A number greater than a root is positive, so \(B &gt; 0\). At that point the two sides are not negative, and you can square: \(A &lt; B^2\). All three conditions are needed.</p>
+<p><strong>\(\sqrt{A} &gt; B\).</strong> Here there are two cases.</p>
+<ul>
+  <li>If \(B\) is negative, the inequality is true whenever the root exists: \(A \geq 0\).</li>
+  <li>If \(B \geq 0\), square: \(A &gt; B^2\). The condition \(A \geq 0\) is already included, because \(A\) exceeds a square.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Inequalities with one root</p>
+  <p>\(\sqrt{A} &lt; B\) is equivalent to the system \(A \geq 0\), \(B &gt; 0\), \(A &lt; B^2\).</p>
+  <p>\(\sqrt{A} &gt; B\) is equivalent to the <strong>union</strong> of two systems: \(A \geq 0\) and \(B &lt; 0\); or \(B \geq 0\) and \(A &gt; B^2\).</p>
+</div>
+<p>In the earlier example, \(\sqrt{x + 6} &gt; x\), the expression \(B\) is \(x\).</p>
+<ul>
+  <li>For \(x &lt; 0\) we only need \(x + 6 \geq 0\): the solutions are \([-6, 0)\).</li>
+  <li>For \(x \geq 0\) we need \(x + 6 &gt; x^2\), that is, \(x^2 - x - 6 &lt; 0\), that is, \(-2 &lt; x &lt; 3\). What remains is \([0, 3)\).</li>
+</ul>
+<p>Altogether \([-6, 3)\). The drawing confirms it.</p>
+<figure>
+<!--FIG:radice_sopra-->
+<figcaption>The curve \(y = \sqrt{x + 6}\) starts at \(-6\) and stays above the line \(y = x\) up to 3. In yellow the solutions.</figcaption>
+</figure>
+<p>Whoever squares without distinguishing the cases finds \(-2 &lt; x &lt; 3\) and loses the part from \(-6\) to \(-2\). There \(x\) is negative and the root is not: the inequality is true, but squaring reverses it.</p>
+<p>The opposite inequality, \(\sqrt{x + 6} &lt; x\), requires \(x \geq -6\), \(x &gt; 0\) and \(x^2 - x - 6 &gt; 0\): the solutions are \(x &gt; 3\).</p>
+<p>With two roots the rules are the same: write where they exist, put one root on each side so that the sides are not negative, and only then square.</p>
+</section>

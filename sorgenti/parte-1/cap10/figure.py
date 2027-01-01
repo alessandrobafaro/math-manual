@@ -22,9 +22,9 @@ def volo(g):
     return h
 
 
-def affianca(pannelli, dist=8, sotto=0):
+def affianca(pannelli, dist=8, sotto=0, sopra=9):
     """Mette fianco a fianco più disegni (larghezza, altezza, contenuto), allineati in basso."""
-    H, x, out = max(h for _, h, _ in pannelli), 0, []
+    H, x, out = max(h for _, h, _ in pannelli) + sopra, 0, []
     for w, h, c in pannelli:
         out.append(f'<g transform="translate({_f(x)} {_f(H - h)})">{c}</g>')
         x += w + dist
@@ -93,9 +93,10 @@ def grafico_v():
 
 def verticale():
     p = Piano(-6, 6, -6, 6, u=19, margine=22)
-    c = [p.griglia(), p.assi(tacche_x=(-5, 3, 5), tacche_y=(-5, 5), mid="ve"), p.retta(3, -6, 3, 6, "curve3 tratt"),
+    c = [p.griglia(), p.assi(tacche_x=((-5, ""), (5, "")), tacche_y=((-5, ""), (5, "")), mid="ve"), p.retta(3, -6, 3, 6, "curve3 tratt"),
          p.curva(lambda x: sqrt(max(25 - x * x, 0)), -5, 5), p.curva(lambda x: -sqrt(max(25 - x * x, 0)), -5, 5, "curve2"),
-         p.punto(3, 4, "(3, 4)", 8, -6, "pt3", "t3"), p.punto(3, -4, "(3, −4)", 8, 16, "pt3", "t3")]
+         p.punto(3, 4, "(3, 4)", 8, -6, "pt3", "t3"), p.punto(3, -4, "(3, −4)", 8, 16, "pt3", "t3"),
+         p.scritta(5, 0, "5", "small", "start", 5, 16), p.scritta(-5, 0, "−5", "small", "end", -5, 16), p.scritta(0, 5, "5", "small", "end", -8, -5), p.scritta(0, -5, "−5", "small", "end", -8, 15)]
     return svg(p.w + 26, p.h, c, "Circonferenza di raggio 5. La retta verticale x uguale 3 la incontra in due punti, di ordinata 4 e meno 4.")
 
 
@@ -154,11 +155,12 @@ def segno_cubica():
 
 
 def corde():
-    p, c = _piano_cubica("co", tacche_x=(-1, 1), tacche_y=(-2, 2))
+    p, c = _piano_cubica("co", tacche_x=(-1, (1, "")), tacche_y=(-2, (2, "")))
     c += [p.guide(-1, 2), p.guide(1, -2), p.curva(cubica, -2.13, 2.13)]
     for a, b, cl, pt in ((-2.0, -1.25, "curve4", "pt4"), (-0.7, 0.75, "curve3", "pt3"), (1.2, 2.05, "curve4", "pt4")):
         c += [p.retta(a, cubica(a), b, cubica(b), cl), p.punto(a, cubica(a), cls=pt), p.punto(b, cubica(b), cls=pt)]
-    c += [p.scritta(-2.0, 0.6, "sale", "t4", "middle", -4), p.scritta(0.55, 0.9, "scende", "t3"), p.scritta(1.98, 0.5, "sale", "t4", "start", 6)]
+    c += [p.scritta(-2.0, 0.6, "sale", "t4", "middle", -4), p.scritta(0.55, 0.9, "scende", "t3"), p.scritta(1.98, 0.5, "sale", "t4", "start", 6),
+          p.scritta(0, 2, "2", "small", "start", 8, 4), p.scritta(1, 0, "1", "small", "middle", 0, -8)]
     return svg(p.w + 14, p.h, c, "Grafico di x al cubo meno 3x con tre corde: due che salgono, nei tratti fuori da meno 1 e 1, e una che scende nel tratto centrale.")
 
 
@@ -191,7 +193,7 @@ def dente():
     for m in range(-2, 4):
         c += [p.retta(m, 0, m + 1, 1), p.punto(m, 0, cls="pt1"), p.vuoto(m + 1, 1)]
     c += [frec(p.X(1.3), p.Y(0.3), p.X(2.3) - 3, p.Y(0.3), "de-1"), p.punto(1.3, 0.3, cls="pt"), p.punto(2.3, 0.3, cls="pt"), p.scritta(1.86, 0.3, "+1", "t2", "middle", 0, -7),
-          p.scritta(0, 1, "1", "small", "end", -8, 4)]
+          p.scritta(0, 1, "1", "small", "start", 10, 4)]
     return svg(p.w, p.h, c, "Grafico a denti di sega: in ogni intervallo tra due interi sale da 0 a 1, poi ricomincia da 0.")
 
 
@@ -240,7 +242,7 @@ def livelli():
 def due_grafici():
     p = Piano(-0.5, 6, -2.4, 4, u=46, uy=32, margine=24)
     c = [p.griglia(), p.assi(tacche_x=(1, 4), tacche_y=(-1, 2), mid="dg"), p.curva(sqrt, 0, 6, passi=400), p.curva(lambda x: -sqrt(x), 0, 5.6, "curve3 tratt", 400), p.curva(lambda x: x - 2, -0.4, 6, "curve2"),
-         p.guide(4, 2), p.punto(4, 2, "(4, 2)", -8, -10, "pt4", "t4", "end"), p.punto(1, -1, "(1, −1)", 12, 10, "pt3", "t3")]
+         p.guide(4, 2), p.punto(4, 2, "(4, 2)", -8, -10, "pt4", "t4", "end"), p.punto(1, -1, "(1, −1)", -6, 30, "pt3", "t3")]
     c += [p.scritta(1.3, 1.1, "√x", "t1", "middle", 0, -12), p.scritta(5.1, -2.05, "−√x", "t3", "middle", 0, 0), p.scritta(5.35, 3.55, "x − 2", "t2", "end", -4)]
     return svg(p.w, p.h, c, "Grafici di radice di x e della retta x meno 2, che si incontrano in (4, 2). La retta incontra in (1, −1) il grafico tratteggiato di meno radice di x.")
 
@@ -284,7 +286,7 @@ def moduli():
     f = lambda x: x * x - 4 * x
     pann = []
     for k in range(3):
-        p = Piano(-5, 5, -4.6, 5.4, u=14, uy=15, margine=14)
+        p = Piano(-5, 5, -4.6, 5.4, u=14, uy=15, margine=17)
         c = [p.griglia(), p.assi(tacche_x=(-4, 4), tacche_y=(4,) if k == 1 else (), mid=f"mo-{k}")]
         if k == 0:
             c.append(p.curva(f, passi=300))
@@ -317,7 +319,8 @@ def ordine():
 def esempio_radice():
     g = lambda x: 2 * sqrt(max(4 - x, 0)) - 1
     p = Piano(-1.6, 6, -1.6, 4, u=46, uy=40, margine=24)
-    c = [p.griglia(), p.assi(tacche_x=(1, 4), tacche_y=(-1, 1, 3), mid="er"), p.parametrica(lambda s: s * s, lambda s: s, 0, sqrt(6)), p.parametrica(lambda s: 4 - s * s, lambda s: 2 * s - 1, 0, sqrt(5.6), "curve4")]
+    c = [p.griglia(), p.assi(tacche_x=(1, (4, "")), tacche_y=(-1, 1, (3, "")), mid="er"), p.parametrica(lambda s: s * s, lambda s: s, 0, sqrt(6)), p.parametrica(lambda s: 4 - s * s, lambda s: 2 * s - 1, 0, sqrt(5.6), "curve4"),
+         p.scritta(4, 0, "4", "small", "start", 6, 16), p.scritta(0, 3, "3", "small", "end", -8, 14)]
     for (x, y), n in (((0, 0), "A"), ((1, 1), "B"), ((4, 2), "C")):
         X, Y = 4 - x, 2 * y - 1
         assert abs(g(X) - Y) < 1e-9
@@ -332,16 +335,17 @@ def somma():
     p = Piano(0, 4.8, 0, 5.2, u=44, margine=24)
     c = [p.griglia(), p.assi(tacche_x=(1, 2, 3, 4), tacche_y=(2, 4), mid="so"), p.curva(lambda x: x), p.curva(s, 0.19, 4.8, "curve4", 400)]
     c += [p.retta(x, x, x, s(x), "band") for x in (0.25, 0.5, 1, 2, 3, 4)]
-    c += [p.punto(1, 2, "(1, 2)", 2, 20, "pt4", "t4")] + [p.scritta(3.9, 3.9, "y = x", "t1", "start", -12, 30)]
+    c += [p.punto(1, 2, "(1, 2)", -12, -18, "pt4", "t4")] + [p.scritta(3.9, 3.9, "y = x", "t1", "start", -12, 30)]
     return svg(p.w + 6, p.h, c, "Grafico di x più 1 su x per x positivo. Sopra la retta y uguale x sono appoggiati segmenti verticali alti 1 su x, sempre più corti verso destra.")
 
 
 def dominio_composta():
     f = lambda x: 4 - x * x
     p = Piano(-3.3, 3.3, -4.6, 5, u=50, uy=24, margine=24)
-    c = [p.poligono([(-3.3, 0), (3.3, 0), (3.3, 5), (-3.3, 5)], "res"), p.griglia(), p.retta(-2, 0, 2, 0, "band4"), p.assi(tacche_x=(-2, 1, 2), tacche_y=(3,), mid="dc"), p.curva(f), p.guide(1, 3),
+    c = [p.poligono([(-3.3, 0), (3.3, 0), (3.3, 5), (-3.3, 5)], "res"), p.griglia(), p.retta(-2, 0, 2, 0, "band4"), p.assi(tacche_x=((-2, ""), 1, (2, "")), tacche_y=(3,), mid="dc"), p.curva(f), p.guide(1, 3),
          p.retta(2.5, 0, 2.5, -2.25, "guide"), p.retta(0, -2.25, 2.5, -2.25, "guide"), p.punto(1, 3, cls="pt4"), p.punto(2.5, -2.25, cls="pt3"), p.punto(-2, 0, cls="pt4"), p.punto(2, 0, cls="pt4")]
-    c += [p.scritta(0, -2.25, "−2,25", "small", "end", -8, 4), p.scritta(2.5, 0, "2,5", "small", "middle", 2, -7), p.scritta(1, 3, "passa", "t4", "start", 9, 0), p.scritta(2.5, -2.25, "si ferma", "t3", "start", -14, 18),
+    c += [p.scritta(0, -2.25, "−2,25", "small", "end", -8, 4), p.scritta(2.5, 0, "2,5", "small", "middle", 2, -7), p.scritta(1, 3, "passa", "t4", "start", 9, 0), p.scritta(2.5, -2.25, "si ferma", "t3", "end", -8, 18),
+          p.scritta(-2, 0, "−2", "small", "start", 3, 17), p.scritta(2, 0, "2", "small", "end", -5, 17),
           p.scritta(-3.2, 4.3, "uscite che entrano in √", "small", "start")]
     return svg(p.w + 12, p.h, c, "Parabola 4 meno x al quadrato con la fascia y maggiore o uguale a zero evidenziata. Gli ingressi tra −2 e 2 danno uscite dentro la fascia.")
 

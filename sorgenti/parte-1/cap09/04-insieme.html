@@ -2,9 +2,11 @@
 <h2><span class="n">6</span>Visione d'insieme</h2>
 
 <h3><span class="n">6.1</span>Una sola definizione: fuoco, direttrice, eccentricità</h3>
-<p>La parabola è definita da un fuoco e una retta, ellisse e iperbole da due fuochi. Sembrano definizioni di tipo diverso, ma le ultime due nascondono una retta. Riprendiamo la distanza dal fuoco destro, trovata nei paragrafi 4.1 e 5.1, e raccogliamo \(\frac{c}{a}\):</p>
-\[ \begin{aligned} \text{ellisse:}\quad PF_2 &= a - \frac{c}{a}x = \frac{c}{a}\left(\frac{a^2}{c} - x\right) \\ \text{iperbole:}\quad PF_2 &= \frac{c}{a}x - a = \frac{c}{a}\left(x - \frac{a^2}{c}\right) \end{aligned} \]
-<p>Tra parentesi c'è la distanza di \(P\) dalla retta verticale \(x = \frac{a^2}{c}\). In entrambi i casi la distanza dal fuoco è \(e = \frac{c}{a}\) volte la distanza da quella retta. Per la parabola il rapporto è 1. Per simmetria vale lo stesso con il fuoco sinistro e la retta \(x = -\frac{a^2}{c}\).</p>
+<p>La parabola è definita da un fuoco e una retta, ellisse e iperbole da due fuochi. Sembrano definizioni di tipo diverso, ma le ultime due nascondono una retta. Riprendiamo la distanza dal fuoco destro, trovata nei paragrafi 4.1 e 5.1, e raccogliamo \(\frac{c}{a}\). Per l'ellisse:</p>
+\[ PF_2 = a - \frac{c}{a}x = \frac{c}{a}\left(\frac{a^2}{c} - x\right) \]
+<p>Per l'iperbole, sul ramo destro:</p>
+\[ PF_2 = \frac{c}{a}x - a = \frac{c}{a}\left(x - \frac{a^2}{c}\right) \]
+<p>Sul ramo sinistro i segni si scambiano, e torna la riga dell'ellisse. Tra parentesi c'è la distanza di \(P\) dalla retta verticale \(x = \frac{a^2}{c}\). In tutti i casi la distanza dal fuoco è \(e = \frac{c}{a}\) volte la distanza da quella retta. Per la parabola il rapporto è 1. Per simmetria vale lo stesso con il fuoco sinistro e la retta \(x = -\frac{a^2}{c}\).</p>
 <div class="rule-box">
   <p class="tag">Definizione unica</p>
   <p>Dati un fuoco \(F\), una direttrice \(d\) e un numero \(e > 0\), il luogo dei punti \(P\) con</p>
@@ -17,7 +19,7 @@
 </figure>
 <p>Perché 1 è il confine? Mettiamo il fuoco nell'origine e la direttrice in \(x = -3\), come nella figura. I due membri di \(PF = e \cdot PH\) non sono negativi, e si eleva:</p>
 \[ \begin{aligned} & x^2 + y^2 = e^2(x + 3)^2 \\ & (1 - e^2)x^2 + y^2 - 6e^2x - 9e^2 = 0 \end{aligned} \]
-<p>Tutto dipende dal segno di \(1 - e^2\). Se \(e &lt; 1\) i coefficienti di \(x^2\) e \(y^2\) hanno lo stesso segno. Se \(e > 1\) hanno segni opposti. Se \(e = 1\) il termine \(x^2\) sparisce. È il criterio che useremo nel prossimo paragrafo.</p>
+<p>Tutto dipende dal segno di \(1 - e^2\). Se \(e &lt; 1\) i coefficienti di \(x^2\) e \(y^2\) hanno lo stesso segno. Se \(e > 1\) hanno segni opposti. Se \(e = 1\) il termine \(x^2\) sparisce. È il criterio che useremo nel prossimo paragrafo. Per \(e \neq 1\), completando il quadrato, a destra resta \(\frac{9e^2}{1 - e^2}\), che non è mai zero: il luogo è sempre una curva vera.</p>
 <p>La circonferenza resta fuori: con \(e = 0\) la formula darebbe il solo punto \(F\). È un caso limite. Se in un'ellisse \(a\) resta fisso e \(c\) si avvicina a zero, la direttrice \(x = \frac{a^2}{c}\) si allontana senza fine.</p>
 <p>L'eccentricità decide la forma, il resto decide la grandezza e la posizione. Due coniche con la stessa \(e\) sono simili: raddoppiare la distanza tra fuoco e direttrice raddoppia tutto il disegno. Le parabole hanno tutte \(e = 1\), e questo spiega di nuovo perché sono tutte uguali a meno della scala (3.1).</p>
 
@@ -53,11 +55,11 @@
 <p><strong>Una sola regola per la tangente.</strong> Finora l'abbiamo trovata in un modo diverso per ogni curva. C'è un'idea che le comprende tutte: guardare la curva dal punto di contatto. Sia \(P(x_0, y_0)\) un punto di \(Ax^2 + Cy^2 + Dx + Ey + F = 0\). Spostiamo lì l'origine, con \(x = x_0 + u\) e \(y = y_0 + v\). Sviluppando, i termini senza \(u\) e \(v\) danno il valore del primo membro in \(P\), che è zero. Resta</p>
 \[ \begin{aligned} & Au^2 + Cv^2 \\ & + (2Ax_0 + D)u + (2Cy_0 + E)v = 0 \end{aligned} \]
 <p>Una retta per \(P\) è \(v = mu\). Sostituendo e raccogliendo \(u\):</p>
-\[ u \cdot \left[(A + Cm^2)u + (2Ax_0 + D) + (2Cy_0 + E)m\right] = 0 \]
+\[ \begin{aligned} u \cdot [\, & (A + Cm^2)u \\ & + (2Ax_0 + D) + (2Cy_0 + E)m \,] = 0 \end{aligned} \]
 <p>Una soluzione è \(u = 0\), cioè \(P\). La retta è tangente quando è zero anche l'altra, e questo accade quando si annulla ciò che nella parentesi non contiene \(u\). Moltiplicando per \(u\), con \(mu = v\), la condizione è \((2Ax_0 + D)u + (2Cy_0 + E)v = 0\). Se la tangente è verticale, \(u = 0\), il calcolo è lo stesso con i ruoli scambiati.</p>
 <div class="rule-box">
   <p class="tag">Tangente in un punto di una conica</p>
-  \[ (2Ax_0 + D)(x - x_0) + (2Cy_0 + E)(y - y_0) = 0 \]
+  \[ \begin{aligned} & (2Ax_0 + D)(x - x_0) \\ & + (2Cy_0 + E)(y - y_0) = 0 \end{aligned} \]
   <p>Si sposta l'origine nel punto e si tengono solo i termini di primo grado.</p>
 </div>
 <p>Il motivo in parole: vicino a \(P\) i numeri \(u\) e \(v\) sono piccoli, e i loro quadrati sono molto più piccoli. Ciò che resta togliendoli è la retta che somiglia di più alla curva. È già l'idea della derivata.</p>
@@ -96,5 +98,6 @@
 \[ \frac{PF}{PH} = \frac{PA}{PH} = \frac{g \cdot t}{s \cdot t} = \frac{g}{s} \]
 <p>Il dislivello si semplifica. Il rapporto è lo stesso per tutti i punti della sezione: è l'eccentricità.</p>
 <p>E si ritrova la classificazione iniziale. Più una salita è ripida, meno strada serve per lo stesso dislivello. Se il piano è meno ripido delle generatrici, \(s > g\) ed \(e &lt; 1\): ellisse. Se è ripido uguale, \(e = 1\): parabola. Se è più ripido, \(e > 1\): iperbole. Se il piano è orizzontale la retta \(d\) non esiste, ma \(PF = PA\) è lo stesso per tutti i punti, perché \(P\) sta sempre alla stessa quota: circonferenza.</p>
+<p><strong>E viceversa?</strong> Un punto \(P\) del piano di taglio con \(PF = e \cdot PH\) sta davvero sul cono? Se \(t\) è il suo dislivello, \(PF = g \cdot t\), e per Pitagora \(PS^2 = r^2 + g^2t^2\). La distanza da \(S\) è quindi quella che hanno i punti del cono alla stessa quota. Ma a parità di quota chi è ugualmente lontano da \(S\) è ugualmente lontano dall'asse: \(P\) sta sulla circonferenza del cono a quella quota.</p>
 <p>Le poche proprietà dello spazio usate qui, sulla sfera e sulla perpendicolarità, si trovano nel Capitolo 14.</p>
 </section>

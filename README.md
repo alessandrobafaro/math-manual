@@ -13,9 +13,13 @@ Un manuale che parte dall'aritmetica e arriva al livello di una laurea triennale
 | 0 | [Aritmetica di base](capitoli/parte-1/cap00-aritmetica-di-base.html) · [soluzioni](capitoli/parte-1/cap00-soluzioni-verifica.html) | [Basic arithmetic](chapters/part-1/ch00-basic-arithmetic.html) · [solutions](chapters/part-1/ch00-test-solutions.html) |
 | 1 | [Insiemi e logica elementare](capitoli/parte-1/cap01-insiemi-e-logica.html) · [soluzioni](capitoli/parte-1/cap01-soluzioni-verifica.html) | [Sets and basic logic](chapters/part-1/ch01-sets-and-logic.html) · [solutions](chapters/part-1/ch01-test-solutions.html) |
 | 2 | [Calcolo letterale](capitoli/parte-1/cap02-calcolo-letterale.html) · [soluzioni](capitoli/parte-1/cap02-soluzioni-verifica.html) | [Algebraic expressions](chapters/part-1/ch02-algebraic-expressions.html) · [solutions](chapters/part-1/ch02-test-solutions.html) |
-| 3 | [Frazioni algebriche](capitoli/parte-1/cap03-frazioni-algebriche.html) · [soluzioni](capitoli/parte-1/cap03-soluzioni-verifica.html) | being translated |
-| 4 | [Primo grado](capitoli/parte-1/cap04-primo-grado.html) · [soluzioni](capitoli/parte-1/cap04-soluzioni-verifica.html) | being translated |
-| 5 | [Radicali e numeri reali](capitoli/parte-1/cap05-radicali-e-numeri-reali.html) · [soluzioni](capitoli/parte-1/cap05-soluzioni-verifica.html) | being translated |
+| 3 | [Frazioni algebriche](capitoli/parte-1/cap03-frazioni-algebriche.html) · [soluzioni](capitoli/parte-1/cap03-soluzioni-verifica.html) | [Algebraic fractions](chapters/part-1/ch03-algebraic-fractions.html) · [solutions](chapters/part-1/ch03-test-solutions.html) |
+| 4 | [Primo grado](capitoli/parte-1/cap04-primo-grado.html) · [soluzioni](capitoli/parte-1/cap04-soluzioni-verifica.html) | [First degree](chapters/part-1/ch04-first-degree.html) · [solutions](chapters/part-1/ch04-test-solutions.html) |
+| 5 | [Radicali e numeri reali](capitoli/parte-1/cap05-radicali-e-numeri-reali.html) · [soluzioni](capitoli/parte-1/cap05-soluzioni-verifica.html) | [Radicals and real numbers](chapters/part-1/ch05-radicals-and-real-numbers.html) · [solutions](chapters/part-1/ch05-test-solutions.html) |
+| 6 | [Secondo grado e oltre](capitoli/parte-1/cap06-secondo-grado.html) · [soluzioni](capitoli/parte-1/cap06-soluzioni-verifica.html) | [Second degree and beyond](chapters/part-1/ch06-second-degree.html) · [solutions](chapters/part-1/ch06-test-solutions.html) |
+| 8 | [Piano cartesiano e retta](capitoli/parte-1/cap08-piano-cartesiano-e-retta.html) · [soluzioni](capitoli/parte-1/cap08-soluzioni-verifica.html) | [Coordinate plane and line](chapters/part-1/ch08-coordinate-plane-and-line.html) · [solutions](chapters/part-1/ch08-test-solutions.html) |
+| 10 | [Funzioni](capitoli/parte-1/cap10-funzioni.html) · [soluzioni](capitoli/parte-1/cap10-soluzioni-verifica.html) | being translated |
+| 13 | [Numeri complessi](capitoli/parte-1/cap13-numeri-complessi.html) · [soluzioni](capitoli/parte-1/cap13-soluzioni-verifica.html) | being translated |
 
 <!-- /capitoli -->
 

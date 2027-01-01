@@ -1,0 +1,124 @@
+<section id="usare">
+<h2><span class="n">4</span>Using coordinates</h2>
+
+<h3><span class="n">4.1</span>Distance from a point to a line</h3>
+<p>How far is \(P(3, 9)\) from the line \(r\) with equation \(3x - 4y + 7 = 0\)? The distance is the length of the perpendicular segment \(PH\), and it is the shortest path: for any other point \(K\) of \(r\), \(PK\) is the hypotenuse of the right triangle \(PHK\), so it is longer than \(PH\).</p>
+<p>We could write the perpendicular through \(P\), intersect it with \(r\) and compute the distance from \(H\). That works, but the computation has to be redone every time. Let us start instead from an easier segment, the <strong>vertical</strong> one. The point \(Q\) of \(r\) below \(P\) has x-coordinate 3, and \(9 - 4y + 7 = 0\) gives \(y = 4\). So \(PQ = 9 - 4 = 5\).</p>
+<p>The distance is shorter than the vertical segment. By how much? The slope of the line tells us.</p>
+<figure>
+<!--FIG:punto_retta-->
+<figcaption>In yellow the slope triangle of \(r\): 8 horizontally, 6 vertically, 10 along the line. In red the distance triangle. They have the same angle at \(Q\).</figcaption>
+</figure>
+<p>Both are right triangles, one at \(B\) and one at \(H\). At \(Q\) they have vertical angles, which are therefore equal. The triangles are similar. \(PH\) is the side opposite the angle at \(Q\), and in the yellow triangle the side opposite that angle is the horizontal leg. The two hypotenuses are \(PQ\) and the piece of the line. Then</p>
+\[ \frac{PH}{PQ} = \frac{8}{10} \;\Longrightarrow\; PH = 5 \cdot \frac{8}{10} = 4 \]
+<p>With letters we can take the slope triangle with horizontal leg 1. The vertical leg has length \(|m|\) and the hypotenuse \(\sqrt{1 + m^2}\). The vertical segment from the point \(P(x_0, y_0)\) to the line has length \(|y_0 - mx_0 - q|\). Therefore:</p>
+\[ d = \frac{|y_0 - mx_0 - q|}{\sqrt{1 + m^2}} \]
+<p>To switch to the general form, put in \(m = -\frac{a}{b}\) and \(q = -\frac{c}{b}\):</p>
+\[ \begin{aligned} |y_0 - mx_0 - q| &= \frac{|ax_0 + by_0 + c|}{|b|} \\ \sqrt{1 + m^2} &= \frac{\sqrt{a^2 + b^2}}{|b|} \end{aligned} \]
+<p>On dividing, \(|b|\) cancels.</p>
+<div class="rule-box">
+  <p class="tag">Distance from a point to a line</p>
+  \[ d = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}} \]
+  <p>The numerator comes from the vertical segment, the denominator from the tilt of the line.</p>
+</div>
+<p>With a vertical line the argument cannot be made, because \(b = 0\). The formula, however, gives \(\frac{|ax_0 + c|}{|a|} = \left|x_0 - \left(-\frac{c}{a}\right)\right|\), which is the correct distance from \(x = -\frac{c}{a}\).</p>
+<p><strong>Check</strong> on the example: \(\frac{|9 - 36 + 7|}{\sqrt{9 + 16}} = \frac{20}{5} = 4\).</p>
+<p><strong>A second way, which also finds \(H\).</strong> The number \(ax_0 + by_0 + c\) is zero on the line, and its sign says which side the point is on (3.3). Start from \(P\) and walk perpendicularly to \(r\), that is, in the direction \((a, b)\) of section 2.7. After \(t\) times that displacement we are at \((x_0 + ta,\ y_0 + tb)\), and there the expression equals</p>
+\[ \begin{aligned} & a(x_0 + ta) + b(y_0 + tb) + c \\ &= (ax_0 + by_0 + c) + t(a^2 + b^2) \end{aligned} \]
+<p>We reach \(H\) when this number becomes zero:</p>
+\[ t = -\frac{ax_0 + by_0 + c}{a^2 + b^2} \]
+<p>The path has length \(|t|\sqrt{a^2 + b^2}\), which is again the distance formula, this time with no cases to separate. In the example \(t = \frac{20}{25} = 0.8\), and \(H\) is \((3 + 0.8 \cdot 3;\ 9 - 0.8 \cdot 4) = (5.4;\ 5.8)\).</p>
+<p><strong>Distance between two parallel lines.</strong> Write them with the same \(a\) and \(b\): \(ax + by + c = 0\) and \(ax + by + c' = 0\). A point of the second has \(ax_0 + by_0 = -c'\), so its distance from the first is</p>
+\[ d = \frac{|c - c'|}{\sqrt{a^2 + b^2}} \]
+<p><strong>The area of a triangle, without a drawing.</strong> This is the proof postponed from section 1.4. Move \(A\) to the origin: the other two vertices are \((a, b)\) and \((c, d)\). The base from the origin to \((a, b)\) has length \(\sqrt{a^2 + b^2}\) and lies on the line \(bx - ay = 0\). The height is the distance of \((c, d)\) from this line:</p>
+\[ \begin{aligned} \text{Area} &= \frac{1}{2}\sqrt{a^2 + b^2} \cdot \frac{|bc - ad|}{\sqrt{a^2 + b^2}} \\ &= \frac{1}{2}\,|ad - bc| \end{aligned} \]
+<p>No sign of the coordinates was used, so the formula holds in every position.</p>
+
+<h3><span class="n">4.2</span>Perpendicular bisector, angle bisectors</h3>
+<p>Two loci of Chapter 7, section 1.5, are defined by an equality of distances. Now distances are formulas, and the equality becomes an equation.</p>
+<p><strong>The perpendicular bisector of a segment</strong> is the set of points equidistant from its endpoints. For \(A(-1, 1)\) and \(B(5, 3)\) write \(PA^2 = PB^2\):</p>
+\[ \begin{aligned} & (x + 1)^2 + (y - 1)^2 \\ &= (x - 5)^2 + (y - 3)^2 \end{aligned} \]
+<p>On expanding, \(x^2\) and \(y^2\) appear on both sides and cancel. This is why the locus is a line and not a curve:</p>
+\[ \begin{aligned} 2x - 2y + 2 &= -10x - 6y + 34 \\ 12x + 4y - 32 &= 0 \\ 3x + y - 8 &= 0 \end{aligned} \]
+<figure>
+<!--FIG:asse-->
+<figcaption>The points of the line \(3x + y - 8 = 0\) are at the same distance from \(A\) and from \(B\). For \(P(1, 5)\) both distances are \(\sqrt{20}\).</figcaption>
+</figure>
+<p><strong>Check:</strong> the midpoint \((2, 2)\) lies on the line, and the slope \(-3\) is perpendicular to that of \(AB\), which is \(\frac{1}{3}\). With letters you can see that it is always so. What is left is \(2(x_B - x_A)x + 2(y_B - y_A)y + \ldots = 0\), and the two coefficients are, apart from the 2, the displacement from \(A\) to \(B\): by section 2.7 the line is perpendicular to \(AB\).</p>
+<p><strong>The bisectors of the angles between two lines</strong> are made of the points equidistant from the two lines. Take the x-axis, that is, \(y = 0\), and the line \(4x - 3y = 0\):</p>
+\[ \frac{|4x - 3y|}{5} = |y| \]
+<p>Two numbers have the same absolute value when they are equal or opposite. From \(4x - 3y = 5y\) we get \(y = \frac{1}{2}x\), from \(4x - 3y = -5y\) we get \(y = -2x\).</p>
+<figure>
+<!--FIG:bisettrici-->
+<figcaption>Two lines form four angles, equal in pairs. There are two bisectors, perpendicular to each other. The point \((4, 2)\) is at distance 2 from each of the two lines.</figcaption>
+</figure>
+<p>The bisector does not have the average slope: between 0 and \(\frac{4}{3}\) the average is \(\frac{2}{3}\), while the bisector has \(\frac{1}{2}\). What is halved is the angle, not the slope.</p>
+<p>That the bisectors are always perpendicular can be checked once and for all. Divide the equations of the two lines by \(\sqrt{a^2 + b^2}\) and by \(\sqrt{a'^2 + b'^2}\), so that \(a^2 + b^2 = 1\) and \(a'^2 + b'^2 = 1\). The distances are then \(|ax + by + c|\) and \(|a'x + b'y + c'|\), and the bisectors are</p>
+\[ \begin{aligned} (a - a')x + (b - b')y + c - c' &= 0 \\ (a + a')x + (b + b')y + c + c' &= 0 \end{aligned} \]
+<p>The perpendicularity condition requires the sum \((a - a')(a + a') + (b - b')(b + b')\) to be zero. By the “sum times difference” product it equals \(a^2 + b^2 - a'^2 - b'^2 = 1 - 1 = 0\).</p>
+<p>To find out which of the two is needed, look at the signs of the expressions. In the angle between the positive x half-axis and the line \(4x - 3y = 0\) both \(y\) and \(4x - 3y\) are positive, so the equation without a change of sign applies: \(y = \frac{1}{2}x\).</p>
+
+<h3><span class="n">4.3</span>Proving geometry with algebra</h3>
+<p>When the vertices have coordinates written with letters, one computation holds for all figures of that type at once. Here are two cases.</p>
+<p><strong>The midpoints of the sides of any quadrilateral form a parallelogram.</strong></p>
+<figure>
+<!--FIG:quadrilatero-->
+<figcaption>The quadrilateral \(ABCD\) has nothing regular about it. The one formed by the midpoints has parallel opposite sides, and its diagonals meet at their midpoint.</figcaption>
+</figure>
+<p>Take the midpoints of \(AB\) and of \(CD\), which are two opposite vertices of the inner quadrilateral, and compute the point halfway between them. Its x-coordinate is</p>
+\[ \begin{aligned} & \frac{1}{2}\left(\frac{x_A + x_B}{2} + \frac{x_C + x_D}{2}\right) \\ &= \frac{x_A + x_B + x_C + x_D}{4} \end{aligned} \]
+<p>The four letters play the same role. Starting from the other two midpoints, those of \(BC\) and \(DA\), gives the same number, and the same happens with the y-coordinates. So the two diagonals of the inner quadrilateral have the same midpoint, and a quadrilateral whose diagonals bisect each other is a parallelogram (Chapter 7, section 3.1).</p>
+<p><strong>The three altitudes of a triangle pass through one point.</strong></p>
+<p>Here it pays to choose the axes. The triangle is given, but we are the ones who place the axes, wherever convenient: distances, parallel lines and right angles do not change if the reference system is moved or turned. Put the x-axis along \(AB\) and the y-axis through \(C\). The vertices become \(A(a, 0)\), \(B(b, 0)\), \(C(0, c)\), with \(c \neq 0\).</p>
+<figure>
+<!--FIG:altezze-->
+<figcaption>The altitude from \(C\) lies on the y-axis. It remains to see where the other two cut it. In the drawing \(a = -3\), \(b = 5\), \(c = 5\).</figcaption>
+</figure>
+<ol>
+  <li>The altitude from \(C\) is perpendicular to \(AB\), so it is the y-axis, \(x = 0\).</li>
+  <li>The altitude from \(A\) is perpendicular to \(BC\). The displacement from \(B\) to \(C\) is \((-b, c)\), so by section 2.7 the line has the form \(-bx + cy + k = 0\). It passes through \((a, 0)\) if \(k = ab\).</li>
+  <li>This line cuts the y-axis where \(cy + ab = 0\), that is, at \(y = -\frac{ab}{c}\).</li>
+  <li>For the altitude from \(B\) the computation is the same with \(a\) and \(b\) swapped. It cuts the y-axis at \(-\frac{ba}{c}\): the same number.</li>
+</ol>
+<p>So the three altitudes pass through \(\left(0, -\frac{ab}{c}\right)\), the orthocenter. In the drawing it is \((0, 3)\). In Chapter 7, section 6.6, we needed the idea of a larger triangle. Here the idea is the choice of axes, and the computation also says where the point falls.</p>
+<p class="idea">You may choose the axes, not the figure.</p>
+<p>Putting \(C\) above the midpoint of \(AB\) would make the computations shorter, but would prove the theorem only for isosceles triangles.</p>
+
+<h3><span class="n">4.4</span>Translations and symmetries in coordinates</h3>
+<p>The movements of Chapter 7, part 7, become rules on pairs. The <strong>translation</strong> that moves everything by \(h\) to the right and by \(k\) upward takes \((x, y)\) to \((x + h, y + k)\).</p>
+<p>In a <strong>symmetry</strong> about a point, the point is halfway between \((x, y)\) and its image \((x', y')\). If the center is \((h, k)\), from \(\frac{x + x'}{2} = h\) we get \(x' = 2h - x\), and in the same way \(y' = 2k - y\). In a symmetry about a vertical line \(x = h\) this happens only horizontally: \((2h - x, y)\).</p>
+<p>The least predictable case is the symmetry about the line \(y = x\).</p>
+<figure>
+<!--FIG:scambio-->
+<figcaption>In the symmetry about the line \(y = x\) the two coordinates are swapped: \((5, 2)\) goes to \((2, 5)\).</figcaption>
+</figure>
+<p>To prove that the image of \((x, y)\) is \((y, x)\) we check two things. The midpoint \(\left(\frac{x + y}{2}, \frac{x + y}{2}\right)\) has equal coordinates, so it lies on the line. The slope of the segment is \(\frac{x - y}{y - x} = -1\), so the segment is perpendicular to the line, which has slope 1. If \(x = y\) the point is already on the line, and stays put.</p>
+<div class="scroll">
+<table>
+  <tr><th>Movement</th><th>\((x, y)\) goes to</th></tr>
+  <tr><td class="l">Translation by \(h\) and \(k\)</td><td>\((x + h,\ y + k)\)</td></tr>
+  <tr><td class="l">Symmetry about the x-axis</td><td>\((x,\ {-y})\)</td></tr>
+  <tr><td class="l">Symmetry about the y-axis</td><td>\((-x,\ y)\)</td></tr>
+  <tr><td class="l">Symmetry about the origin</td><td>\((-x,\ {-y})\)</td></tr>
+  <tr><td class="l">Symmetry about the point \((h, k)\)</td><td>\((2h - x,\ 2k - y)\)</td></tr>
+  <tr><td class="l">Symmetry about \(x = h\)</td><td>\((2h - x,\ y)\)</td></tr>
+  <tr><td class="l">Symmetry about \(y = x\)</td><td>\((y,\ x)\)</td></tr>
+  <tr><td class="l">Rotation by 90° counterclockwise about \(O\)</td><td>\((-y,\ x)\)</td></tr>
+</table>
+</div>
+<p>The last row is the rotation of section 2.7. All these movements preserve distances. In a translation the differences \(x_B - x_A\) and \(y_B - y_A\) do not change; in the other cases at most they change sign, or are swapped, and the sum of their squares stays the same.</p>
+<p>For the symmetry about an arbitrary line, use the path of section 4.1: with \(t\) you arrive at \(H\), with \(2t\) you arrive on the other side. The image of \(P(3, 9)\) in the line \(3x - 4y + 7 = 0\) is \((3 + 1.6 \cdot 3;\ 9 - 1.6 \cdot 4) = (7.8;\ 2.6)\).</p>
+<p><strong>What happens to the equation.</strong> Move the line \(y = 2x\) by 3 to the right and by 1 upward. What is the equation of the moved line?</p>
+<figure>
+<!--FIG:traslazione-->
+<figcaption>A point \((x, y)\) lies on the moved line if the point it comes from, \((x - 3, y - 1)\), lies on the starting one.</figcaption>
+</figure>
+<p>The equation we know talks about the starting points. A point \((x, y)\) of the moved line comes from \((x - 3, y - 1)\), and it is the latter that must satisfy \(y = 2x\). So \(y - 1 = 2(x - 3)\).</p>
+<div class="rule-box">
+  <p class="tag">Equation of a translated figure</p>
+  <p>To move a figure by \(h\) to the right and by \(k\) upward, put \(x - h\) in place of \(x\) and \(y - k\) in place of \(y\) in the equation.</p>
+  <p>The minus sign is there because you go back, to the starting point.</p>
+</div>
+<p>This holds for any figure, not only for lines: the argument does not use the form of the equation. Chapter 10 will build transformations of graphs on it. And the formula \(y - y_0 = m(x - x_0)\) of section 2.4 can be reread this way: it is the line \(y = mx\), carried from the origin to the point \((x_0, y_0)\).</p>
+<p>In the same way, swapping \(x\) and \(y\) in an equation gives the figure symmetric about \(y = x\). From \(y = 2x\) we get \(x = 2y\), that is, \(y = \frac{1}{2}x\): the slope is flipped but does not change sign, because this is a symmetry and not a rotation.</p>
+</section>

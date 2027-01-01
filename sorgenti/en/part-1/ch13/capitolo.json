@@ -1,0 +1,26 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap13/figure.py",
+  "uscita": "chapters/part-1",
+  "pagine": [
+    {
+      "file": "ch13-complex-numbers.html",
+      "titolo": "Chapter 13 Complex numbers",
+      "pezzi": [
+        "01-un-numero-nuovo.html",
+        "02-piano-complesso.html",
+        "03-equazioni.html",
+        "04-esercizi.html"
+      ],
+      "cerca": "Chapter 13 of a mathematics manual in English: complex numbers as pairs of real numbers, conjugate and modulus, complex plane, trigonometric form, product as rotation, De Moivre's formula, nth roots, fundamental theorem of algebra. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch13-test-solutions.html",
+      "titolo": "Chapter 13 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 13, complex numbers, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

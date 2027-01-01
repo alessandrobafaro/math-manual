@@ -1,0 +1,26 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap05/figure.py",
+  "uscita": "chapters/part-1",
+  "pagine": [
+    {
+      "file": "ch05-radicals-and-real-numbers.html",
+      "titolo": "Chapter 5 Radicals and real numbers",
+      "pezzi": [
+        "01-numeri-reali.html",
+        "02-radice-calcolo.html",
+        "03-riscrivere-esponenti.html",
+        "04-esercizi.html"
+      ],
+      "cerca": "Chapter 5 of a mathematics manual in English: irrational numbers, real numbers, square roots and nth roots, calculating with radicals, rationalization, nested radicals, powers with rational and real exponents. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch05-test-solutions.html",
+      "titolo": "Chapter 5 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 5, radicals and real numbers, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

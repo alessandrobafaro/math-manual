@@ -308,8 +308,8 @@ def passi():
     for k, (b, e) in enumerate(((3, "|5 + 3| = 8"), (-3, f"|5 {MENO} 3| = 2"))):
         a = Asse(0, 8, 24, 300, 66 + 76 * k)
         p.append(a.disegna(1, (0, 2, 5, 8) if k else (0, 5, 8)))
-        p += [arco(a.X(0), a.X(5), a.y - 7, 52, "pa-1", "arc1"), arco(a.X(5), a.X(5 + b), a.y - (7 if k == 0 else 7), 40 if k == 0 else 26, "pa-2")]
-        p += [text(a.X(2.5) if k == 0 else a.X(1.6), a.y - 38, "5", "t1"), text(a.X(5 + b / 2), a.y - (32 if k == 0 else 23), "3" if k == 0 else f"{MENO}3", "t2")]
+        p += [arco(a.X(0), a.X(5), a.y - 7, 52, "pa-1", "arc1"), arco(a.X(5), a.X(5 + b), a.y - 7, 40 if k == 0 else 34, "pa-2")]
+        p += [text(a.X(2.5) if k == 0 else a.X(1.6), a.y - 38, "5", "t1"), text(a.X(5 + b / 2), a.y - (32 if k == 0 else 9), "3" if k == 0 else f"{MENO}3", "t2")]
         p += [circle(a.X(0), a.y), circle(a.X(5 + b), a.y, 5, "pt2"), text(336, a.y - 6, e, "", "start"), text(336, a.y + 12, "|5| + |3| = 8" if k == 0 else f"|5| + |{MENO}3| = 8", "small", "start")]
     return svg(440, 172, p, "Due linee dei numeri. Da 0 un passo di 5 e poi uno di 3 nello stesso verso arrivano a 8; un passo di 5 e poi uno di 3 all'indietro arrivano a 2.")
 

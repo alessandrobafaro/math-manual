@@ -1,0 +1,74 @@
+<section id="problemi">
+<h2><span class="n">2</span>From words to equations</h2>
+
+<h3><span class="n">2.1</span>The same quantity written in two ways</h3>
+<p>Faced with a problem, the hard part is not solving the equation, it is writing it. An equation says that two expressions have the same value. So you have to look in the text for <strong>a quantity that can be written in two ways</strong>.</p>
+<p>Anna is three times as old as Bruno. In 10 years she will be twice as old as he is. How old are they?</p>
+<ul>
+  <li><strong>Unknown.</strong> \(x\) is Bruno's age today, in years.</li>
+  <li><strong>The other quantities, written with \(x\).</strong> Anna today: \(3x\). In 10 years: Anna \(3x + 10\), Bruno \(x + 10\).</li>
+  <li><strong>One quantity, two ways.</strong> Anna's age in 10 years is \(3x + 10\), starting from her age today. And it is \(2(x + 10)\), starting from Bruno's.</li>
+</ul>
+\[ 3x + 10 = 2(x + 10) \]
+<figure>
+<!--FIG:eta-->
+<figcaption>Anna's age in 10 years, written in the two ways. The two bars are the same length. Removing the common pieces, \(2x\) and 10, leaves a block \(x\) above and a 10 below.</figcaption>
+</figure>
+<p>So \(x = 10\): Bruno is 10 and Anna is 30. <strong>Check against the text:</strong> 30 is three times 10; in 10 years they will be 40 and 20, and 40 is twice 20.</p>
+<p>Three things to keep in mind.</p>
+<ul>
+  <li><strong>The unknown can be chosen in different ways.</strong> If \(x\) were Anna's age, Bruno's would be \(\frac{x}{3}\) and the equation \(x + 10 = 2\left(\frac{x}{3} + 10\right)\). It gives \(x = 30\), the same answer with more awkward calculations. It is usually best to call \(x\) the quantity on which the others depend.</li>
+  <li><strong>The two sides measure the same thing.</strong> Euros equal to euros, years equal to years. If there are kilometers on one side and hours on the other, the equation is wrong even before you solve it.</li>
+  <li><strong>The check is made against the text</strong>, not against the equation. If the equation translates the problem badly, its solution satisfies it all the same.</li>
+</ul>
+
+<h3><span class="n">2.2</span>Motion, mixtures, work</h3>
+<p>These three types of problem look different and have the same structure. There is a total quantity made of pieces, and each piece is a rate multiplied by how long it lasts.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>Rate</th><th>For how long</th><th>Quantity</th></tr>
+  <tr><th>Motion</th><td>km/h</td><td>hours</td><td>km</td></tr>
+  <tr><th>Mixtures</th><td>concentration</td><td>grams of solution</td><td>grams of salt</td></tr>
+  <tr><th>Work</th><td>part done in one hour</td><td>hours</td><td>part done</td></tr>
+</table>
+</div>
+<p>Quantities add. Rates in general do not, as we saw with average speed (Chapter 0, section 5.5).</p>
+<p><strong>Motion.</strong> Two stations are 380 km apart. At 9 a train leaves the first at 80 km/h. At 10 another leaves the second, heading toward the first, at 120 km/h. When do they meet?</p>
+<p>Let \(t\) be the travel time of the first train, in hours, up to the meeting. The second has traveled one hour less, \(t - 1\). At the moment they meet, the two stretches covered, put together, make up the whole distance.</p>
+<figure>
+<!--FIG:treni-->
+<figcaption>At the moment of meeting, the two distances cover the 380 km without overlapping. To scale.</figcaption>
+</figure>
+\[ \begin{aligned} 80t + 120(t - 1) &= 380 \\ 200t &= 500 \\ t &= 2.5 \end{aligned} \]
+<p>Two and a half hours after 9: they meet at 11:30, 200 km from the first station. <strong>Check:</strong> \(80 \cdot 2.5 = 200\) and \(120 \cdot 1.5 = 180\), 380 in all.</p>
+<p><strong>Mixtures.</strong> I have 300 g of a solution containing 10% salt. How many grams of a 40% solution must I add to get to 20%?</p>
+<p>The quantity to write in two ways is the salt. If I add \(x\) grams, the salt is that of the two solutions added together; but it is also 20% of the mixture, which weighs \(300 + x\).</p>
+\[ \begin{aligned} 0.10 \cdot 300 + 0.40 \cdot x &= 0.20 \cdot (300 + x) \\ 30 + 0.4x &= 60 + 0.2x \\ 0.2x &= 30 \\ x &= 150 \end{aligned} \]
+<figure>
+<!--FIG:miscuglio-->
+<figcaption>Base: the grams of solution. Height: the concentration. The area is the salt. Mixing levels everything off at 20%: the piece sticking out on the right fills the gap on the left, so the two areas with the dashed red border are equal.</figcaption>
+</figure>
+<p>The figure gives the same result by another route. The gap is \(300 \cdot 10\), the excess is \(x \cdot 20\). They are equal if \(x = 150\): less is needed of the solution that is farther from the final concentration.</p>
+<p><strong>Work.</strong> One tap fills a tank in 6 hours, a second one in 4 hours. The first is opened, and one hour later the second as well. How much longer does it take?</p>
+<p>Adding 6 and 4 makes no sense: together they must take less than 4 hours. What you add are the parts of the tank filled, that is, you switch to rates. In one hour the first fills \(\frac{1}{6}\) of the tank, the second \(\frac{1}{4}\). If \(x\) is the number of hours with both open, the first works for \(x + 1\) hours.</p>
+\[ \begin{aligned} \frac{x + 1}{6} + \frac{x}{4} &= 1 \\[4pt] 2(x + 1) + 3x &= 12 \\ 5x &= 10 \\ x &= 2 \end{aligned} \]
+<figure>
+<!--FIG:lavoro-->
+<figcaption>The same tank after 1, 2 and 3 hours, divided into twelfths. In one hour the first tap fills 2 of them (blue), the second 3 (yellow). After one hour alone and two together: \(2 + 5 + 5 = 12\).</figcaption>
+</figure>
+<p>The 1 on the right is the whole tank: it is the quantity written in the second way.</p>
+
+<h3><span class="n">2.3</span>Does the solution of the equation answer the problem?</h3>
+<p>The equation contains only part of what the text says. The rest (it is a whole number, it is positive, it does not exceed a certain limit) has to be checked afterwards.</p>
+<p><strong>A number that will not do.</strong> In a parking lot there are 40 vehicles, cars and motorcycles, and 135 wheels. How many cars? With \(x\) cars there are \(40 - x\) motorcycles:</p>
+\[ \begin{aligned} 4x + 2(40 - x) &= 135 \\ 2x &= 55 \\ x &= 27.5 \end{aligned} \]
+<p>The equation has a solution, the problem does not. The reason could be seen beforehand: cars and motorcycles have an even number of wheels, so the total cannot be 135. Either the data are wrong, or there is a vehicle with three wheels.</p>
+<p><strong>A number that seems not to do.</strong> A father is 44, his son is 16. In how many years will the father be three times as old as the son?</p>
+\[ \begin{aligned} 44 + x &= 3(16 + x) \\ 44 + x &= 48 + 3x \\ x &= -2 \end{aligned} \]
+<p>A negative answer should not be thrown away at once: it has to be interpreted. “In \(-2\) years” means two years ago. Indeed they were 42 and 14. The answer is: it will not happen, it has already happened.</p>
+<p>The same \(-2\) would have to be discarded if \(x\) were a length or a number of people. What decides is the meaning of the unknown, and that is why it must be written down at the start.</p>
+<div class="rule-box">
+  <p class="tag">In practice</p>
+  <p>Write down what \(x\) is and in what unit. Write the other quantities with \(x\). Look for a quantity that can be written in two ways. Solve. Go back to the text: does the number make sense, does it satisfy every sentence, does it answer the question asked?</p>
+</div>
+</section>

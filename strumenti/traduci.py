@@ -23,7 +23,7 @@ BLOCCO = re.compile(r"(<!--FIG:\w+-->|</?(?:p|li|ul|ol|h[1-6]|td|th|tr|table|fig
 
 PAROLE = {"MCD": "GCD", "mcm": "LCM", "con ": "with ", "per ogni ": "for every ", "quando": "when",
           "mentre": "while", " fattori": " factors", "equivale a": "means", "parte": "part",
-          "tasso": "rate", "totale": "whole", "nuovo": "new", "vecchio": "old"}
+          "tasso": "rate", "totale": "whole", "nuovo": "new", "vecchio": "old", "C.E. ": "with "}
 
 
 MISURE = {"km", "dm", "cm", "mm", "kg", "ml", "km/h", "m/s", "min", "rad"}
@@ -164,7 +164,8 @@ if __name__ == "__main__":
                     res.append(u)
                     continue
                 c, fs, sp, link = codifica(s)
-                nuovo = decodifica(trad[str(viste[s])], fs, sp, link) if s in viste else formula_en(re.sub(r"(?<=\d),(?=\d)", ".", s) if not fs else s)
+                nuovo = decodifica(trad[str(viste[s])], fs, sp, link) if s in viste else (
+                    FORMULA.sub(lambda m: formula_en(m.group(0)), s) if fs else formula_en(re.sub(r"(?<=\d),(?=\d)", ".", s)))
                 res.append(u.replace(s, nuovo))
             (out / f).write_text("".join(res), encoding="utf-8")
         (out / "figure.json").write_text(json.dumps({t: trad[f"F{k}"] for k, t in enumerate(et, 1)}, ensure_ascii=False, indent=1), encoding="utf-8")

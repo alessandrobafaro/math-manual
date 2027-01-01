@@ -1,0 +1,213 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 4</p>
+<h1>First degree</h1>
+
+<p class="lead">“Move it to the other side and change the sign”, “divide by a negative and reverse the inequality”, “\(ad\) minus \(bc\)”: three little rules to learn by heart. Behind them there is a single question: if I do this operation on both sides, can I get back?</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>An equation is useful when we know what a number does, but not how much it is. You write down what you know and work on what you have written until the number is left on its own. An inequality does the same with conditions such as “at least” or “less than”. A system puts several conditions together.</p>
+<p>First degree is the case in which the method always gets to the end. That makes it the right place to understand the part that still matters later: which steps keep the solutions, which add new ones, which make some disappear.</p>
+<p>Where it is used later: equations of higher degree (Chapter 6) are brought back to this chapter through a product equal to zero, section 1.7; intersections of lines (Chapter 8) and the search for a parabola from three conditions (Chapter 9) are systems; domains of functions (Chapter 10) are inequalities; limits (Chapter 16) rest on the inequalities of part 3. In Part III linear systems become a whole subject, Linear Algebra.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP0}}">Chapter 0</a> you need the order of numbers and fractions. From <a href="{{CAP1}}">Chapter 1</a>, “if and only if” (section 3.6) and intervals (1.5). From <a href="{{CAP2}}">Chapter 2</a>, factoring. From <a href="{{CAP3}}">Chapter 3</a>, restrictions, the values for which an expression exists. Then five questions. What counts is the why.</p>
+<ol>
+  <li>Why can a term “move to the other side and change sign”, while a factor cannot?</li>
+  <li>Why can dividing both sides by \(x - 3\) lose a solution?</li>
+  <li>Why is the inequality reversed when you multiply it by a negative number?</li>
+  <li>Why can you not, in \(\frac{x + 1}{x - 2} > 3\), multiply everything by \(x - 2\) and carry on?</li>
+  <li>Where does \(ad - bc\) come from, and what does it say when it equals zero?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 1.3, 1.7, 3.2, 3.6 and 4.6.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#equazioni">Equations</a></li>
+  <li><a href="#problemi">From words to equations</a></li>
+  <li><a href="#disequazioni">Inequalities</a></li>
+  <li><a href="#sistemi">Linear systems</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="equazioni">
+<h2><span class="n">1</span>Equations</h2>
+
+<h3><span class="n">1.1</span>A question, not a statement</h3>
+<p>At a swimming pool, admission costs €5. With a membership card, which costs €12, each admission costs €2. After how many visits have you spent the same either way?</p>
+<p>For \(x\) visits you pay \(5x\) euros without the card and \(2x + 12\) with it. The question becomes</p>
+\[ 5x = 2x + 12 \]
+<p>This equality does not state that the two amounts are equal. It asks <em>when</em> they are. It is a predicate (Chapter 1, section 3.1): once a value of \(x\) is chosen, it becomes true or false.</p>
+<figure>
+<!--FIG:piscina-->
+<figcaption>Number of visits on the horizontal axis, euros spent on the vertical one. In blue the cost without the card, in yellow the cost with it. The gap between the two starts at €12 and shrinks by €3 with each visit: it closes after 4.</figcaption>
+</figure>
+<p>The letter whose value we are looking for is the <strong>unknown</strong>. The two expressions on either side of the equals sign are the <strong>left-hand side</strong> and the <strong>right-hand side</strong>. A <strong>solution</strong> is a number that, put in place of the unknown, makes the equality true: here 4, because \(20 = 20\). To <strong>solve</strong> means to find them all, that is, to find the set \(S\) of solutions. Here \(S = \{4\}\).</p>
+<p>In Chapters 2 and 3 almost all the equalities were of another kind: \(2(x + 1) = 2x + 2\) is true for every \(x\), it is an <strong>identity</strong>. Identities and equations are written the same way, but they serve different purposes.</p>
+<ul>
+  <li>An identity lets you <em>rewrite</em> an expression: the form changes, the value stays the same.</li>
+  <li>An equation sets two different expressions side by side and asks for which numbers their values coincide.</li>
+</ul>
+<p>To solve, you do both things: you rewrite each side using identities, and you operate on the two sides together. The first move does not change the value of anything. The second does, and it needs a reason.</p>
+
+<h3><span class="n">1.2</span>Equivalent equations</h3>
+<p>\(5x = 2x + 12\), \(3x = 12\) and \(x = 4\) are three different equations with the same solutions. They are called <strong>equivalent</strong>. The last one can be read without any calculation. Solving means going from the first to the last while staying among equivalent equations all the way.</p>
+<figure>
+<!--FIG:bilancia-->
+<figcaption>Blue blocks: the unknown number \(x\). Yellow block: the known number. The same weight, \(2x\), is taken from both pans; then one third of each pan is kept. The balance is not upset, and from each picture you can go back to the one before.</figcaption>
+</figure>
+<p>The balance gives the idea but does not cover every case: there are no pans with \(-7\) on them. The argument that always holds is this one. Let us fix a value of \(x\): the two sides become two numbers, \(A\) and \(B\).</p>
+<ul>
+  <li><strong>Forward.</strong> If \(A = B\), they are the same number. Adding \(c\) to the same number gives the same result: \(A + c = B + c\). For the same reason \(cA = cB\).</li>
+  <li><strong>Back.</strong> If \(A + c = B + c\), add \(-c\) to both and you are back at \(A = B\). If \(cA = cB\), multiply by \(\frac{1}{c}\) and you are back at \(A = B\). But \(\frac{1}{c}\) exists only if \(c\) is not zero.</li>
+</ul>
+<p>Forward and back together make an “if and only if” (Chapter 1, section 3.6): for every \(x\) the two equalities are both true or both false. So they have the same solutions.</p>
+<div class="rule-box">
+  <p class="tag">Principles of equivalence</p>
+  \[ \begin{aligned} A = B &\;{}\Leftrightarrow{}\; A + c = B + c \\ A = B &\;{}\Leftrightarrow{}\; cA = cB \quad \text{ if } c \neq 0 \end{aligned} \]
+  <p>Subtracting is adding the opposite, dividing is multiplying by the reciprocal: they are already included.</p>
+</div>
+<p>What breaks with \(c = 0\)? The forward direction holds: from \(A = B\) it follows that \(0 = 0\). The way back does not. \(0 = 0\) is true for every \(x\), and no longer remembers anything about the original equation.</p>
+<p class="idea">A step keeps the solutions if it can be undone. Instead of asking “is this allowed?”, it is better to ask “can I get back?”.</p>
+<p>The term \(c\) may also contain \(x\): once \(x\) is fixed, it is a number like any other. It must exist, though, and to multiply by it, it must not be zero. Sections 1.6 and 1.7 come out of these two conditions.</p>
+
+<h3><span class="n">1.3</span>Solving means isolating the unknown</h3>
+<p>Faced with \(5x - 7 = 2x + 8\), the school rule says: “the \(-7\) moves to the other side and becomes \(+7\)”. Let us see what really happens. To make the \(-7\) disappear, add 7 to both sides:</p>
+\[ \begin{aligned} 5x - 7 + 7 &= 2x + 8 + 7 \\ 5x &= 2x + 15 \end{aligned} \]
+<p>On the left \(-7\) and \(+7\) cancel. On the right the \(+7\) stays. Someone who looks only at the first and last lines sees a \(-7\) vanish on one side and a \(+7\) appear on the other. But nothing has moved: 7 was added twice, and one of the two can no longer be seen.</p>
+<p>With \(2x\) it is the same. Take it away from both sides: \(3x = 15\). Finally divide by 3: \(x = 5\). <strong>Check</strong> in the original equation: \(25 - 7 = 18\) and \(10 + 8 = 18\).</p>
+<p>Why does the 3 “go underneath” without changing sign? Because it is tied to \(x\) by a multiplication, not by an addition. It is untied by the inverse operation, division, and the sign has nothing to do with it. In \(-3x = 12\) you divide by \(-3\), sign included: \(x = -4\).</p>
+<div class="rule-box">
+  <p class="tag">What the two little rules are short for</p>
+  <p>“A <strong>term</strong> moves to the other side and changes sign”: its opposite is added to both sides.</p>
+  <p>“A <strong>factor</strong> moves across and divides”: both sides are divided by that factor, which must not be zero.</p>
+</div>
+<p>A term or factor <em>of the whole side</em>. In \(2(x + 3) = 10\) the 3 cannot move to the other side: it is not a term of the side, it is shut inside brackets multiplied by 2. First divide by 2, or else remove the brackets.</p>
+<p>In what order are the operations undone? In \(2(x - 3) + 5 = 13\) the \(x\) has gone through three of them: \(-3\), then \(\cdot 2\), then \(+5\). You go back starting from the last one, like someone who takes off their shoes first and then their socks.</p>
+<figure>
+<!--FIG:macchina-->
+<figcaption>Above, the operations in the order in which the left-hand side is calculated. Below, the inverse operations in the opposite order: from 13 you climb back to \(x = 7\).</figcaption>
+</figure>
+<p>When \(x\) appears more than once this route is not enough: first you have to gather it into one place. The complete procedure is:</p>
+<ol>
+  <li>remove the brackets and combine like terms on each side;</li>
+  <li>bring the terms with \(x\) to one side and the numbers to the other;</li>
+  <li>divide by the coefficient of \(x\);</li>
+  <li>check in the original equation.</li>
+</ol>
+\[ \begin{aligned} 3(x - 2) - (x - 5) &= 4x + 7 \\ 3x - 6 - x + 5 &= 4x + 7 \\ 2x - 1 &= 4x + 7 \\ -2x &= 8 \\ x &= -4 \end{aligned} \]
+<p><strong>Check:</strong> \(3 \cdot (-6) - (-9) = -9\) and \(4 \cdot (-4) + 7 = -9\).</p>
+<p>The check does not complete the argument: every step can be undone, so we already know that \(-4\) is a solution, and that it is the only one. The check is there to catch calculation errors.</p>
+
+<h3><span class="n">1.4</span>One solution, none, all</h3>
+<p>After combining terms, the equations seen so far take the form \(ax = b\). If \(a\) is not zero we divide, and there is exactly one solution: \(\frac{b}{a}\). In this case the equation is said to be <strong>of the first degree</strong>. But the terms with \(x\) can also cancel out. Take</p>
+\[ 2(x + 3) = 2x + 2 \]
+<p>Taking \(2x\) away from both sides leaves \(6 = 2\). The \(x\) is gone, and what remains is false. The steps were equivalences, so the original equation is false too, whatever \(x\) is. There are no solutions: \(S = \varnothing\), and the equation is called <strong>inconsistent</strong>.</p>
+<p>With \(3(x - 1) = 3x - 3\), on the other hand, we are left with \(-3 = -3\), which is true. So the first equality is also true for every \(x\): \(S = \mathbb{R}\). It was an identity disguised as a question. Many books call it an <strong>indeterminate</strong> equation.</p>
+<figure>
+<!--FIG:tre_casi-->
+<figcaption>The values of the two sides as \(x\) varies: the left side in blue, the right side in yellow. If they grow at different rates they meet once. If they grow at the same rate the gap between them never changes: either it is always zero, or it never is.</figcaption>
+</figure>
+<div class="scroll">
+<table>
+  <tr><th>\(ax = b\)</th><th>Solutions</th><th>Why</th></tr>
+  <tr><td>\(a \neq 0\)</td><td>one, \(\frac{b}{a}\)</td><td class="l">we can divide by \(a\)</td></tr>
+  <tr><td>\(a = 0,\ b \neq 0\)</td><td>none</td><td class="l">\(0 \cdot x\) equals 0, never \(b\)</td></tr>
+  <tr><td>\(a = 0,\ b = 0\)</td><td>all numbers</td><td class="l">\(0 \cdot x = 0\) is always true</td></tr>
+</table>
+</div>
+<p>“The solution is zero” and “there are no solutions” are different answers. \(5x = 0\) has one solution, the number 0: \(S = \{0\}\). \(0 \cdot x = 5\) has none: \(S = \varnothing\).</p>
+
+<h3><span class="n">1.5</span>Numerical fractions</h3>
+<p>The two principles are still enough when the coefficients are fractions:</p>
+\[ \frac{x + 1}{2} - \frac{x - 3}{4} = \frac{x}{3} \]
+<p>You could work with the fractions all the way through. It is more convenient to get rid of them at once, with the second principle: multiply both sides by a number that is a multiple of all the denominators. Any common multiple will do; the least one, 12, gives the smallest numbers.</p>
+\[ \begin{aligned} 12 \cdot \frac{x + 1}{2} - 12 \cdot \frac{x - 3}{4} &= 12 \cdot \frac{x}{3} \\[4pt] 6(x + 1) - 3(x - 3) &= 4x \\ 6x + 6 - 3x + 9 &= 4x \\ 3x + 15 &= 4x \\ 15 &= x \end{aligned} \]
+<p><strong>Check:</strong> \(\frac{16}{2} - \frac{12}{4} = 8 - 3 = 5\) and \(\frac{15}{3} = 5\).</p>
+<p>Two warnings. The fraction bar works like a pair of brackets: the minus sign in front of \(\frac{x - 3}{4}\) applies to the whole numerator, so the brackets must be written. And you multiply <em>every</em> term, including those without a denominator.</p>
+<p>“Clearing the denominators” can be done only in an equation. In an expression on its own, such as \(\frac{x + 1}{2} - \frac{x - 3}{4}\), multiplying by 4 would change its value: there is no second side changing along with the first. There you need a common denominator (Chapter 3, section 3.4).</p>
+<p>With decimals you do the same, multiplying by a power of 10. From \(0.3x - 1.2 = 0.05x + 0.8\), times 100:</p>
+\[ \begin{aligned} 30x - 120 &= 5x + 80 \\ 25x &= 200 \\ x &= 8 \end{aligned} \]
+
+<h3><span class="n">1.6</span>The unknown in the denominator</h3>
+<p>Does anything change if \(x\) is below the fraction bar?</p>
+\[ \frac{3}{x - 2} = \frac{5}{x + 4} \]
+<p>An equation of this kind is called a <strong>rational equation</strong>. The first thing to ask is where it makes sense: \(x\) cannot be 2 or \(-4\), because a denominator would be zero (Chapter 3, section 1.2). Those two numbers cannot be solutions.</p>
+<p>Excluding them at the start also solves another difficulty. To clear the denominators we multiply by \((x - 2)(x + 4)\), and the second principle requires that it not be zero. It is zero only for 2 and \(-4\), that is, for the values already excluded.</p>
+\[ \begin{aligned} 3(x + 4) &= 5(x - 2) \\ 3x + 12 &= 5x - 10 \\ 22 &= 2x \\ x &= 11 \end{aligned} \]
+<p>11 is not among the excluded values, so it is the solution. <strong>Check:</strong> \(\frac{3}{9}\) and \(\frac{5}{15}\) are both \(\frac{1}{3}\).</p>
+<p>Another case:</p>
+\[ \frac{x}{x - 3} = 2 + \frac{3}{x - 3} \]
+<p>The condition is \(x \neq 3\). Multiplying every term by \(x - 3\):</p>
+\[ \begin{aligned} x &= 2(x - 3) + 3 \\ x &= 2x - 3 \\ x &= 3 \end{aligned} \]
+<p>3 was excluded, so it must be thrown out: \(S = \varnothing\). Where did it come from? For \(x = 3\) the multiplication is by zero, which is exactly the case in which there is no way back. The equation without denominators has a solution that the original one cannot have.</p>
+<div class="rule-box">
+  <p class="tag">Rational equations</p>
+  \[ \frac{A}{B} = C \;\Leftrightarrow\; A = BC \ \text{ and } \ B \neq 0 \]
+  <p>The restrictions are half of the equation. The final comparison with the excluded values is not a check on the arithmetic: it is part of the solution.</p>
+</div>
+<p>With several denominators, factor them and use the least common multiple, not the product of all of them. Here \(x^2 - 1 = (x + 1)(x - 1)\), which already contains the other two:</p>
+\[ \frac{1}{x - 1} + \frac{2}{x + 1} = \frac{4}{x^2 - 1} \]
+<p>Conditions: \(x \neq 1\) and \(x \neq -1\). Multiplying by \((x + 1)(x - 1)\) gives \((x + 1) + 2(x - 1) = 4\), that is, \(3x = 5\). The solution is \(\frac{5}{3}\), which is allowed.</p>
+<p>Finally, even “all solutions” must be read together with the restrictions. \(\frac{2x - 4}{x - 2} = 2\) becomes \(2x - 4 = 2x - 4\), which is always true: but the solutions are all numbers except 2.</p>
+
+<h3><span class="n">1.7</span>A product that equals zero</h3>
+<p>\((x - 2)(x + 5) = 0\) is not of the first degree: expanding it, \(x^2\) appears. Yet it can be solved at once, thanks to a property of zero (Chapter 2, section 6.1): a product is zero if and only if at least one of the factors is zero. Let us prove the two directions.</p>
+<ul>
+  <li><strong>If one of the factors is zero, the product is zero.</strong> We have to show that \(0 \cdot b = 0\). Since \(0 = 0 + 0\), by the distributive property \(0 \cdot b = 0 \cdot b + 0 \cdot b\). Taking \(0 \cdot b\) away from both sides leaves \(0 = 0 \cdot b\).</li>
+  <li><strong>If the product is zero, at least one factor is zero.</strong> By cases. If \(a = 0\) there is nothing more to say. If \(a \neq 0\), then \(\frac{1}{a}\) exists, and multiplying \(ab = 0\) by \(\frac{1}{a}\) gives \(b = 0\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Zero product property</p>
+  \[ a \cdot b = 0 \;\Leftrightarrow\; a = 0 \ \lor\ b = 0 \]
+</div>
+<p>With more than two factors the argument is repeated: a product is zero if and only if at least one of the factors is. So \((x - 2)(x + 5) = 0\) is equivalent to “\(x - 2 = 0\) or \(x + 5 = 0\)”, and \(S = \{2, -5\}\). The “or” puts together the solutions of the individual factors.</p>
+<p>This explains why it pays to bring everything to one side and factor. It works in any degree, if you can find the factors:</p>
+\[ \begin{aligned} x^3 &= 4x \\ x^3 - 4x &= 0 \\ x(x + 2)(x - 2) &= 0 \end{aligned} \]
+<p>The solutions are \(0\), \(-2\) and \(2\).</p>
+<p><strong>The canceled factor.</strong> Now an equation where one is tempted to simplify:</p>
+\[ (x - 3)(x + 2) = 4(x - 3) \]
+<p>Dividing by \(x - 3\) we find \(x + 2 = 4\), that is, \(x = 2\). But 3 is a solution too: with \(x = 3\) both sides equal 0. It was lost because for \(x = 3\) the division was by zero. If instead we bring everything to one side and factor out, nothing is lost:</p>
+\[ \begin{aligned} (x - 3)(x + 2) - 4(x - 3) &= 0 \\ (x - 3)(x + 2 - 4) &= 0 \\ (x - 3)(x - 2) &= 0 \end{aligned} \]
+<p>The same calculation with letters gives the rule for common factors, because \(AC = BC\) is equivalent to \((A - B) \cdot C = 0\):</p>
+<div class="rule-box">
+  <p class="tag">Canceling a common factor</p>
+  \[ A \cdot C = B \cdot C \;\Leftrightarrow\; A = B \ \lor\ C = 0 \]
+  <p>The factor does not vanish: it becomes the second possibility.</p>
+</div>
+<p>For a fraction there is a similar rule: \(\frac{N}{D} = 0\) if and only if \(N = 0\) <em>and</em> \(D \neq 0\). Multiplying by \(D\), which is not zero, leaves \(N = 0\).</p>
+<p>Here are the steps met so far, with what they do to the solutions.</p>
+<div class="scroll">
+<table>
+  <tr><th>Operation on both sides</th><th>Direction</th><th>Solutions</th></tr>
+  <tr><td class="l">adding or subtracting the same quantity</td><td>\(\Leftrightarrow\)</td><td class="l">the same ones</td></tr>
+  <tr><td class="l">multiplying or dividing by a number other than 0</td><td>\(\Leftrightarrow\)</td><td class="l">the same ones</td></tr>
+  <tr><td class="l">multiplying by an expression that can be 0</td><td>\(\Rightarrow\)</td><td class="l">there may be more: compare them with the restrictions</td></tr>
+  <tr><td class="l">dividing by an expression that can be 0</td><td>\(\Leftarrow\)</td><td class="l">there may be fewer: the case 0 is treated separately</td></tr>
+  <tr><td class="l">squaring</td><td>\(\Rightarrow\)</td><td class="l">there may be more (Chapter 6)</td></tr>
+</table>
+</div>
+
+<h3><span class="n">1.8</span>Equations with other letters</h3>
+<p><strong>Isolating a letter in a formula.</strong> Degrees Fahrenheit are obtained from degrees Celsius with \(F = \frac{9}{5}C + 32\). To go back, treat \(C\) as the unknown and \(F\) as a known number. The moves are the same:</p>
+\[ \begin{aligned} F - 32 &= \tfrac{9}{5}C \\ C &= \tfrac{5}{9}(F - 32) \end{aligned} \]
+<p>If the letter appears more than once, gather it by factoring it out. The surface area of a box with edges \(a\), \(b\), \(c\) is \(S = 2ab + 2ac + 2bc\). To solve for \(a\):</p>
+\[ \begin{aligned} S - 2bc &= 2ab + 2ac \\ S - 2bc &= 2a(b + c) \\[4pt] a &= \frac{S - 2bc}{2(b + c)} \end{aligned} \]
+<p>The last step divides by \(2(b + c)\), which here is positive because \(b\) and \(c\) are lengths. With letters the question “am I dividing by zero?” must be asked every time, because the answer is not visible.</p>
+<p><strong>Discussing a parameter.</strong> Sometimes the extra letter is a number that is fixed but not specified, and the solution depends on it. Let us solve for \(x\):</p>
+\[ \begin{aligned} k(kx - 1) &= x - 1 \\ k^2x - k &= x - 1 \\ (k^2 - 1)x &= k - 1 \end{aligned} \]
+<p>This is the form \(ax = b\) of section 1.4, with \(a = k^2 - 1\). Before dividing we need to know whether it is zero, and it is for \(k = 1\) and for \(k = -1\). There are three cases.</p>
+<ul>
+  <li><strong>\(k \neq 1\) and \(k \neq -1\).</strong> We divide: \(x = \frac{k - 1}{(k + 1)(k - 1)} = \frac{1}{k + 1}\). One solution.</li>
+  <li><strong>\(k = 1\).</strong> The equation is \(0 \cdot x = 0\). Every number is a solution.</li>
+  <li><strong>\(k = -1\).</strong> The equation is \(0 \cdot x = -2\). No solution.</li>
+</ul>
+<p>This is what discussing means: listing the values of the parameter that make a step unlawful, and for each of them going back to look at the equation. Watch out for the last formula: \(\frac{1}{k + 1}\) for \(k = 1\) would give \(\frac{1}{2}\), which is only one of the infinitely many solutions.</p>
+</section>

@@ -34,7 +34,7 @@
   \[ f^{-1}(y) = x \ \Leftrightarrow\ f(x) = y \]
   <p>Quindi \(f^{-1}(f(x)) = x\) per ogni \(x\) di \(A\), e \(f(f^{-1}(y)) = y\) per ogni \(y\) di \(B\).</p>
 </div>
-<p>L'ipotesi è esattamente quella che serve perché \(f^{-1}\) sia una funzione: «suriettiva» garantisce che l'\(x\) ci sia, «iniettiva» che sia uno solo.</p>
+<p>L'ipotesi è esattamente quella che serve perché \(f^{-1}\) sia una funzione: «suriettiva» garantisce che un \(x\) ci sia, «iniettiva» che sia uno solo.</p>
 <p>Per trovare la formula si risolve \(y = f(x)\) rispetto a \(x\). Con la funzione del paragrafo precedente:</p>
 \[ \begin{aligned} y(x - 1) &= 2x + 1 \\ yx - 2x &= y + 1 \\ x &= \frac{y + 1}{y - 2} \end{aligned} \]
 <p>L'ultimo passaggio richiede \(y \neq 2\). Per \(y = 2\) la seconda riga diventa \(0 = 3\): il valore 2 non viene mai raggiunto. Quindi \(f\) è biiettiva da \(\mathbb{R} \setminus \{1\}\) a \(\mathbb{R} \setminus \{2\}\). Di solito si torna a chiamare \(x\) l'ingresso, e si scrive \(f^{-1}(x) = \frac{x + 1}{x - 2}\). <strong>Controllo:</strong> \(f(4) = \frac{9}{3} = 3\) e \(f^{-1}(3) = \frac{4}{1} = 4\).</p>
@@ -95,6 +95,7 @@
 <p>Con le disuguaglianze non basta che \(f\) sia iniettiva, deve essere monotona. Se \(f\) è crescente, da \(u &lt; v\) segue \(f(u) &lt; f(v)\). Viceversa, se \(f(u) &lt; f(v)\) non può essere \(u = v\), e nemmeno \(u &gt; v\), che darebbe \(f(u) &gt; f(v)\). Resta \(u &lt; v\).</p>
 <div class="rule-box">
   <p class="tag">Regola</p>
+  <p>Con \(u\) e \(v\) nel dominio di \(f\):</p>
   <p>\(f\) iniettiva: \(u = v \Leftrightarrow f(u) = f(v)\).</p>
   <p>\(f\) crescente: \(u &lt; v \Leftrightarrow f(u) &lt; f(v)\).</p>
   <p>\(f\) decrescente: \(u &lt; v \Leftrightarrow f(u) &gt; f(v)\).</p>

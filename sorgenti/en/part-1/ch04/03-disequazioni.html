@@ -1,0 +1,125 @@
+<section id="disequazioni">
+<h2><span class="n">3</span>Inequalities</h2>
+
+<h3><span class="n">3.1</span>The solutions form an interval</h3>
+<p>Back to the pool. The most useful question is not when the amounts are equal, it is when the card pays off:</p>
+\[ 5x > 2x + 12 \]
+<p>This is an <strong>inequality</strong> with an unknown, and it too is a question. The solutions are the numbers that make it true.</p>
+<figure>
+<!--FIG:conviene-->
+<figcaption>The same two lines as in section 1.1. Where the blue one is above the yellow one, you spend more without the card. This happens for all values to the right of 4: at the bottom, on the number line, it is the green ray.</figcaption>
+</figure>
+<p>A first-degree equation has one solution. A first-degree inequality has infinitely many, and they form an interval (Chapter 1, section 1.5): here \(S = (4, +\infty)\). With 4 visits the amounts are equal, so 4 is excluded. If the question were “\(5x \geq 2x + 12\)”, 4 would be included: \(S = [4, +\infty)\).</p>
+<p>The 4, that is, the solution of the equation, is the boundary between the numbers that work and those that do not. The problem adds that visits are whole numbers: the card pays off from 5 up.</p>
+
+<h3><span class="n">3.2</span>Why the inequality reverses</h3>
+<p>An inequality is solved like an equation, with steps that can be undone. But we need to understand which operations respect order.</p>
+<p>\(A &lt; B\) means that \(A\) is to the left of \(B\), that is, that the difference \(B - A\) is positive. So it is enough to look at what happens to the difference.</p>
+<ul>
+  <li><strong>Adding \(c\) to both sides.</strong> \((B + c) - (A + c) = B - A\). The difference is the same: the order stays. The whole line slides, nobody overtakes anybody.</li>
+  <li><strong>Multiplying by \(c\).</strong> \(cB - cA = c(B - A)\). The number \(B - A\) is positive, so the product has the sign of \(c\). If \(c\) is positive the difference stays positive: \(cA &lt; cB\). If \(c\) is negative it becomes negative: \(cA > cB\).</li>
+</ul>
+<figure>
+<!--FIG:verso-->
+<figcaption>Each number on the upper line goes to its product, below. Multiplying by 2, distances double and the order stays. Multiplying by \(-2\), all the arrows cross: every pair swaps places.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Principles for inequalities</p>
+  \[ \begin{aligned} A &lt; B &\;{}\Leftrightarrow{}\; A + c &lt; B + c \\ A &lt; B &\;{}\Leftrightarrow{}\; cA &lt; cB \quad \text{ if } c > 0 \\ A &lt; B &\;{}\Leftrightarrow{}\; cA > cB \quad \text{ if } c &lt; 0 \end{aligned} \]
+  <p>They also hold with \(\leq\). They are equivalences: to go back you multiply by \(\frac{1}{c}\), which has the same sign as \(c\).</p>
+</div>
+<p>The inequality reverses only when you multiply or divide by a negative number. “Moving a term” is an addition, and never reverses it.</p>
+<p>If you wish, you can do without the rule. For \(-3x &lt; 12\), add \(3x\) to both sides and subtract 12 from both, then divide by a positive number:</p>
+\[ \begin{aligned} -12 &&lt; 3x \\ -4 &&lt; x \end{aligned} \]
+<p>It is the same result you get by dividing by \(-3\) and reversing the inequality, \(x > -4\). The rule is a shortcut for these two steps.</p>
+
+<h3><span class="n">3.3</span>Solving an inequality</h3>
+<p>Let us put the two principles together on a complete case:</p>
+\[ \frac{x}{2} - \frac{2x - 1}{3} &lt; 1 \]
+<p>The procedure is the same as for equations. Multiply by 6, which is positive:</p>
+\[ \begin{aligned} 3x - 2(2x - 1) &&lt; 6 \\ 3x - 4x + 2 &&lt; 6 \\ -x &&lt; 4 \\ x &> -4 \end{aligned} \]
+<p>Only the last step reverses the inequality, because it multiplies by \(-1\). \(S = (-4, +\infty)\).</p>
+<p><strong>Check.</strong> There are infinitely many solutions and they cannot all be tried. Three trials are enough:</p>
+<ul>
+  <li>the boundary, \(-4\), must give equality: \(-2 - (-3) = 1\);</li>
+  <li>a number inside, for example 0, must give a true sentence: \(\frac{1}{3} &lt; 1\);</li>
+  <li>a number outside, for example \(-10\), must give a false one: \(-5 - (-7) = 2\), which is not less than 1.</li>
+</ul>
+<p>The first catches calculation errors, the other two catch errors in the direction of the inequality.</p>
+<p><strong>When \(x\) disappears.</strong> From \(2x + 3 &lt; 2x + 5\) we are left with \(3 &lt; 5\), true: \(S = \mathbb{R}\). From \(2x + 5 &lt; 2x + 3\) we are left with \(5 &lt; 3\), false: \(S = \varnothing\).</p>
+<p><strong>When the coefficient is a letter.</strong> For \(kx > 1\) it is not enough to know whether \(k\) is zero: we need its sign.</p>
+<ul>
+  <li>\(k > 0\): \(x > \frac{1}{k}\).</li>
+  <li>\(k &lt; 0\): \(x &lt; \frac{1}{k}\).</li>
+  <li>\(k = 0\): \(0 > 1\), no solution.</li>
+</ul>
+
+<h3><span class="n">3.4</span>Systems of inequalities</h3>
+<p>A <strong>system</strong> requires several conditions to be true together. It is an “and”, so the set of solutions is the <strong>intersection</strong> (Chapter 1, section 3.2). It is written with a brace:</p>
+\[ \begin{cases} 2x + 1 > -3 \\ 3x - 2 \leq x + 4 \end{cases} \]
+<p>The two inequalities are solved separately: \(x > -2\) and \(x \leq 3\).</p>
+<figure>
+<!--FIG:sistema_dis-->
+<figcaption>In blue the solutions of the first, in yellow those of the second. In green the numbers covered by both. Filled dot: endpoint included. Empty dot: excluded.</figcaption>
+</figure>
+<p>\(S = (-2, 3]\). If the two stretches do not overlap, as in “\(x &lt; 1\) and \(x > 3\)”, the system is inconsistent and \(S = \varnothing\).</p>
+<p>A double inequality is a system written on one line. \(-1 \leq 2x + 3 &lt; 9\) means \(-1 \leq 2x + 3\) and \(2x + 3 &lt; 9\). If \(x\) is only in the middle, you can operate on the three parts together:</p>
+\[ \begin{aligned} -1 \leq 2x + 3 &&lt; 9 \\ -4 \leq 2x &&lt; 6 \\ -2 \leq x &&lt; 3 \end{aligned} \]
+
+<h3><span class="n">3.5</span>The sign of a product</h3>
+<p>This inequality is not of the first degree, but it comes down to the first degree:</p>
+\[ (x + 2)(x - 1) > 0 \]
+<p>There is no need to expand. A product of two numbers is positive when they have the same sign, and the sign of each factor is a first-degree inequality. There are two possibilities:</p>
+<ul>
+  <li>both positive: \(x > -2\) and \(x > 1\), that is, \(x > 1\);</li>
+  <li>both negative: \(x &lt; -2\) and \(x &lt; 1\), that is, \(x &lt; -2\).</li>
+</ul>
+<p>Either the first <em>or</em> the second will do: \(S = (-\infty, -2) \cup (1, +\infty)\).</p>
+<p>With three factors there are four combinations, with four factors eight. It is better to arrange the signs in a chart, which handles them all together. For</p>
+\[ (x + 2)(x - 1)(4 - x) \geq 0 \]
+<p>we look for where each factor is positive:</p>
+\[ \begin{aligned} x + 2 > 0 &\;{}\Leftrightarrow{}\; x > -2 \\ x - 1 > 0 &\;{}\Leftrightarrow{}\; x > 1 \\ 4 - x > 0 &\;{}\Leftrightarrow{}\; x &lt; 4 \end{aligned} \]
+<p>The three zeros, \(-2\), 1 and 4, divide the line into four stretches. Within a stretch no factor changes sign, so the product does not either.</p>
+<figure>
+<!--FIG:segni_prodotto-->
+<figcaption>One row for each factor. In each column count the minus signs: if there is an even number of them the product is positive, if an odd number it is negative. The 0 marks where a factor vanishes.</figcaption>
+</figure>
+<p>\(S = (-\infty, -2] \cup [1, 4]\). The zeros are included because the requirement is \(\geq\); with \(>\) they would be excluded.</p>
+<p>The third factor has first the plus and then the minus, because the coefficient of \(x\) is negative. To avoid mistakes, solve “factor greater than zero” instead of relying on memory.</p>
+<p>The chart works only if there is a product on one side and zero on the other. It is the same situation as in section 1.7: from the signs of the factors you can tell whether a product is greater than 0, not whether it is greater than 5.</p>
+
+<h3><span class="n">3.6</span>Rational inequalities</h3>
+<p>Now the unknown is also in the denominator:</p>
+\[ \frac{x + 1}{x - 2} > 3 \]
+<p>Multiplying by \(x - 2\) we would get \(x + 1 > 3x - 6\), that is, \(x &lt; \frac{7}{2}\). But 0 is less than \(\frac{7}{2}\) and is not a solution: \(\frac{1}{-2}\) is not greater than 3.</p>
+<p>The mistake is in the second principle. In an equation it is enough that \(x - 2\) not be zero. Here the sign matters too, and it changes with \(x\): for some values the direction stays, for others it reverses. We can proceed by cases.</p>
+<ul>
+  <li><strong>If \(x > 2\)</strong> we multiply by a positive number: \(x + 1 > 3x - 6\), that is, \(x &lt; \frac{7}{2}\). Together with the condition of the case: \(2 &lt; x &lt; \frac{7}{2}\).</li>
+  <li><strong>If \(x &lt; 2\)</strong> we multiply by a negative number: \(x + 1 &lt; 3x - 6\), that is, \(x > \frac{7}{2}\). With \(x &lt; 2\) this is impossible.</li>
+</ul>
+<p>So \(S = \left(2, \frac{7}{2}\right)\). The method is correct, but with more factors in the denominator the cases multiply. There is one that avoids them: bring everything to one side, reduce to a single fraction and study the sign.</p>
+\[ \begin{aligned} \frac{x + 1}{x - 2} - 3 &> 0 \\[6pt] \frac{x + 1 - 3(x - 2)}{x - 2} &> 0 \\[6pt] \frac{7 - 2x}{x - 2} &> 0 \end{aligned} \]
+<p>A fraction has the same sign as the product of numerator and denominator. Indeed \(\frac{N}{D} \cdot D^2 = N \cdot D\), and \(D^2\) is positive if \(D \neq 0\): multiplying by \(D^2\) never reverses the inequality. So we use the sign chart.</p>
+<figure>
+<!--FIG:segni_fratta-->
+<figcaption>Numerator positive for \(x &lt; \frac{7}{2}\), denominator positive for \(x > 2\). The cross indicates that for \(x = 2\) the fraction does not exist.</figcaption>
+</figure>
+<p>We find again \(S = \left(2, \frac{7}{2}\right)\).</p>
+<div class="rule-box">
+  <p class="tag">Rational inequalities</p>
+  <p>Do not multiply by a denominator whose sign you do not know. Bring everything to one side, reduce to a single fraction, study the signs of numerator and denominator.</p>
+  <p>With \(\geq\) or \(\leq\) the zeros of the numerator are included, those of the denominator <strong>never</strong>.</p>
+</div>
+<p>With \(\geq 3\) in place of \(> 3\) the solution would be \(\left(2, \frac{7}{2}\right]\): \(\frac{7}{2}\), where the fraction is exactly 3, gets in, and 2, where it has no value, stays out.</p>
+
+<h3><span class="n">3.7</span>Combining inequalities</h3>
+<p>Later on, inequalities will also be used to estimate: knowing between which values two numbers lie, between which values does their sum lie, or their product? Some operations can be done side by side, others cannot.</p>
+<p><strong>Adding: yes.</strong> If \(a &lt; b\) and \(c &lt; d\), then \(a + c &lt; b + d\). One step at a time: \(a + c &lt; b + c\), adding \(c\) to the first; and \(b + c &lt; b + d\), adding \(b\) to the second.</p>
+<p><strong>Subtracting: no.</strong> \(5 &lt; 6\) and \(1 &lt; 4\), but \(5 - 1 = 4\) is greater than \(6 - 4 = 2\). Subtracting the larger number takes away more. First pass to the opposites, which swap places: from \(c &lt; d\) it follows that \(-d &lt; -c\), and adding we get \(a - d &lt; b - c\). For example, if \(4 &lt; x &lt; 5\) and \(1 &lt; y &lt; 2\), the difference \(x - y\) lies between \(4 - 2 = 2\) and \(5 - 1 = 4\).</p>
+<p><strong>Multiplying: only between positive numbers.</strong> If \(0 &lt; a &lt; b\) and \(0 &lt; c &lt; d\), then \(ac &lt; bc &lt; bd\). If the base of a rectangle measures between \(4.9\) and \(5.1\) m and the height between \(1.9\) and \(2.1\) m, the area lies between \(9.31\) and \(10.71\) m².</p>
+<p><strong>Squaring: only between nonnegative numbers.</strong> There the order is preserved in both directions: \(a &lt; b \Leftrightarrow a^2 &lt; b^2\). The forward direction is the previous case with \(c = a\) and \(d = b\) (if \(a = 0\) it just says that \(b^2\) is positive). For the way back: if we had \(a \geq b\) we would have \(a^2 \geq b^2\). With negative numbers it does not work: \(-3 &lt; 2\), but \(9 > 4\).</p>
+<p><strong>Taking reciprocals: between positive numbers, the inequality reverses.</strong> If \(0 &lt; a &lt; b\), dividing both sides by \(ab\), which is positive, leaves \(\frac{1}{b} &lt; \frac{1}{a}\). The larger the denominator, the smaller the fraction.</p>
+<p>Finally, a method for <em>proving</em> an inequality: bring everything to one side and look at the sign. For example, for all \(a\) and \(b\) we have \(a^2 + b^2 \geq 2ab\), because the difference is a square:</p>
+\[ a^2 + b^2 - 2ab = (a - b)^2 \geq 0 \]
+<p>Equality holds only when \(a = b\).</p>
+</section>

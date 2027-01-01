@@ -1,0 +1,537 @@
+1	Mathematics Manual · Part I · Chapter 8
+2	Coordinate plane and line
+3	A point is a pair of numbers, a line is an equation of first degree. With this dictionary a question in geometry becomes a computation, and a computation becomes a picture. Here the dictionary is built one entry at a time, and for each entry you see why it is right.
+4	What it is for
+5	In the geometry of Chapter 7 each problem needs its own idea: a construction, two triangles to compare. In algebra the method is almost always the same, but there is nothing to see. Coordinates connect the two.
+6	In one direction, geometry becomes computation. In Chapter 7, showing that the three altitudes of a triangle pass through one point took a trick. With coordinates a computation of a few lines is enough (section 4.3). In the other direction, algebra becomes visible. A system of two linear equations has one solution, none, or infinitely many, and never two: they are two lines, and two lines can do nothing else.
+7	Where it is used later: conics (Chapter 9) are equations built with the distances of sections 1.2 and 4.1; transformations of graphs (Chapter 10) start from section 4.4; vectors and space (Chapter 14) add one coordinate; the derivative (Chapter 17) is a slope, the one of section 2.1.
+8	Prerequisites
+9	From [[Chapter 4]] you need equations, inequalities and linear systems. From [[Chapter 5]], radicals. From [[Chapter 7]], the angles formed by a transversal, the Pythagorean theorem and similar triangles. Then five questions. What counts is the reason.
+10	Why is the distance between two points computed with a square root, and why does it not matter which of the two you start from?
+11	Why is the slope of a line the same, whichever pair of points you use to compute it?
+12	Why do the pairs that solve $1$ fill exactly a line, with no points extra and no points missing?
+13	Why do two perpendicular lines have slopes whose product is $1$?
+14	In the formula for the distance from a point to a line, where does $1$ come from?
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 1.2, 2.1, 2.2, 2.7 and 4.1.
+16	In this chapter
+17	[[Coordinates]]
+18	[[The line]]
+19	[[Several lines]]
+20	[[Using coordinates]]
+21	[[Common mistakes]]
+22	[[Exercises]]
+23	[[Summary sheet]]
+24	[[Final test]]
+25	#Coordinates
+26	#Points and pairs of numbers
+27	On a line, once the origin and the unit are chosen, a point is a number. In the plane you need two. Take two perpendicular number lines that cross at their zeros: the **x-axis** and the **y-axis**. The crossing point is the **origin** $1$.
+28	Given a point $1$, the vertical line through $2$ cuts the x-axis in a single point, that is, in a number: it is the **x-coordinate** (or abscissa) of $3$. The horizontal line through $4$ cuts the y-axis at another number, the **y-coordinate** (or ordinate). Conversely, given two numbers, the vertical line drawn from the first and the horizontal line drawn from the second meet in one point and only one. So every point has its pair, and every pair has its point.
+29	The condition $1$ leaves a vertical line, the condition $2$ a horizontal line. Together they leave a single point. With the two numbers swapped you end up at a different point.
+30	The plane is therefore the Cartesian product $1$ promised in Chapter 1, section 2.4: the grid of pairs, filled in until there are no holes. All the real numbers are needed. With fractions alone some points would be left out, for example the one on the x-axis at distance $2$ from the origin (Chapter 5, section 1.2).
+31	We write $1$, with the x-coordinate first. When there are decimals, the two coordinates are separated by a semicolon, which avoids any confusion: $2$.
+32	The axes divide the plane into four **quadrants**, numbered counterclockwise starting from the one where both coordinates are positive. Points on the axes belong to no quadrant.
+33	#Distance
+34	How far apart are $1$ and $2$? Coordinates measure only horizontally and vertically, while $3$ is slanted. But a slanted segment is the hypotenuse of a triangle with legs parallel to the axes.
+35	The horizontal leg goes from $1$ to 5, the vertical one from 1 to 7.
+36	The horizontal leg has length $1$, the vertical one $2$. By the Pythagorean theorem (Chapter 7, section 4.2) $3$.
+37	With letters the legs are $1$ and $2$. In the formula the absolute values disappear: two opposite numbers have the same square. This is also why it does not matter which point you start from.
+38	Distance between two points
+39	It is the Pythagorean theorem, with the legs measured along the axes.
+40	If the two points have the same y-coordinate the triangle is flattened, but the formula still holds: what is left is $1$, that is, $2$ (Chapter 5, section 2.1).
+41	Two warnings.
+42	**The two axes need the same unit.** If there are hours horizontally and euros vertically, the length of a slanted segment means nothing.
+43	**It often pays to stop at the square.** To find out whether a triangle is right, compare $1$, $2$ and $3$ (the converse of the Pythagorean theorem, Chapter 7, section 4.3); the square roots are not needed.
+44	#The midpoint, and points that divide a segment
+45	On the number line, to get halfway between $1$ and $2$ you start from $3$ and cover half the way:
+46	It is the average. In the plane you do the same computation one axis at a time. This is allowed by the intercept theorem (Thales; Chapter 7, section 5.1): the vertical lines through the points of a segment are parallel, so they cut off on the x-axis pieces in the same ratio as those of the segment. The horizontal lines do the same on the y-axis.
+47	$1$ divided into three equal parts. From $2$ to $3$ you move 6 horizontally and 3 vertically; each third of the segment corresponds to a third of 6 and a third of 3.
+48	Midpoint
+49	The average of the x-coordinates and the average of the y-coordinates.
+50	For a point at any other fraction $1$ of the way from $2$ to $3$, start from $4$ and add the fraction $5$ of the displacement:
+51	With $1$ you are at $2$, with $3$ at $4$, with $5$ at the midpoint. In the figure $6$ and $7$: with $8$ you find $9$. If $10$ takes all values, including negative ones or ones greater than 1, you get all the points of the line $11$.
+52	**The centroid.** In a triangle the centroid lies two thirds of the way along each median, starting from the vertex (Chapter 7, section 5.5). The median from $1$ ends at the midpoint of $2$, so the x-coordinate of the centroid is
+53	The result treats $1$, $2$ and $3$ in the same way. Starting from $4$ or from $5$ you would therefore find the same point: this is another proof that the three medians meet.
+54	#The area of a triangle from its coordinates
+55	“Base times height divided by two” is awkward when the triangle sits at a slant: the base has to be computed, and the height is unknown. There is another way. Enclose the figure in a rectangle with sides parallel to the axes, and remove what is left over.
+56	Only the shape matters, not the position. To go from $1$ to $2$ you move $3$ horizontally and $4$ vertically; to go from $5$ to $6$, $7$ and $8$:
+57	The triangle $1$ is half of the parallelogram built on these two displacements.
+58	The parallelogram sits in a rectangle with base $1$ and height $2$. What is left over is two triangles of area $3$, two of area $4$ and two rectangles of area $5$.
+59	Area of a triangle
+60	where $1$ and $2$ are the displacements from one vertex to the other two.
+61	The absolute value is needed because swapping $1$ and $2$ changes the sign of the number $3$. It is positive when $4$, $5$, $6$ follow one another counterclockwise, as in the figure.
+62	**Example.** $1$, $2$, $3$. The displacements are $4$ and $5$, so the area is $6$.
+63	The figure covers the case where $1$ are positive. The formula always holds, and the proof that does not depend on the drawing comes in section 4.1.
+64	The number $1$ is the same one that decides whether a linear system has exactly one solution (Chapter 4, section 4.6). Here it says whether the triangle really exists: when it is zero, the area is zero.
+65	Three collinear points
+66	$1$, $2$ and $3$ lie on the same line **if and only if** $4$.
+67	It is a test without divisions, so it also works when the points are stacked vertically.
+68	#An equation describes a set of points
+69	The condition $1$ is true for the points of one line and false for all the others. Every equation in $2$ and $3$ does the same: it splits the plane into the points that satisfy it and those that do not. The set of the former is called the **graph** of the equation.
+70	Take $1$. By section 1.2, $2$ is the square of the distance of $3$ from the origin. So the equation says “the point is at distance 5 from $4$”: it is a circle.
+71	$1$ lies on the circle, because $2$. $3$ does not: $4$, and indeed it is closer to the origin.
+72	Equation of a figure
+73	An equation is **the equation of a figure** when two things hold:
+74	1. every point of the figure satisfies the equation;
+75	2. every point that satisfies the equation lies in the figure.
+76	These are the two inclusions needed to say that two sets are equal (Chapter 1, section 2.3). One alone is not enough. All the points that satisfy $1$ lie on the circle, but the point $2$ of the circle does not satisfy it: it is the equation of the upper half.
+77	A graph is not always a single curve:
+78	$1$ gives the two axes together, because a product is zero when one of the factors is zero;
+79	$1$ gives one point, the origin;
+80	$1$ gives no points at all.
+81	It also matters where you look for the solutions. On the number line $1$ is a point. In the plane it is a line, because $2$ is left free.
+82	To find out whether a point lies on a figure you do not need the drawing: substitute the coordinates into the equation.
+83	#The line
+84	#Slope
+85	A road with a “12%” sign climbs 12 meters for every 100 meters measured horizontally. For a line in the plane you do the same: take two of its points and divide the vertical displacement by the horizontal one. Displacements are written with $1$ (“delta”, the D of difference).
+86	Starting from $1$ instead of $2$ changes the sign of both numerator and denominator, and the ratio stays the same.
+87	The definition has a weak point, though: the two points were chosen. Would two other points give the same number? On a curve, no. On a line, yes, and the reason is similarity.
+88	Two pairs of points on the same line. The triangles have different sizes and the same shape: $1$ and $2$ are the same ratio.
+89	The two triangles have a right angle. The horizontal legs are parallel, so they form equal angles with the line (Chapter 7, section 2.1). Two triangles with two equal angles are similar (Chapter 7, section 5.2), and in similar triangles the ratios of corresponding sides are equal. The sign is the same too: the equal angles open on the same side of the horizontal, so moving to the right the line goes up in both triangles, or down in both.
+90	Slope
+91	It is the same for every pair of points on the line, and it is **how much $1$ changes when $2$ increases by 1**. Books also call it the __gradient__.
+92	The second reading comes from the first with $1$: in that case $2$.
+93	One step to the right corresponds to $1$ steps vertically. Positive: the line goes up. Zero: it is horizontal. Negative: it goes down.
+94	A vertical line has $1$ and you cannot divide: **a vertical line has no slope**. This is not slope zero, which is the slope of a horizontal line.
+95	If the axes have the same unit, slope 1 means equal legs, that is, 45°. But the slope is not an angle and does not behave like one. Doubling 45° gives a vertical line, which has no slope, while doubling the slope 1 gives 2. The exact link between the two is the tangent, in Chapter 12, section 3.7.
+96	What condition do the points of a line share? Take a line $1$ that is not vertical. It cuts the y-axis in a single point, $2$: the number $3$ is called the **y-intercept**. Let $4$ be its slope. By section 1.5 there are two things to show.
+97	**Every point of the line satisfies $1$.** Let $2$ be a point of $3$ other than $4$. The slope computed between $5$ and $6$ must be $7$, as for any other pair:
+98	The point $1$ was excluded only to avoid dividing by zero, and it satisfies the equation too: $2$.
+99	**Every solution of $1$ lies on the line.** This is the half that is usually skipped. Let $2$ be a pair that satisfies the equation. The vertical line through $3$ meets $4$ in a single point, and that point, by what we have just seen, is at height $5$. Our pair is on the same vertical line and at the same height: it is exactly that point.
+100	The line $1$ and the vertical line $2$. At that x-coordinate there is only one right height, $3$. Higher up and lower down the equation is false.
+101	One question remains. If you start from the equation, with any two numbers $1$ and $2$, are you sure that the graph is a line? Yes. Take the line through the points $3$ and $4$: it has slope $5$ and cuts the y-axis at $6$. By what we have just proved, its points are exactly the solutions of the equation.
+102	Equation of a non-vertical line
+103	$1$ is the height at which the line cuts the y-axis, $2$ is the slope. Every point of the line satisfies the equation, and every solution is a point of the line.
+104	Once you know it is a line, two points are enough to draw it. For $1$: $2$ and $3$. A third point serves only as a check.
+105	If $1$ the line passes through the origin and the equation is $2$: the direct proportionality of Chapter 0, section 5.1. The constant of proportionality is the slope.
+106	#Linear growth
+107	In Chapter 0, section 6.7, a capital of €1,000 at simple interest earned €40 a year. After $1$ years the capital is $2$: a line, with $3$ and $4$. Now the two numbers have a concrete meaning. $5$ is the **starting value**, $6$ is **the increase at each step**.
+108	Two deals: €1,000 earning €40 a year, €1,200 earning €20. The one that starts lower but climbs faster sooner or later catches up with the other. The units on the two axes are different, and the vertical axis starts at €900.
+109	The true points are those of the whole years; the line joins them to show the trend. Note that $1$ has a unit of measure, euros per year, while $2$ is in euros.
+110	What sets this kind of growth apart from the others? Going from $1$ to $2$, the value changes by
+111	and $1$ has disappeared: the increase depends on the step, not on where you are. The converse also holds. If the increase is always $2$ times the step, the slope between any two points of the data is $3$, and the points lie on a line.
+112	Recognizing linear growth
+113	**Equal steps give equal increases.** If the steps are not equal, check that the ratio $1$ is constant.
+114	With compound interest at 4%, instead, the increases in the first three years are €40, €41.60 and €43.26. Equal steps, different increases: those points do not lie on a line. Chapter 11 deals with this.
+115	Linear does not mean proportional. Temperature in degrees Fahrenheit is linked to temperature in Celsius by a line: water freezes at 0&nbsp;°C and 32&nbsp;°F, and boils at 100&nbsp;°C and 212&nbsp;°F. The slope is $1$, so $2$. 10&nbsp;°C corresponds to 50&nbsp;°F, 20&nbsp;°C to 68&nbsp;°F: doubling the Celsius value does not double the Fahrenheit value, because $3$ is not zero.
+116	A note on the word. At university “linear” will mean only the case $1$, and $2$ will be called affine. Until then the manual follows common usage.
+117	#The line through a point and the line through two points
+118	A point and a slope determine a line. If $1$ lies on the line and the slope is $2$, another point $3$ of the line must give $4$. Multiplying by $5$:
+119	Line through a point, with given slope
+120	It is the definition of slope, written without dividing. This way it also holds for the point $1$.
+121	It really is a line, and it is the right one: moving $1$ to the right side gives $2$, which has slope $3$, and at $4$ gives $5$.
+122	**Two points.** Compute the slope and you are back to the previous case. For $1$ and $2$:
+123	**Check** with the point not used: $1$.
+124	Many books give a special formula for the line through two points:
+125	It is the same computation written all at once. It has a flaw: it cannot be used if the two points have the same x-coordinate or the same y-coordinate. Cross-multiplying removes the flaw:
+126	It is the collinearity condition of section 1.4, with $1$ in place of $2$: $3$ lies on the line $4$ when $5$, $6$ and $7$ are collinear.
+127	#Vertical lines and general form
+128	A vertical line cannot be written as $1$: it has no slope, and a single $2$ goes with infinitely many $3$. Its equation is $4$.
+129	Is there a way of writing that covers all lines? $1$ can be rewritten as $2$, and $3$ can be rewritten as $4$. Both have the form $5$.
+130	Conversely, an equation $1$, with $2$ and $3$ not both zero, is always a line:
+131	if $1$ you get $2$, a line with slope $3$;
+132	if $1$ then $2$, and you get $3$, a vertical line.
+133	General form
+134	with $1$ and $2$ not both zero. Every line has an equation of first degree, and every equation of first degree in $3$ and $4$ is a line. If $5$ the slope is $6$.
+135	This is why equations of first degree are also called __linear__.
+136	The general form is not unique. $1$ and $2$ are the same line, because the second is the first multiplied by $3$. This is the only way it can happen. If two equations give the same non-vertical line, the slope and the y-intercept agree: $4$ and $5$. Then the second equation is the first multiplied by $6$. For vertical lines the same reasoning works with $7$.
+137	To draw a line in general form, the two most convenient points are the ones on the axes. In $1$, with $2$ you get $3$ and with $4$ you get $5$. Dividing everything by 12 you can read them off directly: $6$.
+138	#Parallel lines
+139	Do the lines $1$ and $2$ meet? At a common point the same $3$ gives the same height on both: $4$, that is,
+140	If $1$ you can divide: there is one solution, and the lines meet in one point.
+141	If $1$ what is left is $2$. With $3$ there is no solution: the lines are parallel. With $4$ they are the same line.
+142	The geometric reason lies in the vertical gap between the two lines, measured one vertical at a time. It equals $1$: if the slopes are equal it does not depend on $2$.
+143	On the left the slopes are equal and the gap is always 2. On the right the slopes are $1$ and 1: at each step the gap shrinks by $2$, so sooner or later it reaches zero.
+144	Parallel lines
+145	Two distinct non-vertical lines are parallel **if and only if** they have the same slope. Vertical lines are parallel to one another.
+146	In general form, for all lines: $1$.
+147	The second condition is the first without divisions: $1$ is equivalent to $2$. It also covers vertical lines. If $3$ what is left is $4$, and since $5$ we must have $6$: the other one is vertical too. Once again it is the number that decides whether a system has exactly one solution.
+148	To write the parallel to $1$ through $2$ you do not need to find the slope. Keep $3$ and $4$, which alone determine it, and look for the number on the right: $5$. The line is $6$.
+149	#Perpendicular lines, and why $1$
+150	A line $1$ has slope $2$. What is the slope of its perpendicular? A right angle is a rotation by 90°: let us rotate the line, and with it the triangle that measures its slope.
+151	The same triangle, before and after a rotation by 90° about $1$. The horizontal leg, of length 4, becomes vertical. The vertical one, of length 2, becomes horizontal and ends up on the left.
+152	Along $1$ you go 4 to the right and 2 up. Along $2$ you go 4 up and 2 to the left, that is, $3$ horizontally. The slopes are $4$ and $5$.
+153	In general the rotation takes the displacement $1$ to $2$. If $3$ is neither horizontal nor vertical:
+154	“Flip it and change the sign” is two facts with two causes. It flips because the legs swap roles. The sign changes because one of the two legs ends up on the opposite side: if one line goes up to the right, the other goes down.
+155	**The converse also holds.** If $1$, the line $2$ has slope $3$, the same as the perpendiculars to $4$. So $5$ is parallel to one of them, or coincides with it, and forms a right angle with $6$.
+156	Perpendicular lines
+157	Two lines with slopes $1$ and $2$ are perpendicular **if and only if** $3$.
+158	In general form, for all lines: $1$.
+159	The first condition says nothing about the pair made of a horizontal and a vertical line: they are perpendicular, but the vertical line has no slope. The second one covers them. With $1$ and $2$ the product is $3$, and setting it equal to $4$ gives $5$. If instead $6$ what is left is $7$ with $8$, so $9$: the first line is vertical and the second horizontal.
+160	Two useful facts follow.
+161	The perpendiculars to $1$ are the lines $2$: swap the coefficients and change one sign. The one through $3$ to $4$ is $5$.
+162	Moving by $1$ horizontally and by $2$ vertically, you move **perpendicularly** to the line $3$. That direction has slope $4$, which multiplied by $5$ gives $6$. If one of the two coefficients is zero, the displacement is horizontal and the line is vertical, or the other way around.
+163	So the coefficients $1$ and $2$ have a geometric meaning: they give the direction perpendicular to the line. We will need this for the distance, in section 4.1.
+164	#Several lines
+165	#Intersections and systems
+166	A point lies on two lines when it satisfies both equations. So finding the intersection and solving the system (Chapter 4, part 4) are the same operation.
+167	The two deals of section 2.3 become equal when $1$, that is, $2$: after ten years both are worth €1,400. Before that the second is better, afterward the first.
+168	Coordinates also explain what the elimination method does. Take the system
+169	Adding the two equations cancels $1$: $2$, that is, $3$. Subtracting the second from three times the first cancels $4$: $5$, that is, $6$. But $7$ and $8$ are lines too.
+170	Elimination replaces two slanted lines with a vertical one and a horizontal one through the same point. From those the coordinates can be read off.
+171	Why does the line obtained pass exactly through the intersection? At that point both equations are true. If both are true, so is their sum, or the sum of two multiples of them. The vertical and horizontal lines found are two cases of a much larger family, which is the subject of the next section.
+172	To find out whether three lines pass through the same point, intersect the first two and check whether the point found satisfies the third equation.
+173	#Families of lines
+174	A set of lines that depends on a number is called a **family of lines**. There are two types.
+175	**Parallel family:** all the lines parallel to a given line. For example $1$, one line for each $2$.
+176	**Concurrent family:** all the lines through a point $1$, called the **base point**. These are the lines $2$, one for each $3$, plus the vertical line $4$, which no $5$ produces.
+177	The second type can also be described without knowing the base point, starting from two of its lines. Write them as $1$ and $2$, where $3$ and $4$ are the two left-hand sides, and consider all the combinations
+178	with $1$ and $2$ (“lambda” and “mu”) numbers not both zero.
+179	**Each one passes through the base point.** There $1$ and $2$ are zero, and $3$.
+180	**Each one really is a line.** It is an equation of first degree, unless both $1$ and $2$ disappear. That would require proportional coefficients, that is, two parallel lines, while ours meet.
+181	**All of them are there.** Take any line through the base point, and another point $1$ on it. Let $2$ and $3$ be the values of the two expressions at $4$. With $5$ and $6$ the equation is satisfied at $7$ as well: that combination passes through the base point and through $8$, so it is the chosen line.
+182	Family generated by two lines
+183	If $1$ and $2$ meet in a point, the lines through that point are exactly the lines $3$.
+184	The last argument is also a method. Let us find the line through $1$ and through the intersection of $2$ and $3$, without computing the intersection. At $4$ the first expression equals $5$, the second $6$. So $7$ and $8$:
+185	**Check:** at $1$ we get $2$, at $3$ we get $4$.
+186	**Reading a family already written.** The equation $1$ is a different line for each $2$. What do these lines have in common? Separate what contains $3$ from what does not:
+187	If both parentheses are zero, the equation is true whatever $1$ is. From $2$ and $3$ we find $4$: this is the base point.
+188	Some lines of the family, with their $1$. In red, dashed, $2$: as $3$ grows the lines get closer to it, but no $4$ produces it.
+189	The dashed line is missing because getting it would require the first piece to have coefficient zero, while here its coefficient is always 1. In a problem with a parameter this is a solution that can get lost: it pays to check it separately.
+190	If the two parentheses give two parallel lines, the base point does not exist, and the family is a parallel one.
+191	#Half-planes and inequalities in two unknowns
+192	A line divides the plane into two parts, called **half-planes**. In the figure of section 2.2, on the vertical line at x-coordinate $1$ the line is at height $2$. The points of that vertical line with larger $3$ are above, those with smaller $4$ are below. This holds on every vertical line, so $5$ is the half-plane above the line and $6$ the one below.
+193	If the inequality is written in another form, solve for $1$, remembering that dividing by a negative number reverses the sign (Chapter 4, section 3.2):
+194	There is a shortcut. All the points of the same half-plane make the inequality true, or all make it false. So **it is enough to test one point**, as long as it is not on the line. The origin is the most convenient: $1$ is true, so the solution is the half-plane containing the origin. Here a single example is a proof, because it has already been proved that the other points behave the same way.
+195	Inequality of first degree in two unknowns
+196	The solutions are one of the two half-planes separated by the line obtained by putting $1$ in place of the inequality sign. To find out which, test a point. With $2$ and $3$ the line is included, with $4$ and $5$ it is not.
+197	An excluded line is drawn dashed.
+198	When there is more than one condition, the good points are the intersection of the half-planes.
+199	Four conditions: $1$, $2$, $3$, $4$. The solutions are the points of the quadrilateral, boundary included.
+200	The vertices are found by intersecting the lines two at a time: $1$, $2$, $3$, $4$. Take care to pick the right pairs. The lines $5$ and $6$ also meet, at $7$, but that point does not satisfy the fourth condition.
+201	#The best point of a region
+202	A workshop makes tables and bookcases. A table takes 1 panel and 3 hours of work, a bookcase 2 panels and 2 hours. There are 8 panels and 12 hours available. A table brings in €50, a bookcase €40. How many pieces of each kind is it best to make?
+203	With $1$ tables and $2$ bookcases the constraints are those of the previous figure. The profit is $3$. The points that give the same profit $4$ lie on the line $5$, and as $6$ varies these lines form a parallel family.
+204	The higher the profit, the farther the line is from the origin. The last one that still touches the region touches it at the vertex $1$.
+205	That the maximum is at a vertex does not depend on these numbers. Moving by $1$ times $2$, the profit changes by $3$: along a line it always increases in the same direction, or else it is constant. So from an interior point you can walk, never losing profit, until you reach the boundary, and then along the side to a vertex. For every point of the region there is therefore a vertex that brings in at least as much, and it is enough to compare the vertices:
+206	Vertex
+207	It is best to make 2 tables and 3 bookcases. The argument holds for a region closed on all sides: if it is open, the profit could grow without end. And if the best vertex did not have integer coordinates, another search would be needed, because half a table cannot be sold. Problems like this, with thousands of unknowns, are the subject of __linear programming__.
+208	#Using coordinates
+209	#Distance from a point to a line
+210	How far is $1$ from the line $2$ with equation $3$? The distance is the length of the perpendicular segment $4$, and it is the shortest path: for any other point $5$ of $6$, $7$ is the hypotenuse of the right triangle $8$, so it is longer than $9$.
+211	We could write the perpendicular through $1$, intersect it with $2$ and compute the distance from $3$. That works, but the computation has to be redone every time. Let us start instead from an easier segment, the **vertical** one. The point $4$ of $5$ below $6$ has x-coordinate 3, and $7$ gives $8$. So $9$.
+212	The distance is shorter than the vertical segment. By how much? The slope of the line tells us.
+213	In yellow the slope triangle of $1$: 8 horizontally, 6 vertically, 10 along the line. In red the distance triangle. They have the same angle at $2$.
+214	Both are right triangles, one at $1$ and one at $2$. At $3$ they have vertical angles, which are therefore equal. The triangles are similar. $4$ is the side opposite the angle at $5$, and in the yellow triangle the side opposite that angle is the horizontal leg. The two hypotenuses are $6$ and the piece of the line. Then
+215	With letters we can take the slope triangle with horizontal leg 1. The vertical leg has length $1$ and the hypotenuse $2$. The vertical segment from the point $3$ to the line has length $4$. Therefore:
+216	To switch to the general form, put in $1$ and $2$:
+217	On dividing, $1$ cancels.
+218	Distance from a point to a line
+219	The numerator comes from the vertical segment, the denominator from the tilt of the line.
+220	With a vertical line the argument cannot be made, because $1$. The formula, however, gives $2$, which is the correct distance from $3$.
+221	**Check** on the example: $1$.
+222	**A second way, which also finds $1$.** The number $2$ is zero on the line, and its sign says which side the point is on (3.3). Start from $3$ and walk perpendicularly to $4$, that is, in the direction $5$ of section 2.7. After $6$ times that displacement we are at $7$, and there the expression equals
+223	We reach $1$ when this number becomes zero:
+224	The path has length $1$, which is again the distance formula, this time with no cases to separate. In the example $2$, and $3$ is $4$.
+225	**Distance between two parallel lines.** Write them with the same $1$ and $2$: $3$ and $4$. A point of the second has $5$, so its distance from the first is
+226	**The area of a triangle, without a drawing.** This is the proof postponed from section 1.4. Move $1$ to the origin: the other two vertices are $2$ and $3$. The base from the origin to $4$ has length $5$ and lies on the line $6$. The height is the distance of $7$ from this line:
+227	No sign of the coordinates was used, so the formula holds in every position.
+228	#Perpendicular bisector, angle bisectors
+229	Two loci of Chapter 7, section 1.5, are defined by an equality of distances. Now distances are formulas, and the equality becomes an equation.
+230	**The perpendicular bisector of a segment** is the set of points equidistant from its endpoints. For $1$ and $2$ write $3$:
+231	On expanding, $1$ and $2$ appear on both sides and cancel. This is why the locus is a line and not a curve:
+232	The points of the line $1$ are at the same distance from $2$ and from $3$. For $4$ both distances are $5$.
+233	**Check:** the midpoint $1$ lies on the line, and the slope $2$ is perpendicular to that of $3$, which is $4$. With letters you can see that it is always so. What is left is $5$, and the two coefficients are, apart from the 2, the displacement from $6$ to $7$: by section 2.7 the line is perpendicular to $8$.
+234	**The bisectors of the angles between two lines** are made of the points equidistant from the two lines. Take the x-axis, that is, $1$, and the line $2$:
+235	Two numbers have the same absolute value when they are equal or opposite. From $1$ we get $2$, from $3$ we get $4$.
+236	Two lines form four angles, equal in pairs. There are two bisectors, perpendicular to each other. The point $1$ is at distance 2 from each of the two lines.
+237	The bisector does not have the average slope: between 0 and $1$ the average is $2$, while the bisector has $3$. What is halved is the angle, not the slope.
+238	That the bisectors are always perpendicular can be checked once and for all. Divide the equations of the two lines by $1$ and by $2$, so that $3$ and $4$. The distances are then $5$ and $6$, and the bisectors are
+239	The perpendicularity condition requires the sum $1$ to be zero. By the “sum times difference” product it equals $2$.
+240	To find out which of the two is needed, look at the signs of the expressions. In the angle between the positive x half-axis and the line $1$ both $2$ and $3$ are positive, so the equation without a change of sign applies: $4$.
+241	#Proving geometry with algebra
+242	When the vertices have coordinates written with letters, one computation holds for all figures of that type at once. Here are two cases.
+243	**The midpoints of the sides of any quadrilateral form a parallelogram.**
+244	The quadrilateral $1$ has nothing regular about it. The one formed by the midpoints has parallel opposite sides, and its diagonals meet at their midpoint.
+245	Take the midpoints of $1$ and of $2$, which are two opposite vertices of the inner quadrilateral, and compute the point halfway between them. Its x-coordinate is
+246	The four letters play the same role. Starting from the other two midpoints, those of $1$ and $2$, gives the same number, and the same happens with the y-coordinates. So the two diagonals of the inner quadrilateral have the same midpoint, and a quadrilateral whose diagonals bisect each other is a parallelogram (Chapter 7, section 3.1).
+247	**The three altitudes of a triangle pass through one point.**
+248	Here it pays to choose the axes. The triangle is given, but we are the ones who place the axes, wherever convenient: distances, parallel lines and right angles do not change if the reference system is moved or turned. Put the x-axis along $1$ and the y-axis through $2$. The vertices become $3$, $4$, $5$, with $6$.
+249	The altitude from $1$ lies on the y-axis. It remains to see where the other two cut it. In the drawing $2$, $3$, $4$.
+250	The altitude from $1$ is perpendicular to $2$, so it is the y-axis, $3$.
+251	The altitude from $1$ is perpendicular to $2$. The displacement from $3$ to $4$ is $5$, so by section 2.7 the line has the form $6$. It passes through $7$ if $8$.
+252	This line cuts the y-axis where $1$, that is, at $2$.
+253	For the altitude from $1$ the computation is the same with $2$ and $3$ swapped. It cuts the y-axis at $4$: the same number.
+254	So the three altitudes pass through $1$, the orthocenter. In the drawing it is $2$. In Chapter 7, section 6.6, we needed the idea of a larger triangle. Here the idea is the choice of axes, and the computation also says where the point falls.
+255	You may choose the axes, not the figure.
+256	Putting $1$ above the midpoint of $2$ would make the computations shorter, but would prove the theorem only for isosceles triangles.
+257	#Translations and symmetries in coordinates
+258	The movements of Chapter 7, part 7, become rules on pairs. The **translation** that moves everything by $1$ to the right and by $2$ upward takes $3$ to $4$.
+259	In a **symmetry** about a point, the point is halfway between $1$ and its image $2$. If the center is $3$, from $4$ we get $5$, and in the same way $6$. In a symmetry about a vertical line $7$ this happens only horizontally: $8$.
+260	The least predictable case is the symmetry about the line $1$.
+261	In the symmetry about the line $1$ the two coordinates are swapped: $2$ goes to $3$.
+262	To prove that the image of $1$ is $2$ we check two things. The midpoint $3$ has equal coordinates, so it lies on the line. The slope of the segment is $4$, so the segment is perpendicular to the line, which has slope 1. If $5$ the point is already on the line, and stays put.
+263	Movement
+264	$1$ goes to
+265	Translation by $1$ and $2$
+266	Symmetry about the x-axis
+267	Symmetry about the y-axis
+268	Symmetry about the origin
+269	Symmetry about the point $1$
+270	Symmetry about $1$
+271	Symmetry about $1$
+272	Rotation by 90° counterclockwise about $1$
+273	The last row is the rotation of section 2.7. All these movements preserve distances. In a translation the differences $1$ and $2$ do not change; in the other cases at most they change sign, or are swapped, and the sum of their squares stays the same.
+274	For the symmetry about an arbitrary line, use the path of section 4.1: with $1$ you arrive at $2$, with $3$ you arrive on the other side. The image of $4$ in the line $5$ is $6$.
+275	**What happens to the equation.** Move the line $1$ by 3 to the right and by 1 upward. What is the equation of the moved line?
+276	A point $1$ lies on the moved line if the point it comes from, $2$, lies on the starting one.
+277	The equation we know talks about the starting points. A point $1$ of the moved line comes from $2$, and it is the latter that must satisfy $3$. So $4$.
+278	Equation of a translated figure
+279	To move a figure by $1$ to the right and by $2$ upward, put $3$ in place of $4$ and $5$ in place of $6$ in the equation.
+280	The minus sign is there because you go back, to the starting point.
+281	This holds for any figure, not only for lines: the argument does not use the form of the equation. Chapter 10 will build transformations of graphs on it. And the formula $1$ of section 2.4 can be reread this way: it is the line $2$, carried from the origin to the point $3$.
+282	In the same way, swapping $1$ and $2$ in an equation gives the figure symmetric about $3$. From $4$ we get $5$, that is, $6$: the slope is flipped but does not change sign, because this is a symmetry and not a rotation.
+283	#Common mistakes
+284	Mixing up the order of the points in the slope
+285	Wrong
+286	For $1$ and $2$: $3$
+287	Right
+288	How to notice: going from $1$ to $2$ you move right and go down, so the slope is negative.
+289	Reading the slope off the general form
+290	$1$ has slope 3.
+291	$1$: the slope is $2$.
+292	How to notice: the line passes through $1$ and $2$, so it goes down. The coefficient of $3$ is the slope only when $4$ is alone.
+293	Doing half the job for the perpendicular
+294	The perpendicular to $1$ through the origin is $2$.
+295	It is $1$.
+296	How to notice: the product of the slopes must be $1$, and $2$. Changing only the sign gives the line symmetric about the x-axis.
+297	Giving slope zero to a vertical line
+298	The line through $1$ and $2$ has $3$, so $4$ and the equation is $5$.
+299	The slope does not exist. The equation is $1$.
+300	How to notice: both points must satisfy the equation, and $1$ does not satisfy $2$.
+301	Adding the legs instead of using Pythagoras
+302	How to notice: 14 is the route along the two legs. The straight one must be shorter.
+303	Using the difference in the midpoint
+304	Between $1$ and $2$: $3$
+305	How to notice: the y-coordinate of the midpoint must lie between 3 and 5. The half difference is half of the way, and still has to be added to the starting point.
+306	Using the distance formula on the wrong form
+307	Distance from $1$ to $2$: $3$
+308	The line is $1$: $2$
+309	How to notice: a point of the line must give zero. With $1$ the first numerator equals 6, the second 0.
+310	Choosing the half-plane from the inequality sign
+311	$1$: it says “less than”, so the points are below the line.
+312	$1$: the points are above.
+313	How to notice: the origin satisfies the inequality, and it is above the point $1$ of the line.
+314	Translating with the wrong sign
+315	$1$ moved 3 to the right becomes $2$.
+316	It becomes $1$.
+317	How to notice: the origin was on the line and must end up at $1$. Substitute that point into the new equation.
+318	#Exercises
+319	Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A drawing on squared paper, even a rough one, catches almost all sign errors.
+320	Level 1: mechanical
+321	What type of triangle is $1$, $2$, $3$? Compute its area in two ways.
+322	Solution
+323	Two sides are equal and $1$: it is an isosceles right triangle, with the right angle at $2$.
+324	First way, with the legs: $1$. Second way, with the displacements from $2$, $3$ and $4$: $5$.
+325	Given $1$ and $2$, find:|a) the midpoint of $3$|b) the point of the segment whose distance from $4$ is one third of $5$|c) the point $6$ such that $7$ is the midpoint of $8$|d) the centroid of the triangle with vertices $9$, $10$ and $11$
+326	a) $1$.
+327	b) The displacement from $1$ to $2$ is $3$, one third of it is $4$: we arrive at $5$.
+328	c) From $1$ repeat the same displacement: $2$.
+329	d) $1$.
+330	For which $1$ are the points $2$, $3$ and $4$ collinear? What is the area of the triangle when $5$?
+331	The displacements from the first point are $1$ and $2$. The condition is $3$, that is, $4$: $5$.
+332	With $1$ the area is $2$.
+333	Write the equation of the line:|a) through $1$ with slope 3|b) through $2$ and $3$|c) through $4$ and $5$|d) horizontal through $6$|e) cutting the axes at $7$ and $8$
+334	a) $1$, that is, $2$.
+335	b) $1$, so $2$, that is, $3$.
+336	c) $1$. The x-coordinates are equal: the slope does not exist.
+337	d) $1$.
+338	e) From $1$ to $2$ you go 2 to the right and 6 up: $3$.
+339	For the line $1$ find the slope and the intersections with the axes. Then write, without solving for $2$, the parallel and the perpendicular through $3$.
+340	Slope $1$. With $2$ we get $3$, with $4$ we get $5$.
+341	Parallel: $1$.
+342	Perpendicular: swap the coefficients and change one sign, $1$.
+343	Compute:|a) the distance from $1$ to the line $2$|b) the distance between the lines $3$ and $4$
+344	a) $1$.
+345	b) In general form: $1$ and $2$. The distance is $3$. It is not 10, which is the gap measured vertically.
+346	Draw the region of points satisfying $1$, $2$, $3$. Find its vertices and area. Which of these points belong to it: $4$, $5$, $6$, $7$?
+347	It is a triangle. The vertices are the intersections of the three lines two at a time: $1$, $2$, $3$.
+348	The base on the x-axis is 6, the height 4: area 12.
+349	$1$ yes. $2$ yes, it is on the boundary: $3$. $4$ no, because $5$. $6$ no, because the y-coordinate is negative.
+350	Level 2: reasoning
+351	What set of points of the plane does each condition describe?|a) $1$|b) $2$|c) $3$|d) $4$
+352	a) $1$ or $2$: two vertical lines.
+353	b) The coordinates have the same sign: the first and third quadrants, without the axes.
+354	c) It is the square of the distance from $1$. It is zero only at that point.
+355	d) $1$: the two lines $2$ and $3$ together.
+356	Which of these tables come from linear growth? For those, write the equation.
+357	I
+358	II
+359	III
+360	The steps in $1$ are not equal, so look at the ratios $2$.
+361	I: $1$, always 3. It is linear: $2$.
+362	II: $1$, always 2. The increases double, but the steps double too: it is linear, $2$.
+363	III: steps all equal to 1, increases 1, 2, 3. It is not linear.
+364	A candle burns at a steady rate. After one hour it is 17 cm tall, after three hours 13 cm. Write the height as a function of time. What do the slope and the intersections with the axes mean? With $1$ the formula gives a number: what is it worth?
+365	The slope is $1$: the candle loses 2 cm per hour. From $2$ we get $3$.
+366	The intersection with the vertical axis, 19 cm, is the initial height. The one with the time axis, $1$ hours, is the moment the candle runs out.
+367	With $1$ we get $2$, which means nothing. The line describes the candle only for $3$.
+368	For which $1$ are the lines $2$ and $3$ parallel? For which are they perpendicular?
+369	Parallel: $1$. It is zero for $2$ and for $3$.
+370	We must rule out that they coincide. With $1$ they are $2$ and $3$, with $4$ they are $5$ and $6$: in neither case is one a multiple of the other.
+371	Perpendicular: $1$, that is, $2$.
+372	The conditions without slopes avoid having to treat separately the cases in which a line is vertical.
+373	Three vertices of a parallelogram are $1$, $2$, $3$. Where can the fourth one be? Find all the possibilities, and say whether one of them gives a rectangle.
+374	The diagonals of a parallelogram have the same midpoint. So the sum of the coordinates of two opposite vertices equals that of the other two. The fourth vertex $1$ can be opposite to $2$, to $3$ or to $4$: there are three possibilities.
+375	Opposite to $1$: $2$.
+376	Opposite to $1$: $2$. Opposite to $3$: $4$.
+377	$1$ has slope $2$ and $3$ has slope $4$: the angle at $5$ is right. With $6$ the sides through $7$ are exactly $8$ and $9$, so we get a rectangle. In the other two cases one of those segments is a diagonal.
+378	The equation $1$ describes a family of lines. Find the base point, the vertical line of the family, the one through the origin, and the line through the base point that no $2$ produces.
+379	Separating $1$: $2$. The two parentheses are zero together at $3$: this is the base point.
+380	Vertical: $1$ is missing, so $2$ and the line is $3$, that is, $4$.
+381	Through the origin: the constant term is missing, so $1$ and the line is $2$, that is, $3$.
+382	The line $1$ is missing: to get it the first parenthesis would need coefficient zero.
+383	Recover the rule $1$ without rotating anything. On the lines $2$ and $3$, with $4$, take the points with x-coordinate 1 and apply the Pythagorean theorem to the triangle they form with the origin. Why does this route give both directions of the “if and only if” at once?
+384	The points are $1$ and $2$. The squares of the sides are $3$, $4$ and $5$.
+385	The angle at $1$ is right when the sum of the first two equals the third:
+386	Both directions are there because both the Pythagorean theorem and its converse hold, and the algebraic steps can also be followed backward.
+387	Find the errors.|a) The line with slope 2 makes with the x-axis an angle twice that of the line with slope 1.|b) $1$ and $2$ are the same line, because the coefficients of the second are double.|c) At $3$ the expression $4$ equals $5$, a negative number: so the point is below the line $6$.
+388	a) Slope 1 is an angle of 45°. Twice that is 90°, a vertical line, which has no slope. The line with slope 2 is slanted: its angle is greater than 45° and less than 90°.
+389	b) Doubling the first gives $1$, not 5. They have the same slope and no point in common: they are distinct parallel lines.
+390	c) From $1$ we get $2$: the point is above. The sign of the expression says which side you are on, but which side is the positive one depends on the sign of $3$.
+391	Find the point equidistant from $1$, $2$ and $3$. How far is it from each of them?
+392	It lies on the perpendicular bisector of $1$ and on that of $2$. When the squares of the distances are set equal, $3$ and $4$ cancel.
+393	From $1$: $2$, that is, $3$.
+394	From $1$: $2$, that is, $3$.
+395	Substituting, $1$: the point is $2$. Its distance from $3$ is $4$, and the same from the other two. It is the center of the circle through the three points.
+396	What figure is formed by the points at distance 2 from the line $1$? Write the equation.
+397	The condition is $1$, that is, $2$.
+398	A number with absolute value 10 is $1$ or $2$: $3$ or $4$.
+399	These are two lines parallel to the given one, one on each side. Whoever drops the absolute value without thinking finds only one.
+400	Level 3: challenge
+401	You want to go from $1$ to $2$, touching the x-axis on the way. At which point should you touch it so that the path is as short as possible? How long is it?
+402	Let $1$ be the reflection of $2$ in the x-axis. For every point $3$ of the axis $4$, so the path $5$ is as long as $6$.
+403	From $1$ to $2$ the shortest way is straight. The line $3$ has slope $4$, that is, $5$, and cuts the axis at $6$.
+404	The length is $1$, about 8.49. It is also the path light takes off a mirror.
+405	A show has tickets at €3 and at €5, and the takings are €47. How many tickets of each kind may have been sold? Interpret the solutions as points of a line. Then explain why the line $1$ passes through no point with integer coordinates.
+406	We look for the points with non-negative integer coordinates on the line $1$. Trying $2$ gives $3$.
+407	The slope is $1$: from one integer point you reach another by going 5 horizontally and 3 vertically. There are no smaller steps. If the displacement is $2$ then $3$, so 5 divides $4$, and since 5 and 3 have no common factors 5 divides $5$.
+408	The solutions are $1$, $2$ and $3$. The next one would have $4$.
+409	In $1$, with $2$ and $3$ integers, the left-hand side is a multiple of 3. 10 is not.
+410	Prove with coordinates that in every parallelogram the sum of the squares of the diagonals equals the sum of the squares of the four sides.
+411	Choose the origin at a vertex and the x-axis along a side: $1$, $2$, $3$. The fourth vertex is $4$, because $5$ is parallel and equal to $6$.
+412	Diagonals: $1$ and $2$. The cross terms are opposite, and the sum is $3$.
+413	Sides: two have length $1$, two have square $2$. The sum of the squares is $3$: the same.
+414	In a rectangle ($1$) the diagonals are equal, and we recover the Pythagorean theorem.
+415	#Summary sheet
+416	If the line under a rule no longer tells you anything, go back to the section shown.
+417	Pythagoras, with the legs parallel to the axes. (1.2)
+418	Half the way on each axis, by the intercept theorem. (1.3)
+419	$1$, and likewise $2$
+420	A fraction $1$ of the displacement. With every $2$: the whole line. (1.3)
+421	Centroid: average of the three vertices
+422	Two thirds of a median. (1.3)
+423	Area $1$
+424	Rectangle minus what is left over. Zero: collinear points. (1.4)
+425	Every point is a solution, every solution is a point. (1.5)
+426	Similar triangles: the same number for every pair of points. (2.1)
+427	$1$ height on the y-axis, $2$ increase at each step. (2.2)
+428	Linear: equal steps, equal increases
+429	The increase is $1$, whatever $2$ is. (2.3)
+430	The definition of slope without the division. (2.4)
+431	All lines, vertical ones too. Slope $1$. (2.5)
+432	Parallel: $1$, or $2$
+433	The gap does not change, so it never reaches zero. (2.6)
+434	Perpendicular: $1$, or $2$
+435	A rotation by 90° swaps the legs and reverses one of them. (2.7)
+436	$1$ is perpendicular to $2$
+437	Slopes $1$ and $2$. (2.7)
+438	Family: $1$
+439	Where $1$ and $2$ are zero, every combination is zero. (3.2)
+440	$1$: above the line
+441	One vertical at a time. To choose the side one point is enough. (3.3)
+442	The maximum is at a vertex
+443	Walk without losing to the boundary, then to a vertex. (3.4)
+444	The vertical segment, corrected with the slope triangle. (4.1)
+445	Perpendicular bisector: $1$
+446	The squares cancel and a line is left. (4.2)
+447	Angle bisectors: equal distances, two signs
+448	Two perpendicular lines, not the average slope. (4.2)
+449	Symmetry about $1$: $2$
+450	Midpoint on the line, slope $1$. (4.4)
+451	Translated figure: $1$ and $2$
+452	You go back to the starting point. (4.4)
+453	#Final test
+454	Twelve exercises, closed book and without a calculator, in 90 minutes. Each exercise is worth 1 point; where there are several questions, the point is split into equal parts. Where a reason is asked for, an answer without the reason is worth zero.
+455	**You move on to Chapter 9 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises, which you can ask me for.
+456	Given $1$ and $2$, find the distance $3$, the midpoint of $4$ and the point $5$ such that $6$ is the midpoint of $7$.
+457	a) Compute the area of the triangle with vertices $1$, $2$, $3$.|b) Are the points $4$, $5$, $6$ collinear?
+458	Write the line through $1$ and $2$ in the form $3$ and in general form. Where does it cut the axes?
+459	The slope of a line is computed by choosing two of its points. Explain why the result does not depend on the choice.
+460	Write the parallel and the perpendicular to the line $1$ through $2$.
+461	Explain with a drawing why the slopes of two perpendicular lines multiply to $1$. Which pair of perpendicular lines is left out of the rule?
+462	One tank holds 120 liters and loses 5 per minute. Another holds 30 and receives 4 per minute. When do they contain the same amount of water, and how much? When does the first one run empty?
+463	Find the base point of the family $1$ and the value of $2$ that gives the horizontal line.
+464	Compute the distance from $1$ to the line $2$ and find the reflection of $3$ in that line.
+465	Draw the region $1$, $2$, $3$, $4$ and find its vertices. What is the maximum value of $5$ on the region, and why is it enough to look at the vertices?
+466	Write the equation of the perpendicular bisector of the segment with endpoints $1$ and $2$. Which point of the x-axis is equidistant from $3$ and from $4$?
+467	Prove with coordinates that in a right triangle the median to the hypotenuse is half as long as the hypotenuse. Explain how you chose the axes.
+468	When you have finished the test, grade it with the [[solutions]], which are on a separate page.
+469	Mathematics Manual, Chapter 8. The results in the theory, the exercises and the test are checked by a program.
+470	Final test solutions
+471	Open only after you have finished the test. For each exercise you will find the solution and the section to review if you got it wrong.
+472	How to grade
+473	1 point per exercise, split equally among the questions. Where a reason is asked for, no point is given without it. Passing mark: 10 out of 12.
+474	Midpoint: $1$.
+475	$1$ is found by repeating from $2$ the displacement $3$: $4$.
+476	To review: 1.2 and 1.3. If you found $1$ as the midpoint, you used the half difference.
+477	a) The displacements from the first vertex are $1$ and $2$. Area $3$.
+478	b) The displacements from $1$ are $2$ and $3$: $4$. The points are collinear.
+479	To review: 1.4. Comparing the slopes works too: both are $1$.
+480	$1$. From $2$ we get $3$.
+481	In general form: $1$. It cuts the axes at $2$ and $3$.
+482	To review: 2.4 and 2.5. Check: $1$ satisfies the equation, $2$.
+483	For each pair of points draw the right triangle with legs parallel to the axes. The horizontal legs of two of these triangles are parallel, so they form equal angles with the line. The triangles also have a right angle, so they are similar, and the ratio of the vertical leg to the horizontal leg is the same.
+484	To review: 2.1. The reason to write is similarity. “Because the line is straight” is the right idea but it is not an explanation: zero points.
+485	Parallel: $1$, that is, $2$.
+486	Perpendicular: $1$, that is, $2$.
+487	To review: 2.6 and 2.7. Using slopes is fine too, $1$ and $2$.
+488	The drawing is the slope triangle, before and after a rotation by 90°. The displacement $1$ becomes $2$: the legs swap and one reverses direction. The slope goes from $3$ to $4$, and the product is $5$.
+489	A horizontal line and a vertical one are left out: the vertical line has no slope.
+490	To review: 2.7. Half a point for the explanation, half for the excluded case.
+491	After $1$ minutes: $2$ and $3$. They are equal when $4$, that is, after 10 minutes, with 70 liters.
+492	The first is empty when $1$: after 24 minutes.
+493	To review: 2.3 and 3.1. The two slopes are $1$ and $2$ liters per minute.
+494	Separating $1$: $2$. From $3$ and $4$ we find $5$.
+495	The line is horizontal if $1$ is missing: $2$, and the equation becomes $3$, that is, $4$.
+496	To review: 3.2. The horizontal line passes through the base point, as it must.
+497	At $1$ the expression equals $2$. The distance is $3$.
+498	To reach the line you walk $1$ times $2$; for the reflected point, twice as much: $3$.
+499	To review: 4.1 and 4.4. You can also intersect the perpendicular with the line: you find $1$, which is the midpoint between $2$ and the reflected point.
+500	The vertices are $1$, $2$, $3$, $4$. At these points $5$ equals 0, 15, 16, 12. The maximum is 16, at $6$.
+501	The vertices are enough because along a line an expression of first degree always increases in the same direction, or else is constant: from any point you can reach the boundary, and then a vertex, without lowering the value.
+502	To review: 3.3 and 3.4. Whoever lists $1$ or $2$ among the vertices has not checked all the conditions. The reason with the parallel lines $3$ is also valid.
+503	From $1$: $2$, that is, $3$. The perpendicular bisector is $4$.
+504	With $1$ we get $2$: the point is $3$.
+505	To review: 4.2. With the midpoint $1$ and the slope $2$ you get the same line.
+506	Put the origin at the vertex of the right angle and the axes along the legs. This is allowed because lengths do not depend on the axes. The other vertices are $1$ and $2$.
+507	The midpoint of the hypotenuse is $1$, so $2$. The hypotenuse is $3$, that is, twice as long.
+508	To review: 4.3. The 2 in front of $1$ and $2$ serves only to avoid fractions. With numbers in place of the letters: zero points.
+509	Mathematics Manual, Chapter 8, final test solutions. Results checked by a program.
+F1	The vertical line x = 4 and the horizontal line y = 2 meet at the point P(4, 2). The point (2, 4) is a different point.
+F2	Right triangle with hypotenuse AB, from (−3, 1) to (5, 7): legs 8 and 6, hypotenuse 10.
+F3	The segment from A(1, 1) to B(7, 4) divided into three equal parts by the points (3, 2) and (5, 3), with the projections on the axes.
+F4	Parallelogram with sides (a, b) and (c, d) inside a rectangle with base a plus c and height b plus d. Four triangles and two rectangles are left over.
+F5	½ab
+F6	½cd
+F7	bc
+F8	ad − bc
+F9	Circle with center at the origin and radius 5. The point (3, 4) is on the curve, the point (2, 3) is inside.
+F10	A line with two right triangles: one with legs 2 and 1, the other with legs 6 and 3.
+F11	Lines through the origin with slope 2, 1, one half, 0, minus one half, −1 and −2. At x-coordinate 1 each line is at height m.
+F12	The line y = ½x + 2 meets the vertical line x = 4 only at height 4. Points above have larger y, points below smaller y.
+F13	y &lt; ½x + 2
+F14	Two lines: 1000 plus 40n and 1200 plus 20n. They meet at n = 10, at 1400 euros.
+F15	On the left two parallel lines with a gap always equal to 2. On the right two lines with different slopes: the gap shrinks by one half at each step and becomes zero.
+F16	The triangle with legs 4 and 2 on the line r, rotated by 90 degrees about P, gives a triangle with vertical leg 4 and horizontal leg 2 to the left, on the line s.
+F17	The lines x + 2y = 8 and 3x − 2y = 0 and, dashed, the lines x = 2 and y = 3: all pass through (2, 3).
+F18	Seven lines of the family through the point (1, −1), with their values of k, and the dashed line x + y = 0 that no k produces.
+F19	Quadrilateral with vertices (0, 0), (4, 0), (2, 3), (0, 4), bounded by the axes and by the lines x + 2y = 8 and 3x + 2y = 12.
+F20	The constraint region and three parallel profit lines for 120, 220 and 300 euros. The 220 line touches the region at the vertex (2, 3), the 300 line does not touch it.
+F21	The line 3x − 4y + 7 = 0, the point P(3, 9), the vertical segment PQ of length 5 and the distance PH of length 4. Below, the slope triangle with sides 8, 6 and 10.
+F22	The segment from A(−1, 1) to B(5, 3) and its perpendicular bisector, at right angles at the midpoint M(2, 2). The point P(1, 5) of the bisector is at the same distance from A and from B.
+F23	The lines y = 0 and 4x − 3y = 0 and their two angle bisectors, y = ½x and y = −2x, perpendicular to each other. The point (4, 2) is at distance 2 from both lines.
+F24	An irregular quadrilateral ABCD and the parallelogram formed by the midpoints of its sides, with diagonals that bisect each other.
+F25	Triangle with A and B on the x-axis and C on the y-axis. The three altitudes pass through the point (0, 3) of the y-axis.
+F26	The line y = x and the symmetric points (5, 2) and (2, 5). The segment joining them is perpendicular to the line and is cut in half.
+F27	The line y = 2x and the same line moved 3 to the right and 1 up. Three arrows carry points of the first to points of the second.
+T1	Area

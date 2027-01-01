@@ -1,0 +1,141 @@
+<section id="retta">
+<h2><span class="n">2</span>The line</h2>
+
+<h3><span class="n">2.1</span>Slope</h3>
+<p>A road with a “12%” sign climbs 12 meters for every 100 meters measured horizontally. For a line in the plane you do the same: take two of its points and divide the vertical displacement by the horizontal one. Displacements are written with \(\Delta\) (“delta”, the D of difference).</p>
+\[ m = \frac{\Delta y}{\Delta x} = \frac{y_B - y_A}{x_B - x_A} \]
+<p>Starting from \(B\) instead of \(A\) changes the sign of both numerator and denominator, and the ratio stays the same.</p>
+<p>The definition has a weak point, though: the two points were chosen. Would two other points give the same number? On a curve, no. On a line, yes, and the reason is similarity.</p>
+<figure>
+<!--FIG:pendenza-->
+<figcaption>Two pairs of points on the same line. The triangles have different sizes and the same shape: \(\frac{1}{2}\) and \(\frac{3}{6}\) are the same ratio.</figcaption>
+</figure>
+<p>The two triangles have a right angle. The horizontal legs are parallel, so they form equal angles with the line (Chapter 7, section 2.1). Two triangles with two equal angles are similar (Chapter 7, section 5.2), and in similar triangles the ratios of corresponding sides are equal. The sign is the same too: the equal angles open on the same side of the horizontal, so moving to the right the line goes up in both triangles, or down in both.</p>
+<div class="rule-box">
+  <p class="tag">Slope</p>
+  \[ m = \frac{\Delta y}{\Delta x} \qquad (\Delta x \neq 0) \]
+  <p>It is the same for every pair of points on the line, and it is <strong>how much \(y\) changes when \(x\) increases by 1</strong>. Books also call it the <em>gradient</em>.</p>
+</div>
+<p>The second reading comes from the first with \(\Delta x = 1\): in that case \(m = \Delta y\).</p>
+<figure>
+<!--FIG:ventaglio-->
+<figcaption>One step to the right corresponds to \(m\) steps vertically. Positive: the line goes up. Zero: it is horizontal. Negative: it goes down.</figcaption>
+</figure>
+<p>A vertical line has \(\Delta x = 0\) and you cannot divide: <strong>a vertical line has no slope</strong>. This is not slope zero, which is the slope of a horizontal line.</p>
+<p>If the axes have the same unit, slope 1 means equal legs, that is, 45°. But the slope is not an angle and does not behave like one. Doubling 45° gives a vertical line, which has no slope, while doubling the slope 1 gives 2. The exact link between the two is the tangent, in Chapter 12, section 3.7.</p>
+
+<h3><span class="n">2.2</span>\(y = mx + q\)</h3>
+<p>What condition do the points of a line share? Take a line \(r\) that is not vertical. It cuts the y-axis in a single point, \((0, q)\): the number \(q\) is called the <strong>y-intercept</strong>. Let \(m\) be its slope. By section 1.5 there are two things to show.</p>
+<p><strong>Every point of the line satisfies \(y = mx + q\).</strong> Let \(P(x, y)\) be a point of \(r\) other than \((0, q)\). The slope computed between \((0, q)\) and \(P\) must be \(m\), as for any other pair:</p>
+\[ \frac{y - q}{x - 0} = m \;\Longrightarrow\; y = mx + q \]
+<p>The point \((0, q)\) was excluded only to avoid dividing by zero, and it satisfies the equation too: \(q = m \cdot 0 + q\).</p>
+<p><strong>Every solution of \(y = mx + q\) lies on the line.</strong> This is the half that is usually skipped. Let \((x, y)\) be a pair that satisfies the equation. The vertical line through \(x\) meets \(r\) in a single point, and that point, by what we have just seen, is at height \(mx + q\). Our pair is on the same vertical line and at the same height: it is exactly that point.</p>
+<figure>
+<!--FIG:verticale-->
+<figcaption>The line \(y = \frac{1}{2}x + 2\) and the vertical line \(x = 4\). At that x-coordinate there is only one right height, \(\frac{1}{2} \cdot 4 + 2 = 4\). Higher up and lower down the equation is false.</figcaption>
+</figure>
+<p>One question remains. If you start from the equation, with any two numbers \(m\) and \(q\), are you sure that the graph is a line? Yes. Take the line through the points \((0, q)\) and \((1, m + q)\): it has slope \(m\) and cuts the y-axis at \(q\). By what we have just proved, its points are exactly the solutions of the equation.</p>
+<div class="rule-box">
+  <p class="tag">Equation of a non-vertical line</p>
+  \[ y = mx + q \]
+  <p>\(q\) is the height at which the line cuts the y-axis, \(m\) is the slope. Every point of the line satisfies the equation, and every solution is a point of the line.</p>
+</div>
+<p>Once you know it is a line, two points are enough to draw it. For \(y = -2x + 3\): \((0, 3)\) and \((2, -1)\). A third point serves only as a check.</p>
+<p>If \(q = 0\) the line passes through the origin and the equation is \(y = mx\): the direct proportionality of Chapter 0, section 5.1. The constant of proportionality is the slope.</p>
+
+<h3><span class="n">2.3</span>Linear growth</h3>
+<p>In Chapter 0, section 6.7, a capital of €1,000 at simple interest earned €40 a year. After \(n\) years the capital is \(1000 + 40n\): a line, with \(q = 1000\) and \(m = 40\). Now the two numbers have a concrete meaning. \(q\) is the <strong>starting value</strong>, \(m\) is <strong>the increase at each step</strong>.</p>
+<figure>
+<!--FIG:interesse-->
+<figcaption>Two deals: €1,000 earning €40 a year, €1,200 earning €20. The one that starts lower but climbs faster sooner or later catches up with the other. The units on the two axes are different, and the vertical axis starts at €900.</figcaption>
+</figure>
+<p>The true points are those of the whole years; the line joins them to show the trend. Note that \(m\) has a unit of measure, euros per year, while \(q\) is in euros.</p>
+<p>What sets this kind of growth apart from the others? Going from \(x\) to \(x + h\), the value changes by</p>
+\[ m(x + h) + q - (mx + q) = mh \]
+<p>and \(x\) has disappeared: the increase depends on the step, not on where you are. The converse also holds. If the increase is always \(m\) times the step, the slope between any two points of the data is \(m\), and the points lie on a line.</p>
+<div class="rule-box">
+  <p class="tag">Recognizing linear growth</p>
+  <p><strong>Equal steps give equal increases.</strong> If the steps are not equal, check that the ratio \(\frac{\Delta y}{\Delta x}\) is constant.</p>
+</div>
+<p>With compound interest at 4%, instead, the increases in the first three years are €40, €41.60 and €43.26. Equal steps, different increases: those points do not lie on a line. Chapter 11 deals with this.</p>
+<p>Linear does not mean proportional. Temperature in degrees Fahrenheit is linked to temperature in Celsius by a line: water freezes at 0&nbsp;°C and 32&nbsp;°F, and boils at 100&nbsp;°C and 212&nbsp;°F. The slope is \(\frac{212 - 32}{100} = 1.8\), so \(F = 1.8\,C + 32\). 10&nbsp;°C corresponds to 50&nbsp;°F, 20&nbsp;°C to 68&nbsp;°F: doubling the Celsius value does not double the Fahrenheit value, because \(q\) is not zero.</p>
+<p class="why">A note on the word. At university “linear” will mean only the case \(y = mx\), and \(y = mx + q\) will be called affine. Until then the manual follows common usage.</p>
+
+<h3><span class="n">2.4</span>The line through a point and the line through two points</h3>
+<p>A point and a slope determine a line. If \(A(x_0, y_0)\) lies on the line and the slope is \(m\), another point \(P(x, y)\) of the line must give \(\frac{y - y_0}{x - x_0} = m\). Multiplying by \(x - x_0\):</p>
+<div class="rule-box">
+  <p class="tag">Line through a point, with given slope</p>
+  \[ y - y_0 = m(x - x_0) \]
+  <p>It is the definition of slope, written without dividing. This way it also holds for the point \(A\).</p>
+</div>
+<p>It really is a line, and it is the right one: moving \(y_0\) to the right side gives \(y = mx + (y_0 - mx_0)\), which has slope \(m\), and at \(x = x_0\) gives \(y = y_0\).</p>
+<p><strong>Two points.</strong> Compute the slope and you are back to the previous case. For \(A(1, 5)\) and \(B(4, -1)\):</p>
+\[ \begin{aligned} m &= \frac{-1 - 5}{4 - 1} = -2 \\ y - 5 &= -2(x - 1) \\ y &= -2x + 7 \end{aligned} \]
+<p><strong>Check</strong> with the point not used: \(-2 \cdot 4 + 7 = -1\).</p>
+<p>Many books give a special formula for the line through two points:</p>
+\[ \frac{x - x_A}{x_B - x_A} = \frac{y - y_A}{y_B - y_A} \]
+<p>It is the same computation written all at once. It has a flaw: it cannot be used if the two points have the same x-coordinate or the same y-coordinate. Cross-multiplying removes the flaw:</p>
+\[ \begin{aligned} & (x_B - x_A)(y - y_A) \\ & - (y_B - y_A)(x - x_A) = 0 \end{aligned} \]
+<p>It is the collinearity condition of section 1.4, with \(P(x, y)\) in place of \(C\): \(P\) lies on the line \(AB\) when \(A\), \(B\) and \(P\) are collinear.</p>
+
+<h3><span class="n">2.5</span>Vertical lines and general form</h3>
+<p>A vertical line cannot be written as \(y = mx + q\): it has no slope, and a single \(x\) goes with infinitely many \(y\). Its equation is \(x = k\).</p>
+<p>Is there a way of writing that covers all lines? \(y = mx + q\) can be rewritten as \(mx - y + q = 0\), and \(x = k\) can be rewritten as \(1x + 0y - k = 0\). Both have the form \(ax + by + c = 0\).</p>
+<p>Conversely, an equation \(ax + by + c = 0\), with \(a\) and \(b\) not both zero, is always a line:</p>
+<ul>
+  <li>if \(b \neq 0\) you get \(y = -\frac{a}{b}x - \frac{c}{b}\), a line with slope \(-\frac{a}{b}\);</li>
+  <li>if \(b = 0\) then \(a \neq 0\), and you get \(x = -\frac{c}{a}\), a vertical line.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">General form</p>
+  \[ ax + by + c = 0 \]
+  <p>with \(a\) and \(b\) not both zero. Every line has an equation of first degree, and every equation of first degree in \(x\) and \(y\) is a line. If \(b \neq 0\) the slope is \(-\frac{a}{b}\).</p>
+</div>
+<p>This is why equations of first degree are also called <em>linear</em>.</p>
+<p>The general form is not unique. \(2x - 3y + 6 = 0\) and \(-4x + 6y - 12 = 0\) are the same line, because the second is the first multiplied by \(-2\). This is the only way it can happen. If two equations give the same non-vertical line, the slope and the y-intercept agree: \(\frac{a}{b} = \frac{a'}{b'}\) and \(\frac{c}{b} = \frac{c'}{b'}\). Then the second equation is the first multiplied by \(\frac{b'}{b}\). For vertical lines the same reasoning works with \(\frac{c}{a}\).</p>
+<p>To draw a line in general form, the two most convenient points are the ones on the axes. In \(3x + 4y = 12\), with \(y = 0\) you get \(x = 4\) and with \(x = 0\) you get \(y = 3\). Dividing everything by 12 you can read them off directly: \(\frac{x}{4} + \frac{y}{3} = 1\).</p>
+
+<h3><span class="n">2.6</span>Parallel lines</h3>
+<p>Do the lines \(y = mx + q\) and \(y = m'x + q'\) meet? At a common point the same \(x\) gives the same height on both: \(mx + q = m'x + q'\), that is,</p>
+\[ (m - m')\,x = q' - q \]
+<ul>
+  <li>If \(m \neq m'\) you can divide: there is one solution, and the lines meet in one point.</li>
+  <li>If \(m = m'\) what is left is \(0 = q' - q\). With \(q \neq q'\) there is no solution: the lines are parallel. With \(q = q'\) they are the same line.</li>
+</ul>
+<p>The geometric reason lies in the vertical gap between the two lines, measured one vertical at a time. It equals \((m - m')x + (q - q')\): if the slopes are equal it does not depend on \(x\).</p>
+<figure class="wide">
+<!--FIG:dislivello-->
+<figcaption>On the left the slopes are equal and the gap is always 2. On the right the slopes are \(\frac{1}{2}\) and 1: at each step the gap shrinks by \(\frac{1}{2}\), so sooner or later it reaches zero.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Parallel lines</p>
+  <p>Two distinct non-vertical lines are parallel <strong>if and only if</strong> they have the same slope. Vertical lines are parallel to one another.</p>
+  <p>In general form, for all lines: \(ab' - a'b = 0\).</p>
+</div>
+<p>The second condition is the first without divisions: \(-\frac{a}{b} = -\frac{a'}{b'}\) is equivalent to \(ab' = a'b\). It also covers vertical lines. If \(b = 0\) what is left is \(ab' = 0\), and since \(a \neq 0\) we must have \(b' = 0\): the other one is vertical too. Once again it is the number that decides whether a system has exactly one solution.</p>
+<p>To write the parallel to \(3x + 4y = 12\) through \(P(2, 3)\) you do not need to find the slope. Keep \(a\) and \(b\), which alone determine it, and look for the number on the right: \(3 \cdot 2 + 4 \cdot 3 = 18\). The line is \(3x + 4y = 18\).</p>
+
+<h3><span class="n">2.7</span>Perpendicular lines, and why \(mm' = -1\)</h3>
+<p>A line \(r\) has slope \(\frac{1}{2}\). What is the slope of its perpendicular? A right angle is a rotation by 90°: let us rotate the line, and with it the triangle that measures its slope.</p>
+<figure>
+<!--FIG:rotazione-->
+<figcaption>The same triangle, before and after a rotation by 90° about \(P\). The horizontal leg, of length 4, becomes vertical. The vertical one, of length 2, becomes horizontal and ends up on the left.</figcaption>
+</figure>
+<p>Along \(r\) you go 4 to the right and 2 up. Along \(s\) you go 4 up and 2 to the left, that is, \(-2\) horizontally. The slopes are \(\frac{2}{4} = \frac{1}{2}\) and \(\frac{4}{-2} = -2\).</p>
+<p>In general the rotation takes the displacement \((\Delta x, \Delta y)\) to \((-\Delta y, \Delta x)\). If \(r\) is neither horizontal nor vertical:</p>
+\[ m' = \frac{\Delta x}{-\Delta y} = -\frac{1}{m} \]
+<p>“Flip it and change the sign” is two facts with two causes. It flips because the legs swap roles. The sign changes because one of the two legs ends up on the opposite side: if one line goes up to the right, the other goes down.</p>
+<p><strong>The converse also holds.</strong> If \(m \cdot m' = -1\), the line \(s\) has slope \(-\frac{1}{m}\), the same as the perpendiculars to \(r\). So \(s\) is parallel to one of them, or coincides with it, and forms a right angle with \(r\).</p>
+<div class="rule-box">
+  <p class="tag">Perpendicular lines</p>
+  <p>Two lines with slopes \(m\) and \(m'\) are perpendicular <strong>if and only if</strong> \(m \cdot m' = -1\).</p>
+  <p>In general form, for all lines: \(aa' + bb' = 0\).</p>
+</div>
+<p>The first condition says nothing about the pair made of a horizontal and a vertical line: they are perpendicular, but the vertical line has no slope. The second one covers them. With \(m = -\frac{a}{b}\) and \(m' = -\frac{a'}{b'}\) the product is \(\frac{aa'}{bb'}\), and setting it equal to \(-1\) gives \(aa' = -bb'\). If instead \(b = 0\) what is left is \(aa' = 0\) with \(a \neq 0\), so \(a' = 0\): the first line is vertical and the second horizontal.</p>
+<p>Two useful facts follow.</p>
+<ul>
+  <li>The perpendiculars to \(ax + by + c = 0\) are the lines \(bx - ay + k = 0\): swap the coefficients and change one sign. The one through \(P(2, 3)\) to \(3x + 4y = 12\) is \(4x - 3y = 4 \cdot 2 - 3 \cdot 3 = -1\).</li>
+  <li>Moving by \(a\) horizontally and by \(b\) vertically, you move <strong>perpendicularly</strong> to the line \(ax + by + c = 0\). That direction has slope \(\frac{b}{a}\), which multiplied by \(-\frac{a}{b}\) gives \(-1\). If one of the two coefficients is zero, the displacement is horizontal and the line is vertical, or the other way around.</li>
+</ul>
+<p>So the coefficients \(a\) and \(b\) have a geometric meaning: they give the direction perpendicular to the line. We will need this for the distance, in section 4.1.</p>
+</section>

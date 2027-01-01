@@ -572,7 +572,8 @@ window.MathJax = {
 <div class="rule-box">
   <p class="tag">Radici ennesime</p>
   <p>Un numero \(w \neq 0\), di modulo \(s\) e argomento \(\varphi\), ha esattamente \(n\) radici ennesime. Hanno tutte modulo \(\sqrt[n]{s}\), e argomenti</p>
-  \[ \theta_k = \frac{\varphi}{n} + k \cdot \frac{2\pi}{n} \qquad k = 0, 1, \ldots, n - 1 \]
+  \[ \theta_k = \frac{\varphi}{n} + k \cdot \frac{2\pi}{n} \]
+  <p>con \(k = 0, 1, \ldots, n - 1\).</p>
   <p>Per \(n \geq 3\) sono i vertici di un poligono regolare di \(n\) lati con centro in 0.</p>
 </div>
 <p>Anche i numeri reali hanno radici che non si vedevano. Le radici cubiche di 8 sono 2, \(-1 + i\sqrt{3}\) e \(-1 - i\sqrt{3}\). Le ultime due sono le soluzioni di \(x^2 + 2x + 4 = 0\), il trinomio irriducibile che nel Capitolo 2 compare in \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</p>
@@ -584,7 +585,7 @@ window.MathJax = {
 <ul>
   <li><strong>Trovata una radice di \(w\), le altre si ottengono moltiplicandola per le radici dell'unità.</strong> I prodotti hanno la stessa potenza ennesima, perché si moltiplica per 1, e sono \(n\) numeri diversi.</li>
   <li><strong>La somma delle radici dell'unità è zero</strong>, per \(n \geq 2\). Se \(\zeta\) (zeta) è quella di argomento \(\frac{2\pi}{n}\), le radici sono \(1, \zeta, \zeta^2, \ldots, \zeta^{n-1}\). Per il Capitolo 2, paragrafo 4.7,
-  \[ (\zeta - 1)(1 + \zeta + \ldots + \zeta^{n-1}) = \zeta^n - 1 = 0 \]
+  \[ \begin{aligned} & (\zeta - 1)(1 + \zeta + \ldots + \zeta^{n-1}) \\ &= \zeta^n - 1 = 0 \end{aligned} \]
   Il primo fattore non è zero, quindi è zero la somma. Le frecce dal centro ai vertici si compensano.</li>
 </ul>
 <h4>Radici quadrate senza angoli</h4>
@@ -593,7 +594,7 @@ window.MathJax = {
 <p>Sommando la prima e la terza, \(x^2 = 4\); per differenza, \(y^2 = 1\). La seconda dice che \(x\) e \(y\) hanno lo stesso segno. Le radici sono \(2 + i\) e \(-2 - i\).</p>
 <p>Le due radici quadrate di un numero sono sempre opposte, perché distano mezzo giro. Quelle di un reale negativo \(-k\) sono \(i\sqrt{k}\) e \(-i\sqrt{k}\): per \(-16\) sono \(4i\) e \(-4i\).</p>
 
-<label class="fatto"><input type="checkbox" data-sez="c13-2-5" data-w="41.9"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 8% del capitolo</span></label>
+<label class="fatto"><input type="checkbox" data-sez="c13-2-5" data-w="43.8"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 8% del capitolo</span></label>
 <h3 id="c13-2-6"><span class="n">2.6</span>La scrittura \(e^{i\theta}\)</h3>
 <p>Moltiplicando due numeri di modulo 1 gli argomenti si sommano. C'è un'altra operazione che si comporta così: moltiplicando due potenze con la stessa base, gli esponenti si sommano. Per questo si usa una scrittura da potenza.</p>
 <div class="rule-box">
@@ -604,7 +605,7 @@ window.MathJax = {
 <p>Qui è un'abbreviazione: moltiplicare \(e\) per sé stesso \(i\theta\) volte non vuol dire niente. La regola \(e^{i\alpha} \cdot e^{i\beta} = e^{i(\alpha + \beta)}\) però è vera, ed è il prodotto del paragrafo 2.3. De Moivre diventa \((e^{i\theta})^n = e^{in\theta}\). Il coniugato di \(e^{i\theta}\) è \(e^{-i\theta}\).</p>
 <p>Perché proprio la base \(e\), e non 2 o 10? La risposta è nell'interesse composto (Capitolo 11, paragrafo 2.1). Un capitale 1, con interesse \(x\) diviso in \(n\) rate reinvestite, diventa \(\left(1 + \frac{x}{n}\right)^n\), che al crescere di \(n\) si avvicina a \(e^x\). Proviamo con un interesse immaginario, \(i\theta\). A ogni rata \(z\) diventa</p>
 \[ z\left(1 + \frac{i\theta}{n}\right) = z + \frac{\theta}{n} \cdot iz \]
-<p>Il pezzo aggiunto non ha la direzione di \(z\): è perpendicolare. Un capitale così non cresce, gira.</p>
+<p>Il pezzo aggiunto non ha la direzione di \(z\): è perpendicolare. Un capitale così, se le rate sono piccole, quasi non cresce: gira.</p>
 <figure>
 <svg viewBox="0 0 421 268" role="img" aria-label="Tre spezzate che partono da 1 e girano intorno all'origine, con 5, 10 e 40 passi perpendicolari alla freccia. Più i passi sono piccoli, più la spezzata si avvicina alla semicirconferenza che arriva in −1."><defs><marker id="ca2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="ca0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="215" x2="409" y2="215" marker-end="url(#ca0)"/><line class="axis" x1="260" y1="250" x2="260" y2="12" marker-end="url(#ca0)"/><text class="v" x="407" y="232" text-anchor="middle">Re</text><text class="v" x="248" y="18" text-anchor="middle">Im</text><path class="guide" d="M350.00 215.00L349.88 210.29L349.51 205.59L348.89 200.92L348.03 196.29L346.93 191.71L345.60 187.19L344.02 182.75L342.22 178.39L340.19 174.14L337.94 170.00L335.48 165.98L332.81 162.10L329.94 158.36L326.88 154.78L323.64 151.36L320.22 148.12L316.64 145.06L312.90 142.19L309.02 139.52L305.00 137.06L300.86 134.81L296.61 132.78L292.25 130.98L287.81 129.40L283.29 128.07L278.71 126.97L274.08 126.11L269.41 125.49L264.71 125.12L260.00 125.00L255.29 125.12L250.59 125.49L245.92 126.11L241.29 126.97L236.71 128.07L232.19 129.40L227.75 130.98L223.39 132.78L219.14 134.81L215.00 137.06L210.98 139.52L207.10 142.19L203.36 145.06L199.78 148.12L196.36 151.36L193.12 154.78L190.06 158.36L187.19 162.10L184.52 165.98L182.06 170.00L179.81 174.14L177.78 178.39L175.98 182.75L174.40 187.19L173.07 191.71L171.97 196.29L171.11 200.92L170.49 205.59L170.12 210.29L170.00 215.00"/><path class="curve" d="M350.00 215.00L350.00 158.45L314.47 101.90L243.41 67.68L150.84 78.10L64.83 146.69"/><circle class="pt1" cx="350" cy="215" r="2.2"/><circle class="pt1" cx="350" cy="158.45" r="2.2"/><circle class="pt1" cx="314.47" cy="101.9" r="2.2"/><circle class="pt1" cx="243.41" cy="67.68" r="2.2"/><circle class="pt1" cx="150.84" cy="78.1" r="2.2"/><circle class="pt1" cx="64.83" cy="146.69" r="2.2"/><text class="t1" x="64.83" y="164.69" text-anchor="middle">n = 5</text><path class="curve2" d="M350.00 215.00L350.00 186.73L341.12 158.45L323.35 132.97L297.58 113.06L265.56 101.26L229.82 99.51L193.54 108.99L160.24 129.87L133.50 161.21L116.60 200.95"/><circle class="pt2" cx="350" cy="215" r="2.2"/><circle class="pt2" cx="350" cy="186.73" r="2.2"/><circle class="pt2" cx="341.12" cy="158.45" r="2.2"/><circle class="pt2" cx="323.35" cy="132.97" r="2.2"/><circle class="pt2" cx="297.58" cy="113.06" r="2.2"/><circle class="pt2" cx="265.56" cy="101.26" r="2.2"/><circle class="pt2" cx="229.82" cy="99.51" r="2.2"/><circle class="pt2" cx="193.54" cy="108.99" r="2.2"/><circle class="pt2" cx="160.24" cy="129.87" r="2.2"/><circle class="pt2" cx="133.5" cy="161.21" r="2.2"/><circle class="pt2" cx="116.6" cy="200.95" r="2.2"/><text class="t2" x="111.6" y="193.95" text-anchor="end">n = 10</text><path class="curve4" d="M350.00 215.00L350.00 207.93L349.44 200.86L348.33 193.84L346.67 186.90L344.47 180.09L341.72 173.46L338.46 167.04L334.69 160.88L330.44 155.01L325.73 149.48L320.59 144.32L315.03 139.56L309.11 135.24L302.84 131.38L296.28 128.01L289.45 125.16L282.39 122.85L275.15 121.09L267.78 119.90L260.31 119.29L252.79 119.27L245.27 119.83L237.80 120.99L230.41 122.73L223.17 125.06L216.10 127.95L209.27 131.40L202.70 135.38L196.45 139.88L190.55 144.87L185.04 150.33L179.96 156.22L175.34 162.50L171.22 169.15L167.62 176.12L164.57 183.38L162.08 190.88L160.19 198.57L158.90 206.40L158.22 214.34"/><circle class="pt4" cx="158.22" cy="214.34" r="4"/><text class="t4" x="153.22" y="230.34" text-anchor="end">n = 40</text><circle class="pt" cx="350" cy="215" r="4"/><text x="356" y="231" text-anchor="start">1</text><circle class="pt" cx="170" cy="215" r="4"/><text x="174" y="232" text-anchor="start">−1</text><text class="small" x="255" y="229" text-anchor="end">0</text></svg>
 <figcaption>Si parte da 1 con \(\theta = \pi\), diviso in 5, 10 e 40 rate. Ogni passo è perpendicolare alla freccia dall'origine. Con molti passi piccoli la spezzata diventa mezza circonferenza e arriva in \(-1\).</figcaption>
@@ -862,7 +863,7 @@ window.MathJax = {
   <p class="q" data-n="8">Invece di \(i^2 = -1\), qualcuno aggiunge ai reali un numero \(j\) con \(j^2 = 1\), diverso da 1 e da \(-1\), e conserva le regole di calcolo. Calcola \((1 + j)(1 - j)\). Che cosa non si può più fare?</p>
   <details><summary>Soluzione</summary><div>
     <p>\((1 + j)(1 - j) = 1 - j^2 = 0\), ma nessuno dei due fattori è zero. La legge di annullamento del prodotto non vale più.</p>
-    <p>Di conseguenza non si può dividere per \(1 + j\): dividendo per \(1 + j\) si otterrebbe \(1 - j = 0\). Anche \(j\) si può costruire con le coppie senza contraddizioni. Ma le equazioni non si risolverebbero più scomponendo.</p>
+    <p>Di conseguenza non si può dividere per \(1 + j\): dall'uguaglianza \((1 + j)(1 - j) = 0\) si otterrebbe \(1 - j = 0\), cioè \(j = 1\), che è escluso. Anche \(j\) si può costruire con le coppie senza contraddizioni. Ma le equazioni non si risolverebbero più scomponendo.</p>
   </div></details>
 </div>
 <div class="ex">
@@ -956,7 +957,7 @@ window.MathJax = {
   <p class="q" data-n="19">Trova il resto della divisione di \(x^{2026} + 3x^5 + 2\) per \(x^2 + 1\), senza dividere.</p>
   <details><summary>Soluzione</summary><div>
     <p>Il resto ha la forma \(mx + q\), con \(m\) e \(q\) reali:</p>
-    \[ x^{2026} + 3x^5 + 2 = (x^2 + 1)Q(x) + mx + q \]
+    \[ \begin{aligned} & x^{2026} + 3x^5 + 2 \\ &= (x^2 + 1)Q(x) + mx + q \end{aligned} \]
     <p>Con \(x = i\) il divisore si annulla: \(i^{2026} + 3i^5 + 2 = mi + q\), cioè \(-1 + 3i + 2 = q + mi\).</p>
     <p>Un'uguaglianza tra complessi ne vale due: \(q = 1\), \(m = 3\). Il resto è \(3x + 1\). Una sola sostituzione ha dato due coefficienti.</p>
   </div></details>

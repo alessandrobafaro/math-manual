@@ -19,7 +19,14 @@ def testo(d, tutto=True):
     return "\n".join((d / p).read_text(encoding="utf-8") for p in pezzi)
 
 
-cartelle = {int(d.name[3:]): d for d in RADICE.glob("sorgenti/parte-*/cap*") if (d / "capitolo.json").exists()}
+def completo(d):
+    """Un capitolo ancora a metà non si legge: per i suoi paragrafi fa fede PIANO.md."""
+    if not (d / "capitolo.json").exists():
+        return False
+    return all((d / p).exists() for pag in json.loads((d / "capitolo.json").read_text(encoding="utf-8"))["pagine"] for p in pag["pezzi"])
+
+
+cartelle = {int(d.name[3:]): d for d in RADICE.glob("sorgenti/parte-*/cap*") if completo(d)}
 esiste = {n: set(re.findall(rf'<h3><span class="n">({NUM})</span>', testo(d, False))) for n, d in cartelle.items()}
 piano, n = {}, None
 for r in (RADICE / "sorgenti" / "PIANO.md").read_text(encoding="utf-8").splitlines():
