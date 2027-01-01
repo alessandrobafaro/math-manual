@@ -1,0 +1,120 @@
+<section id="assoluto">
+<h2><span class="n">6</span>Absolute value</h2>
+
+<h3><span class="n">6.1</span>A distance</h3>
+<p>\(|x - a|\) is the distance between \(x\) and \(a\) (Chapter 0, section 1.7). Read this way, an equation with an absolute value needs no rules. \(|x - 5| = 3\) asks which numbers are at distance 3 from 5: they are 2 and 8. \(|x - 5| &lt; 3\) asks which are at a distance less than 3: those in between. \(|x - 5| &gt; 3\) those farther away.</p>
+<figure>
+<!--FIG:distanza-->
+<figcaption>The numbers whose distance from 5 is exactly 3, less than 3, more than 3.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Absolute value and distance</p>
+  <p>For every number \(r &gt; 0\):</p>
+  <p>\(|x - a| = r \ \Leftrightarrow\ x = a - r\) or \(x = a + r\)</p>
+  <p>\(|x - a| &lt; r \ \Leftrightarrow\ a - r &lt; x &lt; a + r\)</p>
+  <p>\(|x - a| &gt; r \ \Leftrightarrow\ x &lt; a - r\) or \(x &gt; a + r\)</p>
+</div>
+<p>A distance is not negative. So \(|x - 5| = -1\) and \(|x - 5| &lt; -1\) have no solutions, while \(|x - 5| &gt; -1\) is true for every \(x\).</p>
+<p>Two adaptations:</p>
+<ul>
+  <li>\(|x + 2|\) is \(|x - (-2)|\), the distance from \(-2\). So \(|x + 2| &lt; 1\) gives \(-3 &lt; x &lt; -1\).</li>
+  <li>\(|2x - 5|\) is \(2 \cdot |x - 2.5|\), twice the distance from 2.5. So \(|2x - 5| &lt; 1\) means being less than 0.5 away from 2.5: \(2 &lt; x &lt; 3\).</li>
+</ul>
+<p>You can also go the other way. The interval \((2, 8)\) has center \(\frac{2 + 8}{2} = 5\) and half-length 3, so it is \(|x - 5| &lt; 3\). A part that must measure 12 millimeters with a tolerance of 0.3 is accepted if \(|x - 12| \leq 0.3\). In Chapter 16, “getting as close to \(a\) as you like” will be written precisely as \(|x - a| &lt; r\), with \(r\) as small as you please.</p>
+
+<h3><span class="n">6.2</span>Removing the absolute value by cases</h3>
+<p>When distance is not enough, go back to the definition: \(|A| = A\) if \(A \geq 0\), \(|A| = -A\) if \(A &lt; 0\). Each case gives an equation without absolute values, <strong>valid only in its own region</strong>. Take \(|x^2 - 4| = 3x\).</p>
+<ul>
+  <li><strong>Region \(x \leq -2\) or \(x \geq 2\)</strong>, where \(x^2 - 4 \geq 0\). The equation is \(x^2 - 4 = 3x\), with solutions 4 and \(-1\). Only 4 is in the region.</li>
+  <li><strong>Region \(-2 &lt; x &lt; 2\)</strong>, where \(x^2 - 4 &lt; 0\). The equation is \(-x^2 + 4 = 3x\), that is, \(x^2 + 3x - 4 = 0\), with solutions 1 and \(-4\). Only 1 is in the region.</li>
+</ul>
+<p>The solutions are 1 and 4. <strong>Check:</strong> \(\lvert 1 - 4 \rvert = 3\) and \(\lvert 16 - 4 \rvert = 12\).</p>
+<figure>
+<!--FIG:ribaltata-->
+<figcaption>\(y = |x^2 - 4|\) is the parabola with the negative part flipped upward. The line \(y = 3x\) meets it at 1 and at 4. The dashed part shows where the flipped piece was: the line meets it at \(-1\), the rejected number.</figcaption>
+</figure>
+<p>There is a shorter way when there is only one absolute value. \(|A| = B\) means that \(A\) is \(B\) or its opposite, and that \(B\) is not negative:</p>
+\[ |A| = B \ \Leftrightarrow\ \begin{cases} B \geq 0 \\ A = B \ \lor\ A = -B \end{cases} \]
+<p>Here the condition is \(x \geq 0\), and it immediately rejects \(-1\) and \(-4\). If instead there are two absolute values equal to each other, \(|A| = |B|\), the distances from zero coincide and you only need \(A = B\) or \(A = -B\), with no conditions.</p>
+<p><strong>A sum of distances.</strong> \(|x - 1| + |x - 4| = 5\) asks for which numbers the distances from 1 and from 4 add up to 5. The two points are 3 apart.</p>
+<figure>
+<!--FIG:due_distanze-->
+<figcaption>Between 1 and 4 the sum of the distances is always 3. Outside, each step counts twice.</figcaption>
+</figure>
+<p>A number in between has sum 3, wherever it is: what you gain on one side you lose on the other. A number outside moves away from both points at once. Going out by 1, the sum becomes \(3 + 2 = 5\): the solutions are 0 and 5.</p>
+<p>By cases there are three regions, because each absolute value changes form at one point:</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>\(x &lt; 1\)</th><th>\(1 \leq x \leq 4\)</th><th>\(x &gt; 4\)</th></tr>
+  <tr><th>\(|x - 1|\)</th><td>\(1 - x\)</td><td>\(x - 1\)</td><td>\(x - 1\)</td></tr>
+  <tr><th>\(|x - 4|\)</th><td>\(4 - x\)</td><td>\(4 - x\)</td><td>\(x - 4\)</td></tr>
+  <tr><th>sum</th><td>\(5 - 2x\)</td><td>\(3\)</td><td>\(2x - 5\)</td></tr>
+</table>
+</div>
+<p>\(5 - 2x = 5\) gives 0, \(2x - 5 = 5\) gives 5, and 3 is never 5. The same solutions. The table is longer, but it works even when the expressions are not distances.</p>
+
+<h3><span class="n">6.3</span>Inequalities, and the triangle inequality</h3>
+<p>Putting an expression \(A\) in place of \(x - a\), the rules of section 6.1 say how far \(A\) is from zero:</p>
+<div class="rule-box">
+  <p class="tag">Inequalities with absolute values</p>
+  <p>\(|A| &lt; B \ \Leftrightarrow\ {-B} &lt; A &lt; B\): a system, both must hold.</p>
+  <p>\(|A| &gt; B \ \Leftrightarrow\ A &lt; -B\) or \(A &gt; B\): a union, one is enough.</p>
+</div>
+<p>They also hold when \(B\) contains \(x\) and can be negative. If \(B &lt; 0\), the first is impossible on the left, and also on the right, because no number lies above \(-B\) and below \(B\). The second is always true on the left, and on the right too: since \(B &lt; -B\), every number is less than \(-B\) or greater than \(B\).</p>
+<p>For \(|x^2 - 5| &lt; 4\) write \(-4 &lt; x^2 - 5 &lt; 4\), that is, \(1 &lt; x^2 &lt; 9\). There are two conditions: \(x^2 &gt; 1\), which excludes \([-1, 1]\), and \(x^2 &lt; 9\), which leaves \((-3, 3)\). The solutions are \((-3, -1) \cup (1, 3)\).</p>
+<p><strong>The triangle inequality.</strong> How are \(|a + b|\) and \(|a| + |b|\) related? With 5 and 3 they are equal, 8 and 8. With 5 and \(-3\) they are not: 2 and 8.</p>
+<figure>
+<!--FIG:passi-->
+<figcaption>Two steps in the same direction add up. In opposite directions the second undoes part of the first.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Triangle inequality</p>
+  \[ |a + b| \leq |a| + |b| \]
+  <p>Equality holds when \(a\) and \(b\) have the same sign, or when one of the two is zero.</p>
+</div>
+<p>Proof. Every number lies between its absolute value and the opposite of it: \(-|a| \leq a \leq |a|\) and \(-|b| \leq b \leq |b|\). Adding:</p>
+\[ -(|a| + |b|) \leq a + b \leq |a| + |b| \]
+<p>So \(a + b\) is at most \(|a| + |b|\) away from zero, which is the conclusion.</p>
+<p>The name comes from the form with three points. With \(a = x - y\) and \(b = y - z\) the sum is \(x - z\), and it reads:</p>
+\[ |x - z| \leq |x - y| + |y - z| \]
+<p>To go from \(x\) to \(z\), passing through \(y\) never shortens the road. In the plane it becomes: one side of a triangle is less than the sum of the other two (Chapter 7, section 1.6).</p>
+<p>It is useful for controlling errors. If two measurements are off by at most 0.1 and 0.2, their sum is off by at most 0.3, whatever the signs of the two errors. With this reasoning Chapter 16 will prove that the limit of a sum is the sum of the limits.</p>
+<p>There is also a version that bounds from below. From \(|a| = |(a - b) + b| \leq |a - b| + |b|\) we get \(|a| - |b| \leq |a - b|\). Swapping the two numbers we get \(|b| - |a| \leq |a - b|\), because \(|b - a| = |a - b|\). The two together give</p>
+\[ \bigl|\,|a| - |b|\,\bigr| \leq |a - b| \]
+<p>The absolute values of two numbers are never farther apart than the numbers themselves.</p>
+</section>
+
+<section id="sistemi">
+<h2><span class="n">7</span>Systems and problems</h2>
+
+<h3><span class="n">7.1</span>Second-degree systems and symmetric systems</h3>
+<p>In a system with two unknowns, if one equation is of the first degree, solve it for one letter and substitute into the other (Chapter 4, section 4.2).</p>
+\[ \begin{cases} x^2 + y^2 = 25 \\ y = x + 1 \end{cases} \]
+<p>Substituting, \(x^2 + (x + 1)^2 = 25\), that is, \(2x^2 + 2x - 24 = 0\), that is, \(x^2 + x - 12 = 0\). The solutions are \(x = 3\) and \(x = -4\). To each corresponds its own \(y\), taken from the first-degree equation: the solutions of the system are two <strong>pairs</strong>, \((3, 4)\) and \((-4, -3)\).</p>
+<figure class="narrow">
+<!--FIG:retta_circonferenza-->
+<figcaption>The points with \(x^2 + y^2 = 25\) form a circle of radius 5, those with \(y = x + 1\) a line. The two pairs are the points they have in common.</figcaption>
+</figure>
+<p>The discriminant of the final equation says at how many points the two curves meet: two, one if the line just grazes the curve, none. Chapter 9 will use this tool all the time.</p>
+<p>A system is called <strong>symmetric</strong> if swapping \(x\) and \(y\) leaves it unchanged. The basic case is knowing sum and product, and it is section 2.4. The others are reduced to that one with \(x^2 + y^2 = (x + y)^2 - 2xy\).</p>
+\[ \begin{cases} x + y = 7 \\ x^2 + y^2 = 29 \end{cases} \]
+<p>We have \(29 = 49 - 2xy\), so \(xy = 10\). The two numbers solve \(t^2 - 7t + 10 = 0\): they are 2 and 5. The solutions are \((2, 5)\) and \((5, 2)\). Symmetry guarantees that if one pair works, the swapped one works too.</p>
+<p>If \(x^2 + y^2 = 13\) and \(xy = 6\) are known, the sum comes from its square: \((x + y)^2 = 13 + 12 = 25\). So \(x + y\) equals 5 <strong>or</strong> \(-5\), and there are four solutions: \((2, 3)\), \((3, 2)\), \((-2, -3)\), \((-3, -2)\).</p>
+
+<h3><span class="n">7.2</span>Problems</h3>
+<p>Second-degree equations often give two solutions, and the problem decides what to do with them: reject one, keep both, or notice that they are the same answer said in two ways. Three examples.</p>
+<p><strong>One to reject.</strong> A train covers 240 km. If it went 20 km/h faster, it would take one hour less. How fast does it go? Time is distance divided by speed (Chapter 4, section 2.2):</p>
+\[ \frac{240}{v} - \frac{240}{v + 20} = 1 \]
+<p>Multiplying by \(v(v + 20)\) we get \(4800 = v^2 + 20v\), that is, \(v^2 + 20v - 4800 = 0\). With the reduced formula \(v = -10 \pm 70\): 60 and \(-80\). A speed here is positive, so 60 km/h. <strong>Check:</strong> \(240 \div 60 = 4\) hours, \(240 \div 80 = 3\) hours.</p>
+<p><strong>Two to keep.</strong> A stone thrown upward at 20 meters per second is, after \(t\) seconds, at a height of about \(20t - 5t^2\) meters. The law comes from physics (Physics 1 module), with some rounding and without air resistance. When is it at 15 meters? \(20t - 5t^2 = 15\) becomes \(t^2 - 4t + 3 = 0\), with solutions 1 and 3. Both are right: the stone passes there on the way up and then on the way down. The maximum height is at the vertex, halfway between the two instants: for \(t = 2\) it is \(40 - 20 = 20\) meters. It does not reach 25 meters, and indeed \(t^2 - 4t + 5 = 0\) has \(\Delta = -4\).</p>
+<p><strong>The golden section.</strong> Is there a rectangle that, after a square is removed, keeps the same shape? Take the short side of length 1 and the long side \(x\). Removing a square of side 1 leaves a rectangle with sides 1 and \(x - 1\). Its long side is 1: if it were \(x - 1\), to have the same shape we would need \(x - 1 = x\), which is impossible. The shape is the same if the ratio of the long side to the short side does not change:</p>
+\[ \frac{x}{1} = \frac{1}{x - 1} \]
+<figure>
+<!--FIG:aurea-->
+<figcaption>The whole rectangle and the yellow one have the same shape. So a square can be removed from the yellow one too, giving the same shape again, and so on without end.</figcaption>
+</figure>
+<p>We get \(x(x - 1) = 1\), that is, \(x^2 - x - 1 = 0\). The positive solution is</p>
+\[ \varphi = \frac{1 + \sqrt{5}}{2} \approx 1.618 \]
+<p>It is called the <strong>golden ratio</strong>, and the division of the long side into 1 and \(\varphi - 1\) is the <strong>golden section</strong>. Two curious properties can be read from its equation: \(\varphi^2 = \varphi + 1\) and \(\frac{1}{\varphi} = \varphi - 1\). The square and the reciprocal of \(\varphi\) have the same digits after the decimal point as it does: 2.618… and 0.618…</p>
+<p>The figure also explains why \(\varphi\) is not a fraction. Removing squares from a rectangle is Euclid's algorithm (Chapter 0, section 1.12). If the two sides were whole multiples of the same length, the procedure would end. Here, after each square, a rectangle of the same shape remains, and it never ends.</p>
+</section>

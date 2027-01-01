@@ -1,0 +1,203 @@
+<section id="radici">
+<h2><span class="n">2</span>Roots and coefficients</h2>
+
+<h3><span class="n">2.1</span>Sum and product of the solutions</h3>
+<p>The two solutions, \(x_1\) and \(x_2\), are center plus step and center minus step. If you add them, the step cancels and what remains is twice the center:</p>
+\[ x_1 + x_2 = 2 \cdot \left(-\frac{b}{2a}\right) = -\frac{b}{a} \]
+<p>If you multiply them, you get a sum times a difference: the square of the center minus the square of the step.</p>
+\[ \begin{aligned} x_1 \cdot x_2 &= \frac{b^2}{4a^2} - \frac{b^2 - 4ac}{4a^2} \\ &= \frac{4ac}{4a^2} = \frac{c}{a} \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Sum and product</p>
+  <p>If \(ax^2 + bx + c = 0\) has solutions \(x_1\) and \(x_2\), then</p>
+  \[ x_1 + x_2 = -\frac{b}{a} \qquad x_1 \cdot x_2 = \frac{c}{a} \]
+  <p>A double solution is counted twice.</p>
+</div>
+<p>The square roots always disappear: \(3 + \sqrt{5}\) and \(3 - \sqrt{5}\) have sum 6 and product 4. The sum and product can be read from the coefficients without solving, and they are useful for four things.</p>
+<ul>
+  <li><strong>Checking.</strong> For \(2x^2 + 3x - 2 = 0\) we had found \(\frac{1}{2}\) and \(-2\). The sum is \(-\frac{3}{2}\), the product \(-1\): they agree.</li>
+  <li><strong>Finding the second solution from the first.</strong> In \(5x^2 - 8x + 3 = 0\) the coefficients add up to zero. Substituting \(x = 1\) is exactly adding the coefficients, so 1 is a solution. The product is \(\frac{3}{5}\), so the other one is \(\frac{3}{5}\).</li>
+  <li><strong>Knowing the signs.</strong> If the product is negative, the solutions have opposite signs. If it is positive, they have the same sign, that of the sum. In \(x^2 - 7x + 3 = 0\) the product is 3 and the sum 7: both are positive.</li>
+  <li><strong>Calculating symmetric expressions</strong>, which do not change when \(x_1\) and \(x_2\) are swapped. In the last example \(x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 49 - 6 = 43\).</li>
+</ul>
+<p>First, though, the solutions must exist. \(x^2 - x + 3 = 0\) would seem to have sum 1 and product 3, but \(\Delta = -11\): there are no two real numbers like that.</p>
+
+<h3><span class="n">2.2</span>Factoring a trinomial with its roots</h3>
+<p>If the roots are known, the factorization can be written at once. Factor out \(a\), and in place of \(\frac{b}{a}\) and \(\frac{c}{a}\) put the sum and the product:</p>
+\[ \begin{aligned} & ax^2 + bx + c \\ &= a\left(x^2 + \frac{b}{a}x + \frac{c}{a}\right) \\ &= a\left(x^2 - (x_1 + x_2)x + x_1x_2\right) \\ &= a(x - x_1)(x - x_2) \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Factoring a trinomial</p>
+  <p>\(\Delta &gt; 0\): \(ax^2 + bx + c = a(x - x_1)(x - x_2)\).</p>
+  <p>\(\Delta = 0\): \(ax^2 + bx + c = a(x - x_1)^2\).</p>
+  <p>\(\Delta &lt; 0\): it cannot be factored with real numbers.</p>
+</div>
+<p>In the last case the reason is in Chapter 2, section 6.8: a first-degree factor would have a root, and the trinomial has none.</p>
+<p>The \(a\) in front cannot be forgotten. Without it, the product would start with \(x^2\) instead of \(ax^2\). It is often used to get rid of fractions:</p>
+\[ \begin{aligned} 2x^2 + 3x - 2 &= 2\left(x - \frac{1}{2}\right)(x + 2) \\ &= (2x - 1)(x + 2) \end{aligned} \]
+<p>With \(\Delta = 0\) the factor appears twice: this is why the solution is called double. For example, \(4x^2 - 12x + 9 = 4\left(x - \frac{3}{2}\right)^2 = (2x - 3)^2\).</p>
+<p>The method also works where trial and error does not reach. No pair of integers has sum \(-6\) and product 4, and yet \(x^2 - 6x + 4 = (x - 3 - \sqrt{5})(x - 3 + \sqrt{5})\).</p>
+
+<h3><span class="n">2.3</span>When a trinomial with integer coefficients factors</h3>
+<p>In Chapter 2, section 6.5, to factor \(ax^2 + bx + c\) we looked for two integers with sum \(b\) and product \(ac\). We claimed, without proving it, that if they do not exist the trinomial does not factor with rational coefficients. Now it can be proved, and we gain a criterion that needs no trial and error.</p>
+<div class="rule-box">
+  <p class="tag">Theorem</p>
+  <p>Let \(a\), \(b\), \(c\) be integers, with \(a \neq 0\). The following three statements are equivalent: either they are all true, or they are all false.</p>
+  <ul>
+    <li><strong>A.</strong> \(ax^2 + bx + c\) is the product of two first-degree polynomials with rational coefficients.</li>
+    <li><strong>B.</strong> \(\Delta = b^2 - 4ac\) is the square of an integer.</li>
+    <li><strong>C.</strong> There are two integers \(m\) and \(n\) with \(m + n = b\) and \(m \cdot n = ac\).</li>
+  </ul>
+</div>
+<p>The proof goes around a circle: A implies B, B implies C, C implies A. So from each of the three you reach all the others.</p>
+<p><strong>From A to B.</strong></p>
+<ol>
+  <li>A first-degree factor \(px + q\), with \(p\) and \(q\) rational and \(p \neq 0\), vanishes at \(r = -\frac{q}{p}\). This is a rational number, and it is a root of the trinomial.</li>
+  <li>Put \(r\) into the identity of section 1.3. The left side is zero, so \((2ar + b)^2 = \Delta\).</li>
+  <li>\(2ar + b\) is rational, because it is obtained from rational numbers with products and sums. So \(\Delta\), which is an integer, is the square of a rational number.</li>
+  <li>A rational number whose square is an integer is itself an integer. In Chapter 5, section 1.3, we saw this by counting primes; here is the short version. Write it as \(\frac{h}{k}\), in lowest terms, with \(k &gt; 0\). From \(\frac{h^2}{k^2} = \Delta\) it follows that \(h^2 = \Delta \cdot k^2\). If \(k\) had a prime factor, that prime would divide \(h^2\), hence also \(h\). But \(h\) and \(k\) have no primes in common. So \(k = 1\).</li>
+</ol>
+<p><strong>From B to C.</strong></p>
+<ol>
+  <li>Let \(\Delta = d^2\), with \(d\) an integer. Two numbers \(m\) and \(n\) with sum \(b\) and product \(ac\) are the roots of \((t - m)(t - n) = t^2 - bt + ac\).</li>
+  <li>The discriminant of this trinomial in \(t\) is \(b^2 - 4ac\): <strong>it is the same \(\Delta\)</strong>. So the two numbers are \(m = \frac{b + d}{2}\) and \(n = \frac{b - d}{2}\).</li>
+  <li>It remains to check the denominators: \(b + d\) and \(b - d\) must be even. From \(d^2 = b^2 - 4ac\) we see that \(b^2\) and \(d^2\) differ by an even number, so they are both even or both odd. The square of an even number is even, that of an odd number is odd: then \(b\) and \(d\) are also both even or both odd. In either case the sum and the difference are even.</li>
+</ol>
+<p><strong>From C to A.</strong> Multiply the trinomial by \(a\) and substitute for \(b\) and \(ac\):</p>
+\[ \begin{aligned} & a(ax^2 + bx + c) \\ &= a^2x^2 + a(m + n)x + mn \\ &= (ax + m)(ax + n) \end{aligned} \]
+<p>Dividing the first factor by \(a\) gives \(ax^2 + bx + c = \left(x + \frac{m}{a}\right)(ax + n)\), with rational coefficients. The circle is closed.</p>
+<p>In particular, if the two integers do not exist, C is false, and then A is false too. This is what Chapter 2 had left open.</p>
+<p><strong>In practice</strong> the two integers are not searched for, they are calculated. For \(12x^2 + 5x - 28\) the product is \(-336\), and trying the pairs takes a long time. The discriminant is \(25 + 1344 = 1369 = 37^2\). It is a square, so the two integers exist and are \(\frac{5 + 37}{2} = 21\) and \(\frac{5 - 37}{2} = -16\):</p>
+\[ \begin{aligned} & 12x^2 + 21x - 16x - 28 \\ &= 3x(4x + 7) - 4(4x + 7) \\ &= (4x + 7)(3x - 4) \end{aligned} \]
+<p>For \(12x^2 + 5x - 29\) the discriminant is 1417, between \(37^2 = 1369\) and \(38^2 = 1444\). It is not a square: it does not factor with rational coefficients, and there is no need to try.</p>
+<p><strong>Why the fractions disappear in the end.</strong> In the example the factors have integer coefficients, not just rational ones. This always happens. Let \(h\) be the GCD of \(a\) and \(m\): we can write \(a = ha'\) and \(m = hm'\), where \(a'\) and \(m'\) have no primes in common. From \(mn = ac\), dividing by \(h\), we get \(m'n = a'c\). So \(a'\) divides \(m'n\), and since it has no primes in common with \(m'\) it divides \(n\): \(n = a'n'\), and consequently \(c = m'n'\). Then</p>
+\[ \begin{aligned} & ax^2 + mx + nx + c \\ &= hx(a'x + m') + n'(a'x + m') \\ &= (a'x + m')(hx + n') \end{aligned} \]
+<p>This is the factoring by grouping of Chapter 2. The two parentheses come out equal not by luck, but because \(mn = ac\).</p>
+<div class="note">
+  <p>Twice we reasoned about primes: “it divides \(h^2\), so it divides \(h\)” and “it divides \(m'n\), so it divides \(n\)”. Both steps use the fact that prime factorization is unique, accepted in Chapter 0, section 1.6, and proved in the Algebra 1 module of Part III.</p>
+</div>
+
+<h3><span class="n">2.4</span>Two numbers with known sum and product</h3>
+<p>A rectangle has perimeter 26 and area 40. How long are the sides? They have sum 13 and product 40. Two numbers with sum \(s\) and product \(p\) are the roots of \((t - m)(t - n) = t^2 - (m + n)t + mn\), so they are found by solving an equation.</p>
+<div class="rule-box">
+  <p class="tag">From sum and product to the numbers</p>
+  <p>Two numbers with sum \(s\) and product \(p\) are the solutions of \(t^2 - st + p = 0\).</p>
+</div>
+<p>Here \(t^2 - 13t + 40 = 0\), with \(\Delta = 169 - 160 = 9\): the sides are 8 and 5.</p>
+<p>And with area 45? \(\Delta = 169 - 180\) is negative: no rectangle with perimeter 26 has area 45. There is a limit, and you can see where it comes from by writing the two numbers starting from half the sum. One exceeds it by an amount \(d\), the other falls short by the same amount:</p>
+\[ \left(\frac{s}{2} + d\right)\left(\frac{s}{2} - d\right) = \frac{s^2}{4} - d^2 \]
+<figure class="narrow">
+<!--FIG:prodotto_massimo-->
+<figcaption>The square with side 6.5 and the 8 by 5 rectangle have the same perimeter, 26. The yellow strip moved to the right does not fill everything: the area loses \(d^2 = 1.5^2\), the dashed corner.</figcaption>
+</figure>
+<p>The farther apart the two numbers are, the smaller the product. The maximum is reached with \(d = 0\).</p>
+<div class="rule-box">
+  <p class="tag">Maximum product</p>
+  <p>If two numbers have sum \(s\), their product is at most \(\frac{s^2}{4}\), and it reaches this only when they are equal.</p>
+</div>
+<p>Among the rectangles with perimeter 26, the one with the largest area is the square, with \(6.5^2 = 42.25\). The condition \(p \leq \frac{s^2}{4}\) is the same thing as \(\Delta = s^2 - 4p \geq 0\).</p>
+<p>For two positive numbers, taking the root of both sides of \(mn \leq \frac{(m + n)^2}{4}\), we get \(\sqrt{mn} \leq \frac{m + n}{2}\). On the left is the <strong>geometric mean</strong>, on the right the <strong>arithmetic mean</strong>: the first never exceeds the second.</p>
+
+<h3><span class="n">2.5</span>Equations with a parameter</h3>
+<p>A parameter is a number that is fixed but not specified (Chapter 2, section 1.1). The question changes: not “what is \(x\)”, but “for which values of the parameter does a certain thing happen”. You answer without solving, using the discriminant, the sum and the product.</p>
+<p><strong>How many solutions?</strong> For \(x^2 + kx + 9 = 0\) the discriminant is \(k^2 - 36 = (k + 6)(k - 6)\). With the sign table (Chapter 4, section 3.5) we find that it is positive for \(k &lt; -6\) and for \(k &gt; 6\): two solutions. It is zero for \(k = \pm 6\): one double solution. Between \(-6\) and 6 it is negative: none.</p>
+<p><strong>The hidden case.</strong> For which \(k\) does the equation \(kx^2 - 6x + 1 = 0\) have solutions? With \(\frac{\Delta}{4} = 9 - k\) we get \(k \leq 9\). But the discriminant makes sense only if the equation is quadratic, and with \(k = 0\) it is not: it becomes \(-6x + 1 = 0\), with the single solution \(\frac{1}{6}\). The complete answer is:</p>
+<ul>
+  <li>two solutions for \(k &lt; 9\) with \(k \neq 0\);</li>
+  <li>one solution for \(k = 0\) (first degree) and for \(k = 9\) (double solution);</li>
+  <li>none for \(k &gt; 9\).</li>
+</ul>
+<p>When the parameter is in front of \(x^2\), the value that makes it zero is treated separately, before everything else.</p>
+<p><strong>A condition on the solutions.</strong> For which \(k\) is one solution of \(x^2 - 12x + k = 0\) twice the other? Calling them \(x_1\) and \(2x_1\), the sum is \(3x_1 = 12\), so they are 4 and 8. The product gives \(k = 32\).</p>
+<p>Other conditions translate in the same way. One solution is zero when the product is zero, that is, \(c = 0\). The solutions are opposites when the sum is zero, that is, \(b = 0\). They are reciprocals of each other when the product is 1, that is, \(c = a\). In every case, check that \(\Delta\) is not negative.</p>
+</section>
+
+<section id="segno">
+<h2><span class="n">3</span>The graph and the sign</h2>
+
+<h3><span class="n">3.1</span>The parabola, and why it has that shape</h3>
+<p>To know where a trinomial is positive, it helps to see it all at once. On a horizontal line we put the values of \(x\); above each one, at height \(y\), the value of the trinomial. The points form a curve, the <strong>graph</strong>. It lies above the line where the trinomial is positive, below it where it is negative, and meets it at the roots. The coordinate plane is the subject of Chapter 8; here the idea that the value is a height is enough.</p>
+<p><strong>The simplest case: \(y = x^2\).</strong> The shape of the curve follows from four facts.</p>
+<ul>
+  <li>Opposite numbers have the same square: the curve is symmetric about the vertical line through 0.</li>
+  <li>\(x^2\) is never negative and equals 0 only at 0: that is where the lowest point is.</li>
+  <li>Moving away from 0 one step at a time, the heights are 0, 1, 4, 9, 16 and the increases 1, 3, 5, 7. From \(n\) to \(n + 1\) the increase is \((n + 1)^2 - n^2 = 2n + 1\), each time 2 more. This is why the curve climbs more and more steeply.</li>
+  <li>Near 0 the opposite happens. At distance 0.1 the height is 0.01: the square of a small number is much smaller than the number. At the bottom the curve is flat, with no corner.</li>
+</ul>
+<figure class="narrow">
+<!--FIG:parabola_base-->
+<figcaption>\(y = x^2\). One step to the right after another, the curve rises by 1, then by 3, then by 5. On the left it is the same, mirrored.</figcaption>
+</figure>
+<p>This curve is called a <strong>parabola</strong>. The point where it stops falling and starts rising again is the <strong>vertex</strong>.</p>
+<p><strong>With a coefficient: \(y = ax^2\).</strong> Every height is multiplied by \(a\). If \(a\) is positive the curve becomes narrower or wider. If \(a\) is negative all the heights change sign: the parabola flips over, and the vertex becomes the highest point.</p>
+<p><strong>The general case.</strong> Here completing the square comes back. Take \(y = x^2 - 4x + 3\), that is, \(y = (x - 2)^2 - 1\). Moving by \(d\) from 2, with \(x = 2 + d\), the height is \(d^2 - 1\). This is the height that \(y = x^2\) has at distance \(d\) from 0, decreased by 1. So the curve is the same, with the vertex carried from 0 to 2 and lowered by 1.</p>
+<figure class="narrow">
+<!--FIG:parabola_spostata-->
+<figcaption>Dashed \(y = x^2\), solid \(y = (x - 2)^2 - 1\): the same curve, shifted 2 to the right and 1 down. The roots 1 and 3 are at the same distance from the center 2.</figcaption>
+</figure>
+<p>With letters, divide the identity of section 1.3 by \(4a\). Since \((2ax + b)^2 = 4a^2\left(x + \frac{b}{2a}\right)^2\), we get:</p>
+\[ ax^2 + bx + c = a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a} \]
+<div class="rule-box">
+  <p class="tag">Graph of the trinomial</p>
+  <p>\(y = ax^2 + bx + c\) is the parabola \(y = ax^2\) shifted. The vertex is at \(x = -\frac{b}{2a}\), at height \(-\frac{\Delta}{4a}\).</p>
+  <p>With \(a &gt; 0\) the parabola opens upward and the vertex is the lowest point. With \(a &lt; 0\) it opens downward and the vertex is the highest.</p>
+</div>
+<p>The position of the vertex is the center of the quadratic formula: by symmetry the two roots are at the same distance from there, and that distance is the step. There is no need to remember the height; you find it by putting \(-\frac{b}{2a}\) in place of \(x\).</p>
+<p>Here the parabola is used only for the sign. Where its name comes from, and why it concentrates light at a point, is in Chapter 9, part 3. The general rule for shifting a graph is in Chapter 10, section 3.1.</p>
+
+<h3><span class="n">3.2</span>The sign of the trinomial</h3>
+<p>The parabola can open upward or downward, and can meet the horizontal line at two points, at one or at none. There are six cases.</p>
+<figure class="wide">
+<!--FIG:segno_sei-->
+<figcaption>In green the parts where the trinomial is positive, in red those where it is negative. In yellow the roots.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Sign of the trinomial</p>
+  <p>\(ax^2 + bx + c\) has <strong>the sign of \(a\)</strong>, except at the roots, where it is zero, and between the two roots, where it has the opposite sign.</p>
+  <p>If \(\Delta \leq 0\) there is no “between the two roots”: the opposite sign never appears.</p>
+</div>
+<p>The drawing suggests, the calculation proves. Take again the identity \(4a(ax^2 + bx + c) = (2ax + b)^2 - \Delta\). Where the right side is positive, the trinomial has the same sign as \(a\).</p>
+<ul>
+  <li><strong>\(\Delta &lt; 0\).</strong> On the right there is a square plus a positive number: always positive. The trinomial always has the sign of \(a\).</li>
+  <li><strong>\(\Delta = 0\).</strong> On the right there is only the square, positive everywhere except at \(-\frac{b}{2a}\), where it is zero.</li>
+  <li><strong>\(\Delta &gt; 0\).</strong> The trinomial is \(a(x - x_1)(x - x_2)\), with \(x_1 &lt; x_2\). To the left of \(x_1\) the two parentheses are negative and their product is positive. To the right of \(x_2\) they are positive, and so is the product. In between they have opposite signs, and the product is negative.</li>
+</ul>
+<p>The case that will come up most often: <strong>a trinomial is positive for every \(x\) if and only if \(a &gt; 0\) and \(\Delta &lt; 0\)</strong>. This is so for \(x^2 + x + 1\), where \(\Delta = -3\). On the other hand \(-2x^2 + 3x - 5\), with \(\Delta = -31\), is always negative.</p>
+
+<h3><span class="n">3.3</span>Quadratic inequalities</h3>
+<p>A quadratic inequality asks for which \(x\) the trinomial has a certain sign. So move everything to one side, find the roots, sketch the parabola and read off the answer.</p>
+<p>For \(x^2 - 2x &gt; 8\) write \(x^2 - 2x - 8 &gt; 0\). The roots are \(-2\) and 4 (sum 2, product \(-8\)), and \(a\) is positive.</p>
+<figure>
+<!--FIG:disequazione-->
+<figcaption>\(y = x^2 - 2x - 8\), with the vertical axis compressed. In yellow, on the horizontal line, the solutions of \(x^2 - 2x - 8 &gt; 0\): the values of \(x\) where the curve is above.</figcaption>
+</figure>
+<p>The solutions are \(x &lt; -2\) or \(x &gt; 4\), that is, \((-\infty, -2) \cup (4, +\infty)\). With the opposite direction, \(x^2 - 2x - 8 &lt; 0\), you read the red part: \(-2 &lt; x &lt; 4\). With \(\leq\) and \(\geq\) the endpoints are included, because there the trinomial equals zero.</p>
+<p>In Italian schools students learn the word DICE, for “discordi interni, concordi esterni”: opposite signs, inside; same signs, outside. It compares the sign of \(a\) with the direction of the inequality, and it is this drawing summed up in four letters. It works only if there are two roots.</p>
+<p><strong>If \(a\) is negative</strong> you can work with the flipped parabola, or change all the signs and the direction. From \(-x^2 + 4x - 1 \geq 0\) we pass to \(x^2 - 4x + 1 \leq 0\). The roots are \(2 \pm \sqrt{3}\), and the solution is the interval \([2 - \sqrt{3},\ 2 + \sqrt{3}]\).</p>
+<p><strong>If there are not two roots</strong> the drawing is even simpler, but the answers are unusual:</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>\(&gt; 0\)</th><th>\(\geq 0\)</th><th>\(&lt; 0\)</th><th>\(\leq 0\)</th></tr>
+  <tr><th>\(x^2 - 6x + 9\)</th><td>\(x \neq 3\)</td><td>every \(x\)</td><td>none</td><td>\(x = 3\)</td></tr>
+  <tr><th>\(x^2 + 2x + 5\)</th><td>every \(x\)</td><td>every \(x\)</td><td>none</td><td>none</td></tr>
+</table>
+</div>
+<p>There is nothing to memorize: the first trinomial is \((x - 3)^2\), the second \((x + 1)^2 + 4\).</p>
+<p><strong>A shortcut that does not work.</strong> From \(x^2 &lt; 9\) it does not follow that \(x &lt; 3\): \(-5\) is less than 3, but its square is 25. The right form is \(x^2 - 9 &lt; 0\), with roots \(-3\) and 3: the solutions are \(-3 &lt; x &lt; 3\). In the same way \(x^2 &gt; 9\) gives \(x &lt; -3\) or \(x &gt; 3\).</p>
+<p>Inequalities also serve to find where an expression exists. \(\sqrt{x^2 - 2x - 8}\) exists where the radicand is not negative: \(x \leq -2\) or \(x \geq 4\).</p>
+
+<h3><span class="n">3.4</span>Rational inequalities and systems</h3>
+<p><strong>Rational inequalities.</strong> The sign of a quotient comes from the signs of the numerator and denominator, as in Chapter 4, section 3.6. The only new thing is that the signs are read with the rule for the trinomial.</p>
+\[ \frac{x^2 - 3x - 4}{x^2 - 4} \leq 0 \]
+<p>The numerator has roots \(-1\) and 4, the denominator \(-2\) and 2. Both have \(a &gt; 0\): they are positive outside the roots, negative inside.</p>
+<figure class="wide">
+<!--FIG:schema_segni-->
+<figcaption>One row for the numerator, one for the denominator, and below them the sign of the quotient: plus with equal signs, minus with different signs. In yellow the solutions.</figcaption>
+</figure>
+<p>The solutions are \((-2, -1] \cup (2, 4]\). At \(-1\) and at 4 the numerator is zero, the fraction equals zero, and zero is fine. At \(-2\) and at 2 the fraction does not exist, so those endpoints are excluded even though the sign is \(\leq\).</p>
+<p>The denominator cannot be eliminated by multiplying both sides, because its sign changes with \(x\), and with it the direction. If the right side is not zero, move everything to the left and make a single fraction.</p>
+<p><strong>Systems.</strong> A system asks for several inequalities to be true together: solve them one at a time and take the intersection. For example \(x^2 - 2x - 8 &lt; 0\) together with \(x^2 - 1 \geq 0\):</p>
+<figure>
+<!--FIG:sistema-->
+<figcaption>The solutions of the first, of the second, and the common part: \((-2, -1] \cup [1, 4)\). Filled dot: endpoint included.</figcaption>
+</figure>
+<p>The two diagrams look alike, but they answer different questions. In the rational inequality the rows are the <strong>signs</strong> of two pieces of the same expression, and the signs combine: even minus with minus can be fine. In the system the rows are <strong>solution sets</strong>, and a number is fine only if it is in all of them.</p>
+</section>
