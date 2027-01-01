@@ -373,7 +373,7 @@
 373	Multiplying by $1$ slides the row over by one place. In yellow the common terms, which cancel in the subtraction. The two ends remain.
 374	On the left, factor: $1$. If $2$ we can divide.
 375	Sum of a geometric progression
-376	It holds for $1$. The exponent $2$ is the **number of terms**. If the first term is $3$ instead of 1, factor out $4$ and multiply everything by $5$.
+376	It holds for $1$. The exponent $2$ is the **number of terms**. If the first term is $3$ instead of 1, factor out $4$, and the result has to be multiplied by $5$.
 377	For $1$ the formula does not exist, but it is not needed: it is 1 added $2$ times.
 378	With $1$ and $2$: $3$, and $4$. The sliding is not new. It is what turned $5$ into a fraction, by multiplying by 10 (Chapter 0, section 3.3), and the chain of cancellations in $6$ (Chapter 2, section 4.7).
 379	**Regular deposits.** €100 at the start of each year, at 4% compound interest. After 10 years the last deposit has been in for one year and is worth $1$, the one before it $2$, and so on back to the first. There are 10 terms, with first term 104 and common ratio 1.04:
