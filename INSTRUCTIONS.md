@@ -54,18 +54,22 @@ File and folder names of the tools and sources are in Italian.
 ```
 INDICE.md, CLAUDE.md           index and instructions in Italian (reference)
 INDEX.md, INSTRUCTIONS.md      the same in English
+index.html, index-en.html      program page: progress and links to the chapters (generated)
+programma.json                 parts, chapters and modules, with hours and file names; "pronto": true when a chapter is finished
+comune/progressi.js            "Studied" marks, percentages, saving
+comune/programma.js            progress data (generated)
 stile/manuale.css              style shared by all pages
-strumenti/costruisci.py        builds the pages of a chapter from the sources
-strumenti/traduci.py           prepares and applies the English translation
+strumenti/costruisci.py        builds the pages from the sources ("tutto" rebuilds the whole manual)
+strumenti/pagina_programma.py  writes the program page, the progress data and the lists in README and indexes
 strumenti/disegno.py           building blocks for the SVG figures
-sorgenti/parte-1/capNN/        sources of a chapter
-    capitolo.json              titles, output files, order of the pieces, links
-    *.html                     pieces of text
-    figure.py                  one function per figure; in the text: <!--FIG:name-->
-    controllo.py               checks all numerical results
-capitoli/parte-1/              finished Italian pages (generated, do not edit by hand)
-sorgenti/en/part-1/chNN.txt    English translation of a chapter
-chapters/part-1/               finished English pages (generated)
+strumenti/guarda.js            checks a page (formulas, width, figure labels) and takes pictures of it
+strumenti/rimandi.py           checks that every section referred to exists
+strumenti/traduci.py           prepares and applies the English translation
+sorgenti/GUIDA.md              how to write a chapter: format, notation, figures, checks (in Italian)
+sorgenti/PIANO.md              sections of Chapters 3-22 (in Italian)
+sorgenti/parte-X/capNN/        sources of a chapter: capitolo.json, pieces of text, figure.py, controllo.py
+sorgenti/en/part-X/chNN.txt    English translation of a chapter
+capitoli/, chapters/           finished pages (generated, do not edit by hand)
 prove/formula-secondo-grado.html   trial page, written by hand, in Italian
 ```
 
@@ -73,10 +77,22 @@ Workflow for a chapter:
 
 ```
 python3 sorgenti/parte-1/capNN/controllo.py        # are the numbers right?
+python3 strumenti/rimandi.py capNN                 # do the sections referred to exist?
 python3 strumenti/costruisci.py sorgenti/parte-1/capNN
+node strumenti/guarda.js capitoli/parte-1/capNN-....html FOLDER/prefix
+python3 strumenti/pagina_programma.py              # after setting "pronto": true in programma.json
 ```
 
-Links between pages are relative (entry `collegamenti` in `capitolo.json`). If the pages have to live at separate web addresses, keep a file `indirizzi.json` (file name: address) and build with `python3 strumenti/costruisci.py FOLDER --indirizzi indirizzi.json web`. `indirizzi.json` and `web/` do not go into this repository.
+Links between pages are relative: in the sources `{{CAP5}}` is the address of Chapter 5, `{{SOLUZIONI}}` that of the chapter's test solutions.
+
+## Progress
+
+Requested by the reader on 31 December 2026: to mark the sections studied and see where they are, in the chapter and in the program, counting not only the number of sections but also their complexity and length.
+
+- What can be marked: every numbered section, the common mistakes, the three levels of exercises, the test. `costruisci.py` adds the box.
+- The weight of a section is an estimate in minutes: words, formulas and figures, multiplied by its difficulty (1, 1.5 or 2.1 for levels 1, 2, 3, set in `capitolo.json`). Exercises count 4, 8 or 14 minutes each depending on the level, test exercises 6.
+- In the program each chapter counts for its hours in `programma.json`.
+- The marks are kept in the browser (`localStorage`). A code to copy takes them to another copy of the manual. The identifiers (`c05-2-1`) never change, so sections are never renumbered.
 
 `costruisci.py` breaks long inline formulas after the "=" signs, so that they do not run off a phone screen. Displayed formulas must be split by hand with `aligned` (about 35 characters per line).
 

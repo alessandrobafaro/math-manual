@@ -18,9 +18,13 @@ Il manuale dà la preparazione, non il titolo di studio. I capitoli vengono scri
 
 Capitoli pronti:
 
+<!-- capitoli -->
+
 - Capitolo 0, Aritmetica di base: [capitoli/parte-1/cap00-aritmetica-di-base.html](capitoli/parte-1/cap00-aritmetica-di-base.html) (soluzioni della verifica: [capitoli/parte-1/cap00-soluzioni-verifica.html](capitoli/parte-1/cap00-soluzioni-verifica.html))
 - Capitolo 1, Insiemi e logica elementare: [capitoli/parte-1/cap01-insiemi-e-logica.html](capitoli/parte-1/cap01-insiemi-e-logica.html) (soluzioni della verifica: [capitoli/parte-1/cap01-soluzioni-verifica.html](capitoli/parte-1/cap01-soluzioni-verifica.html))
 - Capitolo 2, Calcolo letterale: [capitoli/parte-1/cap02-calcolo-letterale.html](capitoli/parte-1/cap02-calcolo-letterale.html) (soluzioni della verifica: [capitoli/parte-1/cap02-soluzioni-verifica.html](capitoli/parte-1/cap02-soluzioni-verifica.html))
+
+<!-- /capitoli -->
 
 ## Mappa del percorso
 

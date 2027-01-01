@@ -53,24 +53,27 @@ Modelli di riferimento per il passo: il Capitolo 0 (`capitoli/parte-1/cap00-arit
 ```
 INDICE.md                      piano generale, da aggiornare quando cambia
 INDEX.md, INSTRUCTIONS.md      indice e istruzioni in inglese
+index.html, index-en.html      pagina del programma: progressi e accesso ai capitoli (si rigenerano)
+programma.json                 elenco di parti, capitoli e moduli, con ore e nomi dei file; "pronto": true quando un capitolo è finito
+comune/progressi.js            segni «Studiato», percentuali, salvataggio
+comune/programma.js            dati dei progressi (si rigenera)
 stile/manuale.css              stile comune a tutte le pagine
-strumenti/costruisci.py        assembla le pagine di un capitolo dai sorgenti
+strumenti/costruisci.py        assembla le pagine dai sorgenti («tutto» per rifare l'intero manuale)
+strumenti/pagina_programma.py  scrive la pagina del programma, i dati dei progressi e gli elenchi di README e indici
+strumenti/disegno.py           mattoni per le figure SVG (linea dei numeri, piano cartesiano, angoli, frecce)
+strumenti/guarda.js            controlla una pagina (formule, larghezza, scritte delle figure) e la fotografa
+strumenti/rimandi.py           controlla che ogni paragrafo citato esista
 strumenti/traduci.py           prepara e applica la traduzione inglese
-strumenti/disegno.py           mattoni per le figure SVG (linea dei numeri, barre, frecce)
-sorgenti/parte-1/capNN/        sorgenti del capitolo (nel cap01 il testo sta in tre file)
-    capitolo.json              titoli, file di uscita, ordine dei pezzi, collegamenti
-    00-apertura.html ...       pezzi di testo, uno per sezione
+sorgenti/GUIDA.md              come si scrive un capitolo: formato, notazioni, figure, controlli
+sorgenti/PIANO.md              paragrafi dei Capitoli 3-22, con i numeri che gli altri capitoli citano
+sorgenti/parte-X/capNN/        sorgenti di un capitolo
+    capitolo.json              titoli, file di uscita, ordine dei pezzi, difficoltà dei paragrafi
+    01-....html, 90-....html   pezzi di testo
     figure.py                  una funzione per figura; nel testo: <!--FIG:nome-->
     controllo.py               controllo di tutti i risultati numerici
-capitoli/parte-1/              pagine pronte (non modificarle a mano: si rigenerano)
-    cap00-aritmetica-di-base.html
-    cap00-soluzioni-verifica.html
-    cap01-insiemi-e-logica.html
-    cap01-soluzioni-verifica.html
-    cap02-calcolo-letterale.html
-    cap02-soluzioni-verifica.html
-sorgenti/en/part-1/chNN.txt    traduzione inglese di un capitolo
-chapters/part-1/               pagine inglesi pronte (si rigenerano)
+    stile.css                  classi in più, se servono
+sorgenti/en/part-X/chNN.txt    traduzione inglese di un capitolo
+capitoli/, chapters/           pagine pronte (non modificarle a mano: si rigenerano)
 prove/formula-secondo-grado.html   pagina di prova, scritta a mano
 ```
 
@@ -78,10 +81,22 @@ Flusso di lavoro per un capitolo:
 
 ```
 python3 sorgenti/parte-1/capNN/controllo.py        # i numeri sono giusti?
+python3 strumenti/rimandi.py capNN                 # i paragrafi citati esistono?
 python3 strumenti/costruisci.py sorgenti/parte-1/capNN
+node strumenti/guarda.js capitoli/parte-1/capNN-....html CARTELLA/prefisso
+python3 strumenti/pagina_programma.py              # dopo aver messo "pronto": true in programma.json
 ```
 
-I collegamenti tra le pagine sono relativi (voce `collegamenti` di `capitolo.json`). Per gli artifact servono invece indirizzi completi: si tengono in `indirizzi.json` (nome del file: indirizzo) e si costruisce con `python3 strumenti/costruisci.py CARTELLA --indirizzi indirizzi.json web`. Prima si crea la pagina delle soluzioni, poi il capitolo. `indirizzi.json` e `web/` non vanno nella repo pubblica.
+I collegamenti tra le pagine sono relativi: nei sorgenti `{{CAP5}}` è l'indirizzo del Capitolo 5, `{{SOLUZIONI}}` quello delle soluzioni del capitolo.
+
+## Progressi
+
+Richiesta del lettore del 31 dicembre 2026: poter segnare le sezioni studiate e vedere a che punto è, nel capitolo e nel programma, tenendo conto non solo del numero di sezioni ma anche della loro complessità e lunghezza.
+
+- Si segnano: ogni paragrafo numerato, gli errori tipici, i tre livelli di esercizi, la verifica. La casella la aggiunge `costruisci.py`.
+- Il peso di un paragrafo è una stima in minuti: parole, formule e figure, moltiplicate per la difficoltà (1, 1,5 o 2,1 per i livelli 1, 2, 3 indicati in `capitolo.json`). Gli esercizi valgono 4, 8 o 14 minuti l'uno secondo il livello, quelli della verifica 6.
+- Nel programma ogni capitolo conta per le sue ore di `programma.json`.
+- I segni stanno nel browser (`localStorage`) e, nella copia su claude.ai, anche nell'archivio privato dell'account. Un codice da copiare li porta da una copia all'altra. Gli identificativi (`c05-2-1`) non cambiano mai: perciò non si rinumerano i paragrafi.
 
 `costruisci.py` spezza da solo, dopo gli «=», le formule lunghe dentro il testo, per non farle uscire dallo schermo del telefono. Quelle su riga propria vanno divise a mano con `aligned` (circa 35 caratteri per riga).
 
