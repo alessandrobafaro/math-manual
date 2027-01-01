@@ -1,0 +1,121 @@
+<section id="operazioni">
+<h2><span class="n">3</span>Operazioni</h2>
+<p>Per ogni valore ammesso delle lettere due frazioni algebriche sono due numeri. Le regole delle operazioni sono quelle del Capitolo 0, e ognuna si ricava in una riga dalla definizione di divisione.</p>
+
+<h3><span class="n">3.1</span>Moltiplicare, semplificando prima</h3>
+<p>Siano \(q = \frac{A}{B}\) e \(r = \frac{C}{D}\), cioè \(q \cdot B = A\) e \(r \cdot D = C\). Moltiplicando le due uguaglianze:</p>
+\[ (q \cdot r) \cdot (B \cdot D) = A \cdot C \]
+<p>Quindi \(q \cdot r\) è \(\frac{AC}{BD}\): numeratori tra loro, denominatori tra loro.</p>
+<p>Moltiplicare subito i polinomi però è lavoro sprecato, perché poi bisognerebbe scomporre il risultato. Conviene scomporre i pezzi e lasciare il prodotto indicato:</p>
+\[ \begin{aligned} & \frac{x^2 - 4}{x^2 + 3x} \cdot \frac{x^2 - 9}{x^2 - 5x + 6} \\[0.5em] &= \frac{(x - 2)(x + 2)}{x(x + 3)} \cdot \frac{(x - 3)(x + 3)}{(x - 2)(x - 3)} \\[0.5em] &= \frac{x + 2}{x} \end{aligned} \]
+<p>C.E.: \(x \neq 0\), \(x \neq -3\), \(x \neq 2\) e \(x \neq 3\). Nel risultato si vede solo la prima.</p>
+<p>Un fattore sopra nella prima frazione si è cancellato con uno sotto nella seconda. È lecito perché il prodotto è <strong>una frazione sola</strong>, e tutti quei fattori stanno sopra o sotto la stessa linea. Tra due frazioni separate da un \(+\) non lo è.</p>
+<p>Un polinomio che moltiplica una frazione ha denominatore 1, quindi va solo sopra: \(x \cdot \frac{x + 1}{x - 4} = \frac{x(x + 1)}{x - 4}\).</p>
+
+<h3><span class="n">3.2</span>Dividere, e la condizione in più</h3>
+<p>Dividere per \(\frac{C}{D}\) è moltiplicare per l'inverso \(\frac{D}{C}\). Il controllo è quello del Capitolo 0, paragrafo 2.5: \(\frac{A}{B} \cdot \frac{D}{C}\), moltiplicato per \(\frac{C}{D}\), ridà \(\frac{A}{B}\).</p>
+<p>La novità sono le condizioni. Perché la divisione abbia senso devono esistere le due frazioni, quindi \(B \neq 0\) e \(D \neq 0\). In più il <strong>divisore non deve essere zero</strong>, e \(\frac{C}{D}\) è zero quando è zero \(C\).</p>
+<div class="rule-box">
+  <p class="tag">Divisione</p>
+  \[ \frac{A}{B} : \frac{C}{D} = \frac{A}{B} \cdot \frac{D}{C} \]
+  <p>C.E.: \(B \neq 0\), \(D \neq 0\) e \(C \neq 0\). Del divisore non può essere zero né il denominatore né il numeratore.</p>
+</div>
+<p>Un esempio in cui le tre condizioni sono diverse:</p>
+\[ \begin{aligned} & \frac{x^2 - 1}{x} : \frac{x + 1}{x - 2} \\[0.5em] &= \frac{(x - 1)(x + 1)}{x} \cdot \frac{x - 2}{x + 1} \\[0.5em] &= \frac{(x - 1)(x - 2)}{x} \end{aligned} \]
+<div class="scroll">
+<table>
+  <tr><th>C.E.</th><th>Da dove viene</th></tr>
+  <tr><td>\(x \neq 0\)</td><td class="l">denominatore della prima frazione</td></tr>
+  <tr><td>\(x \neq 2\)</td><td class="l">denominatore della seconda</td></tr>
+  <tr><td>\(x \neq -1\)</td><td class="l">la seconda varrebbe zero, e non si divide per zero</td></tr>
+</table>
+</div>
+<p>Chi capovolge prima di scrivere le C.E. perde \(x \neq 2\): dopo il capovolgimento \(x - 2\) sta sopra, e nessun denominatore ne parla più. Anche qui si guarda l'espressione di partenza.</p>
+<p><strong>Controllo</strong> con \(x = 4\): \(\frac{15}{4} : \frac{5}{2} = \frac{3}{2}\), e \(\frac{3 \cdot 2}{4} = \frac{3}{2}\).</p>
+
+<h3><span class="n">3.3</span>Potenze ed esponenti negativi</h3>
+<p>Una potenza è un prodotto ripetuto, quindi \(\left(\dfrac{A}{B}\right)^n = \dfrac{A^n}{B^n}\).</p>
+<p>Nel Capitolo 2 era rimasta aperta una divisione tra monomi con pochi fattori sopra. Si semplifica come ogni altra frazione:</p>
+\[ x^2 : x^5 = \frac{x \cdot x}{x \cdot x \cdot x \cdot x \cdot x} = \frac{1}{x^3} \]
+<p>La regola «si sottraggono gli esponenti» darebbe \(x^{2 - 5} = x^{-3}\). I due risultati vanno d'accordo, perché \(x^{-n}\) è stato definito apposta come \(\dfrac{1}{x^n}\), per \(x \neq 0\) (Capitolo 0, paragrafo 4.2). Con gli esponenti interi le regole delle potenze valgono quindi senza guardare quale dei due è più grande.</p>
+<div class="rule-box">
+  <p class="tag">Esponenti negativi</p>
+  \[ x^{-n} = \frac{1}{x^n} \qquad \left(\frac{A}{B}\right)^{-n} = \left(\frac{B}{A}\right)^{n} \]
+  <p>La seconda chiede anche \(A \neq 0\): è una divisione per \(\left(\frac{A}{B}\right)^n\), e c'è la condizione in più del paragrafo 3.2.</p>
+</div>
+\[ \left(\frac{2x^2}{y}\right)^{-3} = \left(\frac{y}{2x^2}\right)^{3} = \frac{y^3}{8x^6} \]
+<p>C.E.: \(x \neq 0\) e \(y \neq 0\).</p>
+<p>Ne segue una scorciatoia: un <strong>fattore</strong> può passare dall'altra parte della linea cambiando segno all'esponente. Così \(\dfrac{x^{-2}y}{z^{-1}} = \dfrac{yz}{x^2}\). Vale solo per i fattori, per lo stesso motivo del paragrafo 2.2. In \(\dfrac{a^{-1} + b}{c}\) il numeratore è una somma, e \(a^{-1}\) non può scendere:</p>
+\[ \frac{a^{-1} + b}{c} = \frac{\frac{1}{a} + b}{c} = \frac{1 + ab}{ac} \]
+<p>(L'ultimo passaggio moltiplica sopra e sotto per \(a\).) L'esponente riguarda solo ciò a cui è attaccato: \(3x^{-2}\) è \(\dfrac{3}{x^2}\), mentre \((3x)^{-2}\) è \(\dfrac{1}{9x^2}\).</p>
+
+<h3><span class="n">3.4</span>Sommare: il denominatore comune</h3>
+<p>Con lo stesso denominatore si sommano i numeratori. Se \(q \cdot D = A\) e \(r \cdot D = C\), per la distributiva \((q + r) \cdot D = A + C\), cioè</p>
+\[ \frac{A}{D} + \frac{C}{D} = \frac{A + C}{D} \]
+<p>Con denominatori diversi si riscrivono prima le frazioni con lo stesso denominatore. Il caso più semplice è \(\frac{1}{a} + \frac{1}{b}\).</p>
+<figure>
+<!--FIG:caselle-->
+<figcaption>Un quadrato di area 1 tagliato in \(ab\) caselle uguali. Una colonna è \(\frac{1}{a}\) e ha \(b\) caselle; una riga è \(\frac{1}{b}\) e ne ha \(a\). (Disegnato con \(a = 5\) e \(b = 3\).)</figcaption>
+</figure>
+\[ \frac{1}{a} + \frac{1}{b} = \frac{b}{ab} + \frac{a}{ab} = \frac{a + b}{ab} \]
+<p>Le caselle si possono contare insieme perché sono uguali. Il numeratore di \(\frac{1}{a}\) è diventato \(b\), cioè il fattore che mancava al suo denominatore.</p>
+<p>Il prodotto dei denominatori va sempre bene, ma spesso è più grande del necessario. Per \(\dfrac{5}{6x^2} + \dfrac{3}{4xy}\):</p>
+<ul>
+  <li>con il <strong>prodotto</strong>, \(24x^3y\), si ottiene \(\dfrac{20xy + 18x^2}{24x^3y}\), da semplificare per \(2x\);</li>
+  <li>con il <strong>mcm</strong>, \(12x^2y\), si ottiene subito il risultato ridotto:</li>
+</ul>
+\[ \frac{5 \cdot 2y + 3 \cdot 3x}{12x^2y} = \frac{10y + 9x}{12x^2y} \]
+<p>Il \(2x\) non è un caso. È il MCD dei due denominatori, e il prodotto è uguale a MCD per mcm (Capitolo 0, paragrafo 1.6): prendendo il prodotto ci si porta dietro il MCD, sopra e sotto. Il mcm è il denominatore comune con meno fattori possibile.</p>
+<div class="rule-box">
+  <p class="tag">Somma</p>
+  <p>Il denominatore comune è il mcm dei denominatori. Ogni numeratore si moltiplica per i fattori che <strong>mancano</strong> al suo denominatore per arrivare al mcm.</p>
+</div>
+<p>Se davanti a una frazione c'è un meno, il segno riguarda tutto il numeratore, perché la linea di frazione fa da parentesi:</p>
+\[ \begin{aligned} \frac{5}{x} - \frac{x - 3}{x} &= \frac{5 - (x - 3)}{x} \\[0.5em] &= \frac{8 - x}{x} \end{aligned} \]
+
+<h3><span class="n">3.5</span>Denominatori da scomporre</h3>
+<p>Per trovare il mcm di polinomi si scompongono. Nel Capitolo 2, paragrafo 6.9, avevamo trovato che il mcm di \(x^2 - 4\) e \(x^2 + 4x + 4\) è \((x + 2)^2(x - 2)\). Ora serve:</p>
+\[ \frac{x}{x^2 - 4} - \frac{2}{x^2 + 4x + 4} \]
+<p>I denominatori sono \((x + 2)(x - 2)\) e \((x + 2)^2\), quindi C.E. \(x \neq 2\) e \(x \neq -2\). Al primo manca un fattore \(x + 2\), al secondo manca \(x - 2\):</p>
+\[ \begin{aligned} & \frac{x(x + 2) - 2(x - 2)}{(x + 2)^2(x - 2)} \\[0.5em] &= \frac{x^2 + 2x - 2x + 4}{(x + 2)^2(x - 2)} \\[0.5em] &= \frac{x^2 + 4}{(x + 2)^2(x - 2)} \end{aligned} \]
+<p>Il numeratore si sviluppa, perché bisogna sommare i termini simili. Il denominatore si lascia scomposto, perché serve per l'ultima domanda: si semplifica qualcosa? Qui no, \(x^2 + 4\) è irriducibile. <strong>Controllo</strong> con \(x = 3\): \(\frac{3}{5} - \frac{2}{25} = \frac{13}{25}\), e \(\frac{9 + 4}{25 \cdot 1} = \frac{13}{25}\).</p>
+<p>Altre volte sì, e per accorgersene bisogna <strong>scomporre il numeratore finale</strong>:</p>
+\[ \begin{aligned} & \frac{2}{x^2 - 1} - \frac{1}{x^2 - x} \\[0.5em] &= \frac{2}{(x - 1)(x + 1)} - \frac{1}{x(x - 1)} \\[0.5em] &= \frac{2x - (x + 1)}{x(x - 1)(x + 1)} \\[0.5em] &= \frac{x - 1}{x(x - 1)(x + 1)} = \frac{1}{x(x + 1)} \end{aligned} \]
+<p>C.E.: \(x \neq 0\), \(x \neq 1\), \(x \neq -1\). Il mcm non garantisce un risultato ridotto: il fattore \(x - 1\) è comparso nel numeratore solo dopo la somma.</p>
+<p><strong>Denominatori opposti.</strong> In \(\frac{x}{x - 3} + \frac{2}{3 - x}\) il mcm non è il prodotto. Si cambia segno al secondo denominatore e davanti alla frazione (2.3):</p>
+\[ \frac{x}{x - 3} - \frac{2}{x - 3} = \frac{x - 2}{x - 3} \]
+<p><strong>Polinomio più frazione.</strong> Il polinomio ha denominatore 1: \(x - \dfrac{4}{x} = \dfrac{x^2 - 4}{x}\).</p>
+
+<h3><span class="n">3.6</span>Frazioni a più piani</h3>
+<p>La linea più lunga è la divisione principale, e fa da parentesi a tutto ciò che ha sopra e sotto (Capitolo 0, paragrafo 2.8). Ci sono due modi di lavorare.</p>
+<p><strong>Primo modo: calcolare i due piani, poi dividere.</strong> L'esempio viene dal Capitolo 17: di quanto cambia \(\frac{1}{x}\) quando \(x\) aumenta di \(h\), in rapporto ad \(h\)?</p>
+\[ \begin{aligned} \frac{\frac{1}{x + h} - \frac{1}{x}}{h} &= \frac{x - (x + h)}{x(x + h)} : h \\[0.5em] &= \frac{-h}{x(x + h)} \cdot \frac{1}{h} \\[0.5em] &= -\frac{1}{x(x + h)} \end{aligned} \]
+<p>C.E.: \(x \neq 0\), \(x + h \neq 0\), \(h \neq 0\). L'ultima non si vede più nel risultato: è di nuovo il buco del paragrafo 2.4, e serve per la stessa ragione, leggere che cosa succede quando \(h\) è piccolissimo.</p>
+<p><strong>Secondo modo: moltiplicare sopra e sotto</strong> per il mcm dei denominatori piccoli, che spariscono tutti insieme. È la regola del paragrafo 2.1 letta da destra a sinistra. Qui il mcm è \(xy\):</p>
+\[ \frac{\frac{1}{x} + \frac{1}{y}}{\frac{1}{x} - \frac{1}{y}} = \frac{\left(\frac{1}{x} + \frac{1}{y}\right) \cdot xy}{\left(\frac{1}{x} - \frac{1}{y}\right) \cdot xy} = \frac{y + x}{y - x} \]
+<p>C.E.: \(x \neq 0\), \(y \neq 0\), e il piano di sotto non deve essere zero, cioè \(x \neq y\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>In una frazione a più piani <strong>ogni linea di frazione mette la sua condizione</strong>: quelle piccole e quella principale.</p>
+</div>
+<p>L'esempio più corto:</p>
+\[ \frac{1}{1 + \frac{1}{x}} = \frac{x}{x + 1} \]
+<p>La linea piccola chiede \(x \neq 0\), quella principale \(1 + \frac{1}{x} \neq 0\), cioè \(x \neq -1\). Il risultato mostra solo la seconda.</p>
+
+<h3><span class="n">3.7</span>Espressioni: in che ordine lavorare, e come controllare</h3>
+<ol>
+  <li><strong>Scomporre tutto</strong>: i denominatori sempre, i numeratori dove si moltiplica o si divide.</li>
+  <li><strong>Scrivere le C.E.</strong>: ogni denominatore, e ogni divisore, diverso da zero.</li>
+  <li><strong>Un livello di parentesi alla volta</strong>, semplificando appena si può. Una frazione ridotta entra nel calcolo dopo con meno fattori.</li>
+  <li><strong>Scomporre il numeratore finale</strong> e semplificare un'ultima volta.</li>
+  <li><strong>Provare un numero</strong> nella prima e nell'ultima riga.</li>
+</ol>
+<p>Esempio:</p>
+\[ \left(\frac{x}{x - 2} - \frac{4}{x^2 - 2x}\right) : \frac{x + 2}{x^2} \]
+<p>C.E.: \(x \neq 2\) e \(x \neq 0\) dai denominatori, \(x \neq -2\) dal divisore. Nella parentesi il mcm è \(x(x - 2)\):</p>
+\[ \begin{aligned} & \frac{x^2 - 4}{x(x - 2)} : \frac{x + 2}{x^2} \\[0.5em] &= \frac{(x - 2)(x + 2)}{x(x - 2)} : \frac{x + 2}{x^2} \\[0.5em] &= \frac{x + 2}{x} \cdot \frac{x^2}{x + 2} = x \end{aligned} \]
+<p>Tutta l'espressione vale \(x\), tranne in tre punti in cui non esiste.</p>
+<p><strong>Controllo</strong> con \(x = 3\): la parentesi è \(3 - \frac{4}{3} = \frac{5}{3}\), il divisore è \(\frac{5}{9}\), e \(\frac{5}{3} : \frac{5}{9} = 3\).</p>
+<p>Il numero di prova non deve essere un valore escluso, e conviene evitare 0 e 1. Se la prova non torna, si sostituisce lo stesso numero in una riga a metà del calcolo: l'errore sta nella metà in cui il valore cambia.</p>
+<p>Quanto vale questa prova? Se fallisce, c'è di sicuro un errore. Se riesce, l'errore è improbabile ma non escluso. Per il paragrafo 1.3 un'uguaglianza tra frazioni è un'uguaglianza tra polinomi, \(AD = BC\): se il loro grado è al massimo \(n\), servono \(n + 1\) valori perché le prove diventino una dimostrazione.</p>
+</section>

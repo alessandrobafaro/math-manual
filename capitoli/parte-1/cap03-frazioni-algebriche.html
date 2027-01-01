@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="it" data-radice="../../" data-cap="c03">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capitolo 3 Frazioni algebriche</title>
+<meta name="claude:search" content="Capitolo 3 di un manuale di matematica in italiano: condizioni di esistenza, semplificazione, operazioni tra frazioni algebriche, frazioni a più piani, parte intera e frazioni semplici. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stile comune a tutte le pagine del manuale.
+   Layout: una sola colonna di lettura; ogni figura sta subito dopo la frase che la annuncia.
+   Colori dei pezzi nelle figure: f1 blu, f2 giallo, f3 rosso, f4 verde. Lo stesso oggetto
+   tiene lo stesso colore in tutto il capitolo. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f6f8fc;
+  --paper: #ffffff;
+  --ink: #1b2536;
+  --muted: #566275;
+  --rule: #d3dbe8;
+  --grid: #e1e8f3;
+  --accent: #2446c9;
+  --f1-fill: #cfdcff; --f1-line: #2446c9;
+  --f2-fill: #ffe2a3; --f2-line: #9a6100;
+  --f3-fill: #ffc9c4; --f3-line: #bf3327;
+  --f4-fill: #c5ecd6; --f4-line: #1a7449;
+  --ok: #1a7449;
+  --bad: #bf3327;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+    --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+    --f1-fill: #24356e; --f1-line: #93abff;
+    --f2-fill: #574112; --f2-line: #f0bd55;
+    --f3-fill: #5c2522; --f3-line: #ff9288;
+    --f4-fill: #1b5a3c; --f4-line: #63d39d;
+    --ok: #63d39d; --bad: #ff9288;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+  --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+  --f1-fill: #24356e; --f1-line: #93abff;
+  --f2-fill: #574112; --f2-line: #f0bd55;
+  --f3-fill: #5c2522; --f3-line: #ff9288;
+  --f4-fill: #1b5a3c; --f4-line: #63d39d;
+  --ok: #63d39d; --bad: #ff9288;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.page > *, section > * { margin: 0; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.55rem; font-weight: 700; margin-top: 2.2rem !important;
+  padding-top: 1.4rem; border-top: 1px solid var(--rule);
+}
+h2 .n, h3 .n { color: var(--accent); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1rem !important; }
+h4 { font-size: 1rem; font-weight: 700; }
+.lead { font-size: 1.15rem; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+li > ul, li > ol { margin-top: 0.35rem; }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.3em 0 !important; padding: 0.15em 0; font-size: 1.1em; }
+
+/* Riquadri */
+.note, .rule-box {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.note > *, .rule-box > * { margin: 0; min-width: 0; }
+.rule-box { border-color: var(--accent); }
+.tag {
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.idea { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.08rem; }
+.why { font-size: 0.95rem; color: var(--muted); }
+
+/* Indice del capitolo */
+.toc { font-family: var(--font-ui); columns: 2 14rem; column-gap: 2rem; display: block; padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+/* Figure */
+figure { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin: 0.3rem 0 !important; }
+figure > svg { width: 100%; max-width: 28rem; height: auto; display: block; }
+figure.wide > svg { max-width: 36rem; }
+figure.narrow > svg { max-width: 20rem; }
+figcaption { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); text-align: center; max-width: 34rem; line-height: 1.4; }
+svg text { font-family: var(--font-ui); font-size: 13px; fill: var(--ink); }
+svg text.v { font-family: var(--font-body); font-style: italic; font-size: 15px; }
+svg text.big { font-size: 16px; font-weight: 700; }
+svg text.small { font-size: 11px; fill: var(--muted); }
+svg text.tiny { font-size: 10px; fill: var(--muted); }
+svg text.t1 { fill: var(--f1-line); font-weight: 700; }
+svg text.t2 { fill: var(--f2-line); font-weight: 700; }
+svg text.t3 { fill: var(--f3-line); font-weight: 700; }
+svg text.t4 { fill: var(--f4-line); font-weight: 700; }
+.f0 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1 { fill: var(--f1-fill); stroke: var(--f1-line); stroke-width: 1.4; }
+.f2 { fill: var(--f2-fill); stroke: var(--f2-line); stroke-width: 1.4; }
+.f3 { fill: var(--f3-fill); stroke: var(--f3-line); stroke-width: 1.4; }
+.f4 { fill: var(--f4-fill); stroke: var(--f4-line); stroke-width: 1.4; }
+.hole { fill: none; stroke: var(--f3-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cells { stroke: var(--ink); stroke-width: 0.6; opacity: 0.3; fill: none; }
+.tick { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fracbar { stroke: var(--ink); stroke-width: 1; fill: none; }
+.axis { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.gridline { stroke: var(--grid); stroke-width: 1; fill: none; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.curve { stroke: var(--f1-line); stroke-width: 2.2; fill: none; }
+.arc { stroke: var(--f2-line); stroke-width: 1.6; fill: none; }
+.arc1 { stroke: var(--f1-line); stroke-width: 1.6; fill: none; }
+.arc3 { stroke: var(--f3-line); stroke-width: 1.6; fill: none; }
+.arrowhead { fill: var(--f2-line); }
+.arrowhead1 { fill: var(--f1-line); }
+.arrowhead3 { fill: var(--f3-line); }
+.band { stroke: var(--f2-line); stroke-width: 4; fill: none; }
+.pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.pt1 { fill: var(--f1-line); stroke: var(--paper); stroke-width: 1.5; }
+.pt3 { fill: var(--f3-line); stroke: var(--paper); stroke-width: 1.5; }
+
+/* Passi con numeri e lettere affiancati */
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 0.9rem; }
+.steps > li {
+  counter-increment: s; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+}
+.steps > li > * { margin: 0; }
+.steps .what::before { content: "Passo " counter(s) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+.pair > div { min-width: 0; overflow-x: auto; }
+.pair .k { display: block; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+
+/* Tabelle */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0 auto; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+th { background: var(--paper); font-weight: 700; }
+td.hl1 { background: var(--f1-fill); }
+td.hl2 { background: var(--f2-fill); }
+td.hl3 { background: var(--f3-fill); }
+
+/* Errori tipici */
+.errors { display: flex; flex-direction: column; gap: 0.9rem; }
+.err { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.err > * { margin: 0; min-width: 0; }
+.err h3 { margin-top: 0 !important; font-size: 1.05rem; }
+.verdict { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.verdict.no { color: var(--bad); }
+.verdict.yes { color: var(--ok); }
+.err .row { overflow-x: auto; }
+
+/* Esercizi */
+.ex { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex > * { margin: 0; min-width: 0; }
+.ex .q::before { content: attr(data-n) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 1rem; }
+summary { font-family: var(--font-ui); font-weight: 500; cursor: pointer; color: var(--accent); }
+details > div { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.6rem; }
+details > div > * { margin: 0; min-width: 0; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scheda di sintesi */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.sheet > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.sheet > div > * { margin: 0; min-width: 0; }
+.sheet .from { font-size: 0.9rem; color: var(--muted); }
+.sheet .formula { overflow-x: auto; }
+
+/* Verifica */
+.exam { counter-reset: e; list-style: none; padding: 0; gap: 0.9rem; }
+.exam > li { counter-increment: e; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.exam > li > * { margin: 0; min-width: 0; }
+.exam > li::before { content: "Esercizio " counter(e); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+footer { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); }
+
+/* Classi usate dal Capitolo 1: diagrammi di Venn, alberi, intervalli */
+.res { fill: var(--f4-fill); stroke: none; }
+.ca, .cb, .cc { fill: none; stroke-width: 1.8; }
+.ca { stroke: var(--f1-line); }
+.cb { stroke: var(--f2-line); }
+.cc { stroke: var(--f4-line); }
+.ramo_si { stroke: var(--f1-line); stroke-width: 1.6; }
+.ramo_no { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.band4 { stroke: var(--f4-line); stroke-width: 4; }
+.band3 { stroke: var(--f3-line); stroke-width: 4; }
+.pieno4 { fill: var(--f4-line); stroke: var(--f4-line); stroke-width: 2; }
+.vuoto4 { fill: var(--bg); stroke: var(--f4-line); stroke-width: 2; }
+.pieno3 { fill: var(--f3-line); stroke: var(--f3-line); stroke-width: 2; }
+.vuoto3 { fill: var(--bg); stroke: var(--f3-line); stroke-width: 2; }
+.grigio { fill: var(--muted); }
+.pt2, .p2 { fill: var(--f2-line); }
+.p1 { fill: var(--f1-line); }
+svg text.ins { fill: var(--ink); }
+td.no { background: var(--f3-fill); font-weight: 700; }
+td.si { background: var(--f4-fill); font-weight: 700; }
+td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        /* Tiene la punteggiatura attaccata alla formula. */
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+          var n = m.nextSibling;
+          var hit = n && n.nodeType === 3 && n.data.match(/^[.,;:?!)»”’]+/);
+          var q = m.previousSibling;
+          var apre = q && q.nodeType === 3 && /[«“(]$/.test(q.data);
+          if (!hit && !apre) return;
+          var s = document.createElement('span');
+          s.style.whiteSpace = 'nowrap';
+          m.parentNode.insertBefore(s, m);
+          if (apre) { s.appendChild(document.createTextNode(q.data.slice(-1))); q.data = q.data.slice(0, -1); }
+          s.appendChild(m);
+          if (hit) { s.appendChild(document.createTextNode(hit[0])); n.data = n.data.slice(hit[0].length); }
+        });
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<nav class="avanza"><a href="../../index.html">Programma</a><span class="binario"><i id="p-cap-barra"></i></span><span id="p-cap" class="cifra"></span></nav>
+<main class="page">
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 3</p>
+<h1>Frazioni algebriche</h1>
+
+<p class="lead">Una frazione algebrica è una divisione tra polinomi lasciata scritta. Si calcola con le regole delle frazioni numeriche, che vengono tutte dalla definizione di divisione. Di nuovo c'è una cosa sola: il denominatore cambia con \(x\), e per qualche valore può diventare zero.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Sommando, sottraendo e moltiplicando polinomi si ottengono polinomi. Dividendo no. Per continuare a calcolare serve un oggetto nuovo, e come per gli interi è la frazione.</p>
+<p>Le lettere finiscono al denominatore ogni volta che si divide per una quantità che può variare: una velocità, un tempo, un numero di persone. Vado in un posto a velocità \(v\) e torno a velocità \(w\): la velocità media è \(\frac{2vw}{v + w}\). Il perché è nel paragrafo 4.4.</p>
+<p>Dove si usa dopo: le equazioni e le disequazioni con l'incognita al denominatore (Capitolo 4) partono dalle condizioni di esistenza; le iperboli (Capitolo 9) si leggono separando la parte intera; i limiti (Capitolo 16) si chiedono che cosa succede vicino ai valori esclusi; la derivata (Capitolo 17) è una frazione algebrica in cui un fattore si semplifica; molti integrali (Capitolo 18) si calcolano spezzando una frazione in pezzi semplici.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="cap00-aritmetica-di-base.html">Capitolo 0</a> servono la definizione di divisione, le frazioni e gli esponenti negativi. Dal <a href="cap02-calcolo-letterale.html">Capitolo 2</a> servono la scomposizione, la divisione con resto e il numero massimo di radici di un polinomio. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché in \(\frac{3(x + 1)}{3}\) il 3 si cancella e in \(\frac{x + 3}{3}\) no?</li>
+  <li>\(\dfrac{x^2 - 9}{x - 3}\) e \(x + 3\) sono la stessa cosa?</li>
+  <li>Perché dividendo per una frazione si aggiunge una condizione che non viene da nessun denominatore?</li>
+  <li>Sommando due frazioni, che cosa succede se come denominatore comune si prende il prodotto invece del mcm?</li>
+  <li>Come si trova a mente \(\dfrac{x^2 + 1}{x - 1}\) per \(x = 1001\)?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 2.2, 2.4, 3.2, 3.4 e 4.1.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#frazione">Che cos'è una frazione algebrica</a></li>
+  <li><a href="#semplificare">Semplificare</a></li>
+  <li><a href="#operazioni">Operazioni</a></li>
+  <li><a href="#riscrivere">Leggere e riscrivere una frazione</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="frazione">
+<h2><span class="n">1</span>Che cos'è una frazione algebrica</h2>
+
+<h3 id="c03-1-1"><span class="n">1.1</span>Una divisione lasciata scritta</h3>
+<p>\(17 : 5\) non dà un intero. Si scrive \(\frac{17}{5}\) e si va avanti a calcolare. Con i polinomi capita lo stesso: \((x^2 + 5x + 6) : (x + 2)\) dà \(x + 3\), mentre \((x^2 + 1) : (x - 1)\) dà quoziente \(x + 1\) e resto 2. Questa seconda divisione si lascia scritta:</p>
+\[ \frac{x^2 + 1}{x - 1} \]
+<p>Una <strong>frazione algebrica</strong> è una scrittura \(\frac{A}{B}\) in cui \(A\) e \(B\) sono polinomi e \(B\) non è il polinomio zero. I polinomi sono compresi, con denominatore 1, come gli interi sono compresi tra le frazioni.</p>
+<p>Quando si dà un valore a \(x\), diventa una divisione tra numeri:</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>5</td><td>3</td><td>0</td><td>\(\frac{1}{2}\)</td><td>1</td></tr>
+  <tr><th>\(\dfrac{x^2 + 1}{x - 1}\)</th><td>\(\frac{26}{4} = \frac{13}{2}\)</td><td>\(\frac{10}{2} = 5\)</td><td>\(\frac{1}{-1} = -1\)</td><td>\(-\frac{5}{2}\)</td><td class="no">\(\frac{2}{0}\)</td></tr>
+</table>
+</div>
+<p>Per \(x = \frac{1}{2}\) sopra c'è \(\frac{5}{4}\) e sotto \(-\frac{1}{2}\). Numeratore e denominatore possono quindi essere numeri qualunque, mentre le regole del Capitolo 0 erano state ricavate con numeratore e denominatore interi. Per usarle qui vanno ricavate di nuovo, da una definizione che non parla di interi.</p>
+<p class="idea">\(\frac{a}{b}\) è il numero che moltiplicato per \(b\) dà \(a\).</p>
+<p>Le regole di questo capitolo vengono tutte da questa riga. In figura: se \(a\) è l'area di un rettangolo e \(b\) la sua altezza, \(\frac{a}{b}\) è la base.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-1-1" data-w="6.2"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c03-1-2"><span class="n">1.2</span>Dove esiste</h3>
+<p>Nell'ultima casella della tabella non c'è un numero. \(\frac{2}{0}\) dovrebbe essere un numero che moltiplicato per 0 dà 2, e non ce n'è (Capitolo 0, paragrafo 1.6). Per \(x = 1\) la frazione non vale zero e non vale infinito: non esiste.</p>
+<p>Le <strong>condizioni di esistenza</strong>, in breve <strong>C.E.</strong>, dicono per quali valori delle lettere una frazione algebrica è un numero: tutti, tranne quelli che annullano il denominatore. Per trovarli si scompone, perché un prodotto è zero quando è zero almeno uno dei fattori (Capitolo 2, paragrafo 6.1):</p>
+\[ \frac{x + 1}{x^2 - 5x + 6} = \frac{x + 1}{(x - 2)(x - 3)} \]
+<p>Il denominatore è zero se \(x = 2\) <em>o</em> \(x = 3\). Quindi la frazione esiste se \(x \neq 2\) <em>e</em> \(x \neq 3\). La «o» è diventata una «e» perché la frase è stata negata (Capitolo 1, paragrafo 3.3). Scrivere «\(x \neq 2\) o \(x \neq 3\)» non escluderebbe niente: ogni numero è diverso da almeno uno dei due.</p>
+<div class="rule-box">
+  <p class="tag">Condizioni di esistenza</p>
+  <p>Si scompone il denominatore e si chiede che <strong>ogni</strong> fattore con le lettere sia diverso da zero. Nell'esempio: C.E. \(x \neq 2\) e \(x \neq 3\).</p>
+</div>
+<p>A volte non c'è niente da escludere: in \(\dfrac{x}{x^2 + 4}\) il denominatore vale sempre almeno 4. Con più lettere la condizione non esclude un numero ma una relazione: \(\dfrac{1}{a^2 - b^2}\) ha denominatore \((a - b)(a + b)\), quindi C.E. \(a \neq b\) e \(a \neq -b\).</p>
+<p>Il numeratore non mette condizioni, perché può essere zero. Anzi, è l'unico modo in cui una frazione vale zero. Se \(q = \frac{A}{B}\), allora \(q \cdot B = A\); con \(A = 0\) e \(B \neq 0\) deve essere zero \(q\). Quella dell'esempio vale zero solo per \(x = -1\), dove il denominatore è 12.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-1-2" data-w="5.4"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c03-1-3"><span class="n">1.3</span>Quando due frazioni algebriche sono la stessa cosa</h3>
+<p>\(\dfrac{x + 2}{x^2 - 4}\) e \(\dfrac{1}{x - 2}\) per \(x = 5\) danno \(\frac{7}{21}\) e \(\frac{1}{3}\), cioè lo stesso numero. Per \(x = -2\) però la prima non esiste e la seconda vale \(-\frac{1}{4}\). Conviene decidere che cosa vuol dire «uguali».</p>
+<p>Due frazioni algebriche si dicono <strong>equivalenti</strong>, e si collegano con il segno \(=\), quando danno lo stesso valore per ogni numero in cui <strong>esistono entrambe</strong>. Fuori da lì l'uguaglianza non dice niente. Per questo accanto si scrivono le C.E.</p>
+<p>Come si controlla per tutti gli \(x\) insieme? Per ogni singolo valore \(\frac{A}{B} = \frac{C}{D}\) è una proporzione tra numeri, ed equivale a \(A \cdot D = B \cdot C\) (Capitolo 0, paragrafo 5.2). Qui \(A \cdot D\) e \(B \cdot C\) sono polinomi, e i polinomi si sanno confrontare.</p>
+<div class="rule-box">
+  <p class="tag">Prodotto in croce</p>
+  \[ \frac{A}{B} = \frac{C}{D} \ \Leftrightarrow\ A \cdot D = B \cdot C \]
+  <p>A destra c'è un'uguaglianza tra <strong>polinomi</strong>: stessi coefficienti dopo aver moltiplicato.</p>
+</div>
+<p>I due versi:</p>
+<ul>
+  <li><strong>Da destra a sinistra.</strong> Se \(AD\) e \(BC\) sono lo stesso polinomio, danno lo stesso valore per ogni \(x\). Dove \(B\) e \(D\) non sono zero si divide per \(BD\), e si ottiene \(\frac{A}{B} = \frac{C}{D}\).</li>
+  <li><strong>Da sinistra a destra.</strong> Se le frazioni sono equivalenti, \(AD\) e \(BC\) danno lo stesso valore per ogni \(x\) che non annulla \(B\) o \(D\). Gli esclusi sono in numero finito, perché un polinomio ha al massimo tante radici quanto è il suo grado. Restano infiniti valori in cui \(AD\) e \(BC\) coincidono, e due polinomi che coincidono in infiniti valori hanno gli stessi coefficienti (Capitolo 2, paragrafo 5.6).</li>
+</ul>
+<p>Il secondo verso dice più di quanto sembra. \(AD\) e \(BC\) sono lo stesso polinomio, quindi coincidono <em>anche</em> nei valori esclusi, dove le frazioni non esistono. Servirà nel paragrafo 4.2.</p>
+<p>Nell'esempio: \((x + 2)(x - 2) = x^2 - 4\), quindi le due frazioni sono equivalenti. Invece \(\frac{x + 3}{x + 5}\) non è \(\frac{3}{5}\): i prodotti sono \(5x + 15\) e \(3x + 15\), polinomi diversi. Coincidono solo per \(x = 0\), ed è il motivo per cui provare con 0 inganna.</p>
+<p>Con più lettere il criterio è lo stesso: si ragiona su una lettera alla volta, tenendo ferme le altre.</p>
+<label class="fatto"><input type="checkbox" data-sez="c03-1-3" data-w="16.2"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 4% del capitolo</span></label>
+</section>
+
+<section id="semplificare">
+<h2><span class="n">2</span>Semplificare</h2>
+
+<h3 id="c03-2-1"><span class="n">2.1</span>Dividere sopra e sotto per lo stesso fattore</h3>
+<p>\(\frac{60}{84}\) si riduce dopo aver scomposto: \(\frac{2^2 \cdot 3 \cdot 5}{2^2 \cdot 3 \cdot 7} = \frac{5}{7}\). Con i polinomi i fattori irriducibili fanno da numeri primi, e un fattore comune si può cancellare. Il motivo, dalla definizione: sia \(q = \frac{A}{B}\), cioè \(q \cdot B = A\). Moltiplichiamo i due lati per \(K\):</p>
+\[ q \cdot (B \cdot K) = A \cdot K \]
+<p>Questa riga dice che \(q\) è anche \(\frac{A \cdot K}{B \cdot K}\), a patto che \(B \cdot K\) non sia zero.</p>
+<div class="rule-box">
+  <p class="tag">Semplificazione</p>
+  \[ \frac{A \cdot K}{B \cdot K} = \frac{A}{B} \qquad \text{dove } K \neq 0 \]
+  <p>\(K\) può essere un numero, una lettera o una parentesi intera.</p>
+</div>
+<p>La condizione su \(K\) non è una formalità. \(A \cdot K\) e \(B \cdot K\) sono le aree di due rettangoli con la stessa altezza \(K\), e la frazione è il loro rapporto.</p>
+<figure>
+<svg viewBox="0 0 464 118" role="img" aria-label="Tre coppie di rettangoli con basi 3 e 8 e la stessa altezza K, uguale a 4, poi 1,5, poi 0. Il rapporto tra le aree è sempre 3 a 8, finché K non è zero."><rect class="f1" x="24" y="44" width="33" height="44"/><rect class="f2" x="65" y="44" width="88" height="44"/><text class="t1" x="40.5" y="71" text-anchor="middle">12</text><text class="t2" x="109" y="71" text-anchor="middle">32</text><text x="40.5" y="105" text-anchor="middle">3</text><text x="109" y="105" text-anchor="middle">8</text><text x="88.5" y="22" text-anchor="middle">K = 4</text><rect class="f1" x="170" y="71.5" width="33" height="16.5"/><rect class="f2" x="211" y="71.5" width="88" height="16.5"/><text class="t1" x="186.5" y="83.75" text-anchor="middle">4,5</text><text class="t2" x="255" y="83.75" text-anchor="middle">12</text><text x="186.5" y="105" text-anchor="middle">3</text><text x="255" y="105" text-anchor="middle">8</text><text x="234.5" y="22" text-anchor="middle">K = 1,5</text><line class="curve3" x1="316" y1="88" x2="349" y2="88"/><line class="curve3" x1="357" y1="88" x2="445" y2="88"/><text class="t3" x="332.5" y="80" text-anchor="middle">0</text><text class="t3" x="401" y="80" text-anchor="middle">0</text><text x="332.5" y="105" text-anchor="middle">3</text><text x="401" y="105" text-anchor="middle">8</text><text class="t3" x="380.5" y="22" text-anchor="middle">K = 0</text></svg>
+<figcaption>Basi 3 e 8, stessa altezza \(K\). Il rapporto tra le aree è sempre \(\frac{3}{8}\), con qualunque altezza. Se l'altezza è zero le aree sono 0 e 0: il rapporto tra le basi c'è ancora, ma dalle aree non si legge più.</figcaption>
+</figure>
+<p>In pratica, per \(\dfrac{x^2 - 5x + 6}{x^2 - 4}\):</p>
+<ol>
+  <li><strong>Si scompone</strong> sopra e sotto.</li>
+  <li><strong>Si scrivono le C.E.</strong> guardando il denominatore scomposto, prima di cancellare: \(x \neq 2\) e \(x \neq -2\).</li>
+  <li><strong>Si cancellano</strong> i fattori comuni.</li>
+</ol>
+\[ \frac{(x - 2)(x - 3)}{(x - 2)(x + 2)} = \frac{x - 3}{x + 2} \]
+<p><strong>Controllo</strong> con \(x = 6\): \(\frac{12}{32}\) e \(\frac{3}{8}\). È il primo caso della figura, con \(K = x - 2 = 4\).</p>
+<p>Con i monomi i fattori si contano: \(\dfrac{12x^3y}{18x^2y^3} = \dfrac{2x}{3y^2}\), con \(x \neq 0\) e \(y \neq 0\). Si è diviso in un colpo per il MCD, \(6x^2y\) (Capitolo 2, paragrafo 2.4). Quando sopra e sotto non resta nessun fattore comune la frazione è <strong>ridotta ai minimi termini</strong>.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-2-1" data-w="13.5"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c03-2-2"><span class="n">2.2</span>Solo i fattori, mai i termini</h3>
+<p>In \(\frac{x + 3}{3}\) il 3 sta sopra e sotto. Cancellandolo resterebbe \(x\). Ma per \(x = 6\) la frazione vale \(\frac{9}{3} = 3\), non 6. Che cosa va storto?</p>
+<p>Dividere un'area per 3 vuol dire trovare la base di un rettangolo alto 3. Facciamolo per \(3x + 3\) e per \(x + 3\).</p>
+<figure>
+<svg viewBox="0 0 394 298" role="img" aria-label="Sopra: tre barre lunghe x e tre quadratini formano un rettangolo di altezza 3 e base x+1. Sotto: una sola barra lunga x va tagliata in tre, e con i tre quadratini forma un rettangolo di altezza 3 e base x/3+1."><defs><marker id="tr-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><text x="78.5" y="22" text-anchor="middle">3x + 3</text><rect class="f1" x="16" y="34" width="90" height="25"/><text class="t1" x="61" y="51" text-anchor="middle">x</text><rect class="f4" x="116" y="34" width="25" height="25"/><text class="t4" x="128.5" y="51" text-anchor="middle">1</text><rect class="f1" x="16" y="63" width="90" height="25"/><text class="t1" x="61" y="80" text-anchor="middle">x</text><rect class="f4" x="116" y="63" width="25" height="25"/><text class="t4" x="128.5" y="80" text-anchor="middle">1</text><rect class="f1" x="16" y="92" width="90" height="25"/><text class="t1" x="61" y="109" text-anchor="middle">x</text><rect class="f4" x="116" y="92" width="25" height="25"/><text class="t4" x="128.5" y="109" text-anchor="middle">1</text><line class="arc" x1="155" y1="75.5" x2="220" y2="75.5" marker-end="url(#tr-1)"/><rect class="f1" x="262" y="38" width="90" height="25"/><rect class="f4" x="352" y="38" width="25" height="25"/><text class="t1" x="307" y="55" text-anchor="middle">x</text><text class="t4" x="364.5" y="55" text-anchor="middle">1</text><rect class="f1" x="262" y="63" width="90" height="25"/><rect class="f4" x="352" y="63" width="25" height="25"/><text class="t1" x="307" y="80" text-anchor="middle">x</text><text class="t4" x="364.5" y="80" text-anchor="middle">1</text><rect class="f1" x="262" y="88" width="90" height="25"/><rect class="f4" x="352" y="88" width="25" height="25"/><text class="t1" x="307" y="105" text-anchor="middle">x</text><text class="t4" x="364.5" y="105" text-anchor="middle">1</text><text x="249" y="80.5" text-anchor="middle">3</text><path class="tick" d="M258 38 h-4 V113 h4"/><path class="tick" d="M262 118 v6 H377 v-6"/><text class="big" x="319.5" y="140" text-anchor="middle">x + 1</text><text x="78.5" y="170" text-anchor="middle">x + 3</text><rect class="f4" x="116" y="182" width="25" height="25"/><text class="t4" x="128.5" y="199" text-anchor="middle">1</text><rect class="f1" x="16" y="211" width="90" height="25"/><text class="t1" x="61" y="228" text-anchor="middle">x</text><line class="guide" x1="46" y1="206" x2="46" y2="241"/><line class="guide" x1="76" y1="206" x2="76" y2="241"/><rect class="f4" x="116" y="211" width="25" height="25"/><text class="t4" x="128.5" y="228" text-anchor="middle">1</text><rect class="f4" x="116" y="240" width="25" height="25"/><text class="t4" x="128.5" y="257" text-anchor="middle">1</text><line class="arc" x1="155" y1="223.5" x2="220" y2="223.5" marker-end="url(#tr-1)"/><rect class="f1" x="262" y="186" width="30" height="25"/><rect class="f4" x="292" y="186" width="25" height="25"/><text class="t1" x="277" y="203" text-anchor="middle">x/3</text><text class="t4" x="304.5" y="203" text-anchor="middle">1</text><rect class="f1" x="262" y="211" width="30" height="25"/><rect class="f4" x="292" y="211" width="25" height="25"/><text class="t1" x="277" y="228" text-anchor="middle">x/3</text><text class="t4" x="304.5" y="228" text-anchor="middle">1</text><rect class="f1" x="262" y="236" width="30" height="25"/><rect class="f4" x="292" y="236" width="25" height="25"/><text class="t1" x="277" y="253" text-anchor="middle">x/3</text><text class="t4" x="304.5" y="253" text-anchor="middle">1</text><text x="249" y="228.5" text-anchor="middle">3</text><path class="tick" d="M258 186 h-4 V261 h4"/><path class="tick" d="M262 266 v6 H317 v-6"/><text class="big" x="289.5" y="288" text-anchor="middle">x/3 + 1</text></svg>
+<figcaption>In \(3x + 3\) ci sono tre barre e tre quadretti: ogni riga riceve una barra intera, la base è \(x + 1\). In \(x + 3\) la barra è una sola: per fare tre righe va tagliata in tre, la base è \(\frac{x}{3} + 1\).</figcaption>
+</figure>
+<p>Nel primo caso il 3 moltiplica <em>tutto</em> il numeratore, \(3(x + 1)\): dice quante righe uguali ci sono. Dividere per 3 è prenderne una, e il 3 sparisce. È un <strong>fattore</strong>. Nel secondo il 3 è un <strong>termine</strong>, uno dei pezzi da dividere. Chi lo cancella fa due errori insieme: butta via i quadretti e si dimentica di tagliare la barra.</p>
+<p>Con i simboli, tutto dipende da come la divisione tratta un prodotto e una somma:</p>
+<ul>
+  <li>per dividere un <strong>prodotto</strong> si divide <em>un solo</em> fattore: \(\frac{6 \cdot 10}{2} = 3 \cdot 10\);</li>
+  <li>per dividere una <strong>somma</strong> si divide <em>ogni</em> termine: \(\frac{6 + 10}{2} = 3 + 5\).</li>
+</ul>
+<p>C'è poi il caso in cui lo stesso termine sta sopra e sotto, come in \(\frac{x + 3}{x + 5}\). Cancellare le \(x\) vorrebbe dire <em>sottrarre</em> \(x\) sopra e sotto. Una frazione però resta uguale quando i due termini si moltiplicano o si dividono per lo stesso numero, non quando si aggiunge o si toglie la stessa quantità: aggiungendo 1 sopra e sotto, \(\frac{1}{2}\) diventa \(\frac{2}{3}\). Il motivo sta ancora nella definizione. Da \(q \cdot b = a\) segue \(q \cdot (bk) = ak\). Ma \(q \cdot (b + k)\) è \(a + qk\), non \(a + k\).</p>
+<div class="rule-box">
+  <p class="tag">Che cosa si può cancellare</p>
+  <p>Solo un fattore di <strong>tutto</strong> il numeratore e di <strong>tutto</strong> il denominatore. Per riconoscerlo si guarda l'<strong>ultima operazione</strong>: se sopra o sotto è una somma, prima si scompone.</p>
+</div>
+<p>Due casi che si somigliano. In \(\dfrac{x^2 + x}{x}\) l'ultima operazione sopra è una somma, ma si scompone: \(\dfrac{x(x + 1)}{x} = x + 1\), con \(x \neq 0\). In</p>
+\[ \frac{(x + 1)(x - 2) + 3}{x + 1} \]
+<p>la parentesi \(x + 1\) si vede sopra e sotto, ma sopra è fattore solo del primo termine. Non si cancella. Si può dividere termine per termine: \(x - 2 + \dfrac{3}{x + 1}\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-2-2" data-w="13.0"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c03-2-3"><span class="n">2.3</span>Fattori opposti</h3>
+<p>\(a - b\) e \(b - a\) sembrano diversi, ma \(b - a = -(a - b)\): sono opposti. Quindi si semplificano, e resta un segno.</p>
+<div class="rule-box">
+  <p class="tag">Fattori opposti</p>
+  \[ \frac{a - b}{b - a} = -1 \qquad \text{con } a \neq b \]
+</div>
+<p>Esempio, con C.E. \(x \neq 2\) e \(x \neq 3\):</p>
+\[ \begin{aligned} \frac{9 - x^2}{x^2 - 5x + 6} &= \frac{(3 - x)(3 + x)}{(x - 2)(x - 3)} \\[0.5em] &= -\frac{x + 3}{x - 2} \end{aligned} \]
+<p><strong>Controllo</strong> con \(x = 4\): \(\frac{-7}{2}\) e \(-\frac{7}{2}\).</p>
+<p>Il meno può stare davanti, sopra o sotto, in un posto solo (Capitolo 0, paragrafo 2.2). Se va sopra o sotto cambia tutti i segni: \(-\frac{x + 3}{x - 2}\) è \(\frac{-x - 3}{x - 2}\), ed è anche \(\frac{x + 3}{2 - x}\).</p>
+<p>Con gli esponenti pari il segno sparisce, con quelli dispari resta: \((a - b)^2 = (b - a)^2\), \((a - b)^3 = -(b - a)^3\). E \(a + b\) non è l'opposto di \(a - b\): tra i due non c'è niente da semplificare.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-2-3" data-w="5.0"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c03-2-4"><span class="n">2.4</span>Le condizioni non spariscono</h3>
+<p>\(\dfrac{x^2 - 9}{x - 3}\) si scompone e si semplifica:</p>
+\[ \frac{(x - 3)(x + 3)}{x - 3} = x + 3 \]
+<p>Le due scritture danno gli stessi valori: per \(x = 2{,}99\) entrambe 5,99, per \(x = 3{,}01\) entrambe 6,01. Ma per \(x = 3\) la seconda vale 6, e la prima è \(\frac{0}{0}\). Non sono la stessa cosa fino in fondo.</p>
+<figure>
+<svg viewBox="0 0 338 268" role="img" aria-label="Grafico di (x² − 9)/(x − 3): la retta y = x + 3 con un pallino vuoto nel punto (3, 6)."><line class="gridline" x1="24" y1="244" x2="24" y2="24"/><line class="gridline" x1="53" y1="244" x2="53" y2="24"/><line class="gridline" x1="82" y1="244" x2="82" y2="24"/><line class="gridline" x1="111" y1="244" x2="111" y2="24"/><line class="gridline" x1="140" y1="244" x2="140" y2="24"/><line class="gridline" x1="169" y1="244" x2="169" y2="24"/><line class="gridline" x1="198" y1="244" x2="198" y2="24"/><line class="gridline" x1="227" y1="244" x2="227" y2="24"/><line class="gridline" x1="256" y1="244" x2="256" y2="24"/><line class="gridline" x1="285" y1="244" x2="285" y2="24"/><line class="gridline" x1="314" y1="244" x2="314" y2="24"/><line class="gridline" x1="24" y1="244" x2="314" y2="244"/><line class="gridline" x1="24" y1="222" x2="314" y2="222"/><line class="gridline" x1="24" y1="200" x2="314" y2="200"/><line class="gridline" x1="24" y1="178" x2="314" y2="178"/><line class="gridline" x1="24" y1="156" x2="314" y2="156"/><line class="gridline" x1="24" y1="134" x2="314" y2="134"/><line class="gridline" x1="24" y1="112" x2="314" y2="112"/><line class="gridline" x1="24" y1="90" x2="314" y2="90"/><line class="gridline" x1="24" y1="68" x2="314" y2="68"/><line class="gridline" x1="24" y1="46" x2="314" y2="46"/><line class="gridline" x1="24" y1="24" x2="314" y2="24"/><defs><marker id="bu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="16" y1="222" x2="328" y2="222" marker-end="url(#bu)"/><line class="axis" x1="140" y1="252" x2="140" y2="10" marker-end="url(#bu)"/><text class="v" x="326" y="239" text-anchor="middle">x</text><text class="v" x="128" y="16" text-anchor="middle">y</text><line class="tick" x1="53" y1="218" x2="53" y2="226"/><text class="small" x="53" y="239" text-anchor="middle">−3</text><line class="tick" x1="227" y1="218" x2="227" y2="226"/><text class="small" x="227" y="239" text-anchor="middle">3</text><line class="tick" x1="136" y1="156" x2="144" y2="156"/><text class="small" x="132" y="160" text-anchor="end">3</text><line class="tick" x1="136" y1="90" x2="144" y2="90"/><text class="small" x="132" y="94" text-anchor="end">6</text><line class="guide" x1="227" y1="222" x2="227" y2="90"/><line class="guide" x1="140" y1="90" x2="227" y2="90"/><path class="curve" d="M24 244L25.21 243.08L26.42 242.17L27.62 241.25L28.83 240.33L30.04 239.42L31.25 238.5L32.46 237.58L33.67 236.67L34.88 235.75L36.08 234.83L37.29 233.92L38.5 233L39.71 232.08L40.92 231.17L42.12 230.25L43.33 229.33L44.54 228.42L45.75 227.5L46.96 226.58L48.17 225.67L49.38 224.75L50.58 223.83L51.79 222.92L53 222L54.21 221.08L55.42 220.17L56.62 219.25L57.83 218.33L59.04 217.42L60.25 216.5L61.46 215.58L62.67 214.67L63.88 213.75L65.08 212.83L66.29 211.92L67.5 211L68.71 210.08L69.92 209.17L71.12 208.25L72.33 207.33L73.54 206.42L74.75 205.5L75.96 204.58L77.17 203.67L78.38 202.75L79.58 201.83L80.79 200.92L82 200L83.21 199.08L84.42 198.17L85.62 197.25L86.83 196.33L88.04 195.42L89.25 194.5L90.46 193.58L91.67 192.67L92.88 191.75L94.08 190.83L95.29 189.92L96.5 189L97.71 188.08L98.92 187.17L100.12 186.25L101.33 185.33L102.54 184.42L103.75 183.5L104.96 182.58L106.17 181.67L107.38 180.75L108.58 179.83L109.79 178.92L111 178L112.21 177.08L113.42 176.17L114.62 175.25L115.83 174.33L117.04 173.42L118.25 172.5L119.46 171.58L120.67 170.67L121.88 169.75L123.08 168.83L124.29 167.92L125.5 167L126.71 166.08L127.92 165.17L129.12 164.25L130.33 163.33L131.54 162.42L132.75 161.5L133.96 160.58L135.17 159.67L136.38 158.75L137.58 157.83L138.79 156.92L140 156L141.21 155.08L142.42 154.17L143.62 153.25L144.83 152.33L146.04 151.42L147.25 150.5L148.46 149.58L149.67 148.67L150.88 147.75L152.08 146.83L153.29 145.92L154.5 145L155.71 144.08L156.92 143.17L158.12 142.25L159.33 141.33L160.54 140.42L161.75 139.5L162.96 138.58L164.17 137.67L165.38 136.75L166.58 135.83L167.79 134.92L169 134L170.21 133.08L171.42 132.17L172.62 131.25L173.83 130.33L175.04 129.42L176.25 128.5L177.46 127.58L178.67 126.67L179.88 125.75L181.08 124.83L182.29 123.92L183.5 123L184.71 122.08L185.92 121.17L187.12 120.25L188.33 119.33L189.54 118.42L190.75 117.5L191.96 116.58L193.17 115.67L194.38 114.75L195.58 113.83L196.79 112.92L198 112L199.21 111.08L200.42 110.17L201.62 109.25L202.83 108.33L204.04 107.42L205.25 106.5L206.46 105.58L207.67 104.67L208.88 103.75L210.08 102.83L211.29 101.92L212.5 101L213.71 100.08L214.92 99.17L216.12 98.25L217.33 97.33L218.54 96.42L219.75 95.5L220.96 94.58L222.17 93.67L223.38 92.75L224.58 91.83L225.79 90.92L227 90L228.21 89.08L229.42 88.17L230.62 87.25L231.83 86.33L233.04 85.42L234.25 84.5L235.46 83.58L236.67 82.67L237.88 81.75L239.08 80.83L240.29 79.92L241.5 79L242.71 78.08L243.92 77.17L245.12 76.25L246.33 75.33L247.54 74.42L248.75 73.5L249.96 72.58L251.17 71.67L252.38 70.75L253.58 69.83L254.79 68.92L256 68L257.21 67.08L258.42 66.17L259.62 65.25L260.83 64.33L262.04 63.42L263.25 62.5L264.46 61.58L265.67 60.67L266.88 59.75L268.08 58.83L269.29 57.92L270.5 57L271.71 56.08L272.92 55.17L274.12 54.25L275.33 53.33L276.54 52.42L277.75 51.5L278.96 50.58L280.17 49.67L281.38 48.75L282.58 47.83L283.79 46.92L285 46L286.21 45.08L287.42 44.17L288.62 43.25L289.83 42.33L291.04 41.42L292.25 40.5L293.46 39.58L294.67 38.67L295.88 37.75L297.08 36.83L298.29 35.92L299.5 35L300.71 34.08L301.92 33.17L303.12 32.25L304.33 31.33L305.54 30.42L306.75 29.5L307.96 28.58L309.17 27.67L310.38 26.75L311.58 25.83L312.79 24.92L314 24"/><circle cx="227" cy="90" r="4" style="fill:var(--bg);stroke:var(--f3-line);stroke-width:1.8"/><text class="t3" x="237" y="105" text-anchor="start">non esiste</text></svg>
+<figcaption>I valori di \(\dfrac{x^2 - 9}{x - 3}\): in orizzontale \(x\), in verticale il risultato. È la retta di \(x + 3\) a cui manca un punto.</figcaption>
+</figure>
+<p>Cancellare \(x - 3\) è dividere sopra e sotto per \(x - 3\). Per \(x = 3\) sarebbe dividere per zero, quindi il passaggio vale solo per gli altri valori. Dopo la semplificazione di quel fattore non c'è più traccia: la condizione va scritta accanto.</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>Le C.E. si leggono sull'espressione <strong>di partenza</strong>, e accompagnano il risultato fino in fondo:</p>
+  \[ \frac{x^2 - 9}{x - 3} = x + 3 \qquad \text{C.E. } x \neq 3 \]
+</div>
+<p>I valori esclusi non sono tutti dello stesso tipo. Riprendiamo l'esempio del paragrafo 2.1, che esclude 2 e \(-2\):</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><th>\(\dfrac{x^2 - 5x + 6}{x^2 - 4}\)</th><th>\(\dfrac{x - 3}{x + 2}\)</th></tr>
+  <tr><td>2</td><td class="no">\(\frac{0}{0}\)</td><td>\(-\frac{1}{4}\)</td></tr>
+  <tr><td>\(-2\)</td><td class="no">\(\frac{20}{0}\)</td><td class="no">\(\frac{-5}{0}\)</td></tr>
+</table>
+</div>
+<ul>
+  <li>Per \(x = 2\) il fattore che si annulla è stato cancellato del tutto. Rimane un <strong>buco</strong>: vicino a 2 i valori sono vicini a \(-\frac{1}{4}\), proprio in 2 non c'è niente.</li>
+  <li>Per \(x = -2\) il fattore che si annulla è ancora al denominatore. Semplificare non ha tolto l'ostacolo, e vicino a \(-2\) i valori diventano enormi: lo si vede nel paragrafo 4.3.</li>
+</ul>
+<p>Tenere il conto serve in due casi.</p>
+<ul>
+  <li><strong>Nelle equazioni</strong> un valore escluso può sembrare una soluzione. Quando vale 6 la frazione \(\dfrac{x^2 - 9}{x - 3}\)? Da \(x + 3 = 6\) si ricava \(x = 3\), proprio il valore vietato: la risposta è «mai» (Capitolo 4, paragrafo 1.6).</li>
+  <li><strong>Nelle derivate</strong> il buco è il punto che interessa. In \(\dfrac{(3 + h)^2 - 9}{h}\) non si può mettere \(h = 0\), ma semplificando si ottiene \(6 + h\), e si legge a quale numero ci si avvicina quando \(h\) è piccolissimo: 6. Il Capitolo 16 renderà precisa la parola «avvicinarsi».</li>
+</ul>
+<label class="fatto"><input type="checkbox" data-sez="c03-2-4" data-w="15.3"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+</section>
+
+<section id="operazioni">
+<h2><span class="n">3</span>Operazioni</h2>
+<p>Per ogni valore ammesso delle lettere due frazioni algebriche sono due numeri. Le regole delle operazioni sono quelle del Capitolo 0, e ognuna si ricava in una riga dalla definizione di divisione.</p>
+
+<h3 id="c03-3-1"><span class="n">3.1</span>Moltiplicare, semplificando prima</h3>
+<p>Siano \(q = \frac{A}{B}\) e \(r = \frac{C}{D}\), cioè \(q \cdot B = A\) e \(r \cdot D = C\). Moltiplicando le due uguaglianze:</p>
+\[ (q \cdot r) \cdot (B \cdot D) = A \cdot C \]
+<p>Quindi \(q \cdot r\) è \(\frac{AC}{BD}\): numeratori tra loro, denominatori tra loro.</p>
+<p>Moltiplicare subito i polinomi però è lavoro sprecato, perché poi bisognerebbe scomporre il risultato. Conviene scomporre i pezzi e lasciare il prodotto indicato:</p>
+\[ \begin{aligned} & \frac{x^2 - 4}{x^2 + 3x} \cdot \frac{x^2 - 9}{x^2 - 5x + 6} \\[0.5em] &= \frac{(x - 2)(x + 2)}{x(x + 3)} \cdot \frac{(x - 3)(x + 3)}{(x - 2)(x - 3)} \\[0.5em] &= \frac{x + 2}{x} \end{aligned} \]
+<p>C.E.: \(x \neq 0\), \(x \neq -3\), \(x \neq 2\) e \(x \neq 3\). Nel risultato si vede solo la prima.</p>
+<p>Un fattore sopra nella prima frazione si è cancellato con uno sotto nella seconda. È lecito perché il prodotto è <strong>una frazione sola</strong>, e tutti quei fattori stanno sopra o sotto la stessa linea. Tra due frazioni separate da un \(+\) non lo è.</p>
+<p>Un polinomio che moltiplica una frazione ha denominatore 1, quindi va solo sopra: \(x \cdot \frac{x + 1}{x - 4} = \frac{x(x + 1)}{x - 4}\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-3-1" data-w="5.7"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 1% del capitolo</span></label>
+<h3 id="c03-3-2"><span class="n">3.2</span>Dividere, e la condizione in più</h3>
+<p>Dividere per \(\frac{C}{D}\) è moltiplicare per l'inverso \(\frac{D}{C}\). Il controllo è quello del Capitolo 0, paragrafo 2.5: \(\frac{A}{B} \cdot \frac{D}{C}\), moltiplicato per \(\frac{C}{D}\), ridà \(\frac{A}{B}\).</p>
+<p>La novità sono le condizioni. Perché la divisione abbia senso devono esistere le due frazioni, quindi \(B \neq 0\) e \(D \neq 0\). In più il <strong>divisore non deve essere zero</strong>, e \(\frac{C}{D}\) è zero quando è zero \(C\).</p>
+<div class="rule-box">
+  <p class="tag">Divisione</p>
+  \[ \frac{A}{B} : \frac{C}{D} = \frac{A}{B} \cdot \frac{D}{C} \]
+  <p>C.E.: \(B \neq 0\), \(D \neq 0\) e \(C \neq 0\). Del divisore non può essere zero né il denominatore né il numeratore.</p>
+</div>
+<p>Un esempio in cui le tre condizioni sono diverse:</p>
+\[ \begin{aligned} & \frac{x^2 - 1}{x} : \frac{x + 1}{x - 2} \\[0.5em] &= \frac{(x - 1)(x + 1)}{x} \cdot \frac{x - 2}{x + 1} \\[0.5em] &= \frac{(x - 1)(x - 2)}{x} \end{aligned} \]
+<div class="scroll">
+<table>
+  <tr><th>C.E.</th><th>Da dove viene</th></tr>
+  <tr><td>\(x \neq 0\)</td><td class="l">denominatore della prima frazione</td></tr>
+  <tr><td>\(x \neq 2\)</td><td class="l">denominatore della seconda</td></tr>
+  <tr><td>\(x \neq -1\)</td><td class="l">la seconda varrebbe zero, e non si divide per zero</td></tr>
+</table>
+</div>
+<p>Chi capovolge prima di scrivere le C.E. perde \(x \neq 2\): dopo il capovolgimento \(x - 2\) sta sopra, e nessun denominatore ne parla più. Anche qui si guarda l'espressione di partenza.</p>
+<p><strong>Controllo</strong> con \(x = 4\): \(\frac{15}{4} : \frac{5}{2} = \frac{3}{2}\), e \(\frac{3 \cdot 2}{4} = \frac{3}{2}\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-3-2" data-w="12.1"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c03-3-3"><span class="n">3.3</span>Potenze ed esponenti negativi</h3>
+<p>Una potenza è un prodotto ripetuto, quindi \(\left(\dfrac{A}{B}\right)^n = \dfrac{A^n}{B^n}\).</p>
+<p>Nel Capitolo 2 era rimasta aperta una divisione tra monomi con pochi fattori sopra. Si semplifica come ogni altra frazione:</p>
+\[ x^2 : x^5 = \frac{x \cdot x}{x \cdot x \cdot x \cdot x \cdot x} = \frac{1}{x^3} \]
+<p>La regola «si sottraggono gli esponenti» darebbe \(x^{2 - 5} = x^{-3}\). I due risultati vanno d'accordo, perché \(x^{-n}\) è stato definito apposta come \(\dfrac{1}{x^n}\), per \(x \neq 0\) (Capitolo 0, paragrafo 4.2). Con gli esponenti interi le regole delle potenze valgono quindi senza guardare quale dei due è più grande.</p>
+<div class="rule-box">
+  <p class="tag">Esponenti negativi</p>
+  \[ x^{-n} = \frac{1}{x^n} \qquad \left(\frac{A}{B}\right)^{-n} = \left(\frac{B}{A}\right)^{n} \]
+  <p>La seconda chiede anche \(A \neq 0\): è una divisione per \(\left(\frac{A}{B}\right)^n\), e c'è la condizione in più del paragrafo 3.2.</p>
+</div>
+\[ \left(\frac{2x^2}{y}\right)^{-3} = \left(\frac{y}{2x^2}\right)^{3} = \frac{y^3}{8x^6} \]
+<p>C.E.: \(x \neq 0\) e \(y \neq 0\).</p>
+<p>Ne segue una scorciatoia: un <strong>fattore</strong> può passare dall'altra parte della linea cambiando segno all'esponente. Così \(\dfrac{x^{-2}y}{z^{-1}} = \dfrac{yz}{x^2}\). Vale solo per i fattori, per lo stesso motivo del paragrafo 2.2. In \(\dfrac{a^{-1} + b}{c}\) il numeratore è una somma, e \(a^{-1}\) non può scendere:</p>
+\[ \frac{a^{-1} + b}{c} = \frac{\frac{1}{a} + b}{c} = \frac{1 + ab}{ac} \]
+<p>(L'ultimo passaggio moltiplica sopra e sotto per \(a\).) L'esponente riguarda solo ciò a cui è attaccato: \(3x^{-2}\) è \(\dfrac{3}{x^2}\), mentre \((3x)^{-2}\) è \(\dfrac{1}{9x^2}\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-3-3" data-w="10.0"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<h3 id="c03-3-4"><span class="n">3.4</span>Sommare: il denominatore comune</h3>
+<p>Con lo stesso denominatore si sommano i numeratori. Se \(q \cdot D = A\) e \(r \cdot D = C\), per la distributiva \((q + r) \cdot D = A + C\), cioè</p>
+\[ \frac{A}{D} + \frac{C}{D} = \frac{A + C}{D} \]
+<p>Con denominatori diversi si riscrivono prima le frazioni con lo stesso denominatore. Il caso più semplice è \(\frac{1}{a} + \frac{1}{b}\).</p>
+<figure>
+<svg viewBox="0 0 402 202" role="img" aria-label="Due quadrati di area 1 tagliati in 5 colonne e 3 righe. Nel primo è colorata una colonna, 3 caselle; nel secondo una riga, 5 caselle."><rect class="f0" x="40" y="34" width="135" height="135"/><rect class="f1" x="40" y="34" width="27" height="45"/><rect class="f1" x="40" y="79" width="27" height="45"/><rect class="f1" x="40" y="124" width="27" height="45"/><line class="cells" x1="67" y1="34" x2="67" y2="169"/><line class="cells" x1="94" y1="34" x2="94" y2="169"/><line class="cells" x1="121" y1="34" x2="121" y2="169"/><line class="cells" x1="148" y1="34" x2="148" y2="169"/><line class="cells" x1="40" y1="79" x2="175" y2="79"/><line class="cells" x1="40" y1="124" x2="175" y2="124"/><path class="tick" d="M40 29 v-5 H175 v5"/><text x="107.5" y="18" text-anchor="middle">a colonne</text><path class="tick" d="M35 34 h-5 V169 h5"/><text transform="translate(23 101.5) rotate(-90)" text-anchor="middle">b righe</text><rect class="f0" x="252" y="34" width="135" height="135"/><rect class="f2" x="252" y="34" width="27" height="45"/><rect class="f2" x="279" y="34" width="27" height="45"/><rect class="f2" x="306" y="34" width="27" height="45"/><rect class="f2" x="333" y="34" width="27" height="45"/><rect class="f2" x="360" y="34" width="27" height="45"/><line class="cells" x1="279" y1="34" x2="279" y2="169"/><line class="cells" x1="306" y1="34" x2="306" y2="169"/><line class="cells" x1="333" y1="34" x2="333" y2="169"/><line class="cells" x1="360" y1="34" x2="360" y2="169"/><line class="cells" x1="252" y1="79" x2="387" y2="79"/><line class="cells" x1="252" y1="124" x2="387" y2="124"/><path class="tick" d="M252 29 v-5 H387 v5"/><text x="319.5" y="18" text-anchor="middle">a colonne</text><path class="tick" d="M247 34 h-5 V169 h5"/><text transform="translate(235 101.5) rotate(-90)" text-anchor="middle">b righe</text><text class="t1" x="107.5" y="191" text-anchor="middle">1/a: b caselle su ab</text><text class="t2" x="319.5" y="191" text-anchor="middle">1/b: a caselle su ab</text></svg>
+<figcaption>Un quadrato di area 1 tagliato in \(ab\) caselle uguali. Una colonna è \(\frac{1}{a}\) e ha \(b\) caselle; una riga è \(\frac{1}{b}\) e ne ha \(a\). (Disegnato con \(a = 5\) e \(b = 3\).)</figcaption>
+</figure>
+\[ \frac{1}{a} + \frac{1}{b} = \frac{b}{ab} + \frac{a}{ab} = \frac{a + b}{ab} \]
+<p>Le caselle si possono contare insieme perché sono uguali. Il numeratore di \(\frac{1}{a}\) è diventato \(b\), cioè il fattore che mancava al suo denominatore.</p>
+<p>Il prodotto dei denominatori va sempre bene, ma spesso è più grande del necessario. Per \(\dfrac{5}{6x^2} + \dfrac{3}{4xy}\):</p>
+<ul>
+  <li>con il <strong>prodotto</strong>, \(24x^3y\), si ottiene \(\dfrac{20xy + 18x^2}{24x^3y}\), da semplificare per \(2x\);</li>
+  <li>con il <strong>mcm</strong>, \(12x^2y\), si ottiene subito il risultato ridotto:</li>
+</ul>
+\[ \frac{5 \cdot 2y + 3 \cdot 3x}{12x^2y} = \frac{10y + 9x}{12x^2y} \]
+<p>Il \(2x\) non è un caso. È il MCD dei due denominatori, e il prodotto è uguale a MCD per mcm (Capitolo 0, paragrafo 1.6): prendendo il prodotto ci si porta dietro il MCD, sopra e sotto. Il mcm è il denominatore comune con meno fattori possibile.</p>
+<div class="rule-box">
+  <p class="tag">Somma</p>
+  <p>Il denominatore comune è il mcm dei denominatori. Ogni numeratore si moltiplica per i fattori che <strong>mancano</strong> al suo denominatore per arrivare al mcm.</p>
+</div>
+<p>Se davanti a una frazione c'è un meno, il segno riguarda tutto il numeratore, perché la linea di frazione fa da parentesi:</p>
+\[ \begin{aligned} \frac{5}{x} - \frac{x - 3}{x} &= \frac{5 - (x - 3)}{x} \\[0.5em] &= \frac{8 - x}{x} \end{aligned} \]
+
+<label class="fatto"><input type="checkbox" data-sez="c03-3-4" data-w="14.7"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c03-3-5"><span class="n">3.5</span>Denominatori da scomporre</h3>
+<p>Per trovare il mcm di polinomi si scompongono. Nel Capitolo 2, paragrafo 6.9, avevamo trovato che il mcm di \(x^2 - 4\) e \(x^2 + 4x + 4\) è \((x + 2)^2(x - 2)\). Ora serve:</p>
+\[ \frac{x}{x^2 - 4} - \frac{2}{x^2 + 4x + 4} \]
+<p>I denominatori sono \((x + 2)(x - 2)\) e \((x + 2)^2\), quindi C.E. \(x \neq 2\) e \(x \neq -2\). Al primo manca un fattore \(x + 2\), al secondo manca \(x - 2\):</p>
+\[ \begin{aligned} & \frac{x(x + 2) - 2(x - 2)}{(x + 2)^2(x - 2)} \\[0.5em] &= \frac{x^2 + 2x - 2x + 4}{(x + 2)^2(x - 2)} \\[0.5em] &= \frac{x^2 + 4}{(x + 2)^2(x - 2)} \end{aligned} \]
+<p>Il numeratore si sviluppa, perché bisogna sommare i termini simili. Il denominatore si lascia scomposto, perché serve per l'ultima domanda: si semplifica qualcosa? Qui no, \(x^2 + 4\) è irriducibile. <strong>Controllo</strong> con \(x = 3\): \(\frac{3}{5} - \frac{2}{25} = \frac{13}{25}\), e \(\frac{9 + 4}{25 \cdot 1} = \frac{13}{25}\).</p>
+<p>Altre volte sì, e per accorgersene bisogna <strong>scomporre il numeratore finale</strong>:</p>
+\[ \begin{aligned} & \frac{2}{x^2 - 1} - \frac{1}{x^2 - x} \\[0.5em] &= \frac{2}{(x - 1)(x + 1)} - \frac{1}{x(x - 1)} \\[0.5em] &= \frac{2x - (x + 1)}{x(x - 1)(x + 1)} \\[0.5em] &= \frac{x - 1}{x(x - 1)(x + 1)} = \frac{1}{x(x + 1)} \end{aligned} \]
+<p>C.E.: \(x \neq 0\), \(x \neq 1\), \(x \neq -1\). Il mcm non garantisce un risultato ridotto: il fattore \(x - 1\) è comparso nel numeratore solo dopo la somma.</p>
+<p><strong>Denominatori opposti.</strong> In \(\frac{x}{x - 3} + \frac{2}{3 - x}\) il mcm non è il prodotto. Si cambia segno al secondo denominatore e davanti alla frazione (2.3):</p>
+\[ \frac{x}{x - 3} - \frac{2}{x - 3} = \frac{x - 2}{x - 3} \]
+<p><strong>Polinomio più frazione.</strong> Il polinomio ha denominatore 1: \(x - \dfrac{4}{x} = \dfrac{x^2 - 4}{x}\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-3-5" data-w="16.2"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 4% del capitolo</span></label>
+<h3 id="c03-3-6"><span class="n">3.6</span>Frazioni a più piani</h3>
+<p>La linea più lunga è la divisione principale, e fa da parentesi a tutto ciò che ha sopra e sotto (Capitolo 0, paragrafo 2.8). Ci sono due modi di lavorare.</p>
+<p><strong>Primo modo: calcolare i due piani, poi dividere.</strong> L'esempio viene dal Capitolo 17: di quanto cambia \(\frac{1}{x}\) quando \(x\) aumenta di \(h\), in rapporto ad \(h\)?</p>
+\[ \begin{aligned} \frac{\frac{1}{x + h} - \frac{1}{x}}{h} &= \frac{x - (x + h)}{x(x + h)} : h \\[0.5em] &= \frac{-h}{x(x + h)} \cdot \frac{1}{h} \\[0.5em] &= -\frac{1}{x(x + h)} \end{aligned} \]
+<p>C.E.: \(x \neq 0\), \(x + h \neq 0\), \(h \neq 0\). L'ultima non si vede più nel risultato: è di nuovo il buco del paragrafo 2.4, e serve per la stessa ragione, leggere che cosa succede quando \(h\) è piccolissimo.</p>
+<p><strong>Secondo modo: moltiplicare sopra e sotto</strong> per il mcm dei denominatori piccoli, che spariscono tutti insieme. È la regola del paragrafo 2.1 letta da destra a sinistra. Qui il mcm è \(xy\):</p>
+\[ \frac{\frac{1}{x} + \frac{1}{y}}{\frac{1}{x} - \frac{1}{y}} = \frac{\left(\frac{1}{x} + \frac{1}{y}\right) \cdot xy}{\left(\frac{1}{x} - \frac{1}{y}\right) \cdot xy} = \frac{y + x}{y - x} \]
+<p>C.E.: \(x \neq 0\), \(y \neq 0\), e il piano di sotto non deve essere zero, cioè \(x \neq y\).</p>
+<div class="rule-box">
+  <p class="tag">Regola</p>
+  <p>In una frazione a più piani <strong>ogni linea di frazione mette la sua condizione</strong>: quelle piccole e quella principale.</p>
+</div>
+<p>L'esempio più corto:</p>
+\[ \frac{1}{1 + \frac{1}{x}} = \frac{x}{x + 1} \]
+<p>La linea piccola chiede \(x \neq 0\), quella principale \(1 + \frac{1}{x} \neq 0\), cioè \(x \neq -1\). Il risultato mostra solo la seconda.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-3-6" data-w="11.1"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<h3 id="c03-3-7"><span class="n">3.7</span>Espressioni: in che ordine lavorare, e come controllare</h3>
+<ol>
+  <li><strong>Scomporre tutto</strong>: i denominatori sempre, i numeratori dove si moltiplica o si divide.</li>
+  <li><strong>Scrivere le C.E.</strong>: ogni denominatore, e ogni divisore, diverso da zero.</li>
+  <li><strong>Un livello di parentesi alla volta</strong>, semplificando appena si può. Una frazione ridotta entra nel calcolo dopo con meno fattori.</li>
+  <li><strong>Scomporre il numeratore finale</strong> e semplificare un'ultima volta.</li>
+  <li><strong>Provare un numero</strong> nella prima e nell'ultima riga.</li>
+</ol>
+<p>Esempio:</p>
+\[ \left(\frac{x}{x - 2} - \frac{4}{x^2 - 2x}\right) : \frac{x + 2}{x^2} \]
+<p>C.E.: \(x \neq 2\) e \(x \neq 0\) dai denominatori, \(x \neq -2\) dal divisore. Nella parentesi il mcm è \(x(x - 2)\):</p>
+\[ \begin{aligned} & \frac{x^2 - 4}{x(x - 2)} : \frac{x + 2}{x^2} \\[0.5em] &= \frac{(x - 2)(x + 2)}{x(x - 2)} : \frac{x + 2}{x^2} \\[0.5em] &= \frac{x + 2}{x} \cdot \frac{x^2}{x + 2} = x \end{aligned} \]
+<p>Tutta l'espressione vale \(x\), tranne in tre punti in cui non esiste.</p>
+<p><strong>Controllo</strong> con \(x = 3\): la parentesi è \(3 - \frac{4}{3} = \frac{5}{3}\), il divisore è \(\frac{5}{9}\), e \(\frac{5}{3} : \frac{5}{9} = 3\).</p>
+<p>Il numero di prova non deve essere un valore escluso, e conviene evitare 0 e 1. Se la prova non torna, si sostituisce lo stesso numero in una riga a metà del calcolo: l'errore sta nella metà in cui il valore cambia.</p>
+<p>Quanto vale questa prova? Se fallisce, c'è di sicuro un errore. Se riesce, l'errore è improbabile ma non escluso. Per il paragrafo 1.3 un'uguaglianza tra frazioni è un'uguaglianza tra polinomi, \(AD = BC\): se il loro grado è al massimo \(n\), servono \(n + 1\) valori perché le prove diventino una dimostrazione.</p>
+<label class="fatto"><input type="checkbox" data-sez="c03-3-7" data-w="13.5"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 3% del capitolo</span></label>
+</section>
+
+<section id="riscrivere">
+<h2><span class="n">4</span>Leggere e riscrivere una frazione</h2>
+<p>Finora si è cercata una frazione sola, la più ridotta possibile. A volte serve il contrario: spezzarla in pezzi, per vedere che valori prende.</p>
+
+<h3 id="c03-4-1"><span class="n">4.1</span>Separare la parte intera</h3>
+<p>\(\frac{17}{5}\) è \(3 + \frac{2}{5}\): dalla divisione con resto \(17 = 5 \cdot 3 + 2\), dividendo tutto per 5. Con i polinomi si parte da \(A = B \cdot Q + R\) e si divide tutto per \(B\).</p>
+<div class="rule-box">
+  <p class="tag">Parte intera e resto</p>
+  \[ \frac{A}{B} = Q + \frac{R}{B} \]
+  <p>\(Q\) e \(R\) sono quoziente e resto di \(A : B\). Serve quando il grado di \(A\) è almeno quello di \(B\); altrimenti \(Q = 0\) e non c'è niente da separare.</p>
+</div>
+<p>Per la frazione da cui eravamo partiti, quoziente \(x + 1\) e resto 2:</p>
+\[ \frac{x^2 + 1}{x - 1} = x + 1 + \frac{2}{x - 1} \]
+<figure class="wide">
+<svg viewBox="0 0 439 165" role="img" aria-label="A sinistra x² + 1 come rettangolo di lati x + 1 e x − 1 più due quadratini. A destra i due quadratini diventano una striscia alta x − 1 e larga 2 fratto x − 1, accostata al rettangolo."><defs><marker id="pi-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><rect class="f1" x="34" y="46" width="135" height="81"/><text class="t1" x="101.5" y="91.5" text-anchor="middle">(x + 1)(x − 1)</text><text x="101.5" y="37" text-anchor="middle">x + 1</text><rect class="f4" x="179" y="46" width="27" height="27"/><text class="t4" x="192.5" y="64" text-anchor="middle">1</text><rect class="f4" x="179" y="77" width="27" height="27"/><text class="t4" x="192.5" y="95" text-anchor="middle">1</text><path class="tick" d="M30 46 h-4 V127 h4"/><text transform="translate(19 86.5) rotate(-90)" text-anchor="middle">x − 1</text><text x="120" y="151" text-anchor="middle">x² + 1</text><line class="arc" x1="214" y1="86.5" x2="244" y2="86.5" marker-end="url(#pi-1)"/><rect class="f1" x="272" y="46" width="135" height="81"/><rect class="f4" x="407" y="46" width="18" height="81"/><text class="t1" x="339.5" y="91.5" text-anchor="middle">(x + 1)(x − 1)</text><text class="t4" x="416" y="91.5" text-anchor="middle">2</text><text x="339.5" y="37" text-anchor="middle">x + 1</text><text class="t4" x="415" y="20" text-anchor="middle">2</text><line class="fracbar" x1="400" y1="24" x2="430" y2="24"/><text class="t4" x="415" y="37" text-anchor="middle">x − 1</text><path class="tick" d="M268 46 h-4 V127 h4"/><text transform="translate(257 86.5) rotate(-90)" text-anchor="middle">x − 1</text><path class="tick" d="M272 132 v6 H425 v-6"/><text x="348.5" y="154" text-anchor="middle">base della frazione</text></svg>
+<figcaption>\(x^2 + 1\) è un rettangolo di lati \(x + 1\) e \(x - 1\) più due quadretti. Per avere un solo rettangolo alto \(x - 1\) i due quadretti si spalmano su tutta l'altezza: diventano una striscia larga \(\frac{2}{x - 1}\). (Disegnato con \(x = 4\).)</figcaption>
+</figure>
+<p>In questa forma il valore si stima a occhio. Per \(x = 1001\) la frazione vale \(1002 + \frac{2}{1000}\), cioè 1002,002. Nella forma di partenza serviva \(1001^2\).</p>
+<p>Se il denominatore ha grado 1 si può evitare la divisione: si fa comparire il denominatore dentro il numeratore, aggiungendo e togliendo quello che serve.</p>
+\[ \begin{aligned} \frac{2x + 7}{x + 3} &= \frac{2(x + 3) + 1}{x + 3} \\[0.5em] &= 2 + \frac{1}{x + 3} \end{aligned} \]
+<p>Prima la \(x\) compariva due volte, ora una sola. Come nel completamento del quadrato, da qui si leggono cose nuove: il valore non è mai 2, perché \(\frac{1}{x + 3}\) non è mai zero, ed è tanto più vicino a 2 quanto più \(x + 3\) è lontano da zero. Nel Capitolo 9 questa riscrittura darà il grafico di tutte le frazioni del tipo \(\frac{ax + b}{cx + d}\), che sono iperboli.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-4-1" data-w="14.4"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c03-4-2"><span class="n">4.2</span>Spezzare in frazioni semplici</h3>
+<p>Sommando si passa da due frazioni a una:</p>
+\[ \begin{aligned} \frac{3}{x - 2} + \frac{2}{x + 1} &= \frac{3(x + 1) + 2(x - 2)}{(x - 2)(x + 1)} \\[0.5em] &= \frac{5x - 1}{(x - 2)(x + 1)} \end{aligned} \]
+<p>Si può tornare indietro, conoscendo solo l'ultima? Serve per esempio negli integrali (Capitolo 18): sui due pezzi il calcolo è immediato, sulla frazione intera no. Cerchiamo due numeri \(M\) e \(N\) tali che</p>
+\[ \frac{5x - 1}{(x - 2)(x + 1)} = \frac{M}{x - 2} + \frac{N}{x + 1} \]
+<p>Sommando a destra si ottiene lo stesso denominatore, quindi devono coincidere i numeratori:</p>
+\[ 5x - 1 = M(x + 1) + N(x - 2) \]
+<p>Questa è un'uguaglianza tra polinomi, e vale per ogni \(x\). Scegliamo i valori che fanno sparire un pezzo alla volta:</p>
+<ul>
+  <li>\(x = 2\) annulla il secondo pezzo: \(9 = 3M\), quindi \(M = 3\);</li>
+  <li>\(x = -1\) annulla il primo: \(-6 = -3N\), quindi \(N = 2\).</li>
+</ul>
+<p>Sono i due numeri di partenza. Ma 2 e \(-1\) sono proprio i valori esclusi. È lecito usarli? Sì, e il motivo sta nel paragrafo 1.3. L'uguaglianza tra le <em>frazioni</em> in quei punti non ha senso. Quella tra i <em>numeratori</em> è un'uguaglianza tra polinomi: vera per infiniti valori, quindi vera per tutti, anche per quelli in cui la frazione non esiste.</p>
+<p><strong>I due numeri si trovano sempre?</strong> Prendiamo un numeratore \(P(x)\) di grado al massimo 1 e il denominatore \((x - a)(x - b)\), con \(a \neq b\). Le due sostituzioni danno</p>
+\[ M = \frac{P(a)}{a - b} \qquad N = \frac{P(b)}{b - a} \]
+<p>Le divisioni si possono fare perché \(a \neq b\). Con questi numeri i polinomi \(P(x)\) e \(M(x - b) + N(x - a)\) hanno lo stesso valore in \(a\) e in \(b\). Hanno grado al massimo 1 e coincidono in due valori: sono lo stesso polinomio (Capitolo 2, paragrafo 5.6). Con tre fattori diversi si ragiona allo stesso modo, con grado al massimo 2 e tre valori, e così via.</p>
+<div class="rule-box">
+  <p class="tag">Frazioni semplici</p>
+  <p>Se il denominatore è un prodotto di fattori di primo grado con radici <strong>tutte diverse</strong>, e il numeratore ha <strong>grado minore</strong>, la frazione è una somma di frazioni con un numero sopra e un solo fattore sotto. I numeri si trovano sostituendo le radici nell'uguaglianza tra i numeratori.</p>
+</div>
+<div class="note">
+  <p class="tag">Quando non basta</p>
+  <p>Se il numeratore ha grado uguale o maggiore, prima si separa la parte intera (4.1). Se un fattore è ripetuto, o ha grado 2 e non si scompone, servono pezzi di un altro tipo: per esempio \(\dfrac{x}{(x - 1)^2} =\) \(\dfrac{1}{x - 1} + \dfrac{1}{(x - 1)^2}\). Questi casi sono nel Capitolo 18, paragrafo 3.4.</p>
+</div>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-4-2" data-w="19.5"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 4% del capitolo</span></label>
+<h3 id="c03-4-3"><span class="n">4.3</span>Vicino a un valore escluso, e molto lontano</h3>
+<p>\(\dfrac{x^2 + 1}{x - 1}\) non esiste per \(x = 1\). Che cosa succede lì vicino? E per \(x\) molto grande? La forma \(x + 1 + \dfrac{2}{x - 1}\) risponde a entrambe le domande.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>0,9</td><td>0,99</td><td>1</td><td>1,01</td><td>1,1</td></tr>
+  <tr><th>\(x + 1\)</th><td>1,9</td><td>1,99</td><td>2</td><td>2,01</td><td>2,1</td></tr>
+  <tr><th>\(\frac{2}{x - 1}\)</th><td>−20</td><td>−200</td><td class="no">\(\frac{2}{0}\)</td><td>200</td><td>20</td></tr>
+  <tr><th>somma</th><td>−18,1</td><td>−198,01</td><td class="no">non esiste</td><td>202,01</td><td>22,1</td></tr>
+</table>
+</div>
+<p><strong>Vicino a 1</strong> comanda il secondo pezzo. Dividere 2 per un numero piccolissimo dà un numero enorme: positivo a destra di 1, dove \(x - 1\) è positivo, negativo a sinistra. Prendendo \(x\) abbastanza vicino si supera qualunque soglia. Non è il buco del paragrafo 2.4: lì i valori vicini si avvicinavano a 6, qui non si avvicinano a niente.</p>
+<p><strong>Lontano</strong> le parti si scambiano. Il secondo pezzo vale 0,02 per \(x = 101\), 0,002 per \(x = 1001\), \(-0{,}02\) per \(x = -99\): diventa trascurabile, e la frazione si comporta come il quoziente \(x + 1\).</p>
+<figure>
+<svg viewBox="0 0 398 378" role="img" aria-label="Grafico di (x² + 1)/(x − 1): due rami. Vicino a x = 1 il ramo destro sale e quello sinistro scende senza fermarsi; lontano i due rami si accostano alla retta y = x + 1."><line class="gridline" x1="24" y1="354" x2="24" y2="24"/><line class="gridline" x1="74" y1="354" x2="74" y2="24"/><line class="gridline" x1="124" y1="354" x2="124" y2="24"/><line class="gridline" x1="174" y1="354" x2="174" y2="24"/><line class="gridline" x1="224" y1="354" x2="224" y2="24"/><line class="gridline" x1="274" y1="354" x2="274" y2="24"/><line class="gridline" x1="324" y1="354" x2="324" y2="24"/><line class="gridline" x1="374" y1="354" x2="374" y2="24"/><line class="gridline" x1="24" y1="339" x2="374" y2="339"/><line class="gridline" x1="24" y1="279" x2="374" y2="279"/><line class="gridline" x1="24" y1="219" x2="374" y2="219"/><line class="gridline" x1="24" y1="159" x2="374" y2="159"/><line class="gridline" x1="24" y1="99" x2="374" y2="99"/><line class="gridline" x1="24" y1="39" x2="374" y2="39"/><defs><marker id="vl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="16" y1="219" x2="388" y2="219" marker-end="url(#vl)"/><line class="axis" x1="174" y1="362" x2="174" y2="10" marker-end="url(#vl)"/><text class="v" x="386" y="236" text-anchor="middle">x</text><text class="v" x="162" y="16" text-anchor="middle">y</text><line class="tick" x1="74" y1="215" x2="74" y2="223"/><text class="small" x="74" y="236" text-anchor="middle">−4</text><line class="tick" x1="274" y1="215" x2="274" y2="223"/><text class="small" x="274" y="236" text-anchor="middle">4</text><line class="tick" x1="324" y1="215" x2="324" y2="223"/><text class="small" x="324" y="236" text-anchor="middle">6</text><line class="tick" x1="170" y1="339" x2="178" y2="339"/><text class="small" x="166" y="343" text-anchor="end">−8</text><line class="tick" x1="170" y1="279" x2="178" y2="279"/><text class="small" x="166" y="283" text-anchor="end">−4</text><line class="tick" x1="170" y1="99" x2="178" y2="99"/><text class="small" x="166" y="103" text-anchor="end">8</text><line class="tick" x1="170" y1="39" x2="178" y2="39"/><text class="small" x="166" y="43" text-anchor="end">12</text><line class="curve4 tratt" x1="24" y1="294" x2="374" y2="84"/><line class="curve3 tratt" x1="199" y1="354" x2="199" y2="24"/><path class="curve" d="M24 298.29L24.25 298.14L24.5 298L24.75 297.85L25 297.71L25.25 297.57L25.5 297.42L25.75 297.28L26 297.14L26.25 296.99L26.5 296.85L26.75 296.7L27 296.56L27.25 296.42L27.5 296.27L27.75 296.13L28 295.99L28.25 295.84L28.5 295.7L28.75 295.56L29 295.41L29.25 295.27L29.5 295.13L29.75 294.98L30 294.84L30.25 294.69L30.5 294.55L30.75 294.41L31 294.26L31.25 294.12L31.5 293.98L31.75 293.83L32 293.69L32.25 293.55L32.5 293.41L32.75 293.26L33 293.12L33.25 292.98L33.5 292.83L33.75 292.69L34 292.55L34.25 292.4L34.5 292.26L34.75 292.12L35 291.97L35.25 291.83L35.5 291.69L35.75 291.55L36 291.4L36.25 291.26L36.5 291.12L36.75 290.97L37 290.83L37.25 290.69L37.5 290.55L37.75 290.4L38 290.26L38.25 290.12L38.5 289.97L38.75 289.83L39 289.69L39.25 289.55L39.5 289.4L39.75 289.26L40 289.12L40.25 288.98L40.5 288.83L40.75 288.69L41 288.55L41.25 288.41L41.5 288.26L41.75 288.12L42 287.98L42.25 287.84L42.5 287.69L42.75 287.55L43 287.41L43.25 287.27L43.5 287.12L43.75 286.98L44 286.84L44.25 286.7L44.5 286.56L44.75 286.41L45 286.27L45.25 286.13L45.5 285.99L45.75 285.85L46 285.7L46.25 285.56L46.5 285.42L46.75 285.28L47 285.14L47.25 284.99L47.5 284.85L47.75 284.71L48 284.57L48.25 284.43L48.5 284.29L48.75 284.14L49 284L49.25 283.86L49.5 283.72L49.75 283.58L50 283.44L50.25 283.29L50.5 283.15L50.75 283.01L51 282.87L51.25 282.73L51.5 282.59L51.75 282.45L52 282.3L52.25 282.16L52.5 282.02L52.75 281.88L53 281.74L53.25 281.6L53.5 281.46L53.75 281.32L54 281.17L54.25 281.03L54.5 280.89L54.75 280.75L55 280.61L55.25 280.47L55.5 280.33L55.75 280.19L56 280.05L56.25 279.91L56.5 279.77L56.75 279.63L57 279.48L57.25 279.34L57.5 279.2L57.75 279.06L58 278.92L58.25 278.78L58.5 278.64L58.75 278.5L58.99 278.36L59.24 278.22L59.49 278.08L59.74 277.94L59.99 277.8L60.24 277.66L60.49 277.52L60.74 277.38L60.99 277.24L61.24 277.1L61.49 276.96L61.74 276.82L61.99 276.68L62.24 276.54L62.49 276.4L62.74 276.26L62.99 276.12L63.24 275.98L63.49 275.84L63.74 275.7L63.99 275.56L64.24 275.42L64.49 275.28L64.74 275.14L64.99 275L65.24 274.86L65.49 274.72L65.74 274.58L65.99 274.44L66.24 274.3L66.49 274.16L66.74 274.02L66.99 273.89L67.24 273.75L67.49 273.61L67.74 273.47L67.99 273.33L68.24 273.19L68.49 273.05L68.74 272.91L68.99 272.77L69.24 272.63L69.49 272.5L69.74 272.36L69.99 272.22L70.24 272.08L70.49 271.94L70.74 271.8L70.99 271.66L71.24 271.52L71.49 271.39L71.74 271.25L71.99 271.11L72.24 270.97L72.49 270.83L72.74 270.69L72.99 270.56L73.24 270.42L73.49 270.28L73.74 270.14L73.99 270L74.24 269.87L74.49 269.73L74.74 269.59L74.99 269.45L75.24 269.31L75.49 269.18L75.74 269.04L75.99 268.9L76.24 268.76L76.49 268.63L76.74 268.49L76.99 268.35L77.24 268.21L77.49 268.08L77.74 267.94L77.99 267.8L78.24 267.67L78.49 267.53L78.74 267.39L78.99 267.25L79.24 267.12L79.49 266.98L79.74 266.84L79.99 266.71L80.24 266.57L80.49 266.43L80.74 266.3L80.99 266.16L81.24 266.02L81.49 265.89L81.74 265.75L81.99 265.61L82.24 265.48L82.49 265.34L82.74 265.21L82.99 265.07L83.24 264.93L83.49 264.8L83.74 264.66L83.99 264.53L84.24 264.39L84.49 264.25L84.74 264.12L84.99 263.98L85.24 263.85L85.49 263.71L85.74 263.58L85.99 263.44L86.24 263.31L86.49 263.17L86.74 263.04L86.99 262.9L87.24 262.77L87.49 262.63L87.74 262.5L87.99 262.36L88.24 262.23L88.49 262.09L88.74 261.96L88.99 261.82L89.24 261.69L89.49 261.55L89.74 261.42L89.99 261.29L90.24 261.15L90.49 261.02L90.74 260.88L90.99 260.75L91.24 260.62L91.49 260.48L91.74 260.35L91.99 260.21L92.24 260.08L92.49 259.95L92.74 259.81L92.99 259.68L93.24 259.55L93.49 259.41L93.74 259.28L93.99 259.15L94.24 259.02L94.49 258.88L94.74 258.75L94.99 258.62L95.24 258.48L95.49 258.35L95.74 258.22L95.99 258.09L96.24 257.95L96.49 257.82L96.74 257.69L96.99 257.56L97.24 257.43L97.49 257.29L97.74 257.16L97.99 257.03L98.24 256.9L98.49 256.77L98.74 256.64L98.99 256.51L99.24 256.37L99.49 256.24L99.74 256.11L99.99 255.98L100.24 255.85L100.49 255.72L100.74 255.59L100.99 255.46L101.24 255.33L101.49 255.2L101.74 255.07L101.99 254.94L102.24 254.81L102.49 254.68L102.74 254.55L102.99 254.42L103.24 254.29L103.49 254.16L103.74 254.03L103.99 253.9L104.24 253.77L104.49 253.64L104.74 253.51L104.99 253.38L105.24 253.26L105.49 253.13L105.74 253L105.99 252.87L106.24 252.74L106.49 252.61L106.74 252.49L106.99 252.36L107.24 252.23L107.49 252.1L107.74 251.98L107.99 251.85L108.24 251.72L108.49 251.59L108.74 251.47L108.99 251.34L109.24 251.21L109.49 251.09L109.74 250.96L109.99 250.83L110.24 250.71L110.49 250.58L110.74 250.45L110.99 250.33L111.24 250.2L111.49 250.08L111.74 249.95L111.99 249.83L112.24 249.7L112.49 249.58L112.74 249.45L112.99 249.33L113.24 249.2L113.49 249.08L113.74 248.95L113.99 248.83L114.24 248.71L114.49 248.58L114.74 248.46L114.99 248.33L115.24 248.21L115.49 248.09L115.74 247.97L115.99 247.84L116.24 247.72L116.49 247.6L116.74 247.48L116.99 247.35L117.24 247.23L117.49 247.11L117.74 246.99L117.99 246.87L118.24 246.74L118.49 246.62L118.74 246.5L118.99 246.38L119.24 246.26L119.49 246.14L119.74 246.02L119.99 245.9L120.24 245.78L120.49 245.66L120.74 245.54L120.99 245.42L121.24 245.3L121.49 245.18L121.74 245.07L121.99 244.95L122.24 244.83L122.49 244.71L122.74 244.59L122.99 244.48L123.24 244.36L123.49 244.24L123.74 244.12L123.99 244.01L124.24 243.89L124.49 243.77L124.74 243.66L124.99 243.54L125.24 243.43L125.49 243.31L125.74 243.2L125.99 243.08L126.24 242.97L126.49 242.85L126.74 242.74L126.99 242.62L127.24 242.51L127.49 242.4L127.74 242.28L127.99 242.17L128.24 242.06L128.49 241.95L128.74 241.83L128.99 241.72L129.23 241.61L129.48 241.5L129.73 241.39L129.98 241.28L130.23 241.17L130.48 241.06L130.73 240.95L130.98 240.84L131.23 240.73L131.48 240.62L131.73 240.51L131.98 240.4L132.23 240.29L132.48 240.18L132.73 240.08L132.98 239.97L133.23 239.86L133.48 239.76L133.73 239.65L133.98 239.55L134.23 239.44L134.48 239.33L134.73 239.23L134.98 239.13L135.23 239.02L135.48 238.92L135.73 238.81L135.98 238.71L136.23 238.61L136.48 238.51L136.73 238.4L136.98 238.3L137.23 238.2L137.48 238.1L137.73 238L137.98 237.9L138.23 237.8L138.48 237.7L138.73 237.6L138.98 237.51L139.23 237.41L139.48 237.31L139.73 237.21L139.98 237.12L140.23 237.02L140.48 236.93L140.73 236.83L140.98 236.74L141.23 236.64L141.48 236.55L141.73 236.46L141.98 236.36L142.23 236.27L142.48 236.18L142.73 236.09L142.98 236L143.23 235.91L143.48 235.82L143.73 235.73L143.98 235.64L144.23 235.55L144.48 235.47L144.73 235.38L144.98 235.29L145.23 235.21L145.48 235.12L145.73 235.04L145.98 234.96L146.23 234.87L146.48 234.79L146.73 234.71L146.98 234.63L147.23 234.55L147.48 234.47L147.73 234.39L147.98 234.31L148.23 234.23L148.48 234.16L148.73 234.08L148.98 234.01L149.23 233.93L149.48 233.86L149.73 233.78L149.98 233.71L150.23 233.64L150.48 233.57L150.73 233.5L150.98 233.43L151.23 233.36L151.48 233.29L151.73 233.23L151.98 233.16L152.23 233.1L152.48 233.03L152.73 232.97L152.98 232.91L153.23 232.85L153.48 232.79L153.73 232.73L153.98 232.67L154.23 232.61L154.48 232.56L154.73 232.5L154.98 232.45L155.23 232.4L155.48 232.35L155.73 232.29L155.98 232.25L156.23 232.2L156.48 232.15L156.73 232.1L156.98 232.06L157.23 232.02L157.48 231.98L157.73 231.93L157.98 231.9L158.23 231.86L158.48 231.82L158.73 231.79L158.98 231.75L159.23 231.72L159.48 231.69L159.73 231.66L159.98 231.63L160.23 231.61L160.48 231.58L160.73 231.56L160.98 231.54L161.23 231.52L161.48 231.5L161.73 231.49L161.98 231.47L162.23 231.46L162.48 231.45L162.73 231.44L162.98 231.43L163.23 231.43L163.48 231.43L163.73 231.43L163.98 231.43L164.23 231.43L164.48 231.44L164.73 231.45L164.98 231.46L165.23 231.47L165.48 231.49L165.73 231.5L165.98 231.53L166.23 231.55L166.48 231.57L166.73 231.6L166.98 231.63L167.23 231.67L167.48 231.71L167.73 231.75L167.98 231.79L168.23 231.84L168.48 231.89L168.73 231.94L168.98 232L169.23 232.05L169.48 232.12L169.73 232.19L169.98 232.26L170.23 232.33L170.48 232.41L170.73 232.49L170.98 232.58L171.23 232.67L171.48 232.76L171.73 232.86L171.98 232.97L172.23 233.08L172.48 233.19L172.73 233.31L172.98 233.44L173.23 233.56L173.48 233.7L173.73 233.84L173.98 233.99L174.23 234.14L174.48 234.3L174.73 234.46L174.98 234.63L175.23 234.81L175.48 235L175.73 235.19L175.98 235.39L176.23 235.6L176.48 235.81L176.73 236.04L176.98 236.27L177.23 236.51L177.48 236.76L177.73 237.02L177.98 237.29L178.23 237.57L178.48 237.86L178.73 238.16L178.98 238.47L179.23 238.8L179.48 239.13L179.73 239.48L179.98 239.84L180.23 240.22L180.48 240.61L180.73 241.01L180.98 241.43L181.23 241.86L181.48 242.32L181.73 242.79L181.98 243.27L182.23 243.78L182.48 244.31L182.73 244.85L182.98 245.42L183.23 246.01L183.48 246.63L183.73 247.27L183.98 247.94L184.23 248.63L184.48 249.36L184.73 250.11L184.98 250.9L185.23 251.72L185.48 252.57L185.73 253.47L185.98 254.4L186.23 255.38L186.48 256.4L186.73 257.47L186.98 258.59L187.23 259.77L187.48 261L187.73 262.29L187.98 263.65L188.23 265.08L188.48 266.58L188.73 268.17L188.98 269.84L189.23 271.6L189.48 273.47L189.73 275.44L189.98 277.53L190.23 279.75L190.48 282.1L190.73 284.61L190.98 287.29L191.23 290.14L191.48 293.2L191.73 296.47L191.98 299.99L192.23 303.78L192.48 307.87L192.73 312.3L192.98 317.11L193.23 322.35L193.48 328.08L193.73 334.36L193.98 341.29L194.23 348.95"/><path class="curve" d="M203.77 29.05L204.02 36.71L204.27 43.64L204.52 49.92L204.77 55.65L205.02 60.89L205.27 65.7L205.52 70.13L205.77 74.22L206.02 78.01L206.27 81.53L206.52 84.8L206.77 87.86L207.02 90.71L207.27 93.39L207.52 95.9L207.77 98.25L208.02 100.47L208.27 102.56L208.52 104.53L208.77 106.4L209.02 108.16L209.27 109.83L209.52 111.42L209.77 112.92L210.02 114.35L210.27 115.71L210.52 117L210.77 118.23L211.02 119.41L211.27 120.53L211.52 121.6L211.77 122.62L212.02 123.6L212.27 124.53L212.52 125.43L212.77 126.28L213.02 127.1L213.27 127.89L213.52 128.64L213.77 129.37L214.02 130.06L214.27 130.73L214.52 131.37L214.77 131.99L215.02 132.58L215.27 133.15L215.52 133.69L215.77 134.22L216.02 134.73L216.27 135.21L216.52 135.68L216.77 136.14L217.02 136.57L217.27 136.99L217.52 137.39L217.77 137.78L218.02 138.16L218.27 138.52L218.52 138.87L218.77 139.2L219.02 139.53L219.27 139.84L219.52 140.14L219.77 140.43L220.02 140.71L220.27 140.98L220.52 141.24L220.77 141.49L221.02 141.73L221.27 141.96L221.52 142.19L221.77 142.4L222.02 142.61L222.27 142.81L222.52 143L222.77 143.19L223.02 143.37L223.27 143.54L223.52 143.7L223.77 143.86L224.02 144.01L224.27 144.16L224.52 144.3L224.77 144.44L225.02 144.56L225.27 144.69L225.52 144.81L225.77 144.92L226.02 145.03L226.27 145.14L226.52 145.24L226.77 145.33L227.02 145.42L227.27 145.51L227.52 145.59L227.77 145.67L228.02 145.74L228.27 145.81L228.52 145.88L228.77 145.95L229.02 146L229.27 146.06L229.52 146.11L229.77 146.16L230.02 146.21L230.27 146.25L230.52 146.29L230.77 146.33L231.02 146.37L231.27 146.4L231.52 146.43L231.77 146.45L232.02 146.47L232.27 146.5L232.52 146.51L232.77 146.53L233.02 146.54L233.27 146.55L233.52 146.56L233.77 146.57L234.02 146.57L234.27 146.57L234.52 146.57L234.77 146.57L235.02 146.57L235.27 146.56L235.52 146.55L235.77 146.54L236.02 146.53L236.27 146.51L236.52 146.5L236.77 146.48L237.02 146.46L237.27 146.44L237.52 146.42L237.77 146.39L238.02 146.37L238.27 146.34L238.52 146.31L238.77 146.28L239.02 146.25L239.27 146.21L239.52 146.18L239.77 146.14L240.02 146.1L240.27 146.07L240.52 146.02L240.77 145.98L241.02 145.94L241.27 145.9L241.52 145.85L241.77 145.8L242.02 145.75L242.27 145.71L242.52 145.65L242.77 145.6L243.02 145.55L243.27 145.5L243.52 145.44L243.77 145.39L244.02 145.33L244.27 145.27L244.52 145.21L244.77 145.15L245.02 145.09L245.27 145.03L245.52 144.97L245.77 144.9L246.02 144.84L246.27 144.77L246.52 144.71L246.77 144.64L247.02 144.57L247.27 144.5L247.52 144.43L247.77 144.36L248.02 144.29L248.27 144.22L248.52 144.14L248.77 144.07L249.02 143.99L249.27 143.92L249.52 143.84L249.77 143.77L250.02 143.69L250.27 143.61L250.52 143.53L250.77 143.45L251.02 143.37L251.27 143.29L251.52 143.21L251.77 143.13L252.02 143.04L252.27 142.96L252.52 142.88L252.77 142.79L253.02 142.71L253.27 142.62L253.52 142.53L253.77 142.45L254.02 142.36L254.27 142.27L254.52 142.18L254.77 142.09L255.02 142L255.27 141.91L255.52 141.82L255.77 141.73L256.02 141.64L256.27 141.54L256.52 141.45L256.77 141.36L257.02 141.26L257.27 141.17L257.52 141.07L257.77 140.98L258.02 140.88L258.27 140.79L258.52 140.69L258.77 140.59L259.02 140.49L259.27 140.4L259.52 140.3L259.77 140.2L260.02 140.1L260.27 140L260.52 139.9L260.77 139.8L261.02 139.7L261.27 139.6L261.52 139.49L261.77 139.39L262.02 139.29L262.27 139.19L262.52 139.08L262.77 138.98L263.02 138.87L263.27 138.77L263.52 138.67L263.77 138.56L264.02 138.45L264.27 138.35L264.52 138.24L264.77 138.14L265.02 138.03L265.27 137.92L265.52 137.82L265.77 137.71L266.02 137.6L266.27 137.49L266.52 137.38L266.77 137.27L267.02 137.16L267.27 137.05L267.52 136.94L267.77 136.83L268.02 136.72L268.27 136.61L268.52 136.5L268.77 136.39L269.01 136.28L269.26 136.17L269.51 136.05L269.76 135.94L270.01 135.83L270.26 135.72L270.51 135.6L270.76 135.49L271.01 135.38L271.26 135.26L271.51 135.15L271.76 135.03L272.01 134.92L272.26 134.8L272.51 134.69L272.76 134.57L273.01 134.46L273.26 134.34L273.51 134.23L273.76 134.11L274.01 133.99L274.26 133.88L274.51 133.76L274.76 133.64L275.01 133.52L275.26 133.41L275.51 133.29L275.76 133.17L276.01 133.05L276.26 132.93L276.51 132.82L276.76 132.7L277.01 132.58L277.26 132.46L277.51 132.34L277.76 132.22L278.01 132.1L278.26 131.98L278.51 131.86L278.76 131.74L279.01 131.62L279.26 131.5L279.51 131.38L279.76 131.26L280.01 131.13L280.26 131.01L280.51 130.89L280.76 130.77L281.01 130.65L281.26 130.52L281.51 130.4L281.76 130.28L282.01 130.16L282.26 130.03L282.51 129.91L282.76 129.79L283.01 129.67L283.26 129.54L283.51 129.42L283.76 129.29L284.01 129.17L284.26 129.05L284.51 128.92L284.76 128.8L285.01 128.67L285.26 128.55L285.51 128.42L285.76 128.3L286.01 128.17L286.26 128.05L286.51 127.92L286.76 127.8L287.01 127.67L287.26 127.55L287.51 127.42L287.76 127.29L288.01 127.17L288.26 127.04L288.51 126.91L288.76 126.79L289.01 126.66L289.26 126.53L289.51 126.41L289.76 126.28L290.01 126.15L290.26 126.02L290.51 125.9L290.76 125.77L291.01 125.64L291.26 125.51L291.51 125.39L291.76 125.26L292.01 125.13L292.26 125L292.51 124.87L292.76 124.74L293.01 124.62L293.26 124.49L293.51 124.36L293.76 124.23L294.01 124.1L294.26 123.97L294.51 123.84L294.76 123.71L295.01 123.58L295.26 123.45L295.51 123.32L295.76 123.19L296.01 123.06L296.26 122.93L296.51 122.8L296.76 122.67L297.01 122.54L297.26 122.41L297.51 122.28L297.76 122.15L298.01 122.02L298.26 121.89L298.51 121.76L298.76 121.63L299.01 121.49L299.26 121.36L299.51 121.23L299.76 121.1L300.01 120.97L300.26 120.84L300.51 120.71L300.76 120.57L301.01 120.44L301.26 120.31L301.51 120.18L301.76 120.05L302.01 119.91L302.26 119.78L302.51 119.65L302.76 119.52L303.01 119.38L303.26 119.25L303.51 119.12L303.76 118.98L304.01 118.85L304.26 118.72L304.51 118.59L304.76 118.45L305.01 118.32L305.26 118.19L305.51 118.05L305.76 117.92L306.01 117.79L306.26 117.65L306.51 117.52L306.76 117.38L307.01 117.25L307.26 117.12L307.51 116.98L307.76 116.85L308.01 116.71L308.26 116.58L308.51 116.45L308.76 116.31L309.01 116.18L309.26 116.04L309.51 115.91L309.76 115.77L310.01 115.64L310.26 115.5L310.51 115.37L310.76 115.23L311.01 115.1L311.26 114.96L311.51 114.83L311.76 114.69L312.01 114.56L312.26 114.42L312.51 114.29L312.76 114.15L313.01 114.02L313.26 113.88L313.51 113.75L313.76 113.61L314.01 113.47L314.26 113.34L314.51 113.2L314.76 113.07L315.01 112.93L315.26 112.79L315.51 112.66L315.76 112.52L316.01 112.39L316.26 112.25L316.51 112.11L316.76 111.98L317.01 111.84L317.26 111.7L317.51 111.57L317.76 111.43L318.01 111.29L318.26 111.16L318.51 111.02L318.76 110.88L319.01 110.75L319.26 110.61L319.51 110.47L319.76 110.33L320.01 110.2L320.26 110.06L320.51 109.92L320.76 109.79L321.01 109.65L321.26 109.51L321.51 109.37L321.76 109.24L322.01 109.1L322.26 108.96L322.51 108.82L322.76 108.69L323.01 108.55L323.26 108.41L323.51 108.27L323.76 108.13L324.01 108L324.26 107.86L324.51 107.72L324.76 107.58L325.01 107.44L325.26 107.31L325.51 107.17L325.76 107.03L326.01 106.89L326.26 106.75L326.51 106.61L326.76 106.48L327.01 106.34L327.26 106.2L327.51 106.06L327.76 105.92L328.01 105.78L328.26 105.64L328.51 105.5L328.76 105.37L329.01 105.23L329.26 105.09L329.51 104.95L329.76 104.81L330.01 104.67L330.26 104.53L330.51 104.39L330.76 104.25L331.01 104.11L331.26 103.98L331.51 103.84L331.76 103.7L332.01 103.56L332.26 103.42L332.51 103.28L332.76 103.14L333.01 103L333.26 102.86L333.51 102.72L333.76 102.58L334.01 102.44L334.26 102.3L334.51 102.16L334.76 102.02L335.01 101.88L335.26 101.74L335.51 101.6L335.76 101.46L336.01 101.32L336.26 101.18L336.51 101.04L336.76 100.9L337.01 100.76L337.26 100.62L337.51 100.48L337.76 100.34L338.01 100.2L338.26 100.06L338.51 99.92L338.76 99.78L339 99.64L339.25 99.5L339.5 99.36L339.75 99.22L340 99.08L340.25 98.94L340.5 98.8L340.75 98.66L341 98.52L341.25 98.37L341.5 98.23L341.75 98.09L342 97.95L342.25 97.81L342.5 97.67L342.75 97.53L343 97.39L343.25 97.25L343.5 97.11L343.75 96.97L344 96.83L344.25 96.68L344.5 96.54L344.75 96.4L345 96.26L345.25 96.12L345.5 95.98L345.75 95.84L346 95.7L346.25 95.55L346.5 95.41L346.75 95.27L347 95.13L347.25 94.99L347.5 94.85L347.75 94.71L348 94.56L348.25 94.42L348.5 94.28L348.75 94.14L349 94L349.25 93.86L349.5 93.71L349.75 93.57L350 93.43L350.25 93.29L350.5 93.15L350.75 93.01L351 92.86L351.25 92.72L351.5 92.58L351.75 92.44L352 92.3L352.25 92.15L352.5 92.01L352.75 91.87L353 91.73L353.25 91.59L353.5 91.44L353.75 91.3L354 91.16L354.25 91.02L354.5 90.88L354.75 90.73L355 90.59L355.25 90.45L355.5 90.31L355.75 90.16L356 90.02L356.25 89.88L356.5 89.74L356.75 89.59L357 89.45L357.25 89.31L357.5 89.17L357.75 89.02L358 88.88L358.25 88.74L358.5 88.6L358.75 88.45L359 88.31L359.25 88.17L359.5 88.03L359.75 87.88L360 87.74L360.25 87.6L360.5 87.45L360.75 87.31L361 87.17L361.25 87.03L361.5 86.88L361.75 86.74L362 86.6L362.25 86.45L362.5 86.31L362.75 86.17L363 86.03L363.25 85.88L363.5 85.74L363.75 85.6L364 85.45L364.25 85.31L364.5 85.17L364.75 85.02L365 84.88L365.25 84.74L365.5 84.59L365.75 84.45L366 84.31L366.25 84.17L366.5 84.02L366.75 83.88L367 83.74L367.25 83.59L367.5 83.45L367.75 83.31L368 83.16L368.25 83.02L368.5 82.87L368.75 82.73L369 82.59L369.25 82.44L369.5 82.3L369.75 82.16L370 82.01L370.25 81.87L370.5 81.73L370.75 81.58L371 81.44L371.25 81.3L371.5 81.15L371.75 81.01L372 80.86L372.25 80.72L372.5 80.58L372.75 80.43L373 80.29L373.25 80.15L373.5 80L373.75 79.86L374 79.71"/><text class="t3" x="225" y="39" text-anchor="start">x = 1</text><text class="t4" x="345" y="134" text-anchor="middle">y = x + 1</text></svg>
+<figcaption>I valori di \(\dfrac{x^2 + 1}{x - 1}\). In rosso il valore escluso, che la curva non tocca. In verde il quoziente \(x + 1\), a cui la curva si accosta da lontano. (Le due scale sono diverse.)</figcaption>
+</figure>
+<p>Per una frazione qualsiasi la distinzione si legge dalla forma ridotta:</p>
+<ul>
+  <li>il fattore che dà \(x \neq a\) <strong>si cancella del tutto</strong>: in \(a\) c'è un buco;</li>
+  <li>il fattore <strong>resta al denominatore</strong>: vicino ad \(a\) i valori superano qualunque soglia, positivi o negativi.</li>
+</ul>
+<p>E lontano dallo zero contano i gradi:</p>
+<ul>
+  <li><strong>numeratore di grado minore:</strong> i valori si avvicinano a 0. Dividendo sopra e sotto per \(x^2\), il numeratore di \(\dfrac{3x + 1}{x^2 + 1}\) diventa \(\dfrac{3}{x} + \dfrac{1}{x^2}\), e il denominatore \(1 + \dfrac{1}{x^2}\): per \(x\) enorme il primo è quasi zero, il secondo quasi 1;</li>
+  <li><strong>stesso grado:</strong> la parte intera è un numero, il rapporto tra i coefficienti direttivi, e i valori gli si avvicinano. \(\frac{2x + 7}{x + 3} = 2 + \frac{1}{x + 3}\) va verso 2;</li>
+  <li><strong>numeratore di grado maggiore:</strong> la frazione segue il suo quoziente, e come lui supera qualunque soglia.</li>
+</ul>
+<div class="note">
+  <p class="tag">Che cosa resta in sospeso</p>
+  <p>«Si avvicina», «trascurabile» ed «enorme» qui sono parole, sostenute da tabelle. La definizione precisa è quella di limite: il buco, l'asintoto verticale e quello obliquo sono nel Capitolo 16, parti 2, 3 e 4.</p>
+</div>
+
+<label class="fatto"><input type="checkbox" data-sez="c03-4-3" data-w="18.5"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 4% del capitolo</span></label>
+<h3 id="c03-4-4"><span class="n">4.4</span>Formule vere con lettere al denominatore</h3>
+<p><strong>Andata e ritorno.</strong> Con 60 km di strada, andata a 30 km/h e ritorno a 60, la velocità media era 40 e non 45 (Capitolo 0, paragrafo 5.5). Con le lettere si vede che cosa conta. La distanza è \(d\), le velocità sono \(v\) e \(w\), i tempi \(\frac{d}{v}\) e \(\frac{d}{w}\), lo spazio totale \(2d\):</p>
+\[ \begin{aligned} \frac{2d}{\frac{d}{v} + \frac{d}{w}} &= 2d : \frac{d(w + v)}{vw} \\[0.5em] &= 2d \cdot \frac{vw}{d(v + w)} = \frac{2vw}{v + w} \end{aligned} \]
+<p>La \(d\) si è cancellata: il risultato non dipende dalla distanza. Con 30 e 60 dà \(\frac{3600}{90} = 40\).</p>
+<figure>
+<svg viewBox="0 0 414 186" role="img" aria-label="Due rettangoli della stessa area: base 2 ore e altezza 30, base 1 ora e altezza 60. La linea tratteggiata a 40 è l'altezza media."><rect class="f1" x="74" y="89" width="176" height="69"/><rect class="f2" x="250" y="20" width="88" height="138"/><line class="axis" x1="66" y1="158" x2="352" y2="158"/><line class="segno tratt" x1="74" y1="66" x2="348" y2="66"/><text class="t1" x="162" y="128.5" text-anchor="middle">andata: 60 km</text><text class="t2" x="294" y="113" text-anchor="middle">ritorno:</text><text class="t2" x="294" y="129" text-anchor="middle">60 km</text><text class="small" x="66" y="98" text-anchor="end">30 km/h</text><text class="small" x="346" y="29" text-anchor="start">60 km/h</text><text x="352" y="70" text-anchor="start">media 40</text><text x="162" y="176" text-anchor="middle">2 ore</text><text x="294" y="176" text-anchor="middle">1 ora</text></svg>
+<figcaption>Base: tempo. Altezza: velocità. Area: spazio. I due rettangoli hanno la stessa area. La media è l'altezza di un rettangolo unico con la stessa area totale: ciò che sporge sopra la linea, \(20 \cdot 1\), riempie ciò che manca sotto, \(10 \cdot 2\).</figcaption>
+</figure>
+<p>Vado sempre a 30. A quale velocità \(w\) devo tornare per avere una media di 60? La formula diventa \(\frac{60w}{w + 30}\). Separiamo la parte intera, con \(60w = 60(w + 30) - 1800\):</p>
+\[ \frac{60w}{w + 30} = 60 - \frac{1800}{w + 30} \]
+<p>Il pezzo che si toglie è sempre positivo. La media resta sotto 60 per qualunque \(w\): con 270 km/h è 54, con 870 è 58. Il motivo concreto è che per 120 km a 60 di media servono 2 ore, e l'andata le ha già usate tutte.</p>
+<p><strong>Lavorare insieme.</strong> Un rubinetto riempie una vasca in \(a\) ore, un altro in \(b\) ore. Quanto ci mettono insieme? I tempi non si sommano: insieme fanno prima. Si sommano le parti di vasca riempite in un'ora, \(\frac{1}{a}\) e \(\frac{1}{b}\). In un'ora se ne riempie \(\frac{a + b}{ab}\), quindi il tempo è l'inverso:</p>
+\[ \frac{1}{\frac{1}{a} + \frac{1}{b}} = \frac{ab}{a + b} \]
+<p>Con 6 e 3 ore: \(\frac{18}{9} = 2\) ore. Una formula così si controlla anche senza numeri, con i casi in cui la risposta è nota. Due rubinetti uguali devono impiegare la metà, e con \(b = a\) si ha \(\dfrac{a^2}{2a} = \dfrac{a}{2}\). Insieme devono fare più in fretta che da soli, e infatti il tempo è \(a \cdot \frac{b}{a + b}\), cioè \(a\) per un numero minore di 1.</p>
+<p>Nei problemi le condizioni vengono prima dal significato: tempi e velocità sono positivi, quindi \(v + w\) e \(a + b\) non sono mai zero.</p>
+<label class="fatto"><input type="checkbox" data-sez="c03-4-4" data-w="10.6"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 2% del capitolo</span></label>
+</section>
+
+<section id="errori">
+<h2 id="c03-err"><span class="n">5</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Cancellare un termine</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{x + 6}{x + 2} = \dfrac{6}{2} = 3\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{x + 6}{x + 2}\) è già ridotta.</p>
+    <p class="why">Come accorgersene: con \(x = 2\) vale \(\frac{8}{4} = 2\). E se \(x\) sparisse, il valore non dipenderebbe più da \(x\).</p>
+  </div>
+  <div class="err">
+    <h3>Cancellare un fattore di un solo addendo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{(x + 1)(x - 2) + 3}{x + 1} =\) \(x - 2 + 3\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{(x + 1)(x - 2) + 3}{x + 1} =\) \(x - 2 + \dfrac{3}{x + 1}\)</p>
+    <p class="why">Come accorgersene: l'ultima operazione sopra è una somma. Con \(x = 2\) la frazione vale 1, il risultato sbagliato 3.</p>
+  </div>
+  <div class="err">
+    <h3>Scrivere le condizioni dopo aver semplificato</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{x^2 + 2x}{x^2 - 4} = \dfrac{x}{x - 2}\), C.E. \(x \neq 2\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{x^2 + 2x}{x^2 - 4} = \dfrac{x}{x - 2}\), C.E. \(x \neq 2\) e \(x \neq -2\)</p>
+    <p class="why">Come accorgersene: ogni fattore cancellato deve avere la sua condizione. Qui si è cancellato \(x + 2\).</p>
+  </div>
+  <div class="err">
+    <h3>Far sparire il numeratore invece di lasciare 1</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{x - 5}{(x - 5)(x + 1)} = x + 1\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{x - 5}{(x - 5)(x + 1)} = \dfrac{1}{x + 1}\)</p>
+    <p class="why">Come accorgersene: con \(x = 6\) si ha \(\frac{1}{7}\), non 7. Cancellare è dividere, e \(x - 5\) diviso per se stesso fa 1.</p>
+  </div>
+  <div class="err">
+    <h3>Dare il meno solo al primo termine del numeratore</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{5}{x} - \dfrac{x - 3}{x} = \dfrac{5 - x - 3}{x}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{5}{x} - \dfrac{x - 3}{x} =\) \(\dfrac{5 - (x - 3)}{x} =\) \(\dfrac{8 - x}{x}\)</p>
+    <p class="why">Come accorgersene: con \(x = 2\) il primo membro è \(\frac{5}{2} + \frac{1}{2} = 3\), il risultato sbagliato 0.</p>
+  </div>
+  <div class="err">
+    <h3>Buttare via il denominatore</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{1}{x} + \dfrac{1}{x + 1} =\) \((x + 1) + x =\) \(2x + 1\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{1}{x} + \dfrac{1}{x + 1} = \dfrac{2x + 1}{x(x + 1)}\)</p>
+    <p class="why">Come accorgersene: con \(x = 1\) la somma è \(\frac{3}{2}\), non 3. In un'equazione si possono moltiplicare i due lati per il denominatore (Capitolo 4). Qui di lati ce n'è uno solo, e moltiplicandolo si cambia il valore.</p>
+  </div>
+  <div class="err">
+    <h3>Capovolgere una somma pezzo per pezzo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\((x + y)^{-1} = \dfrac{1}{x} + \dfrac{1}{y}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\((x + y)^{-1} = \dfrac{1}{x + y}\)</p>
+    <p class="why">Come accorgersene: con \(x = y = 2\) si ha \(\frac{1}{4}\), e la somma sbagliata dà 1. Aumentando \(x\) il denominatore cresce e la frazione deve calare.</p>
+  </div>
+  <div class="err">
+    <h3>Dimenticare che il divisore non può essere zero</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{x + 1}{x} : \dfrac{x - 4}{x} = \dfrac{x + 1}{x - 4}\), C.E. \(x \neq 4\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Stesso risultato, con C.E. \(x \neq 0\) e \(x \neq 4\).</p>
+    <p class="why">Come accorgersene: si contano le condizioni per origine. I denominatori danno \(x \neq 0\), il divisore diverso da zero dà \(x \neq 4\).</p>
+  </div>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c03-err" data-w="10.3"><span>Letti e capiti</span><span class="peso">2% del capitolo</span></label>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">6</span>Esercizi</h2>
+<p>Tre livelli, un'idea diversa per ogni esercizio. Ogni esercizio va tentato su carta prima di aprire la soluzione. Le C.E. fanno sempre parte della risposta, e un numero sostituito all'inizio e alla fine controlla quasi tutto.</p>
+<h3 id="c03-es1">Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Scrivi le condizioni di esistenza:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x}{x^2 - 7x + 12}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{5}{x^2 + 9}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x - 1}{x^3 - 4x}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{1}{a - 2b}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \((x - 3)(x - 4)\): \(x \neq 3\) e \(x \neq 4\).</p>
+    <p>b) Il denominatore vale almeno 9: esiste per ogni \(x\).</p>
+    <p>c) \(x(x - 2)(x + 2)\): \(x \neq 0\), \(x \neq 2\), \(x \neq -2\).</p>
+    <p>d) \(a \neq 2b\): una relazione tra le due lettere, non un numero.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Semplifica. Ogni punto richiede una scomposizione diversa.<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{15a^3b}{20ab^4}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 + 6x + 9}{x^2 - 9}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{4 - x^2}{x^2 - 2x}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^3 - 8}{x^2 - 4}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(\dfrac{3a^2}{4b^3}\), con \(a \neq 0\) e \(b \neq 0\).</p>
+    <p>b) \(\dfrac{(x + 3)^2}{(x + 3)(x - 3)} =\) \(\dfrac{x + 3}{x - 3}\), con \(x \neq \pm 3\).</p>
+    <p>c) \(\frac{(2 - x)(2 + x)}{x(x - 2)} =\) \(-\frac{x + 2}{x}\), con \(x \neq 0\) e \(x \neq 2\). \(2 - x\) e \(x - 2\) sono opposti.</p>
+    <p>d) \(\dfrac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)} =\) \(\dfrac{x^2 + 2x + 4}{x + 2}\), con \(x \neq \pm 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Calcola \(\dfrac{x^2 - x - 6}{x^2 - 4x} : \dfrac{x + 2}{x - 4}\). Per ogni condizione di esistenza scrivi da dove viene.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>C.E.: \(x \neq 0\) e \(x \neq 4\) dal primo denominatore (il secondo ripete \(x \neq 4\)); \(x \neq -2\) perché il divisore non sia zero.</p>
+    \[ \frac{(x - 3)(x + 2)}{x(x - 4)} \cdot \frac{x - 4}{x + 2} = \frac{x - 3}{x} \]
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Calcola \(\dfrac{x}{x^2 - 9} - \dfrac{1}{2x - 6}\), e controlla con \(x = 5\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I denominatori sono \((x - 3)(x + 3)\) e \(2(x - 3)\). Il mcm è \(2(x - 3)(x + 3)\). C.E.: \(x \neq \pm 3\).</p>
+    \[ \begin{aligned} \frac{2x - (x + 3)}{2(x - 3)(x + 3)} &= \frac{x - 3}{2(x - 3)(x + 3)} \\[0.5em] &= \frac{1}{2(x + 3)} \end{aligned} \]
+    <p>Con \(x = 5\): \(\frac{5}{16} - \frac{1}{4} = \frac{1}{16}\), e \(\frac{1}{2 \cdot 8} = \frac{1}{16}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Scrivi come una sola frazione, senza esponenti negativi:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\left(\dfrac{3x^{-2}}{y}\right)^{-2}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{a^{-2}b^3}{ab^{-1}}\)<br>c) \(x^{-1} - x^{-2}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(\left(\dfrac{3}{x^2y}\right)^{-2} =\) \(\left(\dfrac{x^2y}{3}\right)^{2} =\) \(\dfrac{x^4y^2}{9}\), con \(x \neq 0\) e \(y \neq 0\).</p>
+    <p>b) \(\dfrac{b^3 \cdot b}{a \cdot a^2} = \dfrac{b^4}{a^3}\), con \(a \neq 0\) e \(b \neq 0\).</p>
+    <p>c) \(\dfrac{1}{x} - \dfrac{1}{x^2} = \dfrac{x - 1}{x^2}\), con \(x \neq 0\). È una somma: serve il denominatore comune, non una regola sugli esponenti.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Separa la parte intera di \(\dfrac{2x^2 - 5x + 4}{x - 2}\). Poi calcola a mente il suo valore per \(x = 102\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Quoziente \(2x - 1\), resto 2: \(2x - 1 + \frac{2}{x - 2}\), con \(x \neq 2\).</p>
+    <p>Per \(x = 102\): \(203 + \frac{2}{100} = 203{,}02\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Spezza \(\dfrac{7x + 1}{x^2 + x - 6}\) in due frazioni semplici.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il denominatore è \((x - 2)(x + 3)\). Si cerca \(7x + 1 = M(x + 3) + N(x - 2)\).</p>
+    <p>Con \(x = 2\): \(15 = 5M\), \(M = 3\). Con \(x = -3\): \(-20 = -5N\), \(N = 4\).</p>
+    <p>\(\frac{3}{x - 2} + \frac{4}{x + 3}\), con \(x \neq 2\) e \(x \neq -3\).</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c03-es1" data-w="28"><span>Esercizi svolti</span><span class="peso">6% del capitolo</span></label>
+<h3 id="c03-es2">Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="8">Quali di queste semplificazioni sono giuste? Correggi le altre, se si può.<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{3x + y}{3} =\) \(x + y\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 + 2x}{x} =\) \(x + 2\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x + 2}{x + 4} =\) \(\dfrac{1}{2}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{(x + 2) + y(x + 2)}{x + 2} =\) \(1 + y\)<br>e) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x(x - 1) + 1}{x - 1} =\) \(x + 1\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) No. Il 3 è fattore solo di \(3x\): \(x + \frac{y}{3}\).</p>
+    <p>b) Sì, con \(x \neq 0\): \(x\) è fattore di tutto il numeratore, \(x(x + 2)\).</p>
+    <p>c) No. È vera solo per \(x = 0\). La frazione è già ridotta.</p>
+    <p>d) Sì, con \(x \neq -2\): si raccoglie \(x + 2\) e il numeratore è \((x + 2)(1 + y)\).</p>
+    <p>e) No. \(x - 1\) è fattore solo del primo termine: \(x + \frac{1}{x - 1}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">Per quali \(x\) la frazione \(\dfrac{x^2 - 4x}{x - 4}\) vale 7? Per quali vale 4?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per \(x \neq 4\) la frazione è uguale a \(x\). Vale 7 per \(x = 7\).</p>
+    <p>Per valere 4 dovrebbe essere \(x = 4\), che è escluso: non vale mai 4. È l'unico numero che la frazione non raggiunge.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Semplifica \(\dfrac{1 - \dfrac{4}{x^2}}{1 + \dfrac{2}{x}}\). Quante linee di frazione ci sono, e quale condizione mette ciascuna?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Moltiplicando sopra e sotto per \(x^2\):</p>
+    \[ \frac{x^2 - 4}{x^2 + 2x} = \frac{(x - 2)(x + 2)}{x(x + 2)} = \frac{x - 2}{x} \]
+    <p>Le linee sono tre. Le due piccole danno \(x \neq 0\). Quella principale chiede \(1 + \frac{2}{x} \neq 0\), cioè \(x \neq -2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Calcola il valore di questa espressione per \(x = 2\) e per \(x = 3\). Che cosa sospetti? Dimostralo.</p>
+  \[ \left(\frac{x + 1}{x - 1} - \frac{x - 1}{x + 1}\right) : \frac{x}{x^2 - 1} \]
+  <details><summary>Soluzione</summary><div>
+    <p>Per \(x = 2\): \(\left(3 - \frac{1}{3}\right) : \frac{2}{3} =\) \(\frac{8}{3} \cdot \frac{3}{2} =\) \(4\). Per \(x = 3\): \(\left(2 - \frac{1}{2}\right) : \frac{3}{8} = 4\). Il sospetto è che valga sempre 4, ma due prove non dimostrano.</p>
+    <p>Nella parentesi il numeratore è \((x + 1)^2 - (x - 1)^2 = 4x\):</p>
+    \[ \frac{4x}{x^2 - 1} \cdot \frac{x^2 - 1}{x} = 4 \]
+    <p>C.E.: \(x \neq \pm 1\), e \(x \neq 0\) per il divisore. Dove esiste, vale 4.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Per quali interi \(n\) il numero \(\dfrac{n + 9}{n + 2}\) è intero?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\frac{n + 9}{n + 2} =\) \(\frac{(n + 2) + 7}{n + 2} =\) \(1 + \frac{7}{n + 2}\).</p>
+    <p>È intero quando \(n + 2\) divide 7, cioè vale 1, \(-1\), 7 o \(-7\). Quindi \(n\) è \(-1\), \(-3\), 5 o \(-9\).</p>
+    <p>I valori sono 8, \(-6\), 2 e 0. Nella forma di partenza \(n\) stava in due posti e non si sapeva dove cercare.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">\(a\), \(b\) e \(k\) sono positivi. Aggiungendo \(k\) sopra e sotto a \(\dfrac{a}{b}\), la frazione cresce o cala? Calcola la differenza \(\dfrac{a + k}{b + k} - \dfrac{a}{b}\). In quale caso non cambia?</p>
+  <details><summary>Soluzione</summary><div>
+    \[ \frac{(a + k)b - a(b + k)}{b(b + k)} = \frac{k(b - a)}{b(b + k)} \]
+    <p>Il denominatore è positivo, quindi decide \(b - a\). Se \(a &lt; b\) la frazione cresce, se \(a &gt; b\) cala: in entrambi i casi si avvicina a 1.</p>
+    <p>Non cambia solo se \(a = b\), cioè se valeva già 1. È la misura esatta dell'errore di chi cancella un termine.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Per quale valore di \(k\) la frazione \(\dfrac{x + k}{2x + 6}\) ha lo stesso valore per ogni \(x\) ammesso?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Se vale sempre \(c\), allora \(x + k\) e \(c(2x + 6) = 2cx + 6c\) sono lo stesso polinomio (paragrafo 1.3).</p>
+    <p>I coefficienti devono coincidere: \(2c = 1\), quindi \(c = \frac{1}{2}\), e \(k = 6c = 3\).</p>
+    <p>Infatti \(\frac{x + 3}{2(x + 3)} = \frac{1}{2}\), con \(x \neq -3\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Due stampanti insieme finiscono un lavoro in 4 ore. La prima da sola ne impiega 6. Quanto impiega la seconda da sola? Poi trova la formula con \(t\) al posto di 4 e \(a\) al posto di 6. Perché deve essere \(t &lt; a\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>In un'ora insieme fanno \(\frac{1}{4}\) del lavoro, la prima \(\frac{1}{6}\). La seconda fa \(\frac{1}{4} - \frac{1}{6} = \frac{1}{12}\): impiega 12 ore.</p>
+    <p>In generale \(\frac{1}{t} - \frac{1}{a} = \frac{a - t}{at}\), e il tempo è \(\frac{at}{a - t}\).</p>
+    <p>Due stampanti insieme sono più veloci di una, quindi \(t &lt; a\). Con \(t = a\) il denominatore è zero: vorrebbe dire che la seconda non stampa niente, e un tempo non c'è.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Scrivi una frazione algebrica che non esiste per \(x = 2\) e per \(x = -5\), in modo che in 2 ci sia un buco e vicino a \(-5\) i valori superino qualunque soglia. A quale numero si avvicinano i valori della tua frazione vicino a 2?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il fattore \(x - 2\) deve potersi cancellare, \(x + 5\) no. Per esempio</p>
+    \[ \frac{x - 2}{(x - 2)(x + 5)} = \frac{1}{x + 5} \]
+    <p>Vicino a 2 i valori si avvicinano a \(\frac{1}{7}\). Va bene qualunque altra frazione con \(x - 2\) sopra e sotto e \(x + 5\) solo sotto.</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c03-es2" data-w="72"><span>Esercizi svolti</span><span class="peso">16% del capitolo</span></label>
+<h3 id="c03-es3">Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="17">La formula \(\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{a + b}\) è sbagliata. Ma a volte una formula sbagliata dà per caso il numero giusto. Esistono due numeri reali \(a\) e \(b\) per cui succede?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>No, mai. Dove tutto esiste, il primo membro è \(\frac{a + b}{ab}\), e il prodotto in croce dà \((a + b)^2 = ab\), cioè \(a^2 + ab + b^2 = 0\).</p>
+    <p>Completando il quadrato:</p>
+    \[ \left(a + \frac{b}{2}\right)^2 + \frac{3}{4}b^2 = 0 \]
+    <p>Due quadrati hanno somma zero solo se sono zero entrambi: \(b = 0\) e poi \(a = 0\), che sono esclusi.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Spezza \(\dfrac{1}{(2k - 1)(2k + 1)}\) in frazioni semplici, e usa il risultato per sommare senza calcolatrice</p>
+  \[ \frac{1}{1 \cdot 3} + \frac{1}{3 \cdot 5} + \frac{1}{5 \cdot 7} + \ldots + \frac{1}{99 \cdot 101} \]
+  <details><summary>Soluzione</summary><div>
+    <p>Si cerca \(1 = M(2k + 1) + N(2k - 1)\). Con \(k = \frac{1}{2}\): \(M = \frac{1}{2}\). Con \(k = -\frac{1}{2}\): \(N = -\frac{1}{2}\).</p>
+    \[ \begin{aligned} & \frac{1}{(2k - 1)(2k + 1)} \\[0.5em] &= \frac{1}{2}\left(\frac{1}{2k - 1} - \frac{1}{2k + 1}\right) \end{aligned} \]
+    <p>Per \(k = 1, 2, \ldots, 50\) si ottengono tutti i termini. Sommando, ogni frazione che entra con il meno rientra con il più nel termine dopo:</p>
+    \[ \begin{aligned} & \frac{1}{2}\left(1 - \frac{1}{3} + \frac{1}{3} - \frac{1}{5} + \ldots - \frac{1}{101}\right) \\[0.5em] &= \frac{1}{2}\left(1 - \frac{1}{101}\right) = \frac{50}{101} \end{aligned} \]
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Semplifica questa frazione finché \(h\) non sparisce dal denominatore principale. Che cosa resta quando \(h\) è vicinissimo a zero?</p>
+  \[ \frac{\frac{1}{(x + h)^2} - \frac{1}{x^2}}{h} \]
+  <details><summary>Soluzione</summary><div>
+    <p>C.E.: \(x \neq 0\), \(x \neq -h\), \(h \neq 0\). Il numeratore del piano di sopra è una differenza di quadrati: \(x^2 - (x + h)^2 = -h(2x + h)\).</p>
+    \[ \frac{-h(2x + h)}{x^2(x + h)^2} \cdot \frac{1}{h} = -\frac{2x + h}{x^2(x + h)^2} \]
+    <p>Con \(h\) quasi zero resta circa \(-\dfrac{2x}{x^4} = -\dfrac{2}{x^3}\). Nel Capitolo 17 si chiamerà derivata di \(\dfrac{1}{x^2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">\(a\), \(b\) e \(c\) sono tre numeri diversi tra loro. Calcola</p>
+  \[ \begin{aligned} & \frac{a}{(a - b)(a - c)} + \frac{b}{(b - a)(b - c)} \\[0.5em] & + \frac{c}{(c - a)(c - b)} \end{aligned} \]
+  <details><summary>Soluzione</summary><div>
+    <p>Sembrano sei fattori diversi, ma sono tre a coppie opposte. Scegliamo \(a - b\), \(a - c\), \(b - c\) e riscriviamo i segni:</p>
+    <ul>
+      <li>\((b - a)(b - c) =\) \(-(a - b)(b - c)\): un segno meno;</li>
+      <li>\((c - a)(c - b) = (a - c)(b - c)\): due segni meno, che si annullano.</li>
+    </ul>
+    <p>Il denominatore comune è \((a - b)(a - c)(b - c)\), e il numeratore</p>
+    \[ \begin{aligned} & a(b - c) - b(a - c) + c(a - b) \\ &= ab - ac - ab + bc + ac - bc = 0 \end{aligned} \]
+    <p>La somma è zero, qualunque siano i tre numeri.</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c03-es3" data-w="56"><span>Esercizi svolti</span><span class="peso">12% del capitolo</span></label>
+</section>
+
+<section id="scheda">
+<h2><span class="n">7</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(\frac{a}{b}\) è il numero che per \(b\) dà \(a\)</div>
+    <p class="from">Tutte le regole vengono da qui. In figura: area, altezza, base. (1.1)</p>
+  </div>
+  <div>
+    <div class="formula">C.E.: ogni fattore del denominatore \(\neq 0\)</div>
+    <p class="from">Per zero non si divide. Le condizioni valgono tutte insieme: «e», non «o». (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} = \frac{C}{D} \Leftrightarrow AD = BC\)</div>
+    <p class="from">Uguaglianza tra polinomi: vale anche nei valori esclusi. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{AK}{BK} = \frac{A}{B}\), con \(K \neq 0\)</div>
+    <p class="from">Stessa altezza, stesso rapporto tra le aree. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">Si cancellano fattori, non termini</div>
+    <p class="from">Un prodotto si divide in un fattore, una somma in ogni termine. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{a - b}{b - a} = -1\)</div>
+    <p class="from">Sono opposti. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\dfrac{x^2 - 9}{x - 3} = x + 3\), con \(x \neq 3\)</div>
+    <p class="from">Le C.E. si leggono all'inizio e restano fino in fondo. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} \cdot \frac{C}{D} = \frac{AC}{BD}\)</div>
+    <p class="from">Si scompone e si semplifica prima di moltiplicare. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} : \frac{C}{D} = \frac{A}{B} \cdot \frac{D}{C}\)</div>
+    <p class="from">Condizione in più: \(C \neq 0\), perché il divisore non sia zero. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^{-n} = \dfrac{1}{x^n}\)</div>
+    <p class="from">Un fattore cambia lato cambiando segno all'esponente. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">Somma: denominatore mcm</div>
+    <p class="from">Ogni numeratore riceve i fattori che mancano al suo denominatore. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Dopo la somma si riscompone il numeratore</div>
+    <p class="from">Il fattore comune può nascere alla fine. (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">Più piani: una condizione per ogni linea</div>
+    <p class="from">Si divide, oppure si moltiplica sopra e sotto per il mcm. (3.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} = Q + \frac{R}{B}\)</div>
+    <p class="from">La divisione con resto, divisa per \(B\). (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{P(x)}{(x - a)(x - b)} =\) \(\frac{M}{x - a} + \frac{N}{x - b}\)</div>
+    <p class="from">Si sostituiscono \(a\) e \(b\) nell'uguaglianza tra i numeratori. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">Valore escluso: buco, o valori oltre ogni soglia</div>
+    <p class="from">Dipende se il fattore si cancella o resta al denominatore. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">Media di andata e ritorno: \(\frac{2vw}{v + w}\)</div>
+    <p class="from">Spazio totale diviso tempo totale; la distanza si cancella. (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">Tempo insieme: \(\frac{ab}{a + b}\)</div>
+    <p class="from">Si sommano le parti fatte in un'ora, poi si inverte. (4.4)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2 id="c03-ver"><span class="n">8</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Le condizioni di esistenza fanno sempre parte della risposta: se mancano o sono incomplete, si perde metà del punto. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 4 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Per quali \(x\) esistono?<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x - 5}{x^2 - 25}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{3}{x^2 + 1}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x}{x^3 + 2x^2 - 15x}\)</p></li>
+  <li><p>Semplifica:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{2x^2 - 8}{x^2 + 4x + 4}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 - 5x}{25 - x^2}\)</p></li>
+  <li><p>Un amico scrive \(\dfrac{x + 8}{x + 4} = 2\). Prova con \(x = 0\) e gli torna. Spiegagli che cosa ha fatto davvero cancellando le \(x\), e perché non è lecito.</p></li>
+  <li><p>Un programma calcola \(\dfrac{x^2 + x - 6}{x - 2}\), e con \(x = 2\) si ferma con un errore. Un collega propone di sostituire la formula con \(x + 3\). Che cosa cambia nei risultati, e che cosa no? Spiega.</p></li>
+  <li><p>Calcola \(\dfrac{x + 3}{x} : \dfrac{x^2 - 9}{x^2}\). Per ogni condizione scrivi da dove viene.</p></li>
+  <li><p>Calcola \(\dfrac{4}{x^2 - 4} + \dfrac{1}{x + 2}\).</p></li>
+  <li><p>Scrivi senza esponenti negativi \(\left(\dfrac{x^{-1}y^2}{2}\right)^{-3}\).</p></li>
+  <li><p>Semplifica \(\dfrac{\frac{x}{3} - \frac{3}{x}}{1 + \frac{3}{x}}\).</p></li>
+  <li><p>Calcola \(\left(1 - \dfrac{1}{x}\right) : \left(x - \dfrac{1}{x}\right)\) e controlla il risultato con \(x = 2\).</p></li>
+  <li><p>Separa la parte intera di \(\dfrac{3x - 5}{x - 2}\). A quale numero si avvicinano i valori per \(x\) molto grande? Che cosa succede vicino a \(x = 2\)?</p></li>
+  <li><p>Spezza \(\dfrac{4x - 2}{x^2 - 1}\) in frazioni semplici. Per trovare i numeratori si sostituisce \(x = 1\), che è un valore escluso: perché è lecito?</p></li>
+  <li><p>Un'auto percorre la prima metà della strada a velocità \(v\) e la seconda metà a velocità \(3v\). Qual è la velocità media? Perché non è \(2v\)?</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="cap03-soluzioni-verifica.html">soluzioni</a>, che stanno in una pagina separata.</p>
+<label class="fatto"><input type="checkbox" data-sez="c03-ver" data-w="72"><span>Verifica superata, almeno 10 su 12</span><span class="peso">16% del capitolo</span></label>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 3. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
+
+</main>
+<script src="../../comune/programma.js"></script>
+<script src="../../comune/progressi.js"></script>
+</body>
+</html>
