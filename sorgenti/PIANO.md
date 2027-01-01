@@ -449,6 +449,7 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 - 4.5 Superfici
 - 4.6 I cinque poliedri regolari
 - 4.7 Scala: aree al quadrato, volumi al cubo
+- 4.8 Volumi con i vettori (prodotto misto, tetraedro)
 
 ## Capitolo 15. Combinatoria, probabilità, statistica (40 ore)
 
