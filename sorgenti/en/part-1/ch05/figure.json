@@ -1,0 +1,23 @@
+{
+ "Un quadrato di lato 2 diviso in quattro quadrati di lato 1. Le diagonali dei quattro formano al centro un quadrato blu, fatto di quattro metà: area 2, lato s.": "A square of side 2 divided into four squares of side 1. The diagonals of the four form a blue square in the center, made of four halves: area 2, side s.",
+ "Tre linee dei numeri, da 1 a 2, da 1,4 a 1,5 e da 1,41 a 1,42, ognuna divisa in dieci parti. Il punto radice di 2 cade sempre tra due tacche.": "Three number lines, from 1 to 2, from 1.4 to 1.5 and from 1.41 to 1.42, each divided into ten parts. The point root of 2 always falls between two ticks.",
+ "Un quadrato di lato 1 appoggiato sulla linea dei numeri, con un vertice in 0. La diagonale ruota intorno a 0 e arriva sulla linea nel punto radice di 2, tra 1,4 e 1,5.": "A square of side 1 resting on the number line, with a vertex at 0. The diagonal rotates about 0 and reaches the line at the point root of 2, between 1.4 and 1.5.",
+ "Tre linee dei numeri. Dalla prima, meno 3 e 3 arrivano tutti e due al 9 della seconda. Dal 9 la radice porta al 3 della terza; il punto meno 3 della terza non viene mai raggiunto.": "Three number lines. From the first, minus 3 and 3 both land on the 9 of the second. From 9 the root leads to the 3 of the third; the point minus 3 of the third is never reached.",
+ "mai raggiunto": "never reached",
+ "Due linee dei numeri. Meno 2 va in meno 8, meno 1 in meno 1, 0 in 0, 1 in 1, 2 in 8: le frecce non si incontrano.": "Two number lines. Minus 2 goes to minus 8, minus 1 to minus 1, 0 to 0, 1 to 1, 2 to 8: the arrows do not meet.",
+ "Linea dei numeri: tra meno radice di a e radice di a il quadrato è minore di a, fuori è maggiore.": "Number line: between minus root of a and root of a the square is less than a, outside it is greater.",
+ "x² &lt; a": "x² < a",
+ "x² &gt; a": "x² > a",
+ "A sinistra un quadrato di lato 5, area 25. A destra, nella stessa scala, un quadrato di lato 3 più 4 diviso in 9, 12, 12 e 16: area 49.": "On the left a square of side 5, area 25. On the right, to the same scale, a square of side 3 plus 4 divided into 9, 12, 12 and 16: area 49.",
+ "25 quadretti": "25 unit squares",
+ "49 quadretti": "49 unit squares",
+ "Tre quadrati fatti di tessere uguali di area 2: una tessera, quattro tessere, nove tessere. I lati sono radice di 2, due volte radice di 2, tre volte radice di 2.": "Three squares made of equal tiles of area 2: one tile, four tiles, nine tiles. The sides are root of 2, twice root of 2, three times root of 2.",
+ "area 2": "area 2",
+ "area 8": "area 8",
+ "area 18": "area 18",
+ "Cinque colonne di altezza 1, radice di 2, 2, due radice di 2, 4, sopra gli esponenti 0, un mezzo, 1, uno e mezzo, 2. Ogni mezzo passo moltiplica per radice di 2, ogni passo intero per 2.": "Five columns of height 1, root of 2, 2, two root of 2, 4, above the exponents 0, one half, 1, one and a half, 2. Each half step multiplies by root of 2, each whole step by 2.",
+ "ore": "hours",
+ "Nel piano, i punti con ascissa multipla di un ottavo e altezza pari alla potenza di 2 corrispondente salgono lungo una curva. Sopra radice di 2 c'è un punto vuoto, ad altezza 2,67 circa.": "In the plane, the points whose x-coordinate is a multiple of one eighth and whose height is the corresponding power of 2 rise along a curve. Above root of 2 there is an empty point, at a height of about 2.67.",
+ "Un quadrato di lato m con dentro due quadrati di lato n, in basso a sinistra e in alto a destra. Si sovrappongono in un quadrato centrale e lasciano scoperti due quadrati negli altri angoli.": "A square of side m containing two squares of side n, at the bottom left and at the top right. They overlap in a central square and leave two squares uncovered in the other corners.",
+ "Tre rettangoli di area 2: lati 2 e 1; lati 3/2 e 4/3; lati 17/12 e 24/17, quasi un quadrato.": "Three rectangles of area 2: sides 2 and 1; sides 3/2 and 4/3; sides 17/12 and 24/17, almost a square."
+}

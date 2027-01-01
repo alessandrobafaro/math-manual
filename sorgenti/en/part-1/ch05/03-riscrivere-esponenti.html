@@ -1,0 +1,140 @@
+<section id="riscrivere">
+<h2><span class="n">4</span>Rewriting</h2>
+
+<h3><span class="n">4.1</span>One radical in the denominator</h3>
+<p>\(\frac{1}{\sqrt{2}}\) and \(\frac{\sqrt{2}}{2}\) are the same number. To go from the first to the second we multiply top and bottom by \(\sqrt{2}\), that is, we multiply by 1:</p>
+\[ \frac{1}{\sqrt{2}} = \frac{1}{\sqrt{2}} \cdot \frac{\sqrt{2}}{\sqrt{2}} = \frac{\sqrt{2}}{2} \]
+<p>This is called <strong>rationalizing</strong> the denominator, that is, making it rational.</p>
+<p>Why do it? Having a root underneath is not forbidden: \(\frac{1}{\sqrt{2}}\) is a correct expression. The reasons are practical. The first is historical: by hand \(1.4142 \div 2\) is an immediate calculation, \(1 \div 1.4142\) is not. The second still holds: if everyone writes results in the same form, you can see when they are equal, and you can add them.</p>
+\[ \frac{1}{\sqrt{2}} + \sqrt{2} = \frac{\sqrt{2}}{2} + \sqrt{2} = \frac{3\sqrt{2}}{2} \]
+<div class="rule-box">
+  <p class="tag">A single radical</p>
+  \[ \frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b} \qquad \text{with } b &gt; 0 \]
+</div>
+<p>Afterwards we simplify, if possible: \(\frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}\). Or we simplify first, and the numbers stay small: \(\frac{5}{\sqrt{12}} = \frac{5}{2\sqrt{3}} = \frac{5\sqrt{3}}{6}\). The root of a fraction is rewritten this way too: \(\sqrt{\frac{2}{3}} = \frac{\sqrt{2}}{\sqrt{3}} = \frac{\sqrt{6}}{3}\).</p>
+<p>With a cube root, multiplying by the same root is not enough: \(\sqrt[3]{2} \cdot \sqrt[3]{2} = \sqrt[3]{4}\). To get a cube we need three equal factors, so two more are missing, that is, \(\sqrt[3]{4}\):</p>
+\[ \frac{1}{\sqrt[3]{2}} = \frac{\sqrt[3]{4}}{\sqrt[3]{2} \cdot \sqrt[3]{4}} = \frac{\sqrt[3]{4}}{\sqrt[3]{8}} = \frac{\sqrt[3]{4}}{2} \]
+<p>With any index we complete the missing exponent.</p>
+
+<h3><span class="n">4.2</span>A binomial in the denominator</h3>
+<p>How do we remove the root from \(\frac{1}{\sqrt{5} - \sqrt{2}}\)? Multiplying by \(\sqrt{5}\) does not work: underneath we get \(5 - \sqrt{10}\). Multiplying by the same binomial does not either: \((\sqrt{5} - \sqrt{2})^2 = 7 - 2\sqrt{10}\), because the middle term remains.</p>
+<p>We need a product in which the mixed terms cancel. It is the sum times the difference (Chapter 2, section 4.2):</p>
+\[ \begin{aligned} \frac{1}{\sqrt{5} - \sqrt{2}} &= \frac{\sqrt{5} + \sqrt{2}}{(\sqrt{5} - \sqrt{2})(\sqrt{5} + \sqrt{2})} \\ &= \frac{\sqrt{5} + \sqrt{2}}{5 - 2} = \frac{\sqrt{5} + \sqrt{2}}{3} \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Conjugates</p>
+  \[ (\sqrt{a} - \sqrt{b})(\sqrt{a} + \sqrt{b}) = a - b \]
+  <p>The two factors are called <strong>conjugates</strong>. If the denominator is one of the two, we multiply top and bottom by the other.</p>
+</div>
+<p>It also works when one of the terms is a number without a root:</p>
+\[ \begin{aligned} \frac{4}{3 - \sqrt{5}} &= \frac{4(3 + \sqrt{5})}{9 - 5} = 3 + \sqrt{5} \\ \frac{1}{\sqrt{5} - 2} &= \frac{\sqrt{5} + 2}{5 - 4} = \sqrt{5} + 2 \end{aligned} \]
+<p>With cube roots the right product is that of the difference of cubes (Chapter 2, section 4.7). In \(\frac{1}{\sqrt[3]{2} - 1}\) we multiply by \(\sqrt[3]{4} + \sqrt[3]{2} + 1\), and underneath we get \(2 - 1 = 1\).</p>
+<p><strong>The same move in the numerator.</strong> How much is \(\sqrt{101} - 10\)? With \(\sqrt{101} \approx 10.05\) we get \(0.05\): only one digit, because the others canceled in the subtraction. Let us rewrite the difference as a fraction with denominator 1 and multiply by the conjugate:</p>
+\[ \begin{aligned} & \sqrt{101} - 10 \\ &= \frac{(\sqrt{101} - 10)(\sqrt{101} + 10)}{\sqrt{101} + 10} \\ &= \frac{101 - 100}{\sqrt{101} + 10} \approx \frac{1}{20.05} \approx 0.0499 \end{aligned} \]
+<p>The same approximate value of \(\sqrt{101}\) now gives three correct digits. A difference between two nearby numbers has become a quotient, which is easier to read. It will come back in Chapter 16, section 3.4, for computing limits.</p>
+
+<h3><span class="n">4.3</span>Nested radicals</h3>
+<p>In \(\sqrt{7 + 2\sqrt{10}}\) one root is inside another, with a sum in between. Usually there is nothing to be done. Sometimes, though, the radicand is a hidden square. We know what the square of a sum of roots looks like:</p>
+\[ (\sqrt{a} + \sqrt{b})^2 = (a + b) + 2\sqrt{ab} \]
+<p>So we look for <strong>two numbers with sum 7 and product 10</strong>. They are 5 and 2:</p>
+\[ \begin{aligned} \sqrt{7 + 2\sqrt{10}} &= \sqrt{(\sqrt{5} + \sqrt{2})^2} \\ &= \sqrt{5} + \sqrt{2} \end{aligned} \]
+<p>With a minus sign we use \((\sqrt{a} - \sqrt{b})^2\), putting the larger number first: \(\sqrt{7 - 2\sqrt{10}} = \sqrt{5} - \sqrt{2}\). With \(\sqrt{2} - \sqrt{5}\) the square would be right, but the sign would not.</p>
+<p>If there is no 2 in front of the inner root, we make it appear by dividing the inner radicand by 4: \(\sqrt{15} = 2\sqrt{\frac{15}{4}}\). For \(\sqrt{4 + \sqrt{15}}\) we then need sum 4 and product \(\frac{15}{4}\).</p>
+<p>Here trial and error is awkward. We can find the difference of the two numbers, because \((a - b)^2 = (a + b)^2 - 4ab\). If the radical is \(\sqrt{A + \sqrt{B}}\), the sum is \(A\) and the product is \(\frac{B}{4}\), so</p>
+\[ (a - b)^2 = A^2 - B \]
+<p>In the example \(16 - 15 = 1\): the two numbers have sum 4 and difference 1. The larger is half of \(4 + 1\), the smaller half of \(4 - 1\).</p>
+\[ \begin{aligned} \sqrt{4 + \sqrt{15}} &= \sqrt{\frac{5}{2}} + \sqrt{\frac{3}{2}} \\ &= \frac{\sqrt{10} + \sqrt{6}}{2} \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Nested radicals</p>
+  \[ \begin{aligned} & \sqrt{A \pm \sqrt{B}} \\ &= \sqrt{\frac{A + C}{2}} \pm \sqrt{\frac{A - C}{2}} \end{aligned} \]
+  <p>where \(C = \sqrt{A^2 - B}\), with \(A &gt; 0\), \(B \geq 0\) and \(A^2 \geq B\).</p>
+</div>
+<p>The formula is worth using only when \(A^2 - B\) is the square of a rational number. For \(\sqrt{3 + \sqrt{2}}\) it equals 7: the formula is still true, but instead of one nested radical it gives two. For \(\sqrt{1 + \sqrt{2}}\) it equals \(-1\), and \(C\) does not exist.</p>
+<p>A case that will come back in Chapter 12, with angles: \(\sqrt{2 + \sqrt{3}} = \frac{\sqrt{6} + \sqrt{2}}{2}\), because \(4 - 3 = 1\).</p>
+
+<h3><span class="n">4.4</span>Equations and inequalities with radical coefficients</h3>
+<p>\(\sqrt{3}\) is a number, and as a coefficient it behaves like a number. In \(x\sqrt{3} = x + 2\) we bring the terms with \(x\) to the left and factor:</p>
+\[ \begin{aligned} x(\sqrt{3} - 1) &= 2 \\ x &= \frac{2}{\sqrt{3} - 1} \\ &= \frac{2(\sqrt{3} + 1)}{2} = \sqrt{3} + 1 \end{aligned} \]
+<p>Before dividing we check that the divisor is not zero. Here it is not: \(\sqrt{3}\) is not 1.</p>
+<p>In an inequality we also need the sign, and with radicals it cannot be read at a glance. In \((\sqrt{2} - 2)x &lt; 2\) the coefficient is negative, because \(2 &lt; 4\) and therefore \(\sqrt{2} &lt; 2\). Dividing reverses the inequality sign (Chapter 4, section 3.2):</p>
+\[ \begin{aligned} x &gt; \frac{2}{\sqrt{2} - 2} &= \frac{2(\sqrt{2} + 2)}{2 - 4} \\ &= -2 - \sqrt{2} \end{aligned} \]
+<p><strong>Check</strong> with \(x = 0\): in the original inequality \(0 &lt; 2\), and 0 is greater than \(-2 - \sqrt{2}\).</p>
+</section>
+
+<section id="esponenti">
+<h2><span class="n">5</span>Rational and real exponents</h2>
+
+<h3><span class="n">5.1</span>What \(2^{1/2}\) must equal</h3>
+<p>A bacterial culture doubles every hour, and in equal times it is always multiplied by the same factor. By how much has it been multiplied after half an hour? Not by \(1.5\): two equal half hours would give \(1.5 \cdot 1.5 = 2.25\), more than double. The half-hour factor, multiplied by itself, must give 2. It is \(\sqrt{2}\).</p>
+<figure>
+<!--FIG:mezzi_passi-->
+<figcaption>The heights are to scale. A whole step multiplies by 2, half a step by \(\sqrt{2}\): two half steps make one step.</figcaption>
+</figure>
+<p>After \(n\) hours the culture has been multiplied by \(2^n\). It is natural to write \(2^{1/2}\) for half an hour. The definition with factors does not reach this far: “multiplying 2 by itself half a time” means nothing. It is the situation of \(2^0\) and \(2^{-1}\) (Chapter 0, section 4.2), and it is resolved in the same way: the meaning is chosen so that the rules keep holding.</p>
+<p>We require that \(a^m \cdot a^n = a^{m + n}\) still holds:</p>
+\[ 2^{\frac{1}{2}} \cdot 2^{\frac{1}{2}} = 2^{\frac{1}{2} + \frac{1}{2}} = 2^1 = 2 \]
+<p>So \(2^{1/2}\) must be a number with square 2: \(\sqrt{2}\) or \(-\sqrt{2}\). The negative one is ruled out by the same rule. \(2^{1/2}\) must equal \(2^{1/4} \cdot 2^{1/4}\), that is, a square, and a square is not negative.</p>
+<p>With three equal factors we find \(2^{1/3} = \sqrt[3]{2}\). And \(2^{3/2}\) is a step and a half: \(2 \cdot \sqrt{2}\).</p>
+<p>Another case. A sum of money doubles in 12 years with compound interest (Chapter 0, section 6.7). The yearly factor \(f\) satisfies \(f^{12} = 2\), so \(f = 2^{1/12} \approx 1.0595\): a little less than 6% a year. Dividing 100% by 12 would give \(8.3\%\), and would be wrong, because each year multiplies instead of adding.</p>
+
+<h3><span class="n">5.2</span>Fractional exponents, and why the base is positive</h3>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  \[ a^{\frac{m}{n}} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m \]
+  <p>For \(a &gt; 0\), with \(m\) an integer and \(n\) a positive integer.</p>
+</div>
+<p>The two roots are equal by section 3.6; with \(m\) negative we take reciprocals. Examples:</p>
+\[ \begin{aligned} 8^{\frac{2}{3}} &= \left(\sqrt[3]{8}\right)^2 = 4 \\ 16^{-\frac{3}{4}} &= \frac{1}{\left(\sqrt[4]{16}\right)^3} = \frac{1}{8} \end{aligned} \]
+<p>There is one thing to check. A fraction can be written in many ways, \(\frac{1}{2} = \frac{2}{4} = \frac{3}{6}\), and the definition uses numerator and denominator. The result must not depend on which form is chosen. With a positive base this is so: \(a^{2/4} = \sqrt[4]{a^2} = \sqrt{a}\), by the rule for changing the index (3.4).</p>
+<p>With a negative base it is not. \(\sqrt[3]{-8} = -2\), and it is tempting to write \((-8)^{1/3} = -2\). But \(\frac{1}{3} = \frac{2}{6}\), and</p>
+\[ (-8)^{\frac{2}{6}} = \sqrt[6]{(-8)^2} = \sqrt[6]{64} = 2 \]
+<p>The same exponent would give two different results.</p>
+<p class="idea">The base of a power with a fractional exponent must be positive, otherwise the result would depend on how the fraction is written. \(\sqrt[3]{-8}\) stays written with the root.</p>
+<p>For base zero we set \(0^{m/n} = 0\) when the exponent is positive. With a negative exponent we would be dividing by zero.</p>
+<p><strong>The rules for powers still hold.</strong> We used them to choose \(2^{1/2}\); now they must be checked in general. For the product we write the exponents with the same denominator, \(\frac{p}{n}\) and \(\frac{q}{n}\):</p>
+\[ \begin{aligned} a^{\frac{p}{n}} \cdot a^{\frac{q}{n}} &= \sqrt[n]{a^p} \cdot \sqrt[n]{a^q} \\ &= \sqrt[n]{a^{p + q}} = a^{\frac{p + q}{n}} \end{aligned} \]
+<p>The others reappear in part 3. \((a^r)^s = a^{rs}\) combines power of a root and root of a root (3.6). \((ab)^r = a^r b^r\) is the product rule (3.1).</p>
+<p>From here on the rules for radicals no longer need to be remembered separately. They are calculations with exponents.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>With roots</th><th>With exponents</th></tr>
+  <tr><th>Taking out</th><td>\(\sqrt{2^5} = 4\sqrt{2}\)</td><td>\(2^{\frac{5}{2}} = 2^{2 + \frac{1}{2}}\)</td></tr>
+  <tr><th>Changing the index</th><td>\(\sqrt[4]{a^2} = \sqrt{a}\)</td><td>\(a^{\frac{2}{4}} = a^{\frac{1}{2}}\)</td></tr>
+  <tr><th>Root of a root</th><td>\(\sqrt{\sqrt[3]{a}} = \sqrt[6]{a}\)</td><td>\(a^{\frac{1}{3} \cdot \frac{1}{2}} = a^{\frac{1}{6}}\)</td></tr>
+  <tr><th>Rationalizing</th><td>\(\frac{1}{\sqrt[3]{2}} = \frac{\sqrt[3]{4}}{2}\)</td><td>\(2^{-\frac{1}{3}} = 2^{\frac{2}{3} - 1}\)</td></tr>
+</table>
+</div>
+<p>Mixed calculations become sums of fractions:</p>
+\[ \frac{\sqrt{a} \cdot \sqrt[3]{a}}{\sqrt[6]{a}} = a^{\frac{1}{2} + \frac{1}{3} - \frac{1}{6}} = a^{\frac{2}{3}} \]
+
+<h3><span class="n">5.3</span>Toward \(2^{\sqrt{2}}\)</h3>
+<p>\(\sqrt{2}\) is not a fraction, so the previous definition says nothing about \(2^{\sqrt{2}}\). But \(\sqrt{2}\) is squeezed between \(1.4\) and \(1.5\), between \(1.41\) and \(1.42\) and so on, and these exponents are fractions.</p>
+<p>Powers of 2 increase with the exponent. If \(r &lt; s\) are rational, \(2^s = 2^r \cdot 2^{s - r}\), and the second factor is greater than 1, because it is a root of a number greater than 1. So, if \(2^{\sqrt{2}}\) is to respect the order, it is squeezed too:</p>
+<div class="scroll">
+<table>
+  <tr><th>Exponent</th><th>Power</th><th>Exponent</th><th>Power</th></tr>
+  <tr><td>1.4</td><td>2.6390</td><td>1.5</td><td>2.8284</td></tr>
+  <tr><td>1.41</td><td>2.6574</td><td>1.42</td><td>2.6759</td></tr>
+  <tr><td>1.414</td><td>2.6647</td><td>1.415</td><td>2.6666</td></tr>
+  <tr><td>1.4142</td><td>2.6651</td><td>1.4143</td><td>2.6653</td></tr>
+</table>
+</div>
+<figure>
+<!--FIG:potenze_due-->
+<figcaption>The points are the powers of 2 with exponent a multiple of \(\frac{1}{8}\). However densely we place them, above \(\sqrt{2}\) there is always a hole, but its neighbors say at what height it must be filled.</figcaption>
+</figure>
+<p>Do the intervals really become as small as we like? When the exponents are \(\frac{1}{N}\) apart, the powers differ by</p>
+\[ 2^{r + \frac{1}{N}} - 2^r = 2^r\left(2^{\frac{1}{N}} - 1\right) \]
+<p>Call the quantity in parentheses \(t\), that is, \(2^{1/N} = 1 + t\). Then \((1 + t)^N = 2\). Starting from 1, each multiplication by \(1 + t\) adds at least \(t\), because the number being multiplied is at least 1. After \(N\) multiplications we reach at least \(1 + Nt\). So \(1 + Nt \leq 2\), that is, \(t \leq \frac{1}{N}\).</p>
+<p>The factor \(2^r\) is less than 3, because \(r &lt; 1.5\). The distance is then less than \(\frac{3}{N}\), and with \(N\) equal to 10, 100, 1000 it drops below any positive number. By completeness (1.5) there is only one number that lies in all the intervals. It is the one called \(2^{\sqrt{2}}\):</p>
+\[ 2^{\sqrt{2}} = 2.665144\ldots \]
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>For \(a &gt; 0\) and \(x\) real, \(a^x\) is the only number lying between the powers \(a^r\) and \(a^s\), for all rationals \(r\) and \(s\) that squeeze \(x\) from below and from above.</p>
+</div>
+<p>If the base is less than 1 the powers decrease as the exponent increases, because \(\left(\frac{1}{2}\right)^x = \frac{1}{2^x}\). The order of the endpoints is swapped, and the rest is the same.</p>
+<div class="note">
+  <p class="tag">What is still open</p>
+  <p>The rules for powers also hold with real exponents, and from here on we will use them. The reason is that they hold for all the rational approximations, and stay true as the approximations close in. To say this precisely we need the concept of limit, which arrives in Chapter 16.</p>
+  <p>What happens as \(x\) varies in \(2^x\) is the subject of Chapter 11.</p>
+</div>
+</section>

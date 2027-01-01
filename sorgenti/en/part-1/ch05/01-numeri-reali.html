@@ -1,0 +1,170 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 5</p>
+<h1>Radicals and real numbers</h1>
+
+<p class="lead">A root is the answer to a question asked backwards: which number, squared, gives 2? The answer exists and can be drawn, but it is not a fraction. This is where the real numbers come from. The rules for radicals can then all be checked by asking the same question again.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>The diagonal of a square, the edge of a cube of volume 2, the yearly increase that doubles a sum of money in twelve years: these are numbers defined by what they give when raised to a power. Almost none of them is a fraction. This chapter says what kind of numbers they are, and how to calculate with them without replacing them with an approximation.</p>
+<p>The last part shows that every radical is a power with a fractional exponent. The rules for radicals then become the rules for powers, already seen in Chapter 0, and there is nothing separate left to remember.</p>
+<p>Where it is used later: the quadratic formula contains a root, and equations with roots pick up extra solutions (Chapter 6); distances in the plane are square roots (Chapters 7 and 8); the exact values of sine and cosine are radicals (Chapter 12); real exponents give rise to exponential functions (Chapter 11). The construction of the real numbers, only described here, is in Chapter 22.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP0}}">Chapter 0</a> you need prime factorization, repeating decimals, the rules for powers and absolute value. From <a href="{{CAP1}}">Chapter 1</a> proof by contradiction. From <a href="{{CAP2}}">Chapter 2</a> the special products. From <a href="{{CAP4}}">Chapter 4</a> inequalities and the zero-product property. Then five questions. What counts is the why.</p>
+<ol>
+  <li>Why does no fraction have square 2?</li>
+  <li>Why is \(\sqrt{a^2}\) equal to \(|a|\) and not \(a\)?</li>
+  <li>\(\sqrt{a + b}\) and \(\sqrt{a} + \sqrt{b}\): which of the two is larger, and what is the other one missing?</li>
+  <li>To remove the roots from the denominator of \(\frac{1}{\sqrt{5} - \sqrt{2}}\) you multiply by \(\sqrt{5} + \sqrt{2}\). Why not by \(\sqrt{5} - \sqrt{2}\)?</li>
+  <li>\(\sqrt[3]{-8}\) equals \(-2\). Why, then, don't we write \((-8)^{1/3} = -2\)?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 1.2, 2.1, 3.2, 4.2 and 5.2.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#numeri-reali">Numbers that are not fractions</a></li>
+  <li><a href="#radice">The root</a></li>
+  <li><a href="#calcolo">Calculating with radicals</a></li>
+  <li><a href="#riscrivere">Rewriting</a></li>
+  <li><a href="#esponenti">Rational and real exponents</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="numeri-reali">
+<h2><span class="n">1</span>Numbers that are not fractions</h2>
+
+<h3><span class="n">1.1</span>The square of area 2</h3>
+<p>A square of side 1 has area 1, one of side 2 has area 4. Is there a square of area 2? It can be drawn, even without knowing how long its side is.</p>
+<figure class="narrow">
+<!--FIG:quadrato_due-->
+<figcaption>Four squares of side 1, cut in half by their diagonals. The blue square is made of four halves: its area is 2.</figcaption>
+</figure>
+<p>The blue figure really is a square: its sides are diagonals of equal squares, and at each vertex two 45° angles sit side by side.</p>
+<p>Its side is a number \(s\) with \(s^2 = 2\). How much is it? Let us look for it among the fractions.</p>
+<ul>
+  <li>\(\frac{7}{5}\) is a little too small: \(\left(\frac{7}{5}\right)^2 = \frac{49}{25} = 1.96\).</li>
+  <li>\(\frac{17}{12}\) is a little too big: \(\left(\frac{17}{12}\right)^2 = \frac{289}{144}\), that is, \(\frac{1}{144}\) more than 2.</li>
+  <li>\(\frac{99}{70}\) misses by even less: \(\left(\frac{99}{70}\right)^2 = \frac{9801}{4900}\), that is, \(\frac{1}{4900}\) more than 2.</li>
+</ul>
+<p>We keep getting closer. Sooner or later, will we find a fraction that gives exactly 2?</p>
+
+<h3><span class="n">1.2</span>No fraction has square 2</h3>
+<p>There is no point in continuing to try. There are infinitely many fractions, and a list of failed attempts says nothing about the next one (Chapter 1, section 4.2). We need an argument that rules them all out at once. It is a proof by contradiction.</p>
+<ol>
+  <li>Suppose that some fraction works, and reduce it to lowest terms: \(\left(\frac{m}{n}\right)^2 = 2\), with \(m\) and \(n\) positive integers with no common factors.</li>
+  <li>Multiplying by \(n^2\) gives \(m^2 = 2n^2\). So \(m^2\) is even.</li>
+  <li>Then \(m\) is even too. If it were odd, \(m = 2k + 1\), its square would be \(4k^2 + 4k + 1\), which is odd (Chapter 1, exercise 18).</li>
+  <li>So we write \(m = 2k\) and substitute: \(4k^2 = 2n^2\), that is, \(n^2 = 2k^2\). So \(n^2\) is even too, and for the same reason \(n\) is even.</li>
+  <li>\(m\) and \(n\) are both even, that is, they share the factor 2. But the fraction was in lowest terms. Contradiction.</li>
+</ol>
+<div class="rule-box">
+  <p class="tag">Theorem</p>
+  <p>There is no rational number whose square is 2.</p>
+</div>
+<p>So the side of the blue square is a real length, but it is not a fraction. Such a number is called <strong>irrational</strong>, that is, without a <em>ratio</em>: it is not the ratio of two integers.</p>
+<p>What is the point of reducing the fraction in the first step? Without it, the last step would only say that the fraction can be simplified by 2. But then we could repeat the argument on the simplified fraction, and again, without end. A positive integer cannot be halved infinitely many times and remain an integer.</p>
+
+<h3><span class="n">1.3</span>Which roots are irrational</h3>
+<p>\(\sqrt{4}\) is 2. What is different between 4 and 2? With 4 the argument above gets stuck: \(m^2 = 4n^2\), with \(m = 2k\), gives \(k^2 = n^2\), and nothing follows about \(n\). To understand which numbers behave like 2 it helps to look at prime factors.</p>
+<p>Take \(m = 2^3 \cdot 5\). Its square is \(m^2 = 2^6 \cdot 5^2\): squaring doubles every exponent. So <strong>in a perfect square all the exponents are even</strong>. The converse also holds, because even exponents can be halved: \(2^4 \cdot 3^2 = (2^2 \cdot 3)^2\).</p>
+<p>Let us reread \(m^2 = 2n^2\) by counting the factors of 2. On the left there is an even number of them. On the right there are those of \(n^2\), an even number, plus one: that is an odd number. The same integer would have two different factorizations, and this does not happen.</p>
+<p>Now put a positive integer \(N\) in place of 2, and suppose that its root is a fraction:</p>
+\[ N = \left(\frac{m}{n}\right)^2 \;\Leftrightarrow\; N \cdot n^2 = m^2 \]
+<p>Take any prime. In \(m^2\) it appears an even number of times, and in \(n^2\) too. In \(N\) it appears a number of times equal to the difference, so an even number. This holds for every prime, and therefore \(N\) is the square of an integer.</p>
+<div class="rule-box">
+  <p class="tag">Theorem</p>
+  <p>The square root of a positive integer is either an integer or irrational. It is an integer only when all the exponents in its prime factorization are even.</p>
+</div>
+<div class="scroll">
+<table>
+  <tr><th>\(N\)</th><th>Factorization</th><th>\(\sqrt{N}\)</th></tr>
+  <tr><td>144</td><td>\(2^4 \cdot 3^2\)</td><td>12</td></tr>
+  <tr><td>12</td><td>\(2^2 \cdot 3\)</td><td>irrational</td></tr>
+  <tr><td>225</td><td>\(3^2 \cdot 5^2\)</td><td>15</td></tr>
+  <tr><td>1000</td><td>\(2^3 \cdot 5^3\)</td><td>irrational</td></tr>
+</table>
+</div>
+<p><strong>For a fraction</strong> first reduce to lowest terms, then look at the top and the bottom. \(\frac{8}{18}\) looks hopeless, but it equals \(\frac{4}{9}\), and its root is \(\frac{2}{3}\). The reason: if \(\frac{a}{b} = \left(\frac{m}{n}\right)^2\), with both fractions reduced, then \(\frac{m^2}{n^2}\) is also reduced, because squaring creates no new primes. Then \(a = m^2\) and \(b = n^2\): they must be two perfect squares.</p>
+<p><strong>For cube roots</strong> the count is the same with 3 in place of 2: in a perfect cube every exponent is a multiple of 3. So \(\sqrt[3]{8}\) is 2, while \(\sqrt[3]{9}\) is irrational, because \(9 = 3^2\).</p>
+<div class="note">
+  <p class="tag">What is still open</p>
+  <p>This section uses the fact that prime factorization is unique. We accepted it in Chapter 0, section 1.6; the proof is in the Algebra 1 module of Part III. Section 1.2, on the other hand, does not need it: even and odd are enough.</p>
+</div>
+
+<h3><span class="n">1.4</span>Decimals that do not repeat</h3>
+<p>If \(\sqrt{2}\) is not a fraction, how can we say how much it is? By squeezing it. We look for two nearby decimals, one with square less than 2 and the other with square greater than 2; then we add a digit and start again.</p>
+<div class="scroll">
+<table>
+  <tr><th>From</th><th>Square</th><th>To</th><th>Square</th></tr>
+  <tr><td>1</td><td>1</td><td>2</td><td>4</td></tr>
+  <tr><td>1.4</td><td>1.96</td><td>1.5</td><td>2.25</td></tr>
+  <tr><td>1.41</td><td>1.9881</td><td>1.42</td><td>2.0164</td></tr>
+  <tr><td>1.414</td><td>1.999396</td><td>1.415</td><td>2.002225</td></tr>
+  <tr><td>1.4142</td><td>1.99996164</td><td>1.4143</td><td>2.00024449</td></tr>
+</table>
+</div>
+<figure>
+<!--FIG:ingrandimenti-->
+<figcaption>Each line magnifies ten times the yellow segment of the line above. \(\sqrt{2}\), in blue, never falls on a tick mark.</figcaption>
+</figure>
+<p>At each row the interval becomes ten times shorter and one more digit is known: \(\sqrt{2} = 1.4142\ldots\) The error can be made as small as we like. With a finite number of digits it never becomes zero: a terminating decimal is a fraction, and fractions have been ruled out.</p>
+<p>For the same reason the digits do not repeat. The terminating and repeating decimals are exactly the fractions (Chapter 0, section 3.6), so all other numbers are left with only one kind of expansion.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>A number is irrational exactly when its decimal expansion does not terminate and does not become repeating.</p>
+</div>
+<p>Such a number can also be built by hand:</p>
+\[ 0.101001000100001\ldots \]
+<p>Between one 1 and the next there is one more zero each time. There is a rule, but there is no repeating block. If from some point on a block of \(p\) digits repeated, further along we would find \(p\) zeros in a row, and the block would consist only of zeros. After that there would be no more 1s, whereas there are always more.</p>
+<p>\(\pi\) is irrational too: \(3.14\) and \(\frac{22}{7}\) are approximations. The proof requires the tools of analysis, and in this manual the result is used without proof.</p>
+
+<h3><span class="n">1.5</span>The line without gaps</h3>
+<p>The side of the square of area 2 is the diagonal of the square of side 1. With a compass it can be carried onto the number line.</p>
+<figure>
+<!--FIG:compasso-->
+<figcaption>The diagonal, carried onto the line, lands on a precise point. No fraction corresponds to that point.</figcaption>
+</figure>
+<p>Between two fractions there is always another one, for example their average. They would seem to fill everything. Instead they leave gaps, and the point of the compass has fallen into one. The <strong>real numbers</strong> are the numbers needed to have a number at every point of the line. Their set is \(\mathbb{R}\).</p>
+<p>Put this way, it is only a picture. What does “without gaps” mean, precisely? The table in section 1.4 suggests it. Each row is an interval, each one lies inside the previous one, and the lengths 1, 0.1, 0.01… drop below any positive number. Two different numbers cannot both lie in all the intervals: sooner or later one comes along that is shorter than the distance between them. So a number common to all of them, if there is one, is the only one. The property we require of the real numbers is that there always is one.</p>
+<div class="rule-box">
+  <p class="tag">Completeness</p>
+  <p>If infinitely many closed intervals each lie inside the previous one, and their length drops below any positive number, then there is a real number that lies in all of them, and only one.</p>
+</div>
+<p>Let us check that the number found with the table really has square 2. Call it \(s\). In each row the endpoints are \(d\) and \(d + h\), with \(h\) equal to 1, then one tenth, one hundredth and so on. Between \(d^2\) and \((d + h)^2\) lies \(s^2\), because \(s\) is between \(d\) and \(d + h\); and 2 lies there too, because the endpoints were chosen for that. So \(s^2\) and 2 are no farther apart than the length of that interval:</p>
+\[ \begin{aligned} (d + h)^2 - d^2 &= 2dh + h^2 \\ &= h(2d + h) &lt; 4h \end{aligned} \]
+<p>The last step holds because \(d\) is less than \(1.5\) and \(h\) is at most 1. The distance between \(s^2\) and 2 is then less than 4 tenths, 4 hundredths, 4 thousandths, and so on for every row. Only zero is smaller than all these numbers. So \(s^2 = 2\). Among the fractions there is no such number, and the same intervals have no fraction in common: there is the gap.</p>
+<p>Two consequences, which we will always use.</p>
+<ul>
+  <li><strong>Every infinite decimal is a real number.</strong> Its digits are a list of intervals, each one a tenth as long as the previous one.</li>
+  <li><strong>Every positive number has a square root, a cube root and so on.</strong> The procedure is the one just carried out, with another number in place of 2 and another power in place of the square. Only the constant that takes the place of 4 changes.</li>
+</ul>
+<div class="note">
+  <p class="tag">What is still open</p>
+  <p>We have described what we want the real numbers to be like. We have not shown that a set of numbers like this exists. Something more concrete is also missing: how do you add two infinite decimals, if column addition starts from the right and on the right there is no last digit?</p>
+  <p>The full construction is in Chapter 22. Until then we take three things for granted: the reals contain the fractions; operations and order follow the same rules; completeness holds. All the rest of the chapter is proved from these.</p>
+</div>
+
+<h3><span class="n">1.6</span>Rationals and irrationals, mixed</h3>
+<p>Adding or multiplying two fractions gives a fraction. With irrationals nothing can be said in general: \(\sqrt{2} + \sqrt{2} = 2\sqrt{2}\) is irrational, but \(\sqrt{2} + (3 - \sqrt{2}) = 3\) and \(\sqrt{2} \cdot \sqrt{2} = 2\). There is, however, one safe case.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>If \(r\) is rational and \(x\) is irrational, then \(r + x\) is irrational. If in addition \(r \neq 0\), then \(r \cdot x\) is irrational too.</p>
+</div>
+<p>By contradiction: if \(r + x\) were a fraction \(q\), then \(x = q - r\) would be the difference of two fractions, that is, a fraction. For the product we divide: \(x = q \div r\), and for this we need \(r \neq 0\).</p>
+<p>So from a single irrational we get infinitely many: \(3 + \sqrt{2}\), \(\frac{\sqrt{2}}{5}\), \(1 - 4\sqrt{2}\). And they are everywhere.</p>
+<div class="rule-box">
+  <p class="tag">Density</p>
+  <p>Between two different real numbers, however close, there is always a rational and an irrational.</p>
+</div>
+<p><strong>The rational.</strong> Let \(a &lt; b\). Mark on the line all the multiples of a decimal step, a tenth or a hundredth or a millionth, chosen shorter than \(b - a\). The first mark after \(a\) is at most one step away from \(a\), so it falls before \(b\). It is a terminating decimal, that is, a fraction.</p>
+<p><strong>The irrational.</strong> The same argument, applied between \(a - \sqrt{2}\) and \(b - \sqrt{2}\), gives a rational \(r\) in between. Then \(r + \sqrt{2}\) lies between \(a\) and \(b\), and it is irrational by the previous rule.</p>
+<p>So they would seem to be on an equal footing. They are not: Chapter 21 will show, in a precise sense, that there are many more irrationals.</p>
+</section>
