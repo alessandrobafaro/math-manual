@@ -1,0 +1,11 @@
+
+/* Capitolo 12: spicchi di angolo, curva nera, curve sottili */
+.spicchio { fill: var(--f2-fill); stroke: none; }
+.neutro { fill: var(--paper); stroke: none; }
+.curvan { stroke: var(--ink); stroke-width: 2.4; fill: none; }
+.sottile { stroke-width: 1.3; }
+.riga { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.hole_g { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+/* Le scritte piccole restano leggibili anche dove passa una curva */
+figure svg text.small { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.acqua { fill: var(--f1-fill); stroke: none; opacity: 0.55; }

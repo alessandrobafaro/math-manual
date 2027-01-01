@@ -1,0 +1,93 @@
+<section id="equazioni">
+<h2><span class="n">4</span>Equazioni e disequazioni</h2>
+
+<h3><span class="n">4.1</span>Equazioni elementari</h3>
+<p>Risolvere \(\sin x = \frac{1}{2}\) vuol dire: quali punti della circonferenza hanno altezza \(\frac{1}{2}\)? Si traccia la retta orizzontale a quella quota.</p>
+<figure class="wide">
+<!--FIG:elementari-->
+<figcaption>Un'altezza, un'ascissa, una pendenza: ogni volta i punti sono due. Con il seno sono allineati in orizzontale, con il coseno in verticale, con la tangente sono opposti.</figcaption>
+</figure>
+<p>I punti sono due. Uno è \(\arcsin\frac{1}{2} = \frac{\pi}{6}\). L'altro è il suo ribaltato a sinistra, \(\pi - \frac{\pi}{6} = \frac{5\pi}{6}\). A ogni punto corrispondono infiniti numeri, uno per giro:</p>
+\[ x = \frac{\pi}{6} + 2k\pi \ \lor\ x = \frac{5\pi}{6} + 2k\pi \]
+<p>dove \(k\) è un intero qualunque. La calcolatrice dà solo il primo valore, perché l'arcoseno guarda solo la metà destra.</p>
+<p>Per \(\cos x = -\frac{1}{2}\) la retta è verticale e i due punti sono uno sopra l'altro: angoli opposti, \(x = \pm\frac{2\pi}{3} + 2k\pi\). Per \(\tan x = 1\) la retta passa per l'origine e i due punti distano mezzo giro: basta una formula, \(x = \frac{\pi}{4} + k\pi\).</p>
+<div class="rule-box">
+  <p class="tag">Equazioni elementari</p>
+  \[ \begin{aligned} \sin x &= c: \\ &\quad x = \arcsin c + 2k\pi \\ &\quad \lor\ x = \pi - \arcsin c + 2k\pi \\ \cos x &= c: \\ &\quad x = \pm\arccos c + 2k\pi \\ \tan x &= m: \\ &\quad x = \arctan m + k\pi \end{aligned} \]
+  <p>Le prime due hanno soluzioni solo se \(-1 \leq c \leq 1\).</p>
+</div>
+<p>Non sono da ricordare: si disegna la retta e si guardano i due punti.</p>
+<p><strong>Quando l'argomento non è \(x\).</strong> In \(\sin 2x = \frac{\sqrt{3}}{2}\) si risolve prima rispetto a \(2x\), poi si divide:</p>
+\[ \begin{aligned} 2x = \frac{\pi}{3} + 2k\pi &\ \Rightarrow\ x = \frac{\pi}{6} + k\pi \\ 2x = \frac{2\pi}{3} + 2k\pi &\ \Rightarrow\ x = \frac{\pi}{3} + k\pi \end{aligned} \]
+<p>Si divide anche \(2k\pi\). Per questo tra 0 e \(2\pi\) le soluzioni sono quattro e non due: mentre \(x\) fa un giro, \(2x\) ne fa due.</p>
+<p><strong>Due seni uguali, due coseni uguali.</strong> \(\cos 3x = \cos x\) dice che i punti degli angoli \(3x\) e \(x\) hanno la stessa ascissa. Allora sono lo stesso punto, o uno è il ribaltato dell'altro:</p>
+\[ \begin{aligned} 3x = x + 2k\pi &\ \Rightarrow\ x = k\pi \\ 3x = -x + 2k\pi &\ \Rightarrow\ x = \frac{k\pi}{2} \end{aligned} \]
+<p>La seconda famiglia contiene la prima, quindi le soluzioni sono \(x = \frac{k\pi}{2}\). Con i seni il ragionamento è lo stesso, ma il ribaltato è \(\pi\) meno l'angolo: \(\sin f = \sin g\) quando \(f = g + 2k\pi\) oppure \(f = \pi - g + 2k\pi\).</p>
+
+<h3><span class="n">4.2</span>Equazioni che si riconducono a quelle elementari</h3>
+<p>Le formule della parte 3 servono a questo: portare l'equazione a una sola funzione di un solo angolo, o a un prodotto uguale a zero.</p>
+<p><strong>Una sola funzione.</strong> In \(2\cos^2 x + 5\sin x - 4 = 0\) ci sono seno e coseno, ma il coseno è al quadrato, e \(\cos^2 x = 1 - \sin^2 x\). Con \(t = \sin x\):</p>
+\[ \begin{aligned} 2(1 - t^2) + 5t - 4 &= 0 \\ 2t^2 - 5t + 2 &= 0 \end{aligned} \]
+<p>Le radici sono 2 e \(\frac{1}{2}\). La prima si scarta: nessun seno vale 2. Resta \(\sin x = \frac{1}{2}\), già risolta.</p>
+<p><strong>Un prodotto.</strong> In \(\sin 2x = \sin x\) gli angoli sono due. Con la duplicazione diventano uno solo:</p>
+\[ \begin{aligned} 2\sin x\cos x - \sin x &= 0 \\ \sin x(2\cos x - 1) &= 0 \end{aligned} \]
+<p>Quindi \(\sin x = 0\), cioè \(x = k\pi\), oppure \(\cos x = \frac{1}{2}\), cioè \(x = \pm\frac{\pi}{3} + 2k\pi\). Dividere per \(\sin x\) all'inizio avrebbe fatto sparire tutta la prima famiglia (Capitolo 4, paragrafo 1.7).</p>
+<p><strong>Una somma che diventa prodotto.</strong> In \(\sin x + \sin 3x = \sin 2x\) il primo membro è \(2\sin 2x\cos x\) (3.5: la media di \(x\) e \(3x\) è \(2x\)). Quindi</p>
+\[ \sin 2x(2\cos x - 1) = 0 \]
+<p>con soluzioni \(x = \frac{k\pi}{2}\) oppure \(x = \pm\frac{\pi}{3} + 2k\pi\).</p>
+
+<h3><span class="n">4.3</span>Equazioni lineari in seno e coseno</h3>
+<p>Hanno la forma \(a\sin x + b\cos x = c\). Ci sono tre strade, e ognuna mostra una cosa diversa.</p>
+<p><strong>Una sola onda.</strong> In \(\sqrt{3}\sin x + \cos x = 1\) il primo membro è \(2\sin\left(x + \frac{\pi}{6}\right)\) (3.6). L'equazione diventa elementare: \(\sin\left(x + \frac{\pi}{6}\right) = \frac{1}{2}\).</p>
+\[ \begin{aligned} x + \frac{\pi}{6} = \frac{\pi}{6} + 2k\pi &\ \Rightarrow\ x = 2k\pi \\ x + \frac{\pi}{6} = \frac{5\pi}{6} + 2k\pi &\ \Rightarrow\ x = \frac{2\pi}{3} + 2k\pi \end{aligned} \]
+<p>Così si vede anche quando ci sono soluzioni: l'onda arriva al massimo a \(\sqrt{a^2 + b^2}\), quindi serve \(|c| \leq \sqrt{a^2 + b^2}\).</p>
+<p><strong>Retta e circonferenza.</strong> Chiamiamo \(X = \cos x\) e \(Y = \sin x\). Allora \(aY + bX = c\) è una retta, e \(X^2 + Y^2 = 1\) è la circonferenza. Risolvere l'equazione è trovare i punti in comune (Capitolo 9, paragrafo 2.3). Per \(\sin x - \cos x = 1\) la retta è \(Y = X + 1\).</p>
+<figure class="narrow">
+<!--FIG:retta_circonferenza-->
+<figcaption>\(Y = X + 1\) taglia la circonferenza in \((0, 1)\) e in \((-1, 0)\): le soluzioni in un giro sono \(\frac{\pi}{2}\) e \(\pi\).</figcaption>
+</figure>
+<p>Sostituendo, \(X^2 + (X + 1)^2 = 1\), cioè \(2X(X + 1) = 0\): \(X = 0\) oppure \(X = -1\). Quindi \(x = \frac{\pi}{2} + 2k\pi\) oppure \(x = \pi + 2k\pi\).</p>
+<p><strong>Formule parametriche.</strong> Con \(t = \tan\frac{x}{2}\) la stessa equazione diventa</p>
+\[ \begin{aligned} \frac{2t}{1 + t^2} - \frac{1 - t^2}{1 + t^2} &= 1 \\ 2t - 1 + t^2 &= 1 + t^2 \\ t &= 1 \end{aligned} \]
+<p>da cui \(\frac{x}{2} = \frac{\pi}{4} + k\pi\), cioè \(x = \frac{\pi}{2} + 2k\pi\). E la soluzione \(\pi\)? È andata persa, perché le formule parametriche non valgono per \(x = \pi + 2k\pi\) (3.4). Chi usa questa strada deve provare quei valori a parte: \(\sin\pi - \cos\pi = 0 + 1 = 1\), quindi \(\pi\) è una soluzione.</p>
+<p>Elevare al quadrato per far comparire \(\sin^2 x\) e \(\cos^2 x\) è possibile, ma aggiunge soluzioni (Capitolo 6, paragrafo 5.1): alla fine vanno provate tutte.</p>
+
+<h3><span class="n">4.4</span>Equazioni omogenee</h3>
+<p>In \(\sin^2 x + 2\sin x\cos x - 3\cos^2 x = 0\) ogni termine ha grado 2 in seno e coseno. È un polinomio omogeneo (Capitolo 2, paragrafo 3.1). Questo permette una mossa: dividendo tutto per \(\cos^2 x\) restano solo tangenti.</p>
+<p>Prima si guarda se si può dividere. Se \(\cos x = 0\), l'equazione direbbe \(\sin^2 x = 0\). Ma seno e coseno non sono mai zero insieme, perché la somma dei loro quadrati è 1. Quindi nessuna soluzione ha \(\cos x = 0\), e dividere non fa perdere niente:</p>
+\[ \begin{aligned} \tan^2 x + 2\tan x - 3 &= 0 \\ (\tan x - 1)(\tan x + 3) &= 0 \end{aligned} \]
+<p>Le soluzioni sono \(x = \frac{\pi}{4} + k\pi\) e \(x = -\arctan 3 + k\pi\), con \(\arctan 3 \approx 1{,}249\).</p>
+<p><strong>Se a destra c'è un numero.</strong> \(\sin^2 x + \sqrt{3}\sin x\cos x = 1\) non sembra omogenea, perché 1 ha grado 0. Ma 1 si può scrivere \(\sin^2 x + \cos^2 x\):</p>
+\[ \begin{aligned} & \sin^2 x + \sqrt{3}\sin x\cos x \\ &\quad = \sin^2 x + \cos^2 x \\ & \sqrt{3}\sin x\cos x - \cos^2 x = 0 \end{aligned} \]
+<p>Qui il termine in \(\sin^2 x\) è sparito, e i valori con \(\cos x = 0\) sono soluzioni. Dividere per \(\cos^2 x\) li perderebbe. Si raccoglie:</p>
+\[ \cos x(\sqrt{3}\sin x - \cos x) = 0 \]
+<p>Quindi \(x = \frac{\pi}{2} + k\pi\), oppure \(\tan x = \frac{1}{\sqrt{3}}\), cioè \(x = \frac{\pi}{6} + k\pi\).</p>
+
+<h3><span class="n">4.5</span>Disequazioni</h3>
+<p>Per \(\sin x &gt; \frac{1}{2}\) la domanda è: quali punti della circonferenza stanno sopra la quota \(\frac{1}{2}\)? La risposta è un arco.</p>
+<figure class="wide">
+<!--FIG:disequazioni-->
+<figcaption>In giallo gli archi delle soluzioni. Per la tangente l'arco parte da \(-\frac{\pi}{2}\), dove la funzione non esiste (cerchietto vuoto), e si ripete dalla parte opposta.</figcaption>
+</figure>
+<ol>
+  <li>Si risolve l'uguaglianza, che dà gli estremi degli archi.</li>
+  <li>Si segna sulla circonferenza l'arco che va bene.</li>
+  <li>Lo si percorre in senso antiorario e si scrivono gli angoli in ordine crescente. Poi si aggiunge il periodo.</li>
+</ol>
+\[ \begin{aligned} \sin x &gt; \frac{1}{2}:\ & \frac{\pi}{6} + 2k\pi &lt; x &lt; \frac{5\pi}{6} + 2k\pi \\ \cos x &gt; \frac{1}{2}:\ & -\frac{\pi}{3} + 2k\pi &lt; x &lt; \frac{\pi}{3} + 2k\pi \\ \tan x \leq 1:\ & -\frac{\pi}{2} + k\pi &lt; x \leq \frac{\pi}{4} + k\pi \end{aligned} \]
+<p>Nella seconda l'arco passa per l'angolo 0. Gli estremi in un giro sarebbero \(\frac{5\pi}{3}\) e \(\frac{\pi}{3}\), ma «\(\frac{5\pi}{3} &lt; x &lt; \frac{\pi}{3}\)» non descrive nessun numero. Si usa l'angolo negativo. Nella terza \(-\frac{\pi}{2}\) è escluso perché lì la tangente non esiste.</p>
+<p><strong>Di secondo grado.</strong> Per \(2\cos^2 x - \cos x - 1 &lt; 0\) si pone \(t = \cos x\). Il trinomio \(2t^2 - t - 1 = (2t + 1)(t - 1)\) è negativo tra le radici (Capitolo 6, paragrafo 3.2):</p>
+\[ -\frac{1}{2} &lt; \cos x &lt; 1 \]
+<p>La prima condizione dà l'arco da \(-\frac{2\pi}{3}\) a \(\frac{2\pi}{3}\). La seconda toglie i punti in cui il coseno vale 1. Quindi \(-\frac{2\pi}{3} + 2k\pi &lt; x &lt; \frac{2\pi}{3} + 2k\pi\), con \(x \neq 2k\pi\).</p>
+<p><strong>Un prodotto.</strong> Per \(\sin x(2\cos x - 1) \geq 0\) si studia il segno di ogni fattore in un giro, con una tabella (Capitolo 4, paragrafo 3.5).</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\) in un giro</th><th>da \(0\) a \(\frac{\pi}{3}\)</th><th>da \(\frac{\pi}{3}\) a \(\pi\)</th><th>da \(\pi\) a \(\frac{5\pi}{3}\)</th><th>da \(\frac{5\pi}{3}\) a \(2\pi\)</th></tr>
+  <tr><th>\(\sin x\)</th><td>+</td><td>+</td><td>−</td><td>−</td></tr>
+  <tr><th>\(2\cos x - 1\)</th><td>+</td><td>−</td><td>−</td><td>+</td></tr>
+  <tr><th>prodotto</th><td class="si">+</td><td>−</td><td class="si">+</td><td>−</td></tr>
+</table>
+</div>
+<p>Gli estremi vanno compresi, perché lì il prodotto è zero. In un giro le soluzioni sono \(\left[0, \frac{\pi}{3}\right]\) e \(\left[\pi, \frac{5\pi}{3}\right]\). Poi si aggiunge \(2k\pi\).</p>
+<p><strong>Lineare.</strong> \(\sin x + \cos x &gt; 1\) diventa \(\sqrt{2}\sin\left(x + \frac{\pi}{4}\right) &gt; 1\), cioè \(\sin\left(x + \frac{\pi}{4}\right) &gt; \frac{\sqrt{2}}{2}\). Allora \(\frac{\pi}{4} &lt; x + \frac{\pi}{4} &lt; \frac{3\pi}{4}\), e in un giro \(0 &lt; x &lt; \frac{\pi}{2}\). Sono proprio gli angoli acuti. Si poteva prevedere: per un angolo acuto seno e coseno sono i cateti di un triangolo con ipotenusa 1, e la somma di due lati supera il terzo.</p>
+</section>

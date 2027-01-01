@@ -1,0 +1,117 @@
+<section id="triangoli">
+<h2><span class="n">5</span>Triangoli qualsiasi</h2>
+<p>In questa parte gli angoli sono in gradi. In un triangolo \(ABC\) il lato \(a\) sta di fronte al vertice \(A\), dove l'angolo è \(\alpha\). Allo stesso modo \(b\) sta di fronte a \(\beta\) e \(c\) di fronte a \(\gamma\).</p>
+
+<h3><span class="n">5.1</span>Risolvere un triangolo rettangolo</h3>
+<p><strong>Risolvere</strong> un triangolo significa trovare i lati e gli angoli che mancano. Se l'angolo retto è in \(C\), l'ipotenusa è \(c\), e le definizioni del paragrafo 1.1 si leggono così:</p>
+<div class="rule-box">
+  <p class="tag">Triangolo rettangolo</p>
+  \[ \begin{aligned} a &= c\sin\alpha \\ b &= c\cos\alpha \\ a &= b\tan\alpha \end{aligned} \]
+  <p>Cateto uguale ipotenusa per seno dell'angolo opposto, o per coseno dell'angolo adiacente.</p>
+</div>
+<p>Bastano due dati, di cui almeno uno sia un lato. L'altro angolo acuto è \(90° - \alpha\). Con i soli angoli non si può: tutti i triangoli simili hanno gli stessi.</p>
+<p>Un cartello stradale indica una salita del 12%. La percentuale è una pendenza: 12 metri in verticale ogni 100 in orizzontale, cioè \(\tan\alpha = 0{,}12\). L'angolo è \(\arctan 0{,}12 \approx 6{,}8°\). Dopo 500 metri di strada, misurati lungo l'asfalto, ci si è alzati di \(500 \cdot \sin\alpha \approx 59{,}6\) metri. Non 60, perché la strada è l'ipotenusa e non il cateto. La differenza è piccola perché per angoli piccoli seno e tangente quasi coincidono.</p>
+
+<h3><span class="n">5.2</span>L'area, il teorema della corda e il teorema dei seni</h3>
+<p>Di un triangolo si conoscono due lati e l'angolo tra loro. Quanto vale l'area? Manca l'altezza, e il seno la dà.</p>
+<figure class="wide">
+<!--FIG:area_lati-->
+<figcaption>L'altezza sul lato \(b\) è \(a\sin\gamma\). Se \(\gamma\) è ottuso cade fuori, in un triangolo rettangolo con angolo \(180° - \gamma\). Il seno è lo stesso.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Area</p>
+  \[ S = \frac{1}{2}ab\sin\gamma \]
+  <p>Metà del prodotto di due lati per il seno dell'angolo compreso.</p>
+</div>
+<p>Con \(a\) e \(b\) fissati l'area più grande si ha per \(\gamma = 90°\), quando il seno vale 1.</p>
+<p>Passiamo alle corde. In una circonferenza di raggio \(R\), quanto è lunga la corda vista da un angolo alla circonferenza \(\alpha\)?</p>
+<figure class="narrow">
+<!--FIG:corda_seno-->
+<figcaption>Spostando il vertice da \(P\) a \(P'\) l'angolo non cambia. In \(P'\) un lato è un diametro, e il triangolo è rettangolo in \(B\).</figcaption>
+</figure>
+<p>Tutti gli angoli alla circonferenza che vedono la corda \(BC\) dalla stessa parte sono uguali (Capitolo 7, paragrafo 6.3). Allora si sceglie il vertice più comodo, quello per cui \(P'C\) è un diametro. L'angolo in \(B\) vede un diametro, quindi è retto. Nel triangolo rettangolo \(P'BC\) l'ipotenusa è \(2R\) e la corda è il cateto opposto ad \(\alpha\).</p>
+<div class="rule-box">
+  <p class="tag">Teorema della corda</p>
+  \[ BC = 2R\sin\alpha \]
+  <p>Dove \(\alpha\) è un qualunque angolo alla circonferenza che vede la corda.</p>
+</div>
+<p>Se il vertice sta sull'arco piccolo l'angolo è ottuso, e vale \(180° - \alpha\) (Capitolo 7, paragrafo 6.4). Il seno è lo stesso, e la formula non cambia.</p>
+<p>Ogni triangolo ha una circonferenza che passa per i suoi vertici (Capitolo 7, paragrafo 6.1). I suoi lati sono tre corde della stessa circonferenza, ognuna vista dal vertice opposto: \(a = 2R\sin\alpha\), \(b = 2R\sin\beta\), \(c = 2R\sin\gamma\).</p>
+<div class="rule-box">
+  <p class="tag">Teorema dei seni</p>
+  \[ \frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} = 2R \]
+</div>
+<p>I lati sono proporzionali ai <em>seni</em> degli angoli, non agli angoli. In un triangolo di 30°-60° l'angolo doppio sta di fronte a un lato che è \(\sqrt{3}\) volte l'altro, non 2.</p>
+<p>Ricavando \(\sin\gamma = \frac{c}{2R}\) e mettendolo nell'area si trova anche \(S = \frac{abc}{4R}\).</p>
+
+<h3><span class="n">5.3</span>Il teorema del coseno</h3>
+<p>Due lati misurano 5 e 8. Se l'angolo tra loro è retto, il terzo lato è \(\sqrt{89}\). E se non è retto?</p>
+<figure class="wide">
+<!--FIG:tre_triangoli-->
+<figcaption>Gli stessi due lati, 5 e 8, aperti di 60°, 90° e 120°. Il terzo lato cresce con l'angolo. Pitagora vale solo al centro.</figcaption>
+</figure>
+<p>Mettiamo \(C\) nell'origine e \(A\) sull'asse \(x\): \(A = (b, 0)\). Il vertice \(B\) è a distanza \(a\) da \(C\) nella direzione \(\gamma\), quindi \(B = (a\cos\gamma, a\sin\gamma)\) (1.8). Il terzo lato è la distanza tra \(A\) e \(B\):</p>
+\[ \begin{aligned} c^2 &= (a\cos\gamma - b)^2 + (a\sin\gamma)^2 \\ &= a^2\cos^2\gamma - 2ab\cos\gamma + b^2 \\ &\quad + a^2\sin^2\gamma \\ &= a^2 + b^2 - 2ab\cos\gamma \end{aligned} \]
+<p>Nell'ultimo passaggio \(a^2\cos^2\gamma + a^2\sin^2\gamma = a^2\). Se \(\gamma\) è ottuso, \(B\) ha ascissa negativa e il conto è identico.</p>
+<div class="rule-box">
+  <p class="tag">Teorema del coseno</p>
+  \[ c^2 = a^2 + b^2 - 2ab\cos\gamma \]
+  <p>\(\gamma\) è l'angolo tra \(a\) e \(b\), opposto a \(c\).</p>
+</div>
+<p class="idea">È Pitagora con una correzione. A 90° la correzione è zero. Sotto i 90° il coseno è positivo e accorcia il terzo lato, sopra i 90° è negativo e lo allunga.</p>
+<p>Nella figura: \(25 + 64 - 80 \cdot \frac{1}{2} = 49\), quindi \(c = 7\); con 120° si ha \(25 + 64 + 40 = 129\), quindi \(c \approx 11{,}36\).</p>
+<p>Dai tre lati si torna agli angoli:</p>
+\[ \cos\gamma = \frac{a^2 + b^2 - c^2}{2ab} \]
+<p>Tra 0° e 180° ogni valore del coseno compare una volta sola, quindi l'angolo è deciso. Basta anche solo il segno: se \(a^2 + b^2\) è maggiore di \(c^2\) l'angolo è acuto, se è uguale è retto, se è minore è ottuso. Il caso di mezzo è l'inverso del teorema di Pitagora (Capitolo 7, paragrafo 4.3).</p>
+<p>La quantità \(ab\cos\gamma\) avrà un nome nel Capitolo 14: è il prodotto scalare dei due lati, visti come vettori.</p>
+
+<h3><span class="n">5.4</span>Quattro casi, e uno ambiguo</h3>
+<p>Un triangolo ha sei misure, tre lati e tre angoli. Ne bastano tre, tra cui almeno un lato. I primi tre casi della tabella sono i criteri di congruenza del Capitolo 7, paragrafo 1.3: i dati decidono un solo triangolo, e ora lo si calcola.</p>
+<div class="scroll">
+<table>
+  <tr><th>dati</th><th>triangoli</th><th>come si procede</th></tr>
+  <tr><td class="l">due lati e l'angolo compreso</td><td>uno</td><td class="l">coseno per il terzo lato, poi coseno per un angolo</td></tr>
+  <tr><td class="l">tre lati</td><td>uno, se ognuno è minore della somma degli altri</td><td class="l">coseno per due angoli, il terzo per differenza da 180°</td></tr>
+  <tr><td class="l">un lato e due angoli</td><td>uno</td><td class="l">il terzo angolo per differenza, poi seni</td></tr>
+  <tr><td class="l">due lati e un angolo non compreso</td><td>nessuno, uno o due</td><td class="l">seni, guardando entrambi gli angoli possibili</td></tr>
+</table>
+</div>
+<p>L'ultimo caso è il più delicato. Siano \(\alpha = 30°\), \(b = 10\), \(a = 6\). Si disegna l'angolo in \(A\) e su un lato si prende \(AC = 10\). Il vertice \(B\) deve stare sull'altro lato, a distanza 6 da \(C\): si punta il compasso in \(C\).</p>
+<figure>
+<!--FIG:ambiguo-->
+<figcaption>La circonferenza di centro \(C\) e raggio 6 taglia il lato in due punti. I triangoli \(AB_1C\) e \(AB_2C\) hanno entrambi i dati richiesti.</figcaption>
+</figure>
+<p>Con il teorema dei seni:</p>
+\[ \sin\beta = \frac{b\sin\alpha}{a} = \frac{5}{6} \]
+<p>Due angoli tra 0° e 180° hanno questo seno: \(\beta \approx 56{,}4°\) e \(\beta \approx 123{,}6°\). In entrambi i casi \(\alpha + \beta\) è minore di 180°, quindi i triangoli sono due.</p>
+<p>Il numero che decide è la distanza di \(C\) dall'altro lato, \(b\sin\alpha = 5\). Per \(\alpha\) acuto:</p>
+<ul>
+  <li>\(a &lt; 5\): il compasso non arriva, nessun triangolo;</li>
+  <li>\(a = 5\): tocca appena, un triangolo rettangolo;</li>
+  <li>\(5 &lt; a &lt; 10\): due triangoli;</li>
+  <li>\(a \geq 10\): uno solo, perché l'altro punto di incontro cade in \(A\) o dalla parte opposta.</li>
+</ul>
+<p>Se \(\alpha\) è ottuso, \(a\) deve essere il lato più lungo: c'è un triangolo quando \(a &gt; b\), nessuno negli altri casi.</p>
+<div class="note">
+  <p class="tag">Seno o coseno per trovare un angolo</p>
+  <p>Il seno non distingue \(\beta\) da \(180° - \beta\), e la calcolatrice risponde sempre con l'angolo acuto. Il coseno li distingue con il segno. Quando si può scegliere, per un angolo si usa il coseno. Se si usa il seno, si cerca prima l'angolo opposto al lato più corto, che è sicuramente acuto.</p>
+</div>
+
+<h3><span class="n">5.5</span>Misurare ciò che non si raggiunge</h3>
+<p>Una torre sta oltre un fossato, e la base non si raggiunge. Da un punto \(A\) si vede la cima sotto un angolo di 28° con l'orizzontale. Avvicinandosi di 50 metri, in \(B\), l'angolo diventa 41°. Quanto è alta?</p>
+<figure>
+<!--FIG:torre-->
+<figcaption>Il triangolo \(ABT\), in giallo, ha un lato misurato e gli angoli noti. Il triangolo \(BHT\) dà l'altezza.</figcaption>
+</figure>
+<p>Il triangolo rettangolo con la torre ha un angolo noto ma nessun lato. Il triangolo \(ABT\) invece ha il lato \(AB = 50\) e gli angoli:</p>
+<ul>
+  <li>in \(A\): 28°;</li>
+  <li>in \(B\): \(180° - 41° = 139°\);</li>
+  <li>in \(T\): \(180° - 28° - 139° = 13°\).</li>
+</ul>
+<p>Il teorema dei seni dà il lato in comune, e poi basta un triangolo rettangolo:</p>
+\[ \begin{aligned} BT &= \frac{50 \cdot \sin 28°}{\sin 13°} \approx 104{,}3 \\ h &= BT \cdot \sin 41° \approx 68{,}5 \end{aligned} \]
+<p>L'altezza è 68,5 metri, più quella dell'occhio di chi guarda.</p>
+<p>Il metodo si chiama <strong>triangolazione</strong>: una sola lunghezza si misura camminando, tutte le altre si ricavano da angoli. Così sono state fatte le carte geografiche, fino ai satelliti.</p>
+<p>Quanto ci si può fidare? Al denominatore c'è \(\sin 13°\), un numero piccolo, e un errore piccolo sugli angoli lo cambia molto in proporzione. Se il primo angolo fosse 28,5° invece di 28°, l'altezza calcolata sarebbe 72,3 metri. Per questo conviene una base lunga: l'angolo in \(T\) si allarga e l'errore pesa meno.</p>
+</section>

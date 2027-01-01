@@ -1,0 +1,31 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap12-trigonometria.html",
+      "titolo": "Capitolo 12 Trigonometria",
+      "cerca": "Capitolo 12 di un manuale di matematica in italiano: seno, coseno, tangente, radiante, circonferenza goniometrica, angoli associati, coordinate polari, onde, funzioni inverse, formule di addizione, duplicazione, bisezione, prostaferesi, equazioni e disequazioni goniometriche, teorema dei seni e del coseno. Pagina di studio che ricava ogni formula con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-angoli.html",
+        "02-funzioni.html",
+        "03-formule.html",
+        "04-equazioni.html",
+        "05-triangoli.html",
+        "06-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap12-soluzioni-verifica.html",
+      "titolo": "Capitolo 12 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 12, trigonometria, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.1 1.4 1.6 2.2 3.9 4.1 5.1 5.5",
+    "2": "1.2 1.3 1.5 1.8 2.1 2.3 3.2 3.3 3.6 3.7 3.8 4.2 5.2 5.3",
+    "3": "1.7 2.4 3.1 3.4 3.5 4.3 4.4 4.5 5.4"
+  }
+}

@@ -1,0 +1,105 @@
+<section id="funzioni">
+<h2><span class="n">2</span>Le funzioni</h2>
+
+<h3><span class="n">2.1</span>I grafici di seno e coseno</h3>
+<p>Facciamo girare \(P\) e registriamo la sua altezza. In orizzontale mettiamo l'arco percorso \(x\), in verticale \(\sin x\).</p>
+<figure class="wide">
+<!--FIG:srotola-->
+<figcaption>Dodici posizioni di \(P\), una ogni \(\frac{\pi}{6}\). Ogni altezza si riporta sopra l'arco corrispondente. Le unità sui due assi e sulla circonferenza sono le stesse.</figcaption>
+</figure>
+<p>La curva si chiama <strong>sinusoide</strong>. Ogni sua proprietà è una proprietà del punto che gira (i termini sono quelli del Capitolo 10, parte 2):</p>
+<ul>
+  <li>è <strong>periodica</strong> di periodo \(2\pi\): dopo un giro ricomincia;</li>
+  <li>sta tra \(-1\) e 1; vale 1 in \(\frac{\pi}{2} + 2k\pi\), zero in \(k\pi\);</li>
+  <li>è <strong>dispari</strong>: \(\sin(-x) = -\sin x\), simmetria rispetto all'origine.</li>
+</ul>
+<p>Perché è ripida vicino a zero e piatta in cima? Quando \(P\) passa per \((1, 0)\) si muove quasi in verticale, e tutto l'arco diventa altezza. Quando passa per \((0, 1)\) si muove quasi in orizzontale, e l'altezza non cambia. Nell'origine la pendenza della curva è 1: l'altezza cresce quanto l'arco. È il fatto del paragrafo 1.2, e vale solo in radianti.</p>
+<p>Per il coseno si registra l'altra coordinata. Non serve un altro disegno: dal quarto di giro del paragrafo 1.7 si ha \(\cos x = \sin\left(x + \frac{\pi}{2}\right)\), quindi il grafico del coseno è quello del seno spostato a sinistra di \(\frac{\pi}{2}\) (Capitolo 10, paragrafo 3.1).</p>
+<figure class="wide">
+<!--FIG:seno_coseno-->
+<figcaption>In rosso il seno, in blu il coseno: la stessa onda, spostata di un quarto di giro.</figcaption>
+</figure>
+<p>Il coseno è <strong>pari</strong>: \(\cos(-x) = \cos x\), simmetria rispetto all'asse verticale. Vale 1 in \(2k\pi\) e zero in \(\frac{\pi}{2} + k\pi\).</p>
+
+<h3><span class="n">2.2</span>Il grafico della tangente</h3>
+<p>\(\tan x\) è la pendenza della retta \(OP\). Per \(x = 0\) la retta è orizzontale. Poi si alza, sempre più in fretta, e vicino a \(\frac{\pi}{2}\) è quasi verticale: la pendenza supera qualunque numero. \(\tan 89° \approx 57{,}3\), \(\tan 89{,}9° \approx 573\). Superato \(\frac{\pi}{2}\), la retta è ancora quasi verticale ma scende: la pendenza riparte da valori negativi enormi.</p>
+<figure>
+<!--FIG:grafico_tan-->
+<figcaption>Il grafico della tangente. Le rette tratteggiate passano per i punti in cui la funzione non esiste. Dopo un tratto lungo \(\pi\) tutto si ripete.</figcaption>
+</figure>
+<ul>
+  <li>Il dominio è formato dagli \(x\) diversi da \(\frac{\pi}{2} + k\pi\).</li>
+  <li>Il periodo è \(\pi\), non \(2\pi\).</li>
+  <li>È dispari, e in ogni ramo cresce.</li>
+  <li>Prende tutti i valori reali: ogni numero è la pendenza di una retta.</li>
+</ul>
+<p>Le rette tratteggiate, a cui il grafico si avvicina senza toccarle, si chiamano <strong>asintoti</strong>. Il Capitolo 16 dà la definizione precisa.</p>
+
+<h3><span class="n">2.3</span>Onde: ampiezza, periodo, fase</h3>
+<p>Una ruota panoramica fa un giro in 12 minuti. La cabina passa da 2 a 42 metri da terra. Si sale nel punto più basso. A che altezza si è dopo \(t\) minuti?</p>
+<p>La cabina è un punto che gira, quindi l'altezza è un seno. Bisogna solo adattarlo.</p>
+<ol>
+  <li>Il centro sta a metà tra 2 e 42, cioè a 22 metri, e il raggio è 20. L'altezza è \(22 + 20 \cdot \sin(\text{angolo})\).</li>
+  <li>L'angolo cresce di \(2\pi\) in 12 minuti, quindi di \(\frac{2\pi}{12} = \frac{\pi}{6}\) al minuto.</li>
+  <li>Alla partenza la cabina è in basso, cioè all'angolo \(-\frac{\pi}{2}\).</li>
+</ol>
+\[ h(t) = 22 + 20\sin\left(\frac{\pi}{6}t - \frac{\pi}{2}\right) \]
+<figure>
+<!--FIG:ruota-->
+<figcaption>L'altezza della cabina in due giri. La linea tratteggiata è l'altezza del centro.</figcaption>
+</figure>
+<p><strong>Controllo:</strong> \(h(0) = 22 - 20 = 2\), \(h(3) = 22\), \(h(6) = 42\).</p>
+<p>In generale, un'onda è il grafico di</p>
+\[ y = A\sin(\omega x + \varphi) + d \]
+<p>dove \(\omega\) (omega) e \(\varphi\) (fi) sono numeri fissati, con \(A &gt; 0\) e \(\omega &gt; 0\). Ogni numero ha un compito:</p>
+<ul>
+  <li>\(d\) è la quota media, \(A\) l'<strong>ampiezza</strong>: l'onda va da \(d - A\) a \(d + A\). Quindi \(A\) è metà della differenza tra massimo e minimo.</li>
+  <li>\(\omega\) decide il <strong>periodo</strong> \(T\). L'onda si ripete quando \(\omega x\) è cresciuto di \(2\pi\), cioè quando \(x\) è cresciuto di \(\frac{2\pi}{\omega}\).</li>
+  <li>\(\varphi\) è la <strong>fase</strong>, l'angolo da cui si parte quando \(x = 0\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Periodo</p>
+  \[ T = \frac{2\pi}{\omega} \]
+  <p>\(\omega\) grande, onda fitta. Dal periodo si ricava \(\omega = \frac{2\pi}{T}\).</p>
+</div>
+<p>La fase non è lo spostamento. In \(2\sin\left(2x - \frac{\pi}{3}\right)\) il grafico di \(2\sin 2x\) si è spostato a destra, ma di quanto? L'argomento è zero quando \(2x = \frac{\pi}{3}\), cioè per \(x = \frac{\pi}{6}\). Raccogliendo il 2 si legge direttamente:</p>
+\[ 2\sin\left(2x - \frac{\pi}{3}\right) = 2\sin\left(2\left(x - \frac{\pi}{6}\right)\right) \]
+<figure>
+<!--FIG:onda-->
+<figcaption>Tratteggiata \(y = 2\sin 2x\), continua \(y = 2\sin\left(2x - \frac{\pi}{3}\right)\). Lo spostamento è \(\frac{\pi}{6}\), non \(\frac{\pi}{3}\).</figcaption>
+</figure>
+<p>In generale lo spostamento è \(-\frac{\varphi}{\omega}\): prima si raccoglie \(\omega\), poi si legge (Capitolo 10, paragrafo 3.5).</p>
+<p>Il coseno e il segno meno non sono casi a parte, perché \(\cos x = \sin\left(x + \frac{\pi}{2}\right)\) e \(-\sin x = \sin(x + \pi)\): cambiano solo la fase.</p>
+<p>Quando \(x\) è un tempo, \(f = \frac{1}{T}\) è la <strong>frequenza</strong>, il numero di oscillazioni nell'unità di tempo. Il <em>la</em> del diapason fa 440 oscillazioni al secondo: è l'onda \(\sin(2\pi \cdot 440\,t)\).</p>
+
+<h3><span class="n">2.4</span>Le funzioni inverse</h3>
+<p>Quale angolo ha seno \(\frac{1}{2}\)? Ce ne sono infiniti: \(\frac{\pi}{6}\), \(\frac{5\pi}{6}\), e tutti quelli che si ottengono aggiungendo giri. Il seno non è iniettivo, quindi non ha un'inversa. Si può però restringere il dominio (Capitolo 10, paragrafo 5.4): si sceglie un pezzo di circonferenza in cui ogni valore compare una volta sola.</p>
+<figure class="wide">
+<!--FIG:meta-->
+<figcaption>Il pezzo scelto, in giallo. A destra ogni altezza compare una volta. In alto ogni ascissa compare una volta. Per la tangente servono le rette, una per pendenza: di nuovo la metà destra, senza i due estremi.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <ul>
+    <li>\(\arcsin y\) è l'angolo in \(\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]\) che ha seno \(y\). Esiste per \(-1 \leq y \leq 1\).</li>
+    <li>\(\arccos y\) è l'angolo in \([0, \pi]\) che ha coseno \(y\). Esiste per \(-1 \leq y \leq 1\).</li>
+    <li>\(\arctan m\) è l'angolo in \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\) che ha tangente \(m\). Esiste per ogni \(m\).</li>
+  </ul>
+</div>
+<p>I nomi vogliono dire «l'arco che ha quel seno». Perché per il coseno non si prende la metà destra? Perché lì ogni ascissa compare due volte, in alto e in basso, e i coseni negativi non compaiono mai. Sulle calcolatrici i tasti sono scritti \(\sin^{-1}\), \(\cos^{-1}\), \(\tan^{-1}\). Quel \(-1\) indica la funzione inversa, non il reciproco: \(\frac{1}{\sin x}\) è un'altra cosa.</p>
+<figure class="wide">
+<!--FIG:inverse-->
+<figcaption>I grafici si ottengono scambiando i due assi (Capitolo 10, paragrafo 5.3). L'arcotangente resta tra i due valori tratteggiati, che non raggiunge mai.</figcaption>
+</figure>
+<p>Le due composizioni non si comportano allo stesso modo. \(\sin(\arcsin y) = y\) sempre, quando \(\arcsin y\) esiste: è la definizione. Invece \(\arcsin(\sin x) = x\) solo se \(x\) sta nel pezzo scelto. Con \(x = \frac{5\pi}{6}\):</p>
+\[ \arcsin\left(\sin\frac{5\pi}{6}\right) = \arcsin\frac{1}{2} = \frac{\pi}{6} \]
+<p>Si torna all'angolo del pezzo scelto con lo stesso seno, non a quello di partenza.</p>
+<p><strong>Il coseno di un arcoseno.</strong> Quanto vale \(\cos(\arcsin y)\)? Si disegna un triangolo rettangolo con l'angolo giusto, e si legge.</p>
+<figure>
+<!--FIG:triangolini-->
+<figcaption>A sinistra l'angolo \(\arcsin y\): ipotenusa 1, cateto opposto \(y\). A destra l'angolo \(\arctan m\): cateto adiacente 1, cateto opposto \(m\). Il terzo lato lo dà Pitagora.</figcaption>
+</figure>
+\[ \begin{aligned} \cos(\arcsin y) &= \sqrt{1 - y^2} \\ \cos(\arctan m) &= \frac{1}{\sqrt{1 + m^2}} \\ \sin(\arctan m) &= \frac{m}{\sqrt{1 + m^2}} \end{aligned} \]
+<p>Le formule valgono anche con \(y\) e \(m\) negativi. La prima viene da \(\cos^2 = 1 - \sin^2\), la seconda da \(\cos^2 = \frac{1}{1 + \tan^2}\). In entrambe la radice va presa positiva, perché arcoseno e arcotangente stanno nella metà destra, dove il coseno non è negativo. Serviranno nel Capitolo 17, per le derivate.</p>
+<p>Infine \(\arcsin y + \arccos y = \frac{\pi}{2}\). Se \(\alpha = \arcsin y\), l'angolo \(\frac{\pi}{2} - \alpha\) ha coseno \(y\) e sta in \([0, \pi]\): è \(\arccos y\).</p>
+</section>
