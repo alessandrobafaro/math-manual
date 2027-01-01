@@ -377,6 +377,8 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 - 3.5 Da somma a prodotto e ritorno
 - 3.6 \(a \sin x + b \cos x\) è una sola onda
 - 3.7 Pendenza e angolo tra due rette
+- 3.8 Dimostrare un'identità
+- 3.9 Da dove viene che cosa (la mappa delle formule)
 
 **4 Equazioni e disequazioni**
 - 4.1 Equazioni elementari
