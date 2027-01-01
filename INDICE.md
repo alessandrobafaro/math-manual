@@ -28,6 +28,7 @@ Capitoli pronti:
 - Capitolo 5, Radicali e numeri reali: [capitoli/parte-1/cap05-radicali-e-numeri-reali.html](capitoli/parte-1/cap05-radicali-e-numeri-reali.html) (soluzioni della verifica: [capitoli/parte-1/cap05-soluzioni-verifica.html](capitoli/parte-1/cap05-soluzioni-verifica.html))
 - Capitolo 6, Secondo grado e oltre: [capitoli/parte-1/cap06-secondo-grado.html](capitoli/parte-1/cap06-secondo-grado.html) (soluzioni della verifica: [capitoli/parte-1/cap06-soluzioni-verifica.html](capitoli/parte-1/cap06-soluzioni-verifica.html))
 - Capitolo 8, Piano cartesiano e retta: [capitoli/parte-1/cap08-piano-cartesiano-e-retta.html](capitoli/parte-1/cap08-piano-cartesiano-e-retta.html) (soluzioni della verifica: [capitoli/parte-1/cap08-soluzioni-verifica.html](capitoli/parte-1/cap08-soluzioni-verifica.html))
+- Capitolo 9, Coniche: [capitoli/parte-1/cap09-coniche.html](capitoli/parte-1/cap09-coniche.html) (soluzioni della verifica: [capitoli/parte-1/cap09-soluzioni-verifica.html](capitoli/parte-1/cap09-soluzioni-verifica.html))
 - Capitolo 10, Funzioni: [capitoli/parte-1/cap10-funzioni.html](capitoli/parte-1/cap10-funzioni.html) (soluzioni della verifica: [capitoli/parte-1/cap10-soluzioni-verifica.html](capitoli/parte-1/cap10-soluzioni-verifica.html))
 - Capitolo 13, Numeri complessi: [capitoli/parte-1/cap13-numeri-complessi.html](capitoli/parte-1/cap13-numeri-complessi.html) (soluzioni della verifica: [capitoli/parte-1/cap13-soluzioni-verifica.html](capitoli/parte-1/cap13-soluzioni-verifica.html))
 
