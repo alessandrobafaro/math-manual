@@ -1,0 +1,26 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap11/figure.py",
+  "uscita": "chapters/part-1",
+  "pagine": [
+    {
+      "file": "ch11-exponentials-and-logarithms.html",
+      "titolo": "Chapter 11 Exponentials and logarithms",
+      "cerca": "Chapter 11 of a mathematics manual in English: exponential function, doubling time, the number e, logarithms and their properties, change of base, logarithmic scales, exponential and logarithmic equations and inequalities, models of growth and decay. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test.",
+      "pezzi": [
+        "01-esponenziale-e.html",
+        "02-logaritmo.html",
+        "03-equazioni-modelli.html",
+        "04-esercizi.html"
+      ]
+    },
+    {
+      "file": "ch11-test-solutions.html",
+      "titolo": "Chapter 11 Test solutions",
+      "cerca": "Solutions to the final test of Chapter 11, exponentials and logarithms, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ]
+}

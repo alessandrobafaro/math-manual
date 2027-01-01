@@ -1,0 +1,244 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 11</p>
+<h1>Exponentials and logarithms</h1>
+
+<p class="lead">A logarithm is the answer to a question: how many times? How many times do you have to multiply by 2, starting from 1, to reach 1024? Ten. The properties of logarithms, which at school are a list to remember, are the rules of powers seen from the side of the exponent.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>€1000 at 4% compound interest becomes \(1000 \cdot 1.04^n\) after \(n\) years (Chapter 0, section 6.7). How much you have after 10 years is a plain computation: €1480.24. Usually, though, the interesting question is the opposite one: after how many years does the money double? You have to find \(x\) in</p>
+\[ 1.04^x = 2 \]
+<p>Here the unknown is in the exponent. The moves of Chapters 4, 5 and 6, that is sums, products, powers and roots, act on the base and do not reach it. You need a new operation, one that goes from the result of a power back to the exponent. It is the logarithm.</p>
+<p>Together, the exponential and the logarithm describe everything that grows or shrinks in proportion to how much is already there: money, populations, radioactive substances, drugs in the blood, objects that are cooling.</p>
+<p>Where it is used later: the number \(e\) comes back in complex numbers (Chapter 13), in the bell curve (Chapter 15) and in limits (Chapter 16); \(e^x\) is the easiest function to differentiate (Chapter 17); almost all the differential equations of Chapter 18 have an exponential in the solution.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP0}}">Chapter 0</a> you need powers (part 4) and percent increases written as multiplications (6.2). From <a href="{{CAP5}}">Chapter 5</a> fractional exponents (part 5). From <a href="{{CAP10}}">Chapter 10</a> the inverse function and transformations of graphs. The equations and inequalities use Chapters <a href="{{CAP4}}">4</a> and <a href="{{CAP6}}">6</a>. Then five questions. What counts is the why.</p>
+<ol>
+  <li>A sum of money grows by 7% a year. Why does it take the same time to go from €1000 to €2000 as from €2000 to €4000?</li>
+  <li>A bank credits interest every second instead of every day. Why do you gain almost nothing extra?</li>
+  <li>Why does \(\log_2(-8)\) not exist, while a logarithm can equal \(-8\)?</li>
+  <li>Why is the logarithm of a product the sum of the logarithms?</li>
+  <li>Why does \(\left(\frac{1}{2}\right)^x &lt; \frac{1}{8}\) give \(x > 3\), with the inequality sign reversed?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 1.5, 2.1, 3.1, 3.3 and 5.1.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#esponenziale">The exponential function</a></li>
+  <li><a href="#numero-e">The number e</a></li>
+  <li><a href="#logaritmo">The logarithm</a></li>
+  <li><a href="#equazioni">Equations</a></li>
+  <li><a href="#disequazioni">Inequalities</a></li>
+  <li><a href="#modelli">Models</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="esponenziale">
+<h2><span class="n">1</span>The exponential function</h2>
+
+<h3><span class="n">1.1</span>Doubling at every step</h3>
+<p>A colony of bacteria doubles every hour. If there are a thousand at the start, counting in thousands: 1, 2, 4, 8, 16.</p>
+<figure class="narrow">
+<!--FIG:raddoppi-->
+<figcaption>In blue what was there an hour before, in yellow what has been added. The two pieces are always equal: the increase grows together with the quantity.</figcaption>
+</figure>
+<p>In linear growth (Chapter 8, section 2.3) at every step you always <em>add</em> the same amount. Here at every step you always <em>multiply</em> by the same number.</p>
+<div class="rule-box">
+  <p class="tag">Exponential growth</p>
+  \[ f(n) = C \cdot a^n \]
+  <p>\(C\) is the initial value, because \(a^0 = 1\). \(a\) is the <strong>factor</strong> of one step: each value is the previous one times \(a\).</p>
+</div>
+<p>It is a geometric progression (Chapter 10, section 6.3). A fixed percentage per step is a fixed factor (Chapter 0, section 6.2): 4% more is \(a = 1.04\), 15% less is \(a = 0.85\).</p>
+<p>So “exponential” does not mean “fast”. At 4% you gain 48% in ten years, and on a short graph the growth looks like a straight line. It means that the increase in one step is proportional to how much is already there:</p>
+\[ a^{n+1} - a^n = a^n \cdot (a - 1) \]
+<p>With \(a = 2\) the increase is exactly \(a^n\), the yellow pieces in the figure. With \(a = 1.04\) it is \(0.04 \cdot a^n\).</p>
+<p>When there are many steps, intuition goes wrong. A sheet of paper 0.1 mm thick, if it could be folded 42 times, would be \(0.1 \cdot 2^{42}\) mm thick: about 440,000 km, more than the average distance to the Moon (384,400 km). With 41 folds you get to 220,000. A single doubling adds more than all the previous ones put together, because \(1 + 2 + 4 + \ldots + 2^{n-1} = 2^n - 1\) (Chapter 2, section 4.7).</p>
+
+<h3><span class="n">1.2</span>From integer exponents to real exponents</h3>
+<p>\(1.04^n\) gives the money after \(n\) whole years. And after six months? Let \(k\) be the factor for half a year, the same for both halves. Two half years make a year, so</p>
+\[ k \cdot k = 1.04 \qquad k = \sqrt{1.04} \approx 1.0198 \]
+<p>Not 1.02: two increases of 2% give 1.0404. This is the meaning of the fractional exponent chosen in Chapter 5 (5.1 and 5.2): \(a^{1/2}\) is the factor of half a step, \(a^{1/8}\) the factor of an eighth of a step. With shorter steps the points of the graph get closer together.</p>
+<figure class="wide">
+<!--FIG:infittire-->
+<figcaption>The points of \(2^x\) for \(x\) a multiple of 1, of \(\frac{1}{2}\) and of \(\frac{1}{8}\). Each new point falls between two old ones, on the same curve.</figcaption>
+</figure>
+<p>That leaves the exponents that are not fractions. For \(2^{\sqrt{2}}\) you squeeze the exponent between decimals (Chapter 5, section 5.3): it lies between \(2^{1.41} \approx 2.657\) and \(2^{1.42} \approx 2.676\), then between \(2^{1.4142}\) and \(2^{1.4143}\), which both begin with 2.665.</p>
+<p>The method works if larger exponents give larger powers. For \(a > 1\) this is so, and the reason is a product. A power of \(a\) with a positive rational exponent is greater than 1: \(a^m\) is, being a product of factors greater than 1, and so is its \(n\)th root, because the powers of a positive number that does not exceed 1 do not exceed 1. Then, if \(r &lt; s\),</p>
+\[ a^s = a^r \cdot a^{s - r} > a^r \]
+<p>because \(a^r\) is multiplied by a number greater than 1.</p>
+<div class="rule-box">
+  <p class="tag">Exponential function</p>
+  <p>For every base \(a > 0\), with \(a \neq 1\), it is the function \(f(x) = a^x\), defined for every real \(x\). The rules of Chapter 0 remain valid:</p>
+  \[ \begin{aligned} a^x \cdot a^y &= a^{x + y} & \frac{a^x}{a^y} &= a^{x - y} \\ (a^x)^y &= a^{xy} & a^x \cdot b^x &= (ab)^x \end{aligned} \]
+</div>
+<p>The base must be positive, otherwise fractional exponents stop making sense: \((-2)^{1/2}\) would be the root of a negative number. 1 is excluded because \(1^x\) is always equal to 1, and there is nothing to study.</p>
+<p class="idea">The first rule is the heart of the chapter: the exponential turns sums into products. Equal steps on the \(x\)-axis correspond to multiplications by the same number on the \(y\)-axis.</p>
+<div class="note">
+  <p class="tag">What is left open</p>
+  <p>Two things are used without proof: that narrower and narrower intervals pin down a number, and only one, and that the rules also hold for irrational exponents. The first is the completeness of the real numbers (Chapter 22), the second is obtained with limits (Chapter 16).</p>
+</div>
+
+<h3><span class="n">1.3</span>The graph and the properties</h3>
+<figure>
+<!--FIG:grafici_esp-->
+<figcaption>In blue two bases greater than 1, in red a base less than 1. All the graphs pass through \((0, 1)\). The red curve is \(2^x\) mirrored.</figcaption>
+</figure>
+<p>Everything you see has a reason.</p>
+<ul>
+  <li><strong>They all pass through \((0, 1)\) and through \((1, a)\)</strong>, because \(a^0 = 1\) and \(a^1 = a\).</li>
+  <li><strong>They never touch the \(x\)-axis and do not go below it.</strong> \(a^x \cdot a^{-x} = a^0 = 1\): if \(a^x\) were zero, the product could not equal 1. And \(a^x\) is the square of \(a^{x/2}\), so it is not negative.</li>
+  <li><strong>With \(a > 1\) the graph goes up.</strong> It is the argument of section 1.2: moving to the right multiplies by a number greater than 1.</li>
+  <li><strong>With \(0 &lt; a &lt; 1\) it goes down.</strong> \(\left(\frac{1}{2}\right)^x = 2^{-x}\), that is \(2^x\) with \(-x\) in place of \(x\): the graph is mirrored in the \(y\)-axis (Chapter 10, section 3.3), and a climb seen in the mirror is a descent.</li>
+  <li><strong>With \(a > 1\) it passes any height.</strong> At every step you add \(a^n(a - 1)\), which is at least \(a - 1\). After \(n\) steps you have reached at least \(1 + n(a - 1)\), and with \(n\) large enough you pass any number.</li>
+  <li><strong>On the other side it gets as close to zero as you like.</strong> \(a^{-n} = \frac{1}{a^n}\), and the denominator passes any number. The \(x\)-axis is an asymptote, like those of the hyperbola (Chapter 9, section 5.2).</li>
+  <li><strong>A larger base lies above on the right and below on the left.</strong> \(\frac{3^x}{2^x} = \left(\frac{3}{2}\right)^x\) is greater than 1 for \(x > 0\) and less than 1 for \(x &lt; 0\).</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Properties of \(a^x\)</p>
+  <p>Domain \(\mathbb{R}\), range \((0, +\infty)\). Strictly increasing if \(a > 1\), strictly decreasing if \(0 &lt; a &lt; 1\). In both cases it is injective:</p>
+  \[ a^{x_1} = a^{x_2} \ \Leftrightarrow\ x_1 = x_2 \]
+</div>
+<p>Injectivity follows from monotonicity (Chapter 10, section 5.5): if the exponents are different, one is larger than the other, and the powers are different too. That the range is <em>all</em> of \((0, +\infty)\), with no values skipped, is a matter of continuity, and the theorem that guarantees it is in Chapter 16 (section 4.4). Here we use it.</p>
+
+<h3><span class="n">1.4</span>Exponential versus power</h3>
+<p>\(x^2\) and \(2^x\) use the same symbols in swapped places. In \(x^2\) the base varies, in \(2^x\) the exponent varies. Which one grows more?</p>
+<figure>
+<!--FIG:esp_potenza-->
+<figcaption>For \(x > 0\) they meet at 2 and at 4. After 4, \(2^x\) pulls away. The two scales are different: vertically one grid square is worth 4.</figcaption>
+</figure>
+<p>The reason shows up if you compare one step, from \(x\) to \(x + 1\). \(2^x\) gets multiplied by 2, always. \(x^2\) gets multiplied by</p>
+\[ \left(\frac{x + 1}{x}\right)^2 = \left(1 + \frac{1}{x}\right)^2 \]
+<p>which equals 4 for \(x = 1\), but 1.56 for \(x = 4\) and 1.21 for \(x = 10\). The further you go, the closer it gets to 1. A factor that stays 2 beats a factor that dies away.</p>
+<p>Raising the exponent of the power puts off the overtaking but does not prevent it. Here is \(x^{10}\):</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>10</td><td>20</td><td>58</td><td>59</td><td>100</td></tr>
+  <tr><th>\(x^{10}\)</th><td>\(10^{10}\)</td><td>\(1.02 \cdot 10^{13}\)</td><td>\(4.31 \cdot 10^{17}\)</td><td>\(5.11 \cdot 10^{17}\)</td><td>\(10^{20}\)</td></tr>
+  <tr><th>\(2^x\)</th><td>\(1024\)</td><td>\(1.05 \cdot 10^6\)</td><td>\(2.88 \cdot 10^{17}\)</td><td>\(5.76 \cdot 10^{17}\)</td><td>\(1.27 \cdot 10^{30}\)</td></tr>
+</table>
+</div>
+<p>In one step \(x^{10}\) is multiplied by \(\left(1 + \frac{1}{x}\right)^{10}\). From \(x = 14\) on this factor is less than 2, and \(2^x\) starts to catch up. From \(x = 20\) on it is at most 1.63: the ratio \(\frac{2^x}{x^{10}}\) is then multiplied at every step by at least \(\frac{2}{1.63}\), more than 1.22. A number multiplied many times by 1.22 passes any threshold (1.3).</p>
+<div class="rule-box">
+  <p class="tag">Comparison</p>
+  <p>An exponential with base \(a > 1\) eventually overtakes any power \(x^n\), and the ratio \(\frac{a^x}{x^n}\) grows beyond every bound.</p>
+</div>
+<p>The argument is the same for every \(a\) and every \(n\): sooner or later the factor \(\left(1 + \frac{1}{x}\right)^n\) drops below \(a\) and stays there. In the language of limits it comes back in Chapter 16, section 3.7.</p>
+
+<h3><span class="n">1.5</span>Doubling time and half-life</h3>
+<p>At 7% a year €1000 becomes €2000 in a little over 10 years: \(1.07^{10} \approx 1.967\) and \(1.07^{10.25} \approx 2.001\). Does it take longer to go from €2000 to €4000, since the amount to be gained is twice as large?</p>
+<figure>
+<!--FIG:raddoppio-->
+<figcaption>\(C \cdot 1.07^t\). The steps all have the same width \(T\), and each one doubles the height. The amount to be gained is twice as large, but so is the interest.</figcaption>
+</figure>
+<p>No, the same time. Waiting \(T\) years, from whatever moment \(t\) you start, gives</p>
+\[ a^{t + T} = a^t \cdot a^T \]
+<p>that is, it multiplies the money by \(a^T\). The factor \(a^T\) contains neither \(t\) nor the amount of money. If \(T\) is chosen so that \(a^T = 2\), every interval of length \(T\) doubles.</p>
+<p>This time is called the <strong>doubling time</strong>. For a quantity that decreases there is the <strong>halving time</strong>, also called half-life. If you know \(T\) you can write the formula right away: the exponent must increase by 1 every time a time \(T\) goes by, so it is \(\frac{t}{T}\).</p>
+<div class="rule-box">
+  <p class="tag">Doubling and halving</p>
+  <p>Doubling: \(f(t) = C \cdot 2^{t/T}\). Halving: \(f(t) = C \cdot \left(\frac{1}{2}\right)^{t/T}\).</p>
+  <p>\(\frac{t}{T}\) is the number of doublings, or halvings, that have happened in the time \(t\). It need not be a whole number.</p>
+</div>
+<p>A drug has a half-life of 6 hours and the dose is 200 mg. After 12 hours 50 are left. After 9 hours there have been one and a half halvings:</p>
+\[ 200 \cdot \left(\frac{1}{2}\right)^{1.5} = \frac{200}{2\sqrt{2}} \approx 70.7 \text{ mg} \]
+<p>Not 75, which would be halfway between 100 and 50: in an exponential decline the first half of the time takes away more. After 5 halvings \(\frac{1}{32}\) is left, about 3%.</p>
+<p>So far \(T\) has been found by trial and error. To compute it you have to solve \(1.07^T = 2\), and that is the job of part 3.</p>
+</section>
+
+<section id="numero-e">
+<h2><span class="n">2</span>The number e</h2>
+
+<h3><span class="n">2.1</span>Compounding more and more often</h3>
+<p>An imaginary bank offers 100% a year. With €1 you have €2 at the end of the year. A second bank offers the same rate but credits 50% every six months: in the second half-year the first 50 cents also earn interest, and you get to \(1.5^2 = 2.25\) euros. With four payments of 25% you get to \(1.25^4 \approx 2.44\). And if interest is credited every day, every second, continuously?</p>
+<figure>
+<!--FIG:spezzate-->
+<figcaption>€1 at 100% a year, with 1, 2 and 4 interest payments. Between one payment and the next you earn at a constant pace; at each payment the broken line bends upward. In blue the curve that the broken lines approach. The vertical axis starts at 1.</figcaption>
+</figure>
+<p>With \(n\) payments each one is worth \(\frac{1}{n}\), and the factor for one year is</p>
+\[ \left(1 + \frac{1}{n}\right)^n \]
+<div class="scroll">
+<table>
+  <tr><th>One payment every</th><th>\(n\)</th><th>After one year</th></tr>
+  <tr><td>year</td><td>1</td><td>2</td></tr>
+  <tr><td>six months</td><td>2</td><td>2.25</td></tr>
+  <tr><td>month</td><td>12</td><td>2.613035…</td></tr>
+  <tr><td>day</td><td>365</td><td>2.714567…</td></tr>
+  <tr><td>hour</td><td>8760</td><td>2.718126…</td></tr>
+  <tr><td>minute</td><td>525,600</td><td>2.718279…</td></tr>
+</table>
+</div>
+<p>The values go up, but by less and less: from daily to hourly the extra gain is less than four thousandths of a euro. The base \(1 + \frac{1}{n}\) goes down toward 1 while the exponent goes up, and the two effects keep each other in balance.</p>
+<p>That a certain figure cannot be exceeded is proved by thinking about discounts. Take \(n = 99\) and look at the reciprocal of the base:</p>
+\[ \frac{1}{1 + \frac{1}{99}} = \frac{99}{100} = 1 - \frac{1}{100} \]
+<p>Dividing by \(1 + \frac{1}{99}\) means taking a 1% discount. Fifty discounts of 1%, one after another, take off less than 50%, because from the second one on the 1% is computed on an already reduced price (Chapter 0, section 6.4). So \(0.99^{50} > \frac{1}{2}\), and its square \(0.99^{100}\) is greater than \(\frac{1}{4}\). Taking reciprocals:</p>
+\[ \left(1 + \tfrac{1}{99}\right)^{99} &lt; \left(1 + \tfrac{1}{99}\right)^{100} &lt; 4 \]
+<p>With a different \(n\) only the count changes: each discount is \(\frac{1}{n + 1}\), and \(\frac{n + 1}{2}\) discounts take off at most a half (if \(n\) is even you take \(\frac{n}{2}\) of them). No number of payments gets you to €4.</p>
+<p>A sequence that always increases and never exceeds a certain level approaches a definite number. This is a theorem, and it is proved in Chapter 16 (section 1.6).</p>
+<div class="rule-box">
+  <p class="tag">The number e</p>
+  <p>It is the number that \(\left(1 + \frac{1}{n}\right)^n\) approaches as \(n\) grows:</p>
+  \[ e = 2.718281828459\ldots \]
+</div>
+<p>Like \(\sqrt{2}\) and \(\pi\), \(e\) is not a fraction: the group 1828 repeats twice by chance, then the digits go on without a period. The proof is in Analysis 1, in Part III.</p>
+
+<h3><span class="n">2.2</span>Why this base is special</h3>
+<p>The broken lines also say something else. On a piece that starts at height \(y\) and lasts \(\frac{1}{n}\) of a year you gain \(\frac{y}{n}\). Its slope (Chapter 8, section 2.1) is</p>
+\[ \frac{y}{n} \div \frac{1}{n} = y \]
+<p>Each piece has slope equal to the height it starts from. So the limit curve should have, at <em>every</em> point, slope equal to its own height. Let us check with numbers.</p>
+<p>The slope of \(y = a^x\) at the point \((0, 1)\) is estimated by taking a second point very close by, with \(x\)-coordinate \(h\):</p>
+\[ \frac{a^h - 1}{h} \]
+<div class="scroll">
+<table>
+  <tr><th>\(h\)</th><th>base 2</th><th>base \(e\)</th><th>base 3</th></tr>
+  <tr><td>0.1</td><td>0.718</td><td>1.052</td><td>1.161</td></tr>
+  <tr><td>0.01</td><td>0.696</td><td>1.005</td><td>1.105</td></tr>
+  <tr><td>0.001</td><td>0.693</td><td>1.001</td><td>1.099</td></tr>
+</table>
+</div>
+<p>With base 2 the slope is about 0.69, with base 3 about 1.10. The base that gives 1 is in between. The definition suggests that it is exactly \(e\): if \(h = \frac{1}{n}\) is small, \((1 + h)^{1/h} \approx e\). Raising to the power \(h\) gives \(1 + h \approx e^h\), that is \(\frac{e^h - 1}{h} \approx 1\).</p>
+<figure class="wide">
+<!--FIG:pendenza-->
+<figcaption>On the right, magnified ten times, what happens near \((0, 1)\). The three curves look like straight lines, with slopes 0.69, 1 and 1.10. The yellow line is \(y = 1 + x\): \(e^x\), the solid curve, is the only one that rests against it.</figcaption>
+</figure>
+<p>For the other points there is no need to redo the table. Starting from any \(x\):</p>
+\[ \frac{a^{x + h} - a^x}{h} = a^x \cdot \frac{a^h - 1}{h} \]
+<p>The slope at \(x\) is the slope at the origin multiplied by the height \(a^x\). With base 2 you have to carry along the factor 0.69, with base 3 the factor 1.10. With base \(e\) the factor is 1.</p>
+<div class="rule-box">
+  <p class="tag">The property of \(e^x\)</p>
+  <p>At every point the graph of \(y = e^x\) has <strong>slope equal to height</strong>.</p>
+</div>
+<figure>
+<!--FIG:tangenti-->
+<figcaption>The tangent lines at three points. In each triangle the slope, height divided by base, equals the height: so the base is always 1.</figcaption>
+</figure>
+<p>This is why mathematics prefers this base, which at first sight is the most awkward one. When you study how a quantity changes, with \(e\) the correction factors disappear. Chapter 17 will start from here.</p>
+<div class="note">
+  <p class="tag">What is left open</p>
+  <p>The numbers in this part are strong evidence, not a proof. Three things are missing: that \(\left(1 + \frac{1}{n}\right)^n\) really does always increase and approach a single number (Chapter 16, 1.6); that \(\frac{e^h - 1}{h}\) approaches exactly 1 (Chapter 16, 3.6); what, precisely, the slope of a curve at a point is (Chapter 17, 1.2, and for \(e^x\) 2.6).</p>
+</div>
+
+<h3><span class="n">2.3</span>Any rate</h3>
+<p>The 100% was there to keep the computations clean. With a rate \(r\) (for 4%, \(r = 0.04\)) and \(n\) payments, each payment is \(\frac{r}{n}\). To get back the familiar form, set \(m = \frac{n}{r}\), so that \(\frac{r}{n} = \frac{1}{m}\) and \(n = mr\):</p>
+\[ \begin{aligned} \left(1 + \frac{r}{n}\right)^n &= \left(1 + \frac{1}{m}\right)^{mr} \\ &= \left[\left(1 + \frac{1}{m}\right)^m\right]^r \end{aligned} \]
+<p>If \(n\) grows, \(m\) grows too, and the square bracket approaches \(e\). In one year the factor is \(e^r\), in \(t\) years \((e^r)^t = e^{rt}\).</p>
+<div class="rule-box">
+  <p class="tag">Continuous growth</p>
+  <p>An amount \(C\) at the annual rate \(r\), with interest credited continuously, is worth after \(t\) years</p>
+  \[ C \cdot e^{rt} \]
+</div>
+<p>Here \(m\) need not be a whole number, and for a decline \(r\) is negative: that the result does not change is checked in Chapter 16, section 3.6.</p>
+<p>In one year, €1000 at 4% becomes €1040 with a single interest payment, €1040.74 with monthly payments, €1040.81 with continuous crediting. With ordinary rates the frequency matters little. With high ones it matters: “12% a year, charged monthly” means 1% a month, that is \(1.01^{12} \approx 1.1268\). The true cost is 12.68%. In contracts the first number is the nominal rate; the second, with fees added, is the APR.</p>
+<p><strong>A useful inequality.</strong> For \(x > 0\), \(n\) increases of \(\frac{x}{n}\) one after another give at least the increase \(x\) taken all at once. For \(x\) between \(-1\) and 0, \(n\) discounts take off at most as much as a single discount. In both cases \(\left(1 + \frac{x}{n}\right)^n \geq 1 + x\), and therefore</p>
+\[ e^x \geq 1 + x \]
+<p>For \(x \leq -1\) it is true all the same, because the right side is not a positive number. This is what the slope figure shows: the curve lies above the line and touches it only at \((0, 1)\). That it touches it only there can be seen by using the inequality with \(\frac{x}{2}\): for \(x > -2\)</p>
+\[ \begin{aligned} e^x = \left(e^{x/2}\right)^2 &\geq \left(1 + \frac{x}{2}\right)^2 \\ &= 1 + x + \frac{x^2}{4} \end{aligned} \]
+<p>and the last term is zero only for \(x = 0\).</p>
+</section>
