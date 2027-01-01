@@ -1,0 +1,387 @@
+<section id="errori">
+<h2><span class="n">5</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Subtracting instead of dividing</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(5x = 20\), so \(x = 20 - 5 = 15\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(5x = 20\), so \(x = \frac{20}{5} = 4\)</p>
+    <p class="why">How to notice: \(5 \cdot 15 = 75\). The 5 holds \(x\) by a multiplication, and is untied by a division.</p>
+  </div>
+  <div class="err">
+    <h3>Forgetting a term when clearing the denominators</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\frac{x}{2} + 3 = \frac{x}{3}\), so \(3x + 3 = 2x\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(3x + 18 = 2x\), so \(x = -18\)</p>
+    <p class="why">How to notice: the whole side is multiplied by 6, hence each of its terms. Test: \(-9 + 3 = -6\) and \(\frac{-18}{3} = -6\).</p>
+  </div>
+  <div class="err">
+    <h3>Losing the brackets hidden in the fraction bar</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x - \frac{x - 3}{2} = 4\), so \(2x - x - 3 = 8\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(2x - (x - 3) = 8\), that is, \(2x - x + 3 = 8\) and \(x = 5\)</p>
+    <p class="why">How to notice: the numerator has two terms, and the minus sign changes both.</p>
+  </div>
+  <div class="err">
+    <h3>Dividing by the unknown</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x(x - 3) = 4x\), so \(x - 3 = 4\) and \(x = 7\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(x(x - 3) - 4x = 0\), that is, \(x(x - 7) = 0\): the solutions are 0 and 7.</p>
+    <p class="why">How to notice: 0 satisfies the original equation. Every time you cancel a factor you have to ask when it is zero.</p>
+  </div>
+  <div class="err">
+    <h3>Accepting an excluded value</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\frac{x^2 - 4}{x - 2} = 4\), so \(x + 2 = 4\) and \(x = 2\)</p>
+    <p class="verdict yes">Right</p>
+    <p>The condition is \(x \neq 2\), so \(S = \varnothing\).</p>
+    <p class="why">How to notice: with \(x = 2\) the left-hand side is \(\frac{0}{0}\). The restrictions are written down before simplifying.</p>
+  </div>
+  <div class="err">
+    <h3>Dividing by a negative number without reversing the inequality</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(-2x > 6\), so \(x > -3\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(x &lt; -3\)</p>
+    <p class="why">How to notice: 0 is greater than \(-3\), but \(-2 \cdot 0 = 0\) is not greater than 6.</p>
+  </div>
+  <div class="err">
+    <h3>Using the zero product property in inequalities</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\((x - 1)(x - 4) > 0\), so \(x > 1\) and \(x > 4\)</p>
+    <p class="verdict yes">Right</p>
+    <p>The two factors must have the same sign: \(x &lt; 1\) or \(x > 4\).</p>
+    <p class="why">How to notice: with \(x = 0\) the product is \((-1) \cdot (-4) = 4\), positive. Two negatives work too.</p>
+  </div>
+  <div class="err">
+    <h3>Multiplying an inequality by a denominator</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\frac{1}{x} &lt; 1\), so \(1 &lt; x\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\frac{1 - x}{x} &lt; 0\), so \(x &lt; 0\) or \(x > 1\)</p>
+    <p class="why">How to notice: with \(x = -1\) we have \(-1 &lt; 1\), true, and \(-1\) was not among the solutions.</p>
+  </div>
+  <div class="err">
+    <h3>Reading \(0 = 0\) as a solution</h3>
+    <p class="verdict no">Wrong</p>
+    <p>From \(x + 2y = 3\) and \(2x + 4y = 6\) we get \(0 = 0\), so the solution is \((0, 0)\).</p>
+    <p class="verdict yes">Right</p>
+    <p>The two equations say the same thing. The solutions are all the pairs with \(x + 2y = 3\), that is, \((3 - 2t,\ t)\).</p>
+    <p class="why">How to notice: \((0, 0)\) in the first equation gives \(0 = 3\).</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">6</span>Exercises</h2>
+<p>Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A check is always available: substitute the result into the original requirement.</p>
+<h3>Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Solve \(4 - 3(x - 2) = 2x - 5\). Next to each line write whether you rewrote one side or operated on both, and how.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(4 - 3x + 6 = 2x - 5\): left-hand side rewritten, with the distributive property.</p>
+    <p>\(10 - 3x = 2x - 5\): left-hand side rewritten.</p>
+    <p>\(15 = 5x\): \(3x + 5\) added to both sides.</p>
+    <p>\(x = 3\): both sides divided by 5.</p>
+    <p>Check: \(4 - 3 = 1\) and \(6 - 5 = 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Solve \(\frac{x - 1}{3} - \frac{x + 2}{6} = 1\).</p>
+  <details><summary>Solution</summary><div>
+    <p>Times 6: \(2(x - 1) - (x + 2) = 6\). The 1 on the right has been multiplied too.</p>
+    <p>\(2x - 2 - x - 2 = 6\), so \(x = 10\).</p>
+    <p>Check: \(3 - 2 = 1\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Find the solution set:<br>a) \(5x - 1 = 5(x - 1)\)<br>b) \(5x = 2x\)<br>c) \(4(x + 3) - x = 3(x + 4)\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(5x - 1 = 5x - 5\), that is, \(-1 = -5\): false. \(S = \varnothing\).</p>
+    <p>b) \(3x = 0\), so \(S = \{0\}\). Dividing by \(x\) we would get \(5 = 2\), and the solution would be lost.</p>
+    <p>c) \(3x + 12 = 3x + 12\): always true. \(S = \mathbb{R}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Solve:<br>a) \(\frac{2}{x - 1} + \frac{1}{x + 1} = \frac{4}{x^2 - 1}\)<br>b) \(\frac{x}{x + 2} = \frac{x - 1}{x - 2}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) Conditions: \(x \neq 1\) and \(x \neq -1\). Times \((x + 1)(x - 1)\): \(2(x + 1) + (x - 1) = 4\), that is, \(3x = 3\) and \(x = 1\). It is excluded: \(S = \varnothing\).</p>
+    <p>b) Conditions: \(x \neq -2\) and \(x \neq 2\). \(x(x - 2) = (x - 1)(x + 2)\), that is, \(x^2 - 2x = x^2 + x - 2\). The squares are removed from both sides: \(-3x = -2\) and \(x = \frac{2}{3}\), allowed.</p>
+    <p>Check: \(\frac{2}{3} \div \frac{8}{3} = \frac{1}{4}\) and \(-\frac{1}{3} \div \left(-\frac{4}{3}\right) = \frac{1}{4}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Solve for the letter indicated, with the necessary conditions:<br>a) \(b\) from \(A = \frac{(B + b)h}{2}\)<br>b) \(x\) from \(y = \frac{x + 1}{x - 2}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(2A = (B + b)h\), then \(\frac{2A}{h} = B + b\), with \(h \neq 0\). So \(b = \frac{2A}{h} - B\).</p>
+    <p>b) With \(x \neq 2\): \(y(x - 2) = x + 1\), that is, \(xy - 2y = x + 1\). The \(x\) appears twice: gather it, \(xy - x = 2y + 1\), and factor it out, \(x(y - 1) = 2y + 1\).</p>
+    <p>If \(y \neq 1\), \(x = \frac{2y + 1}{y - 1}\). If \(y = 1\) the equation is \(0 = 3\): no \(x\) gives 1 as a result.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Solve \(\frac{5 - 3x}{2} \leq 7 + x\). Write the solution as an interval and check it with the boundary and with another number.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(5 - 3x \leq 14 + 2x\), so \(-5x \leq 9\). Divide by \(-5\) and the inequality reverses: \(x \geq -\frac{9}{5}\).</p>
+    <p>\(S = \left[-\frac{9}{5}, +\infty\right)\).</p>
+    <p>Boundary: with \(-\frac{9}{5}\) both sides equal \(\frac{26}{5}\). With 0: \(\frac{5}{2} \leq 7\), true.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">How many whole numbers satisfy the system?</p>
+  \[ \begin{cases} 2(x - 1) &lt; 3x + 1 \\[4pt] \dfrac{x + 1}{2} \leq 3 \end{cases} \]
+  <details><summary>Solution</summary><div>
+    <p>First: \(2x - 2 &lt; 3x + 1\), that is, \(x > -3\). Second: \(x + 1 \leq 6\), that is, \(x \leq 5\).</p>
+    <p>\(S = (-3, 5]\). The whole numbers go from \(-2\) to 5: there are 8 of them.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">Solve the system by elimination, then recover the solution with Cramer's rule.</p>
+  \[ \begin{cases} 3x - 2y = 16 \\ 2x + 5y = -2 \end{cases} \]
+  <details><summary>Solution</summary><div>
+    <p>Twice the first is \(6x - 4y = 32\), three times the second \(6x + 15y = -6\). Subtracting the first from the second: \(19y = -38\), that is, \(y = -2\). From the first equation \(3x + 4 = 16\), so \(x = 4\).</p>
+    <p>Cramer: \(D = 3 \cdot 5 - (-2) \cdot 2 = 19\).</p>
+    <p>\(x = \frac{16 \cdot 5 - (-2) \cdot (-2)}{19} = \frac{76}{19} = 4\)</p>
+    <p>\(y = \frac{3 \cdot (-2) - 2 \cdot 16}{19} = \frac{-38}{19} = -2\)</p>
+  </div></details>
+</div>
+<h3>Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="9">Put the right symbol between the two sentences, \(\Leftrightarrow\), \(\Rightarrow\) or \(\Leftarrow\). Where it is not an equivalence, say which number makes the difference.<br>a) \(x - 4 = 3\) and \(x = 7\)<br>b) \(x^2 = 6x\) and \(x = 6\)<br>c) \(\frac{x}{x - 1} = \frac{1}{x - 1}\) and \(x = 1\)<br>d) \(-x &lt; 2\) and \(x > -2\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(\Leftrightarrow\).</p>
+    <p>b) \(\Leftarrow\). 0 satisfies the first and not the second.</p>
+    <p>c) \(\Rightarrow\). The first has no solutions, because 1 is excluded. An implication whose hypothesis is always false is true. The converse is not: 1 satisfies the second and not the first.</p>
+    <p>d) \(\Leftrightarrow\): multiply by \(-1\) and reverse the inequality.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Solve \(x^3 + 2x^2 = 9x + 18\). The left-hand side is \(x^2(x + 2)\), the right-hand side \(9(x + 2)\): what happens to someone who divides by \(x + 2\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(x^2(x + 2) - 9(x + 2) = 0\), that is, \((x + 2)(x^2 - 9) = 0\), that is, \((x + 2)(x + 3)(x - 3) = 0\).</p>
+    <p>\(S = \{-2, -3, 3\}\). Whoever divides by \(x + 2\) finds \(x^2 = 9\) and loses \(-2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Discuss the equation \(ax + 2 = 2x + a\) as \(a\) varies. Is there a value of \(a\) for which it is inconsistent?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(ax - 2x = a - 2\), that is, \((a - 2)x = a - 2\).</p>
+    <p>If \(a \neq 2\) we divide: \(x = 1\), always the same number. If \(a = 2\) we have \(0 \cdot x = 0\): all numbers.</p>
+    <p>It is never inconsistent: that would take a zero coefficient with a nonzero constant term, and here the two vanish together. Besides, with \(x = 1\) the two sides are \(a + 2\) and \(2 + a\): 1 is always a solution.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">If I buy 5 notebooks I have €3 left over. To buy 7 I am €1 short. How much does a notebook cost, and how much money do I have? What is the quantity written in two ways?</p>
+  <details><summary>Solution</summary><div>
+    <p>The quantity is the money I have in my pocket. With \(x\) the price of a notebook, it is \(5x + 3\) and also \(7x - 1\).</p>
+    <p>\(5x + 3 = 7x - 1\), so \(x = 2\). A notebook costs €2 and I have €13.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">At 8 a cyclist sets off at 18 km/h. At 9 a car leaves from the same point at 54 km/h, on the same road. At what time does it catch up with her, and at what distance? Then find the time again using only the difference of the speeds.</p>
+  <details><summary>Solution</summary><div>
+    <p>When the car catches up with her, the two distances from the starting point are equal. With \(t\) the hours the cyclist has traveled: \(18t = 54(t - 1)\), that is, \(36t = 54\) and \(t = 1.5\).</p>
+    <p>At 9:30, after 27 km.</p>
+    <p>At 9 the gap is 18 km. Each hour the car recovers \(54 - 18 = 36\) of it. The gap vanishes in \(18 \div 36 = 0.5\) hours.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">How much water must be added to 500 g of a solution containing 12% salt to bring it down to 8%? What does not change during the operation?</p>
+  <details><summary>Solution</summary><div>
+    <p>The salt does not change: it is 60 g before and after.</p>
+    <p>\(0.08(500 + x) = 60\), so \(500 + x = 750\) and \(x = 250\) g.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">In three exams I got 24, 26 and 27. The highest mark is 30. What mark do I need in the fourth exam to have an average of at least 26? And of at least 27?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\frac{77 + x}{4} \geq 26\) gives \(77 + x \geq 104\), that is, \(x \geq 27\). Together with the condition \(x \leq 30\): a mark from 27 to 30.</p>
+    <p>\(\frac{77 + x}{4} \geq 27\) gives \(x \geq 31\). The inequality has infinitely many solutions, but none respects \(x \leq 30\): it cannot be done.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">To solve \(x^2 &lt; 4x\) a friend divides by \(x\) and finds \(x &lt; 4\). Which numbers has he included by mistake, and why? Solve it correctly.</p>
+  <details><summary>Solution</summary><div>
+    <p>For negative numbers the division should have reversed the inequality, and for 0 it cannot be done. So all the \(x \leq 0\) are wrong: with \(-1\) we would have \(1 &lt; -4\).</p>
+    <p>Correctly: \(x(x - 4) &lt; 0\). The factors must have opposite signs. \(x > 0\) and \(x &lt; 4\) works; \(x &lt; 0\) and \(x > 4\) together are impossible. \(S = (0, 4)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Solve \(\frac{x}{x + 3} \leq 2\). Watch the endpoints.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\frac{x}{x + 3} - 2 = \frac{x - 2x - 6}{x + 3} = \frac{-x - 6}{x + 3} \leq 0\).</p>
+    <p>Changing the sign of both sides: \(\frac{x + 6}{x + 3} \geq 0\). The numerator is positive for \(x > -6\), the denominator for \(x > -3\).</p>
+    <p>The signs are the same to the left of \(-6\) and to the right of \(-3\): \(S = (-\infty, -6] \cup (-3, +\infty)\).</p>
+    <p>\(-6\) is included because there the fraction is exactly 2. \(-3\) is excluded because there it does not exist.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">For which values of \(a\) and \(b\) does the system have one solution, none, infinitely many?</p>
+  \[ \begin{cases} 2x - 3y = 5 \\ 4x + ay = b \end{cases} \]
+  <details><summary>Solution</summary><div>
+    <p>Twice the first is \(4x - 6y = 10\). Subtracting it from the second leaves \((a + 6)y = b - 10\).</p>
+    <p>The unknown is \(y\), and the cases are those of section 1.4:</p>
+    <ul>
+      <li>\(a \neq -6\): one solution, whatever \(b\) is;</li>
+      <li>\(a = -6\) and \(b \neq 10\): none;</li>
+      <li>\(a = -6\) and \(b = 10\): infinitely many.</li>
+    </ul>
+    <p>With the determinant: \(D = 2a + 12\), which is zero precisely for \(a = -6\).</p>
+  </div></details>
+</div>
+<h3>Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="19">Find a polynomial \(P(x) = ax^2 + bx + c\) with \(P(1) = 2\), \(P(2) = 3\) and \(P(-1) = 6\). Why can there be no other?</p>
+  <details><summary>Solution</summary><div>
+    <p>The three conditions are a system in the unknowns \(a, b, c\):</p>
+    \[ \begin{cases} a + b + c = 2 \\ 4a + 2b + c = 3 \\ a - b + c = 6 \end{cases} \]
+    <p>The first minus the third gives \(2b = -4\), that is, \(b = -2\). What remains is \(a + c = 4\) and \(4a + c = 7\): subtracting, \(3a = 3\), so \(a = 1\) and \(c = 3\).</p>
+    <p>\(P(x) = x^2 - 2x + 3\).</p>
+    <p>It is unique because every step can be undone, so the system has this solution only. It can also be said with the identity principle (Chapter 2, section 5.6): two polynomials of degree at most 2 that agree at 3 points are equal.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Two pumps together empty a tank in 6 hours. If the first works for 4 hours and the second for 9, the tank is emptied all the same. How long would each take on its own? Choose the unknowns well: with the times the system is not linear.</p>
+  <details><summary>Solution</summary><div>
+    <p>The convenient unknowns are the rates: \(u\) and \(v\) are the parts of the tank emptied in one hour by the first and by the second pump.</p>
+    \[ \begin{cases} 6u + 6v = 1 \\ 4u + 9v = 1 \end{cases} \]
+    <p>Three times the second minus twice the first eliminates \(u\): \(15v = 1\), that is, \(v = \frac{1}{15}\). Then \(6u = 1 - \frac{6}{15} = \frac{3}{5}\), that is, \(u = \frac{1}{10}\).</p>
+    <p>On its own: 10 hours for the first, 15 for the second.</p>
+    <p>With the times \(x\) and \(y\) we would have \(\frac{6}{x} + \frac{6}{y} = 1\). It is solved by setting \(u = \frac{1}{x}\) and \(v = \frac{1}{y}\), that is, by going back to the rates.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">In the system \(ax + by = p\), \(cx + dy = q\) all the coefficients and constant terms are integers. Prove that if \(ad - bc\) equals 1 or \(-1\), the solution is a pair of integers. Can the same happen if \(ad - bc = 2\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>By Cramer's rule the solution exists, is unique, and is \(x = \frac{pd - bq}{D}\), \(y = \frac{aq - cp}{D}\). The numerators are integers, because they are sums and products of integers. Dividing by 1 or by \(-1\) leaves them integers.</p>
+    <p>With \(D = 2\) it depends on the constant terms. In \(x - y = p\), \(x + y = q\) we have \(D = 2\) and \(x = \frac{p + q}{2}\): with \(p = 1\) and \(q = 3\) the solution is \((2, 1)\), with \(p = 1\) and \(q = 2\) it is \(\left(\frac{3}{2}, \frac{1}{2}\right)\).</p>
+    <p>So \(D = \pm 1\) is a sufficient condition, not a necessary one (Chapter 1, section 3.5).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="22">Adding the same number to the top and the bottom changes a fraction: \(\frac{2}{5}\) becomes \(\frac{3}{6}\), \(\frac{4}{7}\)… Prove that if \(0 &lt; a &lt; b\) and \(c > 0\) the fraction increases:</p>
+  \[ \frac{a + c}{b + c} > \frac{a}{b} \]
+  <details><summary>Solution</summary><div>
+    <p>Bring everything to one side and look at the sign:</p>
+    \[ \begin{aligned} \frac{a + c}{b + c} - \frac{a}{b} &= \frac{b(a + c) - a(b + c)}{b(b + c)} \\[6pt] &= \frac{c(b - a)}{b(b + c)} \end{aligned} \]
+    <p>\(c\), \(b\) and \(b + c\) are positive by hypothesis, and \(b - a\) is positive because \(a &lt; b\). The difference is positive.</p>
+    <p>The same line also tells us the rest: if \(a > b\) the fraction decreases, if \(a = b\) it stays 1. Since \(a + c\) and \(b + c\) are in the same order as \(a\) and \(b\), the fraction always stays on the same side of 1: in every case it gets closer to it.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">7</span>Summary sheet</h2>
+<p>If the line under a rule no longer tells you anything, go back to the section indicated.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(A = B \Leftrightarrow A + c = B + c\)</div>
+    <p class="from">You go back by adding \(-c\). This is what “moving across and changing sign” is. (1.2, 1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = B \Leftrightarrow cA = cB\), with \(c \neq 0\)</div>
+    <p class="from">You go back with \(\frac{1}{c}\), which does not exist for zero. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(ax = b\): one, none, all</div>
+    <p class="from">It depends on whether \(a = 0\), then on whether \(b = 0\). (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Denominators: times the LCM, every term</div>
+    <p class="from">It is the second principle. Only in equations, not in expressions. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} = C \Leftrightarrow A = BC\) and \(B \neq 0\)</div>
+    <p class="from">The comparison with the excluded values is part of the solution. (1.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(ab = 0 \Leftrightarrow a = 0\) or \(b = 0\)</div>
+    <p class="from">If \(a \neq 0\) we multiply by \(\frac{1}{a}\). (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">\(AC = BC \Leftrightarrow A = B\) or \(C = 0\)</div>
+    <p class="from">A canceled factor is a possible solution. (1.7)</p>
+  </div>
+  <div>
+    <div class="formula">Parameter: when is the coefficient zero?</div>
+    <p class="from">For those values, look at the equation again. (1.8)</p>
+  </div>
+  <div>
+    <div class="formula">Problems: one quantity, two ways</div>
+    <p class="from">Quantities add, rates do not. The check is made against the text. (2.1, 2.2, 2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(A &lt; B \Leftrightarrow cA > cB\), with \(c &lt; 0\)</div>
+    <p class="from">\(cB - cA = c(B - A)\) has the sign of \(c\): the line flips over. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">System of inequalities: intersection</div>
+    <p class="from">It is an “and”. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Sign of a product: count the minus signs</div>
+    <p class="from">The product on one side, zero on the other. (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">Rational: everything to one side, then the sign</div>
+    <p class="from">The denominator may be negative, so do not multiply. (3.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(0 &lt; a &lt; b \Rightarrow a^2 &lt; b^2,\ \frac{1}{a} > \frac{1}{b}\)</div>
+    <p class="from">Only between positive numbers. Inequalities can be added, not subtracted. (3.7)</p>
+  </div>
+  <div>
+    <div class="formula">Substitution</div>
+    <p class="from">For the solutions the two sides are the same number: they can be swapped in. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">Elimination</div>
+    <p class="from">Adding an equation is adding the same quantity to both sides. The other equation stays. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(0 = 6\): none. \(0 = 0\): infinitely many</div>
+    <p class="from">Parallel lines, coincident lines. (4.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(D = ad - bc\)</div>
+    <p class="from">It is the coefficient that remains after eliminating a letter. If it is zero we cannot divide. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(x = \frac{pd - bq}{D},\ y = \frac{aq - cp}{D}\)</div>
+    <p class="from">Elimination done once, with letters. (4.6)</p>
+  </div>
+  <div>
+    <div class="formula">Echelon form</div>
+    <p class="from">One unknown fewer in each row; work back up from the bottom. (4.7)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">8</span>Final test</h2>
+<p>Twelve exercises, closed book and no calculator, in 100 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 5 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises, which you can ask me for.</p>
+<ol class="exam">
+  <li><p>Solve \(\frac{2x + 1}{3} - \frac{x - 1}{2} = 2\).</p></li>
+  <li><p>In \(4x + 9 = 1\) the 9 “moves to the other side and changes sign”, while the 4 “goes underneath” without changing it. Explain what is really done in the two cases, and why the two numbers are treated differently.</p></li>
+  <li><p>Solve \(\frac{x + 1}{x - 2} = 2 + \frac{3}{x - 2}\). Explain where the number you find comes from.</p></li>
+  <li><p>Solve \(x(x - 4) = 3(x - 4)\). Which solution is lost by someone who divides by \(x - 4\)?</p></li>
+  <li><p>From \(I = \frac{V}{R + r}\) solve for \(R\), with the necessary conditions.</p></li>
+  <li><p>How many liters of a drink with 10% juice must be mixed with 6 liters of one with 30% to obtain one with 15%?</p></li>
+  <li><p>Solve the system and write the solution as an interval:</p>
+  \[ \begin{cases} \dfrac{x - 4}{3} \geq 2x - 3 \\[8pt] 2x + 5 > -1 \end{cases} \]</li>
+  <li><p>Prove that if \(a &lt; b\) and \(c &lt; 0\), then \(ca > cb\). An example is not enough.</p></li>
+  <li><p>Solve \(\frac{x + 5}{x - 1} \leq 4\).</p></li>
+  <li><p>Three adults and four teenagers spend €51 to enter an exhibition. Five adults and two teenagers spend €57. How much are the two tickets?</p></li>
+  <li><p>Solve by bringing the system to echelon form:</p>
+  \[ \begin{cases} x + y + z = 4 \\ 2x + y - z = 0 \\ x - 2y + 3z = 13 \end{cases} \]</li>
+  <li><p>How many solutions does the system have as \(k\) varies? Find them. What do the lines \(x + ky = 2\) have in common, in the plane?</p>
+  \[ \begin{cases} x + ky = 2 \\ 3x - 6y = 6 \end{cases} \]</li>
+</ol>
+<p>When you have finished the test, mark it with the <a href="{{SOLUZIONI}}">solutions</a>, which are on a separate page.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 4. The results of theory, exercises and test are checked by a program.</footer>

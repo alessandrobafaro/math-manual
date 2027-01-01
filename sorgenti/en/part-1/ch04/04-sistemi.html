@@ -1,0 +1,142 @@
+<section id="sistemi">
+<h2><span class="n">4</span>Linear systems</h2>
+
+<h3><span class="n">4.1</span>One condition, two unknowns</h3>
+<p>At the museum, two adults and three children pay €12. How much is an adult ticket? With \(x\) the price for adults and \(y\) the price for children, the condition is</p>
+\[ 2x + 3y = 12 \]
+<p>It is not enough to answer. If the adult ticket costs €3, the child ticket costs €2. If the first costs 6, the second is free. In general you can choose \(x\) as you like and obtain \(y = \frac{12 - 2x}{3}\). A solution here is not a number, it is an <strong>ordered pair</strong> \((x, y)\), and there are infinitely many pairs.</p>
+<p>The pairs can be drawn. A point in the plane is specified by two numbers: the first says how far to move horizontally, the second how far vertically. Chapter 8 builds this idea from scratch; here this is enough to see what happens.</p>
+<figure>
+<!--FIG:retta-->
+<figcaption>Each point is a pair that satisfies \(2x + 3y = 12\). The pairs are lined up: every time \(x\) grows by 3, \(y\) drops by 2, always in the same proportion. For the problem only the points with nonnegative prices count.</figcaption>
+</figure>
+<p>Another family, four adults and one child, pays €14. Now there are two conditions, and they must hold together:</p>
+\[ \begin{cases} 2x + 3y = 12 \\ 4x + y = 14 \end{cases} \]
+<p>This is a <strong>linear system</strong>: “linear” because the unknowns appear only to the first degree, with no products between them. Its solutions are the pairs that belong to both sets, that is, the intersection. In the plane it is the point the two lines have in common.</p>
+<figure>
+<!--FIG:incontro-->
+<figcaption>In blue the pairs that satisfy the first equation, in yellow those that satisfy the second. Only one pair lies on both lines: \((3, 2)\).</figcaption>
+</figure>
+<p>The drawing shows how many solutions to expect, but to find them precisely we need a calculation. All the methods have the same aim: to arrive at <strong>an equation with a single unknown</strong>, which is a problem already solved.</p>
+
+<h3><span class="n">4.2</span>Substitution</h3>
+<p>In the second equation \(y\) is almost isolated: \(y = 14 - 4x\). For every pair that solves the system, \(y\) and \(14 - 4x\) are the same number. So in the first equation we can put one in place of the other:</p>
+\[ \begin{aligned} 2x + 3(14 - 4x) &= 12 \\ 2x + 42 - 12x &= 12 \\ -10x &= -30 \\ x &= 3 \end{aligned} \]
+<p>Then we go back to the equation used to obtain \(y\): \(y = 14 - 12 = 2\). The solution is the pair \((3, 2)\): €3 for adults, €2 for children.</p>
+<p><strong>Check</strong> in both equations: \(6 + 6 = 12\) and \(12 + 2 = 14\).</p>
+<p>The new system, made of \(y = 14 - 4x\) and the equation obtained by substituting, is equivalent to the original one: putting \(y\) back in place of \(14 - 4x\) takes us back. This is why the equation used for the substitution must not be forgotten: it is part of the system.</p>
+<p>The method is convenient when a letter has coefficient 1 or \(-1\). Otherwise fractions appear.</p>
+
+<h3><span class="n">4.3</span>Elimination, and why two equations can be added</h3>
+<p>What sense does it make to add two equations? Take a pair \((x, y)\) that solves the system. For that pair \(4x + y\) and 14 are the same number. So adding \(4x + y\) to the left-hand side and 14 to the right-hand side is adding the same quantity to both sides: it is the first principle of equivalence.</p>
+<p>Can we go back? Yes, if the second equation has stayed in the system: just subtract it from the sum. If instead we keep only the sum, we lose a condition.</p>
+<div class="rule-box">
+  <p class="tag">Elimination</p>
+  \[ \begin{cases} A = B \\ C = D \end{cases} \;\Leftrightarrow\; \begin{cases} A + kC = B + kD \\ C = D \end{cases} \]
+  <p>A multiple of another equation may be added to an equation, provided that <strong>the other one stays in the system</strong>. An equation may also be multiplied by a nonzero number.</p>
+</div>
+<p>The multiple is chosen so as to make a letter disappear. To eliminate \(x\) we double the first equation, so that \(4x\) appears in both, and then subtract the second:</p>
+\[ \begin{array}{rcrcr} 4x &+& 6y &=& 24 \\ 4x &+& y &=& 14 \\ \hline & & 5y &=& 10 \end{array} \]
+<p>So \(y = 2\). To find \(x\) we can substitute, or repeat the process eliminating \(y\): three times the second minus the first gives \(10x = 30\), that is, \(x = 3\).</p>
+<figure>
+<!--FIG:fascio-->
+<figcaption>In blue and yellow the two lines of the system, and three more obtained by combining them. The sum of the two equations, \(6x + 4y = 26\), is the dashed line. They all pass through \((3, 2)\), because that pair satisfies every combination. Among all of them, elimination looks for the two simplest: \(y = 2\) and \(x = 3\).</figcaption>
+</figure>
+<p class="idea">Operations on the equations change the lines, not the point where they meet.</p>
+
+<h3><span class="n">4.4</span>Which method to choose</h3>
+<p>The methods are equivalences, so they all give the same answer. Only the effort differs. In every case, first remove brackets and denominators and write each equation as \(ax + by = c\).</p>
+<ul>
+  <li><strong>A letter has coefficient \(\pm 1\):</strong> substitution.</li>
+  <li><strong>Both equations give the same letter already isolated</strong>, such as \(y = 3x - 1\) and \(y = x + 5\): set the right-hand sides equal, \(3x - 1 = x + 5\). At school this is called the <strong>comparison</strong> method. It is substitution in a special case.</li>
+  <li><strong>In the other cases:</strong> elimination, which produces no fractions halfway through.</li>
+</ul>
+<p>An example of the last type:</p>
+\[ \begin{cases} 3x + 5y = 1 \\ 2x - 3y = 7 \end{cases} \]
+<p>To eliminate \(y\) we need opposite coefficients. The least common multiple of 5 and 3 is 15: multiply the first by 3, the second by 5, and add.</p>
+\[ \begin{array}{rcrcr} 9x &+& 15y &=& 3 \\ 10x &-& 15y &=& 35 \\ \hline 19x & & &=& 38 \end{array} \]
+<p>So \(x = 2\), and from the first equation \(6 + 5y = 1\), that is, \(y = -1\). The solution is \((2, -1)\). <strong>Check:</strong> \(6 - 5 = 1\) and \(4 + 3 = 7\).</p>
+
+<h3><span class="n">4.5</span>No solution, infinitely many solutions</h3>
+<p>Back to the museum, and let us change the second family: four adults and six children pay €18.</p>
+\[ \begin{cases} 2x + 3y = 12 \\ 4x + 6y = 18 \end{cases} \]
+<p>Doubling the first gives \(4x + 6y = 24\). Subtracting the second leaves \(0 = 6\), which is false. No pair can satisfy both equations, and the reason can be read in the data: a group twice as large should pay twice as much, €24. The system is <strong>inconsistent</strong>.</p>
+<p>If instead the double group pays exactly €24, we are left with \(0 = 0\). The second equation repeats the first and adds no information. The solutions are all the pairs that satisfy \(2x + 3y = 12\): the system is <strong>dependent</strong>.</p>
+<figure>
+<!--FIG:casi_rette-->
+<figcaption>On the left, two parallel lines: no point in common. On the right, the two equations describe the same line: every point on it is a solution.</figcaption>
+</figure>
+<p>“Infinitely many solutions” does not mean “any pair”: \((0, 0)\) will not do. The solutions are described with a parameter. Choosing \(x = 3t\), we obtain \(y = 4 - 2t\), and so</p>
+\[ S = \{ (3t,\ 4 - 2t) \mid t \in \mathbb{R} \} \]
+<p>For \(t = 0\), 1, 2 we get back \((0, 4)\), \((3, 2)\), \((6, 0)\).</p>
+<p>There are always only three possible cases: one solution, none, infinitely many. The reason is in section 1.4. Once a letter has been eliminated, what remains is an equation of the type \(ax = b\), which can behave only in those three ways. A linear system with exactly two solutions does not exist.</p>
+<p>The special case occurs when the left-hand sides are <strong>proportional</strong>, that is, one is obtained by multiplying the other by a number (the reason is in section 4.6). Then we look at the constant terms: if they are in the same ratio there are infinitely many solutions, otherwise there are none.</p>
+
+<h3><span class="n">4.6</span>Cramer's rule, and where \(ad - bc\) comes from</h3>
+<p>Instead of repeating elimination with different numbers, let us do it once with letters. Given the coefficients \(a, b, c, d\) and the constant terms \(p, q\):</p>
+\[ \begin{cases} ax + by = p \\ cx + dy = q \end{cases} \]
+<p>To eliminate \(y\), multiply each equation by the coefficient of \(y\) in the other one, the first by \(d\) and the second by \(b\), then subtract:</p>
+\[ \begin{array}{rcrcr} adx &+& bdy &=& pd \\ bcx &+& bdy &=& bq \\ \hline (ad - bc)\,x & & &=& pd - bq \end{array} \]
+<p>To eliminate \(x\), multiply the second by \(a\) and the first by \(c\), and subtract the first from the second:</p>
+\[ \begin{array}{rcrcr} acx &+& ady &=& aq \\ acx &+& bcy &=& cp \\ \hline & & (ad - bc)\,y &=& aq - cp \end{array} \]
+<p>In both cases the same number appears in front of the unknown, \(D = ad - bc\). It is called the <strong>determinant</strong> because it determines how many solutions there are. It is also written with the coefficients in a table: the product along one diagonal minus the product along the other.</p>
+<div class="rule-box">
+  <p class="tag">Cramer's rule</p>
+  \[ D = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc \]
+  <p>If \(D \neq 0\) the system has exactly one solution:</p>
+  \[ x = \frac{pd - bq}{ad - bc} \qquad y = \frac{aq - cp}{ad - bc} \]
+  <p>If \(D = 0\) the system is inconsistent or else has infinitely many solutions.</p>
+</div>
+<p>In the numerator of \(x\) there is \(\begin{vmatrix} p & b \\ q & d \end{vmatrix}\), in the numerator of \(y\) there is \(\begin{vmatrix} a & p \\ c & q \end{vmatrix}\): the constant terms take the place of the column of the unknown being sought. In the museum system \(D = 2 \cdot 1 - 3 \cdot 4 = -10\), and</p>
+\[ \begin{aligned} x &= \frac{12 \cdot 1 - 3 \cdot 14}{-10} = \frac{-30}{-10} = 3 \\[6pt] y &= \frac{2 \cdot 14 - 4 \cdot 12}{-10} = \frac{-20}{-10} = 2 \end{aligned} \]
+<p><strong>Is the proof complete?</strong> Not yet. So far we know that <em>if</em> a pair solves the system, then it is the one given by the formula: we multiplied by letters that may be zero, so the way back is not guaranteed. That the pair really is a solution can be seen by substituting it. For the first equation:</p>
+\[ \begin{aligned} & a \cdot \frac{pd - bq}{D} + b \cdot \frac{aq - cp}{D} \\[6pt] &= \frac{apd - abq + abq - bcp}{D} \\[6pt] &= \frac{p(ad - bc)}{D} = p \end{aligned} \]
+<p>For the second the calculation is the same.</p>
+<p><strong>And if \(D = 0\)?</strong> If there are no solutions there is nothing more to say. If there is one, \((x_0, y_0)\), there is also another: \((x_0 + b,\ y_0 - a)\). Indeed in the first equation we are adding \(ab - ba = 0\), and in the second \(cb - da = -D = 0\). Repeating the shift we find infinitely many. (If \(a\) and \(b\) are both zero the shift does not move anything: then use \((x_0 + d,\ y_0 - c)\). If all four coefficients are zero, the equations contain no unknowns and either all pairs work or none does.)</p>
+<p>This number also has a geometric meaning, which in Linear Algebra will become the center of the discussion.</p>
+<figure>
+<!--FIG:determinante-->
+<figcaption>Two arrows: the first goes \(a\) across and \(b\) up, the second \(c\) across and \(d\) up. From the rectangle with sides \(a + c\) and \(b + d\) we remove two rectangles \(bc\) (red), two triangles that together make \(ab\) (blue) and two that together make \(cd\) (yellow). What is left, the green parallelogram, has area \(ad - bc\).</figcaption>
+</figure>
+<p>The calculation is \((a + c)(b + d) - ab - cd - 2bc = ad - bc\). If the area is zero the two arrows are aligned, one is a multiple of the other: the left-hand sides are proportional. The calculation confirms it: if \(a \neq 0\) and we set \(k = \frac{c}{a}\), then \(c = ka\), and from \(ad = bc\) we get \(d = \frac{bc}{a} = kb\). (If \(a = 0\) and \(b \neq 0\), do the same with \(k = \frac{d}{b}\).) It is the special case of section 4.5, recognized by a single number. Swapping the two arrows changes the sign of the result, as in the museum system: the area is 10, the determinant \(-10\).</p>
+<p>With numbers, elimination is usually quicker. Cramer pays off when the coefficients contain letters, or when all you want to know is how many solutions there are.</p>
+
+<h3><span class="n">4.7</span>Three unknowns: eliminating step by step</h3>
+<p>Elimination also works with more unknowns. With three we need three conditions:</p>
+\[ \begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases} \]
+<p>The idea does not change: reduce the number of unknowns, one at a time. We use the first equation to remove \(x\) from the other two.</p>
+<ul>
+  <li>Second minus twice the first: \(-3y - z = -9\).</li>
+  <li>Third minus the first: \(y - 2z = -4\).</li>
+</ul>
+<p>The last two form a system with two unknowns. It is best to put first the one in which \(y\) has coefficient 1, and use it to remove \(y\) from the other: \(-3y - z = -9\) plus three times \(y - 2z = -4\) gives \(-7z = -21\). The system has become</p>
+\[ \begin{array}{rcrcrcr} x &+& y &+& z &=& 6 \\ & & y &-& 2z &=& -4 \\ & & &-& 7z &=& -21 \end{array} \]
+<p>A form like this is called <strong>echelon</strong> (staircase) form: each row has one unknown fewer than the one above. It is solved from the bottom, where there is only one unknown: \(z = 3\), then \(y = 2 \cdot 3 - 4 = 2\), then \(x = 6 - 2 - 3 = 1\).</p>
+<p><strong>Check:</strong> \(1 + 2 + 3 = 6\), \(2 - 2 + 3 = 3\), \(1 + 4 - 3 = 2\).</p>
+<div class="rule-box">
+  <p class="tag">Gaussian elimination</p>
+  <p>Three moves, all reversible: swap two equations; multiply one by a nonzero number; add to one a multiple of another.</p>
+  <p>With these moves we reach echelon form, and work back up from the last row.</p>
+</div>
+<p>The method does not depend on the number of unknowns. It carries the name of Gauss, and this is how computers solve systems with thousands of equations. Here too the special cases are recognized from the rows without unknowns: a row \(0 = 5\) says that the system is inconsistent; a row \(0 = 0\) says that one equation was superfluous, and if the others are not enough to fix all the unknowns, one stays free.</p>
+<p>With three unknowns an equation describes a plane in space, and the system looks for the point common to three planes: this is discussed in Chapter 14.</p>
+
+<h3><span class="n">4.8</span>Problems with two unknowns</h3>
+<p>When the text contains two unknown quantities, you can give both of them a name. Then you need two conditions, each bringing a new piece of information.</p>
+<p><strong>Sum and difference.</strong> A boat covers 24 km going with the current in 2 hours, and returns in 3. How fast does the boat go in still water, and how fast is the current?</p>
+<p>Let \(b\) and \(c\) be the two speeds in km/h. With the current they add, against it they subtract:</p>
+\[ \begin{cases} b + c = 12 \\ b - c = 8 \end{cases} \]
+<p>Adding, \(2b = 20\); subtracting, \(2c = 4\): the boat goes at 10 km/h, the current at 2. In general: two numbers with sum \(s\) and difference \(d\) are \(\frac{s + d}{2}\) and \(\frac{s - d}{2}\).</p>
+<p><strong>The digits of a number.</strong> A number has two digits, with sum 12. Swapping them increases the number by 18. With tens digit \(d\) and units digit \(u\) the number is \(10d + u\) (Chapter 2, section 1.4):</p>
+\[ \begin{cases} d + u = 12 \\ 10u + d = 10d + u + 18 \end{cases} \]
+<p>The second becomes \(9u - 9d = 18\), that is, \(u - d = 2\). Again sum and difference: \(u = 7\) and \(d = 5\). The number is 57, and indeed \(75 - 57 = 18\).</p>
+<p><strong>One unknown or two?</strong> The mixture of section 2.2 can also be written with two unknowns. If we need 450 g at 20%, and use \(x\) grams at 10% and \(y\) at 40%:</p>
+\[ \begin{cases} x + y = 450 \\ 0.10x + 0.40y = 90 \end{cases} \]
+<p>The solution is \((300, 150)\), the same as before. With two unknowns it is easier to write the equations, with one it is quicker to solve them: the substitution is done in your head, by writing \(450 - x\) in place of \(y\).</p>
+<div class="note">
+  <p class="tag">What is still open</p>
+  <p>That the pairs \((x, y)\) with \(ax + by = c\) form a line has been seen here in an example. The proof is in Chapter 8, part 2.</p>
+  <p>The determinant also exists for three or more unknowns, but the formula soon grows long. Its general construction, and a theory of systems with any number of equations, are in the Linear Algebra module of Part III.</p>
+  <p>The whole chapter rests on a few properties of numbers: you can add the opposite, you can multiply by the reciprocal if the number is not zero, the product of two positive numbers is positive. That the real numbers have them is proved in Chapter 22, by constructing them.</p>
+</div>
+</section>

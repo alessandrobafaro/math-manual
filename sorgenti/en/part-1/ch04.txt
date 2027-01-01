@@ -1,0 +1,626 @@
+1	Mathematics Manual · Part I · Chapter 4
+2	First degree
+3	“Move it to the other side and change the sign”, “divide by a negative and reverse the inequality”, “$1$ minus $2$”: three little rules to learn by heart. Behind them there is a single question: if I do this operation on both sides, can I get back?
+4	What it is for
+5	An equation is useful when we know what a number does, but not how much it is. You write down what you know and work on what you have written until the number is left on its own. An inequality does the same with conditions such as “at least” or “less than”. A system puts several conditions together.
+6	First degree is the case in which the method always gets to the end. That makes it the right place to understand the part that still matters later: which steps keep the solutions, which add new ones, which make some disappear.
+7	Where it is used later: equations of higher degree (Chapter 6) are brought back to this chapter through a product equal to zero, section 1.7; intersections of lines (Chapter 8) and the search for a parabola from three conditions (Chapter 9) are systems; domains of functions (Chapter 10) are inequalities; limits (Chapter 16) rest on the inequalities of part 3. In Part III linear systems become a whole subject, Linear Algebra.
+8	Prerequisites
+9	From [[Chapter 0]] you need the order of numbers and fractions. From [[Chapter 1]], “if and only if” (section 3.6) and intervals (1.5). From [[Chapter 2]], factoring. From [[Chapter 3]], restrictions, the values for which an expression exists. Then five questions. What counts is the why.
+10	Why can a term “move to the other side and change sign”, while a factor cannot?
+11	Why can dividing both sides by $1$ lose a solution?
+12	Why is the inequality reversed when you multiply it by a negative number?
+13	Why can you not, in $1$, multiply everything by $2$ and carry on?
+14	Where does $1$ come from, and what does it say when it equals zero?
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 1.3, 1.7, 3.2, 3.6 and 4.6.
+16	In this chapter
+17	[[Equations]]
+18	[[From words to equations]]
+19	[[Inequalities]]
+20	[[Linear systems]]
+21	[[Common mistakes]]
+22	[[Exercises]]
+23	[[Summary sheet]]
+24	[[Final test]]
+25	#Equations
+26	#A question, not a statement
+27	At a swimming pool, admission costs €5. With a membership card, which costs €12, each admission costs €2. After how many visits have you spent the same either way?
+28	For $1$ visits you pay $2$ euros without the card and $3$ with it. The question becomes
+29	This equality does not state that the two amounts are equal. It asks __when__ they are. It is a predicate (Chapter 1, section 3.1): once a value of $1$ is chosen, it becomes true or false.
+30	Number of visits on the horizontal axis, euros spent on the vertical one. In blue the cost without the card, in yellow the cost with it. The gap between the two starts at €12 and shrinks by €3 with each visit: it closes after 4.
+31	The letter whose value we are looking for is the **unknown**. The two expressions on either side of the equals sign are the **left-hand side** and the **right-hand side**. A **solution** is a number that, put in place of the unknown, makes the equality true: here 4, because $1$. To **solve** means to find them all, that is, to find the set $2$ of solutions. Here $3$.
+32	In Chapters 2 and 3 almost all the equalities were of another kind: $1$ is true for every $2$, it is an **identity**. Identities and equations are written the same way, but they serve different purposes.
+33	An identity lets you __rewrite__ an expression: the form changes, the value stays the same.
+34	An equation sets two different expressions side by side and asks for which numbers their values coincide.
+35	To solve, you do both things: you rewrite each side using identities, and you operate on the two sides together. The first move does not change the value of anything. The second does, and it needs a reason.
+36	#Equivalent equations
+37	$1$, $2$ and $3$ are three different equations with the same solutions. They are called **equivalent**. The last one can be read without any calculation. Solving means going from the first to the last while staying among equivalent equations all the way.
+38	Blue blocks: the unknown number $1$. Yellow block: the known number. The same weight, $2$, is taken from both pans; then one third of each pan is kept. The balance is not upset, and from each picture you can go back to the one before.
+39	The balance gives the idea but does not cover every case: there are no pans with $1$ on them. The argument that always holds is this one. Let us fix a value of $2$: the two sides become two numbers, $3$ and $4$.
+40	**Forward.** If $1$, they are the same number. Adding $2$ to the same number gives the same result: $3$. For the same reason $4$.
+41	**Back.** If $1$, add $2$ to both and you are back at $3$. If $4$, multiply by $5$ and you are back at $6$. But $7$ exists only if $8$ is not zero.
+42	Forward and back together make an “if and only if” (Chapter 1, section 3.6): for every $1$ the two equalities are both true or both false. So they have the same solutions.
+43	Principles of equivalence
+44	Subtracting is adding the opposite, dividing is multiplying by the reciprocal: they are already included.
+45	What breaks with $1$? The forward direction holds: from $2$ it follows that $3$. The way back does not. $4$ is true for every $5$, and no longer remembers anything about the original equation.
+46	A step keeps the solutions if it can be undone. Instead of asking “is this allowed?”, it is better to ask “can I get back?”.
+47	The term $1$ may also contain $2$: once $3$ is fixed, it is a number like any other. It must exist, though, and to multiply by it, it must not be zero. Sections 1.6 and 1.7 come out of these two conditions.
+48	#Solving means isolating the unknown
+49	Faced with $1$, the school rule says: “the $2$ moves to the other side and becomes $3$”. Let us see what really happens. To make the $4$ disappear, add 7 to both sides:
+50	On the left $1$ and $2$ cancel. On the right the $3$ stays. Someone who looks only at the first and last lines sees a $4$ vanish on one side and a $5$ appear on the other. But nothing has moved: 7 was added twice, and one of the two can no longer be seen.
+51	With $1$ it is the same. Take it away from both sides: $2$. Finally divide by 3: $3$. **Check** in the original equation: $4$ and $5$.
+52	Why does the 3 “go underneath” without changing sign? Because it is tied to $1$ by a multiplication, not by an addition. It is untied by the inverse operation, division, and the sign has nothing to do with it. In $2$ you divide by $3$, sign included: $4$.
+53	What the two little rules are short for
+54	“A **term** moves to the other side and changes sign”: its opposite is added to both sides.
+55	“A **factor** moves across and divides”: both sides are divided by that factor, which must not be zero.
+56	A term or factor __of the whole side__. In $1$ the 3 cannot move to the other side: it is not a term of the side, it is shut inside brackets multiplied by 2. First divide by 2, or else remove the brackets.
+57	In what order are the operations undone? In $1$ the $2$ has gone through three of them: $3$, then $4$, then $5$. You go back starting from the last one, like someone who takes off their shoes first and then their socks.
+58	Above, the operations in the order in which the left-hand side is calculated. Below, the inverse operations in the opposite order: from 13 you climb back to $1$.
+59	When $1$ appears more than once this route is not enough: first you have to gather it into one place. The complete procedure is:
+60	remove the brackets and combine like terms on each side;
+61	bring the terms with $1$ to one side and the numbers to the other;
+62	divide by the coefficient of $1$;
+63	check in the original equation.
+64	**Check:** $1$ and $2$.
+65	The check does not complete the argument: every step can be undone, so we already know that $1$ is a solution, and that it is the only one. The check is there to catch calculation errors.
+66	#One solution, none, all
+67	After combining terms, the equations seen so far take the form $1$. If $2$ is not zero we divide, and there is exactly one solution: $3$. In this case the equation is said to be **of the first degree**. But the terms with $4$ can also cancel out. Take
+68	Taking $1$ away from both sides leaves $2$. The $3$ is gone, and what remains is false. The steps were equivalences, so the original equation is false too, whatever $4$ is. There are no solutions: $5$, and the equation is called **inconsistent**.
+69	With $1$, on the other hand, we are left with $2$, which is true. So the first equality is also true for every $3$: $4$. It was an identity disguised as a question. Many books call it an **indeterminate** equation.
+70	The values of the two sides as $1$ varies: the left side in blue, the right side in yellow. If they grow at different rates they meet once. If they grow at the same rate the gap between them never changes: either it is always zero, or it never is.
+71	Solutions
+72	Why
+73	one, $1$
+74	we can divide by $1$
+75	none
+76	$1$ equals 0, never $2$
+77	all numbers
+78	$1$ is always true
+79	“The solution is zero” and “there are no solutions” are different answers. $1$ has one solution, the number 0: $2$. $3$ has none: $4$.
+80	#Numerical fractions
+81	The two principles are still enough when the coefficients are fractions:
+82	You could work with the fractions all the way through. It is more convenient to get rid of them at once, with the second principle: multiply both sides by a number that is a multiple of all the denominators. Any common multiple will do; the least one, 12, gives the smallest numbers.
+83	**Check:** $1$ and $2$.
+84	Two warnings. The fraction bar works like a pair of brackets: the minus sign in front of $1$ applies to the whole numerator, so the brackets must be written. And you multiply __every__ term, including those without a denominator.
+85	“Clearing the denominators” can be done only in an equation. In an expression on its own, such as $1$, multiplying by 4 would change its value: there is no second side changing along with the first. There you need a common denominator (Chapter 3, section 3.4).
+86	With decimals you do the same, multiplying by a power of 10. From $1$, times 100:
+87	#The unknown in the denominator
+88	Does anything change if $1$ is below the fraction bar?
+89	An equation of this kind is called a **rational equation**. The first thing to ask is where it makes sense: $1$ cannot be 2 or $2$, because a denominator would be zero (Chapter 3, section 1.2). Those two numbers cannot be solutions.
+90	Excluding them at the start also solves another difficulty. To clear the denominators we multiply by $1$, and the second principle requires that it not be zero. It is zero only for 2 and $2$, that is, for the values already excluded.
+91	11 is not among the excluded values, so it is the solution. **Check:** $1$ and $2$ are both $3$.
+92	Another case:
+93	The condition is $1$. Multiplying every term by $2$:
+94	3 was excluded, so it must be thrown out: $1$. Where did it come from? For $2$ the multiplication is by zero, which is exactly the case in which there is no way back. The equation without denominators has a solution that the original one cannot have.
+95	Rational equations
+96	The restrictions are half of the equation. The final comparison with the excluded values is not a check on the arithmetic: it is part of the solution.
+97	With several denominators, factor them and use the least common multiple, not the product of all of them. Here $1$, which already contains the other two:
+98	Conditions: $1$ and $2$. Multiplying by $3$ gives $4$, that is, $5$. The solution is $6$, which is allowed.
+99	Finally, even “all solutions” must be read together with the restrictions. $1$ becomes $2$, which is always true: but the solutions are all numbers except 2.
+100	#A product that equals zero
+101	$1$ is not of the first degree: expanding it, $2$ appears. Yet it can be solved at once, thanks to a property of zero (Chapter 2, section 6.1): a product is zero if and only if at least one of the factors is zero. Let us prove the two directions.
+102	**If one of the factors is zero, the product is zero.** We have to show that $1$. Since $2$, by the distributive property $3$. Taking $4$ away from both sides leaves $5$.
+103	**If the product is zero, at least one factor is zero.** By cases. If $1$ there is nothing more to say. If $2$, then $3$ exists, and multiplying $4$ by $5$ gives $6$.
+104	Zero product property
+105	With more than two factors the argument is repeated: a product is zero if and only if at least one of the factors is. So $1$ is equivalent to “$2$ or $3$”, and $4$. The “or” puts together the solutions of the individual factors.
+106	This explains why it pays to bring everything to one side and factor. It works in any degree, if you can find the factors:
+107	The solutions are $1$, $2$ and $3$.
+108	**The canceled factor.** Now an equation where one is tempted to simplify:
+109	Dividing by $1$ we find $2$, that is, $3$. But 3 is a solution too: with $4$ both sides equal 0. It was lost because for $5$ the division was by zero. If instead we bring everything to one side and factor out, nothing is lost:
+110	The same calculation with letters gives the rule for common factors, because $1$ is equivalent to $2$:
+111	Canceling a common factor
+112	The factor does not vanish: it becomes the second possibility.
+113	For a fraction there is a similar rule: $1$ if and only if $2$ __and__ $3$. Multiplying by $4$, which is not zero, leaves $5$.
+114	Here are the steps met so far, with what they do to the solutions.
+115	Operation on both sides
+116	Direction
+117	adding or subtracting the same quantity
+118	the same ones
+119	multiplying or dividing by a number other than 0
+120	multiplying by an expression that can be 0
+121	there may be more: compare them with the restrictions
+122	dividing by an expression that can be 0
+123	there may be fewer: the case 0 is treated separately
+124	squaring
+125	there may be more (Chapter 6)
+126	#Equations with other letters
+127	**Isolating a letter in a formula.** Degrees Fahrenheit are obtained from degrees Celsius with $1$. To go back, treat $2$ as the unknown and $3$ as a known number. The moves are the same:
+128	If the letter appears more than once, gather it by factoring it out. The surface area of a box with edges $1$, $2$, $3$ is $4$. To solve for $5$:
+129	The last step divides by $1$, which here is positive because $2$ and $3$ are lengths. With letters the question “am I dividing by zero?” must be asked every time, because the answer is not visible.
+130	**Discussing a parameter.** Sometimes the extra letter is a number that is fixed but not specified, and the solution depends on it. Let us solve for $1$:
+131	This is the form $1$ of section 1.4, with $2$. Before dividing we need to know whether it is zero, and it is for $3$ and for $4$. There are three cases.
+132	**$1$ and $2$.** We divide: $3$. One solution.
+133	**$1$.** The equation is $2$. Every number is a solution.
+134	**$1$.** The equation is $2$. No solution.
+135	This is what discussing means: listing the values of the parameter that make a step unlawful, and for each of them going back to look at the equation. Watch out for the last formula: $1$ for $2$ would give $3$, which is only one of the infinitely many solutions.
+136	#From words to equations
+137	#The same quantity written in two ways
+138	Faced with a problem, the hard part is not solving the equation, it is writing it. An equation says that two expressions have the same value. So you have to look in the text for **a quantity that can be written in two ways**.
+139	Anna is three times as old as Bruno. In 10 years she will be twice as old as he is. How old are they?
+140	**Unknown.** $1$ is Bruno's age today, in years.
+141	**The other quantities, written with $1$.** Anna today: $2$. In 10 years: Anna $3$, Bruno $4$.
+142	**One quantity, two ways.** Anna's age in 10 years is $1$, starting from her age today. And it is $2$, starting from Bruno's.
+143	Anna's age in 10 years, written in the two ways. The two bars are the same length. Removing the common pieces, $1$ and 10, leaves a block $2$ above and a 10 below.
+144	So $1$: Bruno is 10 and Anna is 30. **Check against the text:** 30 is three times 10; in 10 years they will be 40 and 20, and 40 is twice 20.
+145	Three things to keep in mind.
+146	**The unknown can be chosen in different ways.** If $1$ were Anna's age, Bruno's would be $2$ and the equation $3$. It gives $4$, the same answer with more awkward calculations. It is usually best to call $5$ the quantity on which the others depend.
+147	**The two sides measure the same thing.** Euros equal to euros, years equal to years. If there are kilometers on one side and hours on the other, the equation is wrong even before you solve it.
+148	**The check is made against the text**, not against the equation. If the equation translates the problem badly, its solution satisfies it all the same.
+149	#Motion, mixtures, work
+150	These three types of problem look different and have the same structure. There is a total quantity made of pieces, and each piece is a rate multiplied by how long it lasts.
+151	Rate
+152	For how long
+153	Quantity
+154	Motion
+155	km/h
+156	hours
+157	km
+158	Mixtures
+159	concentration
+160	grams of solution
+161	grams of salt
+162	Work
+163	part done in one hour
+164	part done
+165	Quantities add. Rates in general do not, as we saw with average speed (Chapter 0, section 5.5).
+166	**Motion.** Two stations are 380 km apart. At 9 a train leaves the first at 80 km/h. At 10 another leaves the second, heading toward the first, at 120 km/h. When do they meet?
+167	Let $1$ be the travel time of the first train, in hours, up to the meeting. The second has traveled one hour less, $2$. At the moment they meet, the two stretches covered, put together, make up the whole distance.
+168	At the moment of meeting, the two distances cover the 380 km without overlapping. To scale.
+169	Two and a half hours after 9: they meet at 11:30, 200 km from the first station. **Check:** $1$ and $2$, 380 in all.
+170	**Mixtures.** I have 300 g of a solution containing 10% salt. How many grams of a 40% solution must I add to get to 20%?
+171	The quantity to write in two ways is the salt. If I add $1$ grams, the salt is that of the two solutions added together; but it is also 20% of the mixture, which weighs $2$.
+172	Base: the grams of solution. Height: the concentration. The area is the salt. Mixing levels everything off at 20%: the piece sticking out on the right fills the gap on the left, so the two areas with the dashed red border are equal.
+173	The figure gives the same result by another route. The gap is $1$, the excess is $2$. They are equal if $3$: less is needed of the solution that is farther from the final concentration.
+174	**Work.** One tap fills a tank in 6 hours, a second one in 4 hours. The first is opened, and one hour later the second as well. How much longer does it take?
+175	Adding 6 and 4 makes no sense: together they must take less than 4 hours. What you add are the parts of the tank filled, that is, you switch to rates. In one hour the first fills $1$ of the tank, the second $2$. If $3$ is the number of hours with both open, the first works for $4$ hours.
+176	The same tank after 1, 2 and 3 hours, divided into twelfths. In one hour the first tap fills 2 of them (blue), the second 3 (yellow). After one hour alone and two together: $1$.
+177	The 1 on the right is the whole tank: it is the quantity written in the second way.
+178	#Does the solution of the equation answer the problem?
+179	The equation contains only part of what the text says. The rest (it is a whole number, it is positive, it does not exceed a certain limit) has to be checked afterwards.
+180	**A number that will not do.** In a parking lot there are 40 vehicles, cars and motorcycles, and 135 wheels. How many cars? With $1$ cars there are $2$ motorcycles:
+181	The equation has a solution, the problem does not. The reason could be seen beforehand: cars and motorcycles have an even number of wheels, so the total cannot be 135. Either the data are wrong, or there is a vehicle with three wheels.
+182	**A number that seems not to do.** A father is 44, his son is 16. In how many years will the father be three times as old as the son?
+183	A negative answer should not be thrown away at once: it has to be interpreted. “In $1$ years” means two years ago. Indeed they were 42 and 14. The answer is: it will not happen, it has already happened.
+184	The same $1$ would have to be discarded if $2$ were a length or a number of people. What decides is the meaning of the unknown, and that is why it must be written down at the start.
+185	In practice
+186	Write down what $1$ is and in what unit. Write the other quantities with $2$. Look for a quantity that can be written in two ways. Solve. Go back to the text: does the number make sense, does it satisfy every sentence, does it answer the question asked?
+187	#Inequalities
+188	#The solutions form an interval
+189	Back to the pool. The most useful question is not when the amounts are equal, it is when the card pays off:
+190	This is an **inequality** with an unknown, and it too is a question. The solutions are the numbers that make it true.
+191	The same two lines as in section 1.1. Where the blue one is above the yellow one, you spend more without the card. This happens for all values to the right of 4: at the bottom, on the number line, it is the green ray.
+192	A first-degree equation has one solution. A first-degree inequality has infinitely many, and they form an interval (Chapter 1, section 1.5): here $1$. With 4 visits the amounts are equal, so 4 is excluded. If the question were “$2$”, 4 would be included: $3$.
+193	The 4, that is, the solution of the equation, is the boundary between the numbers that work and those that do not. The problem adds that visits are whole numbers: the card pays off from 5 up.
+194	#Why the inequality reverses
+195	An inequality is solved like an equation, with steps that can be undone. But we need to understand which operations respect order.
+196	$1$ means that $2$ is to the left of $3$, that is, that the difference $4$ is positive. So it is enough to look at what happens to the difference.
+197	**Adding $1$ to both sides.** $2$. The difference is the same: the order stays. The whole line slides, nobody overtakes anybody.
+198	**Multiplying by $1$.** $2$. The number $3$ is positive, so the product has the sign of $4$. If $5$ is positive the difference stays positive: $6$. If $7$ is negative it becomes negative: $8$.
+199	Each number on the upper line goes to its product, below. Multiplying by 2, distances double and the order stays. Multiplying by $1$, all the arrows cross: every pair swaps places.
+200	Principles for inequalities
+201	They also hold with $1$. They are equivalences: to go back you multiply by $2$, which has the same sign as $3$.
+202	The inequality reverses only when you multiply or divide by a negative number. “Moving a term” is an addition, and never reverses it.
+203	If you wish, you can do without the rule. For $1$, add $2$ to both sides and subtract 12 from both, then divide by a positive number:
+204	It is the same result you get by dividing by $1$ and reversing the inequality, $2$. The rule is a shortcut for these two steps.
+205	#Solving an inequality
+206	Let us put the two principles together on a complete case:
+207	The procedure is the same as for equations. Multiply by 6, which is positive:
+208	Only the last step reverses the inequality, because it multiplies by $1$. $2$.
+209	**Check.** There are infinitely many solutions and they cannot all be tried. Three trials are enough:
+210	the boundary, $1$, must give equality: $2$;
+211	a number inside, for example 0, must give a true sentence: $1$;
+212	a number outside, for example $1$, must give a false one: $2$, which is not less than 1.
+213	The first catches calculation errors, the other two catch errors in the direction of the inequality.
+214	**When $1$ disappears.** From $2$ we are left with $3$, true: $4$. From $5$ we are left with $6$, false: $7$.
+215	**When the coefficient is a letter.** For $1$ it is not enough to know whether $2$ is zero: we need its sign.
+216	$1$: $2$, no solution.
+217	#Systems of inequalities
+218	A **system** requires several conditions to be true together. It is an “and”, so the set of solutions is the **intersection** (Chapter 1, section 3.2). It is written with a brace:
+219	The two inequalities are solved separately: $1$ and $2$.
+220	In blue the solutions of the first, in yellow those of the second. In green the numbers covered by both. Filled dot: endpoint included. Empty dot: excluded.
+221	$1$. If the two stretches do not overlap, as in “$2$ and $3$”, the system is inconsistent and $4$.
+222	A double inequality is a system written on one line. $1$ means $2$ and $3$. If $4$ is only in the middle, you can operate on the three parts together:
+223	#The sign of a product
+224	This inequality is not of the first degree, but it comes down to the first degree:
+225	There is no need to expand. A product of two numbers is positive when they have the same sign, and the sign of each factor is a first-degree inequality. There are two possibilities:
+226	both positive: $1$ and $2$, that is, $3$;
+227	both negative: $1$ and $2$, that is, $3$.
+228	Either the first __or__ the second will do: $1$.
+229	With three factors there are four combinations, with four factors eight. It is better to arrange the signs in a chart, which handles them all together. For
+230	we look for where each factor is positive:
+231	The three zeros, $1$, 1 and 4, divide the line into four stretches. Within a stretch no factor changes sign, so the product does not either.
+232	One row for each factor. In each column count the minus signs: if there is an even number of them the product is positive, if an odd number it is negative. The 0 marks where a factor vanishes.
+233	$1$. The zeros are included because the requirement is $2$; with $3$ they would be excluded.
+234	The third factor has first the plus and then the minus, because the coefficient of $1$ is negative. To avoid mistakes, solve “factor greater than zero” instead of relying on memory.
+235	The chart works only if there is a product on one side and zero on the other. It is the same situation as in section 1.7: from the signs of the factors you can tell whether a product is greater than 0, not whether it is greater than 5.
+236	#Rational inequalities
+237	Now the unknown is also in the denominator:
+238	Multiplying by $1$ we would get $2$, that is, $3$. But 0 is less than $4$ and is not a solution: $5$ is not greater than 3.
+239	The mistake is in the second principle. In an equation it is enough that $1$ not be zero. Here the sign matters too, and it changes with $2$: for some values the direction stays, for others it reverses. We can proceed by cases.
+240	**If $1$** we multiply by a positive number: $2$, that is, $3$. Together with the condition of the case: $4$.
+241	**If $1$** we multiply by a negative number: $2$, that is, $3$. With $4$ this is impossible.
+242	So $1$. The method is correct, but with more factors in the denominator the cases multiply. There is one that avoids them: bring everything to one side, reduce to a single fraction and study the sign.
+243	A fraction has the same sign as the product of numerator and denominator. Indeed $1$, and $2$ is positive if $3$: multiplying by $4$ never reverses the inequality. So we use the sign chart.
+244	Numerator positive for $1$, denominator positive for $2$. The cross indicates that for $3$ the fraction does not exist.
+245	We find again $1$.
+246	Rational inequalities
+247	Do not multiply by a denominator whose sign you do not know. Bring everything to one side, reduce to a single fraction, study the signs of numerator and denominator.
+248	With $1$ or $2$ the zeros of the numerator are included, those of the denominator **never**.
+249	With $1$ in place of $2$ the solution would be $3$: $4$, where the fraction is exactly 3, gets in, and 2, where it has no value, stays out.
+250	#Combining inequalities
+251	Later on, inequalities will also be used to estimate: knowing between which values two numbers lie, between which values does their sum lie, or their product? Some operations can be done side by side, others cannot.
+252	**Adding: yes.** If $1$ and $2$, then $3$. One step at a time: $4$, adding $5$ to the first; and $6$, adding $7$ to the second.
+253	**Subtracting: no.** $1$ and $2$, but $3$ is greater than $4$. Subtracting the larger number takes away more. First pass to the opposites, which swap places: from $5$ it follows that $6$, and adding we get $7$. For example, if $8$ and $9$, the difference $10$ lies between $11$ and $12$.
+254	**Multiplying: only between positive numbers.** If $1$ and $2$, then $3$. If the base of a rectangle measures between $4$ and $5$ m and the height between $6$ and $7$ m, the area lies between $8$ and $9$ m².
+255	**Squaring: only between nonnegative numbers.** There the order is preserved in both directions: $1$. The forward direction is the previous case with $2$ and $3$ (if $4$ it just says that $5$ is positive). For the way back: if we had $6$ we would have $7$. With negative numbers it does not work: $8$, but $9$.
+256	**Taking reciprocals: between positive numbers, the inequality reverses.** If $1$, dividing both sides by $2$, which is positive, leaves $3$. The larger the denominator, the smaller the fraction.
+257	Finally, a method for __proving__ an inequality: bring everything to one side and look at the sign. For example, for all $1$ and $2$ we have $3$, because the difference is a square:
+258	Equality holds only when $1$.
+259	#Linear systems
+260	#One condition, two unknowns
+261	At the museum, two adults and three children pay €12. How much is an adult ticket? With $1$ the price for adults and $2$ the price for children, the condition is
+262	It is not enough to answer. If the adult ticket costs €3, the child ticket costs €2. If the first costs 6, the second is free. In general you can choose $1$ as you like and obtain $2$. A solution here is not a number, it is an **ordered pair** $3$, and there are infinitely many pairs.
+263	The pairs can be drawn. A point in the plane is specified by two numbers: the first says how far to move horizontally, the second how far vertically. Chapter 8 builds this idea from scratch; here this is enough to see what happens.
+264	Each point is a pair that satisfies $1$. The pairs are lined up: every time $2$ grows by 3, $3$ drops by 2, always in the same proportion. For the problem only the points with nonnegative prices count.
+265	Another family, four adults and one child, pays €14. Now there are two conditions, and they must hold together:
+266	This is a **linear system**: “linear” because the unknowns appear only to the first degree, with no products between them. Its solutions are the pairs that belong to both sets, that is, the intersection. In the plane it is the point the two lines have in common.
+267	In blue the pairs that satisfy the first equation, in yellow those that satisfy the second. Only one pair lies on both lines: $1$.
+268	The drawing shows how many solutions to expect, but to find them precisely we need a calculation. All the methods have the same aim: to arrive at **an equation with a single unknown**, which is a problem already solved.
+269	#Substitution
+270	In the second equation $1$ is almost isolated: $2$. For every pair that solves the system, $3$ and $4$ are the same number. So in the first equation we can put one in place of the other:
+271	Then we go back to the equation used to obtain $1$: $2$. The solution is the pair $3$: €3 for adults, €2 for children.
+272	**Check** in both equations: $1$ and $2$.
+273	The new system, made of $1$ and the equation obtained by substituting, is equivalent to the original one: putting $2$ back in place of $3$ takes us back. This is why the equation used for the substitution must not be forgotten: it is part of the system.
+274	The method is convenient when a letter has coefficient 1 or $1$. Otherwise fractions appear.
+275	#Elimination, and why two equations can be added
+276	What sense does it make to add two equations? Take a pair $1$ that solves the system. For that pair $2$ and 14 are the same number. So adding $3$ to the left-hand side and 14 to the right-hand side is adding the same quantity to both sides: it is the first principle of equivalence.
+277	Can we go back? Yes, if the second equation has stayed in the system: just subtract it from the sum. If instead we keep only the sum, we lose a condition.
+278	Elimination
+279	A multiple of another equation may be added to an equation, provided that **the other one stays in the system**. An equation may also be multiplied by a nonzero number.
+280	The multiple is chosen so as to make a letter disappear. To eliminate $1$ we double the first equation, so that $2$ appears in both, and then subtract the second:
+281	So $1$. To find $2$ we can substitute, or repeat the process eliminating $3$: three times the second minus the first gives $4$, that is, $5$.
+282	In blue and yellow the two lines of the system, and three more obtained by combining them. The sum of the two equations, $1$, is the dashed line. They all pass through $2$, because that pair satisfies every combination. Among all of them, elimination looks for the two simplest: $3$ and $4$.
+283	Operations on the equations change the lines, not the point where they meet.
+284	#Which method to choose
+285	The methods are equivalences, so they all give the same answer. Only the effort differs. In every case, first remove brackets and denominators and write each equation as $1$.
+286	**A letter has coefficient $1$:** substitution.
+287	**Both equations give the same letter already isolated**, such as $1$ and $2$: set the right-hand sides equal, $3$. At school this is called the **comparison** method. It is substitution in a special case.
+288	**In the other cases:** elimination, which produces no fractions halfway through.
+289	An example of the last type:
+290	To eliminate $1$ we need opposite coefficients. The least common multiple of 5 and 3 is 15: multiply the first by 3, the second by 5, and add.
+291	So $1$, and from the first equation $2$, that is, $3$. The solution is $4$. **Check:** $5$ and $6$.
+292	#No solution, infinitely many solutions
+293	Back to the museum, and let us change the second family: four adults and six children pay €18.
+294	Doubling the first gives $1$. Subtracting the second leaves $2$, which is false. No pair can satisfy both equations, and the reason can be read in the data: a group twice as large should pay twice as much, €24. The system is **inconsistent**.
+295	If instead the double group pays exactly €24, we are left with $1$. The second equation repeats the first and adds no information. The solutions are all the pairs that satisfy $2$: the system is **dependent**.
+296	On the left, two parallel lines: no point in common. On the right, the two equations describe the same line: every point on it is a solution.
+297	“Infinitely many solutions” does not mean “any pair”: $1$ will not do. The solutions are described with a parameter. Choosing $2$, we obtain $3$, and so
+298	For $1$, 1, 2 we get back $2$, $3$, $4$.
+299	There are always only three possible cases: one solution, none, infinitely many. The reason is in section 1.4. Once a letter has been eliminated, what remains is an equation of the type $1$, which can behave only in those three ways. A linear system with exactly two solutions does not exist.
+300	The special case occurs when the left-hand sides are **proportional**, that is, one is obtained by multiplying the other by a number (the reason is in section 4.6). Then we look at the constant terms: if they are in the same ratio there are infinitely many solutions, otherwise there are none.
+301	#Cramer's rule, and where $1$ comes from
+302	Instead of repeating elimination with different numbers, let us do it once with letters. Given the coefficients $1$ and the constant terms $2$:
+303	To eliminate $1$, multiply each equation by the coefficient of $2$ in the other one, the first by $3$ and the second by $4$, then subtract:
+304	To eliminate $1$, multiply the second by $2$ and the first by $3$, and subtract the first from the second:
+305	In both cases the same number appears in front of the unknown, $1$. It is called the **determinant** because it determines how many solutions there are. It is also written with the coefficients in a table: the product along one diagonal minus the product along the other.
+306	Cramer's rule
+307	If $1$ the system has exactly one solution:
+308	If $1$ the system is inconsistent or else has infinitely many solutions.
+309	In the numerator of $1$ there is $2$, in the numerator of $3$ there is $4$: the constant terms take the place of the column of the unknown being sought. In the museum system $5$, and
+310	**Is the proof complete?** Not yet. So far we know that __if__ a pair solves the system, then it is the one given by the formula: we multiplied by letters that may be zero, so the way back is not guaranteed. That the pair really is a solution can be seen by substituting it. For the first equation:
+311	For the second the calculation is the same.
+312	**And if $1$?** If there are no solutions there is nothing more to say. If there is one, $2$, there is also another: $3$. Indeed in the first equation we are adding $4$, and in the second $5$. Repeating the shift we find infinitely many. (If $6$ and $7$ are both zero the shift does not move anything: then use $8$. If all four coefficients are zero, the equations contain no unknowns and either all pairs work or none does.)
+313	This number also has a geometric meaning, which in Linear Algebra will become the center of the discussion.
+314	Two arrows: the first goes $1$ across and $2$ up, the second $3$ across and $4$ up. From the rectangle with sides $5$ and $6$ we remove two rectangles $7$ (red), two triangles that together make $8$ (blue) and two that together make $9$ (yellow). What is left, the green parallelogram, has area $10$.
+315	The calculation is $1$. If the area is zero the two arrows are aligned, one is a multiple of the other: the left-hand sides are proportional. The calculation confirms it: if $2$ and we set $3$, then $4$, and from $5$ we get $6$. (If $7$ and $8$, do the same with $9$.) It is the special case of section 4.5, recognized by a single number. Swapping the two arrows changes the sign of the result, as in the museum system: the area is 10, the determinant $10$.
+316	With numbers, elimination is usually quicker. Cramer pays off when the coefficients contain letters, or when all you want to know is how many solutions there are.
+317	#Three unknowns: eliminating step by step
+318	Elimination also works with more unknowns. With three we need three conditions:
+319	The idea does not change: reduce the number of unknowns, one at a time. We use the first equation to remove $1$ from the other two.
+320	Second minus twice the first: $1$.
+321	Third minus the first: $1$.
+322	The last two form a system with two unknowns. It is best to put first the one in which $1$ has coefficient 1, and use it to remove $2$ from the other: $3$ plus three times $4$ gives $5$. The system has become
+323	A form like this is called **echelon** (staircase) form: each row has one unknown fewer than the one above. It is solved from the bottom, where there is only one unknown: $1$, then $2$, then $3$.
+324	**Check:** $1$, $2$, $3$.
+325	Gaussian elimination
+326	Three moves, all reversible: swap two equations; multiply one by a nonzero number; add to one a multiple of another.
+327	With these moves we reach echelon form, and work back up from the last row.
+328	The method does not depend on the number of unknowns. It carries the name of Gauss, and this is how computers solve systems with thousands of equations. Here too the special cases are recognized from the rows without unknowns: a row $1$ says that the system is inconsistent; a row $2$ says that one equation was superfluous, and if the others are not enough to fix all the unknowns, one stays free.
+329	With three unknowns an equation describes a plane in space, and the system looks for the point common to three planes: this is discussed in Chapter 14.
+330	#Problems with two unknowns
+331	When the text contains two unknown quantities, you can give both of them a name. Then you need two conditions, each bringing a new piece of information.
+332	**Sum and difference.** A boat covers 24 km going with the current in 2 hours, and returns in 3. How fast does the boat go in still water, and how fast is the current?
+333	Let $1$ and $2$ be the two speeds in km/h. With the current they add, against it they subtract:
+334	Adding, $1$; subtracting, $2$: the boat goes at 10 km/h, the current at 2. In general: two numbers with sum $3$ and difference $4$ are $5$ and $6$.
+335	**The digits of a number.** A number has two digits, with sum 12. Swapping them increases the number by 18. With tens digit $1$ and units digit $2$ the number is $3$ (Chapter 2, section 1.4):
+336	The second becomes $1$, that is, $2$. Again sum and difference: $3$ and $4$. The number is 57, and indeed $5$.
+337	**One unknown or two?** The mixture of section 2.2 can also be written with two unknowns. If we need 450 g at 20%, and use $1$ grams at 10% and $2$ at 40%:
+338	The solution is $1$, the same as before. With two unknowns it is easier to write the equations, with one it is quicker to solve them: the substitution is done in your head, by writing $2$ in place of $3$.
+339	What is still open
+340	That the pairs $1$ with $2$ form a line has been seen here in an example. The proof is in Chapter 8, part 2.
+341	The determinant also exists for three or more unknowns, but the formula soon grows long. Its general construction, and a theory of systems with any number of equations, are in the Linear Algebra module of Part III.
+342	The whole chapter rests on a few properties of numbers: you can add the opposite, you can multiply by the reciprocal if the number is not zero, the product of two positive numbers is positive. That the real numbers have them is proved in Chapter 22, by constructing them.
+343	#Common mistakes
+344	Subtracting instead of dividing
+345	Wrong
+346	$1$, so $2$
+347	Right
+348	$1$, so $2$
+349	How to notice: $1$. The 5 holds $2$ by a multiplication, and is untied by a division.
+350	Forgetting a term when clearing the denominators
+351	$1$, so $2$
+352	$1$, so $2$
+353	How to notice: the whole side is multiplied by 6, hence each of its terms. Test: $1$ and $2$.
+354	Losing the brackets hidden in the fraction bar
+355	$1$, so $2$
+356	$1$, that is, $2$ and $3$
+357	How to notice: the numerator has two terms, and the minus sign changes both.
+358	Dividing by the unknown
+359	$1$, so $2$ and $3$
+360	$1$, that is, $2$: the solutions are 0 and 7.
+361	How to notice: 0 satisfies the original equation. Every time you cancel a factor you have to ask when it is zero.
+362	Accepting an excluded value
+363	$1$, so $2$ and $3$
+364	The condition is $1$, so $2$.
+365	How to notice: with $1$ the left-hand side is $2$. The restrictions are written down before simplifying.
+366	Dividing by a negative number without reversing the inequality
+367	$1$, so $2$
+368	How to notice: 0 is greater than $1$, but $2$ is not greater than 6.
+369	Using the zero product property in inequalities
+370	$1$, so $2$ and $3$
+371	The two factors must have the same sign: $1$ or $2$.
+372	How to notice: with $1$ the product is $2$, positive. Two negatives work too.
+373	Multiplying an inequality by a denominator
+374	$1$, so $2$
+375	$1$, so $2$ or $3$
+376	How to notice: with $1$ we have $2$, true, and $3$ was not among the solutions.
+377	Reading $1$ as a solution
+378	From $1$ and $2$ we get $3$, so the solution is $4$.
+379	The two equations say the same thing. The solutions are all the pairs with $1$, that is, $2$.
+380	How to notice: $1$ in the first equation gives $2$.
+381	#Exercises
+382	Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A check is always available: substitute the result into the original requirement.
+383	Level 1: mechanical
+384	Solve $1$. Next to each line write whether you rewrote one side or operated on both, and how.
+385	Solution
+386	$1$: left-hand side rewritten, with the distributive property.
+387	$1$: left-hand side rewritten.
+388	$1$: $2$ added to both sides.
+389	$1$: both sides divided by 5.
+390	Check: $1$ and $2$.
+391	Solve $1$.
+392	Times 6: $1$. The 1 on the right has been multiplied too.
+393	$1$, so $2$.
+394	Check: $1$.
+395	Find the solution set:|a) $1$|b) $2$|c) $3$
+396	a) $1$, that is, $2$: false. $3$.
+397	b) $1$, so $2$. Dividing by $3$ we would get $4$, and the solution would be lost.
+398	c) $1$: always true. $2$.
+399	Solve:|a) $1$|b) $2$
+400	a) Conditions: $1$ and $2$. Times $3$: $4$, that is, $5$ and $6$. It is excluded: $7$.
+401	b) Conditions: $1$ and $2$. $3$, that is, $4$. The squares are removed from both sides: $5$ and $6$, allowed.
+402	Check: $1$ and $2$.
+403	Solve for the letter indicated, with the necessary conditions:|a) $1$ from $2$|b) $3$ from $4$
+404	a) $1$, then $2$, with $3$. So $4$.
+405	b) With $1$: $2$, that is, $3$. The $4$ appears twice: gather it, $5$, and factor it out, $6$.
+406	If $1$, $2$. If $3$ the equation is $4$: no $5$ gives 1 as a result.
+407	Solve $1$. Write the solution as an interval and check it with the boundary and with another number.
+408	$1$, so $2$. Divide by $3$ and the inequality reverses: $4$.
+409	Boundary: with $1$ both sides equal $2$. With 0: $3$, true.
+410	How many whole numbers satisfy the system?
+411	First: $1$, that is, $2$. Second: $3$, that is, $4$.
+412	$1$. The whole numbers go from $2$ to 5: there are 8 of them.
+413	Solve the system by elimination, then recover the solution with Cramer's rule.
+414	Twice the first is $1$, three times the second $2$. Subtracting the first from the second: $3$, that is, $4$. From the first equation $5$, so $6$.
+415	Cramer: $1$.
+416	Level 2: reasoning
+417	Put the right symbol between the two sentences, $1$, $2$ or $3$. Where it is not an equivalence, say which number makes the difference.|a) $4$ and $5$|b) $6$ and $7$|c) $8$ and $9$|d) $10$ and $11$
+418	a) $1$.
+419	b) $1$. 0 satisfies the first and not the second.
+420	c) $1$. The first has no solutions, because 1 is excluded. An implication whose hypothesis is always false is true. The converse is not: 1 satisfies the second and not the first.
+421	d) $1$: multiply by $2$ and reverse the inequality.
+422	Solve $1$. The left-hand side is $2$, the right-hand side $3$: what happens to someone who divides by $4$?
+423	$1$, that is, $2$, that is, $3$.
+424	$1$. Whoever divides by $2$ finds $3$ and loses $4$.
+425	Discuss the equation $2$ as $1$ varies. Is there a value of $3$ for which it is inconsistent?
+426	$1$, that is, $2$.
+427	If $1$ we divide: $2$, always the same number. If $3$ we have $4$: all numbers.
+428	It is never inconsistent: that would take a zero coefficient with a nonzero constant term, and here the two vanish together. Besides, with $1$ the two sides are $2$ and $3$: 1 is always a solution.
+429	If I buy 5 notebooks I have €3 left over. To buy 7 I am €1 short. How much does a notebook cost, and how much money do I have? What is the quantity written in two ways?
+430	The quantity is the money I have in my pocket. With $1$ the price of a notebook, it is $2$ and also $3$.
+431	$1$, so $2$. A notebook costs €2 and I have €13.
+432	At 8 a cyclist sets off at 18 km/h. At 9 a car leaves from the same point at 54 km/h, on the same road. At what time does it catch up with her, and at what distance? Then find the time again using only the difference of the speeds.
+433	When the car catches up with her, the two distances from the starting point are equal. With $1$ the hours the cyclist has traveled: $2$, that is, $3$ and $4$.
+434	At 9:30, after 27 km.
+435	At 9 the gap is 18 km. Each hour the car recovers $1$ of it. The gap vanishes in $2$ hours.
+436	How much water must be added to 500 g of a solution containing 12% salt to bring it down to 8%? What does not change during the operation?
+437	The salt does not change: it is 60 g before and after.
+438	$1$, so $2$ and $3$ g.
+439	In three exams I got 24, 26 and 27. The highest mark is 30. What mark do I need in the fourth exam to have an average of at least 26? And of at least 27?
+440	$1$ gives $2$, that is, $3$. Together with the condition $4$: a mark from 27 to 30.
+441	$1$ gives $2$. The inequality has infinitely many solutions, but none respects $3$: it cannot be done.
+442	To solve $1$ a friend divides by $2$ and finds $3$. Which numbers has he included by mistake, and why? Solve it correctly.
+443	For negative numbers the division should have reversed the inequality, and for 0 it cannot be done. So all the $1$ are wrong: with $2$ we would have $3$.
+444	Correctly: $1$. The factors must have opposite signs. $2$ and $3$ works; $4$ and $5$ together are impossible. $6$.
+445	Solve $1$. Watch the endpoints.
+446	Changing the sign of both sides: $1$. The numerator is positive for $2$, the denominator for $3$.
+447	The signs are the same to the left of $1$ and to the right of $2$: $3$.
+448	$1$ is included because there the fraction is exactly 2. $2$ is excluded because there it does not exist.
+449	For which values of $1$ and $2$ does the system have one solution, none, infinitely many?
+450	Twice the first is $1$. Subtracting it from the second leaves $2$.
+451	The unknown is $1$, and the cases are those of section 1.4:
+452	$1$: one solution, whatever $2$ is;
+453	$1$ and $2$: none;
+454	$1$ and $2$: infinitely many.
+455	With the determinant: $1$, which is zero precisely for $2$.
+456	Level 3: challenge
+457	Find a polynomial $1$ with $2$, $3$ and $4$. Why can there be no other?
+458	The three conditions are a system in the unknowns $1$:
+459	The first minus the third gives $1$, that is, $2$. What remains is $3$ and $4$: subtracting, $5$, so $6$ and $7$.
+460	It is unique because every step can be undone, so the system has this solution only. It can also be said with the identity principle (Chapter 2, section 5.6): two polynomials of degree at most 2 that agree at 3 points are equal.
+461	Two pumps together empty a tank in 6 hours. If the first works for 4 hours and the second for 9, the tank is emptied all the same. How long would each take on its own? Choose the unknowns well: with the times the system is not linear.
+462	The convenient unknowns are the rates: $1$ and $2$ are the parts of the tank emptied in one hour by the first and by the second pump.
+463	Three times the second minus twice the first eliminates $1$: $2$, that is, $3$. Then $4$, that is, $5$.
+464	On its own: 10 hours for the first, 15 for the second.
+465	With the times $1$ and $2$ we would have $3$. It is solved by setting $4$ and $5$, that is, by going back to the rates.
+466	In the system $1$, $2$ all the coefficients and constant terms are integers. Prove that if $3$ equals 1 or $4$, the solution is a pair of integers. Can the same happen if $5$?
+467	By Cramer's rule the solution exists, is unique, and is $1$, $2$. The numerators are integers, because they are sums and products of integers. Dividing by 1 or by $3$ leaves them integers.
+468	With $1$ it depends on the constant terms. In $2$, $3$ we have $4$ and $5$: with $6$ and $7$ the solution is $8$, with $9$ and $10$ it is $11$.
+469	So $1$ is a sufficient condition, not a necessary one (Chapter 1, section 3.5).
+470	Adding the same number to the top and the bottom changes a fraction: $1$ becomes $2$, $3$… Prove that if $4$ and $5$ the fraction increases:
+471	Bring everything to one side and look at the sign:
+472	$1$, $2$ and $3$ are positive by hypothesis, and $4$ is positive because $5$. The difference is positive.
+473	The same line also tells us the rest: if $1$ the fraction decreases, if $2$ it stays 1. Since $3$ and $4$ are in the same order as $5$ and $6$, the fraction always stays on the same side of 1: in every case it gets closer to it.
+474	#Summary sheet
+475	If the line under a rule no longer tells you anything, go back to the section indicated.
+476	You go back by adding $1$. This is what “moving across and changing sign” is. (1.2, 1.3)
+477	$1$, with $2$
+478	You go back with $1$, which does not exist for zero. (1.2)
+479	$1$: one, none, all
+480	It depends on whether $1$, then on whether $2$. (1.4)
+481	Denominators: times the LCM, every term
+482	It is the second principle. Only in equations, not in expressions. (1.5)
+483	$1$ and $2$
+484	The comparison with the excluded values is part of the solution. (1.6)
+485	$1$ or $2$
+486	If $1$ we multiply by $2$. (1.7)
+487	$1$ or $2$
+488	A canceled factor is a possible solution. (1.7)
+489	Parameter: when is the coefficient zero?
+490	For those values, look at the equation again. (1.8)
+491	Problems: one quantity, two ways
+492	Quantities add, rates do not. The check is made against the text. (2.1, 2.2, 2.3)
+493	$1$, with $2$
+494	$1$ has the sign of $2$: the line flips over. (3.2)
+495	System of inequalities: intersection
+496	It is an “and”. (3.4)
+497	Sign of a product: count the minus signs
+498	The product on one side, zero on the other. (3.5)
+499	Rational: everything to one side, then the sign
+500	The denominator may be negative, so do not multiply. (3.6)
+501	Only between positive numbers. Inequalities can be added, not subtracted. (3.7)
+502	Substitution
+503	For the solutions the two sides are the same number: they can be swapped in. (4.2)
+504	Adding an equation is adding the same quantity to both sides. The other equation stays. (4.3)
+505	$1$: none. $2$: infinitely many
+506	Parallel lines, coincident lines. (4.5)
+507	It is the coefficient that remains after eliminating a letter. If it is zero we cannot divide. (4.6)
+508	Elimination done once, with letters. (4.6)
+509	Echelon form
+510	One unknown fewer in each row; work back up from the bottom. (4.7)
+511	#Final test
+512	Twelve exercises, closed book and no calculator, in 100 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided equally. Where a reason is asked for, an answer without a reason is worth zero.
+513	**You move on to Chapter 5 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and take the test again with new exercises, which you can ask me for.
+514	Solve $1$.
+515	In $1$ the 9 “moves to the other side and changes sign”, while the 4 “goes underneath” without changing it. Explain what is really done in the two cases, and why the two numbers are treated differently.
+516	Solve $1$. Explain where the number you find comes from.
+517	Solve $1$. Which solution is lost by someone who divides by $2$?
+518	From $1$ solve for $2$, with the necessary conditions.
+519	How many liters of a drink with 10% juice must be mixed with 6 liters of one with 30% to obtain one with 15%?
+520	Solve the system and write the solution as an interval:
+521	Prove that if $1$ and $2$, then $3$. An example is not enough.
+522	Solve $1$.
+523	Three adults and four teenagers spend €51 to enter an exhibition. Five adults and two teenagers spend €57. How much are the two tickets?
+524	Solve by bringing the system to echelon form:
+525	How many solutions does the system have as $1$ varies? Find them. What do the lines $2$ have in common, in the plane?
+526	When you have finished the test, mark it with the [[solutions]], which are on a separate page.
+527	Mathematics Manual, Chapter 4. The results of theory, exercises and test are checked by a program.
+528	Final test solutions
+529	Open only after finishing the test. For each exercise you will find the solution and the section to review in case of a mistake.
+530	How to mark
+531	1 point per exercise, divided equally among the requests. Where a reason is asked for, no reason means no point. Pass mark: 10 out of 12.
+532	Times 6: $1$, that is, $2$ and $3$.
+533	Check: $1$.
+534	To review: 1.5. If you find 13 you wrote $1$: the brackets are missing. If you find $2$ you did not multiply the 2 on the right.
+535	The 9 is a term: 9 is subtracted from both sides. On the left it cancels, on the right $1$ appears. The $2$ on the right is the other half of the same operation.
+536	The 4 is a factor: both sides are divided by 4, and from $1$ we get $2$.
+537	They are treated differently because the 9 is tied by an addition and the 4 by a multiplication. Each is untied by the inverse operation.
+538	To review: 1.2 and 1.3. The answer must name an operation done on __both__ sides.
+539	Condition: $1$. Multiplying by $2$: $3$, that is, $4$ and $5$. It is excluded: $6$.
+540	The 2 appears because for $1$ we multiplied by zero, and that step cannot be undone: the new equation has a solution that the first one cannot have.
+541	To review: 1.6. Half a point for $1$, half for the explanation.
+542	$1$, so $2$. Dividing by $3$ loses 4.
+543	To review: 1.7.
+544	With $1$: $2$, then $3$ and $4$, with $5$.
+545	To review: 1.8. $1$ is also fine. Without the condition $2$, half a point.
+546	The juice written in two ways: $1$.
+547	$1$, so $2$ and $3$ liters.
+548	Check: 24 liters with $1$ of juice, that is, 15%.
+549	To review: 2.1 and 2.2. The most likely mistake is writing $1$ on the right-hand side, forgetting the 6 liters.
+550	First: $1$, that is, $2$ and $3$. Second: $4$, that is, $5$.
+551	To review: 3.3 and 3.4. If you find $1$ you did not reverse the inequality when dividing by $2$.
+552	$1$ means that $2$ is positive. The difference $3$ is equal to $4$: a negative times a positive, so it is negative. If $5$, then $6$, that is, $7$.
+553	To review: 3.2. Only numerical examples, or only “the rule says so”: zero points.
+554	The numerator is positive for $1$, the denominator for $2$. The fraction is positive between 1 and 3, negative outside.
+555	To review: 3.6. If you find only $1$ you multiplied by $2$. If you include 1 you forgot that the fraction does not exist there.
+556	$1$ and $2$. Twice the second minus the first: $3$, so $4$. Then $5$ and $6$.
+557	€9 for adults, €6 for teenagers. Check: $1$.
+558	To review: 4.3 and 4.8.
+559	Second minus twice the first: $1$. Third minus the first: $2$. The latter minus three times the former: $3$.
+560	From the bottom: $1$, $2$, $3$. The solution is $4$.
+561	To review: 4.7. The echelon form may come out differently, if the order of elimination changes; the solution may not.
+562	$1$, which is zero for $2$.
+563	If $1$ there is exactly one solution. Three times the first minus the second gives $2$, so $3$ and $4$: always $5$.
+564	If $1$ the second equation is three times the first: infinitely many solutions, the pairs $2$.
+565	The lines $1$ all pass through the point $2$, because with $3$ the parameter disappears.
+566	To review: 4.5 and 4.6, and the family of lines in the figure of 4.3.
+567	Mathematics Manual, Chapter 4, final test solutions. Results checked by a program.
+F1	Two lines starting from 0 and from 12. The vertical distance between them is 12, 9, 6, 3 for 0, 1, 2, 3 visits, and vanishes at 4 visits, where the amount spent is 20 euros.
+F2	visits
+F3	4 visits, €20
+F4	Three balanced scales. First five x blocks against two x blocks and a 12. Then three x blocks against 12. Then one x block against 4.
+F5	From x we go to x−3, to 2(x−3), to 2(x−3)+5 by subtracting 3, multiplying by 2, adding 5. Backwards from 13 we subtract 5, divide by 2, add 3: 13, 8, 4, 7.
+F6	forward: calculate
+F7	back: undo
+F8	Three graphs. Two lines crossing at a point; two parallel lines; two lines on top of each other.
+F9	one solution
+F10	none
+F11	all numbers
+F12	Two bars of equal length. Above: three x blocks and one 10 block. Below: two x blocks and two 10 blocks. Removing the common blocks leaves x above and 10 below.
+F13	in common: 2x + 10
+F14	A 380 km segment divided at the meeting point: 200 km covered by the first train, 180 by the second.
+F15	80 km/h for 2.5 hours
+F16	200 km
+F17	120 km/h for 1.5 hours
+F18	180 km
+F19	meeting, 11:30
+F20	leaves at 9
+F21	leaves at 10
+F22	Two rectangles side by side: base 300 and height 10 percent, base x and height 40 percent. A line at 20 percent: what sticks out above it on the second fills the gap above the first.
+F23	gap: 300 · 10
+F24	salt: 300 · 10%
+F25	x grams
+F26	Three tanks divided into 12 layers. After one hour 2 layers are full, after two hours 7, after three hours 12. In each hour 2 layers come from the first tap and, from the second hour on, 3 from the second.
+F27	after 1 hour
+F28	2 out of 12
+F29	after 2 hours
+F30	7 out of 12
+F31	after 3 hours
+F32	12 out of 12
+F33	The two cost lines. To the right of 4 the line 5x is above the line 2x+12. Below, on the number line, the stretch to the right of 4, with 4 excluded.
+F34	x &gt; 4
+F35	Two pairs of number lines. On the left 1 and 2 go to 2 and 4, in the same order. On the right they go to −2 and −4, in swapped order.
+F36	multiply by 2
+F37	multiply by −2
+F38	1 &lt; 2 becomes 2 &lt; 4
+F39	1 &lt; 2 becomes −2 &gt; −4
+F40	Three number lines. At the top the stretch to the right of −2, in the middle the stretch up to 3 included, at the bottom the common part: from −2 excluded to 3 included.
+F41	x &gt; −2
+F42	together
+F43	Sign chart for x+2, x−1 and 4−x on the four stretches separated by −2, 1 and 4. The product is positive to the left of −2 and between 1 and 4.
+F44	product
+F45	Sign chart for 7−2x and x−2 on the three stretches separated by 2 and 7/2. The fraction is positive only between 2 and 7/2, and at 2 it does not exist.
+F46	fraction
+F47	The pairs (0,4), (3,2), (6,0) and others lie on one line going down: every 3 units to the right it drops by 2.
+F48	Two lines in the plane, 2x+3y=12 and 4x+y=14. They meet at the point (3, 2).
+F49	Five lines all passing through (3, 2): the two of the system, their sum, the horizontal line y=2 and the vertical line x=3.
+F50	On the left two parallel lines with no points in common. On the right two lines on top of each other.
+F51	no solution
+F52	infinitely many solutions
+F53	A rectangle with sides a+c and b+d. Inside, the parallelogram built on the two arrows. Outside the parallelogram: two rectangles bc, two triangles each of area ab halved, two each of area cd halved.
+F54	bc
+F55	ab ÷ 2
+F56	cd ÷ 2
+F57	ad − bc
+T1	 if 
+T2	 and
