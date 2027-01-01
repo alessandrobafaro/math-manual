@@ -1,0 +1,337 @@
+<section id="errori">
+<h2><span class="n">4</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Moltiplicare radici di numeri negativi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sqrt{-4} \cdot \sqrt{-9} = \sqrt{36} = 6\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(2i \cdot 3i = 6i^2 = -6\)</p>
+    <p class="why">Come accorgersene: la regola \(\sqrt{a}\sqrt{b} = \sqrt{ab}\) vale per numeri non negativi. Prima si passa a \(i\), poi si calcola.</p>
+  </div>
+  <div class="err">
+    <h3>Mettere la \(i\) nel modulo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(|3 - 4i| = \sqrt{3^2 + (-4i)^2} = \sqrt{-7}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(|3 - 4i| = \sqrt{3^2 + (-4)^2} = 5\)</p>
+    <p class="why">Come accorgersene: il modulo è una lunghezza. I cateti sono i due numeri reali \(a\) e \(b\), senza \(i\).</p>
+  </div>
+  <div class="err">
+    <h3>Confondere \(z^2\) con \(|z|^2\)</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\((3 + 2i)^2 = 9 + 4 = 13\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\((3 + 2i)^2 = 9 + 12i - 4 = 5 + 12i\)</p>
+    <p class="why">Come accorgersene: 13 è \((3 + 2i)(3 - 2i)\), il prodotto per il coniugato. Elevare al quadrato raddoppia l'argomento, e \(3 + 2i\) non sta su un asse: il quadrato non può essere reale.</p>
+  </div>
+  <div class="err">
+    <h3>Fidarsi dell'arcotangente</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(-1 - i\) ha argomento \(\arctan 1 = \frac{\pi}{4}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>L'argomento è \(-\frac{3\pi}{4}\), cioè \(\frac{\pi}{4}\) meno mezzo giro.</p>
+    <p class="why">Come accorgersene: si segna il punto. \(-1 - i\) sta in basso a sinistra, la direzione \(\frac{\pi}{4}\) va in alto a destra.</p>
+  </div>
+  <div class="err">
+    <h3>Trattare come modulo un numero negativo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(-2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)\) ha argomento \(\frac{\pi}{3}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Ha modulo 2 e argomento \(\frac{\pi}{3} + \pi = \frac{4\pi}{3}\)</p>
+    <p class="why">Come accorgersene: un modulo è una distanza. Il meno davanti è mezzo giro in più.</p>
+  </div>
+  <div class="err">
+    <h3>Fermarsi alla prima radice</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(z^3 = 8\), quindi \(z = 2\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(z = 2\), \(z = -1 + i\sqrt{3}\), \(z = -1 - i\sqrt{3}\)</p>
+    <p class="why">Come accorgersene: in \(\mathbb{C}\) un'equazione di grado 3 ha tre soluzioni, contate con la molteplicità.</p>
+  </div>
+  <div class="err">
+    <h3>Coniugare quando i coefficienti non sono reali</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(z^2 - (4 + 3i)z + 1 + 5i = 0\) ha la soluzione \(3 + 2i\), quindi anche \(3 - 2i\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>L'altra soluzione è \(1 + i\)</p>
+    <p class="why">Come accorgersene: la somma delle soluzioni deve essere \(4 + 3i\), mentre due coniugate hanno somma reale.</p>
+  </div>
+  <div class="err">
+    <h3>Leggere il centro con il segno sbagliato</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(|z - 2 + i| = 3\) è una circonferenza di centro \(-2 + i\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(|z - (2 - i)| = 3\): il centro è \(2 - i\)</p>
+    <p class="why">Come accorgersene: nel centro l'espressione dentro il modulo vale 0. Si sostituisce e si controlla.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">5</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Un disegno del punto nel piano, anche approssimativo, evita metà degli errori.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Calcola:<br>a) \((4 - 3i) + (-1 + 5i)\)<br>b) \((4 - 3i)(2 + i)\)<br>c) \((1 - 2i)^2\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(3 + 2i\)</p>
+    <p>b) \(8 + 4i - 6i - 3i^2 = 11 - 2i\)</p>
+    <p>c) \(1 - 4i + 4i^2 = -3 - 4i\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Calcola \(i^{35}\), \(i^{-6}\) e \(i^{100} + i^{101} + i^{102} + i^{103}\). Perché la somma di quattro potenze consecutive di \(i\) viene sempre così?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(35 = 4 \cdot 8 + 3\), quindi \(i^{35} = i^3 = -i\). Aggiungendo 8 all'esponente, \(i^{-6} = i^2 = -1\).</p>
+    <p>La somma è \(1 + i - 1 - i = 0\). Quattro esponenti consecutivi danno tutti e quattro i resti, quindi le quattro direzioni del ciclo, che a due a due sono opposte.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Scrivi \(\dfrac{9 + 2i}{1 - 2i}\) nella forma \(a + bi\), e controlla.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si moltiplica sopra e sotto per \(1 + 2i\). Il denominatore è \(1 + 4 = 5\), il numeratore \(9 + 18i + 2i - 4 = 5 + 20i\).</p>
+    <p>Risultato: \(1 + 4i\). Controllo: \((1 + 4i)(1 - 2i) = 1 - 2i + 4i + 8 = 9 + 2i\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Trova modulo e argomento principale di:<br>a) \(-5i\)<br>b) \(-\sqrt{3} - i\)<br>c) \(4 + 3i\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Modulo 5, argomento \(-\frac{\pi}{2}\): il punto è sull'asse immaginario, in basso. Non serve nessuna formula.</p>
+    <p>b) Modulo \(\sqrt{3 + 1} = 2\). \(\cos\theta = -\frac{\sqrt{3}}{2}\) e \(\sin\theta = -\frac{1}{2}\): in basso a sinistra, \(-\frac{5\pi}{6}\).</p>
+    <p>c) Modulo 5, argomento \(\arctan\frac{3}{4} \approx 0{,}644\). Il punto è a destra, quindi non si aggiunge niente.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">\(z\) ha modulo 4 e argomento \(\frac{5\pi}{12}\), \(w\) ha modulo 2 e argomento \(\frac{\pi}{12}\). Scrivi \(zw\) e \(\dfrac{z}{w}\) nella forma \(a + bi\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(zw\) ha modulo 8 e argomento \(\frac{6\pi}{12} = \frac{\pi}{2}\): è \(8i\).</p>
+    <p>\(\frac{z}{w}\) ha modulo 2 e argomento \(\frac{4\pi}{12} = \frac{\pi}{3}\): è \(1 + i\sqrt{3}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Risolvi \(2z^2 - 2z + 5 = 0\) e controlla con somma e prodotto.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\Delta = 4 - 40 = -36\), con radici \(\pm 6i\). Quindi \(z = \frac{2 \pm 6i}{4} = \frac{1}{2} \pm \frac{3}{2}i\).</p>
+    <p>Somma 1, che è \(\frac{2}{2}\). Prodotto \(\frac{1}{4} + \frac{9}{4} = \frac{5}{2}\), che è \(\frac{c}{a}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Trova le radici quarte di \(-16\) e disegnale.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(-16\) ha modulo 16 e argomento \(\pi\). Le radici hanno modulo 2 e argomenti \(\frac{\pi}{4} + k \cdot \frac{\pi}{2}\).</p>
+    <p>Sono i quattro numeri \(\pm\sqrt{2} \pm i\sqrt{2}\), vertici di un quadrato. Nessuna è reale: \(x^4 = -16\) tra i reali non ha soluzioni.</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="8">Invece di \(i^2 = -1\), qualcuno aggiunge ai reali un numero \(j\) con \(j^2 = 1\), diverso da 1 e da \(-1\), e conserva le regole di calcolo. Calcola \((1 + j)(1 - j)\). Che cosa non si può più fare?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\((1 + j)(1 - j) = 1 - j^2 = 0\), ma nessuno dei due fattori è zero. La legge di annullamento del prodotto non vale più.</p>
+    <p>Di conseguenza non si può dividere per \(1 + j\): dividendo per \(1 + j\) si otterrebbe \(1 - j = 0\). Anche \(j\) si può costruire con le coppie senza contraddizioni. Ma le equazioni non si risolverebbero più scomponendo.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">\(5 = 2^2 + 1^2\) e \(13 = 3^2 + 2^2\). Usa i moduli di \(2 + i\), \(3 + 2i\) e \(3 - 2i\) per scrivere \(65 = 5 \cdot 13\) come somma di due quadrati in due modi diversi.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I quadrati dei moduli si moltiplicano. \((2 + i)(3 + 2i) = 4 + 7i\), quindi \(65 = 4^2 + 7^2\).</p>
+    <p>\((2 + i)(3 - 2i) = 8 - i\), quindi \(65 = 8^2 + 1^2\).</p>
+    <p>Il metodo vale sempre: il prodotto di due numeri che sono somme di due quadrati interi è ancora una somma di due quadrati interi.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Per ogni frase di' se è vera, falsa o senza significato.<br>a) \(|3 - 4i| &lt; 6\)<br>b) \(2i &lt; 3i\)<br>c) \(z^2 \geq 0\) per ogni \(z\) complesso<br>d) \(|z|^2 = z^2\) per ogni \(z\) complesso<br>e) \(\operatorname{Re} z \leq |z|\) per ogni \(z\) complesso</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Vera: confronta due reali, 5 e 6.</p>
+    <p>b) Senza significato: tra numeri non reali non c'è un ordine.</p>
+    <p>c) Senza significato in generale, perché \(z^2\) può non essere reale.</p>
+    <p>d) Falsa: con \(z = i\) si ha 1 a sinistra e \(-1\) a destra. L'uguaglianza giusta è \(|z|^2 = z\overline{z}\).</p>
+    <p>e) Vera: un cateto non supera l'ipotenusa. In calcolo, \(a \leq \sqrt{a^2} \leq \sqrt{a^2 + b^2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Due vertici consecutivi di un quadrato sono \(1 + i\) e \(4 + 2i\). Trova gli altri due senza usare rette né distanze. Quante soluzioni ci sono?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il lato è la freccia \((4 + 2i) - (1 + i) = 3 + i\). Il lato successivo è la stessa freccia girata di un quarto di giro: \(i(3 + i) = -1 + 3i\).</p>
+    <p>Si aggiunge ai due vertici: \(3 + 5i\) e \(4i\).</p>
+    <p>Girando dall'altra parte, cioè moltiplicando per \(-i\), si aggiunge \(1 - 3i\): \(5 - i\) e \(2 - 2i\). I quadrati sono due, uno per parte.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Per quali interi positivi \(n\) il numero \((\sqrt{3} + i)^n\) è reale? Qual è il più piccolo \(n\) per cui è reale e positivo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\sqrt{3} + i\) ha modulo 2 e argomento \(\frac{\pi}{6}\). La potenza ha argomento \(\frac{n\pi}{6}\), ed è reale quando questo è un multiplo di \(\pi\), cioè quando \(n\) è multiplo di 6.</p>
+    <p>Con \(n = 6\) l'argomento è \(\pi\), e il numero è \(-64\). È positivo la prima volta con \(n = 12\), dopo un giro intero: \(2^{12} = 4096\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Partendo da \(\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}\), scrivi \(\cos^3\theta\) come somma di coseni senza potenze.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con \(u = e^{i\theta}\) e \(v = e^{-i\theta}\) si ha \(uv = 1\), quindi \(u^2v = u\) e \(uv^2 = v\):</p>
+    \[ \begin{aligned} (u + v)^3 &= u^3 + 3u + 3v + v^3 \\ &= (u^3 + v^3) + 3(u + v) \\ &= 2\cos 3\theta + 6\cos\theta \end{aligned} \]
+    <p>Dividendo per \(2^3 = 8\): \(\cos^3\theta = \frac{\cos 3\theta + 3\cos\theta}{4}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">\(1 + 2i\) è radice di \(x^4 - 2x^3 + 3x^2 + 4x - 10\). Trova le altre tre radici e scomponi il polinomio in fattori reali.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I coefficienti sono reali, quindi anche \(1 - 2i\) è radice. Il fattore è \((x - 1)^2 + 4 = x^2 - 2x + 5\).</p>
+    <p>Dividendo si ottiene \(x^2 - 2\), con radici \(\sqrt{2}\) e \(-\sqrt{2}\).</p>
+    <p>In fattori reali: \((x^2 - 2x + 5)(x + \sqrt{2})(x - \sqrt{2})\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Che figura descrive ciascuna condizione?<br>a) \(|z - 2 + i| = 3\)<br>b) \(|z - 3| = 2|z|\)<br>c) \(|z - 2| + |z + 2| = 6\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Circonferenza di centro \(2 - i\) e raggio 3.</p>
+    <p>b) Non è nell'elenco, quindi si passa alle coordinate. Elevando al quadrato, \((x - 3)^2 + y^2 = 4x^2 + 4y^2\), cioè \(x^2 + y^2 + 2x - 3 = 0\). Completando il quadrato, \((x + 1)^2 + y^2 = 4\): circonferenza di centro \(-1\) e raggio 2.</p>
+    <p>c) Ellisse di fuochi \(2\) e \(-2\). La somma delle distanze è 6, quindi i semiassi sono 3 e \(\sqrt{9 - 4} = \sqrt{5}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Trova le radici quadrate di \(-5 + 12i\). Poi risolvi \(z^2 - 4z + 9 - 12i = 0\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con \(z = x + yi\): \(x^2 - y^2 = -5\), \(2xy = 12\), \(x^2 + y^2 = \sqrt{25 + 144} = 13\). Quindi \(x^2 = 4\), \(y^2 = 9\), con segni uguali: \(2 + 3i\) e \(-2 - 3i\).</p>
+    <p>L'equazione è \((z - 2)^2 = -5 + 12i\). Quindi \(z - 2 = \pm(2 + 3i)\), cioè \(z = 4 + 3i\) oppure \(z = -3i\). I coefficienti non sono tutti reali, e infatti le soluzioni non sono coniugate.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="17">Dimostra che \(\arctan 1 + \arctan 2 + \arctan 3 = \pi\), senza calcolatrice.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I tre angoli sono gli argomenti di \(1 + i\), \(1 + 2i\), \(1 + 3i\). La loro somma è un argomento del prodotto.</p>
+    <p>\((1 + i)(1 + 2i) = -1 + 3i\), e \((-1 + 3i)(1 + 3i) = -1 - 9 = -10\). È un reale negativo: la somma è \(\pi\), a meno di giri interi.</p>
+    <p>I giri vanno esclusi: ogni angolo sta tra 0 e \(\frac{\pi}{2}\), quindi la somma sta tra 0 e \(\frac{3\pi}{2}\), e lì dentro l'unico valore possibile è \(\pi\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Su due lati \(AB\) e \(AC\) di un triangolo qualunque si costruiscono due quadrati, all'esterno. \(D\) ed \(E\) sono i vertici dei quadrati vicini ad \(A\). Dimostra che \(BE\) e \(CD\) sono uguali e perpendicolari.</p>
+  <figure class="narrow">
+  <!--FIG:due_quadrati-->
+  <figcaption>I segmenti \(BE\), in rosso, e \(CD\), in verde.</figcaption>
+  </figure>
+  <details><summary>Soluzione</summary><div>
+    <p>Mettiamo l'origine in \(A\), e siano \(b\) e \(c\) i numeri complessi di \(B\) e \(C\). \(D\) si ottiene girando \(b\) di un quarto di giro in senso orario, \(E\) girando \(c\) in senso antiorario: \(D = -ib\), \(E = ic\).</p>
+    <p>La freccia da \(B\) a \(E\) è \(ic - b\). Quella da \(C\) a \(D\) è \(-ib - c\).</p>
+    <p>Ma \(i(ic - b) = -c - ib\): la seconda freccia è la prima moltiplicata per \(i\). Hanno la stessa lunghezza e sono perpendicolari.</p>
+    <p>Con la geometria del Capitolo 7 si dimostra girando di un quarto di giro il triangolo \(ABE\) intorno ad \(A\). Il calcolo fa la stessa cosa.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Trova il resto della divisione di \(x^{2026} + 3x^5 + 2\) per \(x^2 + 1\), senza dividere.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il resto ha la forma \(mx + q\), con \(m\) e \(q\) reali:</p>
+    \[ x^{2026} + 3x^5 + 2 = (x^2 + 1)Q(x) + mx + q \]
+    <p>Con \(x = i\) il divisore si annulla: \(i^{2026} + 3i^5 + 2 = mi + q\), cioè \(-1 + 3i + 2 = q + mi\).</p>
+    <p>Un'uguaglianza tra complessi ne vale due: \(q = 1\), \(m = 3\). Il resto è \(3x + 1\). Una sola sostituzione ha dato due coefficienti.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">In una circonferenza di raggio 1 è inscritto un poligono regolare di \(n\) lati. Si misurano le distanze da un vertice a tutti gli altri e si moltiplicano. Dimostra che il prodotto è \(n\), e controlla con l'esagono.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Mettiamo i vertici nelle radici dell'unità \(1, \zeta, \ldots, \zeta^{n-1}\), e scegliamo il vertice 1. Il prodotto delle distanze è \(|1 - \zeta| \cdot |1 - \zeta^2| \cdots |1 - \zeta^{n-1}|\).</p>
+    <p>\(x^n - 1\) ha come radici tutti i vertici, e coefficiente direttivo 1. Togliendo il fattore \(x - 1\):</p>
+    \[ \begin{aligned} & x^{n-1} + \ldots + x + 1 \\ &= (x - \zeta)(x - \zeta^2) \cdots (x - \zeta^{n-1}) \end{aligned} \]
+    <p>Con \(x = 1\) a sinistra si ha la somma di \(n\) volte 1, cioè \(n\). A destra c'è il prodotto cercato, senza i moduli. Il modulo di un prodotto è il prodotto dei moduli, e \(|n| = n\).</p>
+    <p>Esagono: due distanze 1, due \(\sqrt{3}\), una 2. Il prodotto è \(1 \cdot 3 \cdot 2 = 6\).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">6</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\((a, b)(c, d) = (ac - bd,\ ad + bc)\)</div>
+    <p class="from">L'unica moltiplicazione tra coppie che contiene i reali, un numero con quadrato \(-1\) e le regole di sempre. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(a + bi = c + di \Leftrightarrow a = c \ \land\ b = d\)</div>
+    <p class="from">Un'uguaglianza tra complessi ne vale due tra reali. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(1,\ i,\ -1,\ -i\)</div>
+    <p class="from">Le potenze di \(i\) si ripetono ogni quattro: conta il resto dell'esponente diviso 4. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z\overline{z} = |z|^2 = a^2 + b^2\)</div>
+    <p class="from">Differenza di quadrati in cui \(i^2\) cambia il segno. Per dividere si moltiplica sopra e sotto per il coniugato. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\overline{zw} = \overline{z}\,\overline{w} \qquad |zw| = |z||w|\)</div>
+    <p class="from">\(i\) e \(-i\) si possono scambiare; il modulo segue da \(z\overline{z}\). (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Niente \(&lt;\) in \(\mathbb{C}\)</div>
+    <p class="from">1 e \(-1\) sono tutti e due quadrati: non possono essere tutti e due positivi. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(|z - w|\)</div>
+    <p class="from">Distanza tra \(z\) e \(w\), per Pitagora. La somma è una freccia in fondo all'altra. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(z = r(\cos\theta + i\sin\theta)\)</div>
+    <p class="from">Coordinate polari. Prima si guarda dove sta il punto, poi si usa l'arcotangente. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(i^2 = -1\)</div>
+    <p class="from">Due quarti di giro fanno mezzo giro. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">Prodotto: moduli per moduli, argomenti sommati</div>
+    <p class="from">Il triangolo di \(w\) ingrandito e appoggiato su \(z\); in calcolo, le formule di addizione. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z^n = r^n(\cos n\theta + i\sin n\theta)\)</div>
+    <p class="from">La stessa rotazione ripetuta \(n\) volte. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">Radici ennesime: \(\frac{\varphi}{n} + k \cdot \frac{2\pi}{n}\)</div>
+    <p class="from">I giri interi, divisi per \(n\), diventano direzioni diverse: un poligono regolare. (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(e^{i\theta} = \cos\theta + i\sin\theta\)</div>
+    <p class="from">Una scrittura, per ora: gli argomenti si sommano come esponenti. Un interesse perpendicolare fa girare. (2.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(z = \dfrac{-b \pm \delta}{2a}\), con \(\delta^2 = \Delta\)</div>
+    <p class="from">Il completamento del quadrato usa solo le quattro operazioni. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">Grado \(n\): esattamente \(n\) radici</div>
+    <p class="from">Teorema fondamentale, poi Ruffini \(n\) volte. Si contano con la molteplicità. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Coefficienti reali: radici \(z\) e \(\overline{z}\)</div>
+    <p class="from">Coniugando \(P(z) = 0\) i coefficienti non cambiano. I fattori reali hanno grado 1 o 2. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z' = w + (z - w)(\cos\theta + i\sin\theta)\)</div>
+    <p class="from">Rotazione intorno a \(w\): si porta nell'origine, si ruota, si riporta. (3.4)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">7</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 14 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Calcola \((3 - 2i)^2 - (1 + i)(4 - i)\).</p></li>
+  <li><p>Scrivi \(\dfrac{3 + i}{1 + i} + i^{23}\) nella forma \(a + bi\).</p></li>
+  <li><p>I numeri complessi si definiscono come coppie di numeri reali. Come si moltiplicano due coppie? Quale coppia è \(i\)? Spiega perché in questo modo \(i^2 = -1\) non è un'ipotesi.</p></li>
+  <li><p>Un amico dice: «\(i\) non è zero, quindi sarà positivo o negativo». Spiega perché nessuna delle due risposte è possibile.</p></li>
+  <li><p>Scrivi in forma trigonometrica \(z = -2 + 2i\sqrt{3}\). Poi calcola \(z^3\).</p></li>
+  <li><p>Che movimento del piano è la moltiplicazione per \(1 + i\)? Trova le immagini dei vertici del triangolo \(0\), \(2\), \(2 + i\), e disegna i due triangoli. Di quanto cresce l'area?</p></li>
+  <li><p>Trova tutte le soluzioni di \(z^3 = -27i\), nella forma \(a + bi\).</p></li>
+  <li><p>Risolvi \(z^4 + 3z^2 - 4 = 0\) in \(\mathbb{C}\). Poi scomponi \(x^4 + 3x^2 - 4\) in fattori reali.</p></li>
+  <li><p>Scrivi il polinomio a coefficienti reali di grado più basso, con coefficiente direttivo 1, che ha tra le radici 3 e \(1 - i\). Perché non basta il grado 2?</p></li>
+  <li><p>Che insieme del piano descrive ciascuna condizione?<br>a) \(|z - 1| = |z + i|\), con l'equazione in \(x\) e \(y\)<br>b) \(1 \leq |z - 2i| \leq 3\)</p></li>
+  <li><p>«\(\sqrt{-4} \cdot \sqrt{-25} = \sqrt{100} = 10\).» Qual è il passaggio non lecito, e perché? Qual è il prodotto di \(2i\) e \(5i\)?</p></li>
+  <li><p>Per \(x^3 = 6x + 4\) cerca \(x = u + v\) con \(uv = 2\) e \(u^3 + v^3 = 4\). Trova \(u^3\) e \(v^3\), controlla che \((-1 + i)^3\) è uno dei due, e ricava una soluzione dell'equazione. Poi trova le altre due.</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 13. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

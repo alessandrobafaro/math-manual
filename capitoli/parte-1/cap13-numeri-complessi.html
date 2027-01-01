@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="it" data-radice="../../" data-cap="c13">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capitolo 13 Numeri complessi</title>
+<meta name="claude:search" content="Capitolo 13 di un manuale di matematica in italiano: numeri complessi come coppie di numeri reali, coniugato e modulo, piano complesso, forma trigonometrica, prodotto come rotazione, formula di De Moivre, radici ennesime, teorema fondamentale dell'algebra. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Stile comune a tutte le pagine del manuale.
+   Layout: una sola colonna di lettura; ogni figura sta subito dopo la frase che la annuncia.
+   Colori dei pezzi nelle figure: f1 blu, f2 giallo, f3 rosso, f4 verde. Lo stesso oggetto
+   tiene lo stesso colore in tutto il capitolo. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f6f8fc;
+  --paper: #ffffff;
+  --ink: #1b2536;
+  --muted: #566275;
+  --rule: #d3dbe8;
+  --grid: #e1e8f3;
+  --accent: #2446c9;
+  --f1-fill: #cfdcff; --f1-line: #2446c9;
+  --f2-fill: #ffe2a3; --f2-line: #9a6100;
+  --f3-fill: #ffc9c4; --f3-line: #bf3327;
+  --f4-fill: #c5ecd6; --f4-line: #1a7449;
+  --ok: #1a7449;
+  --bad: #bf3327;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+    --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+    --f1-fill: #24356e; --f1-line: #93abff;
+    --f2-fill: #574112; --f2-line: #f0bd55;
+    --f3-fill: #5c2522; --f3-line: #ff9288;
+    --f4-fill: #1b5a3c; --f4-line: #63d39d;
+    --ok: #63d39d; --bad: #ff9288;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --paper: #171d28; --ink: #e6ebf4; --muted: #9ba7b9;
+  --rule: #2d3646; --grid: #222b3a; --accent: #93abff;
+  --f1-fill: #24356e; --f1-line: #93abff;
+  --f2-fill: #574112; --f2-line: #f0bd55;
+  --f3-fill: #5c2522; --f3-line: #ff9288;
+  --f4-fill: #1b5a3c; --f4-line: #63d39d;
+  --ok: #63d39d; --bad: #ff9288;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.1rem; }
+.page > *, section > * { margin: 0; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.eyebrow {
+  font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.55rem; font-weight: 700; margin-top: 2.2rem !important;
+  padding-top: 1.4rem; border-top: 1px solid var(--rule);
+}
+h2 .n, h3 .n { color: var(--accent); margin-right: 0.45em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1rem !important; }
+h4 { font-size: 1rem; font-weight: 700; }
+.lead { font-size: 1.15rem; }
+strong { font-weight: 600; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; }
+li > ul, li > ol { margin-top: 0.35rem; }
+
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.3em 0 !important; padding: 0.15em 0; font-size: 1.1em; }
+
+/* Riquadri */
+.note, .rule-box {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.note > *, .rule-box > * { margin: 0; min-width: 0; }
+.rule-box { border-color: var(--accent); }
+.tag {
+  font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.idea { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.08rem; }
+.why { font-size: 0.95rem; color: var(--muted); }
+
+/* Indice del capitolo */
+.toc { font-family: var(--font-ui); columns: 2 14rem; column-gap: 2rem; display: block; padding-left: 1.4rem; }
+.toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+
+/* Figure */
+figure { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin: 0.3rem 0 !important; }
+figure > svg { width: 100%; max-width: 28rem; height: auto; display: block; }
+figure.wide > svg { max-width: 36rem; }
+figure.narrow > svg { max-width: 20rem; }
+figcaption { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); text-align: center; max-width: 34rem; line-height: 1.4; }
+svg text { font-family: var(--font-ui); font-size: 13px; fill: var(--ink); }
+svg text.v { font-family: var(--font-body); font-style: italic; font-size: 15px; }
+svg text.big { font-size: 16px; font-weight: 700; }
+svg text.small { font-size: 11px; fill: var(--muted); }
+svg text.tiny { font-size: 10px; fill: var(--muted); }
+svg text.t1 { fill: var(--f1-line); font-weight: 700; }
+svg text.t2 { fill: var(--f2-line); font-weight: 700; }
+svg text.t3 { fill: var(--f3-line); font-weight: 700; }
+svg text.t4 { fill: var(--f4-line); font-weight: 700; }
+.f0 { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.f1 { fill: var(--f1-fill); stroke: var(--f1-line); stroke-width: 1.4; }
+.f2 { fill: var(--f2-fill); stroke: var(--f2-line); stroke-width: 1.4; }
+.f3 { fill: var(--f3-fill); stroke: var(--f3-line); stroke-width: 1.4; }
+.f4 { fill: var(--f4-fill); stroke: var(--f4-line); stroke-width: 1.4; }
+.hole { fill: none; stroke: var(--f3-line); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cells { stroke: var(--ink); stroke-width: 0.6; opacity: 0.3; fill: none; }
+.tick { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fracbar { stroke: var(--ink); stroke-width: 1; fill: none; }
+.axis { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.gridline { stroke: var(--grid); stroke-width: 1; fill: none; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.curve { stroke: var(--f1-line); stroke-width: 2.2; fill: none; }
+.arc { stroke: var(--f2-line); stroke-width: 1.6; fill: none; }
+.arc1 { stroke: var(--f1-line); stroke-width: 1.6; fill: none; }
+.arc3 { stroke: var(--f3-line); stroke-width: 1.6; fill: none; }
+.arrowhead { fill: var(--f2-line); }
+.arrowhead1 { fill: var(--f1-line); }
+.arrowhead3 { fill: var(--f3-line); }
+.band { stroke: var(--f2-line); stroke-width: 4; fill: none; }
+.pt { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.pt1 { fill: var(--f1-line); stroke: var(--paper); stroke-width: 1.5; }
+.pt3 { fill: var(--f3-line); stroke: var(--paper); stroke-width: 1.5; }
+
+/* Passi con numeri e lettere affiancati */
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 0.9rem; }
+.steps > li {
+  counter-increment: s; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0;
+}
+.steps > li > * { margin: 0; }
+.steps .what::before { content: "Passo " counter(s) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+.pair > div { min-width: 0; overflow-x: auto; }
+.pair .k { display: block; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 34rem) { .pair { grid-template-columns: 1fr; } }
+
+/* Tabelle */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 0.95rem; margin: 0 auto; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.7rem; text-align: center; }
+th { background: var(--paper); font-weight: 700; }
+td.hl1 { background: var(--f1-fill); }
+td.hl2 { background: var(--f2-fill); }
+td.hl3 { background: var(--f3-fill); }
+
+/* Errori tipici */
+.errors { display: flex; flex-direction: column; gap: 0.9rem; }
+.err { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.err > * { margin: 0; min-width: 0; }
+.err h3 { margin-top: 0 !important; font-size: 1.05rem; }
+.verdict { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.verdict.no { color: var(--bad); }
+.verdict.yes { color: var(--ok); }
+.err .row { overflow-x: auto; }
+
+/* Esercizi */
+.ex { display: flex; flex-direction: column; gap: 0.5rem; }
+.ex > * { margin: 0; min-width: 0; }
+.ex .q::before { content: attr(data-n) ". "; font-family: var(--font-ui); font-weight: 700; color: var(--accent); }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 1rem; }
+summary { font-family: var(--font-ui); font-weight: 500; cursor: pointer; color: var(--accent); }
+details > div { display: flex; flex-direction: column; gap: 0.55rem; padding-top: 0.6rem; }
+details > div > * { margin: 0; min-width: 0; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Scheda di sintesi */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.sheet > div { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.sheet > div > * { margin: 0; min-width: 0; }
+.sheet .from { font-size: 0.9rem; color: var(--muted); }
+.sheet .formula { overflow-x: auto; }
+
+/* Verifica */
+.exam { counter-reset: e; list-style: none; padding: 0; gap: 0.9rem; }
+.exam > li { counter-increment: e; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.exam > li > * { margin: 0; min-width: 0; }
+.exam > li::before { content: "Esercizio " counter(e); font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+footer { margin-top: 2rem !important; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); }
+
+/* Classi usate dal Capitolo 1: diagrammi di Venn, alberi, intervalli */
+.res { fill: var(--f4-fill); stroke: none; }
+.ca, .cb, .cc { fill: none; stroke-width: 1.8; }
+.ca { stroke: var(--f1-line); }
+.cb { stroke: var(--f2-line); }
+.cc { stroke: var(--f4-line); }
+.ramo_si { stroke: var(--f1-line); stroke-width: 1.6; }
+.ramo_no { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.band4 { stroke: var(--f4-line); stroke-width: 4; }
+.band3 { stroke: var(--f3-line); stroke-width: 4; }
+.pieno4 { fill: var(--f4-line); stroke: var(--f4-line); stroke-width: 2; }
+.vuoto4 { fill: var(--bg); stroke: var(--f4-line); stroke-width: 2; }
+.pieno3 { fill: var(--f3-line); stroke: var(--f3-line); stroke-width: 2; }
+.vuoto3 { fill: var(--bg); stroke: var(--f3-line); stroke-width: 2; }
+.grigio { fill: var(--muted); }
+.pt2, .p2 { fill: var(--f2-line); }
+.p1 { fill: var(--f1-line); }
+svg text.ins { fill: var(--ink); }
+td.no { background: var(--f3-fill); font-weight: 700; }
+td.si { background: var(--f4-fill); font-weight: 700; }
+td.l { text-align: left; }
+
+/* Progressi: striscia in alto, casella in fondo a ogni paragrafo */
+.avanza {
+  position: sticky; top: 0; z-index: 5; max-width: 42rem; margin: -2.5rem auto 1.6rem; padding: 0.55rem 0;
+  display: flex; align-items: center; gap: 0.9rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui); font-size: 0.88rem; line-height: 1.3;
+}
+.avanza .cifra { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.binario { flex: 1; min-width: 2rem; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.binario > i { display: block; height: 100%; width: 0; background: var(--ok); }
+html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0px)); }
+.fatto {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.3rem 0.8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper);
+  font-family: var(--font-ui); font-size: 0.92rem; font-weight: 500;
+}
+.fatto input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--ok); }
+.fatto .peso { margin-left: auto; font-weight: 400; font-size: 0.82rem; color: var(--muted); text-align: right; }
+.fatto:has(input:checked) { border-color: var(--ok); color: var(--ok); }
+.toc .parziale { color: var(--muted); font-size: 0.85em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
+.toc .parziale.tutto { color: var(--ok); font-weight: 700; }
+.seguente { font-family: var(--font-ui); }
+@media print { .avanza, .fatto { display: none; } }
+
+/* Curve di altri colori, per i grafici */
+.curve2 { stroke: var(--f2-line); stroke-width: 2.2; fill: none; }
+.curve3 { stroke: var(--f3-line); stroke-width: 2.2; fill: none; }
+.curve4 { stroke: var(--f4-line); stroke-width: 2.2; fill: none; }
+.tratt { stroke-dasharray: 6 5; }
+.pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
+.segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+/* Capitolo 13: frecce e punti verdi per i risultati */
+.arc4 { stroke: var(--f4-line); stroke-width: 1.6; fill: none; }
+.arrowhead4 { fill: var(--f4-line); }
+.pt2 { fill: var(--f2-line); stroke: var(--paper); stroke-width: 1.5; }
+.lieve { fill: var(--f1-fill); opacity: 0.55; stroke: none; }
+.disco { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        /* Tiene la punteggiatura attaccata alla formula. */
+        document.querySelectorAll('mjx-container:not([display="true"])').forEach(function (m) {
+          var n = m.nextSibling;
+          var hit = n && n.nodeType === 3 && n.data.match(/^[.,;:?!)»”’]+/);
+          var q = m.previousSibling;
+          var apre = q && q.nodeType === 3 && /[«“(]$/.test(q.data);
+          if (!hit && !apre) return;
+          var s = document.createElement('span');
+          s.style.whiteSpace = 'nowrap';
+          m.parentNode.insertBefore(s, m);
+          if (apre) { s.appendChild(document.createTextNode(q.data.slice(-1))); q.data = q.data.slice(0, -1); }
+          s.appendChild(m);
+          if (hit) { s.appendChild(document.createTextNode(hit[0])); n.data = n.data.slice(hit[0].length); }
+        });
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<nav class="avanza"><a href="../../index.html">Programma</a><span class="binario"><i id="p-cap-barra"></i></span><span id="p-cap" class="cifra"></span></nav>
+<main class="page">
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 13</p>
+<h1>Numeri complessi</h1>
+
+<p class="lead">«\(i\) è la radice di \(-1\)»: detto così sembra un trucco. Un numero complesso è una coppia di numeri reali, cioè un punto del piano, e la novità è tutta nel modo di moltiplicare due punti. Con quella moltiplicazione \(i^2 = -1\) dice una cosa concreta: due quarti di giro fanno mezzo giro.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Nel Capitolo 6 un'equazione di secondo grado con discriminante negativo non ha soluzioni. La risposta è corretta, ma per le equazioni di terzo grado porta a un vicolo cieco: un metodo che passa per la radice di un numero negativo anche quando la soluzione è 4. Questo capitolo costruisce i numeri che mancano.</p>
+<p>Si guadagnano due cose. In algebra, ogni equazione polinomiale ha soluzioni, tante quante il suo grado. In geometria, moltiplicare per un numero diventa un movimento del piano, una rotazione insieme a un ingrandimento, e le formule di addizione del Capitolo 12 diventano un prodotto. Una cosa si perde: tra due numeri complessi non ha senso chiedere quale sia il maggiore.</p>
+<p>Dove si usa dopo: i fattori di un polinomio reale (paragrafo 3.3) servono per integrare le funzioni razionali (Capitolo 18); la scrittura \(e^{i\theta}\) torna nelle oscillazioni; la costruzione con le coppie si ritrova nel Capitolo 22, dove tutti gli insiemi di numeri si costruiscono così. All'università i complessi sono dappertutto, dagli autovalori dell'Algebra lineare all'Analisi complessa.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="cap02-calcolo-letterale.html">Capitolo 2</a> servono i prodotti notevoli, la divisione con resto e il teorema di Ruffini. Dal <a href="cap06-secondo-grado.html">Capitolo 6</a> l'equazione di secondo grado, dal <a href="cap08-piano-cartesiano-e-retta.html">Capitolo 8</a> le coordinate e la distanza, dal <a href="cap12-trigonometria.html">Capitolo 12</a> seno, coseno, formule di addizione e coordinate polari. Gli angoli sono in radianti. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché si può scrivere \(i^2 = -1\) senza dover credere a un numero immaginario?</li>
+  <li>Perché per dividere si moltiplica sopra e sotto per il coniugato?</li>
+  <li>Perché non ha senso chiedere se \(i\) è maggiore o minore di zero?</li>
+  <li>Perché moltiplicare per \(i\) fa girare di un quarto di giro, e perché in un prodotto gli angoli si sommano?</li>
+  <li>Perché le radici non reali di un polinomio a coefficienti reali vanno a coppie?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.2, 1.4, 1.5, 2.3 e 3.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#numero">Un numero nuovo</a></li>
+  <li><a href="#piano">Il piano complesso</a></li>
+  <li><a href="#equazioni">Equazioni</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="numero">
+<h2><span class="n">1</span>Un numero nuovo</h2>
+
+<h3 id="c13-1-1"><span class="n">1.1</span>Una soluzione vera, una strada impossibile</h3>
+<p>L'equazione \(x^2 = -1\) non ha soluzioni reali, e da sola non crea problemi: la parabola \(y = x^2 + 1\) non tocca l'asse, e «nessuna soluzione» è la risposta giusta. I numeri complessi nascono da un'equazione che una soluzione ce l'ha.</p>
+<p>Nel Cinquecento si trovò un metodo per le equazioni della forma \(x^3 = px + q\). Si cerca \(x\) come somma di due numeri, \(x = u + v\). Nel cubo di un binomio i due termini misti hanno in comune \(3uv\):</p>
+\[ \begin{aligned} (u + v)^3 &= u^3 + 3u^2v + 3uv^2 + v^3 \\ &= 3uv(u + v) + u^3 + v^3 \end{aligned} \]
+<p>Cioè \(x^3 = 3uv \cdot x + (u^3 + v^3)\). È l'equazione di partenza, se \(u\) e \(v\) si scelgono in modo che</p>
+\[ 3uv = p \qquad u^3 + v^3 = q \]
+<p>Per \(x^3 = 6x + 9\) servono \(uv = 2\) e \(u^3 + v^3 = 9\). Elevando al cubo la prima, \(u^3v^3 = 8\). Di \(u^3\) e \(v^3\) si conoscono dunque la somma, 9, e il prodotto, 8: è il problema del Capitolo 6, paragrafo 2.4, e i due numeri sono 8 e 1. Quindi \(u = 2\), \(v = 1\), \(x = 3\). <strong>Controllo:</strong> \(27 = 18 + 9\).</p>
+<p>Ora \(x^3 = 15x + 4\). Serve \(uv = 5\), quindi \(u^3v^3 = 125\), con \(u^3 + v^3 = 4\). Due numeri con somma 4 e prodotto 125 sono le soluzioni di</p>
+\[ \begin{aligned} t^2 - 4t + 125 &= 0 \\ (t - 2)^2 &= -121 \end{aligned} \]
+<p>Nessun numero reale ha quadrato \(-121\), e il metodo si ferma. Eppure \(x = 4\) è una soluzione, perché \(64 = 60 + 4\), e il grafico ne mostra altre due.</p>
+<figure>
+<svg viewBox="0 0 372 284" role="img" aria-label="Grafico di y uguale x al cubo e della retta y uguale 15x più 4. Si incontrano in tre punti, con x circa −3,73, circa −0,27 e 4."><line class="gridline" x1="26" y1="258" x2="26" y2="26"/><line class="gridline" x1="58" y1="258" x2="58" y2="26"/><line class="gridline" x1="90" y1="258" x2="90" y2="26"/><line class="gridline" x1="122" y1="258" x2="122" y2="26"/><line class="gridline" x1="154" y1="258" x2="154" y2="26"/><line class="gridline" x1="186" y1="258" x2="186" y2="26"/><line class="gridline" x1="218" y1="258" x2="218" y2="26"/><line class="gridline" x1="250" y1="258" x2="250" y2="26"/><line class="gridline" x1="282" y1="258" x2="282" y2="26"/><line class="gridline" x1="314" y1="258" x2="314" y2="26"/><line class="gridline" x1="346" y1="258" x2="346" y2="26"/><line class="gridline" x1="26" y1="258" x2="346" y2="258"/><line class="gridline" x1="26" y1="229" x2="346" y2="229"/><line class="gridline" x1="26" y1="200" x2="346" y2="200"/><line class="gridline" x1="26" y1="171" x2="346" y2="171"/><line class="gridline" x1="26" y1="142" x2="346" y2="142"/><line class="gridline" x1="26" y1="113" x2="346" y2="113"/><line class="gridline" x1="26" y1="84" x2="346" y2="84"/><line class="gridline" x1="26" y1="55" x2="346" y2="55"/><line class="gridline" x1="26" y1="26" x2="346" y2="26"/><defs><marker id="cub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="142" x2="360" y2="142" marker-end="url(#cub)"/><line class="axis" x1="186" y1="266" x2="186" y2="12" marker-end="url(#cub)"/><text class="v" x="358" y="159" text-anchor="middle">x</text><text class="v" x="174" y="18" text-anchor="middle">y</text><line class="tick" x1="182" y1="229" x2="190" y2="229"/><text class="small" x="178" y="233" text-anchor="end">−60</text><line class="tick" x1="182" y1="171" x2="190" y2="171"/><text class="small" x="178" y="175" text-anchor="end">−20</text><line class="tick" x1="182" y1="113" x2="190" y2="113"/><text class="small" x="178" y="117" text-anchor="end">20</text><line class="tick" x1="182" y1="55" x2="190" y2="55"/><text class="small" x="178" y="59" text-anchor="end">60</text><path class="curve" d="M48.67 256.62L50 253.31L51.33 250.07L52.67 246.89L54 243.77L55.33 240.72L56.67 237.73L58 234.8L59.33 231.93L60.67 229.12L62 226.37L63.33 223.68L64.67 221.04L66 218.46L67.33 215.94L68.67 213.48L70 211.07L71.33 208.72L72.67 206.42L74 204.17L75.33 201.97L76.67 199.83L78 197.74L79.33 195.7L80.67 193.71L82 191.78L83.33 189.89L84.67 188.04L86 186.25L87.33 184.5L88.67 182.8L90 181.15L91.33 179.54L92.67 177.98L94 176.46L95.33 174.98L96.67 173.55L98 172.16L99.33 170.81L100.67 169.5L102 168.23L103.33 167L104.67 165.81L106 164.66L107.33 163.54L108.67 162.47L110 161.42L111.33 160.42L112.67 159.45L114 158.52L115.33 157.62L116.67 156.75L118 155.91L119.33 155.11L120.67 154.34L122 153.6L123.33 152.89L124.67 152.21L126 151.56L127.33 150.93L128.67 150.34L130 149.77L131.33 149.23L132.67 148.71L134 148.22L135.33 147.76L136.67 147.31L138 146.89L139.33 146.5L140.67 146.12L142 145.77L143.33 145.44L144.67 145.12L146 144.83L147.33 144.56L148.67 144.3L150 144.06L151.33 143.84L152.67 143.64L154 143.45L155.33 143.28L156.67 143.12L158 142.97L159.33 142.84L160.67 142.72L162 142.61L163.33 142.52L164.67 142.43L166 142.35L167.33 142.29L168.67 142.23L170 142.18L171.33 142.14L172.67 142.1L174 142.08L175.33 142.05L176.67 142.04L178 142.02L179.33 142.01L180.67 142.01L182 142L183.33 142L184.67 142L186 142L187.33 142L188.67 142L190 142L191.33 141.99L192.67 141.99L194 141.98L195.33 141.96L196.67 141.95L198 141.92L199.33 141.9L200.67 141.86L202 141.82L203.33 141.77L204.67 141.71L206 141.65L207.33 141.57L208.67 141.48L210 141.39L211.33 141.28L212.67 141.16L214 141.03L215.33 140.88L216.67 140.72L218 140.55L219.33 140.36L220.67 140.16L222 139.94L223.33 139.7L224.67 139.44L226 139.17L227.33 138.88L228.67 138.56L230 138.23L231.33 137.88L232.67 137.5L234 137.11L235.33 136.69L236.67 136.24L238 135.78L239.33 135.29L240.67 134.77L242 134.23L243.33 133.66L244.67 133.07L246 132.44L247.33 131.79L248.67 131.11L250 130.4L251.33 129.66L252.67 128.89L254 128.09L255.33 127.25L256.67 126.38L258 125.48L259.33 124.55L260.67 123.58L262 122.58L263.33 121.53L264.67 120.46L266 119.34L267.33 118.19L268.67 117L270 115.77L271.33 114.5L272.67 113.19L274 111.84L275.33 110.45L276.67 109.02L278 107.54L279.33 106.02L280.67 104.46L282 102.85L283.33 101.2L284.67 99.5L286 97.75L287.33 95.96L288.67 94.11L290 92.22L291.33 90.29L292.67 88.3L294 86.26L295.33 84.17L296.67 82.03L298 79.83L299.33 77.58L300.67 75.28L302 72.93L303.33 70.52L304.67 68.06L306 65.54L307.33 62.96L308.67 60.32L310 57.63L311.33 54.88L312.67 52.07L314 49.2L315.33 46.27L316.67 43.28L318 40.23L319.33 37.11L320.67 33.93L322 30.69L323.33 27.38"/><path class="curve2" d="M26 244.95L27.33 244.04L28.67 243.14L30 242.23L31.33 241.32L32.67 240.42L34 239.51L35.33 238.61L36.67 237.7L38 236.79L39.33 235.89L40.67 234.98L42 234.07L43.33 233.17L44.67 232.26L46 231.36L47.33 230.45L48.67 229.54L50 228.64L51.33 227.73L52.67 226.82L54 225.92L55.33 225.01L56.67 224.11L58 223.2L59.33 222.29L60.67 221.39L62 220.48L63.33 219.57L64.67 218.67L66 217.76L67.33 216.86L68.67 215.95L70 215.04L71.33 214.14L72.67 213.23L74 212.32L75.33 211.42L76.67 210.51L78 209.61L79.33 208.7L80.67 207.79L82 206.89L83.33 205.98L84.67 205.07L86 204.17L87.33 203.26L88.67 202.36L90 201.45L91.33 200.54L92.67 199.64L94 198.73L95.33 197.82L96.67 196.92L98 196.01L99.33 195.11L100.67 194.2L102 193.29L103.33 192.39L104.67 191.48L106 190.57L107.33 189.67L108.67 188.76L110 187.86L111.33 186.95L112.67 186.04L114 185.14L115.33 184.23L116.67 183.32L118 182.42L119.33 181.51L120.67 180.61L122 179.7L123.33 178.79L124.67 177.89L126 176.98L127.33 176.07L128.67 175.17L130 174.26L131.33 173.36L132.67 172.45L134 171.54L135.33 170.64L136.67 169.73L138 168.82L139.33 167.92L140.67 167.01L142 166.11L143.33 165.2L144.67 164.29L146 163.39L147.33 162.48L148.67 161.57L150 160.67L151.33 159.76L152.67 158.86L154 157.95L155.33 157.04L156.67 156.14L158 155.23L159.33 154.32L160.67 153.42L162 152.51L163.33 151.61L164.67 150.7L166 149.79L167.33 148.89L168.67 147.98L170 147.07L171.33 146.17L172.67 145.26L174 144.36L175.33 143.45L176.67 142.54L178 141.64L179.33 140.73L180.67 139.82L182 138.92L183.33 138.01L184.67 137.11L186 136.2L187.33 135.29L188.67 134.39L190 133.48L191.33 132.57L192.67 131.67L194 130.76L195.33 129.86L196.67 128.95L198 128.04L199.33 127.14L200.67 126.23L202 125.33L203.33 124.42L204.67 123.51L206 122.61L207.33 121.7L208.67 120.79L210 119.89L211.33 118.98L212.67 118.08L214 117.17L215.33 116.26L216.67 115.36L218 114.45L219.33 113.54L220.67 112.64L222 111.73L223.33 110.83L224.67 109.92L226 109.01L227.33 108.11L228.67 107.2L230 106.29L231.33 105.39L232.67 104.48L234 103.58L235.33 102.67L236.67 101.76L238 100.86L239.33 99.95L240.67 99.04L242 98.14L243.33 97.23L244.67 96.33L246 95.42L247.33 94.51L248.67 93.61L250 92.7L251.33 91.79L252.67 90.89L254 89.98L255.33 89.07L256.67 88.17L258 87.26L259.33 86.36L260.67 85.45L262 84.54L263.33 83.64L264.67 82.73L266 81.82L267.33 80.92L268.67 80.01L270 79.11L271.33 78.2L272.67 77.29L274 76.39L275.33 75.48L276.67 74.58L278 73.67L279.33 72.76L280.67 71.86L282 70.95L283.33 70.04L284.67 69.14L286 68.23L287.33 67.33L288.67 66.42L290 65.51L291.33 64.61L292.67 63.7L294 62.79L295.33 61.89L296.67 60.98L298 60.07L299.33 59.17L300.67 58.26L302 57.36L303.33 56.45L304.67 55.54L306 54.64L307.33 53.73L308.67 52.82L310 51.92L311.33 51.01L312.67 50.11L314 49.2L315.33 48.29L316.67 47.39L318 46.48L319.33 45.58L320.67 44.67L322 43.76L323.33 42.86L324.67 41.95L326 41.04L327.33 40.14L328.67 39.23L330 38.33L331.33 37.42L332.67 36.51L334 35.61L335.33 34.7L336.67 33.79L338 32.89L339.33 31.98L340.67 31.07L342 30.17L343.33 29.26L344.67 28.36L346 27.45"/><line class="guide" x1="66.57" y1="142" x2="66.57" y2="217.37"/><circle class="pt3" cx="66.57" cy="217.37" r="4"/><text class="t3" x="66.57" y="135" text-anchor="middle">−3,73</text><circle class="pt3" cx="177.43" cy="142.03" r="4"/><text class="t3" x="172.43" y="135" text-anchor="end">−0,27</text><line class="guide" x1="314" y1="142" x2="314" y2="49.2"/><circle class="pt3" cx="314" cy="49.2" r="4"/><text class="t3" x="314" y="159" text-anchor="middle">4</text><text class="t1" x="274" y="134.75" text-anchor="start">y = x³</text><text class="t2" x="194" y="46.3" text-anchor="start">y = 15x + 4</text></svg>
+<figcaption>Le soluzioni di \(x^3 = 15x + 4\) sono le ascisse dei punti comuni alla curva e alla retta. Sono tre, tutte reali. Le scale dei due assi sono diverse.</figcaption>
+</figure>
+<p>Nel 1572 Rafael Bombelli provò a non fermarsi: fece i conti come se esistesse un numero con quadrato \(-1\), trattato per il resto come gli altri. Oggi si scrive \(i\), con \(i^2 = -1\). Allora \((11i)^2 = 121 \cdot (-1) = -121\), e i due numeri cercati sono</p>
+\[ u^3 = 2 + 11i \qquad v^3 = 2 - 11i \]
+<p>Ne servono le radici cubiche. Cerchiamole della stessa forma, \(u = m + ni\) e \(v = m - ni\). Il loro prodotto deve essere 5:</p>
+\[ \begin{aligned} (m + ni)(m - ni) &= m^2 - n^2i^2 \\ &= m^2 + n^2 = 5 \end{aligned} \]
+<p>Con interi positivi le possibilità sono solo due: \(m = 2\) e \(n = 1\), oppure \(m = 1\) e \(n = 2\). Proviamo la prima, ricordando che \(i^3 = i^2 \cdot i = -i\):</p>
+\[ \begin{aligned} (2 + i)^3 &= 8 + 12i + 6i^2 + i^3 \\ &= 8 + 12i - 6 - i \\ &= 2 + 11i \end{aligned} \]
+<p>Funziona. Allo stesso modo \((2 - i)^3 = 2 - 11i\). Quindi \(x = (2 + i) + (2 - i) = 4\).</p>
+<p>Il numero \(i\) entra a metà del calcolo e alla fine sparisce. In mezzo c'è qualcosa che non esiste, al fondo una soluzione vera.</p>
+<p>Il controllo finale dimostra che 4 è giusto. Non dimostra che il procedimento è lecito, e «facciamo finta che esista» è una frase pericolosa. Se si fa finta che esista un numero \(k\) con \(0 \cdot k = 1\), si ottiene subito \(0 = 1\), perché \(0 \cdot k\) vale anche 0. Con \(i\) potrebbe succedere lo stesso, più avanti e di nascosto. Serve la certezza che non succede.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-1-1" data-w="28.7"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 5% del capitolo</span></label>
+<h3 id="c13-1-2"><span class="n">1.2</span>Una coppia di numeri, con una moltiplicazione scelta bene</h3>
+<h4>Come dovrebbe funzionare</h4>
+<p>Supponiamo per un momento che \(i\) esista, che \(i^2 = -1\) e che valgano le regole di sempre. Accanto a \(i\) ci sono allora anche \(5i\), \(2 + 5i\) e in generale \(a + bi\), con \(a\) e \(b\) reali. Somma e prodotto sono obbligati:</p>
+\[ \begin{aligned} & (a + bi) + (c + di) \\ &= (a + c) + (b + d)i \\[4pt] & (a + bi)(c + di) \\ &= ac + adi + bci + bdi^2 \\ &= (ac - bd) + (ad + bc)i \end{aligned} \]
+<p>Il risultato ha di nuovo la forma \(a + bi\): non serve inventare altro. E di ogni numero basta ricordare due dati, \(a\) e \(b\).</p>
+<h4>La costruzione</h4>
+<p>Ora si riparte da capo, senza supporre niente. Prendiamo le coppie ordinate di numeri reali, cioè i punti del piano cartesiano: sulla loro esistenza non ci sono dubbi. Le operazioni tra coppie le <em>definiamo</em> noi, copiando le due formule appena trovate.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>Un <strong>numero complesso</strong> è una coppia \((a, b)\) di numeri reali. Le operazioni sono</p>
+  \[ \begin{aligned} (a, b) + (c, d) &= (a + c,\ b + d) \\ (a, b) \cdot (c, d) &= (ac - bd,\ ad + bc) \end{aligned} \]
+  <p>L'insieme dei numeri complessi si indica con \(\mathbb{C}\).</p>
+</div>
+<p>Vediamo che cosa si è ottenuto.</p>
+<ul>
+  <li><strong>I reali ci sono già.</strong> Dalle formule, \((a, 0) + (c, 0) = (a + c, 0)\) e \((a, 0) \cdot (c, 0) = (ac, 0)\). Le coppie con lo zero al secondo posto si comportano in tutto come i reali. Le consideriamo la stessa cosa e scriviamo \(a\) al posto di \((a, 0)\).</li>
+  <li><strong>C'è un elemento con quadrato \(-1\).</strong> È \((0, 1)\): infatti \((0, 1) \cdot (0, 1) =\) \((0 - 1,\ 0 + 0) =\) \((-1, 0)\). Lo chiamiamo \(i\).</li>
+  <li><strong>Ogni coppia è \(a + bi\).</strong> Infatti \((a, 0) + (b, 0) \cdot (0, 1) =\) \((a, 0) + (0, b) =\) \((a, b)\).</li>
+</ul>
+<p>Restano da controllare le regole di calcolo. Per la somma vengono da quelle dei reali, applicate a ciascun posto. Per il prodotto:</p>
+<ul>
+  <li><strong>commutativa:</strong> scambiando \((a, b)\) con \((c, d)\), le espressioni \(ac - bd\) e \(ad + bc\) non cambiano;</li>
+  <li><strong>distributiva:</strong> in ogni termine delle due espressioni c'è un solo fattore preso da ciascuna coppia, quindi una somma dentro una coppia si spezza termine a termine;</li>
+  <li><strong>associativa:</strong> si sviluppa. Moltiplicando \((a, b) \cdot (c, d)\) per \((e, f)\) si ottiene la coppia che ha al primo e al secondo posto
+  \[ \begin{aligned} & ace - bde - adf - bcf \\ & acf - bdf + ade + bce \end{aligned} \]
+  Moltiplicando \((a, b)\) per \((c, d) \cdot (e, f)\) escono gli stessi otto termini.</li>
+</ul>
+<p class="idea">\(i^2 = -1\) non è un'ipotesi da accettare. È il risultato di una moltiplicazione tra coppie. Se nei numeri reali non ci sono contraddizioni, non ce ne sono nemmeno nei complessi, che sono fatti di numeri reali.</p>
+<p>Adesso le coppie si possono dimenticare: si scrive \(a + bi\) e si calcola come sempre. In \(z = a + bi\) il numero \(a\) si chiama <strong>parte reale</strong>, \(\operatorname{Re} z\), e \(b\) <strong>parte immaginaria</strong>, \(\operatorname{Im} z\). Sono reali tutti e due: la parte immaginaria di \(3 - 5i\) è \(-5\), senza \(i\). «Immaginario» è un nome del Seicento rimasto per abitudine.</p>
+<p>Due numeri complessi sono uguali quando sono la stessa coppia, cioè hanno la stessa parte reale e la stessa parte immaginaria. <strong>Un'uguaglianza tra complessi vale due uguaglianze tra reali.</strong> Servirà spesso.</p>
+<h4>Perché non una moltiplicazione più semplice</h4>
+<p>Si potrebbe moltiplicare posto per posto: \((a, b) \cdot (c, d) = (ac, bd)\). Anche così valgono commutativa, associativa e distributiva. Ma \((1, 0) \cdot (0, 1) = (0, 0)\): due numeri diversi da zero hanno prodotto zero. Cade la legge di annullamento del prodotto (Capitolo 2, paragrafo 6.1), con cui si risolvono le equazioni, e per \((1, 0)\) non si può dividere. Con la moltiplicazione della definizione, invece, si divide sempre: lo vedremo in 1.4. E non c'erano alternative: il calcolo all'inizio del paragrafo dice che è l'unica possibile, se si vogliono i reali, un numero con quadrato \(-1\) e le regole di sempre.</p>
+<div class="note">
+  <p class="tag">Attenzione al simbolo di radice</p>
+  <p>Qui non si scrive \(i = \sqrt{-1}\). Il simbolo \(\sqrt{\phantom{x}}\) indica il numero non negativo che ha un certo quadrato, e la regola \(\sqrt{a} \cdot \sqrt{b} = \sqrt{ab}\) vale per \(a\) e \(b\) non negativi (Capitolo 5). Usata fuori di lì darebbe \(\sqrt{-1} \cdot \sqrt{-1} = \sqrt{1} = 1\), mentre \(i \cdot i = -1\).</p>
+  <p>C'è un secondo motivo: anche \((-i)^2 = -1\). I numeri con quadrato \(-1\) sono due, e nessuno dei due è «quello positivo».</p>
+</div>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-1-2" data-w="39.0"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 7% del capitolo</span></label>
+<h3 id="c13-1-3"><span class="n">1.3</span>Sommare e moltiplicare</h3>
+<p>Si calcola con \(i\) come con una lettera, e ogni volta che compare \(i^2\) si scrive \(-1\):</p>
+\[ \begin{aligned} (3 + 2i) + (1 - 5i) &= 4 - 3i \\[4pt] (3 + 2i)(1 - 5i) &= 3 - 15i + 2i - 10i^2 \\ &= 3 - 13i + 10 \\ &= 13 - 13i \end{aligned} \]
+<p>Le potenze di \(i\) si ripetono ogni quattro, perché \(i^4 = (i^2)^2 = 1\):</p>
+\[ i^0 = 1 \quad i^1 = i \quad i^2 = -1 \quad i^3 = -i \]
+<p>Per un esponente grande conta solo il resto della divisione per 4. Poiché \(2026 = 4 \cdot 506 + 2\), si ha \(i^{2026} = i^2 = -1\). Vale anche all'indietro: \(i^{-1} = i^3 = -i\), e infatti \(i \cdot (-i) = 1\).</p>
+<p>I prodotti notevoli restano validi, perché vengono dalla distributiva:</p>
+\[ \begin{aligned} (a + bi)^2 &= a^2 - b^2 + 2abi \\ (a + bi)(a - bi) &= a^2 + b^2 \end{aligned} \]
+<p>La seconda riga è nuova: adesso anche una <em>somma</em> di quadrati si scompone. \(x^2 + 9\), che nel Capitolo 2 era irriducibile, è \((x + 3i)(x - 3i)\).</p>
+<p>Perché bastano due numeri, e non ne serve un terzo per \(i^2\) e un quarto per \(i^3\)? È una divisione con resto. Dividendo un polinomio \(P(x)\) per \(x^2 + 1\) il resto ha grado al massimo 1:</p>
+\[ P(x) = (x^2 + 1) \cdot Q(x) + a + bx \]
+<p>Se \(x = i\) il primo pezzo sparisce, perché \(i^2 + 1 = 0\), e resta \(P(i) = a + bi\). Per esempio \(x^3 + 2x^2 + 5 =\) \((x^2 + 1)(x + 2) + 3 - x\), e infatti \(i^3 + 2i^2 + 5 = 3 - i\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-1-3" data-w="10.0"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 2% del capitolo</span></label>
+<h3 id="c13-1-4"><span class="n">1.4</span>Coniugato, modulo, divisione</h3>
+<p>Quanto fa \(\frac{8 - i}{2 + 3i}\)? Deve essere un numero della forma \(a + bi\), ma il denominatore è una somma. Con i radicali il problema era lo stesso (Capitolo 5, paragrafo 4.2), e la soluzione anche: si moltiplica sopra e sotto per il numero con il segno cambiato al centro. Qui il denominatore diventa \((2 + 3i)(2 - 3i) = 4 + 9 = 13\), un reale.</p>
+\[ \begin{aligned} \frac{8 - i}{2 + 3i} &= \frac{(8 - i)(2 - 3i)}{(2 + 3i)(2 - 3i)} \\ &= \frac{13 - 26i}{13} = 1 - 2i \end{aligned} \]
+<p><strong>Controllo:</strong> \((1 - 2i)(2 + 3i) =\) \(2 + 3i - 4i + 6 =\) \(8 - i\).</p>
+<p>I due ingredienti hanno un nome. Per \(z = a + bi\):</p>
+<ul>
+  <li>il <strong>coniugato</strong> è \(\overline{z} = a - bi\);</li>
+  <li>il <strong>modulo</strong> è \(|z| = \sqrt{a^2 + b^2}\), un reale non negativo. Se \(z\) è reale, \(b = 0\) e il modulo è \(\sqrt{a^2} = |a|\), il valore assoluto.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Divisione</p>
+  \[ z \cdot \overline{z} = a^2 + b^2 = |z|^2 \qquad \frac{1}{z} = \frac{\overline{z}}{|z|^2} \]
+  <p>\(a^2 + b^2\) è zero solo se \(a\) e \(b\) sono zero tutti e due. Quindi si può dividere per ogni \(z \neq 0\): si moltiplica sopra e sotto per \(\overline{z}\).</p>
+</div>
+<p>Poiché si può dividere, vale la legge di annullamento del prodotto, con la stessa dimostrazione del Capitolo 2: se \(zw = 0\) e \(z \neq 0\), dividendo per \(z\) si trova \(w = 0\).</p>
+<p>Il coniugato va d'accordo con le operazioni:</p>
+\[ \overline{z + w} = \overline{z} + \overline{w} \qquad \overline{z \cdot w} = \overline{z} \cdot \overline{w} \]
+<p>Per la somma si cambia segno a \(b\) e a \(d\), e la loro somma cambia segno. Per il prodotto, sostituendo \(-b\) e \(-d\) nella formula, \(ac - bd\) resta uguale e \(ad + bc\) cambia segno: è il coniugato. C'è una ragione di fondo. \(i\) e \(-i\) obbediscono alla stessa regola, avere quadrato \(-1\): un calcolo giusto resta giusto se si scambia ovunque l'uno con l'altro.</p>
+<p>Due conseguenze che useremo:</p>
+<ul>
+  <li>\(z + \overline{z} = 2a\) è sempre reale, e \(z = \overline{z}\) solo quando \(z\) è reale;</li>
+  <li>il modulo di un prodotto è il prodotto dei moduli, \(|zw| = |z| \cdot |w|\). Basta calcolare il quadrato:
+  \[ \begin{aligned} |zw|^2 &= zw \cdot \overline{zw} = zw \cdot \overline{z}\,\overline{w} \\ &= z\overline{z} \cdot w\overline{w} = |z|^2 |w|^2 \end{aligned} \]
+  I moduli non sono negativi, quindi dai quadrati uguali segue l'uguaglianza.</li>
+</ul>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-1-4" data-w="16.3"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c13-1-5"><span class="n">1.5</span>Che cosa si conserva, che cosa si perde</h3>
+<p>Quali risultati dei capitoli precedenti valgono anche in \(\mathbb{C}\)? Quelli la cui dimostrazione usa soltanto le quattro operazioni e le loro regole. Restano quindi i prodotti notevoli, la divisione tra polinomi, il teorema del resto, il teorema di Ruffini, il massimo di \(n\) radici per un polinomio di grado \(n\), il completamento del quadrato. Cadono quelli che usano l'ordine.</p>
+<p>Si potrebbe sperare di mettere in ordine anche i complessi. Supponiamo di esserci riusciti, con le proprietà solite: di un numero diverso da zero e del suo opposto uno solo è positivo, e il prodotto di due positivi è positivo. Allora il quadrato di ogni \(z \neq 0\) è positivo. Se \(z\) è positivo lo è \(z \cdot z\); se è positivo \(-z\), lo è \((-z)(-z)\), che è di nuovo \(z^2\). Ma \(1 = 1^2\) e \(-1 = i^2\) sono tutti e due quadrati. Sarebbero positivi un numero e il suo opposto: contraddizione.</p>
+<div class="rule-box">
+  <p class="tag">Niente ordine</p>
+  <p>In \(\mathbb{C}\) non esiste un ordine che vada d'accordo con le operazioni. Scritture come \(i &gt; 0\) o \(2i &lt; 3i\) non sono false: non significano niente. Si possono confrontare i <strong>moduli</strong>, che sono reali.</p>
+</div>
+<p>Con l'ordine se ne vanno alcune abitudini:</p>
+<ul>
+  <li>non ci sono disequazioni, né lo studio del segno;</li>
+  <li>un quadrato può essere negativo, e una somma di quadrati può fare zero senza che i termini siano zero: \(1^2 + i^2 = 0\);</li>
+  <li>non si può scegliere «la radice positiva». Un numero complesso ha due radici quadrate, alla pari. In questo manuale \(\sqrt{\phantom{x}}\) resta riservato ai reali non negativi.</li>
+</ul>
+<label class="fatto"><input type="checkbox" data-sez="c13-1-5" data-w="6.2"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 1% del capitolo</span></label>
+</section>
+
+<section id="piano">
+<h2><span class="n">2</span>Il piano complesso</h2>
+
+<h3 id="c13-2-1"><span class="n">2.1</span>Numeri come punti e come frecce</h3>
+<p>Una coppia di reali è un punto del piano cartesiano: \(z = a + bi\) sta nel punto \((a, b)\). I reali occupano l'asse orizzontale, detto <strong>asse reale</strong>, i multipli di \(i\) quello verticale, l'<strong>asse immaginario</strong>. Il piano letto così si chiama <strong>piano complesso</strong>, o di Gauss. Sulla linea dei numeri per \(i\) non c'era posto. Il posto è fuori dalla linea.</p>
+<p>Lo stesso numero si può vedere come una freccia dall'origine al punto. È il modo giusto per la somma: gli spostamenti in orizzontale si sommano tra loro, e così quelli in verticale, quindi la seconda freccia si attacca in fondo alla prima. È «sommare è spostarsi» del Capitolo 0, in due direzioni.</p>
+<figure>
+<svg viewBox="0 0 340 292" role="img" aria-label="Piano complesso con le frecce z = 3 + i e w = 1 + 2i. La freccia w, spostata in fondo a z, arriva in z + w = 4 + 3i."><defs><marker id="so1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="so2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="so4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead4" d="M0 0L10 5L0 10z"/></marker></defs><line class="gridline" x1="26" y1="266" x2="26" y2="26"/><line class="gridline" x1="74" y1="266" x2="74" y2="26"/><line class="gridline" x1="122" y1="266" x2="122" y2="26"/><line class="gridline" x1="170" y1="266" x2="170" y2="26"/><line class="gridline" x1="218" y1="266" x2="218" y2="26"/><line class="gridline" x1="266" y1="266" x2="266" y2="26"/><line class="gridline" x1="314" y1="266" x2="314" y2="26"/><line class="gridline" x1="26" y1="266" x2="314" y2="266"/><line class="gridline" x1="26" y1="218" x2="314" y2="218"/><line class="gridline" x1="26" y1="170" x2="314" y2="170"/><line class="gridline" x1="26" y1="122" x2="314" y2="122"/><line class="gridline" x1="26" y1="74" x2="314" y2="74"/><line class="gridline" x1="26" y1="26" x2="314" y2="26"/><defs><marker id="so0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="218" x2="328" y2="218" marker-end="url(#so0)"/><line class="axis" x1="74" y1="274" x2="74" y2="12" marker-end="url(#so0)"/><text class="v" x="326" y="235" text-anchor="middle">Re</text><text class="v" x="62" y="18" text-anchor="middle">Im</text><line class="tick" x1="122" y1="214" x2="122" y2="222"/><text class="small" x="122" y="235" text-anchor="middle">1</text><line class="tick" x1="170" y1="214" x2="170" y2="222"/><text class="small" x="170" y="235" text-anchor="middle">2</text><line class="tick" x1="218" y1="214" x2="218" y2="222"/><text class="small" x="218" y="235" text-anchor="middle">3</text><line class="tick" x1="266" y1="214" x2="266" y2="222"/><text class="small" x="266" y="235" text-anchor="middle">4</text><line class="tick" x1="70" y1="170" x2="78" y2="170"/><text class="small" x="66" y="174" text-anchor="end">i</text><line class="tick" x1="70" y1="122" x2="78" y2="122"/><text class="small" x="66" y="126" text-anchor="end">2i</text><line class="tick" x1="70" y1="74" x2="78" y2="74"/><text class="small" x="66" y="78" text-anchor="end">3i</text><line class="guide" x1="122" y1="122" x2="266" y2="74"/><line class="arc" x1="218" y1="170" x2="266" y2="74" marker-end="url(#so2)"/><line class="arc1" x1="74" y1="218" x2="218" y2="170" marker-end="url(#so1)"/><line class="arc" x1="74" y1="218" x2="122" y2="122" marker-end="url(#so2)"/><line class="arc4" x1="74" y1="218" x2="266" y2="74" marker-end="url(#so4)"/><text class="t1" x="226" y="184" text-anchor="start">z = 3 + i</text><text class="t2" x="114" y="106" text-anchor="middle">w = 1 + 2i</text><text class="t4" x="266" y="64" text-anchor="middle">z + w = 4 + 3i</text><text class="t2" x="251" y="126" text-anchor="start">w</text></svg>
+<figcaption>\(z + w\): si percorre \(z\), poi da lì \(w\). Nell'altro ordine (tratteggio) si arriva nello stesso punto.</figcaption>
+</figure>
+<p>La differenza \(z - w\) è ciò che va aggiunto a \(w\) per ottenere \(z\): è la freccia che parte da \(w\) e arriva in \(z\).</p>
+<figure>
+<svg viewBox="0 0 388 304" role="img" aria-label="Il punto z = a + bi, il suo opposto dalla parte opposta dell'origine e il suo coniugato, riflesso rispetto all'asse reale."><defs><marker id="si1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="si2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="gridline" x1="26" y1="278" x2="26" y2="26"/><line class="gridline" x1="68" y1="278" x2="68" y2="26"/><line class="gridline" x1="110" y1="278" x2="110" y2="26"/><line class="gridline" x1="152" y1="278" x2="152" y2="26"/><line class="gridline" x1="194" y1="278" x2="194" y2="26"/><line class="gridline" x1="236" y1="278" x2="236" y2="26"/><line class="gridline" x1="278" y1="278" x2="278" y2="26"/><line class="gridline" x1="320" y1="278" x2="320" y2="26"/><line class="gridline" x1="362" y1="278" x2="362" y2="26"/><line class="gridline" x1="26" y1="278" x2="362" y2="278"/><line class="gridline" x1="26" y1="236" x2="362" y2="236"/><line class="gridline" x1="26" y1="194" x2="362" y2="194"/><line class="gridline" x1="26" y1="152" x2="362" y2="152"/><line class="gridline" x1="26" y1="110" x2="362" y2="110"/><line class="gridline" x1="26" y1="68" x2="362" y2="68"/><line class="gridline" x1="26" y1="26" x2="362" y2="26"/><defs><marker id="si0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="152" x2="376" y2="152" marker-end="url(#si0)"/><line class="axis" x1="194" y1="286" x2="194" y2="12" marker-end="url(#si0)"/><text class="v" x="374" y="169" text-anchor="middle">Re</text><text class="v" x="182" y="18" text-anchor="middle">Im</text><line class="guide" x1="320" y1="68" x2="320" y2="236"/><line class="arc1" x1="194" y1="152" x2="320" y2="68" marker-end="url(#si1)"/><line class="arc1" x1="194" y1="152" x2="68" y2="236" marker-end="url(#si1)"/><line class="arc1" x1="194" y1="152" x2="320" y2="236" marker-end="url(#si1)"/><circle class="pt1" cx="320" cy="68" r="4"/><text class="t1" x="328" y="60" text-anchor="start">z</text><circle class="pt1" cx="68" cy="236" r="4"/><text class="t1" x="60" y="252" text-anchor="end">−z</text><circle class="pt1" cx="320" cy="236" r="4"/><text class="t1" x="328" y="250" text-anchor="start">z̄</text><path class="arc" d="M222.29 133.14A34 34 0 0 0 165.71 170.86"/><text class="t2" x="162.5" y="120.5" text-anchor="end">mezzo giro</text><text class="t1" x="258.2" y="99.06" text-anchor="end">|z|</text><text x="290.6" y="168" text-anchor="middle">a</text><text x="327" y="114" text-anchor="start">b</text></svg>
+<figcaption>L'opposto \(-z\) si ottiene con mezzo giro intorno all'origine, il coniugato \(\overline{z}\) riflettendo rispetto all'asse reale.</figcaption>
+</figure>
+<p>Il modulo \(\sqrt{a^2 + b^2}\) è il teorema di Pitagora nel triangolo di cateti \(a\) e \(b\). Quindi:</p>
+<ul>
+  <li>\(|z|\) è la lunghezza della freccia, cioè la <strong>distanza di \(z\) da 0</strong>;</li>
+  <li>\(|z - w|\) è la <strong>distanza tra \(z\) e \(w\)</strong>;</li>
+  <li>\(|z + w| \leq |z| + |w|\), la <strong>disuguaglianza triangolare</strong>: nella figura della somma \(z\), \(w\) e \(z + w\) sono i lati di un triangolo, e un lato non supera mai la somma degli altri due (Capitolo 7, paragrafo 1.6).</li>
+</ul>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-2-1" data-w="8.2"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 2% del capitolo</span></label>
+<h3 id="c13-2-2"><span class="n">2.2</span>Forma trigonometrica</h3>
+<p>Un punto si individua anche con la distanza dall'origine e la direzione. Sono le coordinate polari del Capitolo 12, paragrafo 1.8.</p>
+<figure>
+<svg viewBox="0 0 423 303" role="img" aria-label="Triangolo rettangolo con vertici 0, a e z. L'ipotenusa è r, l'angolo in 0 è θ, i cateti sono r cos θ e r sin θ."><defs><marker id="po1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="po0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="230.6" x2="376.6" y2="230.6" marker-end="url(#po0)"/><line class="axis" x1="72.2" y1="284.8" x2="72.2" y2="12" marker-end="url(#po0)"/><text class="v" x="374.6" y="247.6" text-anchor="middle">Re</text><text class="v" x="60.2" y="18" text-anchor="middle">Im</text><line class="guide" x1="283.4" y1="230.6" x2="283.4" y2="72.2"/><line class="arc1" x1="72.2" y1="230.6" x2="283.4" y2="72.2" marker-end="url(#po1)"/><circle class="pt1" cx="283.4" cy="72.2" r="4"/><text class="t1" x="291.4" y="64.2" text-anchor="start">z</text><path class="arc" d="M116.2 230.6A44 44 0 0 0 107.4 204.2"/><text class="t2" x="127.22" y="216.26" text-anchor="middle">θ</text><path class="tick" d="M283.4 221.6L274.4 221.6L274.4 230.6"/><text class="t1" x="169.8" y="143.4" text-anchor="middle">r</text><path class="tick" d="M72.2 238.6 v6 H283.4 v-6"/><text x="177.8" y="262.6" text-anchor="middle">a = r cos θ</text><path class="tick" d="M291.4 230.6 h6 V72.2 h-6"/><text x="303.4" y="156.4" text-anchor="start">b = r sin θ</text></svg>
+<figcaption>Il triangolo rettangolo dà \(a = r\cos\theta\) e \(b = r\sin\theta\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Forma trigonometrica</p>
+  \[ z = r(\cos\theta + i\sin\theta) \]
+  <p>\(r = |z|\) è il modulo, \(\theta\) un <strong>argomento</strong> di \(z\).</p>
+</div>
+<p>Un argomento, non l'argomento: aggiungendo \(2\pi\) si fa un giro completo e si torna allo stesso punto. Due numeri in forma trigonometrica sono uguali quando hanno lo stesso modulo e argomenti che differiscono per un multiplo di \(2\pi\). Di solito si sceglie quello in \((-\pi, \pi]\), detto argomento principale. Il numero 0 ha modulo 0 e nessun argomento, perché non ha una direzione.</p>
+<p><strong>Dalla forma \(a + bi\) alla trigonometrica.</strong> Per \(1 + i\sqrt{3}\) il modulo è \(\sqrt{1 + 3} = 2\). Raccogliendolo, \(\cos\theta = \frac{1}{2}\) e \(\sin\theta = \frac{\sqrt{3}}{2}\): l'angolo è \(\frac{\pi}{3}\).</p>
+\[ 1 + i\sqrt{3} = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right) \]
+<p>Quando i valori non sono notevoli si usa \(\tan\theta = \frac{b}{a}\), ma con una cautela. Prendiamo \(-1 - i\). Il rapporto \(\frac{b}{a}\) è 1, e farebbe pensare a \(\frac{\pi}{4}\). Il punto però sta in basso a sinistra, e l'argomento è \(-\frac{3\pi}{4}\). La tangente non distingue \(z\) da \(-z\), che hanno lo stesso rapporto. <strong>Prima si guarda dove sta il punto</strong>, poi si calcola.</p>
+<p>L'arcotangente dà sempre un angolo tra \(-\frac{\pi}{2}\) e \(\frac{\pi}{2}\), cioè una direzione verso destra. Se \(a &gt; 0\) va bene così: \(3 + 4i\) ha argomento \(\arctan\frac{4}{3} \approx 0{,}927\). Se \(a &lt; 0\) bisogna aggiungere mezzo giro: \(-3 + 4i\) ha argomento \(\pi - \arctan\frac{4}{3} \approx 2{,}214\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-2-2" data-w="8.4"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 2% del capitolo</span></label>
+<h3 id="c13-2-3"><span class="n">2.3</span>Moltiplicare è ruotare e dilatare</h3>
+<p>Cominciamo da \(i\):</p>
+\[ i(a + bi) = ai + bi^2 = -b + ai \]
+<p>Il punto \((a, b)\) va in \((-b, a)\). È la rotazione di un quarto di giro in senso antiorario, quella che nel Capitolo 8, paragrafo 2.7, produce le rette perpendicolari.</p>
+<figure>
+<svg viewBox="0 0 356 356" role="img" aria-label="La freccia z = 3 + i e le frecce iz, i²z e i³z: a ogni moltiplicazione per i la freccia gira di un quarto di giro."><defs><marker id="qg1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="qg4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead4" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="qg2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="gridline" x1="26" y1="330" x2="26" y2="26"/><line class="gridline" x1="64" y1="330" x2="64" y2="26"/><line class="gridline" x1="102" y1="330" x2="102" y2="26"/><line class="gridline" x1="140" y1="330" x2="140" y2="26"/><line class="gridline" x1="178" y1="330" x2="178" y2="26"/><line class="gridline" x1="216" y1="330" x2="216" y2="26"/><line class="gridline" x1="254" y1="330" x2="254" y2="26"/><line class="gridline" x1="292" y1="330" x2="292" y2="26"/><line class="gridline" x1="330" y1="330" x2="330" y2="26"/><line class="gridline" x1="26" y1="330" x2="330" y2="330"/><line class="gridline" x1="26" y1="292" x2="330" y2="292"/><line class="gridline" x1="26" y1="254" x2="330" y2="254"/><line class="gridline" x1="26" y1="216" x2="330" y2="216"/><line class="gridline" x1="26" y1="178" x2="330" y2="178"/><line class="gridline" x1="26" y1="140" x2="330" y2="140"/><line class="gridline" x1="26" y1="102" x2="330" y2="102"/><line class="gridline" x1="26" y1="64" x2="330" y2="64"/><line class="gridline" x1="26" y1="26" x2="330" y2="26"/><defs><marker id="qg0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="178" x2="344" y2="178" marker-end="url(#qg0)"/><line class="axis" x1="178" y1="338" x2="178" y2="12" marker-end="url(#qg0)"/><text class="v" x="342" y="195" text-anchor="middle">Re</text><text class="v" x="166" y="18" text-anchor="middle">Im</text><line class="arc1" x1="178" y1="178" x2="292" y2="140" marker-end="url(#qg1)"/><text class="t1" x="298" y="131" text-anchor="middle">z = 3 + i</text><path class="arc" d="M220.2 159.7A46 46 0 0 0 167.3 133.3" marker-end="url(#qg2)"/><text class="t2" x="205.73" y="126.55" text-anchor="middle">· i</text><line class="arc4" x1="178" y1="178" x2="140" y2="64" marker-end="url(#qg4)"/><text class="t4" x="132" y="56" text-anchor="middle">iz = −1 + 3i</text><path class="arc" d="M159.7 135.8A46 46 0 0 0 133.3 188.7" marker-end="url(#qg2)"/><text class="t2" x="122.55" y="154.27" text-anchor="middle">· i</text><line class="arc4" x1="178" y1="178" x2="64" y2="216" marker-end="url(#qg4)"/><text class="t4" x="60" y="234" text-anchor="middle">i²z = −3 − i</text><path class="arc" d="M135.8 196.3A46 46 0 0 0 188.7 222.7" marker-end="url(#qg2)"/><text class="t2" x="150.27" y="237.45" text-anchor="middle">· i</text><line class="arc4" x1="178" y1="178" x2="216" y2="292" marker-end="url(#qg4)"/><text class="t4" x="225" y="308" text-anchor="start">i³z = 1 − 3i</text></svg>
+<figcaption>Ogni moltiplicazione per \(i\) gira la freccia di un quarto di giro. Dopo due si arriva a \(-z\), dopo quattro si torna a \(z\).</figcaption>
+</figure>
+<p>Moltiplicare per \(-1\) manda ogni numero nel suo opposto: è mezzo giro. «Quale moltiplicazione, fatta due volte, dà mezzo giro?» Restando sulla linea dei numeri non c'è risposta. Nel piano la risposta è un quarto di giro.</p>
+<p class="idea">\(i^2 = -1\) significa: due quarti di giro fanno mezzo giro.</p>
+<h4>Per un numero qualunque</h4>
+<p>Moltiplichiamo \(z\) per \(w = c + di\). La distributiva dice</p>
+\[ wz = c \cdot z + d \cdot iz \]
+<p>Si va avanti lungo \(z\) per \(c\) volte la sua lunghezza, poi si gira a sinistra di un quarto di giro e si avanza di \(d\) volte la stessa lunghezza.</p>
+<figure class="narrow">
+<svg viewBox="0 0 292 372" role="img" aria-label="Il triangolo rettangolo di w, con cateti 2 e 1, e lo stesso triangolo ingrandito e appoggiato sulla freccia z: i cateti sono 2z e iz, l'ipotenusa è wz."><defs><marker id="pr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead1" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="pr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="pr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead4" d="M0 0L10 5L0 10z"/></marker></defs><line class="gridline" x1="26" y1="346" x2="26" y2="26"/><line class="gridline" x1="66" y1="346" x2="66" y2="26"/><line class="gridline" x1="106" y1="346" x2="106" y2="26"/><line class="gridline" x1="146" y1="346" x2="146" y2="26"/><line class="gridline" x1="186" y1="346" x2="186" y2="26"/><line class="gridline" x1="226" y1="346" x2="226" y2="26"/><line class="gridline" x1="266" y1="346" x2="266" y2="26"/><line class="gridline" x1="26" y1="346" x2="266" y2="346"/><line class="gridline" x1="26" y1="306" x2="266" y2="306"/><line class="gridline" x1="26" y1="266" x2="266" y2="266"/><line class="gridline" x1="26" y1="226" x2="266" y2="226"/><line class="gridline" x1="26" y1="186" x2="266" y2="186"/><line class="gridline" x1="26" y1="146" x2="266" y2="146"/><line class="gridline" x1="26" y1="106" x2="266" y2="106"/><line class="gridline" x1="26" y1="66" x2="266" y2="66"/><line class="gridline" x1="26" y1="26" x2="266" y2="26"/><defs><marker id="pr0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="306" x2="280" y2="306" marker-end="url(#pr0)"/><line class="axis" x1="66" y1="354" x2="66" y2="12" marker-end="url(#pr0)"/><text class="v" x="278" y="323" text-anchor="middle">Re</text><text class="v" x="54" y="18" text-anchor="middle">Im</text><line class="tick" x1="146" y1="302" x2="146" y2="310"/><text class="small" x="146" y="323" text-anchor="middle">2</text><line class="tick" x1="226" y1="302" x2="226" y2="310"/><text class="small" x="226" y="323" text-anchor="middle">4</text><line class="tick" x1="62" y1="226" x2="70" y2="226"/><text class="small" x="58" y="230" text-anchor="end">2i</text><line class="tick" x1="62" y1="146" x2="70" y2="146"/><text class="small" x="58" y="150" text-anchor="end">4i</text><line class="tick" x1="62" y1="66" x2="70" y2="66"/><text class="small" x="58" y="70" text-anchor="end">6i</text><polygon class="f2" points="66,306 146,306 146,266"/><polygon class="f2" points="66,306 226,146 146,66"/><path class="tick" d="M146 297L137 297L137 306"/><path class="tick" d="M219.64 139.64L213.27 146L219.64 152.36"/><line class="arc1" x1="66" y1="306" x2="226" y2="146" marker-end="url(#pr1)"/><line class="arc1" x1="226" y1="146" x2="146" y2="66" marker-end="url(#pr1)"/><line class="arc4" x1="66" y1="306" x2="146" y2="66" marker-end="url(#pr4)"/><line class="arc" x1="66" y1="306" x2="146" y2="266" marker-end="url(#pr2)"/><circle class="pt1" cx="146" cy="226" r="4"/><text class="t1" x="154" y="238" text-anchor="start">z</text><text class="t2" x="154" y="268" text-anchor="start">w = 2 + i</text><text class="t1" x="234" y="152" text-anchor="start">2z</text><text class="t1" x="192" y="100" text-anchor="start">iz</text><text class="t4" x="160" y="56" text-anchor="middle">wz = 2 + 6i</text></svg>
+<figcaption>\(w = 2 + i\) e \(z = 2 + 2i\). In basso il triangolo di \(w\), con cateti 2 e 1. Sopra lo stesso triangolo, con il cateto lungo appoggiato su \(z\): i cateti sono \(2z\) e \(iz\), l'ipotenusa è \(wz\).</figcaption>
+</figure>
+<p>I due triangoli rettangoli hanno i cateti in proporzione, \(c\) e \(d\) da una parte, \(c|z|\) e \(d|z|\) dall'altra. Quindi sono simili, con rapporto \(|z|\) (Capitolo 7, paragrafo 5.2). Ne seguono due cose. L'ipotenusa \(wz\) è lunga \(|w| \cdot |z|\). E l'angolo tra \(z\) e \(wz\) è uguale all'angolo tra l'asse reale e \(w\), cioè all'argomento di \(w\).</p>
+<p>La figura mostra il caso con \(c\) e \(d\) positivi. Il calcolo vale per tutti. Con \(z = r(\cos\alpha + i\sin\alpha)\) e \(w = s(\cos\beta + i\sin\beta)\):</p>
+\[ \begin{aligned} zw = rs\,[\, & (\cos\alpha\cos\beta - \sin\alpha\sin\beta) \\ & + i(\sin\alpha\cos\beta + \cos\alpha\sin\beta)\,] \end{aligned} \]
+<p>Le due parentesi tonde sono le formule di addizione del Capitolo 12, paragrafo 3.2: valgono \(\cos(\alpha + \beta)\) e \(\sin(\alpha + \beta)\).</p>
+<div class="rule-box">
+  <p class="tag">Prodotto e quoziente</p>
+  \[ \begin{aligned} zw &= rs\,(\cos(\alpha + \beta) + i\sin(\alpha + \beta)) \\ \frac{z}{w} &= \frac{r}{s}\,(\cos(\alpha - \beta) + i\sin(\alpha - \beta)) \end{aligned} \]
+  <p>Nel prodotto i moduli si moltiplicano e <strong>gli argomenti si sommano</strong>. Moltiplicare per \(w\) ruota il piano dell'argomento di \(w\) e lo dilata del fattore \(|w|\). Dividere fa il movimento inverso.</p>
+</div>
+<p>Il calcolo si può leggere anche al contrario: le formule di addizione sono la parte reale e la parte immaginaria di un prodotto. Chi le ha dimenticate moltiplica \(\cos\alpha + i\sin\alpha\) per \(\cos\beta + i\sin\beta\).</p>
+<p>Se \(|w| = 1\) il movimento è una rotazione pura. Per ruotare il punto \((x, y)\) di un angolo \(\theta\) intorno all'origine si moltiplica \(x + yi\) per \(\cos\theta + i\sin\theta\), e si trova</p>
+\[ (x\cos\theta - y\sin\theta,\ \ x\sin\theta + y\cos\theta) \]
+<p>In Algebra lineare questa formula diventerà una matrice.</p>
+<p>Anche la regola dei segni è un caso particolare. Un reale negativo ha argomento \(\pi\), e \(\pi + \pi = 2\pi\): due mezzi giri fanno un giro. «Meno per meno fa più» era già una rotazione, vista da dentro la linea.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-2-3" data-w="27.0"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 5% del capitolo</span></label>
+<h3 id="c13-2-4"><span class="n">2.4</span>Potenze: la formula di De Moivre</h3>
+<p>Se moltiplicare per \(z\) ruota di \(\theta\) e dilata di \(r\), farlo \(n\) volte ruota di \(n\theta\) e dilata di \(r^n\).</p>
+<div class="rule-box">
+  <p class="tag">Formula di De Moivre</p>
+  \[ \begin{aligned} & [r(\cos\theta + i\sin\theta)]^n \\ &= r^n(\cos n\theta + i\sin n\theta) \end{aligned} \]
+  <p>Vale per ogni intero \(n\). Con \(n = 0\) le due parti valgono 1; con \(n\) negativo si parte dall'inverso, che ha modulo \(\frac{1}{r}\) e argomento \(-\theta\).</p>
+</div>
+<figure>
+<svg viewBox="0 0 356 356" role="img" aria-label="Le potenze di 1 + i: 1, 1 + i, 2i, −2 + 2i, −4, −4 − 4i. Ognuna è la precedente girata di 45 gradi e allungata di radice di 2; insieme formano una spirale."><line class="gridline" x1="26" y1="330" x2="26" y2="26"/><line class="gridline" x1="64" y1="330" x2="64" y2="26"/><line class="gridline" x1="102" y1="330" x2="102" y2="26"/><line class="gridline" x1="140" y1="330" x2="140" y2="26"/><line class="gridline" x1="178" y1="330" x2="178" y2="26"/><line class="gridline" x1="216" y1="330" x2="216" y2="26"/><line class="gridline" x1="254" y1="330" x2="254" y2="26"/><line class="gridline" x1="292" y1="330" x2="292" y2="26"/><line class="gridline" x1="330" y1="330" x2="330" y2="26"/><line class="gridline" x1="26" y1="330" x2="330" y2="330"/><line class="gridline" x1="26" y1="292" x2="330" y2="292"/><line class="gridline" x1="26" y1="254" x2="330" y2="254"/><line class="gridline" x1="26" y1="216" x2="330" y2="216"/><line class="gridline" x1="26" y1="178" x2="330" y2="178"/><line class="gridline" x1="26" y1="140" x2="330" y2="140"/><line class="gridline" x1="26" y1="102" x2="330" y2="102"/><line class="gridline" x1="26" y1="64" x2="330" y2="64"/><line class="gridline" x1="26" y1="26" x2="330" y2="26"/><defs><marker id="sp0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="140" x2="344" y2="140" marker-end="url(#sp0)"/><line class="axis" x1="216" y1="338" x2="216" y2="12" marker-end="url(#sp0)"/><text class="v" x="342" y="157" text-anchor="middle">Re</text><text class="v" x="204" y="18" text-anchor="middle">Im</text><polygon class="lieve" points="216,140 254,140 254,102"/><line class="tick" x1="216" y1="140" x2="254" y2="102"/><polygon class="lieve" points="216,140 254,102 216,64"/><line class="tick" x1="216" y1="140" x2="216" y2="64"/><polygon class="lieve" points="216,140 216,64 140,64"/><line class="tick" x1="216" y1="140" x2="140" y2="64"/><polygon class="lieve" points="216,140 140,64 64,140"/><line class="tick" x1="216" y1="140" x2="64" y2="140"/><polygon class="lieve" points="216,140 64,140 64,292"/><line class="tick" x1="216" y1="140" x2="64" y2="292"/><path class="curve4" d="M254.00 140.00L254.00 102.00L216.00 64.00L140.00 64.00L64.00 140.00L64.00 292.00"/><circle class="pt4" cx="254" cy="140" r="4"/><text class="t4" x="260" y="156" text-anchor="start">1</text><circle class="pt1" cx="254" cy="102" r="4"/><text class="t1" x="262" y="104" text-anchor="start">z = 1 + i</text><circle class="pt4" cx="216" cy="64" r="4"/><text class="t4" x="223" y="56" text-anchor="start">z² = 2i</text><circle class="pt4" cx="140" cy="64" r="4"/><text class="t4" x="144" y="55" text-anchor="middle">z³ = −2 + 2i</text><circle class="pt4" cx="64" cy="140" r="4"/><text class="t4" x="57" y="132" text-anchor="end">z⁴ = −4</text><circle class="pt4" cx="64" cy="292" r="4"/><text class="t4" x="78" y="310" text-anchor="middle">z⁵ = −4 − 4i</text></svg>
+<figcaption>Le potenze di \(1 + i\), che ha modulo \(\sqrt{2}\) e argomento \(\frac{\pi}{4}\). A ogni passo la freccia gira di un ottavo di giro e si allunga di \(\sqrt{2}\): i triangoli sono tutti simili.</figcaption>
+</figure>
+<p>Per \((1 + i)^{10}\) il binomio avrebbe undici termini. Con De Moivre:</p>
+\[ \begin{aligned} (1 + i)^{10} &= (\sqrt{2})^{10}\left(\cos\tfrac{10\pi}{4} + i\sin\tfrac{10\pi}{4}\right) \\ &= 32\left(\cos\tfrac{\pi}{2} + i\sin\tfrac{\pi}{2}\right) = 32i \end{aligned} \]
+<p>perché \(\frac{10\pi}{4} = 2\pi + \frac{\pi}{2}\). <strong>Controllo:</strong> \((1 + i)^2 = 2i\), e \((2i)^5 = 32i^5 = 32i\).</p>
+<p>La formula produce anche identità di trigonometria. Calcoliamo \((\cos\theta + i\sin\theta)^3\) in due modi. Con De Moivre è \(\cos 3\theta + i\sin 3\theta\). Con il cubo di un binomio, scrivendo \(c\) per \(\cos\theta\) e \(s\) per \(\sin\theta\):</p>
+\[ (c + is)^3 = c^3 + 3ic^2s - 3cs^2 - is^3 \]
+<p>I due risultati sono lo stesso numero, quindi hanno la stessa parte reale e la stessa parte immaginaria:</p>
+\[ \begin{aligned} \cos 3\theta &= c^3 - 3cs^2 \\ \sin 3\theta &= 3c^2s - s^3 \end{aligned} \]
+<p>Un calcolo, due formule. Con \(s^2 = 1 - c^2\) la prima diventa \(\cos 3\theta = 4\cos^3\theta - 3\cos\theta\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-2-4" data-w="17.6"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c13-2-5"><span class="n">2.5</span>Radici ennesime</h3>
+<p>Cerchiamo tutti i numeri \(z\) con \(z^3 = 8i\). Per i reali l'equazione \(x^3 = a\) ha sempre una soluzione sola. Qui si ragiona su modulo e argomento.</p>
+<p>\(8i\) ha modulo 8 e argomento \(\frac{\pi}{2}\). Se \(z\) ha modulo \(r\) e argomento \(\theta\), il suo cubo ha modulo \(r^3\) e argomento \(3\theta\). I due numeri sono uguali quando</p>
+\[ r^3 = 8 \qquad 3\theta = \frac{\pi}{2} + 2k\pi \]
+<p>con \(k\) intero. Il modulo è un reale positivo, quindi \(r = 2\) e basta. Per l'argomento il termine \(2k\pi\) è decisivo. L'angolo \(3\theta\) deve finire nella direzione di \(\frac{\pi}{2}\), e può arrivarci subito, dopo un giro in più o dopo due. Divisi per 3, i giri interi diventano <strong>terzi di giro</strong>, cioè direzioni diverse:</p>
+\[ \theta = \frac{\pi}{6} + k \cdot \frac{2\pi}{3} \]
+<p>Con \(k = 0, 1, 2\) si ottengono \(\frac{\pi}{6}\), \(\frac{5\pi}{6}\), \(\frac{3\pi}{2}\). Con \(k = 3\) si ha \(\frac{\pi}{6} + 2\pi\), di nuovo il primo. Le soluzioni sono tre:</p>
+\[ \sqrt{3} + i \qquad -\sqrt{3} + i \qquad -2i \]
+<figure>
+<svg viewBox="0 0 340 340" role="img" aria-label="Circonferenza di raggio 2 con le tre radici cubiche di 8i ai vertici di un triangolo equilatero: agli angoli di 30, 150 e 270 gradi."><line class="gridline" x1="26" y1="314" x2="26" y2="26"/><line class="gridline" x1="74" y1="314" x2="74" y2="26"/><line class="gridline" x1="122" y1="314" x2="122" y2="26"/><line class="gridline" x1="170" y1="314" x2="170" y2="26"/><line class="gridline" x1="218" y1="314" x2="218" y2="26"/><line class="gridline" x1="266" y1="314" x2="266" y2="26"/><line class="gridline" x1="314" y1="314" x2="314" y2="26"/><line class="gridline" x1="26" y1="314" x2="314" y2="314"/><line class="gridline" x1="26" y1="266" x2="314" y2="266"/><line class="gridline" x1="26" y1="218" x2="314" y2="218"/><line class="gridline" x1="26" y1="170" x2="314" y2="170"/><line class="gridline" x1="26" y1="122" x2="314" y2="122"/><line class="gridline" x1="26" y1="74" x2="314" y2="74"/><line class="gridline" x1="26" y1="26" x2="314" y2="26"/><circle class="disco" cx="170" cy="170" r="96"/><polygon class="f3" points="253.14,122 86.86,122 170,266"/><defs><marker id="rc0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="170" x2="328" y2="170" marker-end="url(#rc0)"/><line class="axis" x1="170" y1="322" x2="170" y2="12" marker-end="url(#rc0)"/><text class="v" x="326" y="187" text-anchor="middle">Re</text><text class="v" x="158" y="18" text-anchor="middle">Im</text><line class="tick" x1="170" y1="170" x2="253.14" y2="122"/><line class="tick" x1="170" y1="170" x2="86.86" y2="122"/><line class="tick" x1="170" y1="170" x2="170" y2="266"/><path class="arc" d="M204 170A34 34 0 0 0 199.44 153"/><text class="t2" x="218.3" y="161.06" text-anchor="middle">π/6</text><path class="arc4" d="M255.03 98.65A111 111 0 0 0 84.97 98.65"/><text class="t4" x="175.76" y="50.96" text-anchor="start">⅓ di giro</text><circle class="pt3" cx="253.14" cy="122" r="4"/><text class="t3" x="261.14" y="116" text-anchor="start">√3 + i</text><circle class="pt3" cx="86.86" cy="122" r="4"/><text class="t3" x="78.86" y="116" text-anchor="end">−√3 + i</text><circle class="pt3" cx="170" cy="266" r="4"/><text class="t3" x="178" y="282" text-anchor="start">−2i</text><text class="small" x="271" y="184" text-anchor="start">2</text></svg>
+<figcaption>Le radici cubiche di \(8i\): stesso modulo, direzioni a un terzo di giro l'una dall'altra. Un triangolo equilatero.</figcaption>
+</figure>
+<p><strong>Controllo</strong> sull'ultima: \((-2i)^3 = -8i^3 = 8i\).</p>
+<div class="rule-box">
+  <p class="tag">Radici ennesime</p>
+  <p>Un numero \(w \neq 0\), di modulo \(s\) e argomento \(\varphi\), ha esattamente \(n\) radici ennesime. Hanno tutte modulo \(\sqrt[n]{s}\), e argomenti</p>
+  \[ \theta_k = \frac{\varphi}{n} + k \cdot \frac{2\pi}{n} \qquad k = 0, 1, \ldots, n - 1 \]
+  <p>Per \(n \geq 3\) sono i vertici di un poligono regolare di \(n\) lati con centro in 0.</p>
+</div>
+<p>Anche i numeri reali hanno radici che non si vedevano. Le radici cubiche di 8 sono 2, \(-1 + i\sqrt{3}\) e \(-1 - i\sqrt{3}\). Le ultime due sono le soluzioni di \(x^2 + 2x + 4 = 0\), il trinomio irriducibile che nel Capitolo 2 compare in \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</p>
+<p>Le soluzioni di \(z^n = 1\) si chiamano <strong>radici dell'unità</strong>.</p>
+<figure class="wide">
+<svg viewBox="0 0 478 142" role="img" aria-label="Le radici terze, quarte, quinte e seste di 1, ai vertici di un triangolo, un quadrato, un pentagono e un esagono regolari. Un vertice è sempre in 1."><circle class="disco" cx="62" cy="64" r="44"/><polygon class="f3" points="106,64 40,25.89 40,102.11"/><line class="tick" x1="10" y1="64" x2="114" y2="64"/><line class="tick" x1="62" y1="12" x2="62" y2="116"/><circle class="pt3" cx="106" cy="64" r="3.6"/><circle class="pt3" cx="40" cy="25.89" r="3.6"/><circle class="pt3" cx="40" cy="102.11" r="3.6"/><text class="small" x="112" y="58" text-anchor="start">1</text><text x="62" y="134" text-anchor="middle">zⁿ = 1, n = 3</text><circle class="disco" cx="180" cy="64" r="44"/><polygon class="f3" points="224,64 180,20 136,64 180,108"/><line class="tick" x1="128" y1="64" x2="232" y2="64"/><line class="tick" x1="180" y1="12" x2="180" y2="116"/><circle class="pt3" cx="224" cy="64" r="3.6"/><circle class="pt3" cx="180" cy="20" r="3.6"/><circle class="pt3" cx="136" cy="64" r="3.6"/><circle class="pt3" cx="180" cy="108" r="3.6"/><text class="small" x="230" y="58" text-anchor="start">1</text><text x="180" y="134" text-anchor="middle">zⁿ = 1, n = 4</text><circle class="disco" cx="298" cy="64" r="44"/><polygon class="f3" points="342,64 311.6,22.15 262.4,38.14 262.4,89.86 311.6,105.85"/><line class="tick" x1="246" y1="64" x2="350" y2="64"/><line class="tick" x1="298" y1="12" x2="298" y2="116"/><circle class="pt3" cx="342" cy="64" r="3.6"/><circle class="pt3" cx="311.6" cy="22.15" r="3.6"/><circle class="pt3" cx="262.4" cy="38.14" r="3.6"/><circle class="pt3" cx="262.4" cy="89.86" r="3.6"/><circle class="pt3" cx="311.6" cy="105.85" r="3.6"/><text class="small" x="348" y="58" text-anchor="start">1</text><text x="298" y="134" text-anchor="middle">zⁿ = 1, n = 5</text><circle class="disco" cx="416" cy="64" r="44"/><polygon class="f3" points="460,64 438,25.89 394,25.89 372,64 394,102.11 438,102.11"/><line class="tick" x1="364" y1="64" x2="468" y2="64"/><line class="tick" x1="416" y1="12" x2="416" y2="116"/><circle class="pt3" cx="460" cy="64" r="3.6"/><circle class="pt3" cx="438" cy="25.89" r="3.6"/><circle class="pt3" cx="394" cy="25.89" r="3.6"/><circle class="pt3" cx="372" cy="64" r="3.6"/><circle class="pt3" cx="394" cy="102.11" r="3.6"/><circle class="pt3" cx="438" cy="102.11" r="3.6"/><text class="small" x="466" y="58" text-anchor="start">1</text><text x="416" y="134" text-anchor="middle">zⁿ = 1, n = 6</text></svg>
+<figcaption>Modulo 1 e argomenti multipli di \(\frac{2\pi}{n}\). Un vertice è sempre in 1.</figcaption>
+</figure>
+<ul>
+  <li><strong>Trovata una radice di \(w\), le altre si ottengono moltiplicandola per le radici dell'unità.</strong> I prodotti hanno la stessa potenza ennesima, perché si moltiplica per 1, e sono \(n\) numeri diversi.</li>
+  <li><strong>La somma delle radici dell'unità è zero</strong>, per \(n \geq 2\). Se \(\zeta\) (zeta) è quella di argomento \(\frac{2\pi}{n}\), le radici sono \(1, \zeta, \zeta^2, \ldots, \zeta^{n-1}\). Per il Capitolo 2, paragrafo 4.7,
+  \[ (\zeta - 1)(1 + \zeta + \ldots + \zeta^{n-1}) = \zeta^n - 1 = 0 \]
+  Il primo fattore non è zero, quindi è zero la somma. Le frecce dal centro ai vertici si compensano.</li>
+</ul>
+<h4>Radici quadrate senza angoli</h4>
+<p>L'argomento di \(3 + 4i\) non è notevole. Per le radici quadrate c'è un'altra strada: si cerca \(z = x + yi\) con \(z^2 = 3 + 4i\) e si usano le due uguaglianze tra reali. Conviene aggiungerne una terza, quella dei moduli, \(|z|^2 = |3 + 4i| = 5\):</p>
+\[ \begin{cases} x^2 - y^2 = 3 \\ 2xy = 4 \\ x^2 + y^2 = 5 \end{cases} \]
+<p>Sommando la prima e la terza, \(x^2 = 4\); per differenza, \(y^2 = 1\). La seconda dice che \(x\) e \(y\) hanno lo stesso segno. Le radici sono \(2 + i\) e \(-2 - i\).</p>
+<p>Le due radici quadrate di un numero sono sempre opposte, perché distano mezzo giro. Quelle di un reale negativo \(-k\) sono \(i\sqrt{k}\) e \(-i\sqrt{k}\): per \(-16\) sono \(4i\) e \(-4i\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-2-5" data-w="41.9"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 8% del capitolo</span></label>
+<h3 id="c13-2-6"><span class="n">2.6</span>La scrittura \(e^{i\theta}\)</h3>
+<p>Moltiplicando due numeri di modulo 1 gli argomenti si sommano. C'è un'altra operazione che si comporta così: moltiplicando due potenze con la stessa base, gli esponenti si sommano. Per questo si usa una scrittura da potenza.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  \[ e^{i\theta} = \cos\theta + i\sin\theta \]
+  <p>con \(\theta\) in radianti. La forma trigonometrica diventa \(z = re^{i\theta}\).</p>
+</div>
+<p>Qui è un'abbreviazione: moltiplicare \(e\) per sé stesso \(i\theta\) volte non vuol dire niente. La regola \(e^{i\alpha} \cdot e^{i\beta} = e^{i(\alpha + \beta)}\) però è vera, ed è il prodotto del paragrafo 2.3. De Moivre diventa \((e^{i\theta})^n = e^{in\theta}\). Il coniugato di \(e^{i\theta}\) è \(e^{-i\theta}\).</p>
+<p>Perché proprio la base \(e\), e non 2 o 10? La risposta è nell'interesse composto (Capitolo 11, paragrafo 2.1). Un capitale 1, con interesse \(x\) diviso in \(n\) rate reinvestite, diventa \(\left(1 + \frac{x}{n}\right)^n\), che al crescere di \(n\) si avvicina a \(e^x\). Proviamo con un interesse immaginario, \(i\theta\). A ogni rata \(z\) diventa</p>
+\[ z\left(1 + \frac{i\theta}{n}\right) = z + \frac{\theta}{n} \cdot iz \]
+<p>Il pezzo aggiunto non ha la direzione di \(z\): è perpendicolare. Un capitale così non cresce, gira.</p>
+<figure>
+<svg viewBox="0 0 421 268" role="img" aria-label="Tre spezzate che partono da 1 e girano intorno all'origine, con 5, 10 e 40 passi perpendicolari alla freccia. Più i passi sono piccoli, più la spezzata si avvicina alla semicirconferenza che arriva in −1."><defs><marker id="ca2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="ca0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="215" x2="409" y2="215" marker-end="url(#ca0)"/><line class="axis" x1="260" y1="250" x2="260" y2="12" marker-end="url(#ca0)"/><text class="v" x="407" y="232" text-anchor="middle">Re</text><text class="v" x="248" y="18" text-anchor="middle">Im</text><path class="guide" d="M350.00 215.00L349.88 210.29L349.51 205.59L348.89 200.92L348.03 196.29L346.93 191.71L345.60 187.19L344.02 182.75L342.22 178.39L340.19 174.14L337.94 170.00L335.48 165.98L332.81 162.10L329.94 158.36L326.88 154.78L323.64 151.36L320.22 148.12L316.64 145.06L312.90 142.19L309.02 139.52L305.00 137.06L300.86 134.81L296.61 132.78L292.25 130.98L287.81 129.40L283.29 128.07L278.71 126.97L274.08 126.11L269.41 125.49L264.71 125.12L260.00 125.00L255.29 125.12L250.59 125.49L245.92 126.11L241.29 126.97L236.71 128.07L232.19 129.40L227.75 130.98L223.39 132.78L219.14 134.81L215.00 137.06L210.98 139.52L207.10 142.19L203.36 145.06L199.78 148.12L196.36 151.36L193.12 154.78L190.06 158.36L187.19 162.10L184.52 165.98L182.06 170.00L179.81 174.14L177.78 178.39L175.98 182.75L174.40 187.19L173.07 191.71L171.97 196.29L171.11 200.92L170.49 205.59L170.12 210.29L170.00 215.00"/><path class="curve" d="M350.00 215.00L350.00 158.45L314.47 101.90L243.41 67.68L150.84 78.10L64.83 146.69"/><circle class="pt1" cx="350" cy="215" r="2.2"/><circle class="pt1" cx="350" cy="158.45" r="2.2"/><circle class="pt1" cx="314.47" cy="101.9" r="2.2"/><circle class="pt1" cx="243.41" cy="67.68" r="2.2"/><circle class="pt1" cx="150.84" cy="78.1" r="2.2"/><circle class="pt1" cx="64.83" cy="146.69" r="2.2"/><text class="t1" x="64.83" y="164.69" text-anchor="middle">n = 5</text><path class="curve2" d="M350.00 215.00L350.00 186.73L341.12 158.45L323.35 132.97L297.58 113.06L265.56 101.26L229.82 99.51L193.54 108.99L160.24 129.87L133.50 161.21L116.60 200.95"/><circle class="pt2" cx="350" cy="215" r="2.2"/><circle class="pt2" cx="350" cy="186.73" r="2.2"/><circle class="pt2" cx="341.12" cy="158.45" r="2.2"/><circle class="pt2" cx="323.35" cy="132.97" r="2.2"/><circle class="pt2" cx="297.58" cy="113.06" r="2.2"/><circle class="pt2" cx="265.56" cy="101.26" r="2.2"/><circle class="pt2" cx="229.82" cy="99.51" r="2.2"/><circle class="pt2" cx="193.54" cy="108.99" r="2.2"/><circle class="pt2" cx="160.24" cy="129.87" r="2.2"/><circle class="pt2" cx="133.5" cy="161.21" r="2.2"/><circle class="pt2" cx="116.6" cy="200.95" r="2.2"/><text class="t2" x="111.6" y="193.95" text-anchor="end">n = 10</text><path class="curve4" d="M350.00 215.00L350.00 207.93L349.44 200.86L348.33 193.84L346.67 186.90L344.47 180.09L341.72 173.46L338.46 167.04L334.69 160.88L330.44 155.01L325.73 149.48L320.59 144.32L315.03 139.56L309.11 135.24L302.84 131.38L296.28 128.01L289.45 125.16L282.39 122.85L275.15 121.09L267.78 119.90L260.31 119.29L252.79 119.27L245.27 119.83L237.80 120.99L230.41 122.73L223.17 125.06L216.10 127.95L209.27 131.40L202.70 135.38L196.45 139.88L190.55 144.87L185.04 150.33L179.96 156.22L175.34 162.50L171.22 169.15L167.62 176.12L164.57 183.38L162.08 190.88L160.19 198.57L158.90 206.40L158.22 214.34"/><circle class="pt4" cx="158.22" cy="214.34" r="4"/><text class="t4" x="153.22" y="230.34" text-anchor="end">n = 40</text><circle class="pt" cx="350" cy="215" r="4"/><text x="356" y="231" text-anchor="start">1</text><circle class="pt" cx="170" cy="215" r="4"/><text x="174" y="232" text-anchor="start">−1</text><text class="small" x="255" y="229" text-anchor="end">0</text></svg>
+<figcaption>Si parte da 1 con \(\theta = \pi\), diviso in 5, 10 e 40 rate. Ogni passo è perpendicolare alla freccia dall'origine. Con molti passi piccoli la spezzata diventa mezza circonferenza e arriva in \(-1\).</figcaption>
+</figure>
+<p>Con 5, 10 e 40 rate il modulo finale è circa 2,30, 1,60 e 1,13. Con 1000 rate si arriva molto vicino a \(-1{,}005\). Più i passi sono piccoli, più il cammino resta sulla circonferenza di raggio 1, e la sua lunghezza si avvicina a \(\theta\): il punto d'arrivo è \(\cos\theta + i\sin\theta\). Per \(\theta = \pi\):</p>
+\[ e^{i\pi} = -1 \]
+<p>Sommando e sottraendo \(e^{i\theta}\) e \(e^{-i\theta}\) si ricavano seno e coseno:</p>
+\[ \cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2} \qquad \sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i} \]
+<p>Servono a trasformare potenze di seni e coseni in somme, che sono più comode da integrare (Capitolo 18).</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Che le spezzate si avvicinino davvero a quel punto si può dimostrare con gli strumenti del Capitolo 16. La definizione di \(e^z\) per ogni \(z\) complesso, con la prova che le regole delle potenze restano vere, si fa con le serie, nei moduli di Analisi. Fino ad allora \(e^{i\theta}\) è un modo breve di scrivere \(\cos\theta + i\sin\theta\).</p>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c13-2-6" data-w="16.8"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+</section>
+
+<section id="equazioni">
+<h2><span class="n">3</span>Equazioni</h2>
+
+<h3 id="c13-3-1"><span class="n">3.1</span>Secondo grado, sempre due soluzioni</h3>
+<p>Il completamento del quadrato (Capitolo 6, paragrafi 1.2 e 1.3) usa solo le quattro operazioni, quindi funziona anche in \(\mathbb{C}\). Con \(\Delta = b^2 - 4ac\) porta a</p>
+\[ \left(z + \frac{b}{2a}\right)^2 = \frac{\Delta}{4a^2} \]
+<p>Con \(\Delta\) negativo ci si fermava qui. Ora anche un numero negativo ha due radici quadrate, opposte: quelle di \(\Delta\) sono \(\pm i\sqrt{-\Delta}\).</p>
+<div class="rule-box">
+  <p class="tag">Equazione di secondo grado in \(\mathbb{C}\)</p>
+  \[ z = \frac{-b \pm \delta}{2a} \qquad \text{con } \delta^2 = \Delta \]
+  <p>Se \(a, b, c\) sono reali e \(\Delta &lt; 0\), si prende \(\delta = i\sqrt{-\Delta}\). Se \(\Delta = 0\) le due soluzioni coincidono, e si parla di soluzione doppia.</p>
+</div>
+<p>Per \(z^2 - 6z + 13 = 0\) si ha \(\Delta = 36 - 52 = -16\), quindi \(z = \frac{6 \pm 4i}{2} = 3 \pm 2i\). <strong>Controllo</strong> con somma e prodotto (Capitolo 6, paragrafo 2.1): \(6\) e \(9 + 4 = 13\).</p>
+<p>La parabola \(y = (x - 3)^2 + 4\) non tocca l'asse. Dove sono allora le due soluzioni? Dal punto 3 muoviamoci non lungo l'asse reale, ma in verticale nel piano complesso, \(z = 3 + ti\):</p>
+\[ (z - 3)^2 + 4 = (ti)^2 + 4 = 4 - t^2 \]
+<p>In questa direzione i valori scendono invece di salire, perché \(i^2\) cambia segno al quadrato. È la stessa parabola ribaltata, e si annulla per \(t = \pm 2\).</p>
+<figure>
+<svg viewBox="0 0 444 268" role="img" aria-label="A sinistra la parabola y = x² − 6x + 13, che non tocca l'asse, e la stessa ribaltata intorno al vertice, che lo taglia in 1 e 5. A destra il piano complesso: 1 e 5, girati di un quarto di giro intorno a 3, danno 3 + 2i e 3 − 2i."><g transform="translate(0 0)"><defs><marker id="ri0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="188" x2="210.4" y2="188" marker-end="url(#ri0)"/><line class="axis" x1="38" y1="250" x2="38" y2="12" marker-end="url(#ri0)"/><text class="v" x="208.4" y="205" text-anchor="middle">x</text><text class="v" x="26" y="18" text-anchor="middle">y</text><line class="tick" x1="110" y1="184" x2="110" y2="192"/><text class="small" x="110" y="205" text-anchor="middle">3</text><line class="tick" x1="34" y1="116" x2="42" y2="116"/><text class="small" x="30" y="120" text-anchor="end">4</text><line class="guide" x1="110" y1="188" x2="110" y2="116"/><line class="guide" x1="38" y1="116" x2="110" y2="116"/><path class="curve" d="M56.53 26.65L57.24 29.01L57.95 31.34L58.66 33.63L59.37 35.89L60.08 38.12L60.79 40.32L61.5 42.49L62.21 44.63L62.92 46.73L63.63 48.81L64.34 50.85L65.05 52.86L65.76 54.84L66.47 56.79L67.18 58.7L67.89 60.59L68.6 62.44L69.31 64.26L70.02 66.05L70.73 67.81L71.44 69.54L72.15 71.23L72.86 72.89L73.57 74.53L74.28 76.13L74.99 77.7L75.7 79.23L76.41 80.74L77.12 82.22L77.83 83.66L78.54 85.07L79.25 86.45L79.96 87.8L80.67 89.12L81.38 90.4L82.09 91.66L82.8 92.88L83.51 94.07L84.22 95.23L84.93 96.36L85.64 97.46L86.35 98.52L87.06 99.55L87.77 100.56L88.48 101.53L89.19 102.47L89.9 103.37L90.61 104.25L91.32 105.1L92.03 105.91L92.74 106.69L93.45 107.44L94.16 108.16L94.87 108.85L95.58 109.5L96.29 110.13L97 110.72L97.71 111.28L98.42 111.81L99.13 112.31L99.84 112.77L100.55 113.21L101.26 113.61L101.97 113.98L102.68 114.33L103.39 114.63L104.1 114.91L104.81 115.16L105.52 115.37L106.23 115.56L106.94 115.71L107.65 115.83L108.36 115.92L109.07 115.97L109.78 116L110.49 115.99L111.2 115.95L111.91 115.89L112.62 115.79L113.33 115.65L114.04 115.49L114.75 115.29L115.46 115.07L116.17 114.81L116.88 114.52L117.59 114.2L118.3 113.85L119.01 113.46L119.72 113.05L120.43 112.6L121.14 112.12L121.85 111.61L122.56 111.07L123.27 110.5L123.98 109.89L124.69 109.26L125.4 108.59L126.11 107.89L126.82 107.16L127.53 106.4L128.24 105.6L128.95 104.78L129.66 103.92L130.37 103.03L131.08 102.11L131.79 101.16L132.5 100.18L133.21 99.17L133.92 98.12L134.63 97.04L135.34 95.93L136.05 94.79L136.76 93.62L137.47 92.42L138.18 91.18L138.89 89.92L139.6 88.62L140.31 87.29L141.02 85.93L141.73 84.54L142.44 83.11L143.15 81.66L143.86 80.17L144.57 78.65L145.28 77.1L145.99 75.52L146.7 73.91L147.41 72.27L148.12 70.59L148.83 68.88L149.54 67.14L150.25 65.37L150.96 63.57L151.67 61.74L152.38 59.87L153.09 57.98L153.8 56.05L154.51 54.09L155.22 52.1L155.93 50.08L156.64 48.02L157.35 45.94L158.06 43.82L158.77 41.67L159.48 39.49L160.19 37.28L160.9 35.04L161.61 32.76L162.32 30.46L163.03 28.12"/><path class="curve2 tratt" d="M46.59 241.65L47.3 238.85L48.01 236.09L48.72 233.35L49.43 230.65L50.14 227.98L50.85 225.34L51.56 222.73L52.27 220.15L52.98 217.6L53.69 215.09L54.4 212.6L55.11 210.15L55.82 207.73L56.53 205.35L57.24 202.99L57.95 200.66L58.66 198.37L59.37 196.11L60.08 193.88L60.79 191.68L61.5 189.51L62.21 187.37L62.92 185.27L63.63 183.19L64.34 181.15L65.05 179.14L65.76 177.16L66.47 175.21L67.18 173.3L67.89 171.41L68.6 169.56L69.31 167.74L70.02 165.95L70.73 164.19L71.44 162.46L72.15 160.77L72.86 159.11L73.57 157.47L74.28 155.87L74.99 154.3L75.7 152.77L76.41 151.26L77.12 149.78L77.83 148.34L78.54 146.93L79.25 145.55L79.96 144.2L80.67 142.88L81.38 141.6L82.09 140.34L82.8 139.12L83.51 137.93L84.22 136.77L84.93 135.64L85.64 134.54L86.35 133.48L87.06 132.45L87.77 131.44L88.48 130.47L89.19 129.53L89.9 128.63L90.61 127.75L91.32 126.9L92.03 126.09L92.74 125.31L93.45 124.56L94.16 123.84L94.87 123.15L95.58 122.5L96.29 121.87L97 121.28L97.71 120.72L98.42 120.19L99.13 119.69L99.84 119.23L100.55 118.79L101.26 118.39L101.97 118.02L102.68 117.67L103.39 117.37L104.1 117.09L104.81 116.84L105.52 116.63L106.23 116.44L106.94 116.29L107.65 116.17L108.36 116.08L109.07 116.03L109.78 116L110.49 116.01L111.2 116.04L111.91 116.11L112.62 116.21L113.33 116.35L114.04 116.51L114.75 116.71L115.46 116.93L116.17 117.19L116.88 117.48L117.59 117.8L118.3 118.15L119.01 118.54L119.72 118.95L120.43 119.4L121.14 119.88L121.85 120.39L122.56 120.93L123.27 121.5L123.98 122.11L124.69 122.74L125.4 123.41L126.11 124.11L126.82 124.84L127.53 125.6L128.24 126.4L128.95 127.22L129.66 128.08L130.37 128.97L131.08 129.89L131.79 130.84L132.5 131.82L133.21 132.83L133.92 133.88L134.63 134.96L135.34 136.07L136.05 137.21L136.76 138.38L137.47 139.58L138.18 140.82L138.89 142.08L139.6 143.38L140.31 144.71L141.02 146.07L141.73 147.46L142.44 148.89L143.15 150.34L143.86 151.83L144.57 153.35L145.28 154.9L145.99 156.48L146.7 158.09L147.41 159.73L148.12 161.41L148.83 163.12L149.54 164.86L150.25 166.63L150.96 168.43L151.67 170.26L152.38 172.13L153.09 174.02L153.8 175.95L154.51 177.91L155.22 179.9L155.93 181.92L156.64 183.98L157.35 186.06L158.06 188.18L158.77 190.33L159.48 192.51L160.19 194.72L160.9 196.96L161.61 199.24L162.32 201.54L163.03 203.88L163.74 206.25L164.45 208.65L165.16 211.08L165.87 213.55L166.58 216.04L167.29 218.57L168 221.12L168.71 223.71L169.42 226.34L170.13 228.99L170.84 231.67L171.55 234.39L172.26 237.13L172.97 239.91"/><circle class="pt2" cx="62" cy="188" r="4"/><text class="t2" x="55" y="183" text-anchor="end">1</text><circle class="pt2" cx="158" cy="188" r="4"/><text class="t2" x="165" y="183" text-anchor="start">5</text><text class="t1" x="110" y="18" text-anchor="middle">y = x² − 6x + 13</text><text class="t2" x="110" y="258" text-anchor="middle">ribaltata</text></g><g transform="translate(222 42)"><defs><marker id="ri2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs><line class="gridline" x1="38" y1="170" x2="38" y2="26"/><line class="gridline" x1="62" y1="170" x2="62" y2="26"/><line class="gridline" x1="86" y1="170" x2="86" y2="26"/><line class="gridline" x1="110" y1="170" x2="110" y2="26"/><line class="gridline" x1="134" y1="170" x2="134" y2="26"/><line class="gridline" x1="158" y1="170" x2="158" y2="26"/><line class="gridline" x1="182" y1="170" x2="182" y2="26"/><line class="gridline" x1="26" y1="170" x2="196.4" y2="170"/><line class="gridline" x1="26" y1="146" x2="196.4" y2="146"/><line class="gridline" x1="26" y1="122" x2="196.4" y2="122"/><line class="gridline" x1="26" y1="98" x2="196.4" y2="98"/><line class="gridline" x1="26" y1="74" x2="196.4" y2="74"/><line class="gridline" x1="26" y1="50" x2="196.4" y2="50"/><line class="gridline" x1="26" y1="26" x2="196.4" y2="26"/><defs><marker id="ri1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="98" x2="210.4" y2="98" marker-end="url(#ri1)"/><line class="axis" x1="38" y1="178" x2="38" y2="12" marker-end="url(#ri1)"/><text class="v" x="208.4" y="115" text-anchor="middle">Re</text><text class="v" x="26" y="18" text-anchor="middle">Im</text><line class="tick" x1="34" y1="146" x2="42" y2="146"/><text class="small" x="30" y="150" text-anchor="end">−2i</text><line class="tick" x1="34" y1="50" x2="42" y2="50"/><text class="small" x="30" y="54" text-anchor="end">2i</text><text class="small" x="115" y="112" text-anchor="start">3</text><line class="guide" x1="110" y1="146" x2="110" y2="50"/><path class="arc" d="M157.7 93.0A48 48 0 0 0 116.7 50.5" marker-end="url(#ri2)"/><path class="arc" d="M62.3 103.0A48 48 0 0 0 103.3 145.5" marker-end="url(#ri2)"/><circle class="pt2" cx="62" cy="98" r="4"/><text class="t2" x="55" y="93" text-anchor="end">1</text><circle class="pt2" cx="158" cy="98" r="4"/><text class="t2" x="165" y="93" text-anchor="start">5</text><circle class="pt3" cx="110" cy="50" r="4"/><text class="t3" x="110" y="41" text-anchor="middle">3 + 2i</text><circle class="pt3" cx="110" cy="146" r="4"/><text class="t3" x="110" y="165" text-anchor="middle">3 − 2i</text></g></svg>
+<figcaption>A sinistra la parabola e la sua copia ribaltata, che taglia l'asse a distanza 2 da 3. A destra, nel piano complesso: le soluzioni sono alla stessa distanza da 3, ma in verticale.</figcaption>
+</figure>
+<p>I coefficienti possono anche essere complessi. In \(z^2 - (4 + 3i)z + 1 + 5i = 0\) il discriminante è</p>
+\[ \begin{aligned} \Delta &= (4 + 3i)^2 - 4(1 + 5i) \\ &= 7 + 24i - 4 - 20i = 3 + 4i \end{aligned} \]
+<p>Le sue radici quadrate, dal paragrafo 2.5, sono \(\pm(2 + i)\). Le soluzioni sono \(\frac{4 + 3i \pm (2 + i)}{2}\), cioè \(3 + 2i\) e \(1 + i\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-3-1" data-w="15.3"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c13-3-2"><span class="n">3.2</span>Il teorema fondamentale dell'algebra</h3>
+<p>Ogni allargamento dei numeri ha risolto un'equazione e ne ha lasciata aperta un'altra. I negativi risolvono \(x + 3 = 1\) ma non \(2x = 1\); le frazioni risolvono \(2x = 1\) ma non \(x^2 = 2\); i reali risolvono \(x^2 = 2\) ma non \(x^2 = -1\). Aggiunto \(i\) per quest'ultima, ci si aspetterebbe di doverne aggiungere altri per \(x^4 = -1\), per \(x^2 = i\), per il quinto grado. Invece la catena finisce qui.</p>
+<div class="rule-box">
+  <p class="tag">Teorema fondamentale dell'algebra</p>
+  <p>Ogni polinomio di grado almeno 1, a coefficienti complessi, ha almeno una radice in \(\mathbb{C}\).</p>
+</div>
+<p>Una radice basta per averle tutte. Se \(z_1\) è radice di \(P\), di grado \(n\), per il teorema di Ruffini \(P(z) = (z - z_1)Q(z)\) con \(Q\) di grado \(n - 1\). Se \(n - 1\) è almeno 1, anche \(Q\) ha una radice, e si ripete. Dopo \(n\) passi resta il coefficiente direttivo \(c\):</p>
+\[ P(z) = c(z - z_1)(z - z_2) \cdots (z - z_n) \]
+<p><strong>Un polinomio di grado \(n\) ha quindi esattamente \(n\) radici</strong>, contando ognuna tante volte quante compare: questo numero si chiama <strong>molteplicità</strong>. Tra i reali \(n\) era solo un massimo (Capitolo 2, paragrafo 5.6).</p>
+<h4>L'idea della dimostrazione</h4>
+<p>Prendiamo \(P(z) = z^2 + z + 2\). Facciamo percorrere a \(z\) una circonferenza di centro 0 e raggio \(R\), e guardiamo che curva descrive \(P(z)\).</p>
+<figure>
+<svg viewBox="0 0 412 352" role="img" aria-label="Le curve descritte da P(z) quando z percorre circonferenze di raggio 0,6, radice di 2 e 2. La prima non gira intorno a 0, la seconda passa per 0, la terza gli gira intorno due volte."><line class="gridline" x1="26" y1="326" x2="26" y2="26"/><line class="gridline" x1="56" y1="326" x2="56" y2="26"/><line class="gridline" x1="86" y1="326" x2="86" y2="26"/><line class="gridline" x1="116" y1="326" x2="116" y2="26"/><line class="gridline" x1="146" y1="326" x2="146" y2="26"/><line class="gridline" x1="176" y1="326" x2="176" y2="26"/><line class="gridline" x1="206" y1="326" x2="206" y2="26"/><line class="gridline" x1="236" y1="326" x2="236" y2="26"/><line class="gridline" x1="266" y1="326" x2="266" y2="26"/><line class="gridline" x1="296" y1="326" x2="296" y2="26"/><line class="gridline" x1="326" y1="326" x2="326" y2="26"/><line class="gridline" x1="356" y1="326" x2="356" y2="26"/><line class="gridline" x1="386" y1="326" x2="386" y2="26"/><line class="gridline" x1="26" y1="326" x2="386" y2="326"/><line class="gridline" x1="26" y1="296" x2="386" y2="296"/><line class="gridline" x1="26" y1="266" x2="386" y2="266"/><line class="gridline" x1="26" y1="236" x2="386" y2="236"/><line class="gridline" x1="26" y1="206" x2="386" y2="206"/><line class="gridline" x1="26" y1="176" x2="386" y2="176"/><line class="gridline" x1="26" y1="146" x2="386" y2="146"/><line class="gridline" x1="26" y1="116" x2="386" y2="116"/><line class="gridline" x1="26" y1="86" x2="386" y2="86"/><line class="gridline" x1="26" y1="56" x2="386" y2="56"/><line class="gridline" x1="26" y1="26" x2="386" y2="26"/><defs><marker id="gi0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="176" x2="400" y2="176" marker-end="url(#gi0)"/><line class="axis" x1="116" y1="334" x2="116" y2="12" marker-end="url(#gi0)"/><text class="v" x="398" y="193" text-anchor="middle">Re</text><text class="v" x="104" y="18" text-anchor="middle">Im</text><path class="curve" d="M356.00 176.00L355.81 168.15L355.26 160.32L354.34 152.52L353.05 144.78L351.40 137.11L349.39 129.53L347.02 122.06L344.31 114.72L341.26 107.51L337.88 100.47L334.17 93.60L330.15 86.92L325.82 80.45L321.19 74.20L316.29 68.19L311.11 62.42L305.67 56.91L299.99 51.68L294.09 46.73L287.96 42.08L281.64 37.73L275.13 33.70L268.45 29.99L261.62 26.61L254.66 23.56L247.58 20.86L240.40 18.51L233.13 16.51L225.80 14.86L218.43 13.57L211.02 12.64L203.60 12.07L196.19 11.85L188.81 11.99L181.47 12.49L174.19 13.33L166.98 14.52L159.87 16.05L152.87 17.92L146.00 20.12L139.27 22.63L132.71 25.46L126.31 28.59L120.11 32.01L114.11 35.71L108.32 39.69L102.77 43.92L97.46 48.40L92.40 53.11L87.61 58.04L83.09 63.18L78.85 68.50L74.90 74.00L71.26 79.66L67.92 85.46L64.89 91.38L62.18 97.41L59.80 103.54L57.74 109.74L56.00 116.00L54.59 122.30L53.52 128.63L52.77 134.96L52.35 141.28L52.26 147.57L52.49 153.82L53.04 160.01L53.90 166.12L55.07 172.14L56.55 178.04L58.32 183.83L60.38 189.47L62.71 194.96L65.32 200.28L68.19 205.42L71.30 210.36L74.65 215.10L78.23 219.62L82.01 223.91L86.00 227.96L90.17 231.76L94.51 235.31L99.01 238.58L103.65 241.59L108.42 244.31L113.29 246.75L118.26 248.90L123.31 250.75L128.42 252.31L133.57 253.57L138.76 254.53L143.95 255.19L149.15 255.56L154.32 255.62L159.46 255.39L164.54 254.86L169.56 254.05L174.49 252.95L179.32 251.57L184.04 249.92L188.63 248.01L193.07 245.84L197.36 243.43L201.48 240.77L205.42 237.89L209.16 234.79L212.70 231.49L216.02 227.99L219.11 224.32L221.97 220.47L224.58 216.47L226.94 212.33L229.03 208.07L230.87 203.70L232.42 199.23L233.71 194.68L234.71 190.06L235.42 185.40L235.86 180.71L236.00 176.00L235.86 171.29L235.42 166.60L234.71 161.94L233.71 157.32L232.42 152.77L230.87 148.30L229.03 143.93L226.94 139.67L224.58 135.53L221.97 131.53L219.11 127.68L216.02 124.01L212.70 120.51L209.16 117.21L205.42 114.11L201.48 111.23L197.36 108.57L193.07 106.16L188.63 103.99L184.04 102.08L179.32 100.43L174.49 99.05L169.56 97.95L164.54 97.14L159.46 96.61L154.32 96.38L149.15 96.44L143.95 96.81L138.76 97.47L133.57 98.43L128.42 99.69L123.31 101.25L118.26 103.10L113.29 105.25L108.42 107.69L103.65 110.41L99.01 113.42L94.51 116.69L90.17 120.24L86.00 124.04L82.01 128.09L78.23 132.38L74.65 136.90L71.30 141.64L68.19 146.58L65.32 151.72L62.71 157.04L60.38 162.53L58.32 168.17L56.55 173.96L55.07 179.86L53.90 185.88L53.04 191.99L52.49 198.18L52.26 204.43L52.35 210.72L52.77 217.04L53.52 223.37L54.59 229.70L56.00 236.00L57.74 242.26L59.80 248.46L62.18 254.59L64.89 260.62L67.92 266.54L71.26 272.34L74.90 278.00L78.85 283.50L83.09 288.82L87.61 293.96L92.40 298.89L97.46 303.60L102.77 308.08L108.32 312.31L114.11 316.29L120.11 319.99L126.31 323.41L132.71 326.54L139.27 329.37L146.00 331.88L152.87 334.08L159.87 335.95L166.98 337.48L174.19 338.67L181.47 339.51L188.81 340.01L196.19 340.15L203.60 339.93L211.02 339.36L218.43 338.43L225.80 337.14L233.13 335.49L240.40 333.49L247.58 331.14L254.66 328.44L261.62 325.39L268.45 322.01L275.13 318.30L281.64 314.27L287.96 309.92L294.09 305.27L299.99 300.32L305.67 295.09L311.11 289.58L316.29 283.81L321.19 277.80L325.82 271.55L330.15 265.08L334.17 258.40L337.88 251.53L341.26 244.49L344.31 237.28L347.02 229.94L349.39 222.47L351.40 214.89L353.05 207.22L354.34 199.48L355.26 191.68L355.81 183.85L356.00 176.00"/><path class="curve3" d="M278.43 176.00L278.33 171.75L278.04 167.51L277.56 163.29L276.88 159.09L276.02 154.93L274.97 150.82L273.73 146.77L272.31 142.77L270.71 138.86L268.94 135.02L267.00 131.27L264.89 127.62L262.62 124.08L260.20 120.65L257.62 117.34L254.91 114.15L252.05 111.11L249.07 108.20L245.96 105.44L242.74 102.83L239.41 100.37L235.99 98.08L232.47 95.95L228.86 94.00L225.19 92.22L221.45 90.61L217.65 89.18L213.80 87.94L209.92 86.88L206.00 86.00L202.06 85.31L198.12 84.80L194.17 84.48L190.23 84.34L186.30 84.39L182.40 84.61L178.53 85.02L174.70 85.61L170.93 86.37L167.21 87.30L163.57 88.39L159.99 89.66L156.51 91.08L153.11 92.65L149.81 94.38L146.62 96.24L143.53 98.25L140.57 100.38L137.73 102.64L135.02 105.02L132.44 107.51L130.01 110.10L127.72 112.78L125.57 115.55L123.58 118.41L121.75 121.33L120.07 124.32L118.55 127.36L117.19 130.45L116.00 133.57L114.97 136.73L114.11 139.90L113.41 143.09L112.88 146.28L112.51 149.47L112.30 152.64L112.25 155.79L112.37 158.90L112.64 161.99L113.06 165.02L113.63 168.00L114.35 170.92L115.21 173.77L116.21 176.54L117.34 179.23L118.60 181.83L119.98 184.34L121.47 186.74L123.08 189.04L124.79 191.22L126.59 193.29L128.49 195.23L130.47 197.05L132.52 198.74L134.64 200.30L136.83 201.72L139.06 203.00L141.34 204.14L143.66 205.14L146.00 206.00L148.37 206.71L150.74 207.28L153.12 207.71L155.50 207.99L157.87 208.13L160.22 208.13L162.54 207.98L164.82 207.71L167.06 207.29L169.26 206.75L171.39 206.08L173.46 205.28L175.47 204.36L177.39 203.33L179.23 202.19L180.98 200.94L182.64 199.60L184.19 198.16L185.64 196.63L186.98 195.02L188.21 193.34L189.31 191.58L190.30 189.77L191.16 187.90L191.89 185.99L192.49 184.04L192.97 182.06L193.30 180.05L193.51 178.03L193.57 176.00L193.51 173.97L193.30 171.95L192.97 169.94L192.49 167.96L191.89 166.01L191.16 164.10L190.30 162.23L189.31 160.42L188.21 158.66L186.98 156.98L185.64 155.37L184.19 153.84L182.64 152.40L180.98 151.06L179.23 149.81L177.39 148.67L175.47 147.64L173.46 146.72L171.39 145.92L169.26 145.25L167.06 144.71L164.82 144.29L162.54 144.02L160.22 143.87L157.87 143.87L155.50 144.01L153.12 144.29L150.74 144.72L148.37 145.29L146.00 146.00L143.66 146.86L141.34 147.86L139.06 149.00L136.83 150.28L134.64 151.70L132.52 153.26L130.47 154.95L128.49 156.77L126.59 158.71L124.79 160.78L123.08 162.96L121.47 165.26L119.98 167.66L118.60 170.17L117.34 172.77L116.21 175.46L115.21 178.23L114.35 181.08L113.63 184.00L113.06 186.98L112.64 190.01L112.37 193.10L112.25 196.21L112.30 199.36L112.51 202.53L112.88 205.72L113.41 208.91L114.11 212.10L114.97 215.27L116.00 218.43L117.19 221.55L118.55 224.64L120.07 227.68L121.75 230.67L123.58 233.59L125.57 236.45L127.72 239.22L130.01 241.90L132.44 244.49L135.02 246.98L137.73 249.36L140.57 251.62L143.53 253.75L146.62 255.76L149.81 257.62L153.11 259.35L156.51 260.92L159.99 262.34L163.57 263.61L167.21 264.70L170.93 265.63L174.70 266.39L178.53 266.98L182.40 267.39L186.30 267.61L190.23 267.66L194.17 267.52L198.12 267.20L202.06 266.69L206.00 266.00L209.92 265.12L213.80 264.06L217.65 262.82L221.45 261.39L225.19 259.78L228.86 258.00L232.47 256.05L235.99 253.92L239.41 251.63L242.74 249.17L245.96 246.56L249.07 243.80L252.05 240.89L254.91 237.85L257.62 234.66L260.20 231.35L262.62 227.92L264.89 224.38L267.00 220.73L268.94 216.98L270.71 213.14L272.31 209.23L273.73 205.23L274.97 201.18L276.02 197.07L276.88 192.91L277.56 188.71L278.04 184.49L278.33 180.25L278.43 176.00"/><path class="curve4" d="M204.80 176.00L204.78 174.96L204.72 173.93L204.61 172.90L204.47 171.87L204.28 170.86L204.05 169.85L203.78 168.85L203.47 167.86L203.13 166.89L202.74 165.94L202.32 165.01L201.86 164.09L201.36 163.19L200.83 162.32L200.27 161.47L199.67 160.65L199.04 159.86L198.39 159.09L197.70 158.35L196.99 157.65L196.25 156.97L195.49 156.33L194.70 155.72L193.90 155.15L193.08 154.61L192.23 154.11L191.38 153.64L190.51 153.21L189.62 152.82L188.73 152.47L187.83 152.16L186.92 151.88L186.00 151.65L185.08 151.45L184.16 151.29L183.24 151.17L182.32 151.08L181.41 151.04L180.50 151.03L179.60 151.06L178.71 151.12L177.82 151.22L176.95 151.36L176.09 151.53L175.25 151.73L174.42 151.97L173.62 152.24L172.82 152.53L172.05 152.86L171.31 153.21L170.58 153.59L169.88 154.00L169.20 154.43L168.54 154.88L167.92 155.36L167.32 155.85L166.75 156.37L166.20 156.90L165.69 157.44L165.20 158.00L164.74 158.57L164.32 159.15L163.92 159.74L163.55 160.34L163.22 160.95L162.91 161.56L162.64 162.17L162.39 162.79L162.18 163.40L161.99 164.01L161.83 164.62L161.70 165.23L161.60 165.83L161.52 166.42L161.47 167.01L161.45 167.58L161.45 168.15L161.48 168.70L161.53 169.24L161.60 169.76L161.69 170.28L161.80 170.77L161.93 171.25L162.08 171.71L162.25 172.15L162.43 172.58L162.62 172.98L162.83 173.36L163.04 173.73L163.27 174.07L163.51 174.39L163.75 174.70L164.00 174.98L164.26 175.24L164.51 175.47L164.78 175.69L165.04 175.89L165.30 176.06L165.56 176.22L165.81 176.35L166.06 176.47L166.31 176.57L166.55 176.64L166.78 176.70L167.01 176.75L167.22 176.78L167.43 176.79L167.62 176.79L167.80 176.77L167.97 176.74L168.12 176.70L168.26 176.65L168.38 176.59L168.49 176.52L168.59 176.45L168.66 176.36L168.72 176.28L168.77 176.19L168.79 176.09L168.80 176.00L168.79 175.91L168.77 175.81L168.72 175.72L168.66 175.64L168.59 175.55L168.49 175.48L168.38 175.41L168.26 175.35L168.12 175.30L167.97 175.26L167.80 175.23L167.62 175.21L167.43 175.21L167.22 175.22L167.01 175.25L166.78 175.30L166.55 175.36L166.31 175.43L166.06 175.53L165.81 175.65L165.56 175.78L165.30 175.94L165.04 176.11L164.78 176.31L164.51 176.53L164.26 176.76L164.00 177.02L163.75 177.30L163.51 177.61L163.27 177.93L163.04 178.27L162.83 178.64L162.62 179.02L162.43 179.42L162.25 179.85L162.08 180.29L161.93 180.75L161.80 181.23L161.69 181.72L161.60 182.24L161.53 182.76L161.48 183.30L161.45 183.85L161.45 184.42L161.47 184.99L161.52 185.58L161.60 186.17L161.70 186.77L161.83 187.38L161.99 187.99L162.18 188.60L162.39 189.21L162.64 189.83L162.91 190.44L163.22 191.05L163.55 191.66L163.92 192.26L164.32 192.85L164.74 193.43L165.20 194.00L165.69 194.56L166.20 195.10L166.75 195.63L167.32 196.15L167.92 196.64L168.54 197.12L169.20 197.57L169.88 198.00L170.58 198.41L171.31 198.79L172.05 199.14L172.82 199.47L173.62 199.76L174.42 200.03L175.25 200.27L176.09 200.47L176.95 200.64L177.82 200.78L178.71 200.88L179.60 200.94L180.50 200.97L181.41 200.96L182.32 200.92L183.24 200.83L184.16 200.71L185.08 200.55L186.00 200.35L186.92 200.12L187.83 199.84L188.73 199.53L189.62 199.18L190.51 198.79L191.38 198.36L192.23 197.89L193.08 197.39L193.90 196.85L194.70 196.28L195.49 195.67L196.25 195.03L196.99 194.35L197.70 193.65L198.39 192.91L199.04 192.14L199.67 191.35L200.27 190.53L200.83 189.68L201.36 188.81L201.86 187.91L202.32 186.99L202.74 186.06L203.13 185.11L203.47 184.14L203.78 183.15L204.05 182.15L204.28 181.14L204.47 180.13L204.61 179.10L204.72 178.07L204.78 177.04L204.80 176.00"/><circle class="pt" cx="116" cy="176" r="4"/><text x="108" y="192" text-anchor="end">0</text><text class="t1" x="323" y="56" text-anchor="start">R = 2</text><text class="t3" x="282.5" y="146" text-anchor="start">R = 1,41</text><text class="t4" x="192.5" y="150.5" text-anchor="start">0,6</text><circle class="pt" cx="176" cy="176" r="4"/><text x="181" y="190" text-anchor="start">2</text></svg>
+<figcaption>La curva di \(P(z) = z^2 + z + 2\) per tre valori di \(R\). Verde: \(z\) piccolo, la curva resta vicino a \(P(0) = 2\). Blu: \(z\) grande, la curva gira due volte intorno a 0. In mezzo, la rossa passa per 0.</figcaption>
+</figure>
+<ul>
+  <li><strong>\(R\) piccolo.</strong> \(P(z)\) resta vicino a 2 e non fa nessun giro intorno a 0.</li>
+  <li><strong>\(R\) grande.</strong> Comanda \(z^2\): se \(R = 10\) è lungo 100, mentre \(z + 2\) è lungo al massimo 12. Quando \(z\) fa un giro \(z^2\) ne fa due, perché gli argomenti raddoppiano, e una correzione così corta non può cambiare il conto. \(P(z)\) gira due volte intorno a 0.</li>
+  <li><strong>In mezzo.</strong> Facendo crescere \(R\) la curva si deforma senza strappi. Il numero di giri intorno a 0 è un intero, e non può passare da 0 a 2 se la curva non attraversa il punto 0. Quando lo attraversa, c'è uno \(z\) con \(P(z) = 0\).</li>
+</ul>
+<p>Con il grado \(n\) i giri della curva grande sono \(n\), e il ragionamento è lo stesso.</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Che il numero di giri non possa cambiare senza attraversare il punto va dimostrato: si fa in Geometria 2, nella Parte IV. Un'altra dimostrazione è in Analisi complessa, nella Parte V. Qui il teorema si usa. Dice che le radici esistono, non come trovarle: dal quinto grado in poi non c'è una formula generale con le sole operazioni e le radici (Algebra 2).</p>
+</div>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-3-2" data-w="23.8"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 4% del capitolo</span></label>
+<h3 id="c13-3-3"><span class="n">3.3</span>Polinomi a coefficienti reali</h3>
+<p>Le soluzioni \(3 + 2i\) e \(3 - 2i\) sono coniugate. Non è un caso. Se \(P\) ha coefficienti reali e \(P(z) = 0\), coniughiamo tutto. Il coniugato passa attraverso somme e prodotti (1.4) e lascia fermi i coefficienti, che sono reali:</p>
+\[ P(\overline{z}) = \overline{P(z)} = \overline{0} = 0 \]
+<p><strong>Quindi se \(z\) è radice lo è anche \(\overline{z}\).</strong> Moltiplicando i due fattori l'\(i\) sparisce:</p>
+\[ \begin{aligned} & (x - (a + bi))(x - (a - bi)) \\ &= (x - a)^2 + b^2 \\ &= x^2 - 2ax + a^2 + b^2 \end{aligned} \]
+<p>È un trinomio reale con discriminante \(-4b^2\), negativo. Dividendo \(P\) per questo trinomio si ottiene un polinomio ancora a coefficienti reali, di due gradi più basso, e si ricomincia. Quando le radici non reali sono finite restano i fattori \(x - r\) delle radici reali.</p>
+<div class="rule-box">
+  <p class="tag">Scomposizione tra i reali</p>
+  <p>Ogni polinomio a coefficienti reali, di grado almeno 1, è un prodotto di fattori reali di grado 1 e di grado 2 con discriminante negativo.</p>
+</div>
+<p>Si chiude così la domanda del Capitolo 2, paragrafo 6.8: tra i reali gli irriducibili sono solo questi. Dal grado 3 in su un polinomio si scompone sempre, anche se non ha radici reali. E se il grado è dispari almeno una radice è reale, perché le altre vanno a coppie.</p>
+<p>\(x^4 + 4\) nel Capitolo 2 richiedeva una mossa da indovinare. Adesso si cercano le radici quarte di \(-4\): modulo \(\sqrt{2}\), argomenti \(\frac{\pi}{4} + k \cdot \frac{\pi}{2}\).</p>
+<figure class="narrow">
+<svg viewBox="0 0 374 275" role="img" aria-label="Le quattro radici di x⁴ + 4 ai vertici di un quadrato. Ogni radice sopra l'asse reale sta in verticale con la sua coniugata; le due coppie danno i fattori x² + 2x + 2 e x² − 2x + 2."><defs><marker id="co0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="131.4" x2="362.4" y2="131.4" marker-end="url(#co0)"/><line class="axis" x1="187.2" y1="257.2" x2="187.2" y2="12" marker-end="url(#co0)"/><text class="v" x="360.4" y="148.4" text-anchor="middle">Re</text><text class="v" x="175.2" y="18" text-anchor="middle">Im</text><circle class="disco" cx="187.2" cy="131.4" r="87.68"/><line class="arc3" x1="125.2" y1="69.4" x2="125.2" y2="193.4"/><circle class="pt3" cx="125.2" cy="69.4" r="4"/><text class="t3" x="116.2" y="61.4" text-anchor="end">−1 + i</text><circle class="pt3" cx="125.2" cy="193.4" r="4"/><text class="t3" x="116.2" y="209.4" text-anchor="end">−1 − i</text><text x="91.1" y="261.2" text-anchor="middle">x² + 2x + 2</text><line class="arc3" x1="249.2" y1="69.4" x2="249.2" y2="193.4"/><circle class="pt3" cx="249.2" cy="69.4" r="4"/><text class="t3" x="258.2" y="61.4" text-anchor="start">1 + i</text><circle class="pt3" cx="249.2" cy="193.4" r="4"/><text class="t3" x="258.2" y="209.4" text-anchor="start">1 − i</text><text x="283.3" y="261.2" text-anchor="middle">x² − 2x + 2</text></svg>
+<figcaption>Le radici di \(x^4 + 4\). Ogni coppia di coniugate, unita dal segmento, dà un fattore reale.</figcaption>
+</figure>
+\[ x^4 + 4 = (x^2 + 2x + 2)(x^2 - 2x + 2) \]
+<p>Una radice non reale ne regala un'altra. Se si sa che \(2 + i\) è radice di \(x^3 - 5x^2 + 9x - 5\), lo è anche \(2 - i\), e il polinomio è divisibile per \(x^2 - 4x + 5\). Il quoziente è \(x - 1\): la terza radice è 1.</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-3-3" data-w="15.2"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 3% del capitolo</span></label>
+<h3 id="c13-3-4"><span class="n">3.4</span>Luoghi nel piano complesso</h3>
+<p>\(|z - w|\) è la distanza tra \(z\) e \(w\). Molte figure si scrivono allora in una riga:</p>
+<ul>
+  <li>\(|z - w| = r\) è la circonferenza di centro \(w\) e raggio \(r\); con \(\leq\) è il cerchio, con \(\geq\) l'esterno, bordo compreso;</li>
+  <li>\(|z - u| = |z - w|\) è l'asse del segmento tra \(u\) e \(w\) (Capitolo 7, paragrafo 1.5);</li>
+  <li>\(|z - u| + |z - w| = k\), con \(k &gt; |u - w|\), è l'ellisse di fuochi \(u\) e \(w\) (Capitolo 9, paragrafo 4.1);</li>
+  <li>\(\operatorname{Re} z = h\) è una retta verticale, \(\operatorname{Im} z = h\) una orizzontale;</li>
+  <li>«\(z\) ha argomento \(\alpha\)» è una semiretta che esce dall'origine, origine esclusa.</li>
+</ul>
+<figure class="wide">
+<svg viewBox="0 0 460 214" role="img" aria-label="A sinistra il cerchio di centro 2 + i e raggio 1,5. A destra l'asse del segmento tra 3 + i e −1 − i: ogni suo punto z ha la stessa distanza dai due estremi."><g transform="translate(0 0)"><line class="gridline" x1="26" y1="188" x2="26" y2="26"/><line class="gridline" x1="56" y1="188" x2="56" y2="26"/><line class="gridline" x1="86" y1="188" x2="86" y2="26"/><line class="gridline" x1="116" y1="188" x2="116" y2="26"/><line class="gridline" x1="146" y1="188" x2="146" y2="26"/><line class="gridline" x1="176" y1="188" x2="176" y2="26"/><line class="gridline" x1="206" y1="188" x2="206" y2="26"/><line class="gridline" x1="26" y1="176" x2="206" y2="176"/><line class="gridline" x1="26" y1="146" x2="206" y2="146"/><line class="gridline" x1="26" y1="116" x2="206" y2="116"/><line class="gridline" x1="26" y1="86" x2="206" y2="86"/><line class="gridline" x1="26" y1="56" x2="206" y2="56"/><line class="gridline" x1="26" y1="26" x2="206" y2="26"/><circle class="f1" cx="146" cy="86" r="45"/><defs><marker id="lu0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="116" x2="220" y2="116" marker-end="url(#lu0)"/><line class="axis" x1="86" y1="196" x2="86" y2="12" marker-end="url(#lu0)"/><text class="v" x="218" y="133" text-anchor="middle">Re</text><text class="v" x="74" y="18" text-anchor="middle">Im</text><line class="tick" x1="146" y1="86" x2="116.02" y2="52.44"/><circle class="pt" cx="146" cy="86" r="4"/><text x="152" y="100" text-anchor="start">2 + i</text><circle class="pt1" cx="116.02" cy="52.44" r="4"/><text class="t1" x="110.02" y="47.44" text-anchor="end">z</text><text x="116" y="209" text-anchor="middle">|z − (2 + i)| ≤ 1,5</text></g><g transform="translate(228 0)"><line class="gridline" x1="26" y1="188" x2="26" y2="26"/><line class="gridline" x1="56" y1="188" x2="56" y2="26"/><line class="gridline" x1="86" y1="188" x2="86" y2="26"/><line class="gridline" x1="116" y1="188" x2="116" y2="26"/><line class="gridline" x1="146" y1="188" x2="146" y2="26"/><line class="gridline" x1="176" y1="188" x2="176" y2="26"/><line class="gridline" x1="206" y1="188" x2="206" y2="26"/><line class="gridline" x1="26" y1="176" x2="206" y2="176"/><line class="gridline" x1="26" y1="146" x2="206" y2="146"/><line class="gridline" x1="26" y1="116" x2="206" y2="116"/><line class="gridline" x1="26" y1="86" x2="206" y2="86"/><line class="gridline" x1="26" y1="56" x2="206" y2="56"/><line class="gridline" x1="26" y1="26" x2="206" y2="26"/><defs><marker id="lu1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="116" x2="220" y2="116" marker-end="url(#lu1)"/><line class="axis" x1="86" y1="196" x2="86" y2="12" marker-end="url(#lu1)"/><text class="v" x="218" y="133" text-anchor="middle">Re</text><text class="v" x="74" y="18" text-anchor="middle">Im</text><line class="guide" x1="176" y1="86" x2="56" y2="146"/><line class="curve" x1="71" y1="26" x2="152" y2="188"/><line class="tick" x1="86" y1="56" x2="176" y2="86"/><line class="tick" x1="86" y1="56" x2="56" y2="146"/><path class="tick" d="M123.16 112.42L119.58 105.27L112.42 108.84"/><circle class="pt" cx="176" cy="86" r="4"/><text x="183" y="80" text-anchor="start">3 + i</text><circle class="pt" cx="56" cy="146" r="4"/><text x="54" y="163" text-anchor="middle">−1 − i</text><circle class="pt1" cx="86" cy="56" r="4"/><text class="t1" x="95" y="53" text-anchor="start">z</text><text x="116" y="209" text-anchor="middle">|z − (3 + i)| = |z − (−1 − i)|</text></g></svg>
+<figcaption>Un cerchio di centro \(2 + i\) e l'asse di un segmento. \(|z + 1 + i|\) è la distanza da \(-1 - i\).</figcaption>
+</figure>
+<p>Se la figura non si riconosce, si passa alle coordinate con \(z = x + yi\). Per la seconda condizione:</p>
+\[ \begin{aligned} (x - 3)^2 + (y - 1)^2 &= (x + 1)^2 + (y + 1)^2 \\ 8x + 4y &= 8 \end{aligned} \]
+<p>È la retta \(y = -2x + 2\).</p>
+<p>Anche i movimenti si scrivono con le operazioni. \(z + w\) è una traslazione, \(\overline{z}\) una simmetria, il prodotto per un numero di modulo 1 una rotazione intorno a 0. Per ruotare intorno a un altro punto \(w\) si porta \(w\) nell'origine, si ruota, si riporta indietro:</p>
+\[ z' = w + (z - w)(\cos\theta + i\sin\theta) \]
+<p>Per esempio \(5 + 2i\), girato di un quarto di giro intorno a \(2 + i\), diventa \(2 + i + (3 + i) \cdot i = 1 + 4i\).</p>
+
+<label class="fatto"><input type="checkbox" data-sez="c13-3-4" data-w="9.1"><span>Studiato</span><span class="peso">difficoltà 1 su 3 · 2% del capitolo</span></label>
+<h3 id="c13-3-5"><span class="n">3.5</span>Le tre soluzioni di \(x^3 = 15x + 4\)</h3>
+<p>Nel paragrafo 1.1 il metodo ha dato una soluzione sola, mentre il grafico ne mostra tre. Il motivo ora si vede: \(2 + 11i\) ha tre radici cubiche, e ne abbiamo usata una. Le altre distano da \(2 + i\) un terzo di giro (2.5).</p>
+<p>Scelto \(u\), il numero \(v\) è obbligato da \(uv = 5\). Le tre radici cubiche hanno tutte il modulo di \(2 + i\), cioè \(\sqrt{5}\), quindi \(u\overline{u} = 5\). Allora \(v = \overline{u}\), e</p>
+\[ x = u + \overline{u} = 2 \operatorname{Re} u \]
+<p>Ogni soluzione è il doppio di una parte reale.</p>
+<figure>
+<svg viewBox="0 0 430 279" role="img" aria-label="Le tre radici cubiche di 2 + 11i ai vertici di un triangolo equilatero, con le loro coniugate. Le soluzioni dell'equazione, 4, −3,73 e −0,27, sono sull'asse reale, al doppio dell'ascissa di ciascuna."><circle class="disco" cx="210.8" cy="139.4" r="93.91"/><polygon class="f1" points="294.8,97.4 132.43,87.65 205.17,233.15"/><defs><marker id="ts0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--ink)" d="M0 0L10 5L0 10z"/></marker></defs><line class="axis" x1="18" y1="139.4" x2="418" y2="139.4" marker-end="url(#ts0)"/><line class="axis" x1="210.8" y1="260.8" x2="210.8" y2="12" marker-end="url(#ts0)"/><text class="v" x="416" y="156.4" text-anchor="middle">Re</text><text class="v" x="198.8" y="18" text-anchor="middle">Im</text><line class="guide" x1="294.8" y1="97.4" x2="294.8" y2="181.4"/><line class="guide" x1="132.43" y1="87.65" x2="132.43" y2="191.15"/><line class="guide" x1="205.17" y1="233.15" x2="205.17" y2="45.65"/><circle cx="294.8" cy="181.4" r="4" style="fill:var(--bg);stroke:var(--f1-line);stroke-width:1.8"/><circle cx="132.43" cy="191.15" r="4" style="fill:var(--bg);stroke:var(--f1-line);stroke-width:1.8"/><circle cx="205.17" cy="45.65" r="4" style="fill:var(--bg);stroke:var(--f1-line);stroke-width:1.8"/><circle class="pt1" cx="294.8" cy="97.4" r="4"/><text class="t1" x="302.8" y="90.4" text-anchor="start">u₀ = 2 + i</text><circle class="pt1" cx="132.43" cy="87.65" r="4"/><text class="t1" x="124.43" y="80.65" text-anchor="end">u₁</text><circle class="pt1" cx="205.17" cy="233.15" r="4"/><text class="t1" x="196.17" y="249.15" text-anchor="end">u₂</text><circle class="pt3" cx="378.8" cy="139.4" r="4"/><text class="t3" x="378.8" y="130.4" text-anchor="middle">4</text><circle class="pt3" cx="54.05" cy="139.4" r="4"/><text class="t3" x="54.05" y="130.4" text-anchor="middle">−3,73</text><circle class="pt3" cx="199.55" cy="139.4" r="4"/><text class="t3" x="195.55" y="130.4" text-anchor="end">−0,27</text></svg>
+<figcaption>Le tre radici cubiche di \(2 + 11i\), un triangolo equilatero, e in vuoto le loro coniugate. Sull'asse reale, in rosso, il doppio di ciascuna ascissa.</figcaption>
+</figure>
+<p>Le altre due radici si ottengono moltiplicando \(2 + i\) per \(-\frac{1}{2} \pm i\frac{\sqrt{3}}{2}\). Le parti reali sono \(-1 \mp \frac{\sqrt{3}}{2}\), e le soluzioni</p>
+\[ 4 \qquad -2 - \sqrt{3} \qquad -2 + \sqrt{3} \]
+<p><strong>Controllo</strong> con Ruffini: \(x^3 - 15x - 4 =\) \((x - 4)(x^2 + 4x + 1)\), e le radici del trinomio sono le ultime due.</p>
+<p>Il ragionamento vale per ogni \(x^3 = px + q\) in cui il metodo si inceppa. In quel caso \(u^3\) e \(v^3\) sono coniugati e non reali. Il loro prodotto è \(\left(\frac{p}{3}\right)^3\) ed è anche \(|u^3|^2\), quindi \(|u|^2 = \frac{p}{3} = uv\) e di nuovo \(v = \overline{u}\). Le tre radici cubiche danno tre soluzioni reali, e sono diverse: due punti della stessa circonferenza con la stessa ascissa sono coniugati, e avrebbero cubi coniugati, non uguali. <strong>Quando il metodo passa per i numeri complessi, le soluzioni reali sono sempre tre.</strong> Nel Cinquecento sembrò un difetto del metodo. Per molte di queste equazioni, però, si dimostra che con le sole radici di numeri reali le soluzioni non si possono scrivere: serve la teoria di Galois, nel modulo Algebra 2.</p>
+<label class="fatto"><input type="checkbox" data-sez="c13-3-5" data-w="16.7"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 3% del capitolo</span></label>
+</section>
+
+<section id="errori">
+<h2 id="c13-err"><span class="n">4</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Moltiplicare radici di numeri negativi</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sqrt{-4} \cdot \sqrt{-9} = \sqrt{36} = 6\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(2i \cdot 3i = 6i^2 = -6\)</p>
+    <p class="why">Come accorgersene: la regola \(\sqrt{a}\sqrt{b} = \sqrt{ab}\) vale per numeri non negativi. Prima si passa a \(i\), poi si calcola.</p>
+  </div>
+  <div class="err">
+    <h3>Mettere la \(i\) nel modulo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(|3 - 4i| = \sqrt{3^2 + (-4i)^2} = \sqrt{-7}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(|3 - 4i| = \sqrt{3^2 + (-4)^2} = 5\)</p>
+    <p class="why">Come accorgersene: il modulo è una lunghezza. I cateti sono i due numeri reali \(a\) e \(b\), senza \(i\).</p>
+  </div>
+  <div class="err">
+    <h3>Confondere \(z^2\) con \(|z|^2\)</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\((3 + 2i)^2 = 9 + 4 = 13\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\((3 + 2i)^2 = 9 + 12i - 4 = 5 + 12i\)</p>
+    <p class="why">Come accorgersene: 13 è \((3 + 2i)(3 - 2i)\), il prodotto per il coniugato. Elevare al quadrato raddoppia l'argomento, e \(3 + 2i\) non sta su un asse: il quadrato non può essere reale.</p>
+  </div>
+  <div class="err">
+    <h3>Fidarsi dell'arcotangente</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(-1 - i\) ha argomento \(\arctan 1 = \frac{\pi}{4}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>L'argomento è \(-\frac{3\pi}{4}\), cioè \(\frac{\pi}{4}\) meno mezzo giro.</p>
+    <p class="why">Come accorgersene: si segna il punto. \(-1 - i\) sta in basso a sinistra, la direzione \(\frac{\pi}{4}\) va in alto a destra.</p>
+  </div>
+  <div class="err">
+    <h3>Trattare come modulo un numero negativo</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(-2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)\) ha argomento \(\frac{\pi}{3}\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Ha modulo 2 e argomento \(\frac{\pi}{3} + \pi = \frac{4\pi}{3}\)</p>
+    <p class="why">Come accorgersene: un modulo è una distanza. Il meno davanti è mezzo giro in più.</p>
+  </div>
+  <div class="err">
+    <h3>Fermarsi alla prima radice</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(z^3 = 8\), quindi \(z = 2\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(z = 2\), \(z = -1 + i\sqrt{3}\), \(z = -1 - i\sqrt{3}\)</p>
+    <p class="why">Come accorgersene: in \(\mathbb{C}\) un'equazione di grado 3 ha tre soluzioni, contate con la molteplicità.</p>
+  </div>
+  <div class="err">
+    <h3>Coniugare quando i coefficienti non sono reali</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(z^2 - (4 + 3i)z + 1 + 5i = 0\) ha la soluzione \(3 + 2i\), quindi anche \(3 - 2i\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>L'altra soluzione è \(1 + i\)</p>
+    <p class="why">Come accorgersene: la somma delle soluzioni deve essere \(4 + 3i\), mentre due coniugate hanno somma reale.</p>
+  </div>
+  <div class="err">
+    <h3>Leggere il centro con il segno sbagliato</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(|z - 2 + i| = 3\) è una circonferenza di centro \(-2 + i\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(|z - (2 - i)| = 3\): il centro è \(2 - i\)</p>
+    <p class="why">Come accorgersene: nel centro l'espressione dentro il modulo vale 0. Si sostituisce e si controlla.</p>
+  </div>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c13-err" data-w="10.4"><span>Letti e capiti</span><span class="peso">2% del capitolo</span></label>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">5</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Un disegno del punto nel piano, anche approssimativo, evita metà degli errori.</p>
+<h3 id="c13-es1">Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Calcola:<br>a) \((4 - 3i) + (-1 + 5i)\)<br>b) \((4 - 3i)(2 + i)\)<br>c) \((1 - 2i)^2\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(3 + 2i\)</p>
+    <p>b) \(8 + 4i - 6i - 3i^2 = 11 - 2i\)</p>
+    <p>c) \(1 - 4i + 4i^2 = -3 - 4i\)</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Calcola \(i^{35}\), \(i^{-6}\) e \(i^{100} + i^{101} + i^{102} + i^{103}\). Perché la somma di quattro potenze consecutive di \(i\) viene sempre così?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(35 = 4 \cdot 8 + 3\), quindi \(i^{35} = i^3 = -i\). Aggiungendo 8 all'esponente, \(i^{-6} = i^2 = -1\).</p>
+    <p>La somma è \(1 + i - 1 - i = 0\). Quattro esponenti consecutivi danno tutti e quattro i resti, quindi le quattro direzioni del ciclo, che a due a due sono opposte.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Scrivi \(\dfrac{9 + 2i}{1 - 2i}\) nella forma \(a + bi\), e controlla.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si moltiplica sopra e sotto per \(1 + 2i\). Il denominatore è \(1 + 4 = 5\), il numeratore \(9 + 18i + 2i - 4 = 5 + 20i\).</p>
+    <p>Risultato: \(1 + 4i\). Controllo: \((1 + 4i)(1 - 2i) =\) \(1 - 2i + 4i + 8 =\) \(9 + 2i\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Trova modulo e argomento principale di:<br>a) \(-5i\)<br>b) \(-\sqrt{3} - i\)<br>c) \(4 + 3i\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Modulo 5, argomento \(-\frac{\pi}{2}\): il punto è sull'asse immaginario, in basso. Non serve nessuna formula.</p>
+    <p>b) Modulo \(\sqrt{3 + 1} = 2\). \(\cos\theta = -\frac{\sqrt{3}}{2}\) e \(\sin\theta = -\frac{1}{2}\): in basso a sinistra, \(-\frac{5\pi}{6}\).</p>
+    <p>c) Modulo 5, argomento \(\arctan\frac{3}{4} \approx 0{,}644\). Il punto è a destra, quindi non si aggiunge niente.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">\(z\) ha modulo 4 e argomento \(\frac{5\pi}{12}\), \(w\) ha modulo 2 e argomento \(\frac{\pi}{12}\). Scrivi \(zw\) e \(\dfrac{z}{w}\) nella forma \(a + bi\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(zw\) ha modulo 8 e argomento \(\frac{6\pi}{12} = \frac{\pi}{2}\): è \(8i\).</p>
+    <p>\(\frac{z}{w}\) ha modulo 2 e argomento \(\frac{4\pi}{12} = \frac{\pi}{3}\): è \(1 + i\sqrt{3}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Risolvi \(2z^2 - 2z + 5 = 0\) e controlla con somma e prodotto.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\Delta = 4 - 40 = -36\), con radici \(\pm 6i\). Quindi \(z = \frac{2 \pm 6i}{4} = \frac{1}{2} \pm \frac{3}{2}i\).</p>
+    <p>Somma 1, che è \(\frac{2}{2}\). Prodotto \(\frac{1}{4} + \frac{9}{4} = \frac{5}{2}\), che è \(\frac{c}{a}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Trova le radici quarte di \(-16\) e disegnale.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(-16\) ha modulo 16 e argomento \(\pi\). Le radici hanno modulo 2 e argomenti \(\frac{\pi}{4} + k \cdot \frac{\pi}{2}\).</p>
+    <p>Sono i quattro numeri \(\pm\sqrt{2} \pm i\sqrt{2}\), vertici di un quadrato. Nessuna è reale: \(x^4 = -16\) tra i reali non ha soluzioni.</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c13-es1" data-w="28"><span>Esercizi svolti</span><span class="peso">5% del capitolo</span></label>
+<h3 id="c13-es2">Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="8">Invece di \(i^2 = -1\), qualcuno aggiunge ai reali un numero \(j\) con \(j^2 = 1\), diverso da 1 e da \(-1\), e conserva le regole di calcolo. Calcola \((1 + j)(1 - j)\). Che cosa non si può più fare?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\((1 + j)(1 - j) = 1 - j^2 = 0\), ma nessuno dei due fattori è zero. La legge di annullamento del prodotto non vale più.</p>
+    <p>Di conseguenza non si può dividere per \(1 + j\): dividendo per \(1 + j\) si otterrebbe \(1 - j = 0\). Anche \(j\) si può costruire con le coppie senza contraddizioni. Ma le equazioni non si risolverebbero più scomponendo.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">\(5 = 2^2 + 1^2\) e \(13 = 3^2 + 2^2\). Usa i moduli di \(2 + i\), \(3 + 2i\) e \(3 - 2i\) per scrivere \(65 = 5 \cdot 13\) come somma di due quadrati in due modi diversi.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I quadrati dei moduli si moltiplicano. \((2 + i)(3 + 2i) = 4 + 7i\), quindi \(65 = 4^2 + 7^2\).</p>
+    <p>\((2 + i)(3 - 2i) = 8 - i\), quindi \(65 = 8^2 + 1^2\).</p>
+    <p>Il metodo vale sempre: il prodotto di due numeri che sono somme di due quadrati interi è ancora una somma di due quadrati interi.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Per ogni frase di' se è vera, falsa o senza significato.<br>a) \(|3 - 4i| &lt; 6\)<br>b) \(2i &lt; 3i\)<br>c) \(z^2 \geq 0\) per ogni \(z\) complesso<br>d) \(|z|^2 = z^2\) per ogni \(z\) complesso<br>e) \(\operatorname{Re} z \leq |z|\) per ogni \(z\) complesso</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Vera: confronta due reali, 5 e 6.</p>
+    <p>b) Senza significato: tra numeri non reali non c'è un ordine.</p>
+    <p>c) Senza significato in generale, perché \(z^2\) può non essere reale.</p>
+    <p>d) Falsa: con \(z = i\) si ha 1 a sinistra e \(-1\) a destra. L'uguaglianza giusta è \(|z|^2 = z\overline{z}\).</p>
+    <p>e) Vera: un cateto non supera l'ipotenusa. In calcolo, \(a \leq \sqrt{a^2} \leq \sqrt{a^2 + b^2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Due vertici consecutivi di un quadrato sono \(1 + i\) e \(4 + 2i\). Trova gli altri due senza usare rette né distanze. Quante soluzioni ci sono?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il lato è la freccia \((4 + 2i) - (1 + i) = 3 + i\). Il lato successivo è la stessa freccia girata di un quarto di giro: \(i(3 + i) = -1 + 3i\).</p>
+    <p>Si aggiunge ai due vertici: \(3 + 5i\) e \(4i\).</p>
+    <p>Girando dall'altra parte, cioè moltiplicando per \(-i\), si aggiunge \(1 - 3i\): \(5 - i\) e \(2 - 2i\). I quadrati sono due, uno per parte.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Per quali interi positivi \(n\) il numero \((\sqrt{3} + i)^n\) è reale? Qual è il più piccolo \(n\) per cui è reale e positivo?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\sqrt{3} + i\) ha modulo 2 e argomento \(\frac{\pi}{6}\). La potenza ha argomento \(\frac{n\pi}{6}\), ed è reale quando questo è un multiplo di \(\pi\), cioè quando \(n\) è multiplo di 6.</p>
+    <p>Con \(n = 6\) l'argomento è \(\pi\), e il numero è \(-64\). È positivo la prima volta con \(n = 12\), dopo un giro intero: \(2^{12} = 4096\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Partendo da \(\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}\), scrivi \(\cos^3\theta\) come somma di coseni senza potenze.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con \(u = e^{i\theta}\) e \(v = e^{-i\theta}\) si ha \(uv = 1\), quindi \(u^2v = u\) e \(uv^2 = v\):</p>
+    \[ \begin{aligned} (u + v)^3 &= u^3 + 3u + 3v + v^3 \\ &= (u^3 + v^3) + 3(u + v) \\ &= 2\cos 3\theta + 6\cos\theta \end{aligned} \]
+    <p>Dividendo per \(2^3 = 8\): \(\cos^3\theta = \frac{\cos 3\theta + 3\cos\theta}{4}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">\(1 + 2i\) è radice di \(x^4 - 2x^3 + 3x^2 + 4x - 10\). Trova le altre tre radici e scomponi il polinomio in fattori reali.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I coefficienti sono reali, quindi anche \(1 - 2i\) è radice. Il fattore è \((x - 1)^2 + 4 = x^2 - 2x + 5\).</p>
+    <p>Dividendo si ottiene \(x^2 - 2\), con radici \(\sqrt{2}\) e \(-\sqrt{2}\).</p>
+    <p>In fattori reali: \((x^2 - 2x + 5)(x + \sqrt{2})(x - \sqrt{2})\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Che figura descrive ciascuna condizione?<br>a) \(|z - 2 + i| = 3\)<br>b) \(|z - 3| = 2|z|\)<br>c) \(|z - 2| + |z + 2| = 6\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Circonferenza di centro \(2 - i\) e raggio 3.</p>
+    <p>b) Non è nell'elenco, quindi si passa alle coordinate. Elevando al quadrato, \((x - 3)^2 + y^2 = 4x^2 + 4y^2\), cioè \(x^2 + y^2 + 2x - 3 = 0\). Completando il quadrato, \((x + 1)^2 + y^2 = 4\): circonferenza di centro \(-1\) e raggio 2.</p>
+    <p>c) Ellisse di fuochi \(2\) e \(-2\). La somma delle distanze è 6, quindi i semiassi sono 3 e \(\sqrt{9 - 4} = \sqrt{5}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Trova le radici quadrate di \(-5 + 12i\). Poi risolvi \(z^2 - 4z + 9 - 12i = 0\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con \(z = x + yi\): \(x^2 - y^2 = -5\), \(2xy = 12\), \(x^2 + y^2 = \sqrt{25 + 144} = 13\). Quindi \(x^2 = 4\), \(y^2 = 9\), con segni uguali: \(2 + 3i\) e \(-2 - 3i\).</p>
+    <p>L'equazione è \((z - 2)^2 = -5 + 12i\). Quindi \(z - 2 = \pm(2 + 3i)\), cioè \(z = 4 + 3i\) oppure \(z = -3i\). I coefficienti non sono tutti reali, e infatti le soluzioni non sono coniugate.</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c13-es2" data-w="72"><span>Esercizi svolti</span><span class="peso">13% del capitolo</span></label>
+<h3 id="c13-es3">Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="17">Dimostra che \(\arctan 1 + \arctan 2 + \arctan 3 = \pi\), senza calcolatrice.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I tre angoli sono gli argomenti di \(1 + i\), \(1 + 2i\), \(1 + 3i\). La loro somma è un argomento del prodotto.</p>
+    <p>\((1 + i)(1 + 2i) = -1 + 3i\), e \((-1 + 3i)(1 + 3i) =\) \(-1 - 9 =\) \(-10\). È un reale negativo: la somma è \(\pi\), a meno di giri interi.</p>
+    <p>I giri vanno esclusi: ogni angolo sta tra 0 e \(\frac{\pi}{2}\), quindi la somma sta tra 0 e \(\frac{3\pi}{2}\), e lì dentro l'unico valore possibile è \(\pi\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Su due lati \(AB\) e \(AC\) di un triangolo qualunque si costruiscono due quadrati, all'esterno. \(D\) ed \(E\) sono i vertici dei quadrati vicini ad \(A\). Dimostra che \(BE\) e \(CD\) sono uguali e perpendicolari.</p>
+  <figure class="narrow">
+  <svg viewBox="0 0 320 327" role="img" aria-label="Un triangolo ABC con un quadrato costruito all'esterno su AB e uno su AC. D è il vertice del primo quadrato vicino ad A, E quello del secondo. I segmenti BE e CD si incrociano ad angolo retto."><polygon class="f0" points="131.2,156.4 275.2,138.4 293.2,282.4 149.2,300.4"/><polygon class="f0" points="131.2,156.4 167.2,62.8 73.6,26.8 37.6,120.4"/><polygon class="f1" points="131.2,156.4 275.2,138.4 167.2,62.8"/><line class="curve3" x1="275.2" y1="138.4" x2="37.6" y2="120.4"/><line class="curve4" x1="167.2" y1="62.8" x2="149.2" y2="300.4"/><circle class="pt" cx="131.2" cy="156.4" r="4"/><text x="122.2" y="170.4" text-anchor="end">A</text><circle class="pt" cx="275.2" cy="138.4" r="4"/><text x="284.2" y="142.4" text-anchor="start">B</text><circle class="pt" cx="167.2" cy="62.8" r="4"/><text x="175.2" y="57.8" text-anchor="start">C</text><circle class="pt" cx="149.2" cy="300.4" r="4"/><text x="140.2" y="306.4" text-anchor="end">D</text><circle class="pt" cx="37.6" cy="120.4" r="4"/><text x="28.6" y="126.4" text-anchor="end">E</text></svg>
+  <figcaption>I segmenti \(BE\), in rosso, e \(CD\), in verde.</figcaption>
+  </figure>
+  <details><summary>Soluzione</summary><div>
+    <p>Mettiamo l'origine in \(A\), e siano \(b\) e \(c\) i numeri complessi di \(B\) e \(C\). \(D\) si ottiene girando \(b\) di un quarto di giro in senso orario, \(E\) girando \(c\) in senso antiorario: \(D = -ib\), \(E = ic\).</p>
+    <p>La freccia da \(B\) a \(E\) è \(ic - b\). Quella da \(C\) a \(D\) è \(-ib - c\).</p>
+    <p>Ma \(i(ic - b) = -c - ib\): la seconda freccia è la prima moltiplicata per \(i\). Hanno la stessa lunghezza e sono perpendicolari.</p>
+    <p>Con la geometria del Capitolo 7 si dimostra girando di un quarto di giro il triangolo \(ABE\) intorno ad \(A\). Il calcolo fa la stessa cosa.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Trova il resto della divisione di \(x^{2026} + 3x^5 + 2\) per \(x^2 + 1\), senza dividere.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il resto ha la forma \(mx + q\), con \(m\) e \(q\) reali:</p>
+    \[ x^{2026} + 3x^5 + 2 = (x^2 + 1)Q(x) + mx + q \]
+    <p>Con \(x = i\) il divisore si annulla: \(i^{2026} + 3i^5 + 2 = mi + q\), cioè \(-1 + 3i + 2 = q + mi\).</p>
+    <p>Un'uguaglianza tra complessi ne vale due: \(q = 1\), \(m = 3\). Il resto è \(3x + 1\). Una sola sostituzione ha dato due coefficienti.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">In una circonferenza di raggio 1 è inscritto un poligono regolare di \(n\) lati. Si misurano le distanze da un vertice a tutti gli altri e si moltiplicano. Dimostra che il prodotto è \(n\), e controlla con l'esagono.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Mettiamo i vertici nelle radici dell'unità \(1, \zeta, \ldots, \zeta^{n-1}\), e scegliamo il vertice 1. Il prodotto delle distanze è \(|1 - \zeta| \cdot |1 - \zeta^2| \cdots |1 - \zeta^{n-1}|\).</p>
+    <p>\(x^n - 1\) ha come radici tutti i vertici, e coefficiente direttivo 1. Togliendo il fattore \(x - 1\):</p>
+    \[ \begin{aligned} & x^{n-1} + \ldots + x + 1 \\ &= (x - \zeta)(x - \zeta^2) \cdots (x - \zeta^{n-1}) \end{aligned} \]
+    <p>Con \(x = 1\) a sinistra si ha la somma di \(n\) volte 1, cioè \(n\). A destra c'è il prodotto cercato, senza i moduli. Il modulo di un prodotto è il prodotto dei moduli, e \(|n| = n\).</p>
+    <p>Esagono: due distanze 1, due \(\sqrt{3}\), una 2. Il prodotto è \(1 \cdot 3 \cdot 2 = 6\).</p>
+  </div></details>
+</div>
+<label class="fatto"><input type="checkbox" data-sez="c13-es3" data-w="56"><span>Esercizi svolti</span><span class="peso">10% del capitolo</span></label>
+</section>
+
+<section id="scheda">
+<h2><span class="n">6</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\((a, b)(c, d) =\) \((ac - bd,\ ad + bc)\)</div>
+    <p class="from">L'unica moltiplicazione tra coppie che contiene i reali, un numero con quadrato \(-1\) e le regole di sempre. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(a + bi = c + di \Leftrightarrow a = c \ \land\ b = d\)</div>
+    <p class="from">Un'uguaglianza tra complessi ne vale due tra reali. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(1,\ i,\ -1,\ -i\)</div>
+    <p class="from">Le potenze di \(i\) si ripetono ogni quattro: conta il resto dell'esponente diviso 4. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z\overline{z} = |z|^2 = a^2 + b^2\)</div>
+    <p class="from">Differenza di quadrati in cui \(i^2\) cambia il segno. Per dividere si moltiplica sopra e sotto per il coniugato. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\overline{zw} =\) \(\overline{z}\,\overline{w} \qquad |zw| =\) \(|z||w|\)</div>
+    <p class="from">\(i\) e \(-i\) si possono scambiare; il modulo segue da \(z\overline{z}\). (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">Niente \(&lt;\) in \(\mathbb{C}\)</div>
+    <p class="from">1 e \(-1\) sono tutti e due quadrati: non possono essere tutti e due positivi. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(|z - w|\)</div>
+    <p class="from">Distanza tra \(z\) e \(w\), per Pitagora. La somma è una freccia in fondo all'altra. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(z = r(\cos\theta + i\sin\theta)\)</div>
+    <p class="from">Coordinate polari. Prima si guarda dove sta il punto, poi si usa l'arcotangente. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(i^2 = -1\)</div>
+    <p class="from">Due quarti di giro fanno mezzo giro. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">Prodotto: moduli per moduli, argomenti sommati</div>
+    <p class="from">Il triangolo di \(w\) ingrandito e appoggiato su \(z\); in calcolo, le formule di addizione. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z^n = r^n(\cos n\theta + i\sin n\theta)\)</div>
+    <p class="from">La stessa rotazione ripetuta \(n\) volte. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">Radici ennesime: \(\frac{\varphi}{n} + k \cdot \frac{2\pi}{n}\)</div>
+    <p class="from">I giri interi, divisi per \(n\), diventano direzioni diverse: un poligono regolare. (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(e^{i\theta} = \cos\theta + i\sin\theta\)</div>
+    <p class="from">Una scrittura, per ora: gli argomenti si sommano come esponenti. Un interesse perpendicolare fa girare. (2.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(z = \dfrac{-b \pm \delta}{2a}\), con \(\delta^2 = \Delta\)</div>
+    <p class="from">Il completamento del quadrato usa solo le quattro operazioni. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">Grado \(n\): esattamente \(n\) radici</div>
+    <p class="from">Teorema fondamentale, poi Ruffini \(n\) volte. Si contano con la molteplicità. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Coefficienti reali: radici \(z\) e \(\overline{z}\)</div>
+    <p class="from">Coniugando \(P(z) = 0\) i coefficienti non cambiano. I fattori reali hanno grado 1 o 2. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(z' = w + (z - w)(\cos\theta + i\sin\theta)\)</div>
+    <p class="from">Rotazione intorno a \(w\): si porta nell'origine, si ruota, si riporta. (3.4)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2 id="c13-ver"><span class="n">7</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 14 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Calcola \((3 - 2i)^2 - (1 + i)(4 - i)\).</p></li>
+  <li><p>Scrivi \(\dfrac{3 + i}{1 + i} + i^{23}\) nella forma \(a + bi\).</p></li>
+  <li><p>I numeri complessi si definiscono come coppie di numeri reali. Come si moltiplicano due coppie? Quale coppia è \(i\)? Spiega perché in questo modo \(i^2 = -1\) non è un'ipotesi.</p></li>
+  <li><p>Un amico dice: «\(i\) non è zero, quindi sarà positivo o negativo». Spiega perché nessuna delle due risposte è possibile.</p></li>
+  <li><p>Scrivi in forma trigonometrica \(z = -2 + 2i\sqrt{3}\). Poi calcola \(z^3\).</p></li>
+  <li><p>Che movimento del piano è la moltiplicazione per \(1 + i\)? Trova le immagini dei vertici del triangolo \(0\), \(2\), \(2 + i\), e disegna i due triangoli. Di quanto cresce l'area?</p></li>
+  <li><p>Trova tutte le soluzioni di \(z^3 = -27i\), nella forma \(a + bi\).</p></li>
+  <li><p>Risolvi \(z^4 + 3z^2 - 4 = 0\) in \(\mathbb{C}\). Poi scomponi \(x^4 + 3x^2 - 4\) in fattori reali.</p></li>
+  <li><p>Scrivi il polinomio a coefficienti reali di grado più basso, con coefficiente direttivo 1, che ha tra le radici 3 e \(1 - i\). Perché non basta il grado 2?</p></li>
+  <li><p>Che insieme del piano descrive ciascuna condizione?<br>a) \(|z - 1| = |z + i|\), con l'equazione in \(x\) e \(y\)<br>b) \(1 \leq |z - 2i| \leq 3\)</p></li>
+  <li><p>«\(\sqrt{-4} \cdot \sqrt{-25} = \sqrt{100} = 10\).» Qual è il passaggio non lecito, e perché? Qual è il prodotto di \(2i\) e \(5i\)?</p></li>
+  <li><p>Per \(x^3 = 6x + 4\) cerca \(x = u + v\) con \(uv = 2\) e \(u^3 + v^3 = 4\). Trova \(u^3\) e \(v^3\), controlla che \((-1 + i)^3\) è uno dei due, e ricava una soluzione dell'equazione. Poi trova le altre due.</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="cap13-soluzioni-verifica.html">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+<label class="fatto"><input type="checkbox" data-sez="c13-ver" data-w="72"><span>Verifica superata, almeno 10 su 12</span><span class="peso">13% del capitolo</span></label>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 13. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
+
+</main>
+<script src="../../comune/programma.js"></script>
+<script src="../../comune/progressi.js"></script>
+</body>
+</html>

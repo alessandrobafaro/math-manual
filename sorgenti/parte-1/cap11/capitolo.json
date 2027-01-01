@@ -1,0 +1,29 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap11-esponenziali-e-logaritmi.html",
+      "titolo": "Capitolo 11 Esponenziali e logaritmi",
+      "cerca": "Capitolo 11 di un manuale di matematica in italiano: funzione esponenziale, tempo di raddoppio, numero e, logaritmi e loro proprietà, cambiamento di base, scale logaritmiche, equazioni e disequazioni esponenziali e logaritmiche, modelli di crescita e decadimento. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-esponenziale-e.html",
+        "02-logaritmo.html",
+        "03-equazioni-modelli.html",
+        "04-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap11-soluzioni-verifica.html",
+      "titolo": "Capitolo 11 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 11, esponenziali e logaritmi, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.1 1.5 3.1 3.5 4.1 6.1",
+    "2": "1.2 1.3 1.4 2.3 3.2 3.3 4.2 4.3 4.5 5.1 5.3 6.2",
+    "3": "2.1 2.2 3.4 4.4 5.2 6.3"
+  }
+}

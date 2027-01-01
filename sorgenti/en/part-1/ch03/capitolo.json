@@ -1,0 +1,26 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap03/figure.py",
+  "uscita": "chapters/part-1",
+  "pagine": [
+    {
+      "file": "ch03-algebraic-fractions.html",
+      "titolo": "Chapter 3 Algebraic fractions",
+      "pezzi": [
+        "01-esistenza-semplificare.html",
+        "02-operazioni.html",
+        "03-riscrivere.html",
+        "04-esercizi.html"
+      ],
+      "cerca": "Chapter 3 of a mathematics manual in English: restrictions, simplifying, operations with algebraic fractions, complex fractions, separating the whole part and partial fractions. A study page that explains why the rules hold, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch03-test-solutions.html",
+      "titolo": "Chapter 3 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 3, algebraic fractions, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

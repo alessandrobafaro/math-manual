@@ -1,0 +1,29 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap13-numeri-complessi.html",
+      "titolo": "Capitolo 13 Numeri complessi",
+      "cerca": "Capitolo 13 di un manuale di matematica in italiano: numeri complessi come coppie di numeri reali, coniugato e modulo, piano complesso, forma trigonometrica, prodotto come rotazione, formula di De Moivre, radici ennesime, teorema fondamentale dell'algebra. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-un-numero-nuovo.html",
+        "02-piano-complesso.html",
+        "03-equazioni.html",
+        "04-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap13-soluzioni-verifica.html",
+      "titolo": "Capitolo 13 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 13, numeri complessi, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.3 2.1 2.2 3.4",
+    "2": "1.1 1.4 1.5 2.3 2.4 2.6 3.1 3.3",
+    "3": "1.2 2.5 3.2 3.5"
+  }
+}

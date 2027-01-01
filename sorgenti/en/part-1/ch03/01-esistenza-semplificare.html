@@ -1,0 +1,181 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 3</p>
+<h1>Algebraic fractions</h1>
+
+<p class="lead">An algebraic fraction is a division of polynomials left written out. You compute with it by the rules for numerical fractions, which all come from the definition of division. There is just one new thing: the denominator changes with \(x\), and for some value it can become zero.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>Adding, subtracting and multiplying polynomials gives polynomials. Dividing does not. To keep calculating you need a new object, and as with the integers it is the fraction.</p>
+<p>Letters end up in the denominator every time you divide by a quantity that can vary: a speed, a time, a number of people. I go somewhere at speed \(v\) and come back at speed \(w\): the average speed is \(\frac{2vw}{v + w}\). The reason is in section 4.4.</p>
+<p>Where it is used later: equations and inequalities with the unknown in the denominator (Chapter 4) start from the restrictions; hyperbolas (Chapter 9) are read by separating the whole part; limits (Chapter 16) ask what happens near the excluded values; the derivative (Chapter 17) is an algebraic fraction in which a factor cancels; many integrals (Chapter 18) are computed by breaking a fraction into simple pieces.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP0}}">Chapter 0</a> you need the definition of division, fractions and negative exponents. From <a href="{{CAP2}}">Chapter 2</a> you need factoring, division with remainder and the maximum number of roots of a polynomial. Then five questions. What counts is the why.</p>
+<ol>
+  <li>Why does the 3 cancel in \(\frac{3(x + 1)}{3}\) but not in \(\frac{x + 3}{3}\)?</li>
+  <li>Are \(\dfrac{x^2 - 9}{x - 3}\) and \(x + 3\) the same thing?</li>
+  <li>Why does dividing by a fraction add a condition that does not come from any denominator?</li>
+  <li>When you add two fractions, what happens if you take the product as the common denominator instead of the LCM?</li>
+  <li>How do you find \(\dfrac{x^2 + 1}{x - 1}\) in your head for \(x = 1001\)?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 2.2, 2.4, 3.2, 3.4 and 4.1.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#frazione">What an algebraic fraction is</a></li>
+  <li><a href="#semplificare">Simplifying</a></li>
+  <li><a href="#operazioni">Operations</a></li>
+  <li><a href="#riscrivere">Reading and rewriting a fraction</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="frazione">
+<h2><span class="n">1</span>What an algebraic fraction is</h2>
+
+<h3><span class="n">1.1</span>A division left written out</h3>
+<p>\(17 \div 5\) does not give an integer. You write \(\frac{17}{5}\) and carry on calculating. The same happens with polynomials: \((x^2 + 5x + 6) \div (x + 2)\) gives \(x + 3\), while \((x^2 + 1) \div (x - 1)\) gives quotient \(x + 1\) and remainder 2. This second division is left written out:</p>
+\[ \frac{x^2 + 1}{x - 1} \]
+<p>An <strong>algebraic fraction</strong> is an expression \(\frac{A}{B}\) in which \(A\) and \(B\) are polynomials and \(B\) is not the zero polynomial. Polynomials are included, with denominator 1, just as the integers are included among the fractions.</p>
+<p>When you give \(x\) a value, it becomes a division of numbers:</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>5</td><td>3</td><td>0</td><td>\(\frac{1}{2}\)</td><td>1</td></tr>
+  <tr><th>\(\dfrac{x^2 + 1}{x - 1}\)</th><td>\(\frac{26}{4} = \frac{13}{2}\)</td><td>\(\frac{10}{2} = 5\)</td><td>\(\frac{1}{-1} = -1\)</td><td>\(-\frac{5}{2}\)</td><td class="no">\(\frac{2}{0}\)</td></tr>
+</table>
+</div>
+<p>For \(x = \frac{1}{2}\) there is \(\frac{5}{4}\) on top and \(-\frac{1}{2}\) on the bottom. So the numerator and the denominator can be any numbers, while the rules of Chapter 0 were derived with an integer numerator and denominator. To use them here they have to be derived again, from a definition that does not mention integers.</p>
+<p class="idea">\(\frac{a}{b}\) is the number that, multiplied by \(b\), gives \(a\).</p>
+<p>All the rules of this chapter come from this one line. In a figure: if \(a\) is the area of a rectangle and \(b\) its height, \(\frac{a}{b}\) is the base.</p>
+
+<h3><span class="n">1.2</span>Where it exists</h3>
+<p>The last cell of the table holds no number. \(\frac{2}{0}\) would have to be a number that gives 2 when multiplied by 0, and there is none (Chapter 0, section 1.6). For \(x = 1\) the fraction is not zero and it is not infinity: it does not exist.</p>
+<p>The <strong>restrictions</strong>, the values for which the expression exists, say for which values of the letters an algebraic fraction is a number: all of them, except those that make the denominator zero. To find them you factor, because a product is zero when at least one of the factors is zero (Chapter 2, section 6.1):</p>
+\[ \frac{x + 1}{x^2 - 5x + 6} = \frac{x + 1}{(x - 2)(x - 3)} \]
+<p>The denominator is zero if \(x = 2\) <em>or</em> \(x = 3\). So the fraction exists if \(x \neq 2\) <em>and</em> \(x \neq 3\). The “or” became an “and” because the sentence was negated (Chapter 1, section 3.3). Writing “\(x \neq 2\) or \(x \neq 3\)” would exclude nothing: every number is different from at least one of the two.</p>
+<div class="rule-box">
+  <p class="tag">Restrictions</p>
+  <p>Factor the denominator and require <strong>every</strong> factor containing letters to be different from zero. In the example: restrictions \(x \neq 2\) and \(x \neq 3\).</p>
+</div>
+<p>Sometimes there is nothing to exclude: in \(\dfrac{x}{x^2 + 4}\) the denominator is always at least 4. With several letters the condition excludes not a number but a relation: \(\dfrac{1}{a^2 - b^2}\) has denominator \((a - b)(a + b)\), so the restrictions are \(a \neq b\) and \(a \neq -b\).</p>
+<p>The numerator imposes no conditions, because it may be zero. In fact, that is the only way a fraction can be zero. If \(q = \frac{A}{B}\), then \(q \cdot B = A\); with \(A = 0\) and \(B \neq 0\), it is \(q\) that must be zero. The fraction in the example is zero only for \(x = -1\), where the denominator is 12.</p>
+
+<h3><span class="n">1.3</span>When two algebraic fractions are the same thing</h3>
+<p>For \(x = 5\), \(\dfrac{x + 2}{x^2 - 4}\) and \(\dfrac{1}{x - 2}\) give \(\frac{7}{21}\) and \(\frac{1}{3}\), that is, the same number. For \(x = -2\), however, the first does not exist and the second equals \(-\frac{1}{4}\). We had better decide what “equal” means.</p>
+<p>Two algebraic fractions are called <strong>equivalent</strong>, and are joined by the sign \(=\), when they give the same value for every number at which <strong>both exist</strong>. Outside those numbers the equality says nothing. That is why the restrictions are written next to it.</p>
+<p>How do you check all the values of \(x\) at once? For each single value, \(\frac{A}{B} = \frac{C}{D}\) is a proportion between numbers, and it is equivalent to \(A \cdot D = B \cdot C\) (Chapter 0, section 5.2). Here \(A \cdot D\) and \(B \cdot C\) are polynomials, and we know how to compare polynomials.</p>
+<div class="rule-box">
+  <p class="tag">Cross-multiplication</p>
+  \[ \frac{A}{B} = \frac{C}{D} \ \Leftrightarrow\ A \cdot D = B \cdot C \]
+  <p>On the right there is an equality of <strong>polynomials</strong>: the same coefficients after multiplying out.</p>
+</div>
+<p>The two directions:</p>
+<ul>
+  <li><strong>From right to left.</strong> If \(AD\) and \(BC\) are the same polynomial, they give the same value for every \(x\). Where \(B\) and \(D\) are not zero, divide by \(BD\) to get \(\frac{A}{B} = \frac{C}{D}\).</li>
+  <li><strong>From left to right.</strong> If the fractions are equivalent, \(AD\) and \(BC\) give the same value for every \(x\) that does not make \(B\) or \(D\) zero. There are finitely many excluded values, because a polynomial has at most as many roots as its degree. That leaves infinitely many values at which \(AD\) and \(BC\) agree, and two polynomials that agree at infinitely many values have the same coefficients (Chapter 2, section 5.6).</li>
+</ul>
+<p>The second direction says more than it seems to. \(AD\) and \(BC\) are the same polynomial, so they agree <em>even</em> at the excluded values, where the fractions do not exist. We will need this in section 4.2.</p>
+<p>In the example: \((x + 2)(x - 2) = x^2 - 4\), so the two fractions are equivalent. On the other hand, \(\frac{x + 3}{x + 5}\) is not \(\frac{3}{5}\): the products are \(5x + 15\) and \(3x + 15\), different polynomials. They agree only for \(x = 0\), which is why testing with 0 is misleading.</p>
+<p>With several letters the criterion is the same: you reason about one letter at a time, holding the others fixed.</p>
+</section>
+
+<section id="semplificare">
+<h2><span class="n">2</span>Simplifying</h2>
+
+<h3><span class="n">2.1</span>Dividing top and bottom by the same factor</h3>
+<p>\(\frac{60}{84}\) is reduced after factoring: \(\frac{2^2 \cdot 3 \cdot 5}{2^2 \cdot 3 \cdot 7} = \frac{5}{7}\). With polynomials the irreducible factors play the role of prime numbers, and a common factor can be canceled. Here is the reason, from the definition: let \(q = \frac{A}{B}\), that is, \(q \cdot B = A\). Multiply both sides by \(K\):</p>
+\[ q \cdot (B \cdot K) = A \cdot K \]
+<p>This line says that \(q\) is also \(\frac{A \cdot K}{B \cdot K}\), provided \(B \cdot K\) is not zero.</p>
+<div class="rule-box">
+  <p class="tag">Simplification</p>
+  \[ \frac{A \cdot K}{B \cdot K} = \frac{A}{B} \qquad \text{where } K \neq 0 \]
+  <p>\(K\) can be a number, a letter or a whole expression in parentheses.</p>
+</div>
+<p>The condition on \(K\) is not a formality. \(A \cdot K\) and \(B \cdot K\) are the areas of two rectangles with the same height \(K\), and the fraction is their ratio.</p>
+<figure>
+<!--FIG:fattore_comune-->
+<figcaption>Bases 3 and 8, same height \(K\). The ratio of the areas is always \(\frac{3}{8}\), whatever the height. If the height is zero the areas are 0 and 0: the ratio of the bases is still there, but you can no longer read it from the areas.</figcaption>
+</figure>
+<p>In practice, for \(\dfrac{x^2 - 5x + 6}{x^2 - 4}\):</p>
+<ol>
+  <li><strong>Factor</strong> top and bottom.</li>
+  <li><strong>Write the restrictions</strong> by looking at the factored denominator, before canceling: \(x \neq 2\) and \(x \neq -2\).</li>
+  <li><strong>Cancel</strong> the common factors.</li>
+</ol>
+\[ \frac{(x - 2)(x - 3)}{(x - 2)(x + 2)} = \frac{x - 3}{x + 2} \]
+<p><strong>Check</strong> with \(x = 6\): \(\frac{12}{32}\) and \(\frac{3}{8}\). This is the first case in the figure, with \(K = x - 2 = 4\).</p>
+<p>With monomials you count the factors: \(\dfrac{12x^3y}{18x^2y^3} = \dfrac{2x}{3y^2}\), with \(x \neq 0\) and \(y \neq 0\). We divided in one stroke by the GCD, \(6x^2y\) (Chapter 2, section 2.4). When no common factor is left on top and bottom, the fraction is <strong>in lowest terms</strong>.</p>
+
+<h3><span class="n">2.2</span>Only factors, never terms</h3>
+<p>In \(\frac{x + 3}{3}\) the 3 is both on top and on the bottom. Canceling it would leave \(x\). But for \(x = 6\) the fraction equals \(\frac{9}{3} = 3\), not 6. What goes wrong?</p>
+<p>Dividing an area by 3 means finding the base of a rectangle of height 3. Let us do it for \(3x + 3\) and for \(x + 3\).</p>
+<figure>
+<!--FIG:tre_righe-->
+<figcaption>In \(3x + 3\) there are three bars and three small squares: each row gets a whole bar, and the base is \(x + 1\). In \(x + 3\) there is only one bar: to make three rows it has to be cut in three, and the base is \(\frac{x}{3} + 1\).</figcaption>
+</figure>
+<p>In the first case the 3 multiplies <em>the whole</em> numerator, \(3(x + 1)\): it says how many equal rows there are. Dividing by 3 means taking one of them, and the 3 disappears. It is a <strong>factor</strong>. In the second the 3 is a <strong>term</strong>, one of the pieces to be divided. Whoever cancels it makes two mistakes at once: they throw away the small squares and forget to cut the bar.</p>
+<p>In symbols, everything depends on how division treats a product and a sum:</p>
+<ul>
+  <li>to divide a <strong>product</strong> you divide <em>just one</em> factor: \(\frac{6 \cdot 10}{2} = 3 \cdot 10\);</li>
+  <li>to divide a <strong>sum</strong> you divide <em>every</em> term: \(\frac{6 + 10}{2} = 3 + 5\).</li>
+</ul>
+<p>Then there is the case where the same term is on top and on the bottom, as in \(\frac{x + 3}{x + 5}\). Canceling \(x\) would mean <em>subtracting</em> \(x\) from top and bottom. But a fraction stays the same when its numerator and denominator are multiplied or divided by the same number, not when the same amount is added or taken away: adding 1 to top and bottom, \(\frac{1}{2}\) becomes \(\frac{2}{3}\). The reason again lies in the definition. From \(q \cdot b = a\) it follows that \(q \cdot (bk) = ak\). But \(q \cdot (b + k)\) is \(a + qk\), not \(a + k\).</p>
+<div class="rule-box">
+  <p class="tag">What can be canceled</p>
+  <p>Only a factor of <strong>the whole</strong> numerator and of <strong>the whole</strong> denominator. To recognize it, look at the <strong>last operation</strong>: if the top or the bottom is a sum, factor it first.</p>
+</div>
+<p>Two cases that look alike. In \(\dfrac{x^2 + x}{x}\) the last operation on top is a sum, but it factors: \(\dfrac{x(x + 1)}{x} = x + 1\), with \(x \neq 0\). In</p>
+\[ \frac{(x + 1)(x - 2) + 3}{x + 1} \]
+<p>the parentheses \(x + 1\) can be seen on top and on the bottom, but on top it is a factor of the first term only. It does not cancel. You can divide term by term: \(x - 2 + \dfrac{3}{x + 1}\).</p>
+
+<h3><span class="n">2.3</span>Opposite factors</h3>
+<p>\(a - b\) and \(b - a\) look different, but \(b - a = -(a - b)\): they are opposites. So they cancel, and a sign is left.</p>
+<div class="rule-box">
+  <p class="tag">Opposite factors</p>
+  \[ \frac{a - b}{b - a} = -1 \qquad \text{with } a \neq b \]
+</div>
+<p>An example, with restrictions \(x \neq 2\) and \(x \neq 3\):</p>
+\[ \begin{aligned} \frac{9 - x^2}{x^2 - 5x + 6} &= \frac{(3 - x)(3 + x)}{(x - 2)(x - 3)} \\[0.5em] &= -\frac{x + 3}{x - 2} \end{aligned} \]
+<p><strong>Check</strong> with \(x = 4\): \(\frac{-7}{2}\) and \(-\frac{7}{2}\).</p>
+<p>The minus sign can go in front, on top or on the bottom, in one place only (Chapter 0, section 2.2). If it goes on top or on the bottom, it changes all the signs: \(-\frac{x + 3}{x - 2}\) is \(\frac{-x - 3}{x - 2}\), and it is also \(\frac{x + 3}{2 - x}\).</p>
+<p>With even exponents the sign disappears, with odd ones it stays: \((a - b)^2 = (b - a)^2\), \((a - b)^3 = -(b - a)^3\). And \(a + b\) is not the opposite of \(a - b\): there is nothing to cancel between the two.</p>
+
+<h3><span class="n">2.4</span>The conditions do not go away</h3>
+<p>\(\dfrac{x^2 - 9}{x - 3}\) factors and simplifies:</p>
+\[ \frac{(x - 3)(x + 3)}{x - 3} = x + 3 \]
+<p>The two forms give the same values: for \(x = 2.99\) both give 5.99, for \(x = 3.01\) both give 6.01. But for \(x = 3\) the second equals 6, and the first is \(\frac{0}{0}\). They are not the same thing all the way.</p>
+<figure>
+<!--FIG:buco-->
+<figcaption>The values of \(\dfrac{x^2 - 9}{x - 3}\): \(x\) horizontally, the result vertically. It is the line \(x + 3\) with one point missing.</figcaption>
+</figure>
+<p>Canceling \(x - 3\) means dividing top and bottom by \(x - 3\). For \(x = 3\) that would be dividing by zero, so the step is valid only for the other values. After simplifying, no trace of that factor is left: the condition has to be written alongside.</p>
+<div class="rule-box">
+  <p class="tag">Rule</p>
+  <p>The restrictions are read from the <strong>original</strong> expression, and they stay with the result to the end:</p>
+  \[ \frac{x^2 - 9}{x - 3} = x + 3 \qquad \text{C.E. } x \neq 3 \]
+</div>
+<p>The excluded values are not all of the same kind. Take again the example of section 2.1, which excludes 2 and \(-2\):</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><th>\(\dfrac{x^2 - 5x + 6}{x^2 - 4}\)</th><th>\(\dfrac{x - 3}{x + 2}\)</th></tr>
+  <tr><td>2</td><td class="no">\(\frac{0}{0}\)</td><td>\(-\frac{1}{4}\)</td></tr>
+  <tr><td>\(-2\)</td><td class="no">\(\frac{20}{0}\)</td><td class="no">\(\frac{-5}{0}\)</td></tr>
+</table>
+</div>
+<ul>
+  <li>For \(x = 2\) the factor that becomes zero has been canceled completely. What remains is a <strong>hole</strong>: near 2 the values are close to \(-\frac{1}{4}\), and at 2 itself there is nothing.</li>
+  <li>For \(x = -2\) the factor that becomes zero is still in the denominator. Simplifying has not removed the obstacle, and near \(-2\) the values become enormous: we will see this in section 4.3.</li>
+</ul>
+<p>Keeping track matters in two situations.</p>
+<ul>
+  <li><strong>In equations</strong> an excluded value can look like a solution. When is \(\dfrac{x^2 - 9}{x - 3}\) equal to 6? From \(x + 3 = 6\) you get \(x = 3\), exactly the forbidden value: the answer is “never” (Chapter 4, section 1.6).</li>
+  <li><strong>In derivatives</strong> the hole is the point of interest. In \(\dfrac{(3 + h)^2 - 9}{h}\) you cannot put \(h = 0\), but after simplifying you get \(6 + h\), and you can read which number you approach when \(h\) is tiny: 6. Chapter 16 will make the word “approach” precise.</li>
+</ul>
+</section>

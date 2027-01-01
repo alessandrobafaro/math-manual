@@ -220,6 +220,9 @@ def costruisci(cartella):
         corpo = re.sub(r"<!--FIG:(\w+)-->", metti_figura, corpo)
         for chiave, valore in collegamenti.items():
             corpo = corpo.replace("{{" + chiave + "}}", valore)
+        accenti = re.findall(r"\\text(?:bf|it)?\{[^}]*[àèéìòùÀÈÉ][^}]*\}", corpo)
+        if accenti:
+            sys.exit(f"{pagina['file']}: lettere accentate dentro una formula, MathJax non le mostra: {accenti}")
         corpo = re.sub(r"\\\((.+?)\\\)", spezza, corpo)
         resto = re.findall(r"\{\{\w+\}\}", corpo)
         if resto:

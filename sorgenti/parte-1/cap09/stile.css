@@ -1,0 +1,5 @@
+
+/* Capitolo 9: superfici trasparenti nelle figure nello spazio, linee sottili */
+.vela { fill-opacity: 0.45; stroke-opacity: 0.8; }
+.sottile { stroke-width: 1.4; }
+.pt2 { stroke: var(--paper); stroke-width: 1.5; }

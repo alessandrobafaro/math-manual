@@ -1,0 +1,352 @@
+<section id="errori">
+<h2><span class="n">5</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Canceling a term</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{x + 6}{x + 2} = \dfrac{6}{2} = 3\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\dfrac{x + 6}{x + 2}\) is already in lowest terms.</p>
+    <p class="why">How to catch it: with \(x = 2\) it equals \(\frac{8}{4} = 2\). And if \(x\) disappeared, the value would no longer depend on \(x\).</p>
+  </div>
+  <div class="err">
+    <h3>Canceling a factor of just one addend</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{(x + 1)(x - 2) + 3}{x + 1} = x - 2 + 3\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\dfrac{(x + 1)(x - 2) + 3}{x + 1} = x - 2 + \dfrac{3}{x + 1}\)</p>
+    <p class="why">How to catch it: the last operation on top is a sum. With \(x = 2\) the fraction equals 1, the wrong result 3.</p>
+  </div>
+  <div class="err">
+    <h3>Writing the conditions after simplifying</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{x^2 + 2x}{x^2 - 4} = \dfrac{x}{x - 2}\), restrictions \(x \neq 2\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\dfrac{x^2 + 2x}{x^2 - 4} = \dfrac{x}{x - 2}\), restrictions \(x \neq 2\) and \(x \neq -2\)</p>
+    <p class="why">How to catch it: every canceled factor must have its condition. Here \(x + 2\) was canceled.</p>
+  </div>
+  <div class="err">
+    <h3>Making the numerator vanish instead of leaving 1</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{x - 5}{(x - 5)(x + 1)} = x + 1\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\dfrac{x - 5}{(x - 5)(x + 1)} = \dfrac{1}{x + 1}\)</p>
+    <p class="why">How to catch it: with \(x = 6\) you get \(\frac{1}{7}\), not 7. Canceling is dividing, and \(x - 5\) divided by itself gives 1.</p>
+  </div>
+  <div class="err">
+    <h3>Giving the minus sign only to the first term of the numerator</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{5}{x} - \dfrac{x - 3}{x} = \dfrac{5 - x - 3}{x}\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\dfrac{5}{x} - \dfrac{x - 3}{x} = \dfrac{5 - (x - 3)}{x} = \dfrac{8 - x}{x}\)</p>
+    <p class="why">How to catch it: with \(x = 2\) the left-hand side is \(\frac{5}{2} + \frac{1}{2} = 3\), the wrong result 0.</p>
+  </div>
+  <div class="err">
+    <h3>Throwing away the denominator</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{1}{x} + \dfrac{1}{x + 1} = (x + 1) + x = 2x + 1\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\dfrac{1}{x} + \dfrac{1}{x + 1} = \dfrac{2x + 1}{x(x + 1)}\)</p>
+    <p class="why">How to catch it: with \(x = 1\) the sum is \(\frac{3}{2}\), not 3. In an equation you can multiply both sides by the denominator (Chapter 4). Here there is only one side, and multiplying it changes the value.</p>
+  </div>
+  <div class="err">
+    <h3>Taking the reciprocal of a sum piece by piece</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\((x + y)^{-1} = \dfrac{1}{x} + \dfrac{1}{y}\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\((x + y)^{-1} = \dfrac{1}{x + y}\)</p>
+    <p class="why">How to catch it: with \(x = y = 2\) you get \(\frac{1}{4}\), and the wrong sum gives 1. As \(x\) increases the denominator grows and the fraction must decrease.</p>
+  </div>
+  <div class="err">
+    <h3>Forgetting that the divisor cannot be zero</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\dfrac{x + 1}{x} \div \dfrac{x - 4}{x} = \dfrac{x + 1}{x - 4}\), restrictions \(x \neq 4\)</p>
+    <p class="verdict yes">Right</p>
+    <p>Same result, with restrictions \(x \neq 0\) and \(x \neq 4\).</p>
+    <p class="why">How to catch it: count the conditions by where they come from. The denominators give \(x \neq 0\), the nonzero divisor gives \(x \neq 4\).</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">6</span>Exercises</h2>
+<p>Three levels, a different idea in each exercise. Try every exercise on paper before opening the solution. The restrictions are always part of the answer, and a number substituted at the start and at the end checks almost everything.</p>
+<h3>Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Write the restrictions:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x}{x^2 - 7x + 12}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{5}{x^2 + 9}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x - 1}{x^3 - 4x}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{1}{a - 2b}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \((x - 3)(x - 4)\): \(x \neq 3\) and \(x \neq 4\).</p>
+    <p>b) The denominator is at least 9: it exists for every \(x\).</p>
+    <p>c) \(x(x - 2)(x + 2)\): \(x \neq 0\), \(x \neq 2\), \(x \neq -2\).</p>
+    <p>d) \(a \neq 2b\): a relation between the two letters, not a number.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Simplify. Each part calls for a different kind of factoring.<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{15a^3b}{20ab^4}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 + 6x + 9}{x^2 - 9}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{4 - x^2}{x^2 - 2x}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^3 - 8}{x^2 - 4}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(\dfrac{3a^2}{4b^3}\), with \(a \neq 0\) and \(b \neq 0\).</p>
+    <p>b) \(\dfrac{(x + 3)^2}{(x + 3)(x - 3)} = \dfrac{x + 3}{x - 3}\), with \(x \neq \pm 3\).</p>
+    <p>c) \(\frac{(2 - x)(2 + x)}{x(x - 2)} = -\frac{x + 2}{x}\), with \(x \neq 0\) and \(x \neq 2\). \(2 - x\) and \(x - 2\) are opposites.</p>
+    <p>d) \(\dfrac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)} = \dfrac{x^2 + 2x + 4}{x + 2}\), with \(x \neq \pm 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Compute \(\dfrac{x^2 - x - 6}{x^2 - 4x} \div \dfrac{x + 2}{x - 4}\). For each restriction, write where it comes from.</p>
+  <details><summary>Solution</summary><div>
+    <p>Restrictions: \(x \neq 0\) and \(x \neq 4\) from the first denominator (the second repeats \(x \neq 4\)); \(x \neq -2\) so that the divisor is not zero.</p>
+    \[ \frac{(x - 3)(x + 2)}{x(x - 4)} \cdot \frac{x - 4}{x + 2} = \frac{x - 3}{x} \]
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Compute \(\dfrac{x}{x^2 - 9} - \dfrac{1}{2x - 6}\), and check with \(x = 5\).</p>
+  <details><summary>Solution</summary><div>
+    <p>The denominators are \((x - 3)(x + 3)\) and \(2(x - 3)\). The LCM is \(2(x - 3)(x + 3)\). Restrictions: \(x \neq \pm 3\).</p>
+    \[ \begin{aligned} \frac{2x - (x + 3)}{2(x - 3)(x + 3)} &= \frac{x - 3}{2(x - 3)(x + 3)} \\[0.5em] &= \frac{1}{2(x + 3)} \end{aligned} \]
+    <p>With \(x = 5\): \(\frac{5}{16} - \frac{1}{4} = \frac{1}{16}\), and \(\frac{1}{2 \cdot 8} = \frac{1}{16}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Write as a single fraction, without negative exponents:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\left(\dfrac{3x^{-2}}{y}\right)^{-2}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{a^{-2}b^3}{ab^{-1}}\)<br>c) \(x^{-1} - x^{-2}\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \(\left(\dfrac{3}{x^2y}\right)^{-2} = \left(\dfrac{x^2y}{3}\right)^{2} = \dfrac{x^4y^2}{9}\), with \(x \neq 0\) and \(y \neq 0\).</p>
+    <p>b) \(\dfrac{b^3 \cdot b}{a \cdot a^2} = \dfrac{b^4}{a^3}\), with \(a \neq 0\) and \(b \neq 0\).</p>
+    <p>c) \(\dfrac{1}{x} - \dfrac{1}{x^2} = \dfrac{x - 1}{x^2}\), with \(x \neq 0\). It is a sum: it needs a common denominator, not a rule about exponents.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Separate the whole part of \(\dfrac{2x^2 - 5x + 4}{x - 2}\). Then compute its value in your head for \(x = 102\).</p>
+  <details><summary>Solution</summary><div>
+    <p>Quotient \(2x - 1\), remainder 2: \(2x - 1 + \frac{2}{x - 2}\), with \(x \neq 2\).</p>
+    <p>For \(x = 102\): \(203 + \frac{2}{100} = 203.02\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Split \(\dfrac{7x + 1}{x^2 + x - 6}\) into two partial fractions.</p>
+  <details><summary>Solution</summary><div>
+    <p>The denominator is \((x - 2)(x + 3)\). We look for \(7x + 1 = M(x + 3) + N(x - 2)\).</p>
+    <p>With \(x = 2\): \(15 = 5M\), \(M = 3\). With \(x = -3\): \(-20 = -5N\), \(N = 4\).</p>
+    <p>\(\frac{3}{x - 2} + \frac{4}{x + 3}\), with \(x \neq 2\) and \(x \neq -3\).</p>
+  </div></details>
+</div>
+<h3>Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="8">Which of these simplifications are correct? Correct the others, if possible.<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{3x + y}{3} = x + y\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 + 2x}{x} = x + 2\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x + 2}{x + 4} = \dfrac{1}{2}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{(x + 2) + y(x + 2)}{x + 2} = 1 + y\)<br>e) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x(x - 1) + 1}{x - 1} = x + 1\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) No. The 3 is a factor of \(3x\) only: \(x + \frac{y}{3}\).</p>
+    <p>b) Yes, with \(x \neq 0\): \(x\) is a factor of the whole numerator, \(x(x + 2)\).</p>
+    <p>c) No. It is true only for \(x = 0\). The fraction is already in lowest terms.</p>
+    <p>d) Yes, with \(x \neq -2\): factor out \(x + 2\) and the numerator is \((x + 2)(1 + y)\).</p>
+    <p>e) No. \(x - 1\) is a factor of the first term only: \(x + \frac{1}{x - 1}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">For which \(x\) does the fraction \(\dfrac{x^2 - 4x}{x - 4}\) equal 7? For which does it equal 4?</p>
+  <details><summary>Solution</summary><div>
+    <p>For \(x \neq 4\) the fraction equals \(x\). It equals 7 for \(x = 7\).</p>
+    <p>To equal 4 we would need \(x = 4\), which is excluded: it never equals 4. That is the only number the fraction does not reach.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Simplify \(\dfrac{1 - \dfrac{4}{x^2}}{1 + \dfrac{2}{x}}\). How many fraction lines are there, and what condition does each one impose?</p>
+  <details><summary>Solution</summary><div>
+    <p>Multiplying top and bottom by \(x^2\):</p>
+    \[ \frac{x^2 - 4}{x^2 + 2x} = \frac{(x - 2)(x + 2)}{x(x + 2)} = \frac{x - 2}{x} \]
+    <p>There are three lines. The two small ones give \(x \neq 0\). The main one requires \(1 + \frac{2}{x} \neq 0\), that is, \(x \neq -2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Compute the value of this expression for \(x = 2\) and for \(x = 3\). What do you suspect? Prove it.</p>
+  \[ \left(\frac{x + 1}{x - 1} - \frac{x - 1}{x + 1}\right) \div \frac{x}{x^2 - 1} \]
+  <details><summary>Solution</summary><div>
+    <p>For \(x = 2\): \(\left(3 - \frac{1}{3}\right) \div \frac{2}{3} = \frac{8}{3} \cdot \frac{3}{2} = 4\). For \(x = 3\): \(\left(2 - \frac{1}{2}\right) \div \frac{3}{8} = 4\). The suspicion is that it always equals 4, but two tests do not prove it.</p>
+    <p>Inside the parentheses the numerator is \((x + 1)^2 - (x - 1)^2 = 4x\):</p>
+    \[ \frac{4x}{x^2 - 1} \cdot \frac{x^2 - 1}{x} = 4 \]
+    <p>Restrictions: \(x \neq \pm 1\), and \(x \neq 0\) for the divisor. Wherever it exists, it equals 4.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">For which integers \(n\) is the number \(\dfrac{n + 9}{n + 2}\) an integer?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\frac{n + 9}{n + 2} = \frac{(n + 2) + 7}{n + 2} = 1 + \frac{7}{n + 2}\).</p>
+    <p>It is an integer when \(n + 2\) divides 7, that is, equals 1, \(-1\), 7 or \(-7\). So \(n\) is \(-1\), \(-3\), 5 or \(-9\).</p>
+    <p>The values are 8, \(-6\), 2 and 0. In the original form \(n\) was in two places and you could not tell where to look.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">\(a\), \(b\) and \(k\) are positive. If you add \(k\) to the top and bottom of \(\dfrac{a}{b}\), does the fraction increase or decrease? Compute the difference \(\dfrac{a + k}{b + k} - \dfrac{a}{b}\). In which case does it not change?</p>
+  <details><summary>Solution</summary><div>
+    \[ \frac{(a + k)b - a(b + k)}{b(b + k)} = \frac{k(b - a)}{b(b + k)} \]
+    <p>The denominator is positive, so \(b - a\) decides. If \(a &lt; b\) the fraction increases, if \(a &gt; b\) it decreases: in both cases it gets closer to 1.</p>
+    <p>It does not change only if \(a = b\), that is, if it was already equal to 1. This is the exact measure of the error made by someone who cancels a term.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">For which value of \(k\) does the fraction \(\dfrac{x + k}{2x + 6}\) have the same value for every allowed \(x\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>If it always equals \(c\), then \(x + k\) and \(c(2x + 6) = 2cx + 6c\) are the same polynomial (section 1.3).</p>
+    <p>The coefficients must agree: \(2c = 1\), so \(c = \frac{1}{2}\), and \(k = 6c = 3\).</p>
+    <p>Indeed \(\frac{x + 3}{2(x + 3)} = \frac{1}{2}\), with \(x \neq -3\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Two printers together finish a job in 4 hours. The first one alone takes 6. How long does the second one take alone? Then find the formula with \(t\) in place of 4 and \(a\) in place of 6. Why must \(t &lt; a\)?</p>
+  <details><summary>Solution</summary><div>
+    <p>In one hour together they do \(\frac{1}{4}\) of the job, the first does \(\frac{1}{6}\). The second does \(\frac{1}{4} - \frac{1}{6} = \frac{1}{12}\): it takes 12 hours.</p>
+    <p>In general \(\frac{1}{t} - \frac{1}{a} = \frac{a - t}{at}\), and the time is \(\frac{at}{a - t}\).</p>
+    <p>Two printers together are faster than one, so \(t &lt; a\). With \(t = a\) the denominator is zero: it would mean that the second prints nothing, and there is no time.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Write an algebraic fraction that does not exist for \(x = 2\) and for \(x = -5\), such that at 2 there is a hole and near \(-5\) the values exceed any bound. What number do the values of your fraction approach near 2?</p>
+  <details><summary>Solution</summary><div>
+    <p>The factor \(x - 2\) must be one that cancels, \(x + 5\) one that does not. For example</p>
+    \[ \frac{x - 2}{(x - 2)(x + 5)} = \frac{1}{x + 5} \]
+    <p>Near 2 the values approach \(\frac{1}{7}\). Any other fraction with \(x - 2\) on top and bottom and \(x + 5\) only on the bottom is also fine.</p>
+  </div></details>
+</div>
+<h3>Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="17">The formula \(\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{a + b}\) is wrong. But sometimes a wrong formula happens to give the right number. Are there two real numbers \(a\) and \(b\) for which this happens?</p>
+  <details><summary>Solution</summary><div>
+    <p>No, never. Where everything exists, the left-hand side is \(\frac{a + b}{ab}\), and cross-multiplication gives \((a + b)^2 = ab\), that is, \(a^2 + ab + b^2 = 0\).</p>
+    <p>Completing the square:</p>
+    \[ \left(a + \frac{b}{2}\right)^2 + \frac{3}{4}b^2 = 0 \]
+    <p>Two squares have sum zero only if both are zero: \(b = 0\) and then \(a = 0\), which are excluded.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Split \(\dfrac{1}{(2k - 1)(2k + 1)}\) into partial fractions, and use the result to add up, without a calculator,</p>
+  \[ \frac{1}{1 \cdot 3} + \frac{1}{3 \cdot 5} + \frac{1}{5 \cdot 7} + \ldots + \frac{1}{99 \cdot 101} \]
+  <details><summary>Solution</summary><div>
+    <p>We look for \(1 = M(2k + 1) + N(2k - 1)\). With \(k = \frac{1}{2}\): \(M = \frac{1}{2}\). With \(k = -\frac{1}{2}\): \(N = -\frac{1}{2}\).</p>
+    \[ \begin{aligned} & \frac{1}{(2k - 1)(2k + 1)} \\[0.5em] &= \frac{1}{2}\left(\frac{1}{2k - 1} - \frac{1}{2k + 1}\right) \end{aligned} \]
+    <p>For \(k = 1, 2, \ldots, 50\) you get all the terms. In the sum, each fraction that enters with a minus sign comes back with a plus sign in the next term:</p>
+    \[ \begin{aligned} & \frac{1}{2}\left(1 - \frac{1}{3} + \frac{1}{3} - \frac{1}{5} + \ldots - \frac{1}{101}\right) \\[0.5em] &= \frac{1}{2}\left(1 - \frac{1}{101}\right) = \frac{50}{101} \end{aligned} \]
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Simplify this fraction until \(h\) disappears from the main denominator. What is left when \(h\) is very close to zero?</p>
+  \[ \frac{\frac{1}{(x + h)^2} - \frac{1}{x^2}}{h} \]
+  <details><summary>Solution</summary><div>
+    <p>Restrictions: \(x \neq 0\), \(x \neq -h\), \(h \neq 0\). The numerator of the top fraction is a difference of squares: \(x^2 - (x + h)^2 = -h(2x + h)\).</p>
+    \[ \frac{-h(2x + h)}{x^2(x + h)^2} \cdot \frac{1}{h} = -\frac{2x + h}{x^2(x + h)^2} \]
+    <p>With \(h\) almost zero, what is left is about \(-\dfrac{2x}{x^4} = -\dfrac{2}{x^3}\). In Chapter 17 this will be called the derivative of \(\dfrac{1}{x^2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">\(a\), \(b\) and \(c\) are three numbers, all different from one another. Compute</p>
+  \[ \begin{aligned} & \frac{a}{(a - b)(a - c)} + \frac{b}{(b - a)(b - c)} \\[0.5em] & + \frac{c}{(c - a)(c - b)} \end{aligned} \]
+  <details><summary>Solution</summary><div>
+    <p>They look like six different factors, but they are three, in opposite pairs. Choose \(a - b\), \(a - c\), \(b - c\) and rewrite the signs:</p>
+    <ul>
+      <li>\((b - a)(b - c) = -(a - b)(b - c)\): one minus sign;</li>
+      <li>\((c - a)(c - b) = (a - c)(b - c)\): two minus signs, which cancel out.</li>
+    </ul>
+    <p>The common denominator is \((a - b)(a - c)(b - c)\), and the numerator</p>
+    \[ \begin{aligned} & a(b - c) - b(a - c) + c(a - b) \\ &= ab - ac - ab + bc + ac - bc = 0 \end{aligned} \]
+    <p>The sum is zero, whatever the three numbers are.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">7</span>Summary sheet</h2>
+<p>If the line under a rule no longer means anything to you, go back to the section indicated.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(\frac{a}{b}\) is the number that times \(b\) gives \(a\)</div>
+    <p class="from">All the rules come from here. In a figure: area, height, base. (1.1)</p>
+  </div>
+  <div>
+    <div class="formula">Restrictions: every factor of the denominator \(\neq 0\)</div>
+    <p class="from">You cannot divide by zero. The conditions hold all together: “and,” not “or.” (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} = \frac{C}{D} \Leftrightarrow AD = BC\)</div>
+    <p class="from">Equality of polynomials: it holds at the excluded values too. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{AK}{BK} = \frac{A}{B}\), with \(K \neq 0\)</div>
+    <p class="from">Same height, same ratio of areas. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">You cancel factors, not terms</div>
+    <p class="from">A product is divided in one factor, a sum in every term. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{a - b}{b - a} = -1\)</div>
+    <p class="from">They are opposites. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\dfrac{x^2 - 9}{x - 3} = x + 3\), with \(x \neq 3\)</div>
+    <p class="from">The restrictions are read at the start and stay to the end. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} \cdot \frac{C}{D} = \frac{AC}{BD}\)</div>
+    <p class="from">Factor and simplify before multiplying. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} \div \frac{C}{D} = \frac{A}{B} \cdot \frac{D}{C}\)</div>
+    <p class="from">Extra condition: \(C \neq 0\), so that the divisor is not zero. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^{-n} = \dfrac{1}{x^n}\)</div>
+    <p class="from">A factor changes side by changing the sign of its exponent. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">Sum: LCM as denominator</div>
+    <p class="from">Each numerator gets the factors that its denominator is missing. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">After adding, factor the numerator again</div>
+    <p class="from">A common factor can appear at the end. (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">Complex fractions: one condition for each line</div>
+    <p class="from">Either divide, or multiply top and bottom by the LCM. (3.6)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{A}{B} = Q + \frac{R}{B}\)</div>
+    <p class="from">Division with remainder, divided by \(B\). (4.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\frac{P(x)}{(x - a)(x - b)} = \frac{M}{x - a} + \frac{N}{x - b}\)</div>
+    <p class="from">Substitute \(a\) and \(b\) into the equality of the numerators. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">Excluded value: a hole, or values beyond any bound</div>
+    <p class="from">It depends on whether the factor cancels or stays in the denominator. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">Average speed there and back: \(\frac{2vw}{v + w}\)</div>
+    <p class="from">Total distance divided by total time; the distance cancels. (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">Time working together: \(\frac{ab}{a + b}\)</div>
+    <p class="from">Add the parts done in one hour, then take the reciprocal. (4.4)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">8</span>Final test</h2>
+<p>Twelve exercises, closed book and without a calculator, in 90 minutes. Each exercise is worth 1 point; where there are several questions, the point is split equally among them. The restrictions are always part of the answer: if they are missing or incomplete, you lose half the point. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 4 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and retake the test with new exercises, which you can ask me for.</p>
+<ol class="exam">
+  <li><p>For which \(x\) do they exist?<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x - 5}{x^2 - 25}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{3}{x^2 + 1}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x}{x^3 + 2x^2 - 15x}\)</p></li>
+  <li><p>Simplify:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{2x^2 - 8}{x^2 + 4x + 4}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 - 5x}{25 - x^2}\)</p></li>
+  <li><p>A friend writes \(\dfrac{x + 8}{x + 4} = 2\). He tries \(x = 0\) and it works out. Explain to him what he really did by canceling \(x\), and why it is not allowed.</p></li>
+  <li><p>A program computes \(\dfrac{x^2 + x - 6}{x - 2}\), and with \(x = 2\) it stops with an error. A colleague suggests replacing the formula with \(x + 3\). What changes in the results, and what does not? Explain.</p></li>
+  <li><p>Compute \(\dfrac{x + 3}{x} \div \dfrac{x^2 - 9}{x^2}\). For each restriction, write where it comes from.</p></li>
+  <li><p>Compute \(\dfrac{4}{x^2 - 4} + \dfrac{1}{x + 2}\).</p></li>
+  <li><p>Write \(\left(\dfrac{x^{-1}y^2}{2}\right)^{-3}\) without negative exponents.</p></li>
+  <li><p>Simplify \(\dfrac{\frac{x}{3} - \frac{3}{x}}{1 + \frac{3}{x}}\).</p></li>
+  <li><p>Compute \(\left(1 - \dfrac{1}{x}\right) \div \left(x - \dfrac{1}{x}\right)\) and check the result with \(x = 2\).</p></li>
+  <li><p>Separate the whole part of \(\dfrac{3x - 5}{x - 2}\). What number do the values approach for very large \(x\)? What happens near \(x = 2\)?</p></li>
+  <li><p>Split \(\dfrac{4x - 2}{x^2 - 1}\) into partial fractions. To find the numerators you substitute \(x = 1\), which is an excluded value: why is this legitimate?</p></li>
+  <li><p>A car covers the first half of a road at speed \(v\) and the second half at speed \(3v\). What is the average speed? Why is it not \(2v\)?</p></li>
+</ol>
+<p>When you have finished the test, grade it with the <a href="{{SOLUZIONI}}">solutions</a>, which are on a separate page.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 3. The results in the theory, exercises and test are checked by a program.</footer>

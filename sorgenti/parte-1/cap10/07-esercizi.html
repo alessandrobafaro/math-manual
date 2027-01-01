@@ -218,12 +218,12 @@
   </div></details>
 </div>
 <div class="ex">
-  <p class="q" data-n="18">Ogni mattina si prende una dose di 100 mg di un farmaco. In 24 ore l'organismo ne elimina il 40% di quello presente. Sia \(a_n\) la quantità presente subito dopo la dose numero \(n\).<br>a) Scrivi la regola ricorsiva e i primi quattro valori.<br>b) Trova la formula esplicita.<br>c) La quantità cresce senza limite?</p>
+  <p class="q" data-n="18">Ogni primavera si immettono in un lago 1000 trote. Da una primavera all'altra sparisce il 40% di quelle presenti. Sia \(a_n\) il numero di trote subito dopo l'immissione numero \(n\).<br>a) Scrivi la regola ricorsiva e i primi quattro valori.<br>b) Trova la formula esplicita.<br>c) Le trote crescono senza limite?</p>
   <details><summary>Soluzione</summary><div>
-    <p>a) \(a_1 = 100\), \(a_{n+1} = 0{,}6a_n + 100\): 100, 160, 196, 217,6.</p>
-    <p>b) Della prima dose resta \(100 \cdot 0{,}6^{n-1}\), della seconda \(100 \cdot 0{,}6^{n-2}\), dell'ultima tutto. È una somma geometrica di \(n\) termini:</p>
-    \[ \begin{aligned} a_n &= 100 \cdot \frac{1 - 0{,}6^n}{1 - 0{,}6} \\ &= 250 \cdot (1 - 0{,}6^n) \end{aligned} \]
-    <p>c) No: è crescente, ma sta sempre sotto 250. A 250 mg la perdita di un giorno sarebbe 100 mg, esattamente quanto si aggiunge.</p>
+    <p>a) \(a_1 = 1000\), \(a_{n+1} = 0{,}6a_n + 1000\): 1000, 1600, 1960, 2176.</p>
+    <p>b) Delle prime 1000 trote restano \(1000 \cdot 0{,}6^{n-1}\), delle seconde \(1000 \cdot 0{,}6^{n-2}\), delle ultime tutte. È una somma geometrica di \(n\) termini:</p>
+    \[ \begin{aligned} a_n &= 1000 \cdot \frac{1 - 0{,}6^n}{1 - 0{,}6} \\ &= 2500 \cdot (1 - 0{,}6^n) \end{aligned} \]
+    <p>c) No: la successione è crescente, ma sta sempre sotto 2500. Con 2500 trote la perdita di un anno sarebbe 1000, esattamente quante se ne aggiungono.</p>
   </div></details>
 </div>
 <h3>Livello 3: di sfida</h3>

@@ -1,0 +1,23 @@
+{
+ "Tre coppie di rettangoli con basi 3 e 8 e la stessa altezza K, uguale a 4, poi 1,5, poi 0. Il rapporto tra le aree è sempre 3 a 8, finché K non è zero.": "Three pairs of rectangles with bases 3 and 8 and the same height K, equal to 4, then 1.5, then 0. The ratio of the areas is always 3 to 8, as long as K is not zero.",
+ "Sopra: tre barre lunghe x e tre quadratini formano un rettangolo di altezza 3 e base x+1. Sotto: una sola barra lunga x va tagliata in tre, e con i tre quadratini forma un rettangolo di altezza 3 e base x/3+1.": "Top: three bars of length x and three small squares form a rectangle of height 3 and base x+1. Bottom: a single bar of length x has to be cut in three, and with the three small squares it forms a rectangle of height 3 and base x/3+1.",
+ "Grafico di (x² − 9)/(x − 3): la retta y = x + 3 con un pallino vuoto nel punto (3, 6).": "Graph of (x² − 9)/(x − 3): the line y = x + 3 with an open circle at the point (3, 6).",
+ "non esiste": "undefined",
+ "Due quadrati di area 1 tagliati in 5 colonne e 3 righe. Nel primo è colorata una colonna, 3 caselle; nel secondo una riga, 5 caselle.": "Two squares of area 1 cut into 5 columns and 3 rows. In the first one column is colored, 3 cells; in the second one row, 5 cells.",
+ "a colonne": "a columns",
+ "b righe": "b rows",
+ "1/a: b caselle su ab": "1/a: b cells out of ab",
+ "1/b: a caselle su ab": "1/b: a cells out of ab",
+ "A sinistra x² + 1 come rettangolo di lati x + 1 e x − 1 più due quadratini. A destra i due quadratini diventano una striscia alta x − 1 e larga 2 fratto x − 1, accostata al rettangolo.": "Left, x² + 1 as a rectangle with sides x + 1 and x − 1 plus two small squares. Right, the two squares become a strip of height x − 1 and width 2 over x − 1, placed next to the rectangle.",
+ "base della frazione": "base of the fraction",
+ "Grafico di (x² + 1)/(x − 1): due rami. Vicino a x = 1 il ramo destro sale e quello sinistro scende senza fermarsi; lontano i due rami si accostano alla retta y = x + 1.": "Graph of (x² + 1)/(x − 1): two branches. Near x = 1 the right branch goes up and the left one goes down without stopping; far away the two branches close in on the line y = x + 1.",
+ "Due rettangoli della stessa area: base 2 ore e altezza 30, base 1 ora e altezza 60. La linea tratteggiata a 40 è l'altezza media.": "Two rectangles of the same area: base 2 hours and height 30, base 1 hour and height 60. The dashed line at 40 is the average height.",
+ "andata: 60 km": "out: 60 km",
+ "ritorno:": "back:",
+ "60 km": "60 km",
+ "30 km/h": "30 km/h",
+ "60 km/h": "60 km/h",
+ "media 40": "avg. 40",
+ "2 ore": "2 hours",
+ "1 ora": "1 hour"
+}

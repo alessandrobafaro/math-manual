@@ -389,8 +389,8 @@ def coordinate():
           S.retto((2, 0, 0), (-1, 0, 0), (0, 1, 0), 0.3)]
     p += [S.punto((0, 0, 0), "O", -8, -3, anchor="end"), S.punto(P0, "P", 6, 15), S.punto(H, "H", 3, 17),
           S.nome((1, 0, 0), "2", -9, 2), S.nome((2, 3, 0), "6", 0, 17), S.nome((2, 6, 1.5), "3", -9, 5, "t3"),
-          S.nome(per(0.5, H), "√40", 2, -7, "t2"), S.nome(per(0.5, P0), "7", -3, -8, "t4")]
-    return svg(384, 250, p, "Il punto P (2, 6, 3) come vertice di una scatola di lati 2, 6 e 3. La diagonale della base è radice di 40, quella della scatola è 7.")
+          S.nome(per(0.42, H), "√40", -4, 17, "t2"), S.nome(per(0.5, P0), "7", -3, -8, "t4")]
+    return svg(384, 262, p, "Il punto P (2, 6, 3) come vertice di una scatola di lati 2, 6 e 3. La diagonale della base è radice di 40, quella della scatola è 7.")
 
 
 def vettoriale():
@@ -491,9 +491,9 @@ def distanza_piano():
     p = [punta("dp-3", "arrowhead3"), punta("dp-2", "arrowhead"), S.faccia(q, "b1"), bordo(S, q, "l1 fine")]
     p += [S.tratto(P0, H, "l1 nas"), S.tratto(piu(P0, n, 2.1), Q, "l0 nas"), S.tratto(Q, H, "l4 grossa"), S.tratto(P0, piu(P0, n, 2.1), "l4 grossa"),
           S.vettore(P0, piu(P0, n, 1.2), "dp-3", "l3"), S.vettore(P0, Q, "dp-2", "l2"), S.retto(H, meno(P0, H), n, 0.26), S.retto(piu(P0, n, 2.1), meno(Q, piu(P0, n, 2.1)), per(-1, n), 0.26)]
-    p += [S.punto(P0, "P₀", -6, 14, anchor="end"), S.punto(H, "H", 8, 12), S.punto(Q, "P", 9, -2), S.nome(piu(P0, n, 0.7), "n", -11, 4, "v t3"), S.nome(piu(H, n, 1.05), "d", 11, 4, "v t4"),
-          S.nome(piu(P0, n, 1.75), "d", -9, 4, "v t4")]
-    return svg(330, 246, p, "Un punto P sopra un piano, il suo piede H e un punto qualunque P zero del piano. La distanza d è la proiezione di P zero P sulla direzione della normale n.")
+    p += [S.punto(P0, "P₀", -6, 14, anchor="end"), S.punto(H, "H", 8, 12), S.punto(Q, "P", 9, -2), S.nome(piu(P0, n, 0.7), "n", -11, 4, "v t3"), S.nome(piu(H, n, 1.05), "h", 11, 4, "v t4"),
+          S.nome(piu(P0, n, 1.75), "h", -9, 4, "v t4")]
+    return svg(330, 246, p, "Un punto P sopra un piano, il suo piede H e un punto qualunque P zero del piano. La distanza h è la proiezione di P zero P sulla direzione della normale n.")
 
 
 def sghembe():
@@ -508,8 +508,8 @@ def sghembe():
          S.tratto(piu((0, 0, h), w, -2.0), piu((0, 0, h), w, 2.5), "l2"), S.tratto((0, 0, 0), (0, 0, h), "l3 grossa", [q2]),
          S.retto((0, 0, 0), v, (0, 0, 1), 0.28), S.retto((0, 0, h), per(-1, w), (0, 0, -1), 0.28)]
     p += [S.punto(A, "A", -3, 17, anchor="middle"), S.punto(B, "B", -8, -6, anchor="end"), S.punto((0, 0, 0), "", r=3), S.punto((0, 0, h), "", r=3),
-          S.nome((0, 0, h / 2), "d", 11, 12, "v t3"), S.nome(piu((0, 0, 0), v, 3.1), "r", -4, 16, "v t1"), S.nome(piu((0, 0, h), w, -2.0), "s", 10, 2, "v t2")]
-    return svg(330, 254, p, "Due rette sghembe, r in un piano e s in un piano parallelo più in alto. Il segmento perpendicolare a entrambe è la distanza d tra i due piani. A è un punto di r, B un punto di s.")
+          S.nome((0, 0, h / 2), "h", 11, 12, "v t3"), S.nome(piu((0, 0, 0), v, 3.1), "r", -4, 16, "v t1"), S.nome(piu((0, 0, h), w, -2.0), "s", 10, 2, "v t2")]
+    return svg(330, 254, p, "Due rette sghembe, r in un piano e s in un piano parallelo più in alto. Il segmento perpendicolare a entrambe è la distanza h tra i due piani. A è un punto di r, B un punto di s.")
 
 
 def _sfera(S, c, R, cls="1", davanti=()):
@@ -532,9 +532,9 @@ def sfera_piano():
     p.append(bordo(S, q, "l2 fine", [dietro_sfera(C, R)]))
     p += [S.disco(K, r, "b4 pieno"), S.cerchio(K, r, "l4", [lambda x: dot(meno(x, C), OCCHIO) < 0])]
     p += [S.tratto(C, K, "l3"), S.tratto(C, Q, "l1"), S.tratto(K, Q, "l4"), S.retto(K, (0, 1, 0), (0, 0, -1), 0.6)]
-    p += [S.punto(C, "C", -8, 5, anchor="end"), S.punto(K, "H", -8, 0, anchor="end"), S.punto(Q, "", r=3), S.nome((0, 0, d / 2), "d", -10, 8, "v t3"), S.nome(per(0.5, Q), "R", 8, 14, "v t1"),
+    p += [S.punto(C, "C", -8, 5, anchor="end"), S.punto(K, "H", -8, 0, anchor="end"), S.punto(Q, "", r=3), S.nome((0, 0, d / 2), "h", -10, 8, "v t3"), S.nome(per(0.5, Q), "R", 8, 14, "v t1"),
           S.nome((0, r / 2, d), "r", 0, -6, "v t4")]
-    return svg(368, 244, p, "Una sfera di centro C e raggio R tagliata da un piano a distanza d dal centro. La sezione è un cerchio di raggio r; d, r e R sono i lati di un triangolo rettangolo.")
+    return svg(368, 244, p, "Una sfera di centro C e raggio R tagliata da un piano a distanza h dal centro. La sezione è un cerchio di raggio r; h, r e R sono i lati di un triangolo rettangolo.")
 
 
 # === Parte 4: solidi ===================================================================================

@@ -1,0 +1,30 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap09-coniche.html",
+      "titolo": "Capitolo 9 Coniche",
+      "cerca": "Capitolo 9 di un manuale di matematica in italiano: circonferenza, parabola, ellisse, iperbole, luoghi geometrici, fuochi, direttrici, asintoti, tangenti, funzione omografica. Pagina di studio che ricava ogni equazione dalla proprietà geometrica, con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-famiglia-circonferenza.html",
+        "02-parabola.html",
+        "03-ellisse-iperbole.html",
+        "04-insieme.html",
+        "05-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap09-soluzioni-verifica.html",
+      "titolo": "Capitolo 9 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 9, coniche, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.1 2.1 3.3 4.2 5.1 5.4",
+    "2": "1.2 2.2 2.3 2.5 3.1 3.2 3.6 4.1 4.3 4.4 5.2 5.3 6.2",
+    "3": "2.4 3.4 3.5 4.5 6.1 6.3 6.4"
+  }
+}
