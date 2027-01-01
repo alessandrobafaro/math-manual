@@ -30,6 +30,7 @@ Chapters ready:
 - Chapter 8, Coordinate plane and line: [chapters/part-1/ch08-coordinate-plane-and-line.html](chapters/part-1/ch08-coordinate-plane-and-line.html) (test solutions: [chapters/part-1/ch08-test-solutions.html](chapters/part-1/ch08-test-solutions.html))
 - Chapter 9, Conics: [chapters/part-1/ch09-conics.html](chapters/part-1/ch09-conics.html) (test solutions: [chapters/part-1/ch09-test-solutions.html](chapters/part-1/ch09-test-solutions.html))
 - Chapter 10, Functions: [chapters/part-1/ch10-functions.html](chapters/part-1/ch10-functions.html) (test solutions: [chapters/part-1/ch10-test-solutions.html](chapters/part-1/ch10-test-solutions.html))
+- Chapter 11, Exponentials and logarithms: [chapters/part-1/ch11-exponentials-and-logarithms.html](chapters/part-1/ch11-exponentials-and-logarithms.html) (test solutions: [chapters/part-1/ch11-test-solutions.html](chapters/part-1/ch11-test-solutions.html))
 - Chapter 13, Complex numbers: [chapters/part-1/ch13-complex-numbers.html](chapters/part-1/ch13-complex-numbers.html) (test solutions: [chapters/part-1/ch13-test-solutions.html](chapters/part-1/ch13-test-solutions.html))
 
 <!-- /capitoli -->

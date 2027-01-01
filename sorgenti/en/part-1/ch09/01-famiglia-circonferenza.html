@@ -1,0 +1,208 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 9</p>
+<h1>Conics</h1>
+
+<p class="lead">Circle, ellipse, parabola and hyperbola are defined by a property of distances. Written with Pythagoras, the property becomes an equation. All the formulas in the chapter come from there, and the ones you forget can be recovered the same way.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>A line has a first-degree equation (Chapter 8). The next step is to ask which curves have a second-degree equation in \(x\) and \(y\). The answer is surprising: only four, plus a few degenerate cases. And they are curves that show up on their own. A planet travels along an ellipse. A satellite dish is a rotated parabola. Two inversely proportional quantities trace a hyperbola.</p>
+<p>The chapter also teaches a method that works for any curve: translating a sentence about distances into an equation, and reading a shape from an equation.</p>
+<p>Where it is used later: the graphs of \(\sqrt{x}\), of \(\frac{1}{x}\) and of linear fractional functions (Chapter 10) are pieces of conics; the circle of radius 1 is the basis of trigonometry (Chapter 12); the sphere has the equation of the circle with one more coordinate (Chapter 14); asymptotes become limits (Chapter 16); tangents, found here with the discriminant, become derivatives (Chapter 17).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP2}}">Chapter 2</a> and <a href="{{CAP6}}">Chapter 6</a> you need completing the square and the discriminant. From <a href="{{CAP7}}">Chapter 7</a>, Pythagoras, the triangle inequality and the tangent to a circle. From <a href="{{CAP8}}">Chapter 8</a>, distance, the line, the distance from a point to a line, translations. Then five questions. What counts is the why.</p>
+<ol>
+  <li>How do you find the center and radius of \(x^2 + y^2 - 6x + 4y + 4 = 0\), if you remember no formula?</li>
+  <li>Why is the vertex of \(y = ax^2 + bx + c\) located exactly at \(x = -\frac{b}{2a}\)?</li>
+  <li>Why do rays parallel to the axis of a parabola, after bouncing, all pass through the same point?</li>
+  <li>In the ellipse, why is \(b^2 = a^2 - c^2\)?</li>
+  <li>Why does a hyperbola approach two lines, and why exactly those?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 2.2, 3.2, 3.5, 4.2 and 5.2.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#famiglia">Four curves, one family</a></li>
+  <li><a href="#circonferenza">Circle</a></li>
+  <li><a href="#parabola">Parabola</a></li>
+  <li><a href="#ellisse">Ellipse</a></li>
+  <li><a href="#iperbole">Hyperbola</a></li>
+  <li><a href="#insieme">The overall picture</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="famiglia">
+<h2><span class="n">1</span>Four curves, one family</h2>
+
+<h3><span class="n">1.1</span>Cutting a cone</h3>
+<p>Point a flashlight at a wall. If the beam is perpendicular to the wall, the edge of the patch of light is a circle. Tilt the flashlight and the patch gets longer. Tilt it more, and at some point it no longer closes.</p>
+<p>The beam is a cone and the wall is a plane that cuts it. The curves you get are called <strong>conics</strong>. The full cone has two nappes, one opposite the other, and is made of lines that all pass through the vertex: the <strong>generators</strong>. Only one thing matters: how steep the plane is compared with them.</p>
+<figure class="wide">
+<!--FIG:cono-->
+<figcaption>The same cone, four increasingly steep planes. The section is in blue. In the parabola and the hyperbola the curve continues beyond the piece of cone drawn.</figcaption>
+</figure>
+<ul>
+  <li><strong>Plane perpendicular to the axis:</strong> a circle.</li>
+  <li><strong>Plane tilted, but less steep than the generators:</strong> it meets all of them on the same nappe, and the curve closes. It is an ellipse.</li>
+  <li><strong>Plane as steep as the generators:</strong> it is parallel to one of them and never meets it. The curve stays open on that side. It is a parabola.</li>
+  <li><strong>Steeper plane:</strong> it cuts the other nappe too. The curve is in two pieces. It is a hyperbola.</li>
+</ul>
+<p>So the parabola is a borderline case between ellipses and hyperbolas. We will meet it again in the equations (section 6.1).</p>
+<p>Deriving an equation from a cone is awkward. Each of these curves, however, has a description that stays in the plane and uses only distances:</p>
+<div class="scroll">
+<table>
+  <tr><th>Curve</th><th>What its points \(P\) have in common</th></tr>
+  <tr><td>Circle</td><td class="l">the distance from a fixed point is constant</td></tr>
+  <tr><td>Parabola</td><td class="l">the distance from a fixed point equals the distance from a fixed line</td></tr>
+  <tr><td>Ellipse</td><td class="l">the sum of the distances from two fixed points is constant</td></tr>
+  <tr><td>Hyperbola</td><td class="l">the difference of the distances from two fixed points is constant</td></tr>
+</table>
+</div>
+<p>That the cuts of a cone have exactly these properties is a theorem. We prove it at the end, in section 6.4. Until then the definitions are the ones in the table.</p>
+
+<h3><span class="n">1.2</span>From the property to the equation</h3>
+<p>The set of <strong>all and only</strong> the points that have a certain property is called a <strong>locus</strong>. The perpendicular bisector of a segment, for example, is the locus of points equidistant from the endpoints (Chapter 7, section 1.5).</p>
+<p>A problem whose answer you cannot guess: where are the points whose distance from \(O(0, 0)\) is <strong>twice</strong> their distance from \(A(3, 0)\)? On the \(x\)-axis you find two of them by trial: \((2, 0)\), with distances 2 and 1, and \((6, 0)\), with distances 6 and 3. What about the others?</p>
+<p>The method has three moves, always the same.</p>
+<p><strong>A generic point.</strong> Call it \(P(x, y)\), without knowing where it is.</p>
+<p><strong>The property written with coordinates.</strong> \(PO = 2 \cdot PA\) becomes, with the distance formula:</p>
+\[ \sqrt{x^2 + y^2} = 2\sqrt{(x - 3)^2 + y^2} \]
+<p><strong>A simpler form, without changing the points.</strong> Square, expand, move everything to one side and divide by 3:</p>
+\[ \begin{aligned} x^2 + y^2 &= 4(x^2 - 6x + 9 + y^2) \\ 0 &= 3x^2 - 24x + 36 + 3y^2 \\ 0 &= x^2 - 8x + 12 + y^2 \end{aligned} \]
+<p>Completing the square, \(x^2 - 8x = (x - 4)^2 - 16\):</p>
+\[ (x - 4)^2 + y^2 = 4 \]
+<p>On the left is the square of the distance from \(P\) to \((4, 0)\). The equation says that this distance is 2. The locus we want is a circle, with center \((4, 0)\) and radius 2.</p>
+<figure>
+<!--FIG:doppia_distanza-->
+<figcaption>The points whose distance from \(O\) is twice the distance from \(A\). The center of the circle is not \(A\).</figcaption>
+</figure>
+<p>One point still needs to be justified. “All and only” requires every step to work in both directions (Chapter 1, section 3.6). Adding and dividing by 3 can be undone. Squaring usually cannot: it can add solutions, because \(u^2 = v^2\) is also true when \(u = -v\) (Chapter 6, section 5.1). Here, though, the two sides are distances, and distances are never negative.</p>
+<div class="rule-box">
+  <p class="tag">When squaring is reversible</p>
+  <p>If \(u \geq 0\) and \(v \geq 0\), then \(u = v \Leftrightarrow u^2 = v^2\).</p>
+  <p>Reason: \(u^2 - v^2 = (u - v)(u + v)\) is zero if \(u = v\) or if \(u = -v\). The second case, with two nonnegative numbers, is possible only if both are zero, and then they are equal anyway.</p>
+</div>
+<p>We will use this box for every conic. Before squaring we check the sign of both sides, and then there is no need to check the points at the end.</p>
+</section>
+
+<section id="circonferenza">
+<h2><span class="n">2</span>Circle</h2>
+
+<h3><span class="n">2.1</span>The equation is Pythagoras</h3>
+<p>Take the circle with center \(C(2, 1)\) and radius 5. A point \(P(x, y)\) belongs to it when \(CP = 5\).</p>
+<figure>
+<!--FIG:cerchio-->
+<figcaption>\(CP\) is the hypotenuse of a right triangle with legs parallel to the axes. As \(P\) goes around, the legs change and the hypotenuse stays 5.</figcaption>
+</figure>
+<p>The legs measure \(|x - 2|\) and \(|y - 1|\). Inside squares the absolute value is no longer needed:</p>
+\[ (x - 2)^2 + (y - 1)^2 = 25 \]
+<div class="rule-box">
+  <p class="tag">Circle</p>
+  <p>The circle with center \(C(h, k)\) and radius \(r\) is</p>
+  \[ (x - h)^2 + (y - k)^2 = r^2 \]
+  <p>It is the Pythagorean theorem written for the radius. With the center at the origin it becomes \(x^2 + y^2 = r^2\).</p>
+</div>
+<p>It can also be read backward: \((x + 3)^2 + y^2 = 7\) has center \((-3, 0)\), because \(x + 3 = x - (-3)\), and radius \(\sqrt{7}\).</p>
+<p><strong>Inside and outside.</strong> The left side is the square of the distance from the center, for any point. For \((5, -2)\) it equals \(9 + 9 = 18\), less than 25: the point is inside. For \((6, -3)\) it equals \(16 + 16 = 32\): it is outside. The filled disk is described by \((x - 2)^2 + (y - 1)^2 \leq 25\).</p>
+<p><strong>For each \(x\), two values of \(y\).</strong> Solving for \(y\) gives</p>
+\[ y = 1 \pm \sqrt{25 - (x - 2)^2} \]
+<p>The \(+\) gives the upper semicircle, the \(-\) the lower one. The radicand is nonnegative when \(|x - 2| \leq 5\), that is, for \(-3 \leq x \leq 7\): this is the width of the figure. So a whole circle is not the graph of a single formula of the type \(y = \ldots\); it takes two.</p>
+
+<h3><span class="n">2.2</span>From the expanded form to the center</h3>
+<p>Expanding the squares in the example:</p>
+\[ x^2 + y^2 - 4x - 2y - 20 = 0 \]
+<p>The center and radius are no longer visible, but two traces remain: \(x^2\) and \(y^2\) have the same coefficient, and the \(xy\) term is missing. To go back we rebuild the squares, one for the \(x\) terms and one for the \(y\) terms (Chapter 2, section 4.6). For example:</p>
+\[ \begin{aligned} & x^2 + y^2 - 6x + 4y + 4 = 0 \\ & (x^2 - 6x) + (y^2 + 4y) = -4 \\ & (x - 3)^2 - 9 + (y + 2)^2 - 4 = -4 \\ & (x - 3)^2 + (y + 2)^2 = 9 \end{aligned} \]
+<p>Center \((3, -2)\), radius 3. With letters, starting from \(x^2 + y^2 + ax + by + c = 0\) the same calculation gives</p>
+\[ \left(x + \frac{a}{2}\right)^2 + \left(y + \frac{b}{2}\right)^2 = \frac{a^2}{4} + \frac{b^2}{4} - c \]
+<p>The coordinates of the center are half the coefficients of \(x\) and of \(y\), with the sign changed. For the radius it is not worth memorizing the formula: redoing the two squares takes two lines, and avoids the sign error.</p>
+<p>Then there is something the formula hides. The number on the right can also turn out to be zero or negative:</p>
+<ul>
+  <li>\(x^2 + y^2 - 6x + 4y + 13 = 0\) becomes \((x - 3)^2 + (y + 2)^2 = 0\). A sum of squares is zero only if both are zero: the locus is the single point \((3, -2)\).</li>
+  <li>\(x^2 + y^2 - 6x + 4y + 20 = 0\) becomes \((x - 3)^2 + (y + 2)^2 = -7\). There are no points at all.</li>
+</ul>
+<p>So an equation of this form is a circle <strong>only if</strong> the number on the right, after completing the squares, is positive.</p>
+<p>If \(x^2\) and \(y^2\) have the same number in front, first divide everything by that number. If the two coefficients are different it is not a circle: this is covered from part 4 onward.</p>
+
+<h3><span class="n">2.3</span>Line and circle</h3>
+<p>How many points do the circle with center \(C(2, 1)\) and radius 5 and the line \(x - 2y + 5 = 0\) have in common? There are two ways to find out.</p>
+<p><strong>With geometry.</strong> All that matters is the distance \(d\) from the center to the line (Chapter 8, section 4.1):</p>
+\[ d = \frac{|2 - 2 + 5|}{\sqrt{1 + 4}} = \frac{5}{\sqrt{5}} = \sqrt{5} \]
+<figure>
+<!--FIG:secante-->
+<figcaption>\(H\) is the point of the line closest to the center. Triangle \(CHB\) has its right angle at \(H\).</figcaption>
+</figure>
+<p>Let \(H\) be the foot of the perpendicular. A point \(Q\) of the line has distance \(CQ\) from the center, with \(CQ^2 = d^2 + HQ^2\). It lies on the circle when \(CQ = r\), that is, when</p>
+\[ HQ^2 = r^2 - d^2 \]
+<ul>
+  <li>If \(d &lt; r\) the right side is positive: two points, one on each side of \(H\). The line is a <strong>secant</strong>.</li>
+  <li>If \(d = r\) it is zero: a single point, \(H\) itself. The line is <strong>tangent</strong>.</li>
+  <li>If \(d > r\) it is negative: no points. The line is <strong>exterior</strong>.</li>
+</ul>
+<p>Here \(\sqrt{5} &lt; 5\), so there are two points. We also get the length of the chord: \(2\sqrt{r^2 - d^2} = 2\sqrt{20} = 4\sqrt{5}\).</p>
+<p><strong>With algebra.</strong> A common point satisfies both equations together: it is a system. From the line \(x = 2y - 5\), and substituting:</p>
+\[ \begin{aligned} (2y - 7)^2 + (y - 1)^2 &= 25 \\ 5y^2 - 30y + 25 &= 0 \\ y^2 - 6y + 5 &= 0 \end{aligned} \]
+<p>The solutions are \(y = 1\) and \(y = 5\), and the points \(A(-3, 1)\) and \(B(5, 5)\). <strong>Check:</strong> \(AB = \sqrt{64 + 16} = 4\sqrt{5}\), the length found above.</p>
+<p>Substitution always gives a second-degree equation, and the discriminant tells the number of points. So the two methods must be measuring the same thing. Let us verify this with \(x^2 + y^2 = r^2\) and \(y = mx + q\):</p>
+\[ \begin{aligned} & (1 + m^2)x^2 + 2mqx + q^2 - r^2 = 0 \\ & \frac{\Delta}{4} = m^2q^2 - (1 + m^2)(q^2 - r^2) \\ & \phantom{\frac{\Delta}{4}} = r^2(1 + m^2) - q^2 \end{aligned} \]
+<p>\(\Delta > 0\) is equivalent to \(r^2 > \frac{q^2}{1 + m^2}\). And \(\frac{|q|}{\sqrt{1 + m^2}}\) is exactly the distance \(d\) from the origin to the line. The discriminant is positive when \(r > d\), zero when \(r = d\).</p>
+<p>In practice: if you care about <em>how many</em> points, or about the chord, use the distance; if you need the points, solve the system.</p>
+
+<h3><span class="n">2.4</span>Tangent lines</h3>
+<p><strong>At a point of the circle.</strong> \(P(5, 5)\) lies on the circle with center \(C(2, 1)\) and radius 5. When \(d = r\) the foot of the perpendicular is the point of contact: the tangent is perpendicular to the radius. The radius \(CP\) has slope \(\frac{4}{3}\), so the tangent has slope \(-\frac{3}{4}\) (Chapter 8, section 2.7):</p>
+\[ \begin{aligned} y - 5 &= -\frac{3}{4}(x - 5) \\ 3x + 4y - 35 &= 0 \end{aligned} \]
+<p><strong>Check:</strong> the distance from \(C\) to this line is \(\frac{|6 + 4 - 35|}{5} = 5\).</p>
+<p>With letters we get a form that is easy to remember. Let \(P(x_0, y_0)\) be the point of contact. The slope of \(CP\) is \(\frac{y_0 - k}{x_0 - h}\), that of the perpendicular is \(-\frac{x_0 - h}{y_0 - k}\), and the line through \(P\) is</p>
+\[ (x_0 - h)(x - x_0) + (y_0 - k)(y - y_0) = 0 \]
+<p>Written this way it also holds if one of the two differences is zero, that is, if the tangent is vertical or horizontal. Now write \(x - x_0 = (x - h) - (x_0 - h)\), and the same for \(y\). The expression \((x_0 - h)^2 + (y_0 - k)^2\) appears, which equals \(r^2\) because \(P\) lies on the curve:</p>
+<div class="rule-box">
+  <p class="tag">Tangent at a point of the circle</p>
+  \[ \begin{aligned} & (x_0 - h)(x - h) \\ & + (y_0 - k)(y - k) = r^2 \end{aligned} \]
+  <p>It is the equation of the circle in which, in each square, one factor is locked onto the point of contact.</p>
+</div>
+<p>In the example: \(3(x - 2) + 4(y - 1) = 25\), that is, \(3x + 4y = 35\).</p>
+<p><strong>From an external point.</strong> From \(E(9, 2)\) to the same circle. The point of contact is not known. What we know is the condition: the distance from the center equals the radius. The lines through \(E\) are \(y - 2 = m(x - 9)\), that is, \(mx - y - 9m + 2 = 0\), and the unknown is \(m\):</p>
+\[ \frac{|2m - 1 - 9m + 2|}{\sqrt{m^2 + 1}} = 5 \]
+<p>The numerator is \(|1 - 7m|\). Multiplying by the square root, both sides are nonnegative and we can square:</p>
+\[ \begin{aligned} (1 - 7m)^2 &= 25(m^2 + 1) \\ 24m^2 - 14m - 24 &= 0 \\ 12m^2 - 7m - 12 &= 0 \end{aligned} \]
+<p>\(\Delta = 49 + 576 = 625\), and \(m = \frac{4}{3}\) or \(m = -\frac{3}{4}\). There are two tangents:</p>
+\[ \begin{aligned} 4x - 3y - 30 &= 0 \\ 3x + 4y - 35 &= 0 \end{aligned} \]
+<figure>
+<!--FIG:tangenti-->
+<figcaption>The two tangents from \(E\). The segments \(ET\) and \(ES\) are equal: each is a leg of a right triangle with hypotenuse \(CE\) and the other leg equal to the radius.</figcaption>
+</figure>
+<p>The tangent segment measures \(\sqrt{CE^2 - r^2} = \sqrt{50 - 25} = 5\).</p>
+<div class="note">
+  <p class="tag">The tangent that gets lost</p>
+  <p>From \(E(7, 11)\) the same method gives \((10 - 5m)^2 = 25(m^2 + 1)\), that is, \(100 - 100m = 25\): the \(m^2\) terms cancel and only the solution \(m = \frac{3}{4}\) remains. But there are always two tangents from an external point (Chapter 7, section 6.2). The missing one is vertical, \(x = 7\): it has no slope, so \(y - 11 = m(x - 7)\) cannot describe it. When you find only one \(m\) from an external point, the other tangent is the vertical line through that point.</p>
+</div>
+
+<h3><span class="n">2.5</span>Three conditions; two circles</h3>
+<p>A circle is determined by three numbers: \(h\), \(k\), \(r\), or \(a\), \(b\), \(c\) in the expanded form. So three conditions are needed. The most common case is passing through three points, for example \((0, 0)\), \((6, 0)\) and \((4, 4)\).</p>
+<p>The expanded form is the better choice, because it is of first degree in \(a\), \(b\), \(c\). Substituting the three points into \(x^2 + y^2 + ax + by + c = 0\):</p>
+\[ \begin{aligned} & c = 0 \\ & 36 + 6a + c = 0 \\ & 32 + 4a + 4b + c = 0 \end{aligned} \]
+<p>We find \(c = 0\), \(a = -6\), \(b = -2\). The circle is \(x^2 + y^2 - 6x - 2y = 0\), that is, \((x - 3)^2 + (y - 1)^2 = 10\). This is the calculation that corresponds to the construction with perpendicular bisectors (Chapter 7, section 6.1).</p>
+<p>If the three points are collinear the system has no solutions, and the reason is in section 2.3: a line meets a circle in at most two points.</p>
+<p>The other conditions are translated by the same rule. “Center on a line”: \(h\) and \(k\) satisfy its equation. “Tangent to a line”: the distance from the center to that line is \(r\).</p>
+<p><strong>Two circles.</strong> We look for the common points of</p>
+\[ \begin{aligned} & x^2 + y^2 - 25 = 0 \\ & x^2 + y^2 - 12x - 6y + 35 = 0 \end{aligned} \]
+<p>Two second-degree equations in two unknowns look difficult. But the second-degree terms are the same: <strong>subtracting makes them vanish</strong>. What remains is \(12x + 6y - 60 = 0\), that is, the line \(2x + y = 10\). Every common point lies on this line, and the system formed by the line and one of the two circles has the same solutions as the original one (Chapter 4, section 4.3). With \(y = 10 - 2x\):</p>
+\[ \begin{aligned} x^2 + (10 - 2x)^2 &= 25 \\ x^2 - 8x + 15 &= 0 \end{aligned} \]
+<p>So \(x = 3\) or \(x = 5\), and the points are \((3, 4)\) and \((5, 0)\).</p>
+<figure>
+<!--FIG:due_cerchi-->
+<figcaption>The difference of the two equations is the line of the common chord, perpendicular to the line of the centers.</figcaption>
+</figure>
+<p>To know only how many points there are, compare the radii with the distance \(D\) between the centers. If there is a common point off the line of the centers, it forms a triangle with sides \(r_1\), \(r_2\), \(D\). By the triangle inequality</p>
+\[ |r_1 - r_2| &lt; D &lt; r_1 + r_2 \]
+<p>The converse also holds. With the centers at \((0, 0)\) and \((D, 0)\), subtracting the equations gives \(x = \frac{D^2 + r_1^2 - r_2^2}{2D}\), and then \(y^2 = r_1^2 - x^2\). This number is positive when \(|D^2 + r_1^2 - r_2^2| &lt; 2Dr_1\), that is, when \((D - r_1)^2 &lt; r_2^2 &lt; (D + r_1)^2\): these are the same inequalities.</p>
+<p>In that case there are two points, one on each side of the line of the centers. If one of the inequalities is an equality the circles are tangent; if \(D\) falls outside the interval they do not touch. In the example \(D = \sqrt{45} \approx 6.7\), between \(1.8\) and \(8.2\).</p>
+</section>

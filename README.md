@@ -21,7 +21,7 @@ Un manuale che parte dall'aritmetica e arriva al livello di una laurea triennale
 | 8 | [Piano cartesiano e retta](capitoli/parte-1/cap08-piano-cartesiano-e-retta.html) · [soluzioni](capitoli/parte-1/cap08-soluzioni-verifica.html) | [Coordinate plane and line](chapters/part-1/ch08-coordinate-plane-and-line.html) · [solutions](chapters/part-1/ch08-test-solutions.html) |
 | 9 | [Coniche](capitoli/parte-1/cap09-coniche.html) · [soluzioni](capitoli/parte-1/cap09-soluzioni-verifica.html) | [Conics](chapters/part-1/ch09-conics.html) · [solutions](chapters/part-1/ch09-test-solutions.html) |
 | 10 | [Funzioni](capitoli/parte-1/cap10-funzioni.html) · [soluzioni](capitoli/parte-1/cap10-soluzioni-verifica.html) | [Functions](chapters/part-1/ch10-functions.html) · [solutions](chapters/part-1/ch10-test-solutions.html) |
-| 11 | [Esponenziali e logaritmi](capitoli/parte-1/cap11-esponenziali-e-logaritmi.html) · [soluzioni](capitoli/parte-1/cap11-soluzioni-verifica.html) | being translated |
+| 11 | [Esponenziali e logaritmi](capitoli/parte-1/cap11-esponenziali-e-logaritmi.html) · [soluzioni](capitoli/parte-1/cap11-soluzioni-verifica.html) | [Exponentials and logarithms](chapters/part-1/ch11-exponentials-and-logarithms.html) · [solutions](chapters/part-1/ch11-test-solutions.html) |
 | 12 | [Trigonometria](capitoli/parte-1/cap12-trigonometria.html) · [soluzioni](capitoli/parte-1/cap12-soluzioni-verifica.html) | being translated |
 | 13 | [Numeri complessi](capitoli/parte-1/cap13-numeri-complessi.html) · [soluzioni](capitoli/parte-1/cap13-soluzioni-verifica.html) | [Complex numbers](chapters/part-1/ch13-complex-numbers.html) · [solutions](chapters/part-1/ch13-test-solutions.html) |
 

@@ -1,0 +1,360 @@
+<section id="errori">
+<h2><span class="n">7</span>Common mistakes</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Reading the center with the wrong signs</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\((x + 3)^2 + (y - 2)^2 = 16\) has center \((3, -2)\) and radius 16.</p>
+    <p class="verdict yes">Right</p>
+    <p>Center \((-3, 2)\), radius 4.</p>
+    <p class="why">How to catch it: at the center the two squares must be zero. And on the right there is \(r^2\), not \(r\).</p>
+  </div>
+  <div class="err">
+    <h3>Completing the square while forgetting the factor taken out</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(4x^2 - 16x = 4(x - 2)^2 - 4\)</p>
+    <p class="verdict yes">Right</p>
+    <p>\(4x^2 - 16x = 4\left[(x - 2)^2 - 4\right] = 4(x - 2)^2 - 16\)</p>
+    <p class="why">How to catch it: with \(x = 0\) the left side is 0, the wrong one is 12.</p>
+  </div>
+  <div class="err">
+    <h3>Calling every equation with \(x^2 + y^2\) a circle</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x^2 + y^2 - 2x + 4y + 8 = 0\) is a circle with center \((1, -2)\).</p>
+    <p class="verdict yes">Right</p>
+    <p>It is \((x - 1)^2 + (y + 2)^2 = -3\): no points.</p>
+    <p class="why">How to catch it: always complete the squares all the way, and look at the sign of the number on the right.</p>
+  </div>
+  <div class="err">
+    <h3>“Only one point in common, so it is tangent”</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(x = 3\) meets \(y = x^2 - 4x + 5\) only at \((3, 2)\), so it is tangent.</p>
+    <p class="verdict yes">Right</p>
+    <p>The line crosses the curve. The tangent at that point is \(y = 2x - 4\).</p>
+    <p class="why">How to catch it: tangency requires \(\Delta = 0\), and here there is no second-degree equation at all. The same happens with lines parallel to the asymptotes of a hyperbola.</p>
+  </div>
+  <div class="err">
+    <h3>Losing the vertical tangent</h3>
+    <p class="verdict no">Wrong</p>
+    <p>From an external point we find only one \(m\), so there is only one tangent.</p>
+    <p class="verdict yes">Right</p>
+    <p>The other one is the vertical line through that point.</p>
+    <p class="why">How to catch it: the \(m^2\) terms canceled, and the equation dropped in degree.</p>
+  </div>
+  <div class="err">
+    <h3>Getting the focal distance of a parabola wrong</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(y = 2x^2\) has its focus at \((0, 2)\), or at \(\left(0, \frac{1}{2}\right)\).</p>
+    <p class="verdict yes">Right</p>
+    <p>\(p = \frac{1}{4a} = \frac{1}{8}\): the focus is \(\left(0, \frac{1}{8}\right)\).</p>
+    <p class="why">How to catch it: try a point. \((0, 0)\) tells nothing, \((1, 2)\) must be at the same distance from focus and directrix: \(\sqrt{1 + \frac{225}{64}} = \frac{17}{8}\) and \(2 + \frac{1}{8} = \frac{17}{8}\).</p>
+  </div>
+  <div class="err">
+    <h3>Reading the semi-axes without dividing, or without the square root</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(4x^2 + 9y^2 = 36\) has semi-axes 4 and 9, or 9 and 4.</p>
+    <p class="verdict yes">Right</p>
+    <p>\(\frac{x^2}{9} + \frac{y^2}{4} = 1\): semi-axes 3 and 2.</p>
+    <p class="why">How to catch it: with \(y = 0\) we have \(4x^2 = 36\), that is, \(x = \pm 3\).</p>
+  </div>
+  <div class="err">
+    <h3>Using the ellipse relation for the hyperbola</h3>
+    <p class="verdict no">Wrong</p>
+    <p>\(\frac{x^2}{9} - \frac{y^2}{16} = 1\): \(c^2 = 16 - 9 = 7\), and the asymptotes are \(y = \pm\frac{3}{4}x\).</p>
+    <p class="verdict yes">Right</p>
+    <p>\(c^2 = 9 + 16 = 25\), asymptotes \(y = \pm\frac{4}{3}x\).</p>
+    <p class="why">How to catch it: in the hyperbola the foci lie beyond the vertices, so \(c > a\); \(\sqrt{7}\) is less than 3. For the asymptotes put 0 in place of 1 and solve for \(y\).</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Exercises</h2>
+<p>Three levels. Each exercise checks a different idea. Try it on paper before opening the solution, with a sketch of the curve: almost all sign errors show up there.</p>
+<h3>Level 1: mechanical</h3>
+<div class="ex">
+  <p class="q" data-n="1">Write the equation of the circle that has as a diameter the segment with endpoints \((-2, 1)\) and \((4, 9)\). Is the origin inside, outside or on the curve?</p>
+  <details><summary>Solution</summary><div>
+    <p>The center is the midpoint, \((1, 5)\). The radius is the distance from an endpoint: \(\sqrt{9 + 16} = 5\).</p>
+    <p>\((x - 1)^2 + (y - 5)^2 = 25\).</p>
+    <p>At the origin the left side equals \(1 + 25 = 26\), more than 25: it is outside, by a little.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">What does each equation describe?<br>a) \(x^2 + y^2 - 8x + 2y + 8 = 0\)<br>b) \(x^2 + y^2 + 2x - 6y + 10 = 0\)<br>c) \(x^2 + y^2 - 4x + 5 = 0\)<br>d) \(2x^2 + 2y^2 = 2x\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \((x - 4)^2 + (y + 1)^2 = 9\): circle with center \((4, -1)\) and radius 3.</p>
+    <p>b) \((x + 1)^2 + (y - 3)^2 = 0\): the single point \((-1, 3)\).</p>
+    <p>c) \((x - 2)^2 + y^2 = -1\): no points.</p>
+    <p>d) Divide by 2: \(\left(x - \frac{1}{2}\right)^2 + y^2 = \frac{1}{4}\). Center \(\left(\frac{1}{2}, 0\right)\), radius \(\frac{1}{2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">For \(y = -\frac{1}{2}x^2 + 3x - \frac{5}{2}\) find the axis, vertex, focus, directrix and the points on the \(x\)-axis.</p>
+  <details><summary>Solution</summary><div>
+    <p>Height \(-\frac{5}{2}\) occurs when \(-\frac{1}{2}x^2 + 3x = 0\), that is, for \(x = 0\) and \(x = 6\). The axis is \(x = 3\). The vertex is \((3, 2)\).</p>
+    <p>\(\frac{1}{4|a|} = \frac{1}{2}\). The curve opens downward, so the focus is below the vertex: \(\left(3, \frac{3}{2}\right)\). The directrix is above: \(y = \frac{5}{2}\).</p>
+    <p>\(y = 0\) gives \(x^2 - 6x + 5 = 0\): the points are \((1, 0)\) and \((5, 0)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">For \(9x^2 + 4y^2 = 36\) find the semi-axes, foci, eccentricity. What is the sum of the distances from the foci? Check it at a vertex.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\frac{x^2}{4} + \frac{y^2}{9} = 1\). The semi-axes are 2, horizontal, and 3, vertical.</p>
+    <p>The long axis is the vertical one: the foci are \((0, \pm\sqrt{5})\), because \(9 - 4 = 5\). \(e = \frac{\sqrt{5}}{3} \approx 0.75\).</p>
+    <p>The sum is twice the long semi-axis, 6. At the vertex \((2, 0)\) the two distances are \(\sqrt{4 + 5} = 3\) and 3.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">For \(y^2 - 4x^2 = 4\) find the vertices, foci and asymptotes.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(\frac{y^2}{4} - x^2 = 1\). The positive term is the one in \(y\): vertices and foci lie on the \(y\)-axis.</p>
+    <p>Vertices \((0, \pm 2)\). \(c^2 = 4 + 1 = 5\), foci \((0, \pm\sqrt{5})\).</p>
+    <p>Asymptotes: \(y^2 - 4x^2 = 0\) factors as \((y - 2x)(y + 2x) = 0\), that is, \(y = \pm 2x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Rewrite \(y = \frac{3x - 1}{x + 2}\) as a translated hyperbola. Find the center, asymptotes and in which quadrants relative to the asymptotes the branches lie.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(3x - 1 = 3(x + 2) - 7\), so \(y = 3 - \frac{7}{x + 2}\), that is, \((x + 2)(y - 3) = -7\).</p>
+    <p>Center \((-2, 3)\), asymptotes \(x = -2\) and \(y = 3\).</p>
+    <p>The product is negative: the branches are at the upper left and lower right.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Identify the curves.<br>a) \(x^2 + 4y^2 - 6x + 16y + 21 = 0\)<br>b) \(y^2 + 2y - x = 0\)<br>c) \(x^2 - 9y^2 + 4x + 4 = 0\)</p>
+  <details><summary>Solution</summary><div>
+    <p>a) \((x - 3)^2 + 4(y + 2)^2 = 9 + 16 - 21 = 4\), that is, \(\frac{(x - 3)^2}{4} + (y + 2)^2 = 1\): ellipse with center \((3, -2)\) and semi-axes 2 and 1.</p>
+    <p>b) \(x = (y + 1)^2 - 1\): parabola with horizontal axis, vertex \((-1, -1)\), opening to the right.</p>
+    <p>c) \((x + 2)^2 - 9y^2 = 0\). The signs are those of a hyperbola, but on the right there is zero: they are the two lines \(x + 2 = 3y\) and \(x + 2 = -3y\).</p>
+  </div></details>
+</div>
+<h3>Level 2: reasoning</h3>
+<div class="ex">
+  <p class="q" data-n="8">Find the locus of points for which the sum of the <em>squares</em> of the distances from \((-2, 0)\) and \((2, 0)\) is 26. Is it an ellipse? What happens if 26 is replaced by 8, or 5?</p>
+  <details><summary>Solution</summary><div>
+    <p>\((x + 2)^2 + y^2 + (x - 2)^2 + y^2 = 2x^2 + 2y^2 + 8\). Setting it equal to 26 gives \(x^2 + y^2 = 9\).</p>
+    <p>It is a circle, with its center at the midpoint. The ellipse comes from the sum of the distances, not of their squares.</p>
+    <p>With 8 what remains is \(x^2 + y^2 = 0\), only the midpoint. With 5 there are no points: the sum of the squares is at least 8.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">On the points of the circle \(x^2 + y^2 = 20\), what is the largest value of \(y - 2x\)? And the smallest? At which points?</p>
+  <details><summary>Solution</summary><div>
+    <p>Call the value \(q\). The points with \(y - 2x = q\) form the line \(y = 2x + q\). The value \(q\) is possible if the line meets the circle.</p>
+    <p>The distance from the origin is \(\frac{|q|}{\sqrt{5}}\), and it must not exceed \(\sqrt{20}\): \(|q| \leq \sqrt{100} = 10\).</p>
+    <p>The maximum is 10, the minimum \(-10\), and they occur where the line is tangent. The system gives \((-4, 2)\) and \((4, -2)\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Find the circles tangent to both axes that pass through \((2, 1)\).</p>
+  <details><summary>Solution</summary><div>
+    <p>Being tangent to the axes means that the center is at distance \(r\) from both. The point is in the first quadrant, so the circle is too: the center is \((r, r)\).</p>
+    <p>Passing through \((2, 1)\): \((2 - r)^2 + (1 - r)^2 = r^2\), that is, \(r^2 - 6r + 5 = 0\).</p>
+    <p>\(r = 1\) or \(r = 5\): there are two circles, \((x - 1)^2 + (y - 1)^2 = 1\) and \((x - 5)^2 + (y - 5)^2 = 25\). Three conditions do not guarantee a unique solution if they are not of first degree.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">A parabola with a vertical axis passes through \((0, 3)\) and \((4, 3)\), and its minimum value is \(-1\). Find it without writing a system.</p>
+  <details><summary>Solution</summary><div>
+    <p>The two points have the same height, so the axis is halfway between: \(x = 2\). The vertex is \((2, -1)\).</p>
+    <p>\(y = a(x - 2)^2 - 1\), and at \(x = 0\) it must give 3: \(4a - 1 = 3\), \(a = 1\).</p>
+    <p>\(y = (x - 2)^2 - 1 = x^2 - 4x + 3\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">The line \(y = 4x - 7\) does not meet the parabola \(y = x^2\). Which point of the parabola is closest to the line, and how far is it? Use the lines parallel to the given one.</p>
+  <details><summary>Solution</summary><div>
+    <p>The points at a certain distance from the line lie on a parallel. Moving the parallel toward the parabola, the first contact is a tangency: the point we want is the one where the tangent has slope 4.</p>
+    <p>The slope at \(x_0\) is \(2x_0\), so \(x_0 = 2\) and the point is \((2, 4)\).</p>
+    <p>Distance from \(4x - y - 7 = 0\): \(\frac{|8 - 4 - 7|}{\sqrt{17}} = \frac{3}{\sqrt{17}} \approx 0.73\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">In a parabolic antenna the signals arrive parallel to the axis and bounce into the focus. Show that all paths, from one line perpendicular to the axis to the focus, have the same length. Why does it matter?</p>
+  <details><summary>Solution</summary><div>
+    <p>Let \(y = -p\) be the directrix and \(y = L\) the starting line. A signal descends from height \(L\) to \(P\), then goes to \(F\): it travels \((L - y) + PF\).</p>
+    <p>But \(PF = PH = y + p\). The total is \(L - y + y + p = L + p\), which does not depend on \(P\).</p>
+    <p>Signals that set out together arrive together, and at the focus they add up without getting out of phase.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Halley's comet travels along an ellipse with the Sun at one focus. The semi-major axis is about 17.8 times the Earth-Sun distance, the eccentricity about 0.967. With a calculator, find the minimum and maximum distance from the Sun, and the semi-minor axis.</p>
+  <details><summary>Solution</summary><div>
+    <p>\(PF = a - ex\), with \(x\) between \(-a\) and \(a\): the distance goes from \(a - ea\) to \(a + ea\).</p>
+    <p>Minimum: \(17.8 \cdot 0.033 \approx 0.59\). Maximum: \(17.8 \cdot 1.967 \approx 35.0\). In units of the Earth-Sun distance.</p>
+    <p>\(b = a\sqrt{1 - e^2} \approx 17.8 \cdot 0.255 \approx 4.5\). It passes closer to the Sun than we are, then moves away to about 60 times that.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">What percentage of a rectangle is occupied by the ellipse that touches the four sides at their midpoints? Does it depend on the rectangle? Give the reason in two ways: with the formula and without.</p>
+  <details><summary>Solution</summary><div>
+    <p>With the formula: the rectangle has sides \(2a\) and \(2b\), and \(\frac{\pi ab}{4ab} = \frac{\pi}{4} \approx 78.5\%\). It does not depend on the rectangle.</p>
+    <p>Without the formula: flattening a square with its inscribed circle gives a rectangle with its ellipse. The two areas are multiplied by the same number, and their ratio stays the original one.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Two microphones are 1000 meters apart. One records a bang 2 seconds before the other; sound travels 340 meters per second. Write the equation of the curve on which the bang occurred. On which branch? At which point, if it occurred on the segment between the microphones? And what if the delay had been 3 seconds?</p>
+  <details><summary>Solution</summary><div>
+    <p>\(2c = 1000\) and \(2a = 680\), so \(c = 500\), \(a = 340\), \(b^2 = 250{,}000 - 115{,}600 = 134{,}400\).</p>
+    \[ \frac{x^2}{115{,}600} - \frac{y^2}{134{,}400} = 1 \]
+    <p>The branch is the one near the microphone that heard it first. On the segment the point is the vertex: 340 meters from the center, that is, 160 from the nearest microphone.</p>
+    <p>With 3 seconds the difference would be 1020 meters, more than the distance between the microphones: impossible by the triangle inequality. At least one piece of data would be wrong.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">True or false? Correct the false statements.<br>a) \(x^2 + y^2 + 4x - 6y + c = 0\) is a circle for every \(c\).<br>b) If one ellipse has \(e = 0.6\) and another, larger one, has \(e = 0.6\), the second is an enlargement of the first.<br>c) \(9x^2 + 16y^2 = 1\) has semi-axes 3 and 4.<br>d) In a hyperbola \(b\) is always less than \(a\).</p>
+  <details><summary>Solution</summary><div>
+    <p>a) False. It is \((x + 2)^2 + (y - 3)^2 = 13 - c\): only for \(c &lt; 13\).</p>
+    <p>b) True: \(e\) fixes the ratio \(\frac{b}{a}\), here \(0.8\).</p>
+    <p>c) False. \(9x^2 = \frac{x^2}{1/9}\): the semi-axes are \(\frac{1}{3}\) and \(\frac{1}{4}\).</p>
+    <p>d) False. \(b^2 = c^2 - a^2\) can be any positive number: in \(\frac{x^2}{9} - \frac{y^2}{16} = 1\) we have \(b = 4\), \(a = 3\). In an ellipse with foci on the \(x\)-axis, instead, \(b &lt; a\).</p>
+  </div></details>
+</div>
+<h3>Level 3: challenge</h3>
+<div class="ex">
+  <p class="q" data-n="18">Show that from every point of the directrix of \(y = \frac{x^2}{4p}\) the two tangents to the parabola are perpendicular.</p>
+  <details><summary>Solution</summary><div>
+    <p>With \(a = \frac{1}{4p}\) the slope at \(x_0\) is \(2ax_0 = \frac{x_0}{2p}\), and the tangent is \(y = \frac{x_0}{2p}x - \frac{x_0^2}{4p}\).</p>
+    <p>It must pass through a point \((t, -p)\) of the directrix. Substituting and multiplying by \(4p\):</p>
+    \[ x_0^2 - 2tx_0 - 4p^2 = 0 \]
+    <p>The two solutions are the abscissas of the points of contact. Their product is \(-4p^2\) (Chapter 6, section 2.1). The product of the slopes is \(\frac{-4p^2}{(2p)^2} = -1\).</p>
+    <p>There was no need to find the two tangents: the product was enough.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">A ladder 3 meters long slides with one end on the floor and the other on the wall. What curve is traced by the rung 1 meter from the lower end? And by the one in the middle?</p>
+  <details><summary>Solution</summary><div>
+    <p>The lower end is \((u, 0)\), the upper one \((0, v)\), with \(u^2 + v^2 = 9\).</p>
+    <p>The rung is one third of the ladder from the bottom: it has height \(y = \frac{v}{3}\) and distance from the wall \(x = \frac{2u}{3}\). So \(u = \frac{3x}{2}\) and \(v = 3y\). Substituting:</p>
+    \[ \frac{9x^2}{4} + 9y^2 = 9 \quad \Leftrightarrow \quad \frac{x^2}{4} + y^2 = 1 \]
+    <p>It is a quarter of an ellipse, with semi-axes 2 and 1: the two parts into which the rung divides the ladder. In the middle the two parts are equal, \(\frac{3}{2}\) and \(\frac{3}{2}\), and the curve is a quarter of a circle.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Two circles have radii 3 and 1 and their centers 6 apart. Where are the centers of the circles externally tangent to both? Find the equation, without computing with square roots.</p>
+  <details><summary>Solution</summary><div>
+    <p>Let \(O_1\) and \(O_2\) be the centers, \(P\) the center and \(r\) the radius of a tangent circle. External tangency means \(PO_1 = r + 3\) and \(PO_2 = r + 1\).</p>
+    <p>The radius \(r\) is different for each \(P\), but in the difference it disappears: \(PO_1 - PO_2 = 2\). It is a hyperbola with foci at the two centers.</p>
+    <p>\(2a = 2\) and \(2c = 6\), so \(a = 1\), \(c = 3\), \(b^2 = 8\). With the origin halfway between the centers and \(O_2\) on the right: \(x^2 - \frac{y^2}{8} = 1\), only the right branch, the one near the small circle. All its points work: \(PO_2\) is at least \(c - a = 2\), so \(r = PO_2 - 1\) is positive.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Show that every tangent to the hyperbola \(xy = k\), with \(k > 0\), forms with the axes a triangle of area \(2k\), and that the point of contact is the midpoint of the segment between the axes.</p>
+  <details><summary>Solution</summary><div>
+    <p>Let \(y = mx + q\) be the line. Substituting into \(xy = k\): \(mx^2 + qx - k = 0\). The line is tangent if \(\Delta = q^2 + 4mk = 0\), and in that case the double solution is \(x_0 = -\frac{q}{2m}\).</p>
+    <p>The line cuts the \(x\)-axis at \(-\frac{q}{m}\), which is \(2x_0\). It cuts the \(y\)-axis at \(q\), and since \(y_0 = mx_0 + q = -\frac{q}{2} + q = \frac{q}{2}\), we have \(q = 2y_0\).</p>
+    <p>The two intercepts are \((2x_0, 0)\) and \((0, 2y_0)\): their midpoint is \((x_0, y_0)\). The area is \(\frac{1}{2} \cdot 2x_0 \cdot 2y_0 = 2x_0y_0 = 2k\).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Summary sheet</h2>
+<p>If the line under a rule no longer tells you anything, go back to the section indicated.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(u, v \geq 0\): \(u = v \Leftrightarrow u^2 = v^2\)</div>
+    <p class="from">Between distances, squaring adds no solutions. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\((x - h)^2 + (y - k)^2 = r^2\)</div>
+    <p class="from">Pythagoras for the radius. From the expanded form: two completions of the square. (2.1, 2.2)</p>
+  </div>
+  <div>
+    <div class="formula">Line and circle: \(d\) against \(r\)</div>
+    <p class="from">\(HQ^2 = r^2 - d^2\); the chord is \(2\sqrt{r^2 - d^2}\). (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\((x_0 - h)(x - h) + (y_0 - k)(y - k) = r^2\)</div>
+    <p class="from">Tangent: perpendicular to the radius. From outside: \(d = r\), and watch out for the vertical one. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">Two circles: subtract the equations</div>
+    <p class="from">The squares disappear, the line of the common chord remains. (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(y = ax^2\): \(p = \dfrac{1}{4a}\)</div>
+    <p class="from">From \(PF = PH\). Focus and directrix are at distance \(p\) from the vertex, on opposite sides. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(x_V = -\dfrac{b}{2a}\)</div>
+    <p class="from">Halfway between 0 and \(-\frac{b}{a}\), the two points at height \(c\). (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Tangent: \(\Delta = 0\)</div>
+    <p class="from">Two common points that merge. A single point is not enough. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Slope of the tangent: \(2ax_0 + b\)</div>
+    <p class="from">Curve minus line is \(a(x - x_0)^2\). (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Rays parallel to the axis \(\to F\)</div>
+    <p class="from">The tangent is the perpendicular bisector of \(FH\) in the isosceles triangle \(FPH\). (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1\), \(\ a^2 = b^2 + c^2\)</div>
+    <p class="from">Sum \(2a\). The hypotenuse is half the string. (4.1, 4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(e = \dfrac{c}{a}\)</div>
+    <p class="from">Decides the shape: \(\frac{b}{a} = \sqrt{1 - e^2}\) in the ellipse. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(A = \pi ab\)</div>
+    <p class="from">Circle with heights multiplied by \(\frac{b}{a}\). (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1\), \(\ c^2 = a^2 + b^2\)</div>
+    <p class="from">Difference \(2a\). The foci lie on the axis of the positive term. (5.1)</p>
+  </div>
+  <div>
+    <div class="formula">Asymptotes: 0 in place of 1</div>
+    <p class="from">Two factors with product 1: if one grows, the other goes toward zero. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(xy = k\)</div>
+    <p class="from">Rectangular hyperbola seen from its asymptotes. (5.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(y = \dfrac{ax + b}{cx + d}\)</div>
+    <p class="from">Separate the integer part: asymptotes \(x = -\frac{d}{c}\), \(y = \frac{a}{c}\). (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(PF = e \cdot PH\)</div>
+    <p class="from">\(e &lt; 1\) ellipse, \(e = 1\) parabola, \(e > 1\) hyperbola. (6.1, 6.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(Ax^2 + Cy^2 + \ldots\): the signs of \(A\) and \(C\)</div>
+    <p class="from">Then complete the squares, to uncover the degenerate cases. (6.2)</p>
+  </div>
+  <div>
+    <div class="formula">Tangent to a conic: only the first-degree terms</div>
+    <p class="from">After moving the origin to the point. (6.3)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Final test</h2>
+<p>Twelve exercises, closed book and without a calculator, in 100 minutes. Each exercise is worth 1 point; where there are several requests, the point is split into equal parts. Where a reason is asked for, an answer without a reason is worth zero.</p>
+<p><strong>You move on to Chapter 10 with at least 10 points out of 12.</strong> With fewer than 10, review the sections indicated in the solutions and retake the test with new exercises, which you can ask me for.</p>
+<ol class="exam">
+  <li><p>Write the equation of the circle with center \((3, -1)\) passing through \((0, 3)\). Is the point \((7, 1)\) inside or outside?</p></li>
+  <li><p>Find the center and radius of \(x^2 + y^2 + 10x - 4y + 20 = 0\). For which numbers in place of 20 does the equation have no points?</p></li>
+  <li><p>Find the tangents to \(x^2 + y^2 = 10\) drawn from \((4, 2)\).</p></li>
+  <li><p>Derive, starting from the definition, the equation of the parabola with focus \((0, 3)\) and directrix \(y = 1\). Explain why in your calculation squaring adds no points.</p></li>
+  <li><p>For \(y = x^2 - 6x + 5\) find the vertex, focus, directrix and the points on the axes.</p></li>
+  <li><p>For which \(q\) is the line \(y = 2x + q\) tangent to the parabola \(y = x^2 - 4x + 1\)? At which point?</p></li>
+  <li><p>With a drawing, explain why a ray parallel to the axis of a parabola bounces into the focus. Point out where you use the definition of a parabola.</p></li>
+  <li><p>An ellipse has foci at \((\pm 4, 0)\) and the sum of the distances is 10. Find the equation, eccentricity and area. Why would a sum equal to 7 be impossible?</p></li>
+  <li><p>Identify \(4x^2 + y^2 - 8x + 4y + 4 = 0\). Find the center, semi-axes and foci.</p></li>
+  <li><p>For \(\frac{x^2}{4} - \frac{y^2}{12} = 1\) find the vertices, foci and asymptotes. Explain why the curve approaches the asymptotes without touching them.</p></li>
+  <li><p>Find the center and asymptotes of \(y = \frac{2x + 3}{x + 1}\). For which number in place of 3 is the curve no longer a hyperbola, and what does it become?</p></li>
+  <li><p>Find the common points of \(x^2 + y^2 = 10\) and \(xy = 3\). What curves are they?</p></li>
+</ol>
+<p>When you have finished the test, correct it with the <a href="{{SOLUZIONI}}">solutions</a>, which are on a separate page. Then tell me your score and which exercises you got wrong.</p>
+</section>
+
+<footer>Mathematics Manual, Chapter 9. The results of theory, exercises and test are checked by a program.</footer>

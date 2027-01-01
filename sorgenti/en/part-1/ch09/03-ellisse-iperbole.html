@@ -1,0 +1,245 @@
+<section id="ellisse">
+<h2><span class="n">4</span>Ellipse</h2>
+
+<h3><span class="n">4.1</span>Two nails and a string</h3>
+<p>Drive two nails into a board, tie to the nails the ends of a string longer than the distance between them, pull the string taut with the tip of a pencil and move it around. The pencil draws an oval. The length of the string does not change, so for every point of the drawing the <strong>sum</strong> of the distances from the two nails is the same.</p>
+<figure>
+<!--FIG:filo-->
+<figcaption>Nails 6 apart, string 10 long. For \(P\) the two segments are 6.8 and 3.2; for \(Q\), at the top, 5 and 5.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>The <strong>ellipse</strong> with <strong>foci</strong> \(F_1\) and \(F_2\) is the locus of points \(P\) for which \(PF_1 + PF_2\) is a constant, greater than the distance between the foci.</p>
+</div>
+<p>The constant is called \(2a\) and the distance between the foci \(2c\): the 2s serve to avoid fractions later. We need \(a > c\), because in a triangle the sum of two sides exceeds the third. With \(a = c\) only the segment \(F_1F_2\) would remain.</p>
+<p>We place the foci at \(F_1(-c, 0)\) and \(F_2(c, 0)\), and call \(d_1 = PF_1\) and \(d_2 = PF_2\). The property \(d_1 + d_2 = 2a\) contains two square roots. We could isolate one and square twice, with long calculations. There is a shorter way: first find \(d_1\) and \(d_2\) one at a time.</p>
+<ol class="steps">
+  <li>
+    <p class="what">I write the squares of the distances and subtract them.</p>
+    <div class="pair">
+      <div><span class="k">With numbers, \(a = 5\), \(c = 3\)</span>\( \begin{aligned} d_1^2 &= (x + 3)^2 + y^2 \\ d_2^2 &= (x - 3)^2 + y^2 \\ d_1^2 - d_2^2 &= 12x \end{aligned} \)</div>
+      <div><span class="k">With letters</span>\( \begin{aligned} d_1^2 &= (x + c)^2 + y^2 \\ d_2^2 &= (x - c)^2 + y^2 \\ d_1^2 - d_2^2 &= 4cx \end{aligned} \)</div>
+    </div>
+    <p class="why">\(x^2\), \(c^2\) and \(y^2\) cancel. What remains are the two double products, which have opposite signs.</p>
+  </li>
+  <li>
+    <p class="what">I divide by the sum, which I know, and find the difference.</p>
+    <div class="pair">
+      <div><span class="k">With numbers</span>\( d_1 - d_2 = \dfrac{12x}{10} = \dfrac{6x}{5} \)</div>
+      <div><span class="k">With letters</span>\( d_1 - d_2 = \dfrac{4cx}{2a} = \dfrac{2cx}{a} \)</div>
+    </div>
+    <p class="why">\(d_1^2 - d_2^2 = (d_1 + d_2)(d_1 - d_2)\), and the first factor is \(2a\).</p>
+  </li>
+  <li>
+    <p class="what">Of two numbers I know the sum and the difference: I get them.</p>
+    <div class="pair">
+      <div><span class="k">With numbers</span>\( \begin{aligned} d_1 &= 5 + \tfrac{3}{5}x \\ d_2 &= 5 - \tfrac{3}{5}x \end{aligned} \)</div>
+      <div><span class="k">With letters</span>\( \begin{aligned} d_1 &= a + \tfrac{c}{a}x \\ d_2 &= a - \tfrac{c}{a}x \end{aligned} \)</div>
+    </div>
+    <p class="why">Adding the two relations gives \(2d_1\), subtracting them \(2d_2\).</p>
+  </li>
+  <li>
+    <p class="what">I square the first and compare it with the first step.</p>
+    <div class="pair">
+      <div><span class="k">With numbers</span>\( \begin{aligned} & x^2 + 6x + 9 + y^2 \\ &= 25 + 6x + \tfrac{9}{25}x^2 \end{aligned} \)</div>
+      <div><span class="k">With letters</span>\( \begin{aligned} & x^2 + 2cx + c^2 + y^2 \\ &= a^2 + 2cx + \tfrac{c^2}{a^2}x^2 \end{aligned} \)</div>
+    </div>
+    <p class="why">The two double products are equal and cancel.</p>
+  </li>
+  <li>
+    <p class="what">I factor out \(x^2\) and move the numbers to the right.</p>
+    <div class="pair">
+      <div><span class="k">With numbers</span>\( \tfrac{16}{25}x^2 + y^2 = 16 \)</div>
+      <div><span class="k">With letters</span>\( \tfrac{a^2 - c^2}{a^2}x^2 + y^2 = a^2 - c^2 \)</div>
+    </div>
+    <p class="why">\(1 - \frac{9}{25} = \frac{16}{25}\) and \(25 - 9 = 16\).</p>
+  </li>
+  <li>
+    <p class="what">The same number appears twice: I divide everything by it.</p>
+    <div class="pair">
+      <div><span class="k">With numbers</span>\( \dfrac{x^2}{25} + \dfrac{y^2}{16} = 1 \)</div>
+      <div><span class="k">With letters, \(b^2 = a^2 - c^2\)</span>\( \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1 \)</div>
+    </div>
+    <p class="why">\(a^2 - c^2\) is positive because \(a > c\), so it can be called \(b^2\), with \(b > 0\).</p>
+  </li>
+</ol>
+<div class="rule-box">
+  <p class="tag">Equation of the ellipse</p>
+  \[ \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \qquad b^2 = a^2 - c^2 \]
+  <p>The foci are \((\pm c, 0)\) and the sum of the distances is \(2a\).</p>
+  <p>The two distances, taken one at a time: \(PF_1 = a + \frac{c}{a}x\) and \(PF_2 = a - \frac{c}{a}x\).</p>
+</div>
+<p><strong>And conversely?</strong> Does a point that satisfies the equation really have the right sum? Let us go back up. From the equation it follows that \(\frac{x^2}{a^2} \leq 1\), so \(x\) lies between \(-a\) and \(a\). Retracing steps 6, 5 and 4 we arrive at \(d_1^2 = \left(a + \frac{c}{a}x\right)^2\). The number in parentheses is at least \(a - c\), hence positive: the square can be removed, and \(d_1 = a + \frac{c}{a}x\). In the same way \(d_2 = a - \frac{c}{a}x\). The sum is \(2a\).</p>
+<p><strong>Check</strong> with \(P\left(3, \frac{16}{5}\right)\): \(\frac{9}{25} + \frac{256}{25 \cdot 16} = \frac{9}{25} + \frac{16}{25} = 1\). The distances are \(5 + \frac{9}{5} = \frac{34}{5}\) and \(5 - \frac{9}{5} = \frac{16}{5}\), with sum 10.</p>
+
+<h3><span class="n">4.2</span>Semi-axes, foci, eccentricity</h3>
+<p>In the equation \(x\) and \(y\) appear only squared: the curve is symmetric with respect to both axes and to the origin, which is the <strong>center</strong>. With \(y = 0\) we find \(x = \pm a\), with \(x = 0\) we find \(y = \pm b\). These four points are the <strong>vertices</strong>; \(a\) and \(b\) are the <strong>semi-axes</strong>.</p>
+<figure>
+<!--FIG:semiassi-->
+<figcaption>At the vertex \(B\) the string is divided into two equal parts, of length \(a\). Triangle \(OBF_2\) has hypotenuse \(a\) and legs \(b\) and \(c\).</figcaption>
+</figure>
+<p>So the relation \(b^2 = a^2 - c^2\) is Pythagoras in triangle \(OBF_2\). There is nothing to remember: look at where the hypotenuse is. In the ellipse it is \(a\), half the string.</p>
+<p><strong>Foci on the \(y\)-axis.</strong> In \(\frac{x^2}{4} + \frac{y^2}{9} = 1\) the larger denominator is under \(y\). The curve is taller than it is wide and the foci lie on the \(y\)-axis, at distance \(\sqrt{9 - 4} = \sqrt{5}\) from the center. The foci always lie on the longer axis, and \(c^2\) is always the large denominator minus the small one.</p>
+<p>Before reading off the semi-axes, the right side must be 1. \(9x^2 + 25y^2 = 225\) is divided by 225 and becomes \(\frac{x^2}{25} + \frac{y^2}{9} = 1\): semi-axes 5 and 3.</p>
+<p><strong>How flattened it is.</strong> This is measured by the ratio between the distance between the foci and the length of the string:</p>
+<div class="rule-box">
+  <p class="tag">Eccentricity</p>
+  \[ e = \frac{c}{a}, \qquad 0 \leq e &lt; 1 \]
+  <p>\(c\) is half the distance between the foci, \(a\) the longer semi-axis. With \(e = 0\) the foci coincide and the ellipse is a circle.</p>
+</div>
+<figure>
+<!--FIG:eccentricita-->
+<figcaption>Same string, nails farther and farther apart: \(e = 0\), \(e = 0.6\), \(e = 0.9\). The foci move a lot before the curve looks flattened.</figcaption>
+</figure>
+<p>From \(b^2 = a^2 - c^2\) we get \(\frac{b}{a} = \sqrt{1 - e^2}\). So the eccentricity decides the ratio of the sides, that is, the <strong>shape</strong>; the size is decided by \(a\). With \(e = 0.6\) the ratio is still \(0.8\).</p>
+<p>The orbit of the Earth is an ellipse with the Sun at one focus, \(a \approx 149.6\) million km and \(e \approx 0.0167\). The ratio \(\frac{b}{a}\) is about \(0.99986\): to the eye it is a circle. But \(c = ea\) is about 2.5 million km: the Sun is not at the center, and the distance varies from \(a - c \approx 147.1\) to \(a + c \approx 152.1\) million km.</p>
+
+<h3><span class="n">4.3</span>A flattened circle</h3>
+<p>Take the circle of radius \(a\) and multiply all heights by \(\frac{b}{a}\), keeping the axes fixed. A point \((X, Y)\) goes to \((x, y)\), with \(x = X\) and \(y = \frac{b}{a}Y\).</p>
+<figure>
+<!--FIG:schiaccia-->
+<figcaption>\(a = 5\), \(b = 3\). Each vertical strip keeps its width and has its height multiplied by \(\frac{3}{5}\).</figcaption>
+</figure>
+<p>Which curve do we get? From the second relation \(Y = \frac{a}{b}y\). Substituting into \(X^2 + Y^2 = a^2\) and dividing by \(a^2\):</p>
+\[ x^2 + \frac{a^2}{b^2}y^2 = a^2 \quad \Leftrightarrow \quad \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \]
+<p>So every ellipse is a circle flattened in one direction. This is why a circle seen at an angle looks like an ellipse, and the water in a tilted cylindrical glass has an elliptical edge.</p>
+<p><strong>The area.</strong> Cut the disk into thin vertical strips. Under flattening, each strip keeps its width and its height is multiplied by \(\frac{b}{a}\): so is its area. Therefore the total area is \(\pi a^2 \cdot \frac{b}{a}\).</p>
+<div class="rule-box">
+  <p class="tag">Area of the ellipse</p>
+  \[ A = \pi a b \]
+  <p>It is the area of the disk of radius \(a\), reduced in the ratio \(\frac{b}{a}\). With \(a = b\) we get back \(\pi a^2\).</p>
+</div>
+<p>The strips are not exactly rectangles, and the argument becomes rigorous with integrals (Chapter 18, section 1.1).</p>
+<p>The length of the curve, however, is not obtained this way: under flattening, horizontal segments stay the same and vertical ones shorten, and there is no single factor. There is no formula using elementary operations for the perimeter of the ellipse.</p>
+
+<h3><span class="n">4.4</span>Tangents, and translated ellipses</h3>
+<p>Flattening turns lines into lines: multiplying heights by \(\frac{b}{a}\), the line \(Y = mX + q\) becomes \(y = \frac{b}{a}mx + \frac{b}{a}q\), and a vertical line stays where it is. Two distinct points remain distinct. So a line that touches the circle in only one point becomes a line that touches the ellipse in only one point: <strong>tangents go to tangents</strong>. For the ellipse “only one point” really is enough: substituting \(y = mx + q\), the coefficient of \(x^2\) is \(\frac{1}{a^2} + \frac{m^2}{b^2}\), which is never zero, and a single common point means \(\Delta = 0\).</p>
+<p>The tangent to the circle at \((x_0, Y_0)\) is \(x_0X + Y_0Y = a^2\) (section 2.4). Substitute \(X = x\), \(Y = \frac{a}{b}y\), \(Y_0 = \frac{a}{b}y_0\):</p>
+\[ x_0x + \frac{a^2}{b^2}y_0y = a^2 \]
+<div class="rule-box">
+  <p class="tag">Tangent at a point of the ellipse</p>
+  \[ \frac{x_0x}{a^2} + \frac{y_0y}{b^2} = 1 \]
+</div>
+<p>At \(P\left(3, \frac{16}{5}\right)\) on \(\frac{x^2}{25} + \frac{y^2}{16} = 1\): we get \(\frac{3x}{25} + \frac{y}{5} = 1\), that is, \(3x + 5y = 25\).</p>
+<p><strong>When the point of contact is not known</strong> we use \(\Delta = 0\). The tangents of slope \(-1\) to \(x^2 + 2y^2 = 6\): substitute \(y = q - x\).</p>
+\[ \begin{aligned} & 3x^2 - 4qx + 2q^2 - 6 = 0 \\ & \frac{\Delta}{4} = 4q^2 - 3(2q^2 - 6) = 18 - 2q^2 \end{aligned} \]
+<p>It is zero for \(q = \pm 3\). The lines are \(x + y = 3\), which touches at \((2, 1)\), and \(x + y = -3\), which touches at \((-2, -1)\). For tangents from an external point the unknown is \(m\), as in section 3.4, with the same care for the vertical line.</p>
+<p><strong>Translated ellipses.</strong> With the center at \((h, k)\) we substitute \(x - h\) and \(y - k\):</p>
+\[ \frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1 \]
+<p>From the expanded form we go back with two completions of the square. Here the coefficients of \(x^2\) and \(y^2\) are different, so we factor them out first:</p>
+\[ \begin{aligned} & 4x^2 + 9y^2 - 16x + 18y - 11 = 0 \\ & 4(x^2 - 4x) + 9(y^2 + 2y) = 11 \\ & 4\left[(x - 2)^2 - 4\right] + 9\left[(y + 1)^2 - 1\right] = 11 \\ & 4(x - 2)^2 + 9(y + 1)^2 = 36 \end{aligned} \]
+<p>On the right go \(16\) and \(9\), not 4 and 1: the numbers inside the brackets are multiplied by the factor taken out. Dividing by 36, the center is \((2, -1)\) and the semi-axes are 3 and 2. From \(c = \sqrt{9 - 4} = \sqrt{5}\) we get the foci \((2 \pm \sqrt{5}, -1)\): they are counted from the center, not from the origin.</p>
+
+<h3><span class="n">4.5</span>From one focus to the other</h3>
+<p>The ellipse too has its reflection property: a ray that leaves one focus and bounces off the curve passes through the other. In a hall with an elliptical vault, someone whispering at one focus is heard at the other.</p>
+<figure>
+<!--FIG:ellisse_specchio-->
+<figcaption>\(G\) is on the extension of \(F_1P\), with \(PG = PF_2\). The green line is the perpendicular bisector of \(F_2G\). For any other point \(Q\) on it the path \(F_1QF_2\) is longer.</figcaption>
+</figure>
+<p>The proof follows the one for the parabola. Let \(P\) be a point of the ellipse off the line of the foci. Extend \(F_1P\) to \(G\), with \(PG = PF_2\). Then \(F_1G = PF_1 + PF_2 = 2a\). Triangle \(PF_2G\) is isosceles, and the perpendicular bisector of \(F_2G\) passes through \(P\) and bisects the angle \(\widehat{F_2PG}\).</p>
+<p>Let \(Q\) be another point on the bisector. We have \(QF_2 = QG\), so</p>
+\[ QF_1 + QF_2 = QF_1 + QG > F_1G = 2a \]
+<p>by the triangle inequality, since \(Q\) is not on the line \(F_1G\): the bisector meets that line only at \(P\). Therefore \(Q\) is not on the ellipse: the bisector meets the ellipse only at \(P\), and it is the tangent. The angle between the tangent and \(PF_2\) equals the one with \(PG\), which is vertically opposite to the one with \(PF_1\). The two rays make equal angles with the tangent.</p>
+<p>At the two vertices on the line of the foci the ray goes back along the line itself, and there too it meets the other focus.</p>
+</section>
+
+<section id="iperbole">
+<h2><span class="n">5</span>Hyperbola</h2>
+
+<h3><span class="n">5.1</span>A constant difference</h3>
+<p>Two people, far apart, hear the same bang. One hears it 2 seconds before the other. Where did it happen? Sound travels about 340 meters per second, so the bang is 680 meters closer to the first person. The two distances are not known, but their <strong>difference</strong> is. The possible points form a curve.</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>The <strong>hyperbola</strong> with foci \(F_1\) and \(F_2\) is the locus of points \(P\) for which the difference between \(PF_1\) and \(PF_2\), in absolute value, is a positive constant, less than the distance between the foci.</p>
+</div>
+<p>Again the constant is \(2a\) and the distance between the foci \(2c\). This time \(a &lt; c\): in a triangle each side exceeds the difference of the other two.</p>
+<figure>
+<!--FIG:iperbole_def-->
+<figcaption>\(a = 3\), \(c = 5\). On the right branch \(PF_1 - PF_2 = 6\), on the left one \(PF_2 - PF_1 = 6\).</figcaption>
+</figure>
+<p>The calculation is that of the ellipse, with sum and difference swapped. Consider the right branch, where \(d_1 - d_2 = 2a\).</p>
+<ul>
+  <li>\(d_1^2 - d_2^2 = 4cx\), as before. Now we divide by the <em>difference</em> and find the sum: \(d_1 + d_2 = \frac{4cx}{2a} = \frac{2cx}{a}\).</li>
+  <li>From sum and difference: \(d_1 = \frac{c}{a}x + a\) and \(d_2 = \frac{c}{a}x - a\).</li>
+  <li>Squaring the first and comparing with \(d_1^2 = (x + c)^2 + y^2\) we arrive at the same line as in step 5:</li>
+</ul>
+\[ \frac{a^2 - c^2}{a^2}x^2 + y^2 = a^2 - c^2 \]
+<p>The only difference is the sign: now \(a^2 - c^2\) is negative. We call \(b^2 = c^2 - a^2\) and divide by \(-b^2\):</p>
+<div class="rule-box">
+  <p class="tag">Equation of the hyperbola</p>
+  \[ \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1, \qquad b^2 = c^2 - a^2 \]
+  <p>The foci are \((\pm c, 0)\) and the difference of the distances is \(2a\).</p>
+</div>
+<p>The left branch is obtained by swapping the foci, that is, by changing \(x\) into \(-x\). The equation does not change, so it describes both.</p>
+<p><strong>Conversely.</strong> The equation can be written \(\frac{x^2}{a^2} = 1 + \frac{y^2}{b^2}\), which is at least 1: so \(x \geq a\) or \(x \leq -a\). In the strip between \(-a\) and \(a\) there are no points. If \(x \geq a\), the numbers \(\frac{c}{a}x + a\) and \(\frac{c}{a}x - a\) are positive, because \(\frac{c}{a}x \geq c > a\). The squares can be removed, and the difference of the distances is \(2a\).</p>
+<p><strong>Check</strong> with \(a = 3\), \(c = 5\), so \(b = 4\). The point \(\left(5, \frac{16}{3}\right)\) satisfies \(\frac{25}{9} - \frac{16}{9} = 1\). The distances are \(\frac{25}{3} \pm 3\), that is, \(\frac{34}{3}\) and \(\frac{16}{3}\), with difference 6.</p>
+<p>The points \((\pm a, 0)\) are the <strong>vertices</strong>. With \(x = 0\) we get \(y^2 = -b^2\): the \(y\)-axis is never crossed, and \(b\) is not the height of any point. Its role appears in the next section.</p>
+<p>If the foci are on the \(y\)-axis the signs swap: \(\frac{y^2}{4} - x^2 = 1\) has its vertices at \((0, \pm 2)\). What decides the axis of the foci is <strong>the positive term</strong>, not the larger denominator.</p>
+
+<h3><span class="n">5.2</span>The asymptotes, and why they are there</h3>
+<p>The left side of the equation is a difference of squares, so it factors:</p>
+\[ \left(\frac{x}{a} - \frac{y}{b}\right)\left(\frac{x}{a} + \frac{y}{b}\right) = 1 \]
+<p>Two numbers with product 1. Follow the right branch upward: \(x\) and \(y\) grow together, the second factor becomes huge, and the first, which is its reciprocal, must become tiny. But the first factor is zero exactly on the line \(\frac{x}{a} = \frac{y}{b}\). The curve approaches that line without reaching it, because a product equal to 1 cannot have a zero factor.</p>
+<p>Downward the roles swap, and the line is \(\frac{x}{a} = -\frac{y}{b}\).</p>
+<div class="rule-box">
+  <p class="tag">Asymptotes of the hyperbola</p>
+  \[ y = \frac{b}{a}x \qquad y = -\frac{b}{a}x \]
+  <p>They are recovered by putting 0 in place of 1 in the equation and factoring: \(\frac{x^2}{a^2} - \frac{y^2}{b^2} = 0\).</p>
+</div>
+<figure>
+<!--FIG:asintoti-->
+<figcaption>\(\frac{x^2}{9} - \frac{y^2}{16} = 1\). The asymptotes are the diagonals of the rectangle with sides \(2a\) and \(2b\). The half-diagonal measures \(\sqrt{a^2 + b^2} = c\): the circle that carries it onto the axis finds the foci.</figcaption>
+</figure>
+<p>How close does it get? In the first quadrant the curve is \(y = \frac{b}{a}\sqrt{x^2 - a^2}\). With \(a = 3\) and \(b = 4\):</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><th>asymptote \(\frac{4}{3}x\)</th><th>curve</th><th>gap</th></tr>
+  <tr><td>5</td><td>6.667</td><td>5.333</td><td>1.333</td></tr>
+  <tr><td>10</td><td>13.333</td><td>12.719</td><td>0.614</td></tr>
+  <tr><td>100</td><td>133.333</td><td>133.273</td><td>0.060</td></tr>
+  <tr><td>1000</td><td>1333.333</td><td>1333.327</td><td>0.006</td></tr>
+</table>
+</div>
+<p>The gap can be computed exactly, by multiplying and dividing by the sum (Chapter 5, section 4.2):</p>
+\[ \begin{aligned} & \frac{b}{a}\left(x - \sqrt{x^2 - a^2}\right) \\ &= \frac{b}{a} \cdot \frac{x^2 - (x^2 - a^2)}{x + \sqrt{x^2 - a^2}} \\ &= \frac{ab}{x + \sqrt{x^2 - a^2}} \end{aligned} \]
+<p>It is always positive, and less than \(\frac{ab}{x}\): it can be made as small as we like. “Getting as close as we like” will have a precise definition in Chapter 16; a line with this property is called an <strong>asymptote</strong>.</p>
+<p>To draw a hyperbola it is best to start from the rectangle: diagonals, vertices, then the two branches that leave the vertices and lean on the diagonals. From \(b^2 = c^2 - a^2\) follows \(c^2 = a^2 + b^2\). In the hyperbola the hypotenuse is \(c\); in the ellipse it was \(a\).</p>
+<p>The eccentricity \(e = \frac{c}{a}\) here is greater than 1. The larger it is, the taller the rectangle and the more open the branches.</p>
+<p><strong>A line parallel to an asymptote</strong> meets the hyperbola in only one point, without being tangent. With \(y = \frac{4}{3}x - 4\) in the example, the \(x^2\) terms cancel and what remains is \(96x - 288 = 0\), that is, \(x = 3\). It is the same warning as for vertical lines with the parabola: the equation is not of second degree, and there is no \(\Delta\) to set to zero.</p>
+
+<h3><span class="n">5.3</span>The rectangular hyperbola and \(xy = k\)</h3>
+<p>If \(a = b\) the hyperbola is called <strong>rectangular</strong>: \(x^2 - y^2 = a^2\). The rectangle is a square, and the asymptotes \(y = x\) and \(y = -x\) are perpendicular. Then they can be used as axes. What equation does the curve have, seen from them?</p>
+<figure class="wide">
+<!--FIG:equilatera-->
+<figcaption>The same curve, first with the axes of symmetry horizontal and vertical, then rotated by 45° so that the asymptotes serve as axes. The yellow rectangle has the same area for every \(P\).</figcaption>
+</figure>
+<p>The coordinates with respect to the new axes are, apart from sign, the distances of \(P(x, y)\) from the two asymptotes. With the formula for the distance from a line (Chapter 8, section 4.1), for \(x - y = 0\) and \(x + y = 0\):</p>
+\[ \frac{|x - y|}{\sqrt{2}} \cdot \frac{|x + y|}{\sqrt{2}} = \frac{|x^2 - y^2|}{2} = \frac{a^2}{2} \]
+<p>The product of the two distances is constant. Calling \(x\) and \(y\) again the coordinates with respect to the asymptotes:</p>
+<div class="rule-box">
+  <p class="tag">Rectangular hyperbola referred to its asymptotes</p>
+  \[ xy = k, \qquad |k| = \frac{a^2}{2} \]
+  <p>The asymptotes are the coordinate axes. With \(k > 0\) the branches lie in the first and third quadrants, with \(k &lt; 0\) in the second and fourth.</p>
+</div>
+<p><strong>Check</strong> with \(xy = 2\). Here \(a^2 = 4\), so \(a = 2\) and \(c = \sqrt{a^2 + b^2} = 2\sqrt{2}\). The foci lie on the angle bisector at distance \(2\sqrt{2}\) from the origin: they are \((2, 2)\) and \((-2, -2)\). The point \((1, 2)\) of the curve is at distance 1 from the first and \(\sqrt{9 + 16} = 5\) from the second. The difference is \(4 = 2a\).</p>
+<p>\(xy = k\) is the inverse proportionality of Chapter 0, section 5.3: all rectangles with the same area, for example, or speed and time over a fixed distance. So the graph of \(y = \frac{k}{x}\) is a true hyperbola, with foci and vertices, not a curve that resembles one.</p>
+
+<h3><span class="n">5.4</span>The linear fractional function</h3>
+<p>What curve is \(y = \frac{2x + 1}{x - 1}\)? Separate the integer part (Chapter 3, section 4.1): \(2x + 1 = 2(x - 1) + 3\), so</p>
+\[ y = 2 + \frac{3}{x - 1} \quad \Leftrightarrow \quad (x - 1)(y - 2) = 3 \]
+<p>It is \(xy = 3\) with \(x - 1\) and \(y - 2\) in place of \(x\) and \(y\): the same hyperbola, translated with its center at \((1, 2)\). The asymptotes are \(x = 1\) and \(y = 2\).</p>
+<figure>
+<!--FIG:omografica-->
+<figcaption>\(y = \frac{2x + 1}{x - 1}\). The center of symmetry is \((1, 2)\), where the asymptotes cross. The point \((2, 5)\) has \((0, -1)\) as its symmetric image.</figcaption>
+</figure>
+<p>With letters the calculation is the same. Here \(a\), \(b\), \(c\), \(d\) are the coefficients of the fraction, not the semi-axes. If \(c \neq 0\) we take out the right multiple of the denominator, \(ax + b = \frac{a}{c}(cx + d) + b - \frac{ad}{c}\), and divide:</p>
+\[ \frac{ax + b}{cx + d} = \frac{a}{c} - \frac{ad - bc}{c(cx + d)} \]
+<div class="rule-box">
+  <p class="tag">Linear fractional function</p>
+  <p>If \(c \neq 0\) and \(ad - bc \neq 0\), \(y = \dfrac{ax + b}{cx + d}\) is a rectangular hyperbola with asymptotes</p>
+  \[ x = -\frac{d}{c} \qquad y = \frac{a}{c} \]
+  <p>The first is the value that makes the denominator zero. The second is the ratio of the coefficients of \(x\): very far from the origin \(b\) and \(d\) no longer matter.</p>
+</div>
+<p>So the two asymptotes are found without formulas: where the denominator vanishes, and what value the ratio approaches when \(x\) is very large. For the drawing one or two points are then needed.</p>
+<p>What do the two conditions mean? If \(c = 0\) we are dividing by a number, and it is a line. If \(ad - bc = 0\) the second piece disappears and a constant remains: numerator and denominator are proportional. For example \(\frac{2x + 6}{x + 3}\) equals 2 for every \(x \neq -3\). It is the same \(ad - bc\) as for linear systems (Chapter 4, section 4.6), where it tells whether two rows are proportional.</p>
+</section>
