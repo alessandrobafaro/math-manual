@@ -1,0 +1,122 @@
+<section id="leggere">
+<h2><span class="n">2</span>Leggere un grafico</h2>
+<p>L'esempio guida di questa parte è \(f(x) = x^3 - 3x\). Ogni proprietà si può leggere sul disegno e si può dimostrare con un calcolo. Il disegno suggerisce, il calcolo conferma.</p>
+
+<h3><span class="n">2.1</span>Zeri e segno</h3>
+<p>Uno <strong>zero</strong> di \(f\) è un numero \(x\) con \(f(x) = 0\): lì il grafico tocca l'asse \(x\). Gli zeri possono essere molti. L'asse \(y\) invece si incontra al massimo una volta, nel punto \((0, f(0))\), perché \(x = 0\) ha una sola uscita.</p>
+<p>Per trovare gli zeri si scompone:</p>
+\[ \begin{aligned} x^3 - 3x &= x(x^2 - 3) \\ &= x(x + \sqrt{3})(x - \sqrt{3}) \end{aligned} \]
+<p>Gli zeri sono \(-\sqrt{3}\), 0 e \(\sqrt{3}\). Il segno viene dalla tabella dei segni dei tre fattori (Capitolo 4, paragrafo 3.5).</p>
+<figure>
+<!--FIG:segno_cubica-->
+<figcaption>\(f(x) = x^3 - 3x\). Verde dove il grafico sta sopra l'asse \(x\), cioè \(f(x) &gt; 0\); rosso dove sta sotto, cioè \(f(x) &lt; 0\).</figcaption>
+</figure>
+<p>La disequazione \(x^3 - 3x &gt; 0\) e la domanda «dove il grafico sta sopra l'asse \(x\)?» sono la stessa cosa. La risposta è \((-\sqrt{3}, 0) \cup (\sqrt{3}, +\infty)\).</p>
+
+<h3><span class="n">2.2</span>Crescere e decrescere</h3>
+<p>Un grafico si legge da sinistra a destra. Sia \(I\) un intervallo contenuto nel dominio.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>\(f\) è <strong>crescente</strong> su \(I\) se per ogni \(a\) e \(b\) in \(I\): \(a &lt; b\) implica \(f(a) &lt; f(b)\).</p>
+  <p>È <strong>decrescente</strong> su \(I\) se \(a &lt; b\) implica \(f(a) &gt; f(b)\).</p>
+  <p>Una funzione crescente, oppure decrescente, si dice <strong>monotona</strong>.</p>
+</div>
+<p>Se si ammettono tratti piatti, con \(\leq\) al posto di \(&lt;\) tra i valori, si dice <strong>non decrescente</strong>: è il caso della parte intera. Alcuni libri usano parole diverse, «strettamente crescente» per la prima e «crescente» per la seconda.</p>
+<p>La definizione parla di <em>tutte</em> le coppie \(a &lt; b\), quindi non si controlla con una tabella. Si studia il segno di \(f(b) - f(a)\). Per \(x^3 - 3x\), con la differenza di cubi (Capitolo 2, paragrafo 4.7):</p>
+\[ \begin{aligned} & f(b) - f(a) \\ &= (b^3 - a^3) - 3(b - a) \\ &= (b - a)(a^2 + ab + b^2 - 3) \end{aligned} \]
+<p>Se \(a &lt; b\) il primo fattore è positivo, e il segno lo decide il secondo.</p>
+<ul>
+  <li><strong>Se \(1 \leq a &lt; b\):</strong> \(a^2 \geq 1\), mentre \(ab\) e \(b^2\) sono maggiori di 1. La somma dei tre supera 3, il fattore è positivo: \(f\) cresce su \([1, +\infty)\).</li>
+  <li><strong>Se \(-1 \leq a &lt; b \leq 1\):</strong> \(a^2\), \(ab\) e \(b^2\) valgono al massimo 1. La somma arriva a 3 solo se tutti e tre valgono 1, cioè se \(a\) e \(b\) coincidono, e qui sono diversi. Il fattore è negativo: \(f\) decresce su \([-1, 1]\).</li>
+  <li><strong>Se \(a &lt; b \leq -1\):</strong> \(b^2 \geq 1\), mentre \(a^2\) e \(ab\) sono maggiori di 1. Il fattore è positivo: \(f\) cresce su \((-\infty, -1]\).</li>
+</ul>
+<figure>
+<!--FIG:corde-->
+<figcaption>Tre corde del grafico. Nei tratti in cui la funzione cresce ogni corda sale, nel tratto in cui decresce ogni corda scende.</figcaption>
+</figure>
+<p>Il segmento che unisce due punti di un grafico si chiama <strong>corda</strong>. La sua pendenza è il dislivello diviso l'avanzamento:</p>
+\[ \frac{f(b) - f(a)}{b - a} = a^2 + ab + b^2 - 3 \]
+<p>Questo rapporto si chiama <strong>variazione media</strong> di \(f\) tra \(a\) e \(b\): dice di quanto cambia l'uscita, in media, per ogni unità di ingresso. «Crescente» significa che tutte le corde salgono. Quando si farà avvicinare \(b\) ad \(a\), la variazione media diventerà la derivata (Capitolo 17, paragrafo 1.2).</p>
+<p>Le parole «su un intervallo» sono necessarie. La funzione \(\frac{1}{x}\) è decrescente su \((-\infty, 0)\) e su \((0, +\infty)\), ma non lo è su tutto il dominio: \(-1 &lt; 1\), eppure \(f(-1) = -1\) è <em>minore</em> di \(f(1) = 1\). Tra un tratto e l'altro il grafico si interrompe e ricomincia più in alto.</p>
+
+<h3><span class="n">2.3</span>Massimi, minimi, funzioni limitate</h3>
+<p>Il punto più alto del grafico della scatola è \((2, 128)\). Il numero 128, che è un volume, si chiama <strong>massimo</strong> di \(V\). Il numero 2, che è un taglio, si chiama <strong>punto di massimo</strong>. In generale \(f(c)\) è il massimo di \(f\) se \(f(x) \leq f(c)\) per ogni \(x\) nel dominio, è il <strong>minimo</strong> se \(f(x) \geq f(c)\) per ogni \(x\).</p>
+<p>Come si sa che il massimo è proprio 128, e non un numero poco più grande vicino a \(x = 2\)? Si studia quanto manca per arrivare a 128:</p>
+\[ \begin{aligned} & 128 - x(12 - 2x)^2 \\ &= -4(x^3 - 12x^2 + 36x - 32) \end{aligned} \]
+<p>Per \(x = 2\) la differenza è zero, quindi \(x - 2\) è un fattore. Dividendo due volte con la regola di Ruffini (Capitolo 2, paragrafo 5.5):</p>
+\[ 128 - V(x) = 4(x - 2)^2(8 - x) \]
+<p>Nel dominio \(x\) è minore di 6, quindi a destra c'è un prodotto di numeri mai negativi. Allora \(V(x) \leq 128\) sempre, con l'uguaglianza solo per \(x = 2\). Qui il candidato 2 l'ha suggerito la tabella; il modo per trovarlo senza tentativi è la derivata (Capitolo 17, paragrafo 3.1).</p>
+<p>La funzione \(x^3 - 3x\) non ha un massimo, perché per \(x\) grande supera qualunque numero. Ma su tutto il tratto intorno a \(-1\) nessun valore è più grande di \(f(-1) = 2\): prima il grafico sale, poi scende. Si dice che \(-1\) è un punto di <strong>massimo locale</strong>: \(f(x) \leq f(c)\) per tutti gli \(x\) del dominio abbastanza vicini a \(c\). Allo stesso modo 1 è un punto di <strong>minimo locale</strong>, con valore \(-2\). Quando serve distinguerli, il massimo su tutto il dominio si chiama <strong>assoluto</strong>.</p>
+<p>Una funzione è <strong>limitata</strong> se il suo grafico sta tutto in una striscia orizzontale: esistono due numeri \(m\) e \(M\) con \(m \leq f(x) \leq M\) per ogni \(x\). Se vale solo la seconda disuguaglianza è <strong>limitata superiormente</strong>, se vale solo la prima <strong>inferiormente</strong>. Essere limitata non vuol dire avere un massimo:</p>
+\[ g(x) = \frac{x^2}{x^2 + 1} = 1 - \frac{1}{x^2 + 1} \]
+<figure>
+<!--FIG:limitata-->
+<figcaption>\(g(x)\) sta sempre sotto la retta \(y = 1\) e ci si avvicina quanto si vuole. Il minimo c'è, ed è 0. Il massimo non c'è. Le scale dei due assi sono diverse.</figcaption>
+</figure>
+<p>A 1 si toglie sempre un numero positivo, quindi \(g(x) &lt; 1\). Ma più \(x\) si allontana da zero più quel numero è piccolo: qualunque valore si prenda, più a destra ce n'è uno più grande. Il numero 1 non è un massimo, perché non viene mai raggiunto. Avrà un altro nome, estremo superiore, nel Capitolo 21, paragrafo 2.6.</p>
+
+<h3><span class="n">2.4</span>Pari, dispari</h3>
+<p>Il grafico di \(x^2\) è identico a destra e a sinistra dell'asse \(y\): \(x\) e \(-x\) danno la stessa uscita. Quello di \(x^3\) si ripete a sinistra, ma capovolto: \(-x\) dà l'uscita opposta.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>Sia \(f\) una funzione il cui dominio contiene \(-x\) ogni volta che contiene \(x\).</p>
+  <p>\(f\) è <strong>pari</strong> se \(f(-x) = f(x)\) per ogni \(x\): grafico simmetrico rispetto all'asse \(y\).</p>
+  <p>\(f\) è <strong>dispari</strong> se \(f(-x) = -f(x)\) per ogni \(x\): grafico simmetrico rispetto all'origine.</p>
+</div>
+<figure>
+<!--FIG:pari_dispari-->
+<figcaption>A sinistra una funzione pari: insieme a \((x, y)\) c'è \((-x, y)\). A destra una dispari: insieme a \((x, y)\) c'è \((-x, -y)\), dall'altra parte dell'origine e alla stessa distanza.</figcaption>
+</figure>
+<p>I nomi vengono dagli esponenti: per la regola dei segni \((-x)^n\) è \(x^n\) se \(n\) è pari, \(-x^n\) se \(n\) è dispari. Una somma di potenze pari è pari, una somma di potenze dispari è dispari: \(x^3 - 3x\) è dispari.</p>
+<p>La maggior parte delle funzioni non è né pari né dispari. Per \(f(x) = x^2 + x\) si ha \(f(1) = 2\) e \(f(-1) = 0\): non sono né uguali né opposti. «Non pari» non significa «dispari», come succede invece con i numeri interi.</p>
+<p>Se una funzione dispari è definita in 0, lì vale 0. Infatti \(f(0) = f(-0) = -f(0)\), e l'unico numero uguale al suo opposto è 0.</p>
+<p>La simmetria dimezza il lavoro: si studia la funzione per \(x \geq 0\) e il resto viene da sé. L'asse può anche essere un'altra retta verticale \(x = a\): in quel caso \(f(a + h) = f(a - h)\) per ogni \(h\). La parabola \((x - 2)^2 + 3\) ha asse \(x = 2\), perché a distanza \(h\) da 2, da una parte e dall'altra, vale \(h^2 + 3\).</p>
+
+<h3><span class="n">2.5</span>Periodiche</h3>
+<p>Che giorno della settimana sarà tra 100 giorni? Poiché \(100 = 7 \cdot 14 + 2\), lo stesso che tra 2 giorni. La funzione che a ogni data associa il giorno della settimana si ripete ogni 7.</p>
+<p>Una funzione è <strong>periodica</strong> di periodo \(T &gt; 0\) se, per ogni \(x\) del dominio, anche \(x + T\) sta nel dominio e \(f(x + T) = f(x)\). Un esempio con i numeri è la <strong>parte frazionaria</strong>, ciò che resta di un numero dopo aver tolto la parte intera: \(x - \lfloor x \rfloor\).</p>
+<figure>
+<!--FIG:dente-->
+<figcaption>La parte frazionaria \(x - \lfloor x \rfloor\) ha periodo 1. Il grafico spostato di 1 torna su sé stesso.</figcaption>
+</figure>
+<p>Aggiungendo 1 a \(x\), anche la parte intera aumenta di 1, e nella differenza i due 1 si cancellano:</p>
+\[ (x + 1) - \lfloor x + 1 \rfloor = x - \lfloor x \rfloor \]
+<p>Se \(T\) è un periodo lo sono anche \(2T\), \(3T\) e così via. Con «il periodo» si intende il più piccolo, quando esiste. Per una funzione costante ogni \(T\) va bene, e il più piccolo non c'è.</p>
+<p>Conoscere una funzione periodica su un tratto lungo \(T\) significa conoscerla dappertutto. Per calcolarla lontano si toglie \(T\) quante volte serve, come nella divisione con resto. Le onde del Capitolo 12 sono tutte di questo tipo.</p>
+
+<h3><span class="n">2.6</span>La famiglia delle potenze</h3>
+<p>Molti grafici dei capitoli seguenti si ottengono da pochi modelli. Il primo gruppo sono le potenze, \(x^n\) con \(n\) intero positivo.</p>
+<figure>
+<!--FIG:potenze-->
+<figcaption>A sinistra esponenti pari, a destra esponenti dispari. Tutte le curve passano per \((1, 1)\), e lì si scambiano di posto: prima di 1 sta sotto l'esponente più grande, dopo 1 sta sopra.</figcaption>
+</figure>
+<p>Tutte passano per \((1, 1)\) perché \(1^n = 1\). Lo scambio ha una ragione semplice: per aumentare l'esponente di 1 si moltiplica per \(x\). Se \(x\) sta tra 0 e 1 il risultato diminuisce, se \(x\) è maggiore di 1 aumenta.</p>
+<ul>
+  <li><strong>\(n\) dispari:</strong> \(x^n\) è crescente su tutto \(\mathbb{R}\).</li>
+  <li><strong>\(n\) pari:</strong> \(x^n\) è crescente su \([0, +\infty)\) e decrescente su \((-\infty, 0]\).</li>
+</ul>
+<p>Il motivo, per \(0 \leq a &lt; b\): in \(b^n\) si moltiplicano \(n\) numeri tutti più grandi di quelli di \(a^n\), quindi \(a^n &lt; b^n\). A sinistra dello zero decide la simmetria. Se \(n\) è pari il grafico si specchia sull'asse \(y\), e la salita vista allo specchio è una discesa. Se \(n\) è dispari fa mezzo giro intorno all'origine, e una salita ruotata di mezzo giro è ancora una salita.</p>
+<figure>
+<!--FIG:reciproche_radici-->
+<figcaption>A sinistra i reciproci delle potenze, a destra le radici.</figcaption>
+</figure>
+<p><strong>\(\frac{1}{x^n}\)</strong> non esiste in 0. Il reciproco di un numero grande è piccolo, quello di un numero piccolo è grande: per \(x &gt; 0\) la curva scende, lontano si schiaccia sull'asse \(x\), vicino a zero supera qualunque numero. Per avere \(\frac{1}{x^2} &gt; 10\,000\) basta prendere \(0 &lt; x &lt; 0{,}01\). A sinistra decide di nuovo la parità.</p>
+<p><strong>\(\sqrt[n]{x}\)</strong> esiste per \(x \geq 0\) se \(n\) è pari, per ogni \(x\) se \(n\) è dispari (Capitolo 5, paragrafo 2.2). Cresce sempre, ma con sempre più fatica: \(\sqrt{x}\) arriva a 2 per \(x = 4\), a 10 per \(x = 100\), a 100 per \(x = 10\,000\). Ha la forma di una potenza ribaltata, e il motivo è nel paragrafo 5.3.</p>
+
+<h3><span class="n">2.7</span>Risolvere un'equazione guardando due grafici</h3>
+<p>L'equazione \(f(x) = g(x)\) chiede per quali \(x\) due funzioni danno lo stesso valore. Sono le ascisse dei punti comuni ai due grafici.</p>
+<p>Quante soluzioni ha \(x^3 - 3x = k\)? A destra c'è una funzione costante, il cui grafico è una retta orizzontale. Al variare di \(k\) la retta sale e scende.</p>
+<figure>
+<!--FIG:livelli-->
+<figcaption>Le soluzioni di \(x^3 - 3x = k\) sono i punti in cui la curva è all'altezza \(k\).</figcaption>
+</figure>
+<p>Tre soluzioni se \(-2 &lt; k &lt; 2\), due se \(k = 2\) o \(k = -2\), una negli altri casi. I numeri 2 e \(-2\) sono il massimo e il minimo locale. Le abbiamo contate senza trovarle: per trovarle, il Capitolo 6 non aveva un metodo.</p>
+<p>Dal grafico si leggono anche valori approssimati, che un calcolo può stringere. Per \(k = 1\) la soluzione positiva è poco sotto 2: \(f(1{,}87) \approx 0{,}929\) e \(f(1{,}88) \approx 1{,}005\), quindi sta tra 1,87 e 1,88. Il ragionamento usa il fatto che una curva senza interruzioni, per andare da sotto a sopra la quota 1, deve attraversarla. Sembra non aver bisogno di prove, ma è un teorema, e si dimostra nel Capitolo 16 (paragrafo 4.3).</p>
+<p>Il disegno serve anche quando il calcolo basta. Per \(\sqrt{x} = x - 2\), elevando al quadrato si trova \(x^2 - 5x + 4 = 0\), con soluzioni 1 e 4. Ma \(\sqrt{1} = 1\), mentre \(1 - 2 = -1\).</p>
+<figure>
+<!--FIG:due_grafici-->
+<figcaption>La retta incontra \(\sqrt{x}\) solo in \(x = 4\). In \(x = 1\) incontra \(-\sqrt{x}\), l'altra metà.</figcaption>
+</figure>
+<p>La soluzione falsa non viene dal nulla. Elevando al quadrato \(\sqrt{x}\) e \(-\sqrt{x}\) diventano la stessa cosa, e l'equazione al quadrato raccoglie le soluzioni di entrambe (Capitolo 6, paragrafo 5.1).</p>
+<p>Anche le disequazioni si leggono: \(\sqrt{x} &gt; x - 2\) chiede dove la curva sta sopra la retta, cioè \(0 \leq x &lt; 4\).</p>
+</section>

@@ -16,7 +16,7 @@
     {"id": "c07", "it": "Geometria euclidea del piano", "en": "Euclidean plane geometry", "ore": 60, "file_it": "capitoli/parte-1/cap07-geometria-del-piano.html", "file_en": "chapters/part-1/ch07-plane-geometry.html"},
     {"id": "c08", "pronto": true, "it": "Piano cartesiano e retta", "en": "Coordinate plane and line", "ore": 30, "file_it": "capitoli/parte-1/cap08-piano-cartesiano-e-retta.html", "file_en": "chapters/part-1/ch08-coordinate-plane-and-line.html"},
     {"id": "c09", "it": "Coniche", "en": "Conics", "ore": 40, "file_it": "capitoli/parte-1/cap09-coniche.html", "file_en": "chapters/part-1/ch09-conics.html"},
-    {"id": "c10", "it": "Funzioni", "en": "Functions", "ore": 30, "file_it": "capitoli/parte-1/cap10-funzioni.html", "file_en": "chapters/part-1/ch10-functions.html"},
+    {"id": "c10", "pronto": true, "it": "Funzioni", "en": "Functions", "ore": 30, "file_it": "capitoli/parte-1/cap10-funzioni.html", "file_en": "chapters/part-1/ch10-functions.html"},
     {"id": "c11", "it": "Esponenziali e logaritmi", "en": "Exponentials and logarithms", "ore": 35, "file_it": "capitoli/parte-1/cap11-esponenziali-e-logaritmi.html", "file_en": "chapters/part-1/ch11-exponentials-and-logarithms.html"},
     {"id": "c12", "it": "Trigonometria", "en": "Trigonometry", "ore": 60, "file_it": "capitoli/parte-1/cap12-trigonometria.html", "file_en": "chapters/part-1/ch12-trigonometry.html"},
     {"id": "c13", "pronto": true, "it": "Numeri complessi", "en": "Complex numbers", "ore": 20, "file_it": "capitoli/parte-1/cap13-numeri-complessi.html", "file_en": "chapters/part-1/ch13-complex-numbers.html"},

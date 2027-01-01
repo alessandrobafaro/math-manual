@@ -1,0 +1,91 @@
+<section id="successioni">
+<h2><span class="n">6</span>Successioni</h2>
+
+<h3><span class="n">6.1</span>Funzioni che partono dai naturali</h3>
+<p>Una <strong>successione</strong> è una funzione che ha per dominio i numeri naturali, tutti o da un certo punto in poi. A ogni posto \(n\) corrisponde un numero, che si scrive \(a_n\) invece di \(a(n)\). \(n\) si chiama <strong>indice</strong>, \(a_n\) <strong>termine</strong>. Il grafico è fatto di punti isolati: tra \(n\) e \(n + 1\) non c'è niente.</p>
+<p>Si può descrivere in due modi.</p>
+<ul>
+  <li><strong>Formula esplicita:</strong> \(a_n = n^2\). Il centesimo termine è 10&nbsp;000, senza calcolare gli altri.</li>
+  <li><strong>Formula ricorsiva:</strong> il primo termine, e la regola per passare da uno al successivo. Con \(a_0 = 1\) e \(a_{n+1} = 2a_n + 1\) si ottiene 1, 3, 7, 15, 31… Per il centesimo bisogna passare da tutti.</li>
+</ul>
+<p>La ricorsiva dice come nasce la successione, l'esplicita quanto vale. Passare dalla prima alla seconda è spesso il vero problema. Qui i termini sono le potenze di 2 meno 1, e l'ipotesi è \(a_n = 2^{n+1} - 1\). Per confermarla si controllano le stesse due cose che definiscono la successione. La partenza: \(2^1 - 1 = 1\). Il passaggio:</p>
+\[ 2(2^{n+1} - 1) + 1 = 2^{n+2} - 1 \]
+<p>Stesso inizio e stessa regola per andare avanti: i termini coincidono tutti. Questo modo di ragionare si chiama induzione, ed è l'argomento del Capitolo 20 (parte 3).</p>
+<p>I primi termini invece non bastano. 2, 4, 8 può continuare con 16, se la regola è \(2^n\), oppure con 14, se la regola è \(n^2 - n + 2\), con \(n = 1, 2, 3, 4\). Serve la regola, non l'inizio (Capitolo 1, paragrafo 4.2).</p>
+<p>«Crescente» e «limitata» significano le stesse cose di prima. Per la crescita basta confrontare ogni termine con il successivo, perché le disuguaglianze si mettono in catena: \(a_1 &lt; a_2 &lt; a_3 &lt; \ldots\) Un esempio è \(a_n = \frac{n}{n + 1}\):</p>
+\[ \frac{n + 1}{n + 2} - \frac{n}{n + 1} = \frac{1}{(n + 1)(n + 2)} &gt; 0 \]
+<p>È crescente, ed è limitata, perché resta sempre sotto 1. Dove va a finire? È la domanda con cui comincia il Capitolo 16.</p>
+
+<h3><span class="n">6.2</span>Progressioni aritmetiche</h3>
+<p>Una palestra chiede 30 € di iscrizione e 12 € al mese. Dopo \(n\) mesi si sono spesi \(30 + 12n\) euro. Una successione che aggiunge ogni volta lo stesso numero \(d\) si chiama <strong>progressione aritmetica</strong>, e \(d\) è la sua <strong>ragione</strong>.</p>
+<div class="rule-box">
+  <p class="tag">Progressione aritmetica</p>
+  \[ a_{n+1} = a_n + d, \qquad a_n = a_0 + nd \]
+  <p>Se si comincia a contare da 1: \(a_n = a_1 + (n - 1)d\).</p>
+</div>
+<p>Dal posto 0 al posto \(n\) ci sono \(n\) passi, dal posto 1 al posto \(n\) ce ne sono \(n - 1\): tra 10 pali in fila gli intervalli sono 9. I punti del grafico stanno su una retta di pendenza \(d\) (Capitolo 8, paragrafo 2.3).</p>
+<p>Quanto fa \(1 + 2 + \ldots + n\)? Disegniamo la somma come una scala, e accostiamole una seconda scala uguale, capovolta.</p>
+<figure class="narrow">
+<!--FIG:scale-->
+<figcaption>\(1 + 2 + 3 + 4 + 5 + 6\), due volte: la scala blu e quella gialla formano un rettangolo di base 6 e altezza 7. Ogni scala vale \(\frac{6 \cdot 7}{2} = 21\).</figcaption>
+</figure>
+\[ 1 + 2 + \ldots + n = \frac{n(n + 1)}{2} \]
+<p>Per \(n = 100\) fa 5050. Si racconta che il conto lo abbia fatto così Gauss, da bambino, in classe.</p>
+<p>Perché le due scale combaciano? Andando da una colonna alla successiva la scala blu sale di un gradino e quella gialla scende di un gradino, quindi l'altezza totale resta la stessa. Con una progressione aritmetica qualunque succede la stessa cosa: una sale di \(d\), l'altra scende di \(d\). L'altezza del rettangolo si legge nella prima colonna, dove stanno il primo termine e, capovolto, l'ultimo.</p>
+<div class="rule-box">
+  <p class="tag">Somma di una progressione aritmetica</p>
+  \[ a_1 + a_2 + \ldots + a_n = \frac{n(a_1 + a_n)}{2} \]
+  <p>Numero dei termini, per la media tra il primo e l'ultimo.</p>
+</div>
+<p>Per \(5 + 8 + 11 + \ldots + 62\) la ragione è 3. Da 5 a 62 i passi sono \(57 : 3 = 19\), quindi i termini sono 20. La somma è \(\frac{20 \cdot 67}{2} = 670\).</p>
+<p>I primi \(n\) numeri dispari, da 1 a \(2n - 1\), danno \(\frac{n(1 + 2n - 1)}{2} = n^2\): sommandoli si ottiene sempre un quadrato.</p>
+
+<h3><span class="n">6.3</span>Progressioni geometriche</h3>
+<p>Una successione che <em>moltiplica</em> ogni volta per lo stesso numero \(q \neq 0\) si chiama <strong>progressione geometrica</strong> di ragione \(q\). È il caso dell'interesse composto (Capitolo 0, paragrafo 6.7), con \(q = 1{,}04\).</p>
+\[ a_{n+1} = q \cdot a_n, \qquad a_n = a_0 \cdot q^n \]
+<p>Quanto fa \(S = 1 + q + q^2 + \ldots + q^n\)? La scala capovolta qui non aiuta. Con 1, 2, 4, 8, 16 accoppiando primo e ultimo si ha 17, poi \(2 + 8 = 10\), poi \(4 + 4 = 8\): l'altezza delle colonne cambia, e il rettangolo non viene.</p>
+<p>Ma l'idea di fondo si può salvare. La somma si calcola se si trova una <strong>seconda copia</strong> di \(S\) che, accostata alla prima, fa sparire quasi tutto. In una progressione aritmetica la copia giusta è quella capovolta. In una geometrica ogni termine è \(q\) volte il precedente. Allora moltiplicando per \(q\) <em>tutta</em> la somma, ogni termine prende il posto del successivo: la copia giusta è \(qS\), cioè la stessa somma, scivolata di un posto.</p>
+<figure>
+<!--FIG:slitta-->
+<figcaption>Moltiplicare per \(q\) fa scivolare la fila di un posto. In giallo i termini comuni, che nella sottrazione si cancellano. Restano gli estremi.</figcaption>
+</figure>
+\[ qS - S = q^{n+1} - 1 \]
+<p>A sinistra si raccoglie: \(S(q - 1) = q^{n+1} - 1\). Se \(q \neq 1\) si può dividere.</p>
+<div class="rule-box">
+  <p class="tag">Somma di una progressione geometrica</p>
+  \[ 1 + q + q^2 + \ldots + q^n = \frac{q^{n+1} - 1}{q - 1} \]
+  <p>Vale per \(q \neq 1\). L'esponente \(n + 1\) è il <strong>numero dei termini</strong>. Se il primo termine è \(a\) invece di 1, si raccoglie \(a\) e si moltiplica tutto per \(a\).</p>
+</div>
+<p>Per \(q = 1\) la formula non esiste, ma non serve: è 1 sommato \(n + 1\) volte.</p>
+<p>Con \(q = 2\) e \(n = 4\): \(1 + 2 + 4 + 8 + 16 = 31\), e \(\frac{32 - 1}{1} = 31\). Lo scivolamento non è nuovo. È quello che ha trasformato \(0{,}777\ldots\) in frazione, moltiplicando per 10 (Capitolo 0, paragrafo 3.3), e la cancellazione a catena di \(x^n - 1\) (Capitolo 2, paragrafo 4.7).</p>
+<p><strong>Versamenti periodici.</strong> 100 € all'inizio di ogni anno, al 4% composto. Dopo 10 anni l'ultimo versamento è rimasto un anno e vale \(100 \cdot 1{,}04 = 104\), il penultimo \(104 \cdot 1{,}04\), e così via fino al primo. Sono 10 termini, con primo termine 104 e ragione 1,04:</p>
+\[ 104 \cdot \frac{1{,}04^{10} - 1}{0{,}04} \approx 1248{,}64 \]
+<p>I versamenti erano 1000 €.</p>
+<p><strong>Quando \(q\) sta tra \(-1\) e 1</strong> le potenze diventano sempre più piccole, e conviene scrivere la formula con i segni cambiati sopra e sotto, \(\frac{1 - q^{n+1}}{1 - q}\). Il caso \(q = \frac{1}{2}\) si vede tagliando un quadrato.</p>
+<figure class="narrow">
+<!--FIG:meta-->
+<figcaption>Un quadrato di area 1. Ogni pezzo è la metà di ciò che era rimasto. Quello che manca, tratteggiato, è sempre uguale all'ultimo pezzo messo.</figcaption>
+</figure>
+\[ \frac{1}{2} + \frac{1}{4} + \ldots + \frac{1}{2^n} = 1 - \frac{1}{2^n} \]
+<p>È la formula con primo termine \(\frac{1}{2}\) e \(n\) termini. La somma non arriva mai a 1, e ci si avvicina quanto si vuole. Che cosa voglia dire sommare <em>infiniti</em> termini, e in che senso il totale sia 1, lo dirà il Capitolo 16 (paragrafo 1.7).</p>
+
+<h3><span class="n">6.4</span>Il simbolo di sommatoria</h3>
+<p>I puntini lasciano indovinare la regola. C'è una scrittura che la dichiara:</p>
+\[ \sum_{k=1}^{n} a_k = a_1 + a_2 + \ldots + a_n \]
+<p>Si legge «somma, per \(k\) da 1 a \(n\), di \(a_k\)». Sotto c'è il primo valore di \(k\), sopra l'ultimo, a destra il termine da sommare. Le due formule precedenti diventano</p>
+\[ \begin{aligned} \sum_{k=1}^{n} k &= \frac{n(n + 1)}{2} \\ \sum_{k=0}^{n} q^k &= \frac{q^{n+1} - 1}{q - 1} \end{aligned} \]
+<p>La lettera \(k\) è un nome provvisorio, che fuori dalla somma non esiste: \(\sum_{k=1}^{n} k^2\) e \(\sum_{j=1}^{n} j^2\) sono lo stesso numero, che dipende solo da \(n\).</p>
+<p>Riordinare gli addendi e raccogliere un fattore comune sono proprietà delle somme ordinarie. Con la nuova scrittura diventano:</p>
+<div class="rule-box">
+  <p class="tag">Regole</p>
+  \[ \begin{aligned} \sum_{k=1}^{n} (a_k + b_k) &= \sum_{k=1}^{n} a_k + \sum_{k=1}^{n} b_k \\ \sum_{k=1}^{n} c \cdot a_k &= c \cdot \sum_{k=1}^{n} a_k \\ \sum_{k=1}^{n} c &= n \cdot c \end{aligned} \]
+</div>
+<p>Per esempio \(\sum_{k=1}^{20} (3k - 1) = 3 \cdot 210 - 20 = 610\), dove 210 è la somma dei numeri da 1 a 20. I prodotti invece non si spezzano: \(\sum k \cdot k\) per \(k\) da 1 a 2 fa \(1 + 4 = 5\), mentre \((1 + 2) \cdot (1 + 2) = 9\).</p>
+<p>Il meccanismo che ha reso possibile la somma geometrica ha un nome. Una somma è <strong>telescopica</strong> se ogni termine è una differenza, e ogni pezzo si cancella con quello del termine accanto. Per esempio \(\frac{1}{k(k + 1)} = \frac{1}{k} - \frac{1}{k + 1}\) (Capitolo 3, paragrafo 4.2), quindi:</p>
+\[ \begin{aligned} & \sum_{k=1}^{n} \frac{1}{k(k + 1)} \\ &= \left(1 - \tfrac{1}{2}\right) + \left(\tfrac{1}{2} - \tfrac{1}{3}\right) + \ldots \\ &\quad + \left(\tfrac{1}{n} - \tfrac{1}{n + 1}\right) \\ &= 1 - \frac{1}{n + 1} \end{aligned} \]
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>I ragionamenti con i puntini, in tutta la parte 6, sono corretti ma dicono «e così via». La forma rigorosa è l'induzione, nel Capitolo 20, paragrafo 3.2.</p>
+  <p>I grafici sono stati disegnati come curve senza interruzioni, e da lì si è letto che i valori intermedi vengono raggiunti: per esempio che il volume della scatola prende <em>tutti</em> i valori tra 0 e 128. Lo garantisce un teorema del Capitolo 16, paragrafo 4.4.</p>
+</div>
+</section>

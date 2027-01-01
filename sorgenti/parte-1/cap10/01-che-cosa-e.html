@@ -1,0 +1,155 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 10</p>
+<h1>Funzioni</h1>
+
+<p class="lead">Finora una formula serviva a trovare un numero. Da qui in avanti la formula stessa diventa l'oggetto di studio: ha un grafico, si sposta, si stringe, si monta con altre, a volte si percorre all'indietro. Tutta l'analisi parla di questo oggetto.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>La temperatura cambia con l'ora, un'imposta con il reddito, il volume di una scatola con la misura di un taglio. Ogni volta una quantità ne determina un'altra, e le domande sono sempre le stesse. Per quali ingressi ha senso? Quando cresce? Qual è il valore più grande? Dal risultato si può risalire al dato di partenza? L'idea di funzione permette di rispondere con gli stessi strumenti in tutti i casi.</p>
+<p>Il guadagno più visibile è nei grafici. Chi conosce la forma di \(\sqrt{x}\) disegna anche \(3 - \sqrt{x + 2}\) senza calcolare una tabella di valori, purché sappia che cosa fa ogni numero aggiunto, e perché. Il punto delicato è che dentro la radice il segno «più» sposta a sinistra. A scuola si impara come una stranezza; nel paragrafo 3.1 ha una spiegazione di due righe.</p>
+<p>Dove si usa dopo: esponenziale e logaritmo (Capitolo 11) sono una coppia di funzioni inverse; le onde (Capitolo 12) sono un solo grafico spostato e stirato; limiti, derivate e integrali (Capitoli 16, 17 e 18) si calcolano su funzioni, e la regola più usata delle derivate richiede di saper smontare una composizione. Le successioni della parte 6 aprono il Capitolo 16.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP1}}">Capitolo 1</a> servono gli intervalli, le coppie ordinate, la contronominale e «esiste un solo». Dal <a href="{{CAP3}}">Capitolo 3</a> le condizioni di esistenza, dal <a href="{{CAP5}}">Capitolo 5</a> i radicali, dal <a href="{{CAP6}}">Capitolo 6</a> le disequazioni di secondo grado e il valore assoluto, dal <a href="{{CAP8}}">Capitolo 8</a> il piano cartesiano e la pendenza. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché una circonferenza non è il grafico di una funzione \(y = f(x)\)?</li>
+  <li>Perché il grafico di \(f(x - 3)\) sta a destra di quello di \(f(x)\), se c'è un meno?</li>
+  <li>\((\sqrt{x})^2\) si semplifica in \(x\). Perché non è la stessa funzione di \(x\)?</li>
+  <li>Perché \(x^2\) ha un'inversa solo se si butta via metà del dominio?</li>
+  <li>Per sommare \(1 + q + q^2 + \ldots + q^n\) si moltiplica tutto per \(q\) e si sottrae. Da dove viene l'idea?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.3, 3.1, 4.3, 5.4 e 6.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#funzione">Che cos'è una funzione</a></li>
+  <li><a href="#leggere">Leggere un grafico</a></li>
+  <li><a href="#trasformare">Trasformare un grafico</a></li>
+  <li><a href="#combinare">Combinare funzioni</a></li>
+  <li><a href="#inversa">Tornare indietro</a></li>
+  <li><a href="#successioni">Successioni</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="funzione">
+<h2><span class="n">1</span>Che cos'è una funzione</h2>
+
+<h3><span class="n">1.1</span>Una regola che dà una sola risposta</h3>
+<p>Da un foglio quadrato di lato 12 cm si tagliano via, agli angoli, quattro quadrati di lato \(x\). Poi si piegano i bordi: viene una scatola senza coperchio.</p>
+<figure>
+<!--FIG:scatola-->
+<figcaption>A sinistra il foglio, con i quattro angoli da togliere. A destra la scatola: la base ha lato \(12 - 2x\), l'altezza è \(x\). Qui \(x = 2\).</figcaption>
+</figure>
+<p>Il volume è l'area della base per l'altezza, e dipende solo dal taglio:</p>
+\[ V(x) = x(12 - 2x)^2 \]
+<div class="scroll">
+<table>
+  <tr><th>taglio \(x\) (cm)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+  <tr><th>volume \(V(x)\) (cm³)</th><td>100</td><td>128</td><td>108</td><td>64</td><td>20</td></tr>
+</table>
+</div>
+<p>Tagliando di più la scatola diventa più alta e più stretta: il volume prima sale, poi scende. A ogni taglio corrisponde un volume, e uno solo.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>Una <strong>funzione</strong> \(f\) da un insieme \(A\) a un insieme \(B\) è una regola che a <strong>ogni</strong> elemento di \(A\) associa <strong>uno e un solo</strong> elemento di \(B\).</p>
+  <p>Si scrive \(f \colon A \to B\). L'elemento associato a \(x\) si scrive \(f(x)\), «effe di x».</p>
+</div>
+<figure>
+<!--FIG:frecce-->
+<figcaption>Da ogni partenza deve uscire una freccia, e una sola. Nel secondo schema ne escono due dallo stesso punto, nel terzo un punto resta senza.</figcaption>
+</figure>
+<p>Le due richieste riguardano solo le partenze. Sugli arrivi non si pretende niente: due frecce possono finire nello stesso posto, e qualche posto può restare vuoto, come nel primo schema.</p>
+<p>Perché una sola uscita? Perché \(f(x)\) deve potersi usare nei calcoli come un numero. Se \(\sqrt{9}\) valesse sia 3 sia \(-3\), allora \(\sqrt{9} + \sqrt{9}\) potrebbe fare 6, 0 oppure \(-6\). La scelta della radice positiva (Capitolo 5, paragrafo 2.1) serve proprio a farne una funzione.</p>
+<p>La regola non deve essere per forza una formula. «A ogni parola il numero delle sue lettere» è una funzione dall'insieme delle parole a \(\mathbb{N}\). La temperatura segnata da un termometro è una funzione dell'ora, e nessuno ne conosce la formula.</p>
+<p>Tre avvertenze sulla scrittura.</p>
+<ul>
+  <li><strong>\(f\) è la regola, \(f(x)\) è il numero che ne esce.</strong> Le parentesi non indicano un prodotto: \(f(a + b)\) non si sviluppa in \(f(a) + f(b)\).</li>
+  <li><strong>Il nome della lettera non conta.</strong> \(f(x) = x^2 - 5x\) e \(f(t) = t^2 - 5t\) sono la stessa regola: «eleva l'ingresso al quadrato, poi togli cinque volte l'ingresso».</li>
+  <li><strong>L'ingresso va messo tutto intero, tra parentesi.</strong> Se l'ingresso è \(x + 1\):</li>
+</ul>
+\[ \begin{aligned} f(x + 1) &= (x + 1)^2 - 5(x + 1) \\ &= x^2 - 3x - 4 \end{aligned} \]
+<p>che non è \(f(x) + 1 = x^2 - 5x + 1\).</p>
+<p>Quando si scrive \(y = f(x)\), \(x\) si chiama <strong>variabile indipendente</strong> e \(y\) <strong>variabile dipendente</strong>: la prima si sceglie, la seconda ne è la conseguenza.</p>
+
+<h3><span class="n">1.2</span>Dominio, codominio, immagine</h3>
+<p>L'insieme \(A\) delle partenze si chiama <strong>dominio</strong>, e fa parte della funzione quanto la regola. Nella scatola il taglio deve essere positivo e più corto di mezzo lato: il dominio di \(V\) è l'intervallo \((0, 6)\). La formula non se ne accorge. Per \(x = 10\) dà \(10 \cdot (-8)^2 = 640\), il volume di una scatola con il lato di \(-8\) cm. È il dominio a dire quali domande hanno senso.</p>
+<p>L'insieme \(B\) si chiama <strong>codominio</strong>: dice dove cadono le uscite, senza garantire che siano raggiunte tutte. Quelle raggiunte davvero formano l'<strong>immagine</strong> di \(f\), che si scrive \(f(A)\) ed è un sottoinsieme del codominio.</p>
+<p>Non sarebbe meglio dichiarare subito l'immagine? Spesso non si può: trovarla è un problema a sé. Il metodo è questo. Un numero \(y\) sta nell'immagine quando l'equazione \(f(x) = y\), con \(x\) come incognita, ha almeno una soluzione nel dominio.</p>
+<p>Prendiamo \(f \colon \mathbb{R} \to \mathbb{R}\), \(f(x) = x^2 - 4x + 7\). Completando il quadrato (Capitolo 2, paragrafo 4.6), \(f(x) = y\) diventa</p>
+\[ (x - 2)^2 + 3 = y \ \Leftrightarrow\ (x - 2)^2 = y - 3 \]
+<ul>
+  <li>Se \(y &lt; 3\) a destra c'è un numero negativo, e un quadrato non può esserlo: nessuna soluzione.</li>
+  <li>Se \(y \geq 3\) una soluzione c'è: \(x = 2 + \sqrt{y - 3}\).</li>
+</ul>
+<p>L'immagine è \([3, +\infty)\). Servono tutte e due le righe: la prima dice che sotto il 3 non c'è niente, la seconda che dal 3 in su non manca nessuno. È una doppia inclusione (Capitolo 1, paragrafo 2.3).</p>
+<div class="rule-box">
+  <p class="tag">Funzioni uguali</p>
+  <p>Due funzioni sono uguali quando hanno lo stesso dominio, lo stesso codominio, e danno lo stesso valore in ogni punto del dominio.</p>
+</div>
+<p>Quindi \(\frac{x^2 - 9}{x - 3}\) e \(x + 3\) sono due funzioni diverse, perché la prima non esiste in 3 (Capitolo 3, paragrafo 2.4). Invece \((x + 1)^2\) e \(x^2 + 2x + 1\) sono la stessa funzione scritta in due modi: conta il valore, non la strada per calcolarlo.</p>
+
+<h3><span class="n">1.3</span>Il grafico, e la prova della retta verticale</h3>
+<p>Il <strong>grafico</strong> di \(f\) è l'insieme di tutte le coppie \((x, f(x))\), con \(x\) nel dominio. Nel piano sono i punti che soddisfano l'equazione \(y = f(x)\) (Capitolo 8, paragrafo 1.5).</p>
+<figure>
+<!--FIG:grafico_v-->
+<figcaption>Il grafico di \(V\). Si sale da \(x\) fino alla curva, poi si va di lato fino all'asse \(y\): \(V(3) = 108\). L'ombra della curva sull'asse \(x\) è il dominio (giallo), quella sull'asse \(y\) è l'immagine (verde). Le scale dei due assi sono diverse.</figcaption>
+</figure>
+<p>«Una sola uscita» diventa una proprietà del disegno: sopra o sotto ogni \(x\) può esserci un solo punto.</p>
+<div class="rule-box">
+  <p class="tag">Prova della retta verticale</p>
+  <p>Un insieme di punti del piano è il grafico di una funzione \(y = f(x)\) se e solo se ogni retta verticale lo incontra in un punto al massimo.</p>
+</div>
+<p>La circonferenza \(x^2 + y^2 = 25\) non supera la prova. In \(x = 3\) si ha \(y^2 = 16\), quindi \(y = 4\) oppure \(y = -4\).</p>
+<figure class="narrow">
+<!--FIG:verticale-->
+<figcaption>La retta \(x = 3\) incontra la circonferenza due volte. Ogni metà, presa da sola, la incontra una volta.</figcaption>
+</figure>
+<p>Isolando \(y\) si ottengono due funzioni, una per metà: \(y = \sqrt{25 - x^2}\) sopra e \(y = -\sqrt{25 - x^2}\) sotto, tutte e due con dominio \([-5, 5]\).</p>
+<p>Disegnare un grafico «per punti», partendo da una tabella, lascia una domanda aperta: che cosa fa la curva tra un punto calcolato e il successivo? Unirli con una linea morbida è una scommessa. Le proprietà della parte 2, e poi limiti e derivate, servono a non doverla fare.</p>
+
+<h3><span class="n">1.4</span>Il dominio naturale di un'espressione</h3>
+<p>Quando è data solo una formula vale una convenzione: il dominio è l'insieme di <em>tutti</em> i numeri reali per cui la formula ha senso. Si chiama <strong>dominio naturale</strong>. Con le operazioni viste finora gli ostacoli sono due:</p>
+<ul>
+  <li>un denominatore uguale a zero;</li>
+  <li>un numero negativo sotto una radice di indice pari.</li>
+</ul>
+<p>I Capitoli 11 e 12 ne aggiungeranno altri due, per i logaritmi e per la tangente. Le condizioni devono valere tutte insieme, quindi si mettono a sistema (Capitolo 4, paragrafo 3.4). Per</p>
+\[ f(x) = \frac{\sqrt{x^2 - 4}}{x - 3} \]
+<p>servono \(x^2 - 4 \geq 0\), cioè \(x \leq -2\) oppure \(x \geq 2\) (Capitolo 6, paragrafo 3.3), e \(x \neq 3\). Il dominio è</p>
+\[ (-\infty, -2] \cup [2, 3) \cup (3, +\infty) \]
+<p>Con una radice dentro un'altra si parte dalla più interna, che è la prima a essere calcolata. In \(\sqrt{3 - \sqrt{x}}\) serve prima \(x \geq 0\). Poi serve \(3 - \sqrt{x} \geq 0\), cioè \(\sqrt{x} \leq 3\), cioè \(x \leq 9\). Il dominio è \([0, 9]\).</p>
+<p>Due avvertenze:</p>
+<ul>
+  <li>le condizioni si scrivono sulla formula di partenza, prima di semplificare: la semplificazione cancella proprio il fattore che le produceva;</li>
+  <li>un problema concreto può restringere il dominio naturale. Quello di \(x(12 - 2x)^2\) è \(\mathbb{R}\), quello della scatola è \((0, 6)\).</li>
+</ul>
+<p>Le condizioni possono anche essere incompatibili: \(\sqrt{x - 5} + \sqrt{2 - x}\) chiede \(x \geq 5\) e \(x \leq 2\). Il dominio è vuoto, e la formula non descrive niente.</p>
+
+<h3><span class="n">1.5</span>Funzioni a tratti</h3>
+<p>Un'imposta a scaglioni: il 20% sui primi 10&nbsp;000 € di reddito, il 30% sulla parte che supera i 10&nbsp;000. Con \(x\) e \(T\) in migliaia di euro:</p>
+\[ T(x) = \begin{cases} 0{,}2x & \text{se } 0 \leq x \leq 10 \\ 2 + 0{,}3(x - 10) & \text{se } x &gt; 10 \end{cases} \]
+<p>Due formule, una sola funzione: per ogni \(x\) vale una delle due condizioni, e una sola. Una funzione scritta così si dice <strong>definita a tratti</strong>. I tratti devono formare una partizione del dominio (Capitolo 1, paragrafo 2.7): se si sovrapponessero, un ingresso potrebbe avere due uscite.</p>
+<figure>
+<!--FIG:scaglioni-->
+<figcaption>A sinistra \(T\): a 10&nbsp;000 € cambia la pendenza, non il valore. A destra una lettura sbagliata, il 30% su tutto il reddito: l'imposta salterebbe da 2000 a 3000 €. Il pallino pieno appartiene al grafico, quello vuoto no.</figcaption>
+</figure>
+<p>Il grafico smentisce l'idea che «entrando nello scaglione superiore» si possa finire per guadagnare di meno. Chi passa da 10&nbsp;000 a 11&nbsp;000 € paga 300 € in più e ne tiene 700.</p>
+<p>Tre funzioni a tratti si incontrano così spesso da avere un simbolo proprio.</p>
+<ul>
+  <li><strong>Valore assoluto:</strong> \(|x| = x\) se \(x \geq 0\), \(|x| = -x\) se \(x &lt; 0\). È la distanza da zero (Capitolo 6, paragrafo 6.1).</li>
+  <li><strong>Segno:</strong> \(\operatorname{sgn}(x)\) vale 1 se \(x &gt; 0\), \(-1\) se \(x &lt; 0\), e 0 se \(x = 0\).</li>
+  <li><strong>Parte intera:</strong> \(\lfloor x \rfloor\) è il più grande intero che non supera \(x\). Quindi \(\lfloor 2{,}7 \rfloor = 2\) e \(\lfloor 5 \rfloor = 5\), ma \(\lfloor -2{,}3 \rfloor = -3\): è il primo intero che si trova andando a sinistra, non quello che resta cancellando le cifre dopo la virgola. È una funzione di un numero, e non va confusa con la parte intera di una frazione algebrica (Capitolo 3, paragrafo 4.1), che è un polinomio.</li>
+</ul>
+<figure>
+<!--FIG:tratti-->
+<figcaption>Valore assoluto, segno, parte intera. In ogni salto il pallino pieno dice qual è il valore: senza, sulla stessa verticale ci sarebbero due punti, oppure nessuno.</figcaption>
+</figure>
+</section>

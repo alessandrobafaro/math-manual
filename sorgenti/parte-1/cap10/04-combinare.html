@@ -1,0 +1,68 @@
+<section id="combinare">
+<h2><span class="n">4</span>Combinare funzioni</h2>
+
+<h3><span class="n">4.1</span>Somma, prodotto, quoziente</h3>
+<p>Le operazioni tra funzioni si fanno un ingresso alla volta: \((f + g)(x) = f(x) + g(x)\), e allo stesso modo per \(f \cdot g\) e \(\frac{f}{g}\). Il dominio è l'insieme degli \(x\) che vanno bene per tutte e due; per il quoziente si tolgono anche gli zeri di \(g\).</p>
+<p>Sul grafico, sommare due funzioni significa sommare le altezze.</p>
+<figure class="narrow">
+<!--FIG:somma-->
+<figcaption>\(x + \frac{1}{x}\) per \(x &gt; 0\). Sopra la retta \(y = x\) si appoggia, in ogni punto, l'altezza di \(\frac{1}{x}\) (giallo).</figcaption>
+</figure>
+<p>Il disegno dice dove guardare. Vicino a zero conta quasi solo \(\frac{1}{x}\), lontano la curva si avvicina alla retta, in mezzo c'è un punto più basso. Per \(x = 1\) il valore è 2, ed è il minimo:</p>
+\[ \begin{aligned} x + \frac{1}{x} - 2 &= \frac{x^2 - 2x + 1}{x} \\ &= \frac{(x - 1)^2}{x} \geq 0 \end{aligned} \]
+<p>La <strong>somma</strong> di due funzioni crescenti è crescente: se \(a &lt; b\), da \(f(a) &lt; f(b)\) e \(g(a) &lt; g(b)\) si ottiene, sommando, \(f(a) + g(a) &lt; f(b) + g(b)\). Per il <strong>prodotto</strong> non è vero: \(x\) è crescente su \(\mathbb{R}\), \(x \cdot x\) no.</p>
+<p>Con la parità il prodotto segue la regola dei segni. Dispari per dispari dà pari, perché i due meno si cancellano: \(f(-x) \cdot g(-x) = (-f(x)) \cdot (-g(x)) = f(x) \cdot g(x)\). Pari per dispari dà dispari.</p>
+
+<h3><span class="n">4.2</span>Composizione</h3>
+<p>Un negozio fa lo sconto del 20%, e tu hai anche un buono da 10 €. Conviene applicare prima lo sconto o prima il buono? Le due funzioni sono \(s(x) = 0{,}8x\) e \(b(x) = x - 10\). In ogni caso l'uscita della prima diventa l'ingresso della seconda:</p>
+\[ \begin{aligned} b(s(x)) &= 0{,}8x - 10 \\ s(b(x)) &= 0{,}8(x - 10) = 0{,}8x - 8 \end{aligned} \]
+<p>Con lo sconto per primo si pagano 2 € in meno, qualunque sia il prezzo. Nell'altro ordine lo sconto riduce anche il buono, che vale 8 € invece di 10.</p>
+<div class="rule-box">
+  <p class="tag">Composizione</p>
+  \[ (g \circ f)(x) = g(f(x)) \]
+  <p>Prima agisce \(f\), poi \(g\) sull'uscita di \(f\). Si legge «g composto f», o «g dopo f».</p>
+</div>
+<p>La scrittura va da destra a sinistra, al contrario dell'esecuzione: la prima ad agire è quella più vicina a \(x\).</p>
+<p>Per avere la formula si mette <em>tutta</em> \(f(x)\) al posto della variabile di \(g\). Con \(f(x) = x^2 + 1\) e \(g(x) = 3x - 2\):</p>
+\[ \begin{aligned} g(f(x)) &= 3(x^2 + 1) - 2 = 3x^2 + 1 \\ f(g(x)) &= (3x - 2)^2 + 1 \\ &= 9x^2 - 12x + 5 \end{aligned} \]
+<p>Anche le trasformazioni della parte 3 sono composizioni. In \(a \cdot f(b(x - h)) + k\) le operazioni dentro agiscono <em>prima</em> di \(f\), sull'ingresso, e muovono il grafico in orizzontale. Quelle fuori agiscono <em>dopo</em>, sull'uscita, e lo muovono in verticale.</p>
+
+<h3><span class="n">4.3</span>L'ordine e il dominio</h3>
+<p>\(g \circ f\) e \(f \circ g\) sono di solito due funzioni diverse, come lo sconto e il buono. Il raggruppamento invece non conta: \(h \circ (g \circ f) = (h \circ g) \circ f\), perché da tutte e due le parti si esegue prima \(f\), poi \(g\), poi \(h\).</p>
+<p>Il dominio richiede più attenzione. Per arrivare a \(g(f(x))\) il numero \(x\) deve superare due controlli, uno dopo l'altro.</p>
+<div class="rule-box">
+  <p class="tag">Dominio di una composta</p>
+  <p>\(x\) sta nel dominio di \(g \circ f\) se:</p>
+  <p>1. \(x\) sta nel dominio di \(f\);</p>
+  <p>2. l'uscita \(f(x)\) sta nel dominio di \(g\).</p>
+</div>
+<p>Con \(f(x) = 4 - x^2\) e \(g(y) = \sqrt{y}\) il primo controllo lo superano tutti. Il secondo chiede \(4 - x^2 \geq 0\).</p>
+<figure>
+<!--FIG:dominio_composta-->
+<figcaption>La fascia verde è il dominio di \(\sqrt{y}\). L'ingresso 1 esce a quota 3, dentro la fascia, e passa. L'ingresso 2,5 esce a \(-2{,}25\), fuori, e si ferma. Passa chi sta tra \(-2\) e 2: è il dominio di \(\sqrt{4 - x^2}\).</figcaption>
+</figure>
+<p>Il secondo controllo è una condizione sulle uscite di \(f\), cioè sulle altezze. Ma quello che restringe sono gli ingressi: si torna all'asse \(x\) attraverso il grafico.</p>
+<p>Il dominio si decide sulla catena di operazioni, non sulla formula semplificata. Due casi mostrano la differenza.</p>
+<ul>
+  <li><strong>Radice, poi quadrato.</strong> \((\sqrt{x})^2\) chiede prima di tutto \(x \geq 0\). Dove esiste vale \(x\), ma per \(x = -5\) la catena si ferma al primo passo, mentre la funzione \(x\) dà \(-5\). Nell'altro ordine, \(\sqrt{x^2}\) esiste per ogni \(x\) e vale \(|x|\) (Capitolo 5, paragrafo 2.1). Le stesse due operazioni danno due funzioni con domini diversi e valori diversi.</li>
+  <li><strong>Una condizione che sparisce.</strong> Con \(f(x) = \frac{1}{x}\) e \(g(y) = \frac{1}{y - 1}\):</li>
+</ul>
+\[ g(f(x)) = \frac{1}{\frac{1}{x} - 1} = \frac{x}{1 - x} \]
+<p>La formula finale vieta solo \(x = 1\). La catena vieta anche \(x = 0\), perché \(\frac{1}{0}\) non si può calcolare, e quello che viene dopo non ha niente su cui lavorare. Il dominio è \(\mathbb{R} \setminus \{0, 1\}\). È la stessa ragione per cui le condizioni di una frazione algebrica non spariscono semplificando (Capitolo 3, paragrafo 2.4).</p>
+
+<h3><span class="n">4.4</span>Smontare una funzione in pezzi</h3>
+<p>Per derivare una composizione (Capitolo 17, paragrafo 2.7) servirà il percorso inverso: data la formula, trovare i pezzi. Il metodo è immaginare di calcolarla per un numero e annotare l'ordine delle operazioni. Per \(\sqrt{x^2 + 1}\) con \(x = 3\) si trova 9, poi 10, poi \(\sqrt{10}\). L'<strong>ultima</strong> operazione è la funzione <strong>esterna</strong>, tutto quello che viene prima è la funzione <strong>interna</strong>:</p>
+\[ g(u) = \sqrt{u}, \qquad f(x) = x^2 + 1 \]
+<div class="scroll">
+<table>
+  <tr><th>Formula</th><th>Ultima operazione</th><th>Esterna</th><th>Interna</th></tr>
+  <tr><td>\((3x - 1)^5\)</td><td>alla quinta</td><td>\(u^5\)</td><td>\(3x - 1\)</td></tr>
+  <tr><td>\(\frac{1}{x^2 + 4}\)</td><td>reciproco</td><td>\(\frac{1}{u}\)</td><td>\(x^2 + 4\)</td></tr>
+  <tr><td>\((1 + \sqrt{x})^3\)</td><td>al cubo</td><td>\(u^3\)</td><td>\(1 + \sqrt{x}\)</td></tr>
+  <tr><td>\(x\sqrt{x + 1}\)</td><td>un prodotto</td><td colspan="2">due fattori: \(x\) e \(\sqrt{x + 1}\)</td></tr>
+</table>
+</div>
+<p>Nell'ultima riga l'operazione finale unisce due quantità che dipendono tutte e due da \(x\): è un prodotto di funzioni (4.1). Solo il secondo fattore, da solo, è una composizione.</p>
+<p>La scomposizione non è unica. \(\sqrt{x^2 + 1}\) si può anche dividere in tre: eleva al quadrato, aggiungi 1, estrai la radice. Si sceglie quella che serve.</p>
+<p>Lo stesso ordine, percorso all'indietro, risolve le equazioni. In \(2\sqrt{x - 1} + 3 = 9\) si disfa per prima l'ultima operazione: si toglie 3 e resta 6, si divide per 2 e resta 3, si eleva al quadrato e resta 9, si aggiunge 1. Quindi \(x = 10\). È ciò che si fa sempre quando si isola l'incognita (Capitolo 4, paragrafo 1.3). La parte 5 dice quando un'operazione si può disfare.</p>
+</section>
