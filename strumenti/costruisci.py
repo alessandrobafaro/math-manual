@@ -90,6 +90,7 @@ def figura_en(svg, etichette):
     def scritta(m):
         t = etichette.get(m.group(2), m.group(2))
         t = re.sub(r"^: (?=\d)", "÷ ", re.sub(r"(?<=\d),(?=\d)", ".", t))
+        t = re.sub(r"(\d[\d. \u00a0]*\d|\d) €", lambda e: "€" + re.sub(r"[ \u00a0](?=\d{3})", ",", e.group(1)), t)
         return m.group(1) + t + m.group(3)
     svg = re.sub(r"(<text[^>]*>)([^<]*)(</text>)", scritta, svg)
     return re.sub(r'aria-label="([^"]*)"', lambda m: f'aria-label="{etichette.get(m.group(1), m.group(1))}"', svg)
