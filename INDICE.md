@@ -24,6 +24,7 @@ Capitoli pronti:
 - Capitolo 1, Insiemi e logica elementare: [capitoli/parte-1/cap01-insiemi-e-logica.html](capitoli/parte-1/cap01-insiemi-e-logica.html) (soluzioni della verifica: [capitoli/parte-1/cap01-soluzioni-verifica.html](capitoli/parte-1/cap01-soluzioni-verifica.html))
 - Capitolo 2, Calcolo letterale: [capitoli/parte-1/cap02-calcolo-letterale.html](capitoli/parte-1/cap02-calcolo-letterale.html) (soluzioni della verifica: [capitoli/parte-1/cap02-soluzioni-verifica.html](capitoli/parte-1/cap02-soluzioni-verifica.html))
 - Capitolo 3, Frazioni algebriche: [capitoli/parte-1/cap03-frazioni-algebriche.html](capitoli/parte-1/cap03-frazioni-algebriche.html) (soluzioni della verifica: [capitoli/parte-1/cap03-soluzioni-verifica.html](capitoli/parte-1/cap03-soluzioni-verifica.html))
+- Capitolo 4, Primo grado: [capitoli/parte-1/cap04-primo-grado.html](capitoli/parte-1/cap04-primo-grado.html) (soluzioni della verifica: [capitoli/parte-1/cap04-soluzioni-verifica.html](capitoli/parte-1/cap04-soluzioni-verifica.html))
 
 <!-- /capitoli -->
 

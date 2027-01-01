@@ -10,7 +10,7 @@
     {"id": "c01", "pronto": true, "it": "Insiemi e logica elementare", "en": "Sets and basic logic", "ore": 15, "file_it": "capitoli/parte-1/cap01-insiemi-e-logica.html", "file_en": "chapters/part-1/ch01-sets-and-logic.html"},
     {"id": "c02", "pronto": true, "it": "Calcolo letterale", "en": "Algebraic expressions", "ore": 50, "file_it": "capitoli/parte-1/cap02-calcolo-letterale.html", "file_en": "chapters/part-1/ch02-algebraic-expressions.html"},
     {"id": "c03", "pronto": true, "it": "Frazioni algebriche", "en": "Algebraic fractions", "ore": 20, "file_it": "capitoli/parte-1/cap03-frazioni-algebriche.html", "file_en": "chapters/part-1/ch03-algebraic-fractions.html"},
-    {"id": "c04", "it": "Primo grado", "en": "First degree", "ore": 40, "file_it": "capitoli/parte-1/cap04-primo-grado.html", "file_en": "chapters/part-1/ch04-first-degree.html"},
+    {"id": "c04", "pronto": true, "it": "Primo grado", "en": "First degree", "ore": 40, "file_it": "capitoli/parte-1/cap04-primo-grado.html", "file_en": "chapters/part-1/ch04-first-degree.html"},
     {"id": "c05", "it": "Radicali e numeri reali", "en": "Radicals and real numbers", "ore": 30, "file_it": "capitoli/parte-1/cap05-radicali-e-numeri-reali.html", "file_en": "chapters/part-1/ch05-radicals-and-real-numbers.html"},
     {"id": "c06", "it": "Secondo grado e oltre", "en": "Second degree and beyond", "ore": 50, "file_it": "capitoli/parte-1/cap06-secondo-grado.html", "file_en": "chapters/part-1/ch06-second-degree.html"},
     {"id": "c07", "it": "Geometria euclidea del piano", "en": "Euclidean plane geometry", "ore": 60, "file_it": "capitoli/parte-1/cap07-geometria-del-piano.html", "file_en": "chapters/part-1/ch07-plane-geometry.html"},
