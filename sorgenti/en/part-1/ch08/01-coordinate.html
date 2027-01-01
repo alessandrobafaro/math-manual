@@ -1,0 +1,141 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 8</p>
+<h1>Coordinate plane and line</h1>
+
+<p class="lead">A point is a pair of numbers, a line is an equation of first degree. With this dictionary a question in geometry becomes a computation, and a computation becomes a picture. Here the dictionary is built one entry at a time, and for each entry you see why it is right.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>In the geometry of Chapter 7 each problem needs its own idea: a construction, two triangles to compare. In algebra the method is almost always the same, but there is nothing to see. Coordinates connect the two.</p>
+<p>In one direction, geometry becomes computation. In Chapter 7, showing that the three altitudes of a triangle pass through one point took a trick. With coordinates a computation of a few lines is enough (section 4.3). In the other direction, algebra becomes visible. A system of two linear equations has one solution, none, or infinitely many, and never two: they are two lines, and two lines can do nothing else.</p>
+<p>Where it is used later: conics (Chapter 9) are equations built with the distances of sections 1.2 and 4.1; transformations of graphs (Chapter 10) start from section 4.4; vectors and space (Chapter 14) add one coordinate; the derivative (Chapter 17) is a slope, the one of section 2.1.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP4}}">Chapter 4</a> you need equations, inequalities and linear systems. From <a href="{{CAP5}}">Chapter 5</a>, radicals. From <a href="{{CAP7}}">Chapter 7</a>, the angles formed by a transversal, the Pythagorean theorem and similar triangles. Then five questions. What counts is the reason.</p>
+<ol>
+  <li>Why is the distance between two points computed with a square root, and why does it not matter which of the two you start from?</li>
+  <li>Why is the slope of a line the same, whichever pair of points you use to compute it?</li>
+  <li>Why do the pairs that solve \(y = 2x + 1\) fill exactly a line, with no points extra and no points missing?</li>
+  <li>Why do two perpendicular lines have slopes whose product is \(-1\)?</li>
+  <li>In the formula for the distance from a point to a line, where does \(\sqrt{a^2 + b^2}\) come from?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 1.2, 2.1, 2.2, 2.7 and 4.1.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#coordinate">Coordinates</a></li>
+  <li><a href="#retta">The line</a></li>
+  <li><a href="#piu-rette">Several lines</a></li>
+  <li><a href="#usare">Using coordinates</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="coordinate">
+<h2><span class="n">1</span>Coordinates</h2>
+
+<h3><span class="n">1.1</span>Points and pairs of numbers</h3>
+<p>On a line, once the origin and the unit are chosen, a point is a number. In the plane you need two. Take two perpendicular number lines that cross at their zeros: the <strong>x-axis</strong> and the <strong>y-axis</strong>. The crossing point is the <strong>origin</strong> \(O\).</p>
+<p>Given a point \(P\), the vertical line through \(P\) cuts the x-axis in a single point, that is, in a number: it is the <strong>x-coordinate</strong> (or abscissa) of \(P\). The horizontal line through \(P\) cuts the y-axis at another number, the <strong>y-coordinate</strong> (or ordinate). Conversely, given two numbers, the vertical line drawn from the first and the horizontal line drawn from the second meet in one point and only one. So every point has its pair, and every pair has its point.</p>
+<figure>
+<!--FIG:condizioni-->
+<figcaption>The condition \(x = 4\) leaves a vertical line, the condition \(y = 2\) a horizontal line. Together they leave a single point. With the two numbers swapped you end up at a different point.</figcaption>
+</figure>
+<p>The plane is therefore the Cartesian product \(\mathbb{R} \times \mathbb{R}\) promised in Chapter 1, section 2.4: the grid of pairs, filled in until there are no holes. All the real numbers are needed. With fractions alone some points would be left out, for example the one on the x-axis at distance \(\sqrt{2}\) from the origin (Chapter 5, section 1.2).</p>
+<p>We write \(P(4, 2)\), with the x-coordinate first. When there are decimals, the two coordinates are separated by a semicolon, which avoids any confusion: \((1.5;\ 2)\).</p>
+<p>The axes divide the plane into four <strong>quadrants</strong>, numbered counterclockwise starting from the one where both coordinates are positive. Points on the axes belong to no quadrant.</p>
+
+<h3><span class="n">1.2</span>Distance</h3>
+<p>How far apart are \(A(-3, 1)\) and \(B(5, 7)\)? Coordinates measure only horizontally and vertically, while \(AB\) is slanted. But a slanted segment is the hypotenuse of a triangle with legs parallel to the axes.</p>
+<figure>
+<!--FIG:distanza-->
+<figcaption>The horizontal leg goes from \(-3\) to 5, the vertical one from 1 to 7.</figcaption>
+</figure>
+<p>The horizontal leg has length \(5 - (-3) = 8\), the vertical one \(7 - 1 = 6\). By the Pythagorean theorem (Chapter 7, section 4.2) \(AB = \sqrt{8^2 + 6^2} = 10\).</p>
+<p>With letters the legs are \(|x_B - x_A|\) and \(|y_B - y_A|\). In the formula the absolute values disappear: two opposite numbers have the same square. This is also why it does not matter which point you start from.</p>
+<div class="rule-box">
+  <p class="tag">Distance between two points</p>
+  \[ AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2} \]
+  <p>It is the Pythagorean theorem, with the legs measured along the axes.</p>
+</div>
+<p>If the two points have the same y-coordinate the triangle is flattened, but the formula still holds: what is left is \(\sqrt{(x_B - x_A)^2}\), that is, \(|x_B - x_A|\) (Chapter 5, section 2.1).</p>
+<p>Two warnings.</p>
+<ul>
+  <li><strong>The two axes need the same unit.</strong> If there are hours horizontally and euros vertically, the length of a slanted segment means nothing.</li>
+  <li><strong>It often pays to stop at the square.</strong> To find out whether a triangle is right, compare \(AB^2\), \(BC^2\) and \(CA^2\) (the converse of the Pythagorean theorem, Chapter 7, section 4.3); the square roots are not needed.</li>
+</ul>
+
+<h3><span class="n">1.3</span>The midpoint, and points that divide a segment</h3>
+<p>On the number line, to get halfway between \(a\) and \(b\) you start from \(a\) and cover half the way:</p>
+\[ a + \frac{b - a}{2} = \frac{a + b}{2} \]
+<p>It is the average. In the plane you do the same computation one axis at a time. This is allowed by the intercept theorem (Thales; Chapter 7, section 5.1): the vertical lines through the points of a segment are parallel, so they cut off on the x-axis pieces in the same ratio as those of the segment. The horizontal lines do the same on the y-axis.</p>
+<figure>
+<!--FIG:terzi-->
+<figcaption>\(AB\) divided into three equal parts. From \(A\) to \(B\) you move 6 horizontally and 3 vertically; each third of the segment corresponds to a third of 6 and a third of 3.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Midpoint</p>
+  \[ M\left(\frac{x_A + x_B}{2},\ \frac{y_A + y_B}{2}\right) \]
+  <p>The average of the x-coordinates and the average of the y-coordinates.</p>
+</div>
+<p>For a point at any other fraction \(t\) of the way from \(A\) to \(B\), start from \(A\) and add the fraction \(t\) of the displacement:</p>
+\[ \begin{aligned} x &= x_A + t\,(x_B - x_A) \\ y &= y_A + t\,(y_B - y_A) \end{aligned} \]
+<p>With \(t = 0\) you are at \(A\), with \(t = 1\) at \(B\), with \(t = \frac{1}{2}\) at the midpoint. In the figure \(A(1, 1)\) and \(B(7, 4)\): with \(t = \frac{1}{3}\) you find \((1 + 2,\ 1 + 1) = (3, 2)\). If \(t\) takes all values, including negative ones or ones greater than 1, you get all the points of the line \(AB\).</p>
+<p><strong>The centroid.</strong> In a triangle the centroid lies two thirds of the way along each median, starting from the vertex (Chapter 7, section 5.5). The median from \(A\) ends at the midpoint of \(BC\), so the x-coordinate of the centroid is</p>
+\[ \begin{aligned} & x_A + \frac{2}{3}\left(\frac{x_B + x_C}{2} - x_A\right) \\ &= \frac{x_A + x_B + x_C}{3} \end{aligned} \]
+<p>The result treats \(A\), \(B\) and \(C\) in the same way. Starting from \(B\) or from \(C\) you would therefore find the same point: this is another proof that the three medians meet.</p>
+
+<h3><span class="n">1.4</span>The area of a triangle from its coordinates</h3>
+<p>“Base times height divided by two” is awkward when the triangle sits at a slant: the base has to be computed, and the height is unknown. There is another way. Enclose the figure in a rectangle with sides parallel to the axes, and remove what is left over.</p>
+<p>Only the shape matters, not the position. To go from \(A\) to \(B\) you move \(a\) horizontally and \(b\) vertically; to go from \(A\) to \(C\), \(c\) and \(d\):</p>
+\[ \begin{aligned} a &= x_B - x_A & \quad b &= y_B - y_A \\ c &= x_C - x_A & \quad d &= y_C - y_A \end{aligned} \]
+<p>The triangle \(ABC\) is half of the parallelogram built on these two displacements.</p>
+<figure>
+<!--FIG:determinante-->
+<figcaption>The parallelogram sits in a rectangle with base \(a + c\) and height \(b + d\). What is left over is two triangles of area \(\frac{ab}{2}\), two of area \(\frac{cd}{2}\) and two rectangles of area \(bc\).</figcaption>
+</figure>
+\[ \begin{aligned} & (a + c)(b + d) - ab - cd - 2bc \\ &= ab + ad + bc + cd \\ &\quad - ab - cd - 2bc \\ &= ad - bc \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Area of a triangle</p>
+  \[ \text{Area} = \frac{1}{2}\,|ad - bc| \]
+  <p>where \((a, b)\) and \((c, d)\) are the displacements from one vertex to the other two.</p>
+</div>
+<p>The absolute value is needed because swapping \(B\) and \(C\) changes the sign of the number \(ad - bc\). It is positive when \(A\), \(B\), \(C\) follow one another counterclockwise, as in the figure.</p>
+<p><strong>Example.</strong> \(A(1, 1)\), \(B(6, 2)\), \(C(3, 5)\). The displacements are \((5, 1)\) and \((2, 4)\), so the area is \(\frac{1}{2}(5 \cdot 4 - 1 \cdot 2) = 9\).</p>
+<p>The figure covers the case where \(a, b, c, d\) are positive. The formula always holds, and the proof that does not depend on the drawing comes in section 4.1.</p>
+<p>The number \(ad - bc\) is the same one that decides whether a linear system has exactly one solution (Chapter 4, section 4.6). Here it says whether the triangle really exists: when it is zero, the area is zero.</p>
+<div class="rule-box">
+  <p class="tag">Three collinear points</p>
+  <p>\(A\), \(B\) and \(C\) lie on the same line <strong>if and only if</strong> \(ad - bc = 0\).</p>
+</div>
+<p>It is a test without divisions, so it also works when the points are stacked vertically.</p>
+
+<h3><span class="n">1.5</span>An equation describes a set of points</h3>
+<p>The condition \(x = 4\) is true for the points of one line and false for all the others. Every equation in \(x\) and \(y\) does the same: it splits the plane into the points that satisfy it and those that do not. The set of the former is called the <strong>graph</strong> of the equation.</p>
+<p>Take \(x^2 + y^2 = 25\). By section 1.2, \(x^2 + y^2\) is the square of the distance of \((x, y)\) from the origin. So the equation says “the point is at distance 5 from \(O\)”: it is a circle.</p>
+<figure class="narrow">
+<!--FIG:cerchio-->
+<figcaption>\((3, 4)\) lies on the circle, because \(9 + 16 = 25\). \((2, 3)\) does not: \(4 + 9 = 13\), and indeed it is closer to the origin.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Equation of a figure</p>
+  <p>An equation is <strong>the equation of a figure</strong> when two things hold:</p>
+  <p>1. every point of the figure satisfies the equation;</p>
+  <p>2. every point that satisfies the equation lies in the figure.</p>
+</div>
+<p>These are the two inclusions needed to say that two sets are equal (Chapter 1, section 2.3). One alone is not enough. All the points that satisfy \(y = \sqrt{25 - x^2}\) lie on the circle, but the point \((0, -5)\) of the circle does not satisfy it: it is the equation of the upper half.</p>
+<p>A graph is not always a single curve:</p>
+<ul>
+  <li>\(xy = 0\) gives the two axes together, because a product is zero when one of the factors is zero;</li>
+  <li>\(x^2 + y^2 = 0\) gives one point, the origin;</li>
+  <li>\(x^2 + y^2 = -1\) gives no points at all.</li>
+</ul>
+<p>It also matters where you look for the solutions. On the number line \(x = 4\) is a point. In the plane it is a line, because \(y\) is left free.</p>
+<p class="idea">To find out whether a point lies on a figure you do not need the drawing: substitute the coordinates into the equation.</p>
+</section>
