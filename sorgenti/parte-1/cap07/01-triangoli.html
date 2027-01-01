@@ -1,0 +1,228 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 7</p>
+<h1>Geometria euclidea del piano</h1>
+
+<p class="lead">A scuola la geometria arriva spesso come un elenco di formule. Qui è una catena: si accettano poche proprietà, e il resto si ricava, un teorema dall'altro. Le figure mostrano il meccanismo, i ragionamenti dicono perché non può andare diversamente.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Con il goniometro si scopre che gli angoli di <em>quel</em> triangolo disegnato sommano a circa 180°. Un teorema dice che sommano a 180° esatti in tutti i triangoli, compresi quelli che nessuno ha disegnato. La geometria permette di sapere una misura senza prenderla: l'altezza di una torre dalla sua ombra, la distanza di una nave da due angoli.</p>
+<p>È anche il posto migliore per imparare a dimostrare, perché ogni ragionamento ha una figura accanto. La figura suggerisce, ma non prova: disegna un caso solo, e il teorema parla di tutti.</p>
+<p>Dove si usa dopo: il teorema di Pitagora diventa la distanza tra due punti (Capitolo 8) e da lì l'equazione delle coniche (Capitolo 9). I triangoli simili e quelli con angoli di 45°, 30° e 60° sono la base della trigonometria (Capitolo 12). Rotazioni e omotetie diventano prodotti di numeri complessi (Capitolo 13). Perpendicolarità e aree passano allo spazio (Capitolo 14). L'area del settore circolare serve per un limite da cui dipendono le derivate di seno e coseno (Capitolo 16).</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Servono le proporzioni del <a href="{{CAP0}}">Capitolo 0</a>, i modi di dimostrare del <a href="{{CAP1}}">Capitolo 1</a> (parte 5: diretta, per assurdo, per casi), i prodotti notevoli del <a href="{{CAP2}}">Capitolo 2</a> e i radicali del <a href="{{CAP5}}">Capitolo 5</a>. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché in un triangolo con due lati uguali sono uguali anche due angoli?</li>
+  <li>Perché gli angoli di un triangolo sommano a 180°, e quale proprietà non dimostrata si sta usando?</li>
+  <li>Perché in un triangolo rettangolo \(a^2 + b^2 = c^2\)?</li>
+  <li>Perché due triangoli con gli stessi angoli hanno i lati proporzionali?</li>
+  <li>Perché un angolo alla circonferenza è la metà dell'angolo al centro?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.4, 2.2, 4.2, 5.2 e 6.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#triangoli">Triangoli</a></li>
+  <li><a href="#parallele">Parallele</a></li>
+  <li><a href="#quadrilateri">Quadrilateri</a></li>
+  <li><a href="#aree">Aree e teorema di Pitagora</a></li>
+  <li><a href="#similitudine">Similitudine</a></li>
+  <li><a href="#circonferenza">Circonferenza</a></li>
+  <li><a href="#movimenti">Movimenti</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="triangoli">
+<h2><span class="n">1</span>Triangoli</h2>
+
+<h3><span class="n">1.1</span>Da dove si parte</h3>
+<p>Ogni dimostrazione si appoggia su cose già dimostrate. Andando all'indietro si arriva a qualcosa che non ha niente sotto: gli <strong>assiomi</strong>, affermazioni che si accettano. Ciò che si ricava dagli assiomi è un <strong>teorema</strong>. Un assioma non è più sicuro di un teorema. È una scelta, e si giudica da quello che permette di costruire.</p>
+<div class="rule-box">
+  <p class="tag">Che cosa si assume in questo capitolo</p>
+  <ol>
+    <li><strong>Rette.</strong> Per due punti distinti passa una sola retta.</li>
+    <li><strong>Lunghezze.</strong> Ogni segmento ha una lunghezza. Se \(C\) sta tra \(A\) e \(B\), allora \(AB = AC + CB\). Su una semiretta c'è un solo punto a una data distanza dall'origine.</li>
+    <li><strong>Angoli.</strong> Ogni angolo ha una misura in gradi. L'angolo piatto misura 180°, e le misure di due angoli accostati si sommano. Da ciascuna parte di una semiretta, una sola semiretta forma con lei un angolo dato.</li>
+    <li><strong>Primo criterio.</strong> Due triangoli con due lati uguali e l'angolo compreso uguale hanno uguale tutto il resto (1.3).</li>
+    <li><strong>Parallele.</strong> Per un punto fuori da una retta passa una sola parallela a quella retta (2.1).</li>
+    <li><strong>Aree.</strong> Figure congruenti hanno la stessa area; se si taglia una figura in pezzi, le aree dei pezzi si sommano; il rettangolo ha area base per altezza (4.1).</li>
+  </ol>
+</div>
+<p>Le prime tre dicono che sappiamo usare riga, compasso e goniometro. Le ultime tre fanno il lavoro vero, e si commentano quando servono.</p>
+<figure>
+<!--FIG:mappa-->
+<figcaption>In giallo gli assiomi, in blu i teoremi. Una freccia dice «serve a dimostrare». Sono segnati solo i passaggi principali.</figcaption>
+</figure>
+<p>Una convenzione: \(AB\) indica il segmento e anche la sua lunghezza, \(\widehat{ABC}\) l'angolo di vertice \(B\) e anche la sua misura. Quindi \(AB = CD\) vuol dire che i due segmenti hanno la stessa lunghezza.</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Useremo senza commento i fatti di posizione: una retta che entra in un triangolo ne deve uscire, due circonferenze abbastanza vicine si tagliano. Un elenco completo di assiomi (Hilbert, 1899) contiene anche questi, e ne ha una ventina. Nella Parte III il piano si costruirà con le coordinate: allora tutti questi assiomi diventeranno teoremi.</p>
+</div>
+
+<h3><span class="n">1.2</span>Angoli</h3>
+<p>La misura di un angolo va da 0° a 180°. Quando servirà conteremo oltre, fino al giro completo, 360°. Un angolo di 90° è <strong>retto</strong>, sotto è <strong>acuto</strong>, sopra è <strong>ottuso</strong>. Due angoli sono <strong>complementari</strong> se sommano a 90°, <strong>supplementari</strong> se sommano a 180°.</p>
+<p>Due rette che si tagliano formano quattro angoli. Conoscendone uno si conoscono tutti.</p>
+<figure class="narrow">
+<!--FIG:opposti-->
+<figcaption>\(\alpha\) e \(\beta\) insieme riempiono un angolo piatto. Anche \(\beta\) e \(\gamma\), lungo l'altra retta.</figcaption>
+</figure>
+<p>Da \(\alpha + \beta = 180°\) e \(\gamma + \beta = 180°\) segue \(\alpha = 180° - \beta = \gamma\).</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Due angoli <strong>opposti al vertice</strong> sono uguali.</p>
+</div>
+<p>L'argomento è sempre lo stesso e tornerà spesso: due angoli che completano a 180° lo stesso angolo sono uguali.</p>
+<p>Se uno dei quattro angoli è retto, lo sono tutti: le rette si dicono <strong>perpendicolari</strong>, \(r \perp s\). Per l'assioma sugli angoli, in un punto di una retta c'è una sola perpendicolare.</p>
+
+<h3><span class="n">1.3</span>Triangoli congruenti: quanti dati bastano</h3>
+<p>Un triangolo ha sei misure, tre lati e tre angoli. Per farne ritagliare uno uguale a una persona al telefono bisogna dettargliele tutte?</p>
+<p>Due triangoli sono <strong>congruenti</strong> se hanno ordinatamente uguali i tre lati e i tre angoli: ritagliati, si sovrappongono. Si scrive \(ABC \cong DEF\), e l'ordine delle lettere conta: \(A\) corrisponde a \(D\), \(B\) a \(E\), \(C\) a \(F\). Dalla scritta si legge che \(AB = DE\), che \(\widehat{BAC} = \widehat{EDF}\), e così via.</p>
+<p>Al telefono bastano tre misure, se sono quelle giuste.</p>
+<figure class="wide">
+<!--FIG:criteri-->
+<figcaption>In blu i dati, tratteggiato il resto. Due lati e l'angolo compreso; un lato e i due angoli ai suoi estremi; tre lati. In ogni caso il triangolo si può chiudere in un modo solo.</figcaption>
+</figure>
+<p><strong>Primo criterio</strong> (due lati e l'angolo compreso). Fissati l'angolo e le lunghezze sui suoi due lati, gli estremi sono fissati, e il terzo lato è il segmento che li unisce. Perché allora metterlo tra gli assiomi? Perché l'argomento «li sovrappongo» suppone che una figura si possa spostare senza che si deformi, ed è proprio questo che il criterio afferma. Euclide spostava i triangoli; Hilbert si accorse che era un'ipotesi in più, e la scrisse.</p>
+<p><strong>Secondo criterio</strong> (un lato e i due angoli ai suoi estremi). Si dimostra per assurdo. Siano \(AB = DE\), \(\widehat{BAC} = \widehat{EDF}\) e \(\widehat{ABC} = \widehat{DEF}\).</p>
+<figure>
+<!--FIG:ala-->
+<figcaption>Se \(AC\) fosse più lungo di \(DF\), il triangolo giallo sarebbe congruente a \(DEF\), e l'angolo in \(B\) avrebbe due misure diverse.</figcaption>
+</figure>
+<ol>
+  <li>Se \(AC = DF\), vale il primo criterio e i triangoli sono congruenti.</li>
+  <li>Supponiamo che uno dei due sia più lungo, per esempio \(AC\). Prendiamo su \(AC\) il punto \(G\) con \(AG = DF\).</li>
+  <li>\(ABG\) e \(DEF\) hanno due lati e l'angolo compreso uguali, quindi \(\widehat{ABG} = \widehat{DEF} = \widehat{ABC}\).</li>
+  <li>Ma \(G\) sta tra \(A\) e \(C\), quindi \(\widehat{ABG}\) è solo una parte di \(\widehat{ABC}\). Contraddizione: resta il caso 1.</li>
+</ol>
+<p><strong>Terzo criterio</strong> (tre lati). Serve il triangolo isoscele: la dimostrazione è alla fine del prossimo paragrafo.</p>
+<div class="rule-box">
+  <p class="tag">Criteri di congruenza</p>
+  <p>Due triangoli sono congruenti se hanno ordinatamente uguali:</p>
+  <ol>
+    <li>due lati e l'angolo <strong>compreso</strong>;</li>
+    <li>un lato e i due angoli ai suoi estremi;</li>
+    <li>i tre lati.</li>
+  </ol>
+</div>
+<p>Altre terne non bastano.</p>
+<figure class="wide">
+<!--FIG:non_bastano-->
+<figcaption>A sinistra: stessi tre angoli, grandezze diverse. A destra: l'angolo di 35° in \(A\), \(AB = 7\) e il lato opposto all'angolo lungo 5. L'arco di centro \(B\) taglia l'altra semiretta in due punti, e i triangoli possibili sono due.</figcaption>
+</figure>
+<p>Tre angoli danno la forma ma non la grandezza (parte 5). Due lati e un angolo <em>non</em> compreso possono dare due triangoli diversi: per questo nel primo criterio la parola «compreso» è essenziale.</p>
+
+<h3><span class="n">1.4</span>Il triangolo isoscele</h3>
+<p>Un triangolo è <strong>isoscele</strong> se ha due lati uguali. Gli angoli opposti a quei lati sono uguali. Per vedere perché, confrontiamo il triangolo con sé stesso letto alla rovescia.</p>
+<figure>
+<!--FIG:isoscele-->
+<figcaption>Il triangolo e la sua copia girata sul dorso. Con \(AB = AC\) la copia combacia con l'originale, e \(C\) finisce al posto di \(B\).</figcaption>
+</figure>
+<p>\(ABC\) e \(ACB\) hanno \(AB = AC\), \(AC = AB\) e l'angolo compreso in comune. Per il primo criterio \(ABC \cong ACB\). Le lettere dicono chi corrisponde a chi: l'angolo in \(B\) a quello in \(C\). Quindi sono uguali.</p>
+<p>Il viceversa si ottiene allo stesso modo. Se \(\widehat{ABC} = \widehat{ACB}\), i triangoli \(ABC\) e \(ACB\) hanno il lato \(BC\) in comune e i due angoli ai suoi estremi uguali. Per il secondo criterio sono congruenti, e \(AB = AC\).</p>
+<div class="rule-box">
+  <p class="tag">Triangolo isoscele</p>
+  <p>Due lati sono uguali <strong>se e solo se</strong> sono uguali gli angoli opposti.</p>
+</div>
+<p>Un triangolo <strong>equilatero</strong> è isoscele in tre modi, quindi ha i tre angoli uguali.</p>
+<p>Tracciamo ora la semiretta che divide a metà l'angolo in \(A\), fino a \(D\) sulla base. \(ABD\) e \(ACD\) hanno \(AB = AC\), \(AD\) in comune e l'angolo compreso uguale: sono congruenti. Allora \(BD = DC\), e i due angoli in \(D\) sono uguali. Poiché insieme fanno 180°, ognuno è di 90°.</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>In un triangolo isoscele la semiretta che divide a metà l'angolo tra i lati uguali taglia la base nel suo punto medio, e ad angolo retto.</p>
+</div>
+<p><strong>Dimostrazione del terzo criterio.</strong> Idea: incollare i due triangoli lungo un lato e guardare i triangoli isosceli che si formano.</p>
+<figure class="narrow">
+<!--FIG:terzo_criterio-->
+<figcaption>In blu \(ABC\), in giallo la copia dell'altro triangolo, ribaltata sotto \(BC\). Il segmento \(AD\) crea due triangoli isosceli, \(ABD\) e \(ACD\).</figcaption>
+</figure>
+<ol>
+  <li>Dei due triangoli con i lati uguali, il primo è \(ABC\). Dall'altra parte di \(BC\) costruiamo una copia del secondo, \(DBC\), con \(DB = AB\) e \(DC = AC\).</li>
+  <li>\(ABD\) è isoscele: i suoi angoli in \(A\) e in \(D\) sono uguali. Lo stesso vale per \(ACD\).</li>
+  <li>Sommando, \(\widehat{BAC} = \widehat{BDC}\).</li>
+  <li>\(ABC\) e \(DBC\) hanno ora due lati e l'angolo compreso uguali: sono congruenti.</li>
+</ol>
+<p>Se \(AD\) passa fuori dal segmento \(BC\), nel passo 3 gli angoli si sottraggono invece di sommarsi. Se passa per \(B\) o per \(C\), basta uno dei due triangoli isosceli.</p>
+<p>Il terzo criterio dice che tre aste avvitate alle estremità non si deformano. Quattro aste invece sì: per questo nei tralicci si vedono triangoli.</p>
+
+<h3><span class="n">1.5</span>Mediana, altezza, bisettrice, asse</h3>
+<figure>
+<!--FIG:quattro_segmenti-->
+<figcaption>Dallo stesso vertice \(A\): l'altezza \(AH\), la bisettrice \(AK\), la mediana \(AM\). L'asse di \(BC\) passa per \(M\), ma in generale non per \(A\).</figcaption>
+</figure>
+<ul>
+  <li><strong>Mediana:</strong> unisce un vertice al punto medio del lato opposto.</li>
+  <li><strong>Altezza:</strong> va da un vertice alla retta del lato opposto, perpendicolarmente. In un triangolo con un angolo ottuso può cadere fuori.</li>
+  <li><strong>Bisettrice:</strong> divide un angolo in due parti uguali.</li>
+  <li><strong>Asse</strong> di un segmento: la perpendicolare nel suo punto medio.</li>
+</ul>
+<p>Il teorema del paragrafo 1.4 dice che in un triangolo isoscele, rispetto alla base, le quattro coincidono.</p>
+<p>Asse e bisettrice hanno una seconda descrizione, con le distanze. È quella che si usa di più.</p>
+<figure class="wide">
+<!--FIG:asse_bisettrice-->
+<figcaption>A sinistra: \(P\) è sull'asse, e dista ugualmente da \(A\) e da \(B\). A destra: \(P\) è sulla bisettrice, e dista ugualmente dai due lati.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Teorema dell'asse</p>
+  <p>Un punto \(P\) sta sull'asse di \(AB\) <strong>se e solo se</strong> \(PA = PB\).</p>
+</div>
+<ul>
+  <li><strong>Se \(P\) sta sull'asse:</strong> \(PMA\) e \(PMB\) hanno \(PM\) in comune, \(MA = MB\) e un angolo retto compreso. Sono congruenti, quindi \(PA = PB\).</li>
+  <li><strong>Se \(PA = PB\):</strong> \(PAB\) è isoscele, e la bisettrice da \(P\) taglia \(AB\) nel punto medio, ad angolo retto. È l'asse, e \(P\) ci sta sopra. (Se \(P\) sta su \(AB\), è il punto medio.)</li>
+</ul>
+<p>Per la bisettrice serve la <strong>distanza di un punto da una retta</strong>: la lunghezza del segmento perpendicolare. Si può dire «la» distanza solo se la perpendicolare esiste ed è una sola.</p>
+<figure class="narrow">
+<!--FIG:perpendicolare_unica-->
+<figcaption>\(P'\) è il ribaltato di \(P\) rispetto alla retta. Il segmento \(PP'\) la taglia ad angolo retto.</figcaption>
+</figure>
+<ol>
+  <li><strong>Esiste.</strong> Si prende \(A\) sulla retta e, dall'altra parte, il punto \(P'\) con \(AP' = AP\) e lo stesso angolo rispetto alla retta. Il segmento \(PP'\) taglia la retta in \(H\). \(APH\) e \(AP'H\) sono congruenti (primo criterio), quindi i due angoli in \(H\) sono uguali. Sommano a 180°, quindi sono retti. (Se \(H\) cade proprio in \(A\), la perpendicolare è \(PA\).)</li>
+  <li><strong>È una sola.</strong> Supponiamo che anche \(PK\) sia perpendicolare, con \(K\) diverso da \(H\). \(KHP\) e \(KHP'\) sono congruenti (primo criterio, angolo retto in \(H\)), quindi anche \(\widehat{HKP'}\) è retto. Allora \(P\), \(K\), \(P'\) sono allineati, e la retta per \(P\) e \(P'\) taglierebbe l'altra in due punti, \(H\) e \(K\). Per due punti passa una sola retta: contraddizione.</li>
+</ol>
+<div class="rule-box">
+  <p class="tag">Teorema della bisettrice, prima forma</p>
+  <p>Un punto \(P\) interno a un angolo sta sulla bisettrice <strong>se e solo se</strong> ha la stessa distanza dai due lati.</p>
+</div>
+<ul>
+  <li><strong>Se \(P\) sta sulla bisettrice:</strong> sia \(H\) il piede della perpendicolare a un lato. Sull'altro lato prendiamo \(K\) con \(OK = OH\). \(OPH\) e \(OPK\) sono congruenti (primo criterio). Quindi in \(K\) l'angolo è retto, \(PK\) è la distanza dall'altro lato, e \(PK = PH\).</li>
+  <li><strong>Se \(PH = PK\):</strong> \(PHK\) è isoscele, con gli angoli in \(H\) e \(K\) uguali. Togliendoli dai due angoli retti, restano uguali gli angoli in \(H\) e \(K\) di \(OHK\): quindi \(OH = OK\). \(OPH\) e \(OPK\) hanno i tre lati uguali, e gli angoli in \(O\) sono uguali.</li>
+</ul>
+<p>Da questi due teoremi, nel paragrafo 6.6, nasceranno la circonferenza che passa per i vertici di un triangolo e quella che ne tocca i lati.</p>
+
+<h3><span class="n">1.6</span>Angolo esterno e disuguaglianza triangolare</h3>
+<p>Prolungando un lato di un triangolo si forma un <strong>angolo esterno</strong>, supplementare dell'angolo interno vicino. Quanto è grande rispetto agli altri due?</p>
+<figure>
+<!--FIG:esterno-->
+<figcaption>\(M\) è il punto medio di \(AC\), e \(BM\) è prolungato di altrettanto fino a \(D\). L'angolo in \(A\) si ricopia in \(C\), dentro l'angolo esterno.</figcaption>
+</figure>
+<p>\(ABM\) e \(CDM\) hanno \(AM = MC\), \(BM = MD\) e gli angoli in \(M\) opposti al vertice: sono congruenti. Quindi \(\widehat{MCD} = \widehat{BAC}\). Ma \(\widehat{MCD}\) è solo una parte dell'angolo esterno. Per l'angolo in \(B\) si ripete tutto con il punto medio di \(BC\) e con l'altro angolo esterno in \(C\), che è uguale al primo perché opposto al vertice.</p>
+<div class="rule-box">
+  <p class="tag">Angolo esterno</p>
+  <p>Un angolo esterno è maggiore di ciascuno dei due angoli interni non vicini.</p>
+</div>
+<p>Nel paragrafo 2.2 troveremo quanto vale di preciso. Questa forma più debole serve subito, e non usa le parallele.</p>
+<p><strong>Al lato maggiore sta di fronte l'angolo maggiore.</strong> Sia \(AC &gt; AB\).</p>
+<figure class="wide">
+<!--FIG:lato_maggiore-->
+<figcaption>A sinistra: su \(AC\) si riporta \(AD = AB\). A destra: si prolunga \(BA\) di \(AD = AC\), così \(BD\) è la somma dei due lati.</figcaption>
+</figure>
+<p>Prendiamo \(D\) su \(AC\) con \(AD = AB\). Nel triangolo isoscele \(ABD\) i due angoli gialli sono uguali. Quello in \(D\) è esterno al triangolo \(DBC\), quindi è maggiore dell'angolo in \(C\). Quello in \(B\) è una parte di \(\widehat{ABC}\). Quindi \(\widehat{ABC} &gt; \widehat{ACB}\).</p>
+<p>Vale anche il viceversa, per esclusione. Se \(\widehat{ABC} &gt; \widehat{ACB}\), non può essere \(AC = AB\), che darebbe angoli uguali, né \(AC &lt; AB\), che darebbe la disuguaglianza opposta. Resta \(AC &gt; AB\).</p>
+<p><strong>Un lato è più corto della somma degli altri due.</strong> Prolunghiamo \(BA\) fino a \(D\) con \(AD = AC\), nella figura di destra. Allora \(BD = AB + AC\). In \(ACD\), isoscele, i due angoli gialli sono uguali, e quello in \(C\) è una parte di \(\widehat{BCD}\). Nel triangolo \(BCD\), dunque, l'angolo in \(C\) è maggiore di quello in \(D\), e di fronte ha un lato maggiore: \(BD &gt; BC\).</p>
+<div class="rule-box">
+  <p class="tag">Lati e angoli</p>
+  <ul>
+    <li>A lato maggiore sta opposto angolo maggiore, e viceversa.</li>
+    <li>\(BC &lt; AB + AC\): <strong>disuguaglianza triangolare</strong>.</li>
+  </ul>
+</div>
+<p>Portando un lato dall'altra parte si vede che ogni lato è anche maggiore della differenza degli altri due. Con due lati di 5 e 8, il terzo sta tra 3 e 13.</p>
+<p>Con lati 3, 4 e 8 il triangolo non si chiude: i due lati corti, stesi sul lungo, non si toccano. Quando invece ogni misura è minore della somma delle altre due il triangolo esiste, e lo conferma il calcolo del paragrafo 4.6.</p>
+<p>Un'ultima conseguenza. In un triangolo con un angolo retto anche l'esterno accanto è retto, ed è maggiore degli altri due angoli: quindi sono acuti, e il lato di fronte all'angolo retto è il più lungo. Perciò <strong>la perpendicolare è il cammino più breve da un punto a una retta</strong>. È il motivo per cui la si chiama distanza.</p>
+</section>

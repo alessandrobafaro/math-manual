@@ -1,0 +1,261 @@
+<section id="circonferenza">
+<h2><span class="n">6</span>Circonferenza</h2>
+
+<h3><span class="n">6.1</span>Corde, e la circonferenza per tre punti</h3>
+<p>La <strong>circonferenza</strong> di centro \(O\) e raggio \(r\) è l'insieme dei punti che distano \(r\) da \(O\). Il <strong>cerchio</strong> è la parte di piano che racchiude. Una <strong>corda</strong> unisce due punti della circonferenza; se passa per il centro è un <strong>diametro</strong>. Due punti dividono la circonferenza in due <strong>archi</strong>.</p>
+<p>Ogni figura con un centro e una corda contiene un triangolo isoscele, perché due raggi sono uguali. Da qui viene quasi tutto.</p>
+<figure class="wide">
+<!--FIG:corde-->
+<figcaption>A sinistra: metà corda, distanza dal centro e raggio formano un triangolo rettangolo. A destra: il centro sta sull'asse di ogni corda, quindi dove due assi si tagliano.</figcaption>
+</figure>
+<p>Sia \(AB\) una corda. \(OA = OB\), quindi \(O\) sta sull'asse di \(AB\) (1.5): <strong>la perpendicolare dal centro taglia la corda a metà</strong>. Se \(d\) è la distanza della corda dal centro, Pitagora dà</p>
+\[ \left(\frac{AB}{2}\right)^2 + d^2 = r^2 \]
+<p>Si legge che corde alla stessa distanza dal centro sono uguali, e viceversa; che più la corda è vicina al centro più è lunga; che la più lunga è il diametro, con \(d = 0\). In una circonferenza di raggio 13 una corda a distanza 5 misura \(2\sqrt{169 - 25} = 24\).</p>
+<p><strong>Quante circonferenze passano per dei punti dati?</strong> Per due punti \(A\) e \(B\) infinite: ogni punto dell'asse può fare da centro. Per tre punti non allineati il centro deve stare sull'asse di \(AB\) e su quello di \(BC\). I due assi si incontrano: se fossero paralleli, anche \(AB\) e \(BC\), perpendicolari a loro, avrebbero la stessa direzione, e \(A\), \(B\), \(C\) sarebbero allineati. Il punto d'incontro è uno solo, e da lì \(OA = OB = OC\).</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Per tre punti non allineati passa <strong>una e una sola</strong> circonferenza.</p>
+</div>
+<p>Se invece i tre punti sono allineati gli assi sono paralleli, e il centro non c'è. Quindi una retta non può avere tre punti in comune con una circonferenza: al massimo due.</p>
+
+<h3><span class="n">6.2</span>Tangenti</h3>
+<p>Sia \(d\) la distanza di una retta dal centro, e \(H\) il piede della perpendicolare. \(H\) è il punto della retta più vicino al centro (1.6). Confrontando \(d\) con \(r\) si hanno tre casi.</p>
+<ul>
+  <li>\(d &gt; r\): tutti i punti della retta sono troppo lontani. Nessun punto in comune.</li>
+  <li>\(d &lt; r\): due punti in comune, uno per parte rispetto ad \(H\), a distanza \(\sqrt{r^2 - d^2}\). La retta è <strong>secante</strong>.</li>
+  <li>\(d = r\): \(H\) è sulla circonferenza, tutti gli altri punti sono più lontani, quindi fuori. Un solo punto in comune: la retta è <strong>tangente</strong>.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Tangente</p>
+  <p>Una retta è tangente in un punto \(T\) della circonferenza <strong>se e solo se</strong> è perpendicolare al raggio \(OT\) in \(T\).</p>
+</div>
+<p>Da un punto esterno \(P\) si possono tracciare due tangenti.</p>
+<figure>
+<!--FIG:tangenti-->
+<figcaption>I triangoli \(OTP\) e \(OSP\) sono rettangoli, con l'ipotenusa \(OP\) in comune e un cateto uguale al raggio.</figcaption>
+</figure>
+<p>\(OTP\) e \(OSP\) hanno uguali ipotenusa e un cateto: sono congruenti (2.3). Quindi <strong>i due segmenti di tangente sono uguali</strong>, \(PT = PS\), e \(PO\) è la bisettrice dell'angolo in \(P\). La lunghezza viene da Pitagora: \(PT = \sqrt{PO^2 - r^2}\).</p>
+<p>Allo stesso modo si confrontano due circonferenze di raggi \(r\) e \(s\), con i centri a distanza \(d\). Se si tagliano in un punto fuori dalla retta dei centri, c'è un triangolo di lati \(r\), \(s\), \(d\): quindi \(d\) sta tra la differenza e la somma dei raggi. Se \(d = r + s\) si toccano da fuori, se \(d\) è uguale alla differenza da dentro. In questi due casi il punto di contatto è allineato con i centri.</p>
+
+<h3><span class="n">6.3</span>Angoli al centro e alla circonferenza</h3>
+<p>Da due punti \(A\) e \(B\) di una circonferenza partono due segmenti verso un punto \(V\), anche lui sulla circonferenza. \(\widehat{AVB}\) è un <strong>angolo alla circonferenza</strong>. Se invece il vertice è \(O\) si ha un <strong>angolo al centro</strong>. Consideriamo quello che comprende lo stesso arco, quello che non contiene \(V\): può anche superare 180°.</p>
+<figure class="wide">
+<!--FIG:tre_casi-->
+<figcaption>Tre posizioni del centro. Nella prima un lato passa per \(O\). Le altre due si riducono a quella tracciando il diametro da \(V\): una somma e una differenza.</figcaption>
+</figure>
+<ol>
+  <li><strong>Un lato passa per il centro.</strong> \(OVA\) è isoscele, con due raggi per lati: gli angoli in \(V\) e in \(A\) sono uguali. L'angolo \(\widehat{AOB}\) è esterno a questo triangolo, quindi è la somma dei due (2.2): il doppio dell'angolo in \(V\).</li>
+  <li><strong>Il centro è dentro l'angolo.</strong> Il diametro da \(V\) divide entrambi gli angoli in due parti. Per ogni parte vale il caso 1, e le parti si sommano.</li>
+  <li><strong>Il centro è fuori.</strong> Il diametro da \(V\) dà due angoli del caso 1, uno più grande e uno più piccolo. Si sottraggono.</li>
+</ol>
+<div class="rule-box">
+  <p class="tag">Teorema dell'angolo alla circonferenza</p>
+  <p>Un angolo alla circonferenza è <strong>la metà</strong> dell'angolo al centro che comprende lo stesso arco.</p>
+</div>
+<p>Il risultato non dipende da dove sta \(V\). Ne seguono tre fatti, che si usano più del teorema.</p>
+<figure class="wide">
+<!--FIG:conseguenze_angolo-->
+<figcaption>Da sinistra: tre angoli sullo stesso arco; un angolo in una semicirconferenza; l'angolo tra una corda e la tangente.</figcaption>
+</figure>
+<ul>
+  <li><strong>Angoli che comprendono lo stesso arco sono uguali</strong>, perché sono tutti la metà dello stesso angolo al centro.</li>
+  <li><strong>Un angolo che comprende una semicirconferenza è retto</strong>: metà di 180°. Vale anche il viceversa: se \(\widehat{AVB}\) è retto, la mediana da \(V\) è metà dell'ipotenusa \(AB\) (3.2), quindi \(V\) sta sulla circonferenza di diametro \(AB\).</li>
+  <li><strong>L'angolo tra la tangente in \(A\) e una corda \(AB\)</strong> è uguale agli angoli alla circonferenza sull'arco che racchiude. Infatti, se \(\widehat{OAB} = \varepsilon\), l'angolo con la tangente è \(90° - \varepsilon\). Il triangolo \(OAB\) è isoscele, quindi \(\widehat{AOB} = 180° - 2\varepsilon\): proprio il doppio. L'angolo dall'altra parte della corda è supplementare, e corrisponde all'altro arco.</li>
+</ul>
+<p>Il secondo fatto dà la costruzione delle tangenti da un punto \(P\): la circonferenza di diametro \(PO\) taglia quella data in \(T\) e \(S\). Gli angoli in \(T\) e \(S\) comprendono una semicirconferenza, quindi sono retti, e \(PT\), \(PS\) sono perpendicolari ai raggi.</p>
+
+<h3><span class="n">6.4</span>Quadrilateri inscritti e circoscritti</h3>
+<p>Un poligono è <strong>inscritto</strong> in una circonferenza se ha tutti i vertici su di essa, <strong>circoscritto</strong> se tutti i suoi lati le sono tangenti. Un triangolo si può sempre inscrivere (6.1). Un quadrilatero di solito no: la circonferenza per tre vertici non passa per il quarto.</p>
+<figure class="wide">
+<!--FIG:quadrilateri_cerchio-->
+<figcaption>A sinistra: gli angoli in \(B\) e in \(D\) comprendono due archi che insieme fanno il giro. A destra: segmenti dello stesso colore sono uguali, perché tangenti dallo stesso punto.</figcaption>
+</figure>
+<p><strong>Inscritto.</strong> Gli angoli in \(B\) e in \(D\) sono la metà di due angoli al centro che insieme fanno 360°. Quindi sommano a 180°.</p>
+<p>Viceversa, supponiamo che in \(ABCD\) gli angoli in \(B\) e \(D\) sommino a 180°, e tracciamo la circonferenza per \(A\), \(B\), \(C\). La semiretta \(AD\) la taglia ancora in un punto \(D'\). (Se non rientrasse nel cerchio, \(\widehat{CAD}\) sarebbe almeno grande come l'angolo tra corda e tangente, cioè come quello in \(B\); con quello in \(D\) farebbe già 180° nel triangolo \(ACD\), che è impossibile.) \(ABCD'\) è inscritto, quindi l'angolo in \(D'\) è supplementare di quello in \(B\), cioè uguale a quello in \(D\). Se \(D\) e \(D'\) fossero diversi, le rette \(DC\) e \(D'C\) formerebbero con \(AD\) angoli corrispondenti uguali, e sarebbero parallele. Ma passano entrambe per \(C\). Quindi \(D = D'\).</p>
+<p><strong>Circoscritto.</strong> Da ogni vertice partono due segmenti di tangente uguali. Sommando due lati opposti si prende un segmento per ogni vertice, e lo stesso con gli altri due lati.</p>
+<div class="rule-box">
+  <p class="tag">Quadrilateri e circonferenze</p>
+  <ul>
+    <li>Un quadrilatero convesso si può inscrivere <strong>se e solo se</strong> gli angoli opposti sono supplementari.</li>
+    <li>In un quadrilatero circoscritto le somme dei lati opposti sono uguali: \(AB + CD = BC + DA\).</li>
+  </ul>
+</div>
+<p>Un rettangolo si può sempre inscrivere, un parallelogramma che non è rettangolo mai. Anche la seconda frase si può rovesciare. Non lo dimostriamo, perché non verrà usato.</p>
+
+<h3><span class="n">6.5</span>Corde, secanti e tangenti</h3>
+<p>Per un punto \(P\) passano molte rette che tagliano una circonferenza. I due segmenti che si formano cambiano con la retta. Il loro prodotto no.</p>
+<figure class="wide">
+<!--FIG:potenza-->
+<figcaption>Il punto \(P\) è dentro, a sinistra, e fuori, a destra. I triangoli \(PAD\) e \(PCB\) sono simili in tutti e due i casi.</figcaption>
+</figure>
+<p>Le stesse parole valgono per entrambe le figure. \(PAD\) e \(PCB\) hanno l'angolo in \(P\) uguale: opposto al vertice nella prima, in comune nella seconda. L'angolo in \(D\) è uguale a quello in \(B\), perché comprendono lo stesso arco \(AC\). Per il primo criterio sono simili, e le lettere in ordine danno</p>
+\[ \frac{PA}{PC} = \frac{PD}{PB} \]
+<p>cioè \(PA \cdot PB = PC \cdot PD\).</p>
+<p>Se la seconda retta è tangente in \(T\), i punti \(C\) e \(D\) si riducono a uno. \(PAT\) e \(PTB\) hanno l'angolo in \(P\) in comune, e \(\widehat{PTA} = \widehat{PBT}\) per il teorema sull'angolo tra corda e tangente (6.3). Sono simili: \(\frac{PA}{PT} = \frac{PT}{PB}\).</p>
+<div class="rule-box">
+  <p class="tag">Teorema delle corde, delle secanti e della tangente</p>
+  <p>Se due rette per \(P\) tagliano la circonferenza in \(A\), \(B\) e in \(C\), \(D\):</p>
+  \[ PA \cdot PB = PC \cdot PD \]
+  <p>Se \(P\) è esterno e \(PT\) è tangente: \(PA \cdot PB = PT^2\).</p>
+</div>
+<p>Quanto vale questo prodotto? Si può calcolare con la retta più comoda, quella che passa per il centro. Se \(P\) dista \(d\) da \(O\) ed è esterno, i segmenti sono \(d - r\) e \(d + r\): il prodotto è \(d^2 - r^2\), che è \(PT^2\) per Pitagora. Se è interno sono \(r - d\) e \(r + d\), e il prodotto è \(r^2 - d^2\).</p>
+<p>Se una corda è divisa da \(P\) in parti lunghe 3 e 8, e un'altra corda per \(P\) ha una parte lunga 4, la parte che manca è \(24 : 4 = 6\).</p>
+
+<h3><span class="n">6.6</span>I punti notevoli di un triangolo</h3>
+<p>In ogni triangolo i tre assi, le tre bisettrici, le tre mediane e le tre altezze si incontrano in un punto. Per le mediane lo sappiamo (5.5).</p>
+<figure>
+<!--FIG:punti_notevoli-->
+<figcaption>Lo stesso triangolo quattro volte. Circocentro \(O\), incentro \(I\), baricentro \(G\), ortocentro \(H\).</figcaption>
+</figure>
+<p><strong>Assi: il circocentro \(O\).</strong> Il punto comune agli assi di \(AB\) e \(BC\) ha \(OA = OB = OC\). Allora \(OA = OC\), quindi sta anche sul terzo asse. È il centro della circonferenza <strong>circoscritta</strong>.</p>
+<p><strong>Bisettrici: l'incentro \(I\).</strong> Il punto comune alle bisettrici in \(A\) e in \(B\) ha la stessa distanza da \(AB\) e \(AC\), e la stessa da \(AB\) e \(BC\). Quindi dista ugualmente da \(AC\) e \(BC\), e sta anche sulla terza bisettrice. È il centro della circonferenza <strong>inscritta</strong>, tangente ai tre lati.</p>
+<p><strong>Altezze: l'ortocentro \(H\).</strong> Il trucco è vedere le altezze come assi di un triangolo più grande.</p>
+<figure class="narrow">
+<!--FIG:ortocentro-->
+<figcaption>Per ogni vertice si traccia la parallela al lato opposto. \(A\), \(B\), \(C\) diventano i punti medi dei lati del triangolo grande.</figcaption>
+</figure>
+<p>Per ogni vertice tracciamo la parallela al lato opposto. Si formano un triangolo più grande e tre parallelogrammi. In due di questi \(BC\) è opposto a un segmento della retta per \(A\), uno per parte: i due segmenti sono uguali a \(BC\), e \(A\) è il punto medio del lato grande. L'altezza da \(A\) è perpendicolare a \(BC\), quindi alla sua parallela, e passa per il punto medio: è l'asse del lato grande. Lo stesso vale per le altre. I tre assi del triangolo grande si incontrano, quindi si incontrano le tre altezze.</p>
+<p>Incentro e baricentro stanno sempre dentro. Circocentro e ortocentro no: in un triangolo ottusangolo cadono fuori, e in uno rettangolo sono il punto medio dell'ipotenusa e il vertice dell'angolo retto.</p>
+<p><strong>I raggi delle due circonferenze.</strong> Unendo \(I\) ai vertici, il triangolo si divide in tre triangoli di altezza \(r\) e basi \(a\), \(b\), \(c\). Quindi \(S = \frac{r(a + b + c)}{2} = r \cdot p\), con \(p\) semiperimetro.</p>
+<p>Per la circonferenza circoscritta, di raggio \(R\), tracciamo l'altezza \(AH\) e il diametro \(AD\).</p>
+<figure class="narrow">
+<!--FIG:raggio_circoscritta-->
+<figcaption>\(ABH\) e \(ADC\) hanno un angolo retto, e gli angoli in \(B\) e in \(D\) comprendono lo stesso arco.</figcaption>
+</figure>
+<p>\(ABH\) è rettangolo in \(H\). \(ADC\) è rettangolo in \(C\), perché \(AD\) è un diametro. Gli angoli in \(B\) e in \(D\) comprendono l'arco \(AC\), quindi sono uguali (se l'angolo in \(B\) è ottuso, \(H\) cade fuori e l'angolo uguale è il suo supplementare). I triangoli sono simili: \(\frac{AB}{AD} = \frac{AH}{AC}\). Con \(AB = c\), \(AC = b\), \(AD = 2R\) si ha \(bc = 2R \cdot AH\). Moltiplicando per \(a\), e ricordando che \(a \cdot AH = 2S\):</p>
+\[ abc = 4RS \]
+<div class="rule-box">
+  <p class="tag">Raggi</p>
+  <p>Circonferenza inscritta: \(r = \dfrac{S}{p}\). Circonferenza circoscritta: \(R = \dfrac{abc}{4S}\).</p>
+</div>
+<p>Nel triangolo 13, 14, 15 del paragrafo 4.6: \(r = 84 : 21 = 4\) e \(R = \frac{2730}{336} = 8{,}125\).</p>
+
+<h3><span class="n">6.7</span>Lunghezza, area e \(\pi\)</h3>
+<p>Perché il rapporto tra circonferenza e diametro è lo stesso per una moneta e per una piazza? In due circonferenze di raggi diversi inscriviamo un poligono regolare di \(n\) lati. I triangoli con vertice nel centro hanno due lati nel rapporto dei raggi e lo stesso angolo al centro, \(\frac{360°}{n}\): sono simili. Quindi il rapporto tra perimetro e diametro è lo stesso nelle due figure, per ogni \(n\). Aumentando \(n\) i perimetri si avvicinano alla lunghezza della circonferenza, e il rapporto a cui tendono è lo stesso per tutte. Si chiama \(\pi\).</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  \[ \pi = \frac{\text{circonferenza}}{\text{diametro}}, \qquad C = 2\pi r \]
+</div>
+<p><strong>Quanto vale?</strong> Prendiamo \(r = 1\). Il lato dell'esagono inscritto è 1 (6.8). Per passare da \(n\) lati a \(2n\) si divide a metà ogni arco.</p>
+<figure>
+<!--FIG:raddoppio-->
+<figcaption>\(s\) è il lato del poligono di \(n\) lati, \(t\) quello del poligono di \(2n\) lati, \(m\) la distanza del lato \(s\) dal centro.</figcaption>
+</figure>
+<p>Per Pitagora \(m^2 = 1 - \frac{s^2}{4}\), e poi</p>
+\[ \begin{aligned} t^2 &= \frac{s^2}{4} + (1 - m)^2 \\ &= \frac{s^2}{4} + 1 - 2m + m^2 \\ &= 2 - 2m = 2 - \sqrt{4 - s^2} \end{aligned} \]
+<p>Partendo da \(s = 1\) e ripetendo, si ottiene il perimetro diviso per il diametro. L'ultima colonna è lo stesso rapporto per il poligono circoscritto, che è più lungo della circonferenza: si divide per \(m\), perché il poligono circoscritto è quello inscritto ingrandito finché la distanza \(m\) diventa 1.</p>
+<div class="scroll">
+<table>
+  <tr><th>lati</th><th>inscritto</th><th>circoscritto</th></tr>
+  <tr><td>6</td><td>3,0000</td><td>3,4641</td></tr>
+  <tr><td>12</td><td>3,1058</td><td>3,2154</td></tr>
+  <tr><td>24</td><td>3,1326</td><td>3,1597</td></tr>
+  <tr><td>48</td><td>3,1394</td><td>3,1461</td></tr>
+  <tr><td>96</td><td>3,1410</td><td>3,1427</td></tr>
+</table>
+</div>
+<p>È il calcolo di Archimede. \(\pi\) sta tra le due colonne: \(3{,}14159\ldots\)</p>
+<p><strong>L'area.</strong> Tagliamo il cerchio in spicchi e mettiamoli in fila, alternati.</p>
+<figure class="wide">
+<!--FIG:fette-->
+<figcaption>Sedici spicchi. La figura a destra è quasi un parallelogramma: è alta \(r\), e la sua base è mezza circonferenza, \(\pi r\).</figcaption>
+</figure>
+<p>Più spicchi ci sono, più la figura è vicina a un rettangolo \(\pi r \times r\). Il conto preciso è con i poligoni: un poligono regolare di perimetro \(P\) si divide in triangoli di altezza \(m\), quindi ha area \(\frac{P \cdot m}{2}\). Aumentando i lati \(P\) tende a \(2\pi r\) e \(m\) tende a \(r\).</p>
+<p>Angoli al centro uguali comprendono archi uguali e spicchi uguali, quindi lunghezza dell'arco e area dello spicchio sono proporzionali all'angolo. Uno spicchio si chiama <strong>settore circolare</strong>. La parte di cerchio tra una corda e il suo arco si chiama <strong>segmento circolare</strong>, ed è un settore meno un triangolo.</p>
+<div class="rule-box">
+  <p class="tag">Cerchio</p>
+  <ul>
+    <li>Area: \(\pi r^2\)</li>
+    <li>Arco di \(\alpha\) gradi: \(\ell = \dfrac{\alpha}{360} \cdot 2\pi r\)</li>
+    <li>Settore di \(\alpha\) gradi: \(\dfrac{\alpha}{360} \cdot \pi r^2\), cioè \(\dfrac{\ell \cdot r}{2}\)</li>
+  </ul>
+</div>
+<p>Per \(r = 4\) e un angolo di 90°: arco \(2\pi\), settore \(4\pi\), triangolo 8, segmento circolare \(4\pi - 8 \approx 4{,}57\).</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>«I perimetri si avvicinano a un numero» va giustificato: crescono, restano sotto il perimetro di un quadrato circoscritto, e una successione così ha un limite (Capitolo 16, paragrafo 1.6). Che cosa sia la lunghezza di una curva, e perché il poligono circoscritto sia più lungo, si vede con gli integrali. Anche che \(\pi\) non sia una frazione è vero, ma non lo dimostriamo.</p>
+</div>
+
+<h3><span class="n">6.8</span>Poligoni regolari</h3>
+<p>Dividendo una circonferenza in \(n\) archi uguali e unendo i punti si ottiene un poligono regolare: i lati sono corde di archi uguali, gli angoli comprendono archi uguali. Viceversa, ogni poligono regolare si ottiene così. Le bisettrici in due vertici vicini \(A\) e \(B\) si incontrano in un punto \(O\), e \(OAB\) è isoscele, perché gli angoli in \(A\) e in \(B\) sono metà di angoli uguali. Se \(C\) è il vertice dopo \(B\), \(OBC\) è congruente a \(OBA\) (primo criterio): quindi \(OC = OA\), e \(OC\) è a sua volta la bisettrice in \(C\). Continuando, tutti i vertici distano ugualmente da \(O\).</p>
+<p>La distanza dal centro ai lati si chiama <strong>apotema</strong>. L'area è perimetro per apotema diviso 2, come nel paragrafo precedente. Con tre valori di \(n\) i lati si scrivono subito, grazie ai triangoli del paragrafo 4.4.</p>
+<figure class="wide">
+<!--FIG:regolari-->
+<figcaption>Raggio \(r\) uguale per tutti. L'esagono è fatto di sei triangoli equilateri.</figcaption>
+</figure>
+<div class="scroll">
+<table>
+  <tr><th>\(n\)</th><th>lato</th><th>apotema</th><th>area</th></tr>
+  <tr><td>3</td><td>\(r\sqrt{3}\)</td><td>\(\frac{r}{2}\)</td><td>\(\frac{3\sqrt{3}}{4}r^2\)</td></tr>
+  <tr><td>4</td><td>\(r\sqrt{2}\)</td><td>\(\frac{r\sqrt{2}}{2}\)</td><td>\(2r^2\)</td></tr>
+  <tr><td>6</td><td>\(r\)</td><td>\(\frac{r\sqrt{3}}{2}\)</td><td>\(\frac{3\sqrt{3}}{2}r^2\)</td></tr>
+</table>
+</div>
+<p>Nell'esagono l'angolo al centro è 60°, quindi ogni triangolo è equilatero e il lato è \(r\). Nel triangolo il raggio e l'apotema formano mezzo triangolo equilatero, con ipotenusa \(r\).</p>
+<p>Per gli altri valori di \(n\) i lati hanno radici più complicate, o nessuna formula con le radici quadrate. Il pentagono si può ancora trattare con i triangoli simili: è l'esercizio 22, e ne esce la sezione aurea.</p>
+</section>
+
+<section id="movimenti">
+<h2><span class="n">7</span>Movimenti</h2>
+
+<h3><span class="n">7.1</span>Traslazioni, rotazioni, simmetrie</h3>
+<p>Nel paragrafo 1.3 «sovrapporre due triangoli» era rimasto un modo di dire. Ora gli si può dare un significato. Una <strong>trasformazione</strong> del piano porta ogni punto \(P\) in un punto \(P'\). È un'<strong>isometria</strong> se conserva le distanze: \(P'Q' = PQ\) per ogni coppia di punti.</p>
+<p>Conservare le distanze basta a conservare tutto. Tre punti allineati restano allineati, perché \(AB + BC = AC\) vale ancora, e un triangolo va in un triangolo con i lati uguali, cioè congruente (terzo criterio): quindi si conservano anche gli angoli.</p>
+<figure class="wide">
+<!--FIG:movimenti-->
+<figcaption>Da sinistra: traslazione, rotazione di 80° attorno a \(O\), simmetria rispetto a una retta. In blu la figura di partenza, in giallo l'immagine.</figcaption>
+</figure>
+<ul>
+  <li><strong>Traslazione:</strong> tutti i punti si spostano della stessa lunghezza, nella stessa direzione e nello stesso verso. \(PP'\) e \(QQ'\) sono uguali e paralleli, quindi \(PP'Q'Q\) è un parallelogramma e \(P'Q' = PQ\).</li>
+  <li><strong>Rotazione</strong> di centro \(O\): ogni punto resta alla stessa distanza da \(O\) e gira dello stesso angolo. \(OPQ\) e \(OP'Q'\) hanno due lati e l'angolo compreso uguali, quindi \(P'Q' = PQ\). La rotazione di 180° si chiama anche simmetria centrale.</li>
+  <li><strong>Simmetria assiale:</strong> ogni punto va nel suo ribaltato, cioè nel punto \(P'\) per cui la retta è l'asse di \(PP'\). Se \(H\) e \(K\) sono i piedi delle perpendicolari da \(P\) e da \(Q\), i triangoli \(HKQ\) e \(HKQ'\) sono congruenti (due cateti), quindi \(HQ = HQ'\) e gli angoli in \(H\) sono uguali. Allora lo sono anche i loro complementari, \(PHQ\) e \(P'HQ'\) sono congruenti, e \(P'Q' = PQ\).</li>
+</ul>
+<p>Le simmetrie assiali sono il pezzo di base, perché le altre si ottengono da loro.</p>
+<figure class="wide">
+<!--FIG:due_simmetrie-->
+<figcaption>La figura blu si ribalta in quella gialla, e questa in quella verde. A sinistra assi paralleli: risultato, una traslazione. A destra assi che si tagliano: risultato, una rotazione.</figcaption>
+</figure>
+<p>Con assi paralleli a distanza \(m\), un punto a distanza \(x\) prima del primo asse passa a distanza \(x\) dopo. Gli manca \(m - x\) per il secondo asse, e finisce \(m - x\) più in là. In tutto si è spostato di \(2x + 2(m - x) = 2m\), un numero che non dipende dal punto. Con due assi che formano un angolo \(\alpha\) il conto è lo stesso con gli angoli: rotazione di \(2\alpha\). (Se il punto sta altrove, qualche distanza va contata con il segno meno, e il risultato non cambia.)</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Ogni isometria del piano si ottiene con <strong>al massimo tre</strong> simmetrie assiali.</p>
+</div>
+<p>Sia data un'isometria, che porta tre punti non allineati \(A\), \(B\), \(C\) in \(A'\), \(B'\), \(C'\).</p>
+<ol>
+  <li>La simmetria rispetto all'asse di \(AA'\) porta \(A\) in \(A'\). (Se coincidono già, si salta.)</li>
+  <li>Ora \(B\) è finito in un punto \(B_1\) con \(A'B_1 = AB = A'B'\). Quindi \(A'\) sta sull'asse di \(B_1B'\): la simmetria rispetto a quell'asse porta \(B_1\) in \(B'\) e lascia fermo \(A'\).</li>
+  <li>\(C\) è finito in un punto \(C_2\) che ha da \(A'\) e da \(B'\) le stesse distanze di \(C'\). Quindi \(A'\) e \(B'\) stanno sull'asse di \(C_2C'\), e la terza simmetria sistema anche \(C\).</li>
+  <li>Le tre simmetrie, una dopo l'altra, mandano \(A\), \(B\), \(C\) dove li manda l'isometria data. Allora coincidono dappertutto. Se un punto \(P\) andasse in due punti diversi, questi avrebbero le stesse distanze da \(A'\), \(B'\), \(C'\), che starebbero tutti e tre sull'asse dei due, quindi allineati.</li>
+</ol>
+<p>Lo stesso ragionamento dice che due triangoli congruenti si portano sempre l'uno sull'altro con una isometria. «Congruenti» e «sovrapponibili» sono quindi la stessa cosa, e l'intuizione del paragrafo 1.3 è diventata un teorema.</p>
+<p><strong>A che cosa serve ribaltare.</strong> Da \(A\) bisogna andare a prendere acqua al fiume \(r\) e portarla in \(B\). Dove conviene toccare il fiume?</p>
+<figure>
+<!--FIG:cammino-->
+<figcaption>\(B'\) è il simmetrico di \(B\). Ogni cammino \(A \to P \to B\) è lungo quanto \(A \to P \to B'\).</figcaption>
+</figure>
+<p>Se \(P\) è un punto della riva, \(PB = PB'\), quindi il cammino è lungo \(AP + PB'\). Per la disuguaglianza triangolare è almeno \(AB'\), ed è proprio \(AB'\) quando \(P\) sta sul segmento \(AB'\). In quel punto i due angoli con la riva sono uguali: ognuno è uguale a quello sotto, uno per simmetria, l'altro perché opposto al vertice. È la legge della riflessione della luce, e tornerà nel Capitolo 9, paragrafo 3.5.</p>
+
+<h3><span class="n">7.2</span>Omotetie</h3>
+<p>Un'<strong>omotetia</strong> di centro \(O\) e rapporto \(k\) porta ogni punto \(P\) nel punto \(P'\) della retta \(OP\) con \(OP' = |k| \cdot OP\): dalla stessa parte di \(P\) se \(k\) è positivo, dalla parte opposta se è negativo.</p>
+<figure class="wide">
+<!--FIG:omotetia-->
+<figcaption>In blu la figura di partenza. In giallo l'omotetia di rapporto 2, in verde quella di rapporto \(-\frac{1}{2}\).</figcaption>
+</figure>
+<p>\(OPQ\) e \(OP'Q'\) hanno due lati in proporzione e l'angolo in \(O\) uguale. Sono simili, quindi \(P'Q' = |k| \cdot PQ\). Anche gli angoli in \(P\) e \(P'\) sono uguali: \(P'Q'\) è parallelo a \(PQ\).</p>
+<div class="rule-box">
+  <p class="tag">Omotetia di rapporto k</p>
+  <p>Ogni segmento va in un segmento parallelo, lungo \(|k|\) volte. Gli angoli restano uguali, le aree si moltiplicano per \(k^2\).</p>
+</div>
+<p>Ogni figura è simile alla sua immagine. Viceversa, due triangoli simili si portano l'uno sull'altro con un'omotetia, che sistema la grandezza, e un'isometria, che sistema la posizione. La similitudine è congruenza più un cambio di scala. Per lo stesso motivo due circonferenze qualsiasi sono simili.</p>
+<p><strong>Tre punti allineati.</strong> Circocentro, baricentro e ortocentro di un triangolo stanno sulla stessa retta, la <strong>retta di Eulero</strong>. Con un'omotetia bastano poche righe.</p>
+<figure>
+<!--FIG:eulero-->
+<figcaption>L'omotetia di centro \(G\) e rapporto \(-\frac{1}{2}\) porta il triangolo blu in quello giallo, e \(H\) in \(O\).</figcaption>
+</figure>
+<ol>
+  <li>Il baricentro \(G\) sta sulla mediana da \(A\), dalla parte opposta del punto medio \(L\) di \(BC\) e a distanza doppia (5.5). Quindi l'omotetia di centro \(G\) e rapporto \(-\frac{1}{2}\) porta \(A\) in \(L\), e allo stesso modo \(B\) e \(C\) nei punti medi degli altri lati.</li>
+  <li>L'altezza da \(A\) va in una retta per \(L\) parallela a quell'altezza, quindi perpendicolare a \(BC\): è l'asse di \(BC\). Le altezze di \(ABC\) vanno così negli assi di \(ABC\).</li>
+  <li>Il punto comune alle altezze va nel punto comune agli assi: \(H\) va in \(O\). Quindi \(H\), \(G\), \(O\) sono allineati, e \(GH = 2 \cdot GO\).</li>
+</ol>
+<p>Le trasformazioni torneranno due volte: con le coordinate nei Capitoli 8 e 10, e nel Capitolo 13, dove ruotare e ingrandire sarà moltiplicare per un numero.</p>
+</section>

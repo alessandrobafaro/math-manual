@@ -1,0 +1,30 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap07-geometria-del-piano.html",
+      "titolo": "Capitolo 7 Geometria del piano",
+      "cerca": "Capitolo 7 di un manuale di matematica in italiano: triangoli e criteri di congruenza, rette parallele, quadrilateri, aree, teoremi di Pitagora, Euclide e Talete, similitudine, circonferenza, pi greco, isometrie e omotetie. Pagina di studio che dimostra ogni teorema con figure in scala, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-triangoli.html",
+        "02-parallele-quadrilateri.html",
+        "03-aree-similitudine.html",
+        "04-circonferenza-movimenti.html",
+        "05-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap07-soluzioni-verifica.html",
+      "titolo": "Capitolo 7 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 7, geometria euclidea del piano, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.2 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.4 6.8",
+    "2": "1.1 1.3 1.4 2.1 2.4 3.4 4.3 5.2 5.3 5.4 6.1 6.2 6.3 6.5 6.7 7.2",
+    "3": "1.5 1.6 4.5 4.6 5.1 5.5 6.4 6.6 7.1"
+  }
+}
