@@ -1,0 +1,152 @@
+<p class="eyebrow">Mathematics Manual · Part I · Chapter 13</p>
+<h1>Complex numbers</h1>
+
+<p class="lead">“\(i\) is the square root of \(-1\)”: put like that, it sounds like a trick. A complex number is a pair of real numbers, that is, a point of the plane, and everything new lies in the way two points are multiplied. With that multiplication, \(i^2 = -1\) says something concrete: two quarter turns make a half turn.</p>
+
+<section id="a-cosa-serve">
+<h2>What it is for</h2>
+<p>In Chapter 6 a quadratic equation with a negative discriminant has no solutions. That answer is correct, but for cubic equations it leads to a dead end: a method that goes through the square root of a negative number even when the solution is 4. This chapter builds the missing numbers.</p>
+<p>There are two gains. In algebra, every polynomial equation has solutions, as many as its degree. In geometry, multiplying by a number becomes a motion of the plane, a rotation together with an enlargement, and the addition formulas of Chapter 12 become a product. One thing is lost: for two complex numbers it makes no sense to ask which is greater.</p>
+<p>Where it is used later: the factors of a real polynomial (section 3.3) are needed to integrate rational functions (Chapter 18); the notation \(e^{i\theta}\) comes back in oscillations; the construction with pairs returns in Chapter 22, where all the number sets are built that way. At university complex numbers are everywhere, from the eigenvalues of linear algebra to complex analysis.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisites</h2>
+<p>From <a href="{{CAP2}}">Chapter 2</a> you need the special products, division with remainder and the factor theorem. From <a href="{{CAP6}}">Chapter 6</a> the quadratic equation, from <a href="{{CAP8}}">Chapter 8</a> coordinates and distance, from <a href="{{CAP12}}">Chapter 12</a> sine, cosine, the addition formulas and polar coordinates. Angles are in radians. Then five questions. What counts is the why.</p>
+<ol>
+  <li>Why can we write \(i^2 = -1\) without having to believe in an imaginary number?</li>
+  <li>Why, to divide, do we multiply top and bottom by the conjugate?</li>
+  <li>Why does it make no sense to ask whether \(i\) is greater or less than zero?</li>
+  <li>Why does multiplying by \(i\) give a quarter turn, and why do the angles add in a product?</li>
+  <li>Why do the non-real roots of a polynomial with real coefficients come in pairs?</li>
+</ol>
+<p>If you can answer all five with a reason, go to the <a href="#verifica">final test</a>. The answers are, in order, in sections 1.2, 1.4, 1.5, 2.3 and 3.3.</p>
+</section>
+
+<section id="indice">
+<h2>In this chapter</h2>
+<ol class="toc">
+  <li><a href="#numero">A new number</a></li>
+  <li><a href="#piano">The complex plane</a></li>
+  <li><a href="#equazioni">Equations</a></li>
+  <li><a href="#errori">Common mistakes</a></li>
+  <li><a href="#esercizi">Exercises</a></li>
+  <li><a href="#scheda">Summary sheet</a></li>
+  <li><a href="#verifica">Final test</a></li>
+</ol>
+</section>
+
+<section id="numero">
+<h2><span class="n">1</span>A new number</h2>
+
+<h3><span class="n">1.1</span>A real solution, an impossible road</h3>
+<p>The equation \(x^2 = -1\) has no real solutions, and on its own it causes no trouble: the parabola \(y = x^2 + 1\) does not touch the axis, and “no solution” is the right answer. Complex numbers come from an equation that does have a solution.</p>
+<p>In the 16th century a method was found for equations of the form \(x^3 = px + q\). One looks for \(x\) as a sum of two numbers, \(x = u + v\). In the cube of a binomial the two mixed terms have \(3uv\) in common:</p>
+\[ \begin{aligned} (u + v)^3 &= u^3 + 3u^2v + 3uv^2 + v^3 \\ &= 3uv(u + v) + u^3 + v^3 \end{aligned} \]
+<p>That is, \(x^3 = 3uv \cdot x + (u^3 + v^3)\). This is the starting equation, if \(u\) and \(v\) are chosen so that</p>
+\[ 3uv = p \qquad u^3 + v^3 = q \]
+<p>For \(x^3 = 6x + 9\) we need \(uv = 2\) and \(u^3 + v^3 = 9\). Cubing the first, \(u^3v^3 = 8\). So for \(u^3\) and \(v^3\) we know the sum, 9, and the product, 8: this is the problem of Chapter 6, section 2.4, and the two numbers are 8 and 1. Hence \(u = 2\), \(v = 1\), \(x = 3\). <strong>Check:</strong> \(27 = 18 + 9\).</p>
+<p>Now \(x^3 = 15x + 4\). We need \(uv = 5\), so \(u^3v^3 = 125\), with \(u^3 + v^3 = 4\). Two numbers with sum 4 and product 125 are the solutions of</p>
+\[ \begin{aligned} t^2 - 4t + 125 &= 0 \\ (t - 2)^2 &= -121 \end{aligned} \]
+<p>No real number has square \(-121\), and the method stops. Yet \(x = 4\) is a solution, because \(64 = 60 + 4\), and the graph shows two more.</p>
+<figure>
+<!--FIG:cubica-->
+<figcaption>The solutions of \(x^3 = 15x + 4\) are the x-coordinates of the points shared by the curve and the line. There are three, all real. The scales of the two axes are different.</figcaption>
+</figure>
+<p>In 1572 Rafael Bombelli tried not to stop: he calculated as if there were a number with square \(-1\), treated like the others in every other respect. Today it is written \(i\), with \(i^2 = -1\). Then \((11i)^2 = 121 \cdot (-1) = -121\), and the two numbers we are looking for are</p>
+\[ u^3 = 2 + 11i \qquad v^3 = 2 - 11i \]
+<p>We need their cube roots. Let us look for them in the same form, \(u = m + ni\) and \(v = m - ni\). Their product must be 5:</p>
+\[ \begin{aligned} (m + ni)(m - ni) &= m^2 - n^2i^2 \\ &= m^2 + n^2 = 5 \end{aligned} \]
+<p>With positive integers there are only two possibilities: \(m = 2\) and \(n = 1\), or \(m = 1\) and \(n = 2\). Let us try the first, remembering that \(i^3 = i^2 \cdot i = -i\):</p>
+\[ \begin{aligned} (2 + i)^3 &= 8 + 12i + 6i^2 + i^3 \\ &= 8 + 12i - 6 - i \\ &= 2 + 11i \end{aligned} \]
+<p>It works. In the same way \((2 - i)^3 = 2 - 11i\). So \(x = (2 + i) + (2 - i) = 4\).</p>
+<p>The number \(i\) comes in halfway through the calculation and disappears at the end. In the middle there is something that does not exist, at the bottom a real solution.</p>
+<p>The final check proves that 4 is right. It does not prove that the procedure is legitimate, and “let us pretend it exists” is a dangerous sentence. If we pretend there is a number \(k\) with \(0 \cdot k = 1\), we get \(0 = 1\) at once, because \(0 \cdot k\) also equals 0. With \(i\) the same could happen, later on and out of sight. We need to be certain that it does not.</p>
+
+<h3><span class="n">1.2</span>A pair of numbers, with a well-chosen multiplication</h3>
+<h4>How it should work</h4>
+<p>Suppose for a moment that \(i\) exists, that \(i^2 = -1\) and that the usual rules hold. Then besides \(i\) there are also \(5i\), \(2 + 5i\) and in general \(a + bi\), with \(a\) and \(b\) real. Sum and product are forced:</p>
+\[ \begin{aligned} & (a + bi) + (c + di) \\ &= (a + c) + (b + d)i \\[4pt] & (a + bi)(c + di) \\ &= ac + adi + bci + bdi^2 \\ &= (ac - bd) + (ad + bc)i \end{aligned} \]
+<p>The result again has the form \(a + bi\): nothing else needs to be invented. And for each number it is enough to remember two pieces of data, \(a\) and \(b\).</p>
+<h4>The construction</h4>
+<p>Now we start again from scratch, assuming nothing. Take the ordered pairs of real numbers, that is, the points of the Cartesian plane: there is no doubt that they exist. The operations between pairs are ones we <em>define</em>, copying the two formulas just found.</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>A <strong>complex number</strong> is a pair \((a, b)\) of real numbers. The operations are</p>
+  \[ \begin{aligned} (a, b) + (c, d) &= (a + c,\ b + d) \\ (a, b) \cdot (c, d) &= (ac - bd,\ ad + bc) \end{aligned} \]
+  <p>The set of complex numbers is written \(\mathbb{C}\).</p>
+</div>
+<p>Let us see what we have obtained.</p>
+<ul>
+  <li><strong>The reals are already there.</strong> From the formulas, \((a, 0) + (c, 0) = (a + c, 0)\) and \((a, 0) \cdot (c, 0) = (ac, 0)\). Pairs with zero in the second place behave in every way like the reals. We regard them as the same thing and write \(a\) instead of \((a, 0)\).</li>
+  <li><strong>There is an element with square \(-1\).</strong> It is \((0, 1)\): indeed \((0, 1) \cdot (0, 1) = (0 - 1,\ 0 + 0) = (-1, 0)\). We call it \(i\).</li>
+  <li><strong>Every pair is \(a + bi\).</strong> Indeed \((a, 0) + (b, 0) \cdot (0, 1) = (a, 0) + (0, b) = (a, b)\).</li>
+</ul>
+<p>The rules of calculation still have to be checked. For the sum they come from those of the reals, applied to each place. For the product:</p>
+<ul>
+  <li><strong>commutative:</strong> swapping \((a, b)\) with \((c, d)\), the expressions \(ac - bd\) and \(ad + bc\) do not change;</li>
+  <li><strong>distributive:</strong> each term of the two expressions has only one factor taken from each pair, so a sum inside a pair splits term by term;</li>
+  <li><strong>associative:</strong> expand. Multiplying \((a, b) \cdot (c, d)\) by \((e, f)\) gives the pair whose first and second places are   \[ \begin{aligned} & ace - bde - adf - bcf \\ & acf - bdf + ade + bce \end{aligned} \]   Multiplying \((a, b)\) by \((c, d) \cdot (e, f)\), the same eight terms come out.</li>
+</ul>
+<p class="idea">\(i^2 = -1\) is not an assumption to be accepted. It is the result of a multiplication between pairs. If there are no contradictions in the real numbers, there are none in the complex numbers either, which are made of real numbers.</p>
+<p>Now the pairs can be forgotten: we write \(a + bi\) and calculate as usual. In \(z = a + bi\) the number \(a\) is called the <strong>real part</strong>, \(\operatorname{Re} z\), and \(b\) the <strong>imaginary part</strong>, \(\operatorname{Im} z\). Both are real: the imaginary part of \(3 - 5i\) is \(-5\), without \(i\). “Imaginary” is a 17th-century name that has survived out of habit.</p>
+<p>Two complex numbers are equal when they are the same pair, that is, they have the same real part and the same imaginary part. <strong>One equality between complex numbers is worth two equalities between reals.</strong> We will need this often.</p>
+<h4>Why not a simpler multiplication</h4>
+<p>One could multiply place by place: \((a, b) \cdot (c, d) = (ac, bd)\). The commutative, associative and distributive laws hold this way too. But \((1, 0) \cdot (0, 1) = (0, 0)\): two nonzero numbers have product zero. We lose the zero product property (Chapter 2, section 6.1), which is how equations are solved, and we cannot divide by \((1, 0)\). With the multiplication in the definition, on the other hand, we can always divide: we will see this in 1.4. And there was no alternative: the calculation at the start of the section says it is the only possible one, if we want the reals, a number with square \(-1\) and the usual rules.</p>
+<div class="note">
+  <p class="tag">Careful with the radical sign</p>
+  <p>Here we do not write \(i = \sqrt{-1}\). The symbol \(\sqrt{\phantom{x}}\) means the nonnegative number with a given square, and the rule \(\sqrt{a} \cdot \sqrt{b} = \sqrt{ab}\) holds for nonnegative \(a\) and \(b\) (Chapter 5). Used outside that range it would give \(\sqrt{-1} \cdot \sqrt{-1} = \sqrt{1} = 1\), while \(i \cdot i = -1\).</p>
+  <p>There is a second reason: \((-i)^2 = -1\) too. There are two numbers with square \(-1\), and neither of them is “the positive one”.</p>
+</div>
+
+<h3><span class="n">1.3</span>Adding and multiplying</h3>
+<p>We calculate with \(i\) as with a letter, and every time \(i^2\) appears we write \(-1\):</p>
+\[ \begin{aligned} (3 + 2i) + (1 - 5i) &= 4 - 3i \\[4pt] (3 + 2i)(1 - 5i) &= 3 - 15i + 2i - 10i^2 \\ &= 3 - 13i + 10 \\ &= 13 - 13i \end{aligned} \]
+<p>The powers of \(i\) repeat every four, because \(i^4 = (i^2)^2 = 1\):</p>
+\[ i^0 = 1 \quad i^1 = i \quad i^2 = -1 \quad i^3 = -i \]
+<p>For a large exponent only the remainder of the division by 4 matters. Since \(2026 = 4 \cdot 506 + 2\), we have \(i^{2026} = i^2 = -1\). This also works backwards: \(i^{-1} = i^3 = -i\), and indeed \(i \cdot (-i) = 1\).</p>
+<p>The special products remain valid, because they come from the distributive property:</p>
+\[ \begin{aligned} (a + bi)^2 &= a^2 - b^2 + 2abi \\ (a + bi)(a - bi) &= a^2 + b^2 \end{aligned} \]
+<p>The second line is new: now a <em>sum</em> of squares factors too. \(x^2 + 9\), which was irreducible in Chapter 2, is \((x + 3i)(x - 3i)\).</p>
+<p>Why are two numbers enough, with no need for a third for \(i^2\) and a fourth for \(i^3\)? It is a division with remainder. Dividing a polynomial \(P(x)\) by \(x^2 + 1\), the remainder has degree at most 1:</p>
+\[ P(x) = (x^2 + 1) \cdot Q(x) + a + bx \]
+<p>If \(x = i\) the first piece disappears, because \(i^2 + 1 = 0\), and what is left is \(P(i) = a + bi\). For example \(x^3 + 2x^2 + 5 = (x^2 + 1)(x + 2) + 3 - x\), and indeed \(i^3 + 2i^2 + 5 = 3 - i\).</p>
+
+<h3><span class="n">1.4</span>Conjugate, modulus, division</h3>
+<p>What is \(\frac{8 - i}{2 + 3i}\)? It must be a number of the form \(a + bi\), but the denominator is a sum. With radicals the problem was the same (Chapter 5, section 4.2), and so is the solution: multiply top and bottom by the number with the middle sign changed. Here the denominator becomes \((2 + 3i)(2 - 3i) = 4 + 9 = 13\), a real number.</p>
+\[ \begin{aligned} \frac{8 - i}{2 + 3i} &= \frac{(8 - i)(2 - 3i)}{(2 + 3i)(2 - 3i)} \\ &= \frac{13 - 26i}{13} = 1 - 2i \end{aligned} \]
+<p><strong>Check:</strong> \((1 - 2i)(2 + 3i) = 2 + 3i - 4i + 6 = 8 - i\).</p>
+<p>The two ingredients have names. For \(z = a + bi\):</p>
+<ul>
+  <li>the <strong>conjugate</strong> is \(\overline{z} = a - bi\);</li>
+  <li>the <strong>modulus</strong> is \(|z| = \sqrt{a^2 + b^2}\), a nonnegative real number. If \(z\) is real, \(b = 0\) and the modulus is \(\sqrt{a^2} = |a|\), the absolute value.</li>
+</ul>
+<div class="rule-box">
+  <p class="tag">Division</p>
+  \[ z \cdot \overline{z} = a^2 + b^2 = |z|^2 \qquad \frac{1}{z} = \frac{\overline{z}}{|z|^2} \]
+  <p>\(a^2 + b^2\) is zero only if \(a\) and \(b\) are both zero. So we can divide by every \(z \neq 0\): multiply top and bottom by \(\overline{z}\).</p>
+</div>
+<p>Since we can divide, the zero product property holds, with the same proof as in Chapter 2: if \(zw = 0\) and \(z \neq 0\), dividing by \(z\) we find \(w = 0\).</p>
+<p>The conjugate gets along with the operations:</p>
+\[ \overline{z + w} = \overline{z} + \overline{w} \qquad \overline{z \cdot w} = \overline{z} \cdot \overline{w} \]
+<p>For the sum, change the sign of \(b\) and of \(d\), and their sum changes sign. For the product, substituting \(-b\) and \(-d\) into the formula, \(ac - bd\) stays the same and \(ad + bc\) changes sign: it is the conjugate. There is a deeper reason. \(i\) and \(-i\) obey the same rule, having square \(-1\): a correct calculation stays correct if one is swapped for the other everywhere.</p>
+<p>Two consequences that we will use:</p>
+<ul>
+  <li>\(z + \overline{z} = 2a\) is always real, and \(z = \overline{z}\) only when \(z\) is real;</li>
+  <li>the modulus of a product is the product of the moduli, \(|zw| = |z| \cdot |w|\). It is enough to compute the square:   \[ \begin{aligned} |zw|^2 &= zw \cdot \overline{zw} = zw \cdot \overline{z}\,\overline{w} \\ &= z\overline{z} \cdot w\overline{w} = |z|^2 |w|^2 \end{aligned} \]   Moduli are not negative, so equal squares give the equality.</li>
+</ul>
+
+<h3><span class="n">1.5</span>What is kept, what is lost</h3>
+<p>Which results of the earlier chapters also hold in \(\mathbb{C}\)? Those whose proof uses only the four operations and their rules. So we keep the special products, polynomial division, the remainder theorem, the factor theorem, the maximum of \(n\) roots for a polynomial of degree \(n\), and completing the square. We lose those that use order.</p>
+<p>One might hope to put the complex numbers in order too. Suppose we have managed it, with the usual properties: of a nonzero number and its opposite exactly one is positive, and the product of two positives is positive. Then the square of every \(z \neq 0\) is positive. If \(z\) is positive, so is \(z \cdot z\); if \(-z\) is positive, so is \((-z)(-z)\), which is again \(z^2\). But \(1 = 1^2\) and \(-1 = i^2\) are both squares. A number and its opposite would both be positive: contradiction.</p>
+<div class="rule-box">
+  <p class="tag">No order</p>
+  <p>In \(\mathbb{C}\) there is no order that gets along with the operations. Statements such as \(i &gt; 0\) or \(2i &lt; 3i\) are not false: they mean nothing. We can compare <strong>moduli</strong>, which are real.</p>
+</div>
+<p>With order, some habits go too:</p>
+<ul>
+  <li>there are no inequalities, and no sign analysis;</li>
+  <li>a square can be negative, and a sum of squares can be zero without the terms being zero: \(1^2 + i^2 = 0\);</li>
+  <li>we cannot choose “the positive root”. A complex number has two square roots, on equal terms. In this manual \(\sqrt{\phantom{x}}\) is still reserved for nonnegative reals.</li>
+</ul>
+</section>

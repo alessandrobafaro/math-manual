@@ -1,0 +1,452 @@
+1	Mathematics Manual · Part I · Chapter 13
+2	Complex numbers
+3	“$1$ is the square root of $2$”: put like that, it sounds like a trick. A complex number is a pair of real numbers, that is, a point of the plane, and everything new lies in the way two points are multiplied. With that multiplication, $3$ says something concrete: two quarter turns make a half turn.
+4	What it is for
+5	In Chapter 6 a quadratic equation with a negative discriminant has no solutions. That answer is correct, but for cubic equations it leads to a dead end: a method that goes through the square root of a negative number even when the solution is 4. This chapter builds the missing numbers.
+6	There are two gains. In algebra, every polynomial equation has solutions, as many as its degree. In geometry, multiplying by a number becomes a motion of the plane, a rotation together with an enlargement, and the addition formulas of Chapter 12 become a product. One thing is lost: for two complex numbers it makes no sense to ask which is greater.
+7	Where it is used later: the factors of a real polynomial (section 3.3) are needed to integrate rational functions (Chapter 18); the notation $1$ comes back in oscillations; the construction with pairs returns in Chapter 22, where all the number sets are built that way. At university complex numbers are everywhere, from the eigenvalues of linear algebra to complex analysis.
+8	Prerequisites
+9	From [[Chapter 2]] you need the special products, division with remainder and the factor theorem. From [[Chapter 6]] the quadratic equation, from [[Chapter 8]] coordinates and distance, from [[Chapter 12]] sine, cosine, the addition formulas and polar coordinates. Angles are in radians. Then five questions. What counts is the why.
+10	Why can we write $1$ without having to believe in an imaginary number?
+11	Why, to divide, do we multiply top and bottom by the conjugate?
+12	Why does it make no sense to ask whether $1$ is greater or less than zero?
+13	Why does multiplying by $1$ give a quarter turn, and why do the angles add in a product?
+14	Why do the non-real roots of a polynomial with real coefficients come in pairs?
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 1.2, 1.4, 1.5, 2.3 and 3.3.
+16	In this chapter
+17	[[A new number]]
+18	[[The complex plane]]
+19	[[Equations]]
+20	[[Common mistakes]]
+21	[[Exercises]]
+22	[[Summary sheet]]
+23	[[Final test]]
+24	#A new number
+25	#A real solution, an impossible road
+26	The equation $1$ has no real solutions, and on its own it causes no trouble: the parabola $2$ does not touch the axis, and “no solution” is the right answer. Complex numbers come from an equation that does have a solution.
+27	In the 16th century a method was found for equations of the form $1$. One looks for $2$ as a sum of two numbers, $3$. In the cube of a binomial the two mixed terms have $4$ in common:
+28	That is, $1$. This is the starting equation, if $2$ and $3$ are chosen so that
+29	For $1$ we need $2$ and $3$. Cubing the first, $4$. So for $5$ and $6$ we know the sum, 9, and the product, 8: this is the problem of Chapter 6, section 2.4, and the two numbers are 8 and 1. Hence $7$, $8$, $9$. **Check:** $10$.
+30	Now $1$. We need $2$, so $3$, with $4$. Two numbers with sum 4 and product 125 are the solutions of
+31	No real number has square $1$, and the method stops. Yet $2$ is a solution, because $3$, and the graph shows two more.
+32	The solutions of $1$ are the x-coordinates of the points shared by the curve and the line. There are three, all real. The scales of the two axes are different.
+33	In 1572 Rafael Bombelli tried not to stop: he calculated as if there were a number with square $1$, treated like the others in every other respect. Today it is written $2$, with $3$. Then $4$, and the two numbers we are looking for are
+34	We need their cube roots. Let us look for them in the same form, $1$ and $2$. Their product must be 5:
+35	With positive integers there are only two possibilities: $1$ and $2$, or $3$ and $4$. Let us try the first, remembering that $5$:
+36	It works. In the same way $1$. So $2$.
+37	The number $1$ comes in halfway through the calculation and disappears at the end. In the middle there is something that does not exist, at the bottom a real solution.
+38	The final check proves that 4 is right. It does not prove that the procedure is legitimate, and “let us pretend it exists” is a dangerous sentence. If we pretend there is a number $1$ with $2$, we get $3$ at once, because $4$ also equals 0. With $5$ the same could happen, later on and out of sight. We need to be certain that it does not.
+39	#A pair of numbers, with a well-chosen multiplication
+40	How it should work
+41	Suppose for a moment that $1$ exists, that $2$ and that the usual rules hold. Then besides $3$ there are also $4$, $5$ and in general $6$, with $7$ and $8$ real. Sum and product are forced:
+42	The result again has the form $1$: nothing else needs to be invented. And for each number it is enough to remember two pieces of data, $2$ and $3$.
+43	The construction
+44	Now we start again from scratch, assuming nothing. Take the ordered pairs of real numbers, that is, the points of the Cartesian plane: there is no doubt that they exist. The operations between pairs are ones we __define__, copying the two formulas just found.
+45	Definition
+46	A **complex number** is a pair $1$ of real numbers. The operations are
+47	The set of complex numbers is written $1$.
+48	Let us see what we have obtained.
+49	**The reals are already there.** From the formulas, $1$ and $2$. Pairs with zero in the second place behave in every way like the reals. We regard them as the same thing and write $3$ instead of $4$.
+50	**There is an element with square $1$.** It is $2$: indeed $3$. We call it $4$.
+51	**Every pair is $1$.** Indeed $2$.
+52	The rules of calculation still have to be checked. For the sum they come from those of the reals, applied to each place. For the product:
+53	**commutative:** swapping $1$ with $2$, the expressions $3$ and $4$ do not change;
+54	**distributive:** each term of the two expressions has only one factor taken from each pair, so a sum inside a pair splits term by term;
+55	**associative:** expand. Multiplying $1$ by $2$ gives the pair whose first and second places are   $3$   Multiplying $4$ by $5$, the same eight terms come out.
+56	$1$ is not an assumption to be accepted. It is the result of a multiplication between pairs. If there are no contradictions in the real numbers, there are none in the complex numbers either, which are made of real numbers.
+57	Now the pairs can be forgotten: we write $1$ and calculate as usual. In $2$ the number $3$ is called the **real part**, $4$, and $5$ the **imaginary part**, $6$. Both are real: the imaginary part of $7$ is $8$, without $9$. “Imaginary” is a 17th-century name that has survived out of habit.
+58	Two complex numbers are equal when they are the same pair, that is, they have the same real part and the same imaginary part. **One equality between complex numbers is worth two equalities between reals.** We will need this often.
+59	Why not a simpler multiplication
+60	One could multiply place by place: $1$. The commutative, associative and distributive laws hold this way too. But $2$: two nonzero numbers have product zero. We lose the zero product property (Chapter 2, section 6.1), which is how equations are solved, and we cannot divide by $3$. With the multiplication in the definition, on the other hand, we can always divide: we will see this in 1.4. And there was no alternative: the calculation at the start of the section says it is the only possible one, if we want the reals, a number with square $4$ and the usual rules.
+61	Careful with the radical sign
+62	Here we do not write $1$. The symbol $2$ means the nonnegative number with a given square, and the rule $3$ holds for nonnegative $4$ and $5$ (Chapter 5). Used outside that range it would give $6$, while $7$.
+63	There is a second reason: $1$ too. There are two numbers with square $2$, and neither of them is “the positive one”.
+64	#Adding and multiplying
+65	We calculate with $1$ as with a letter, and every time $2$ appears we write $3$:
+66	The powers of $1$ repeat every four, because $2$:
+67	For a large exponent only the remainder of the division by 4 matters. Since $1$, we have $2$. This also works backwards: $3$, and indeed $4$.
+68	The special products remain valid, because they come from the distributive property:
+69	The second line is new: now a __sum__ of squares factors too. $1$, which was irreducible in Chapter 2, is $2$.
+70	Why are two numbers enough, with no need for a third for $1$ and a fourth for $2$? It is a division with remainder. Dividing a polynomial $3$ by $4$, the remainder has degree at most 1:
+71	If $1$ the first piece disappears, because $2$, and what is left is $3$. For example $4$, and indeed $5$.
+72	#Conjugate, modulus, division
+73	What is $1$? It must be a number of the form $2$, but the denominator is a sum. With radicals the problem was the same (Chapter 5, section 4.2), and so is the solution: multiply top and bottom by the number with the middle sign changed. Here the denominator becomes $3$, a real number.
+74	**Check:** $1$.
+75	The two ingredients have names. For $1$:
+76	the **conjugate** is $1$;
+77	the **modulus** is $1$, a nonnegative real number. If $2$ is real, $3$ and the modulus is $4$, the absolute value.
+78	Division
+79	$1$ is zero only if $2$ and $3$ are both zero. So we can divide by every $4$: multiply top and bottom by $5$.
+80	Since we can divide, the zero product property holds, with the same proof as in Chapter 2: if $1$ and $2$, dividing by $3$ we find $4$.
+81	The conjugate gets along with the operations:
+82	For the sum, change the sign of $1$ and of $2$, and their sum changes sign. For the product, substituting $3$ and $4$ into the formula, $5$ stays the same and $6$ changes sign: it is the conjugate. There is a deeper reason. $7$ and $8$ obey the same rule, having square $9$: a correct calculation stays correct if one is swapped for the other everywhere.
+83	Two consequences that we will use:
+84	$1$ is always real, and $2$ only when $3$ is real;
+85	the modulus of a product is the product of the moduli, $1$. It is enough to compute the square:   $2$   Moduli are not negative, so equal squares give the equality.
+86	#What is kept, what is lost
+87	Which results of the earlier chapters also hold in $1$? Those whose proof uses only the four operations and their rules. So we keep the special products, polynomial division, the remainder theorem, the factor theorem, the maximum of $2$ roots for a polynomial of degree $3$, and completing the square. We lose those that use order.
+88	One might hope to put the complex numbers in order too. Suppose we have managed it, with the usual properties: of a nonzero number and its opposite exactly one is positive, and the product of two positives is positive. Then the square of every $1$ is positive. If $2$ is positive, so is $3$; if $4$ is positive, so is $5$, which is again $6$. But $7$ and $8$ are both squares. A number and its opposite would both be positive: contradiction.
+89	No order
+90	In $1$ there is no order that gets along with the operations. Statements such as $2$ or $3$ are not false: they mean nothing. We can compare **moduli**, which are real.
+91	With order, some habits go too:
+92	there are no inequalities, and no sign analysis;
+93	a square can be negative, and a sum of squares can be zero without the terms being zero: $1$;
+94	we cannot choose “the positive root”. A complex number has two square roots, on equal terms. In this manual $1$ is still reserved for nonnegative reals.
+95	#The complex plane
+96	#Numbers as points and as arrows
+97	A pair of reals is a point of the Cartesian plane: $1$ sits at the point $2$. The reals occupy the horizontal axis, called the **real axis**, the multiples of $3$ the vertical one, the **imaginary axis**. The plane read this way is called the **complex plane**, or Gaussian plane. On the number line there was no room for $4$. The room is off the line.
+98	The same number can be seen as an arrow from the origin to the point. This is the right way for the sum: horizontal displacements add to each other, and so do vertical ones, so the second arrow is attached to the end of the first. It is “adding is moving” from Chapter 0, in two directions.
+99	$1$: go along $2$, then from there along $3$. In the other order (dashed) you arrive at the same point.
+100	The difference $1$ is what must be added to $2$ to get $3$: it is the arrow that starts at $4$ and ends at $5$.
+101	The opposite $1$ is obtained with a half turn about the origin, the conjugate $2$ by reflecting in the real axis.
+102	The modulus $1$ is the Pythagorean theorem in the triangle with legs $2$ and $3$. So:
+103	$1$ is the length of the arrow, that is, the **distance of $2$ from 0**;
+104	$1$ is the **distance between $2$ and $3$**;
+105	$1$, the **triangle inequality**: in the figure of the sum, $2$, $3$ and $4$ are the sides of a triangle, and a side never exceeds the sum of the other two (Chapter 7, section 1.6).
+106	#Trigonometric form
+107	A point can also be located by its distance from the origin and its direction. These are the polar coordinates of Chapter 12, section 1.8.
+108	The right triangle gives $1$ and $2$.
+109	Trigonometric form
+110	$1$ is the modulus, $2$ an **argument** of $3$.
+111	An argument, not the argument: adding $1$ makes a full turn and brings you back to the same point. Two numbers in trigonometric form are equal when they have the same modulus and arguments that differ by a multiple of $2$. Usually one chooses the argument in $3$, called the principal argument. The number 0 has modulus 0 and no argument, because it has no direction.
+112	**From the form $1$ to the trigonometric one.** For $2$ the modulus is $3$. Factoring it out, $4$ and $5$: the angle is $6$.
+113	When the values are not the familiar ones we use $1$, but with care. Take $2$. The ratio $3$ is 1, and would suggest $4$. But the point is at the bottom left, and the argument is $5$. The tangent does not tell $6$ from $7$, which have the same ratio. **First look at where the point is**, then calculate.
+114	The arctangent always gives an angle between $1$ and $2$, that is, a direction toward the right. If $3$ this is fine: $4$ has argument $5$. If $6$ we must add a half turn: $7$ has argument $8$.
+115	#Multiplying is rotating and scaling
+116	Let us start with $1$:
+117	The point $1$ goes to $2$. This is the quarter-turn rotation counterclockwise, the one that in Chapter 8, section 2.7, produces perpendicular lines.
+118	Each multiplication by $1$ turns the arrow by a quarter turn. After two you reach $2$, after four you are back at $3$.
+119	Multiplying by $1$ sends every number to its opposite: it is a half turn. “Which multiplication, done twice, gives a half turn?” Staying on the number line there is no answer. In the plane the answer is a quarter turn.
+120	$1$ means: two quarter turns make a half turn.
+121	For any number
+122	Let us multiply $1$ by $2$. The distributive property says
+123	Go along $1$ for $2$ times its length, then turn left by a quarter turn and move forward $3$ times the same length.
+124	$1$ and $2$. At the bottom, the triangle of $3$, with legs 2 and 1. Above it the same triangle, with its long leg resting on $4$: the legs are $5$ and $6$, the hypotenuse is $7$.
+125	The two right triangles have legs in proportion, $1$ and $2$ on one side, $3$ and $4$ on the other. So they are similar, with ratio $5$ (Chapter 7, section 5.2). Two things follow. The hypotenuse $6$ has length $7$. And the angle between $8$ and $9$ equals the angle between the real axis and $10$, that is, the argument of $11$.
+126	The figure shows the case with $1$ and $2$ positive. The calculation holds for all cases. With $3$ and $4$:
+127	The two parentheses are the addition formulas of Chapter 12, section 3.2: they equal $1$ and $2$.
+128	Product and quotient
+129	In a product the moduli multiply and **the arguments add**. Multiplying by $1$ rotates the plane by the argument of $2$ and scales it by the factor $3$. Dividing does the inverse motion.
+130	The calculation can also be read backwards: the addition formulas are the real part and the imaginary part of a product. If you have forgotten them, multiply $1$ by $2$.
+131	If $1$ the motion is a pure rotation. To rotate the point $2$ by an angle $3$ about the origin, multiply $4$ by $5$, and you find
+132	In linear algebra this formula will become a matrix.
+133	The rule of signs is also a special case. A negative real number has argument $1$, and $2$: two half turns make a full turn. “Minus times minus is plus” was already a rotation, seen from inside the line.
+134	#Powers: De Moivre’s formula
+135	If multiplying by $1$ rotates by $2$ and scales by $3$, doing it $4$ times rotates by $5$ and scales by $6$.
+136	De Moivre’s formula
+137	It holds for every integer $1$. With $2$ both sides equal 1; with negative $3$ we start from the reciprocal, which has modulus $4$ and argument $5$.
+138	The powers of $1$, which has modulus $2$ and argument $3$. At each step the arrow turns by an eighth of a turn and gets longer by a factor of $4$: the triangles are all similar.
+139	For $1$ the binomial expansion would have eleven terms. With De Moivre:
+140	because $1$. **Check:** $2$, and $3$.
+141	The formula also produces trigonometric identities. Let us compute $1$ in two ways. With De Moivre it is $2$. With the cube of a binomial, writing $3$ for $4$ and $5$ for $6$:
+142	The two results are the same number, so they have the same real part and the same imaginary part:
+143	One calculation, two formulas. With $1$ the first becomes $2$.
+144	#nth roots
+145	Let us find all the numbers $1$ with $2$. Over the reals the equation $3$ always has exactly one solution. Here we reason with modulus and argument.
+146	$1$ has modulus 8 and argument $2$. If $3$ has modulus $4$ and argument $5$, its cube has modulus $6$ and argument $7$. The two numbers are equal when
+147	with $1$ an integer. The modulus is a positive real, so $2$ and that is all. For the argument the term $3$ is decisive. The angle $4$ must end up in the direction of $5$, and it can get there right away, after one extra turn or after two. Divided by 3, the whole turns become **thirds of a turn**, that is, different directions:
+148	With $1$ we get $2$, $3$, $4$. With $5$ we have $6$, the first one again. There are three solutions:
+149	The cube roots of $1$: same modulus, directions a third of a turn apart. An equilateral triangle.
+150	**Check** on the last one: $1$.
+151	nth roots
+152	A number $1$, with modulus $2$ and argument $3$, has exactly $4$ nth roots. They all have modulus $5$, and arguments
+153	with $1$.
+154	For $1$ they are the vertices of a regular polygon with $2$ sides centered at 0.
+155	Real numbers, too, have roots that were out of sight. The cube roots of 8 are 2, $1$ and $2$. The last two are the solutions of $3$, the irreducible trinomial that appears in Chapter 2 in $4$.
+156	The solutions of $1$ are called **roots of unity**.
+157	Modulus 1 and arguments that are multiples of $1$. One vertex is always at 1.
+158	**Once you have found one root of $1$, you get the others by multiplying it by the roots of unity.** The products have the same nth power, because we multiply by 1, and they are $2$ different numbers.
+159	**The sum of the roots of unity is zero**, for $1$. If $2$ (zeta) is the one with argument $3$, the roots are $4$. By Chapter 2, section 4.7,   $5$   The first factor is not zero, so the sum is zero. The arrows from the center to the vertices cancel out.
+160	Square roots without angles
+161	The argument of $1$ is not one of the familiar angles. For square roots there is another way: look for $2$ with $3$ and use the two equalities between reals. It helps to add a third one, the one for the moduli, $4$:
+162	Adding the first and the third, $1$; subtracting, $2$. The second says that $3$ and $4$ have the same sign. The roots are $5$ and $6$.
+163	The two square roots of a number are always opposites, because they are a half turn apart. Those of a negative real $1$ are $2$ and $3$: for $4$ they are $5$ and $6$.
+164	#The notation $1$
+165	When two numbers of modulus 1 are multiplied, the arguments add. Another operation behaves this way: when two powers with the same base are multiplied, the exponents add. That is why a power notation is used.
+166	with $1$ in radians. The trigonometric form becomes $2$.
+167	Here it is an abbreviation: multiplying $1$ by itself $2$ times means nothing. The rule $3$ is true, though, and it is the product of section 2.3. De Moivre becomes $4$. The conjugate of $5$ is $6$.
+168	Why the base $1$, and not 2 or 10? The answer lies in compound interest (Chapter 11, section 2.1). A capital of 1, with interest $2$ split into $3$ reinvested installments, becomes $4$, which approaches $6$ as $5$ grows. Let us try an imaginary interest, $7$. At each installment $8$ becomes
+169	The added piece does not point in the direction of $1$: it is perpendicular. A capital like this, if the installments are small, hardly grows: it turns.
+170	We start at 1 with $1$, split into 5, 10 and 40 installments. Each step is perpendicular to the arrow from the origin. With many small steps the broken line becomes a semicircle and ends at $2$.
+171	With 5, 10 and 40 installments the final modulus is about 2.30, 1.60 and 1.13. With 1,000 installments we arrive at about $1$. The smaller the steps, the closer the path stays to the circle of radius 1, and its length approaches $2$: the end point is $3$. For $4$:
+172	Adding and subtracting $1$ and $2$ gives sine and cosine:
+173	They are used to turn powers of sines and cosines into sums, which are easier to integrate (Chapter 18).
+174	What is still open
+175	That the broken lines really approach that point can be proved with the tools of Chapter 16. The definition of $1$ for every complex $2$, with the proof that the rules of powers remain true, is done with series, in the analysis modules. Until then $3$ is a short way of writing $4$.
+176	#Equations
+177	#Degree two, always two solutions
+178	Completing the square (Chapter 6, sections 1.2 and 1.3) uses only the four operations, so it also works in $1$. With $2$ it leads to
+179	With negative $1$ we used to stop here. Now a negative number, too, has two square roots, which are opposites: those of $2$ are $3$.
+180	Quadratic equation in $1$
+181	If $1$ are real and $2$, take $3$. If $4$ the two solutions coincide, and we speak of a double solution.
+182	For $1$ we have $2$, so $3$. **Check** with sum and product (Chapter 6, section 2.1): $4$ and $5$.
+183	The parabola $1$ does not touch the axis. Where, then, are the two solutions? From the point 3 let us move not along the real axis but vertically in the complex plane, $2$:
+184	In this direction the values go down instead of up, because $1$ changes the sign of the square. It is the same parabola flipped over, and it vanishes for $2$.
+185	On the left the parabola and its flipped copy, which crosses the axis at distance 2 from 3. On the right, in the complex plane: the solutions are at the same distance from 3, but vertically.
+186	The coefficients can also be complex. In $1$ the discriminant is
+187	Its square roots, from section 2.5, are $1$. The solutions are $2$, that is, $3$ and $4$.
+188	#The fundamental theorem of algebra
+189	Each enlargement of the numbers has solved one equation and left another one open. Negative numbers solve $1$ but not $2$; fractions solve $3$ but not $4$; the reals solve $5$ but not $6$. Having added $7$ for this last one, we would expect to have to add others for $8$, for $9$, for degree five. Instead the chain ends here.
+190	Fundamental theorem of algebra
+191	Every polynomial of degree at least 1, with complex coefficients, has at least one root in $1$.
+192	One root is enough to get them all. If $1$ is a root of $2$, of degree $3$, by the factor theorem $4$ with $5$ of degree $6$. If $7$ is at least 1, $8$ has a root too, and we repeat. After $9$ steps what is left is the leading coefficient $10$:
+193	**A polynomial of degree $1$ therefore has exactly $2$ roots**, counting each one as many times as it appears: this number is called its **multiplicity**. Over the reals $3$ was only a maximum (Chapter 2, section 5.6).
+194	The idea of the proof
+195	Take $1$. Let $2$ go around a circle with center 0 and radius $3$, and look at the curve traced by $4$.
+196	The curve of $1$ for three values of $2$. Green: $3$ small, the curve stays near $4$. Blue: $5$ large, the curve goes twice around 0. In between, the red one passes through 0.
+197	**$1$ small.** $2$ stays near 2 and does not go around 0 at all.
+198	**$1$ large.** $2$ dominates: if $3$ it has length 100, while $4$ has length at most 12. When $5$ makes one turn, $6$ makes two, because the arguments double, and such a short correction cannot change the count. $7$ goes twice around 0.
+199	**In between.** As $1$ grows, the curve deforms without tearing. The number of turns around 0 is an integer, and it cannot go from 0 to 2 unless the curve crosses the point 0. When it crosses it, there is a $2$ with $3$.
+200	With degree $1$ the large curve makes $2$ turns, and the reasoning is the same.
+201	That the number of turns cannot change without crossing the point has to be proved: this is done in Geometry 2, in Part IV. Another proof is in complex analysis, in Part V. Here the theorem is used. It says that the roots exist, not how to find them: from degree five on there is no general formula using only the operations and radicals (Algebra 2).
+202	#Polynomials with real coefficients
+203	The solutions $1$ and $2$ are conjugates. This is no accident. If $3$ has real coefficients and $4$, let us take the conjugate of everything. The conjugate passes through sums and products (1.4) and leaves the coefficients alone, since they are real:
+204	**So if $1$ is a root, so is $2$.** Multiplying the two factors, the $3$ disappears:
+205	It is a real trinomial with discriminant $1$, which is negative. Dividing $2$ by this trinomial gives a polynomial that still has real coefficients, two degrees lower, and we start again. When the non-real roots are used up, what remains are the factors $3$ of the real roots.
+206	Factoring over the reals
+207	Every polynomial with real coefficients, of degree at least 1, is a product of real factors of degree 1 and of degree 2 with negative discriminant.
+208	This settles the question of Chapter 2, section 6.8: over the reals these are the only irreducible ones. From degree 3 up a polynomial can always be factored, even if it has no real roots. And if the degree is odd at least one root is real, because the others come in pairs.
+209	In Chapter 2, $1$ required a move you had to guess. Now we look for the fourth roots of $2$: modulus $3$, arguments $4$.
+210	The roots of $1$. Each pair of conjugates, joined by the segment, gives a real factor.
+211	One non-real root gives you another for free. If we know that $1$ is a root of $2$, then so is $3$, and the polynomial is divisible by $4$. The quotient is $5$: the third root is 1.
+212	#Loci in the complex plane
+213	$1$ is the distance between $2$ and $3$. So many figures can be written in one line:
+214	$1$ is the circle with center $2$ and radius $3$; with $4$ it is the disk, with $5$ the outside, boundary included;
+215	$1$ is the perpendicular bisector of the segment between $2$ and $3$ (Chapter 7, section 1.5);
+216	$1$, with $2$, is the ellipse with foci $3$ and $4$ (Chapter 9, section 4.1);
+217	$1$ is a vertical line, $2$ a horizontal one;
+218	“$1$ has argument $2$” is a ray starting at the origin, origin excluded.
+219	A disk with center $1$ and the perpendicular bisector of a segment. $2$ is the distance from $3$.
+220	If the figure is not recognizable, switch to coordinates with $1$. For the second condition:
+221	It is the line $1$.
+222	Motions can also be written with the operations. $1$ is a translation, $2$ a reflection, the product by a number of modulus 1 a rotation about 0. To rotate about another point $3$, move $4$ to the origin, rotate, move back:
+223	For example $1$, turned by a quarter turn about $2$, becomes $3$.
+224	#The three solutions of $1$
+225	In section 1.1 the method gave only one solution, while the graph shows three. Now we can see why: $1$ has three cube roots, and we used one. The others are a third of a turn away from $2$ (2.5).
+226	Once $1$ is chosen, the number $2$ is forced by $3$. The three cube roots all have the modulus of $4$, namely $5$, so $6$. Then $7$, and
+227	Every solution is twice a real part.
+228	The three cube roots of $1$, an equilateral triangle, and as hollow dots their conjugates. On the real axis, in red, twice each x-coordinate.
+229	The other two roots are obtained by multiplying $1$ by $2$. The real parts are $3$, and the solutions
+230	**Check** with synthetic division: $1$, and the roots of the trinomial are the last two.
+231	The reasoning holds for every $1$ in which the method gets stuck. In that case $2$ and $3$ are conjugate and non-real. Their product is $4$ and is also $5$, so $6$ and again $7$. The three cube roots give three real solutions, and they are different: two points of the same circle with the same x-coordinate are conjugates, and would have conjugate cubes, not equal ones. **When the method goes through complex numbers, there are always three real solutions.** In the 16th century this looked like a flaw of the method. For many of these equations, though, it can be proved that the solutions cannot be written using only radicals of real numbers: this takes Galois theory, in the Algebra 2 module.
+232	#Common mistakes
+233	Multiplying square roots of negative numbers
+234	Wrong
+235	Right
+236	How to notice: the rule $1$ holds for nonnegative numbers. First switch to $2$, then calculate.
+237	Putting the $1$ into the modulus
+238	How to notice: the modulus is a length. The legs are the two real numbers $1$ and $2$, without $3$.
+239	Confusing $1$ with $2$
+240	How to notice: 13 is $1$, the product with the conjugate. Squaring doubles the argument, and $2$ is not on an axis: the square cannot be real.
+241	Trusting the arctangent
+242	$1$ has argument $2$
+243	The argument is $1$, that is, $2$ minus a half turn.
+244	How to notice: plot the point. $1$ is at the bottom left, the direction $2$ goes to the top right.
+245	Treating a negative number as a modulus
+246	$1$ has argument $2$
+247	It has modulus 2 and argument $1$
+248	How to notice: a modulus is a distance. The minus in front is an extra half turn.
+249	Stopping at the first root
+250	$1$, so $2$
+251	How to notice: in $1$ an equation of degree 3 has three solutions, counted with multiplicity.
+252	Conjugating when the coefficients are not real
+253	$1$ has the solution $2$, hence also $3$
+254	The other solution is $1$
+255	How to notice: the sum of the solutions must be $1$, while two conjugates have a real sum.
+256	Reading the center with the wrong sign
+257	$1$ is a circle with center $2$
+258	$1$: the center is $2$
+259	How to notice: at the center the expression inside the modulus equals 0. Substitute and check.
+260	#Exercises
+261	Three levels. There are not many: each one checks a different idea. Try every exercise on paper before opening the solution. A drawing of the point in the plane, even a rough one, avoids half of the mistakes.
+262	Level 1: mechanical
+263	Calculate:|a) $1$|b) $2$|c) $3$
+264	Solution
+265	a) $1$
+266	b) $1$
+267	c) $1$
+268	Calculate $1$, $2$ and $3$. Why does the sum of four consecutive powers of $4$ always come out like this?
+269	$1$, so $2$. Adding 8 to the exponent, $3$.
+270	The sum is $1$. Four consecutive exponents give all four remainders, hence the four directions of the cycle, which are opposite in pairs.
+271	Write $1$ in the form $2$, and check.
+272	Multiply top and bottom by $1$. The denominator is $2$, the numerator $3$.
+273	Result: $1$. Check: $2$.
+274	Find the modulus and principal argument of:|a) $1$|b) $2$|c) $3$
+275	a) Modulus 5, argument $1$: the point is on the imaginary axis, at the bottom. No formula is needed.
+276	b) Modulus $1$. $2$ and $3$: at the bottom left, $4$.
+277	c) Modulus 5, argument $1$. The point is on the right, so nothing is added.
+278	$1$ has modulus 4 and argument $2$, $3$ has modulus 2 and argument $4$. Write $5$ and $6$ in the form $7$.
+279	$1$ has modulus 8 and argument $2$: it is $3$.
+280	$1$ has modulus 2 and argument $2$: it is $3$.
+281	Solve $1$ and check with sum and product.
+282	$1$, with square roots $2$. So $3$.
+283	Sum 1, which is $1$. Product $2$, which is $3$.
+284	Find the fourth roots of $1$ and draw them.
+285	$1$ has modulus 16 and argument $2$. The roots have modulus 2 and arguments $3$.
+286	They are the four numbers $1$, the vertices of a square. None is real: $2$ has no solutions over the reals.
+287	Level 2: reasoning
+288	Instead of $1$, someone adds to the reals a number $2$ with $3$, different from 1 and from $4$, and keeps the rules of calculation. Calculate $5$. What can no longer be done?
+289	$1$, but neither factor is zero. The zero product property no longer holds.
+290	As a consequence we cannot divide by $1$: from the equality $2$ we would get $3$, that is, $4$, which is excluded. $5$, too, can be built with pairs without contradictions. But equations could no longer be solved by factoring.
+291	$1$ and $2$. Use the moduli of $3$, $4$ and $5$ to write $6$ as a sum of two squares in two different ways.
+292	The squares of the moduli multiply. $1$, so $2$.
+293	$1$, so $2$.
+294	The method always works: the product of two numbers that are sums of two integer squares is again a sum of two integer squares.
+295	For each statement say whether it is true, false or meaningless.|a) $1$|b) $2$|c) $3$ for every complex $4$|d) $5$ for every complex $6$|e) $7$ for every complex $8$
+296	a) True: it compares two reals, 5 and 6.
+297	b) Meaningless: there is no order among non-real numbers.
+298	c) Meaningless in general, because $1$ may not be real.
+299	d) False: with $1$ we get 1 on the left and $2$ on the right. The correct equality is $3$.
+300	e) True: a leg does not exceed the hypotenuse. In symbols, $1$.
+301	Two consecutive vertices of a square are $1$ and $2$. Find the other two without using lines or distances. How many solutions are there?
+302	The side is the arrow $1$. The next side is the same arrow turned by a quarter turn: $2$.
+303	Add it to the two vertices: $1$ and $2$.
+304	Turning the other way, that is, multiplying by $1$, we add $2$: $3$ and $4$. There are two squares, one on each side.
+305	For which positive integers $1$ is the number $2$ real? What is the smallest $3$ for which it is real and positive?
+306	$1$ has modulus 2 and argument $2$. The power has argument $3$, and it is real when this is a multiple of $4$, that is, when $5$ is a multiple of 6.
+307	With $1$ the argument is $2$, and the number is $3$. It is positive for the first time with $4$, after a full turn: $5$.
+308	Starting from $1$, write $2$ as a sum of cosines without powers.
+309	With $1$ and $2$ we have $3$, so $4$ and $5$:
+310	Dividing by $1$: $2$.
+311	$1$ is a root of $2$. Find the other three roots and factor the polynomial into real factors.
+312	The coefficients are real, so $1$ is also a root. The factor is $2$.
+313	Dividing gives $1$, with roots $2$ and $3$.
+314	In real factors: $1$.
+315	What figure does each condition describe?|a) $1$|b) $2$|c) $3$
+316	a) Circle with center $1$ and radius 3.
+317	b) It is not in the list, so we switch to coordinates. Squaring, $1$, that is, $2$. Completing the square, $3$: circle with center $4$ and radius 2.
+318	c) Ellipse with foci $1$ and $2$. The sum of the distances is 6, so the semi-axes are 3 and $3$.
+319	Find the square roots of $1$. Then solve $2$.
+320	With $1$: $2$, $3$, $4$. So $5$, $6$, with equal signs: $7$ and $8$.
+321	The equation is $1$. So $2$, that is, $3$ or $4$. The coefficients are not all real, and indeed the solutions are not conjugates.
+322	Level 3: challenge
+323	Prove that $1$, without a calculator.
+324	The three angles are the arguments of $1$, $2$, $3$. Their sum is an argument of the product.
+325	$1$, and $2$. It is a negative real: the sum is $3$, up to whole turns.
+326	Whole turns must be ruled out: each angle is between 0 and $1$, so the sum is between 0 and $2$, and in there the only possible value is $3$.
+327	On two sides $1$ and $2$ of any triangle two squares are built, on the outside. $3$ and $4$ are the vertices of the squares next to $5$. Prove that $6$ and $7$ are equal and perpendicular.
+328	The segments $1$, in red, and $2$, in green.
+329	Put the origin at $1$, and let $2$ and $3$ be the complex numbers of $4$ and $5$. $6$ is obtained by turning $7$ a quarter turn clockwise, $8$ by turning $9$ counterclockwise: $10$, $11$.
+330	The arrow from $1$ to $2$ is $3$. The one from $4$ to $5$ is $6$.
+331	But $1$: the second arrow is the first multiplied by $2$. They have the same length and are perpendicular.
+332	With the geometry of Chapter 7 this is proved by turning the triangle $1$ a quarter turn about $2$. The calculation does the same thing.
+333	Find the remainder of the division of $1$ by $2$, without dividing.
+334	The remainder has the form $1$, with $2$ and $3$ real:
+335	With $1$ the divisor vanishes: $2$, that is, $3$.
+336	One equality between complex numbers is worth two: $1$, $2$. The remainder is $3$. A single substitution gave two coefficients.
+337	A regular polygon with $1$ sides is inscribed in a circle of radius 1. The distances from one vertex to all the others are measured and multiplied. Prove that the product is $2$, and check with the hexagon.
+338	Put the vertices at the roots of unity $1$, and choose the vertex 1. The product of the distances is $2$.
+339	$1$ has all the vertices as roots, and leading coefficient 1. Removing the factor $2$:
+340	With $1$, on the left we have the sum of $2$ copies of 1, that is, $3$. On the right is the product we want, without the moduli. The modulus of a product is the product of the moduli, and $4$.
+341	Hexagon: two distances equal to 1, two to $1$, one to 2. The product is $2$.
+342	#Summary sheet
+343	If the line under a rule no longer tells you anything, go back to the section indicated.
+344	The only multiplication between pairs that contains the reals, a number with square $1$ and the usual rules. (1.2)
+345	One equality between complex numbers is worth two between reals. (1.2)
+346	The powers of $1$ repeat every four: what counts is the remainder of the exponent divided by 4. (1.3)
+347	Difference of squares in which $1$ changes the sign. To divide, multiply top and bottom by the conjugate. (1.4)
+348	$1$ and $2$ can be swapped; the modulus follows from $3$. (1.4)
+349	No $1$ in $2$
+350	1 and $1$ are both squares: they cannot both be positive. (1.5)
+351	Distance between $1$ and $2$, by Pythagoras. The sum is one arrow at the end of the other. (2.1)
+352	Polar coordinates. First look at where the point is, then use the arctangent. (2.2)
+353	Two quarter turns make a half turn. (2.3)
+354	Product: multiply the moduli, add the arguments
+355	The triangle of $1$ enlarged and placed on $2$; in symbols, the addition formulas. (2.3)
+356	The same rotation repeated $1$ times. (2.4)
+357	nth roots: $1$
+358	Whole turns, divided by $1$, become different directions: a regular polygon. (2.5)
+359	A notation, for now: the arguments add like exponents. A perpendicular interest makes it turn. (2.6)
+360	$1$, with $2$
+361	Completing the square uses only the four operations. (3.1)
+362	Degree $1$: exactly $2$ roots
+363	Fundamental theorem, then the factor theorem $1$ times. Counted with multiplicity. (3.2)
+364	Real coefficients: roots $1$ and $2$
+365	Taking the conjugate of $1$, the coefficients do not change. The real factors have degree 1 or 2. (3.3)
+366	Rotation about $1$: move it to the origin, rotate, move back. (3.4)
+367	#Final test
+368	Twelve exercises, closed book and without a calculator, in 90 minutes. Each exercise is worth 1 point; where there are several requests, the point is divided into equal parts. Where a reason is asked for, an answer without a reason scores zero.
+369	**You move on to Chapter 14 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and retake the test with new exercises, which you can ask me for.
+370	Calculate $1$.
+371	Write $1$ in the form $2$.
+372	Complex numbers are defined as pairs of real numbers. How are two pairs multiplied? Which pair is $1$? Explain why, done this way, $2$ is not an assumption.
+373	A friend says: “$1$ is not zero, so it must be positive or negative”. Explain why neither answer is possible.
+374	Write $1$ in trigonometric form. Then calculate $2$.
+375	What motion of the plane is multiplication by $1$? Find the images of the vertices of the triangle $2$, $3$, $4$, and draw the two triangles. By how much does the area grow?
+376	Find all the solutions of $1$, in the form $2$.
+377	Solve $1$ in $2$. Then factor $3$ into real factors.
+378	Write the polynomial with real coefficients of lowest degree, with leading coefficient 1, that has 3 and $1$ among its roots. Why is degree 2 not enough?
+379	What set of the plane does each condition describe?|a) $1$, with the equation in $2$ and $3$|b) $4$
+380	“$1$.” Which step is not legitimate, and why? What is the product of $2$ and $3$?
+381	For $1$ look for $2$ with $3$ and $4$. Find $5$ and $6$, check that $7$ is one of the two, and obtain a solution of the equation. Then find the other two.
+382	When you have finished the test, mark it with the [[solutions]], which are on a separate page. Then tell me your score and which exercises you got wrong.
+383	Mathematics Manual, Chapter 13. The results of theory, exercises and test are checked by a program.
+384	Final test solutions
+385	Open only after finishing the test. For each exercise you will find the solution and the section to review in case of a mistake.
+386	How to mark
+387	1 point per exercise, divided equally among its requests. Where a reason is asked for, without a reason the point is not given. Pass mark: 10 out of 12.
+388	$1$ and $2$.
+389	The difference is $1$.
+390	To review: 1.3. If you got $1$, you wrote $2$ instead of $3$ in the square: $4$.
+391	$1$, so $2$. In all $3$.
+392	To review: 1.4 for the division, 1.3 for the power.
+393	$1$, and $2$ is the pair $3$.
+394	With this rule $1$, and $2$ is the real number $3$ seen as a pair. The square of $4$ is the result of a calculation with real numbers: we do not assume that anything new exists.
+395	To review: 1.2. The reason to write down is the last one: the pairs already exist, and the multiplication is our own definition.
+396	In an order that gets along with the product, the product of two positives is positive. If $1$ were positive, so would be $2$. If it were negative, $3$ would be positive, and therefore $4$.
+397	In both cases $1$ is positive. Then so is $2$, that is, its opposite: contradiction.
+398	To review: 1.5. “Because $1$ is imaginary” is not a reason.
+399	Modulus $1$. $2$, $3$: $4$.
+400	$1$ has modulus $2$ and argument $3$: it is 64.
+401	To review: 2.2 and 2.4. If you got $1$, you used the arctangent without noticing that the point is on the left.
+402	$1$ has modulus $2$ and argument $3$: it is a rotation by an eighth of a turn counterclockwise about the origin, together with a scaling by $4$.
+403	The images are $1$, $2$ and $3$.
+404	Lengths are multiplied by $1$, the area by $2$: it doubles, from 1 to 2.
+405	To review: 2.3. A third of a point for the motion, a third for the images with the drawing, a third for the area.
+406	$1$ has modulus 27 and argument $2$. The solutions have modulus 3 and arguments $3$, $4$, $5$:
+407	Check on the second: $1$.
+408	To review: 2.5. If you found only one, you forgot the extra turns.
+409	With $1$: $2$, so $3$ or $4$.
+410	The solutions are $1$, $2$, $3$, $4$.
+411	In real factors: $1$.
+412	To review: 2.5 for the square roots of $1$, 3.3 for the factors.
+413	With real coefficients, if $1$ is a root then so is $2$. So there are at least three roots, and the degree is at least 3.
+414	$1$. Multiplying by $2$:
+415	To review: 3.3. Half a point for the polynomial, half for the reason.
+416	a) The points at the same distance from $1$ and from $2$: the perpendicular bisector of the segment between them. In coordinates $3$, that is, $4$.
+417	b) The annulus (ring) with center $1$, between the circles of radius 1 and 3, boundaries included.
+418	To review: 3.4. $1$ is the distance from $2$, not from $3$.
+419	The first step. The rule $1$ holds for nonnegative $2$ and $3$: the radical sign means the nonnegative number with that square, and for negative numbers there is none.
+420	To review: the note in 1.2, and 1.5.
+421	From $1$ it follows that $2$. Sum 4 and product 8: $3$, that is, $4$, and $5$.
+422	$1$, and $2$. It is one of the two.
+423	$1$, $2$, with $3$. So $4$. Check: $5$.
+424	Dividing $1$ by $2$ gives $3$, with roots $4$.
+425	To review: 1.1 and 3.5. Half a point for the solution $1$, half for the other two.
+426	Mathematics Manual, Chapter 13, final test solutions. Results checked by a program.
+F1	Graph of y equals x cubed and of the line y equals 15x plus 4. They meet in three points, with x about −3.73, about −0.27 and 4.
+F2	Complex plane with the arrows z = 3 + i and w = 1 + 2i. The arrow w, moved to the end of z, arrives at z + w = 4 + 3i.
+F3	Re
+F4	Im
+F5	The point z = a + bi, its opposite on the other side of the origin and its conjugate, reflected in the real axis.
+F6	half turn
+F7	Right triangle with vertices 0, a and z. The hypotenuse is r, the angle at 0 is θ, the legs are r cos θ and r sin θ.
+F8	a = r cos θ
+F9	b = r sin θ
+F10	The arrow z = 3 + i and the arrows iz, i²z and i³z: with each multiplication by i the arrow makes a quarter turn.
+F11	iz = −1 + 3i
+F12	The right triangle of w, with legs 2 and 1, and the same triangle enlarged and placed on the arrow z: the legs are 2z and iz, the hypotenuse is wz.
+F13	iz
+F14	wz = 2 + 6i
+F15	The powers of 1 + i: 1, 1 + i, 2i, −2 + 2i, −4, −4 − 4i. Each is the previous one turned by 45 degrees and lengthened by the square root of 2; together they form a spiral.
+F16	Circle of radius 2 with the three cube roots of 8i at the vertices of an equilateral triangle: at angles of 30, 150 and 270 degrees.
+F17	⅓ turn
+F18	The cube, fourth, fifth and sixth roots of 1, at the vertices of a regular triangle, square, pentagon and hexagon. One vertex is always at 1.
+F19	Three broken lines that start at 1 and go around the origin, with 5, 10 and 40 steps perpendicular to the arrow. The smaller the steps, the closer the broken line gets to the semicircle that ends at −1.
+F20	On the left the parabola y = x² − 6x + 13, which does not touch the axis, and the same one flipped about its vertex, which crosses the axis at 1 and 5. On the right the complex plane: 1 and 5, turned by a quarter turn about 3, give 3 + 2i and 3 − 2i.
+F21	flipped
+F22	The curves traced by P(z) when z goes around circles of radius 0.6, square root of 2 and 2. The first does not go around 0, the second passes through 0, the third goes around it twice.
+F23	The four roots of x⁴ + 4 at the vertices of a square. Each root above the real axis is vertically aligned with its conjugate; the two pairs give the factors x² + 2x + 2 and x² − 2x + 2.
+F24	On the left the disk with center 2 + i and radius 1.5. On the right the perpendicular bisector of the segment between 3 + i and −1 − i: each of its points z is at the same distance from the two endpoints.
+F25	The three cube roots of 2 + 11i at the vertices of an equilateral triangle, with their conjugates. The solutions of the equation, 4, −3.73 and −0.27, are on the real axis, at twice the x-coordinate of each.
+F26	A triangle ABC with a square built on the outside on AB and one on AC. D is the vertex of the first square next to A, E that of the second. The segments BE and CD cross at a right angle.

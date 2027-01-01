@@ -1,0 +1,153 @@
+<section id="piano">
+<h2><span class="n">2</span>The complex plane</h2>
+
+<h3><span class="n">2.1</span>Numbers as points and as arrows</h3>
+<p>A pair of reals is a point of the Cartesian plane: \(z = a + bi\) sits at the point \((a, b)\). The reals occupy the horizontal axis, called the <strong>real axis</strong>, the multiples of \(i\) the vertical one, the <strong>imaginary axis</strong>. The plane read this way is called the <strong>complex plane</strong>, or Gaussian plane. On the number line there was no room for \(i\). The room is off the line.</p>
+<p>The same number can be seen as an arrow from the origin to the point. This is the right way for the sum: horizontal displacements add to each other, and so do vertical ones, so the second arrow is attached to the end of the first. It is “adding is moving” from Chapter 0, in two directions.</p>
+<figure>
+<!--FIG:somma-->
+<figcaption>\(z + w\): go along \(z\), then from there along \(w\). In the other order (dashed) you arrive at the same point.</figcaption>
+</figure>
+<p>The difference \(z - w\) is what must be added to \(w\) to get \(z\): it is the arrow that starts at \(w\) and ends at \(z\).</p>
+<figure>
+<!--FIG:simmetrie-->
+<figcaption>The opposite \(-z\) is obtained with a half turn about the origin, the conjugate \(\overline{z}\) by reflecting in the real axis.</figcaption>
+</figure>
+<p>The modulus \(\sqrt{a^2 + b^2}\) is the Pythagorean theorem in the triangle with legs \(a\) and \(b\). So:</p>
+<ul>
+  <li>\(|z|\) is the length of the arrow, that is, the <strong>distance of \(z\) from 0</strong>;</li>
+  <li>\(|z - w|\) is the <strong>distance between \(z\) and \(w\)</strong>;</li>
+  <li>\(|z + w| \leq |z| + |w|\), the <strong>triangle inequality</strong>: in the figure of the sum, \(z\), \(w\) and \(z + w\) are the sides of a triangle, and a side never exceeds the sum of the other two (Chapter 7, section 1.6).</li>
+</ul>
+
+<h3><span class="n">2.2</span>Trigonometric form</h3>
+<p>A point can also be located by its distance from the origin and its direction. These are the polar coordinates of Chapter 12, section 1.8.</p>
+<figure>
+<!--FIG:polare-->
+<figcaption>The right triangle gives \(a = r\cos\theta\) and \(b = r\sin\theta\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Trigonometric form</p>
+  \[ z = r(\cos\theta + i\sin\theta) \]
+  <p>\(r = |z|\) is the modulus, \(\theta\) an <strong>argument</strong> of \(z\).</p>
+</div>
+<p>An argument, not the argument: adding \(2\pi\) makes a full turn and brings you back to the same point. Two numbers in trigonometric form are equal when they have the same modulus and arguments that differ by a multiple of \(2\pi\). Usually one chooses the argument in \((-\pi, \pi]\), called the principal argument. The number 0 has modulus 0 and no argument, because it has no direction.</p>
+<p><strong>From the form \(a + bi\) to the trigonometric one.</strong> For \(1 + i\sqrt{3}\) the modulus is \(\sqrt{1 + 3} = 2\). Factoring it out, \(\cos\theta = \frac{1}{2}\) and \(\sin\theta = \frac{\sqrt{3}}{2}\): the angle is \(\frac{\pi}{3}\).</p>
+\[ 1 + i\sqrt{3} = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right) \]
+<p>When the values are not the familiar ones we use \(\tan\theta = \frac{b}{a}\), but with care. Take \(-1 - i\). The ratio \(\frac{b}{a}\) is 1, and would suggest \(\frac{\pi}{4}\). But the point is at the bottom left, and the argument is \(-\frac{3\pi}{4}\). The tangent does not tell \(z\) from \(-z\), which have the same ratio. <strong>First look at where the point is</strong>, then calculate.</p>
+<p>The arctangent always gives an angle between \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\), that is, a direction toward the right. If \(a &gt; 0\) this is fine: \(3 + 4i\) has argument \(\arctan\frac{4}{3} \approx 0.927\). If \(a &lt; 0\) we must add a half turn: \(-3 + 4i\) has argument \(\pi - \arctan\frac{4}{3} \approx 2.214\).</p>
+
+<h3><span class="n">2.3</span>Multiplying is rotating and scaling</h3>
+<p>Let us start with \(i\):</p>
+\[ i(a + bi) = ai + bi^2 = -b + ai \]
+<p>The point \((a, b)\) goes to \((-b, a)\). This is the quarter-turn rotation counterclockwise, the one that in Chapter 8, section 2.7, produces perpendicular lines.</p>
+<figure>
+<!--FIG:quarto_di_giro-->
+<figcaption>Each multiplication by \(i\) turns the arrow by a quarter turn. After two you reach \(-z\), after four you are back at \(z\).</figcaption>
+</figure>
+<p>Multiplying by \(-1\) sends every number to its opposite: it is a half turn. “Which multiplication, done twice, gives a half turn?” Staying on the number line there is no answer. In the plane the answer is a quarter turn.</p>
+<p class="idea">\(i^2 = -1\) means: two quarter turns make a half turn.</p>
+<h4>For any number</h4>
+<p>Let us multiply \(z\) by \(w = c + di\). The distributive property says</p>
+\[ wz = c \cdot z + d \cdot iz \]
+<p>Go along \(z\) for \(c\) times its length, then turn left by a quarter turn and move forward \(d\) times the same length.</p>
+<figure class="narrow">
+<!--FIG:prodotto-->
+<figcaption>\(w = 2 + i\) and \(z = 2 + 2i\). At the bottom, the triangle of \(w\), with legs 2 and 1. Above it the same triangle, with its long leg resting on \(z\): the legs are \(2z\) and \(iz\), the hypotenuse is \(wz\).</figcaption>
+</figure>
+<p>The two right triangles have legs in proportion, \(c\) and \(d\) on one side, \(c|z|\) and \(d|z|\) on the other. So they are similar, with ratio \(|z|\) (Chapter 7, section 5.2). Two things follow. The hypotenuse \(wz\) has length \(|w| \cdot |z|\). And the angle between \(z\) and \(wz\) equals the angle between the real axis and \(w\), that is, the argument of \(w\).</p>
+<p>The figure shows the case with \(c\) and \(d\) positive. The calculation holds for all cases. With \(z = r(\cos\alpha + i\sin\alpha)\) and \(w = s(\cos\beta + i\sin\beta)\):</p>
+\[ \begin{aligned} zw = rs\,[\, & (\cos\alpha\cos\beta - \sin\alpha\sin\beta) \\ & + i(\sin\alpha\cos\beta + \cos\alpha\sin\beta)\,] \end{aligned} \]
+<p>The two parentheses are the addition formulas of Chapter 12, section 3.2: they equal \(\cos(\alpha + \beta)\) and \(\sin(\alpha + \beta)\).</p>
+<div class="rule-box">
+  <p class="tag">Product and quotient</p>
+  \[ \begin{aligned} zw &= rs\,(\cos(\alpha + \beta) + i\sin(\alpha + \beta)) \\ \frac{z}{w} &= \frac{r}{s}\,(\cos(\alpha - \beta) + i\sin(\alpha - \beta)) \end{aligned} \]
+  <p>In a product the moduli multiply and <strong>the arguments add</strong>. Multiplying by \(w\) rotates the plane by the argument of \(w\) and scales it by the factor \(|w|\). Dividing does the inverse motion.</p>
+</div>
+<p>The calculation can also be read backwards: the addition formulas are the real part and the imaginary part of a product. If you have forgotten them, multiply \(\cos\alpha + i\sin\alpha\) by \(\cos\beta + i\sin\beta\).</p>
+<p>If \(|w| = 1\) the motion is a pure rotation. To rotate the point \((x, y)\) by an angle \(\theta\) about the origin, multiply \(x + yi\) by \(\cos\theta + i\sin\theta\), and you find</p>
+\[ (x\cos\theta - y\sin\theta,\ \ x\sin\theta + y\cos\theta) \]
+<p>In linear algebra this formula will become a matrix.</p>
+<p>The rule of signs is also a special case. A negative real number has argument \(\pi\), and \(\pi + \pi = 2\pi\): two half turns make a full turn. “Minus times minus is plus” was already a rotation, seen from inside the line.</p>
+
+<h3><span class="n">2.4</span>Powers: De Moivre’s formula</h3>
+<p>If multiplying by \(z\) rotates by \(\theta\) and scales by \(r\), doing it \(n\) times rotates by \(n\theta\) and scales by \(r^n\).</p>
+<div class="rule-box">
+  <p class="tag">De Moivre’s formula</p>
+  \[ \begin{aligned} & [r(\cos\theta + i\sin\theta)]^n \\ &= r^n(\cos n\theta + i\sin n\theta) \end{aligned} \]
+  <p>It holds for every integer \(n\). With \(n = 0\) both sides equal 1; with negative \(n\) we start from the reciprocal, which has modulus \(\frac{1}{r}\) and argument \(-\theta\).</p>
+</div>
+<figure>
+<!--FIG:spirale-->
+<figcaption>The powers of \(1 + i\), which has modulus \(\sqrt{2}\) and argument \(\frac{\pi}{4}\). At each step the arrow turns by an eighth of a turn and gets longer by a factor of \(\sqrt{2}\): the triangles are all similar.</figcaption>
+</figure>
+<p>For \((1 + i)^{10}\) the binomial expansion would have eleven terms. With De Moivre:</p>
+\[ \begin{aligned} (1 + i)^{10} &= (\sqrt{2})^{10}\left(\cos\tfrac{10\pi}{4} + i\sin\tfrac{10\pi}{4}\right) \\ &= 32\left(\cos\tfrac{\pi}{2} + i\sin\tfrac{\pi}{2}\right) = 32i \end{aligned} \]
+<p>because \(\frac{10\pi}{4} = 2\pi + \frac{\pi}{2}\). <strong>Check:</strong> \((1 + i)^2 = 2i\), and \((2i)^5 = 32i^5 = 32i\).</p>
+<p>The formula also produces trigonometric identities. Let us compute \((\cos\theta + i\sin\theta)^3\) in two ways. With De Moivre it is \(\cos 3\theta + i\sin 3\theta\). With the cube of a binomial, writing \(c\) for \(\cos\theta\) and \(s\) for \(\sin\theta\):</p>
+\[ (c + is)^3 = c^3 + 3ic^2s - 3cs^2 - is^3 \]
+<p>The two results are the same number, so they have the same real part and the same imaginary part:</p>
+\[ \begin{aligned} \cos 3\theta &= c^3 - 3cs^2 \\ \sin 3\theta &= 3c^2s - s^3 \end{aligned} \]
+<p>One calculation, two formulas. With \(s^2 = 1 - c^2\) the first becomes \(\cos 3\theta = 4\cos^3\theta - 3\cos\theta\).</p>
+
+<h3><span class="n">2.5</span>nth roots</h3>
+<p>Let us find all the numbers \(z\) with \(z^3 = 8i\). Over the reals the equation \(x^3 = a\) always has exactly one solution. Here we reason with modulus and argument.</p>
+<p>\(8i\) has modulus 8 and argument \(\frac{\pi}{2}\). If \(z\) has modulus \(r\) and argument \(\theta\), its cube has modulus \(r^3\) and argument \(3\theta\). The two numbers are equal when</p>
+\[ r^3 = 8 \qquad 3\theta = \frac{\pi}{2} + 2k\pi \]
+<p>with \(k\) an integer. The modulus is a positive real, so \(r = 2\) and that is all. For the argument the term \(2k\pi\) is decisive. The angle \(3\theta\) must end up in the direction of \(\frac{\pi}{2}\), and it can get there right away, after one extra turn or after two. Divided by 3, the whole turns become <strong>thirds of a turn</strong>, that is, different directions:</p>
+\[ \theta = \frac{\pi}{6} + k \cdot \frac{2\pi}{3} \]
+<p>With \(k = 0, 1, 2\) we get \(\frac{\pi}{6}\), \(\frac{5\pi}{6}\), \(\frac{3\pi}{2}\). With \(k = 3\) we have \(\frac{\pi}{6} + 2\pi\), the first one again. There are three solutions:</p>
+\[ \sqrt{3} + i \qquad -\sqrt{3} + i \qquad -2i \]
+<figure>
+<!--FIG:radici_cubiche-->
+<figcaption>The cube roots of \(8i\): same modulus, directions a third of a turn apart. An equilateral triangle.</figcaption>
+</figure>
+<p><strong>Check</strong> on the last one: \((-2i)^3 = -8i^3 = 8i\).</p>
+<div class="rule-box">
+  <p class="tag">nth roots</p>
+  <p>A number \(w \neq 0\), with modulus \(s\) and argument \(\varphi\), has exactly \(n\) nth roots. They all have modulus \(\sqrt[n]{s}\), and arguments</p>
+  \[ \theta_k = \frac{\varphi}{n} + k \cdot \frac{2\pi}{n} \]
+  <p>with \(k = 0, 1, \ldots, n - 1\).</p>
+  <p>For \(n \geq 3\) they are the vertices of a regular polygon with \(n\) sides centered at 0.</p>
+</div>
+<p>Real numbers, too, have roots that were out of sight. The cube roots of 8 are 2, \(-1 + i\sqrt{3}\) and \(-1 - i\sqrt{3}\). The last two are the solutions of \(x^2 + 2x + 4 = 0\), the irreducible trinomial that appears in Chapter 2 in \(x^3 - 8 = (x - 2)(x^2 + 2x + 4)\).</p>
+<p>The solutions of \(z^n = 1\) are called <strong>roots of unity</strong>.</p>
+<figure class="wide">
+<!--FIG:poligoni-->
+<figcaption>Modulus 1 and arguments that are multiples of \(\frac{2\pi}{n}\). One vertex is always at 1.</figcaption>
+</figure>
+<ul>
+  <li><strong>Once you have found one root of \(w\), you get the others by multiplying it by the roots of unity.</strong> The products have the same nth power, because we multiply by 1, and they are \(n\) different numbers.</li>
+  <li><strong>The sum of the roots of unity is zero</strong>, for \(n \geq 2\). If \(\zeta\) (zeta) is the one with argument \(\frac{2\pi}{n}\), the roots are \(1, \zeta, \zeta^2, \ldots, \zeta^{n-1}\). By Chapter 2, section 4.7,   \[ \begin{aligned} & (\zeta - 1)(1 + \zeta + \ldots + \zeta^{n-1}) \\ &= \zeta^n - 1 = 0 \end{aligned} \]   The first factor is not zero, so the sum is zero. The arrows from the center to the vertices cancel out.</li>
+</ul>
+<h4>Square roots without angles</h4>
+<p>The argument of \(3 + 4i\) is not one of the familiar angles. For square roots there is another way: look for \(z = x + yi\) with \(z^2 = 3 + 4i\) and use the two equalities between reals. It helps to add a third one, the one for the moduli, \(|z|^2 = |3 + 4i| = 5\):</p>
+\[ \begin{cases} x^2 - y^2 = 3 \\ 2xy = 4 \\ x^2 + y^2 = 5 \end{cases} \]
+<p>Adding the first and the third, \(x^2 = 4\); subtracting, \(y^2 = 1\). The second says that \(x\) and \(y\) have the same sign. The roots are \(2 + i\) and \(-2 - i\).</p>
+<p>The two square roots of a number are always opposites, because they are a half turn apart. Those of a negative real \(-k\) are \(i\sqrt{k}\) and \(-i\sqrt{k}\): for \(-16\) they are \(4i\) and \(-4i\).</p>
+
+<h3><span class="n">2.6</span>The notation \(e^{i\theta}\)</h3>
+<p>When two numbers of modulus 1 are multiplied, the arguments add. Another operation behaves this way: when two powers with the same base are multiplied, the exponents add. That is why a power notation is used.</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  \[ e^{i\theta} = \cos\theta + i\sin\theta \]
+  <p>with \(\theta\) in radians. The trigonometric form becomes \(z = re^{i\theta}\).</p>
+</div>
+<p>Here it is an abbreviation: multiplying \(e\) by itself \(i\theta\) times means nothing. The rule \(e^{i\alpha} \cdot e^{i\beta} = e^{i(\alpha + \beta)}\) is true, though, and it is the product of section 2.3. De Moivre becomes \((e^{i\theta})^n = e^{in\theta}\). The conjugate of \(e^{i\theta}\) is \(e^{-i\theta}\).</p>
+<p>Why the base \(e\), and not 2 or 10? The answer lies in compound interest (Chapter 11, section 2.1). A capital of 1, with interest \(x\) split into \(n\) reinvested installments, becomes \(\left(1 + \frac{x}{n}\right)^n\), which approaches \(e^x\) as \(n\) grows. Let us try an imaginary interest, \(i\theta\). At each installment \(z\) becomes</p>
+\[ z\left(1 + \frac{i\theta}{n}\right) = z + \frac{\theta}{n} \cdot iz \]
+<p>The added piece does not point in the direction of \(z\): it is perpendicular. A capital like this, if the installments are small, hardly grows: it turns.</p>
+<figure>
+<!--FIG:capitale-->
+<figcaption>We start at 1 with \(\theta = \pi\), split into 5, 10 and 40 installments. Each step is perpendicular to the arrow from the origin. With many small steps the broken line becomes a semicircle and ends at \(-1\).</figcaption>
+</figure>
+<p>With 5, 10 and 40 installments the final modulus is about 2.30, 1.60 and 1.13. With 1,000 installments we arrive at about \(-1.005\). The smaller the steps, the closer the path stays to the circle of radius 1, and its length approaches \(\theta\): the end point is \(\cos\theta + i\sin\theta\). For \(\theta = \pi\):</p>
+\[ e^{i\pi} = -1 \]
+<p>Adding and subtracting \(e^{i\theta}\) and \(e^{-i\theta}\) gives sine and cosine:</p>
+\[ \cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2} \qquad \sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i} \]
+<p>They are used to turn powers of sines and cosines into sums, which are easier to integrate (Chapter 18).</p>
+<div class="note">
+  <p class="tag">What is still open</p>
+  <p>That the broken lines really approach that point can be proved with the tools of Chapter 16. The definition of \(e^z\) for every complex \(z\), with the proof that the rules of powers remain true, is done with series, in the analysis modules. Until then \(e^{i\theta}\) is a short way of writing \(\cos\theta + i\sin\theta\).</p>
+</div>
+</section>

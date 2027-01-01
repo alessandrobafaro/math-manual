@@ -1,0 +1,103 @@
+<section id="equazioni">
+<h2><span class="n">3</span>Equations</h2>
+
+<h3><span class="n">3.1</span>Degree two, always two solutions</h3>
+<p>Completing the square (Chapter 6, sections 1.2 and 1.3) uses only the four operations, so it also works in \(\mathbb{C}\). With \(\Delta = b^2 - 4ac\) it leads to</p>
+\[ \left(z + \frac{b}{2a}\right)^2 = \frac{\Delta}{4a^2} \]
+<p>With negative \(\Delta\) we used to stop here. Now a negative number, too, has two square roots, which are opposites: those of \(\Delta\) are \(\pm i\sqrt{-\Delta}\).</p>
+<div class="rule-box">
+  <p class="tag">Quadratic equation in \(\mathbb{C}\)</p>
+  \[ z = \frac{-b \pm \delta}{2a} \qquad \text{with } \delta^2 = \Delta \]
+  <p>If \(a, b, c\) are real and \(\Delta &lt; 0\), take \(\delta = i\sqrt{-\Delta}\). If \(\Delta = 0\) the two solutions coincide, and we speak of a double solution.</p>
+</div>
+<p>For \(z^2 - 6z + 13 = 0\) we have \(\Delta = 36 - 52 = -16\), so \(z = \frac{6 \pm 4i}{2} = 3 \pm 2i\). <strong>Check</strong> with sum and product (Chapter 6, section 2.1): \(6\) and \(9 + 4 = 13\).</p>
+<p>The parabola \(y = (x - 3)^2 + 4\) does not touch the axis. Where, then, are the two solutions? From the point 3 let us move not along the real axis but vertically in the complex plane, \(z = 3 + ti\):</p>
+\[ (z - 3)^2 + 4 = (ti)^2 + 4 = 4 - t^2 \]
+<p>In this direction the values go down instead of up, because \(i^2\) changes the sign of the square. It is the same parabola flipped over, and it vanishes for \(t = \pm 2\).</p>
+<figure>
+<!--FIG:ribaltata-->
+<figcaption>On the left the parabola and its flipped copy, which crosses the axis at distance 2 from 3. On the right, in the complex plane: the solutions are at the same distance from 3, but vertically.</figcaption>
+</figure>
+<p>The coefficients can also be complex. In \(z^2 - (4 + 3i)z + 1 + 5i = 0\) the discriminant is</p>
+\[ \begin{aligned} \Delta &= (4 + 3i)^2 - 4(1 + 5i) \\ &= 7 + 24i - 4 - 20i = 3 + 4i \end{aligned} \]
+<p>Its square roots, from section 2.5, are \(\pm(2 + i)\). The solutions are \(\frac{4 + 3i \pm (2 + i)}{2}\), that is, \(3 + 2i\) and \(1 + i\).</p>
+
+<h3><span class="n">3.2</span>The fundamental theorem of algebra</h3>
+<p>Each enlargement of the numbers has solved one equation and left another one open. Negative numbers solve \(x + 3 = 1\) but not \(2x = 1\); fractions solve \(2x = 1\) but not \(x^2 = 2\); the reals solve \(x^2 = 2\) but not \(x^2 = -1\). Having added \(i\) for this last one, we would expect to have to add others for \(x^4 = -1\), for \(x^2 = i\), for degree five. Instead the chain ends here.</p>
+<div class="rule-box">
+  <p class="tag">Fundamental theorem of algebra</p>
+  <p>Every polynomial of degree at least 1, with complex coefficients, has at least one root in \(\mathbb{C}\).</p>
+</div>
+<p>One root is enough to get them all. If \(z_1\) is a root of \(P\), of degree \(n\), by the factor theorem \(P(z) = (z - z_1)Q(z)\) with \(Q\) of degree \(n - 1\). If \(n - 1\) is at least 1, \(Q\) has a root too, and we repeat. After \(n\) steps what is left is the leading coefficient \(c\):</p>
+\[ P(z) = c(z - z_1)(z - z_2) \cdots (z - z_n) \]
+<p><strong>A polynomial of degree \(n\) therefore has exactly \(n\) roots</strong>, counting each one as many times as it appears: this number is called its <strong>multiplicity</strong>. Over the reals \(n\) was only a maximum (Chapter 2, section 5.6).</p>
+<h4>The idea of the proof</h4>
+<p>Take \(P(z) = z^2 + z + 2\). Let \(z\) go around a circle with center 0 and radius \(R\), and look at the curve traced by \(P(z)\).</p>
+<figure>
+<!--FIG:giri-->
+<figcaption>The curve of \(P(z) = z^2 + z + 2\) for three values of \(R\). Green: \(z\) small, the curve stays near \(P(0) = 2\). Blue: \(z\) large, the curve goes twice around 0. In between, the red one passes through 0.</figcaption>
+</figure>
+<ul>
+  <li><strong>\(R\) small.</strong> \(P(z)\) stays near 2 and does not go around 0 at all.</li>
+  <li><strong>\(R\) large.</strong> \(z^2\) dominates: if \(R = 10\) it has length 100, while \(z + 2\) has length at most 12. When \(z\) makes one turn, \(z^2\) makes two, because the arguments double, and such a short correction cannot change the count. \(P(z)\) goes twice around 0.</li>
+  <li><strong>In between.</strong> As \(R\) grows, the curve deforms without tearing. The number of turns around 0 is an integer, and it cannot go from 0 to 2 unless the curve crosses the point 0. When it crosses it, there is a \(z\) with \(P(z) = 0\).</li>
+</ul>
+<p>With degree \(n\) the large curve makes \(n\) turns, and the reasoning is the same.</p>
+<div class="note">
+  <p class="tag">What is still open</p>
+  <p>That the number of turns cannot change without crossing the point has to be proved: this is done in Geometry 2, in Part IV. Another proof is in complex analysis, in Part V. Here the theorem is used. It says that the roots exist, not how to find them: from degree five on there is no general formula using only the operations and radicals (Algebra 2).</p>
+</div>
+
+<h3><span class="n">3.3</span>Polynomials with real coefficients</h3>
+<p>The solutions \(3 + 2i\) and \(3 - 2i\) are conjugates. This is no accident. If \(P\) has real coefficients and \(P(z) = 0\), let us take the conjugate of everything. The conjugate passes through sums and products (1.4) and leaves the coefficients alone, since they are real:</p>
+\[ P(\overline{z}) = \overline{P(z)} = \overline{0} = 0 \]
+<p><strong>So if \(z\) is a root, so is \(\overline{z}\).</strong> Multiplying the two factors, the \(i\) disappears:</p>
+\[ \begin{aligned} & (x - (a + bi))(x - (a - bi)) \\ &= (x - a)^2 + b^2 \\ &= x^2 - 2ax + a^2 + b^2 \end{aligned} \]
+<p>It is a real trinomial with discriminant \(-4b^2\), which is negative. Dividing \(P\) by this trinomial gives a polynomial that still has real coefficients, two degrees lower, and we start again. When the non-real roots are used up, what remains are the factors \(x - r\) of the real roots.</p>
+<div class="rule-box">
+  <p class="tag">Factoring over the reals</p>
+  <p>Every polynomial with real coefficients, of degree at least 1, is a product of real factors of degree 1 and of degree 2 with negative discriminant.</p>
+</div>
+<p>This settles the question of Chapter 2, section 6.8: over the reals these are the only irreducible ones. From degree 3 up a polynomial can always be factored, even if it has no real roots. And if the degree is odd at least one root is real, because the others come in pairs.</p>
+<p>In Chapter 2, \(x^4 + 4\) required a move you had to guess. Now we look for the fourth roots of \(-4\): modulus \(\sqrt{2}\), arguments \(\frac{\pi}{4} + k \cdot \frac{\pi}{2}\).</p>
+<figure class="narrow">
+<!--FIG:coppie-->
+<figcaption>The roots of \(x^4 + 4\). Each pair of conjugates, joined by the segment, gives a real factor.</figcaption>
+</figure>
+\[ x^4 + 4 = (x^2 + 2x + 2)(x^2 - 2x + 2) \]
+<p>One non-real root gives you another for free. If we know that \(2 + i\) is a root of \(x^3 - 5x^2 + 9x - 5\), then so is \(2 - i\), and the polynomial is divisible by \(x^2 - 4x + 5\). The quotient is \(x - 1\): the third root is 1.</p>
+
+<h3><span class="n">3.4</span>Loci in the complex plane</h3>
+<p>\(|z - w|\) is the distance between \(z\) and \(w\). So many figures can be written in one line:</p>
+<ul>
+  <li>\(|z - w| = r\) is the circle with center \(w\) and radius \(r\); with \(\leq\) it is the disk, with \(\geq\) the outside, boundary included;</li>
+  <li>\(|z - u| = |z - w|\) is the perpendicular bisector of the segment between \(u\) and \(w\) (Chapter 7, section 1.5);</li>
+  <li>\(|z - u| + |z - w| = k\), with \(k &gt; |u - w|\), is the ellipse with foci \(u\) and \(w\) (Chapter 9, section 4.1);</li>
+  <li>\(\operatorname{Re} z = h\) is a vertical line, \(\operatorname{Im} z = h\) a horizontal one;</li>
+  <li>“\(z\) has argument \(\alpha\)” is a ray starting at the origin, origin excluded.</li>
+</ul>
+<figure class="wide">
+<!--FIG:luoghi-->
+<figcaption>A disk with center \(2 + i\) and the perpendicular bisector of a segment. \(|z + 1 + i|\) is the distance from \(-1 - i\).</figcaption>
+</figure>
+<p>If the figure is not recognizable, switch to coordinates with \(z = x + yi\). For the second condition:</p>
+\[ \begin{aligned} (x - 3)^2 + (y - 1)^2 &= (x + 1)^2 + (y + 1)^2 \\ 8x + 4y &= 8 \end{aligned} \]
+<p>It is the line \(y = -2x + 2\).</p>
+<p>Motions can also be written with the operations. \(z + w\) is a translation, \(\overline{z}\) a reflection, the product by a number of modulus 1 a rotation about 0. To rotate about another point \(w\), move \(w\) to the origin, rotate, move back:</p>
+\[ z' = w + (z - w)(\cos\theta + i\sin\theta) \]
+<p>For example \(5 + 2i\), turned by a quarter turn about \(2 + i\), becomes \(2 + i + (3 + i) \cdot i = 1 + 4i\).</p>
+
+<h3><span class="n">3.5</span>The three solutions of \(x^3 = 15x + 4\)</h3>
+<p>In section 1.1 the method gave only one solution, while the graph shows three. Now we can see why: \(2 + 11i\) has three cube roots, and we used one. The others are a third of a turn away from \(2 + i\) (2.5).</p>
+<p>Once \(u\) is chosen, the number \(v\) is forced by \(uv = 5\). The three cube roots all have the modulus of \(2 + i\), namely \(\sqrt{5}\), so \(u\overline{u} = 5\). Then \(v = \overline{u}\), and</p>
+\[ x = u + \overline{u} = 2 \operatorname{Re} u \]
+<p>Every solution is twice a real part.</p>
+<figure>
+<!--FIG:tre_soluzioni-->
+<figcaption>The three cube roots of \(2 + 11i\), an equilateral triangle, and as hollow dots their conjugates. On the real axis, in red, twice each x-coordinate.</figcaption>
+</figure>
+<p>The other two roots are obtained by multiplying \(2 + i\) by \(-\frac{1}{2} \pm i\frac{\sqrt{3}}{2}\). The real parts are \(-1 \mp \frac{\sqrt{3}}{2}\), and the solutions</p>
+\[ 4 \qquad -2 - \sqrt{3} \qquad -2 + \sqrt{3} \]
+<p><strong>Check</strong> with synthetic division: \(x^3 - 15x - 4 = (x - 4)(x^2 + 4x + 1)\), and the roots of the trinomial are the last two.</p>
+<p>The reasoning holds for every \(x^3 = px + q\) in which the method gets stuck. In that case \(u^3\) and \(v^3\) are conjugate and non-real. Their product is \(\left(\frac{p}{3}\right)^3\) and is also \(|u^3|^2\), so \(|u|^2 = \frac{p}{3} = uv\) and again \(v = \overline{u}\). The three cube roots give three real solutions, and they are different: two points of the same circle with the same x-coordinate are conjugates, and would have conjugate cubes, not equal ones. <strong>When the method goes through complex numbers, there are always three real solutions.</strong> In the 16th century this looked like a flaw of the method. For many of these equations, though, it can be proved that the solutions cannot be written using only radicals of real numbers: this takes Galois theory, in the Algebra 2 module.</p>
+</section>
