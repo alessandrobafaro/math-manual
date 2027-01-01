@@ -27,6 +27,7 @@ Chapters ready:
 - Chapter 4, First degree: [chapters/part-1/ch04-first-degree.html](chapters/part-1/ch04-first-degree.html) (test solutions: [chapters/part-1/ch04-test-solutions.html](chapters/part-1/ch04-test-solutions.html))
 - Chapter 5, Radicals and real numbers: [chapters/part-1/ch05-radicals-and-real-numbers.html](chapters/part-1/ch05-radicals-and-real-numbers.html) (test solutions: [chapters/part-1/ch05-test-solutions.html](chapters/part-1/ch05-test-solutions.html))
 - Chapter 6, Second degree and beyond: [chapters/part-1/ch06-second-degree.html](chapters/part-1/ch06-second-degree.html) (test solutions: [chapters/part-1/ch06-test-solutions.html](chapters/part-1/ch06-test-solutions.html))
+- Chapter 7, Euclidean plane geometry: [chapters/part-1/ch07-plane-geometry.html](chapters/part-1/ch07-plane-geometry.html) (test solutions: [chapters/part-1/ch07-test-solutions.html](chapters/part-1/ch07-test-solutions.html))
 - Chapter 8, Coordinate plane and line: [chapters/part-1/ch08-coordinate-plane-and-line.html](chapters/part-1/ch08-coordinate-plane-and-line.html) (test solutions: [chapters/part-1/ch08-test-solutions.html](chapters/part-1/ch08-test-solutions.html))
 - Chapter 9, Conics: [chapters/part-1/ch09-conics.html](chapters/part-1/ch09-conics.html) (test solutions: [chapters/part-1/ch09-test-solutions.html](chapters/part-1/ch09-test-solutions.html))
 - Chapter 10, Functions: [chapters/part-1/ch10-functions.html](chapters/part-1/ch10-functions.html) (test solutions: [chapters/part-1/ch10-test-solutions.html](chapters/part-1/ch10-test-solutions.html))

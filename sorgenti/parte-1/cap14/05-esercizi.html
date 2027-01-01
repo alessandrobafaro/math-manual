@@ -1,0 +1,330 @@
+<section id="errori">
+<h2><span class="n">5</span>Errori tipici</h2>
+<div class="errors">
+
+<div class="err">
+  <h3>Sommare i moduli</h3>
+  <p class="verdict no">Sbagliato</p>
+  <p>\(|\vec{u}| = 3\) e \(|\vec{v}| = 4\), quindi \(|\vec{u} + \vec{v}| = 7\).</p>
+  <p class="verdict yes">Corretto</p>
+  <p>Dipende dall'angolo. Se sono perpendicolari \(|\vec{u} + \vec{v}| = 5\). In generale il modulo della somma è un numero tra 1 e 7.</p>
+  <p class="why">Come accorgersene: disegna il triangolo. Un lato non può essere uguale alla somma degli altri due, a meno che il triangolo sia schiacciato (1.1).</p>
+</div>
+
+<div class="err">
+  <h3>Un prodotto scalare che è un vettore</h3>
+  <p class="verdict no">Sbagliato</p>
+  <p>\((2, 3) \cdot (4, 1) = (8, 3)\)</p>
+  <p class="verdict yes">Corretto</p>
+  <p>\((2, 3) \cdot (4, 1) = 8 + 3 = 11\)</p>
+  <p class="why">Come accorgersene: il prodotto scalare è una lunghezza per un'ombra, quindi un numero. Se resta una coppia, manca la somma (1.5).</p>
+</div>
+
+<div class="err">
+  <h3>\(B\) meno \(A\), o \(A\) meno \(B\)</h3>
+  <p class="verdict no">Sbagliato</p>
+  <p>Con \(A(1, 1)\) e \(B(3, 5)\): \(\overrightarrow{AB} = (-2, -4)\).</p>
+  <p class="verdict yes">Corretto</p>
+  <p>\(\overrightarrow{AB} = (2, 4)\), arrivo meno partenza.</p>
+  <p class="why">Come accorgersene: partenza più spostamento deve dare l'arrivo. \((1, 1) + (2, 4) = (3, 5)\) (1.2).</p>
+</div>
+
+<div class="err">
+  <h3>«Non si incontrano, quindi sono parallele»</h3>
+  <p class="verdict no">Sbagliato</p>
+  <p>Il sistema tra le due rette è impossibile, quindi le rette sono parallele.</p>
+  <p class="verdict yes">Corretto</p>
+  <p>Nello spazio possono essere parallele o sghembe. Bisogna guardare anche le direzioni.</p>
+  <p class="why">Come accorgersene: controlla se una direzione è multipla dell'altra. Se non lo è, non sono parallele (2.1, 3.3).</p>
+</div>
+
+<div class="err">
+  <h3>Controllare una sola perpendicolare</h3>
+  <p class="verdict no">Sbagliato</p>
+  <p>La retta \(r\) è perpendicolare a una retta del piano \(\alpha\), quindi è perpendicolare ad \(\alpha\).</p>
+  <p class="verdict yes">Corretto</p>
+  <p>Servono due rette di \(\alpha\) non parallele tra loro.</p>
+  <p class="why">Come accorgersene: appoggia una penna inclinata su un foglio. Una retta del foglio perpendicolare alla penna c'è sempre, ma la penna resta inclinata (2.2).</p>
+</div>
+
+<div class="err">
+  <h3>Una retta con un'equazione sola</h3>
+  <p class="verdict no">Sbagliato</p>
+  <p>Nello spazio, \(x + 2y = 4\) è una retta.</p>
+  <p class="verdict yes">Corretto</p>
+  <p>È un piano verticale: \(z\) può avere qualunque valore.</p>
+  <p class="why">Come accorgersene: conta le libertà. Le coordinate sono tre, un'equazione ne lascia due (3.1, 3.2).</p>
+</div>
+
+<div class="err">
+  <h3>L'apotema al posto dell'altezza</h3>
+  <p class="verdict no">Sbagliato</p>
+  <p>Piramide regolare con base quadrata di lato 6 e apotema 5: \(V = \frac{1}{3} \cdot 36 \cdot 5 = 60\).</p>
+  <p class="verdict yes">Corretto</p>
+  <p>L'altezza è \(\sqrt{5^2 - 3^2} = 4\), quindi \(V = \frac{1}{3} \cdot 36 \cdot 4 = 48\).</p>
+  <p class="why">Come accorgersene: l'altezza cade ad angolo retto sulla base, quindi è più corta di ogni percorso obliquo. L'apotema serve per la superficie (4.5).</p>
+</div>
+
+<div class="err">
+  <h3>Il doppio in tutto</h3>
+  <p class="verdict no">Sbagliato</p>
+  <p>Un serbatoio con tutte le dimensioni raddoppiate contiene il doppio.</p>
+  <p class="verdict yes">Corretto</p>
+  <p>Contiene \(2^3 = 8\) volte tanto, e ha una superficie 4 volte più grande.</p>
+  <p class="why">Come accorgersene: in una scatola grande il doppio ci stanno otto scatole piccole, due per ogni direzione (4.7).</p>
+</div>
+
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">6</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione.</p>
+
+<h3>Livello 1: meccanici</h3>
+
+<div class="ex">
+  <p class="q" data-n="1">Dati \(A(-1, 2)\) e \(B(5, -6)\), trova \(\overrightarrow{AB}\), il suo modulo e il suo versore. Poi il vettore di modulo 5 con la stessa direzione e verso contrario, e il punto che sta a un quarto del segmento partendo da \(A\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\overrightarrow{AB} = (6, -8)\), modulo \(\sqrt{36 + 64} = 10\), versore \(\left(\frac{3}{5}, -\frac{4}{5}\right)\).</p>
+    <p>Il vettore richiesto è \(-5\) volte il versore: \((-3, 4)\).</p>
+    <p>Il punto è \(A\) più un quarto di \(\overrightarrow{AB}\): \(\left(-1 + \frac{3}{2},\ 2 - 2\right) = \left(\frac{1}{2}, 0\right)\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="2">Scrivi \((1, 8)\) come combinazione lineare di \((2, 1)\) e \((-1, 2)\). Come si sa, prima di fare i conti, che la risposta è una sola?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Una riga per componente: \(2a - b = 1\) e \(a + 2b = 8\). Dalla prima \(b = 2a - 1\); sostituendo, \(5a - 2 = 8\), quindi \(a = 2\) e \(b = 3\).</p>
+    <p>La risposta è una sola perché i due vettori non sono paralleli: \(2 \cdot 2 - 1 \cdot (-1) = 5\), diverso da zero (1.3).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="3">Siano \(\vec{u} = (2, k, -1)\) e \(\vec{v} = (k, 3, 5)\). Per quali \(k\) sono perpendicolari? Per quali formano un angolo acuto? Possono essere paralleli?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\vec{u} \cdot \vec{v} = 2k + 3k - 5 = 5k - 5\). È zero per \(k = 1\): perpendicolari. È positivo per \(k > 1\): l'angolo è acuto, purché non sia di 0°, cioè purché i vettori non siano paralleli.</p>
+    <p>Per essere paralleli serve \(\vec{v} = t\vec{u}\). L'ultima componente dà \(t = -5\), la prima \(k = -10\). Ma la seconda chiede \(3 = -5k = 50\): impossibile. Non sono mai paralleli.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="4">Una forza \(\vec{F} = (2, 11)\), in newton, agisce durante uno spostamento \(\vec{s} = (3, 4)\), in metri. Calcola il lavoro. Dividi poi \(\vec{F}\) in una parte parallela allo spostamento e una perpendicolare.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Lavoro: \(\vec{F} \cdot \vec{s} = 6 + 44 = 50\) joule.</p>
+    <p>Parte parallela: \(t = \frac{50}{25} = 2\), quindi \((6, 8)\). Parte perpendicolare: \((2, 11) - (6, 8) = (-4, 3)\). Controllo: \((-4, 3) \cdot (3, 4) = -12 + 12 = 0\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="5">Trova l'equazione del piano per \(P(1, 0, 2)\), \(Q(3, 1, 2)\), \(R(1, 2, 3)\), e l'area del triangolo \(PQR\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\overrightarrow{PQ} = (2, 1, 0)\) e \(\overrightarrow{PR} = (0, 2, 1)\). Il prodotto vettoriale è \((1 \cdot 1 - 0 \cdot 2,\ 0 \cdot 0 - 2 \cdot 1,\ 2 \cdot 2 - 1 \cdot 0) = (1, -2, 4)\).</p>
+    <p>Il piano: \((x - 1) - 2y + 4(z - 2) = 0\), cioè \(x - 2y + 4z = 9\). Controllo: \(Q\) dà \(3 - 2 + 8 = 9\), \(R\) dà \(1 - 4 + 12 = 9\).</p>
+    <p>L'area è metà del modulo: \(\frac{\sqrt{1 + 4 + 16}}{2} = \frac{\sqrt{21}}{2}\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="6">Dove la retta per \(A(1, 0, 2)\) e \(B(2, 2, 3)\) incontra il piano \(x + y - z = 3\)? Il punto sta sul segmento \(AB\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\overrightarrow{AB} = (1, 2, 1)\), quindi il punto generico è \((1 + t,\ 2t,\ 2 + t)\). Sostituendo: \(1 + t + 2t - 2 - t = 3\), cioè \(2t - 1 = 3\) e \(t = 2\). Il punto è \((3, 4, 4)\).</p>
+    <p>Il segmento corrisponde a \(0 \leq t \leq 1\). Con \(t = 2\) il punto sta oltre \(B\), fuori dal segmento.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="7">Trova centro e raggio della sfera \(x^2 + y^2 + z^2 - 4x + 2z - 4 = 0\). Com'è messo rispetto a lei il piano \(2x - 2y + z = 12\)? Trova i punti in comune.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Completando i quadrati: \((x - 2)^2 + y^2 + (z + 1)^2 = 4 + 4 + 1 = 9\). Centro \((2, 0, -1)\), raggio 3.</p>
+    <p>La distanza del centro dal piano è \(\frac{|4 - 1 - 12|}{3} = 3\), uguale al raggio: il piano è tangente.</p>
+    <p>Il punto comune si trova partendo dal centro e andando verso il piano, lungo la normale \((2, -2, 1)\), che ha modulo 3: basta un passo. \((2, 0, -1) + (2, -2, 1) = (4, -2, 0)\). Controllo: \(8 + 4 + 0 = 12\).</p>
+  </div></details>
+</div>
+
+<h3>Livello 2: di ragionamento</h3>
+
+<div class="ex">
+  <p class="q" data-n="8">Dimostra che i punti medi dei lati di un quadrilatero qualsiasi sono i vertici di un parallelogramma. Vale anche se i quattro vertici non stanno in uno stesso piano?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Siano \(M\), \(N\), \(P\), \(Q\) i punti medi di \(AB\), \(BC\), \(CD\), \(DA\). Per andare da \(M\) a \(N\) si fa metà di \(\overrightarrow{AB}\) e poi metà di \(\overrightarrow{BC}\): \(\overrightarrow{MN} = \frac{1}{2}\overrightarrow{AB} + \frac{1}{2}\overrightarrow{BC} = \frac{1}{2}\overrightarrow{AC}\).</p>
+    <p>Passando per \(D\): \(\overrightarrow{QP} = \frac{1}{2}\overrightarrow{AD} + \frac{1}{2}\overrightarrow{DC} = \frac{1}{2}\overrightarrow{AC}\). Due lati opposti sono lo stesso vettore, quindi uguali e paralleli: \(MNPQ\) è un parallelogramma.</p>
+    <p>Non si è mai usato che i punti stessero in un piano: vale anche nello spazio.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="9">Dimostra che \(|\vec{u} + \vec{v}| = |\vec{u} - \vec{v}|\) se e solo se \(\vec{u} \cdot \vec{v} = 0\). Quale teorema sui parallelogrammi si ottiene?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I moduli non sono negativi, quindi sono uguali se e solo se lo sono i quadrati. Il primo è \(|\vec{u}|^2 + 2\,\vec{u} \cdot \vec{v} + |\vec{v}|^2\), il secondo \(|\vec{u}|^2 - 2\,\vec{u} \cdot \vec{v} + |\vec{v}|^2\). La differenza è \(4\,\vec{u} \cdot \vec{v}\), che è zero se e solo se \(\vec{u} \cdot \vec{v} = 0\).</p>
+    <p>\(\vec{u} + \vec{v}\) e \(\vec{u} - \vec{v}\) sono le diagonali del parallelogramma di lati \(\vec{u}\) e \(\vec{v}\). Quindi un parallelogramma ha le diagonali uguali se e solo se è un rettangolo.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="10">Vero o falso, nello spazio? Dai un motivo o un controesempio.</p>
+  <ol>
+    <li>Due rette perpendicolari a una stessa retta sono parallele.</li>
+    <li>Due piani diversi perpendicolari a una stessa retta sono paralleli.</li>
+    <li>Due piani diversi perpendicolari a uno stesso piano sono paralleli.</li>
+    <li>Due rette diverse perpendicolari a uno stesso piano sono parallele.</li>
+  </ol>
+  <details><summary>Soluzione</summary><div>
+    <ol>
+      <li>Falso. Gli assi \(x\) e \(y\) sono perpendicolari all'asse \(z\), e si incontrano.</li>
+      <li>Vero. La direzione della retta è una normale per entrambi, quindi le normali sono parallele.</li>
+      <li>Falso. Due pareti di una stanza che si incontrano in un angolo sono perpendicolari al pavimento.</li>
+      <li>Vero. Entrambe hanno la direzione della normale al piano.</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="11">\(PH\) è perpendicolare a un piano ed è lungo 8. Nel piano, \(HK\) è perpendicolare in \(K\) a una retta \(r\), ed è lungo 6. Un punto \(R\) di \(r\) dista 24 da \(K\). Calcola \(PK\) e \(PR\), e indica dove serve il teorema delle tre perpendicolari.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il triangolo \(PHK\) è rettangolo in \(H\), perché \(PH\) è perpendicolare a tutte le rette del piano per \(H\): \(PK = \sqrt{64 + 36} = 10\).</p>
+    <p>Per usare Pitagora nel triangolo \(PKR\) bisogna sapere che l'angolo in \(K\) è retto. Lo dice il teorema delle tre perpendicolari: \(PK\) è perpendicolare a \(r\). Quindi \(PR = \sqrt{100 + 576} = 26\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="12">Nella molecola di metano il carbonio sta al centro di un cubo e i quattro idrogeni in quattro vertici, scelti in modo che nessuno spigolo ne unisca due. Che angolo c'è tra due legami? (Metti il carbonio nell'origine.)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con un cubo di spigolo 2 centrato nell'origine i vertici hanno coordinate \(\pm 1\). Gli idrogeni possono stare in \((1, 1, 1)\), \((1, -1, -1)\), \((-1, 1, -1)\), \((-1, -1, 1)\).</p>
+    <p>Per i primi due \(\cos\theta = \frac{1 - 1 - 1}{\sqrt{3} \cdot \sqrt{3}} = -\frac{1}{3}\), quindi \(\theta \approx 109{,}5°\). Con ogni altra coppia il conto è lo stesso. È il supplementare dell'angolo tra le diagonali del paragrafo 2.4: i due legami stanno su due diagonali del cubo.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="13">I piani \(x + 2y - z = 1\), \(2x - y + z = 3\) e \(3x + y = k\) dipendono da un numero \(k\). Per quali \(k\) hanno punti in comune? Descrivi la figura in tutti i casi.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Sommando le prime due equazioni: \(3x + y = 4\). Ogni punto comune ai primi due piani soddisfa questa.</p>
+    <p><strong>Se \(k = 4\)</strong> la terza equazione non aggiunge niente. I tre piani hanno in comune una retta: \(y = 4 - 3x\), e dalla prima \(z = x + 2y - 1 = 7 - 5x\). I punti sono \((t,\ 4 - 3t,\ 7 - 5t)\).</p>
+    <p><strong>Se \(k \neq 4\)</strong> nessun punto è comune a tutti e tre. Le normali \((1, 2, -1)\), \((2, -1, 1)\) e \((3, 1, 0)\) non sono parallele a due a due, quindi i piani si tagliano a coppie in tre rette. La terza normale è la somma delle prime due: la direzione perpendicolare alle prime due è perpendicolare anche alla terza, e le tre rette sono parallele.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="14">Un prisma ha per base un rettangolo di lati 3 e 4. Gli spigoli laterali sono lunghi 10 e formano un angolo di 30° con il piano della base. Calcola il volume, e l'area di una sezione parallela alla base.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Lo spigolo, la sua proiezione sulla base e l'altezza formano un triangolo rettangolo con un angolo di 30°: \(h = 10 \cdot \sin 30° = 5\). Il volume è \(12 \cdot 5 = 60\), non 120.</p>
+    <p>Ogni sezione parallela alla base è uguale alla base: area 12. È proprio questo che permette di usare Cavalieri (4.1).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="15">Un bicchiere a forma di cono, con la punta in basso, è pieno fino a metà dell'altezza. Quale frazione del bicchiere è piena? A quale altezza bisogna arrivare per riempirne metà?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il liquido è un cono simile al bicchiere, in scala \(\frac{1}{2}\). Il volume è \(\left(\frac{1}{2}\right)^3 = \frac{1}{8}\).</p>
+    <p>Per metà volume serve una scala \(k\) con \(k^3 = \frac{1}{2}\): \(k = \frac{1}{\sqrt[3]{2}} \approx 0{,}79\). Bisogna arrivare a circa il 79% dell'altezza.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="16">Un foglio a forma di semicerchio di raggio 10 si arrotola unendo le due metà del diametro. Che cono si ottiene? Calcola raggio, altezza e volume.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il foglio è lo sviluppo del cono. Il raggio del semicerchio è l'apotema: \(a = 10\). L'arco, lungo \(10\pi\), diventa la circonferenza di base: \(2\pi r = 10\pi\), quindi \(r = 5\).</p>
+    <p>L'altezza è \(\sqrt{100 - 25} = 5\sqrt{3}\). Il volume è \(\frac{1}{3}\pi \cdot 25 \cdot 5\sqrt{3} = \frac{125\sqrt{3}}{3}\pi \approx 227\).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="17">Un pallone da calcio classico ha 12 facce pentagonali e 20 esagonali, con tre facce in ogni vertice. Quanti spigoli e quanti vertici ha? Controlla con la formula di Eulero. In ogni vertice ci sono un pentagono e due esagoni: perché il pallone non viene piatto?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I lati delle facce sono \(12 \cdot 5 + 20 \cdot 6 = 180\). Ogni spigolo è il lato di due facce: \(S = 90\). Ogni vertice è il vertice di tre facce: \(V = 60\).</p>
+    <p>Controllo: \(60 - 90 + 32 = 2\).</p>
+    <p>In un vertice gli angoli sommano \(108° + 120° + 120° = 348°\). Mancano 12° al giro completo, e quel vuoto, chiuso, fa una punta appena accennata (4.6).</p>
+  </div></details>
+</div>
+
+<h3>Livello 3: di sfida</h3>
+
+<div class="ex">
+  <p class="q" data-n="18">Una sfera e un cubo hanno la stessa superficie. Quale dei due ha il volume maggiore, e di quanto?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il rapporto non dipende dalla grandezza, perché ingrandendo entrambi di \(k\) i due volumi si moltiplicano per \(k^3\). Si può scegliere il cubo di spigolo 1: superficie 6, volume 1.</p>
+    <p>Per la sfera \(4\pi R^2 = 6\), quindi \(R^2 = \frac{3}{2\pi}\). Il volume si può scrivere \(\frac{1}{3}R \cdot S = 2R\) (4.5):</p>
+    \[ 2R = 2\sqrt{\frac{3}{2\pi}} = \sqrt{\frac{6}{\pi}} \approx 1{,}38 \]
+    <p>La sfera contiene circa il 38% in più.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="19">Quattro vertici di un cubo di spigolo 1, presi in modo che nessuno spigolo ne unisca due, sono i vertici di un tetraedro regolare. Trova il suo volume in due modi: togliendo dei pezzi dal cubo, e con i vettori.</p>
+  <details><summary>Soluzione</summary><div>
+    <p><strong>Togliendo.</strong> Fuori dal tetraedro restano quattro angoli del cubo, uno per ognuno degli altri quattro vertici. Ogni angolo è una piramide con tre spigoli lunghi 1, perpendicolari tra loro: base \(\frac{1}{2}\), altezza 1, volume \(\frac{1}{6}\). Resta \(1 - \frac{4}{6} = \frac{1}{3}\).</p>
+    <p><strong>Con i vettori.</strong> I vertici possono essere \((0, 0, 0)\), \((1, 1, 0)\), \((1, 0, 1)\), \((0, 1, 1)\). Il prodotto \((1, 1, 0) \times (1, 0, 1)\) è \((1, -1, -1)\), e \((0, 1, 1) \cdot (1, -1, -1) = -2\). Il volume è \(\frac{|-2|}{6} = \frac{1}{3}\) (4.8).</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="20">Una ciotola è una semisfera di raggio 10 centimetri. L'acqua arriva a 5 centimetri dal fondo. Quanta acqua c'è, e quale percentuale della ciotola è piena? (Suggerimento: taglia a fette, come in 4.4.)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si misurano le distanze \(y\) dal centro della sfera, che sta all'altezza del bordo. L'acqua occupa le fette da \(y = 5\) a \(y = 10\), con sezioni \(\pi(100 - y^2)\): il cerchio di un cilindro di raggio 10 meno quello di un cono che a distanza \(y\) ha raggio \(y\).</p>
+    <p>Il cilindro, alto 5, ha volume \(500\pi\). Il tronco di cono tra \(y = 5\) e \(y = 10\) ha volume \(\frac{5\pi}{3}(100 + 50 + 25) = \frac{875\pi}{3}\) (4.7). Per Cavalieri l'acqua è la differenza:</p>
+    \[ 500\pi - \frac{875\pi}{3} = \frac{625\pi}{3} \approx 654 \]
+    <p>centimetri cubi, circa 0,65 litri. La ciotola intera contiene \(\frac{2000\pi}{3}\). Il rapporto è \(\frac{625}{2000} = 31{,}25\%\): metà dell'altezza, ma meno di un terzo del volume.</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q" data-n="21">In un cubo di spigolo 1 si prendono le diagonali di due facce vicine, scelte in modo che non si incontrino. Quanto distano le due rette?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La prima diagonale, sulla faccia di base, va da \((0, 0, 0)\) a \((1, 1, 0)\). La seconda, sulla faccia \(x = 1\), va da \((1, 0, 0)\) a \((1, 1, 1)\): direzione \((0, 1, 1)\).</p>
+    <p>\((1, 1, 0) \times (0, 1, 1) = (1, -1, 1)\). Il vettore tra un punto dell'una e uno dell'altra è \((1, 0, 0)\), e \((1, 0, 0) \cdot (1, -1, 1) = 1\). La distanza è \(\frac{1}{\sqrt{3}} \approx 0{,}58\), un terzo della diagonale del cubo.</p>
+  </div></details>
+</div>
+
+</section>
+
+<section id="scheda">
+<h2><span class="n">7</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div><div class="formula">\(\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}\)</div><p class="from">Arrivo meno partenza. (1.2)</p></div>
+  <div><div class="formula">\(|\vec{v}| = \sqrt{v_x^2 + v_y^2 + v_z^2}\)</div><p class="from">Pitagora due volte: prima nella base, poi in verticale. (2.4)</p></div>
+  <div><div class="formula">\(\overrightarrow{OM} = \frac{1}{2}(\overrightarrow{OA} + \overrightarrow{OB})\)</div><p class="from">Da \(A\), metà dello spostamento verso \(B\). (1.3)</p></div>
+  <div><div class="formula">\(\vec{u} \cdot \vec{v} = |\vec{u}||\vec{v}|\cos\theta\)</div><p class="from">È \(u_xv_x + u_yv_y + u_zv_z\): il terzo lato calcolato con il teorema del coseno e con le componenti. (1.4)</p></div>
+  <div><div class="formula">\(\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0\)</div><p class="from">Il coseno è zero solo a 90°. (1.5)</p></div>
+  <div><div class="formula">\(\dfrac{\vec{u} \cdot \vec{v}}{|\vec{u}|^2}\,\vec{u}\)</div><p class="from">Proiezione di \(\vec{v}\) su \(\vec{u}\): ciò che resta deve essere perpendicolare. (1.5)</p></div>
+  <div><div class="formula">Due rette bastano</div><p class="from">Perpendicolare a due rette incidenti di un piano, quindi a tutte le loro combinazioni. (2.2, 2.4)</p></div>
+  <div><div class="formula">\(|\vec{u} \times \vec{v}| = |\vec{u}||\vec{v}|\sin\theta\)</div><p class="from">Vettore perpendicolare a entrambi; il modulo è l'area del parallelogramma. (2.5)</p></div>
+  <div><div class="formula">\(ax + by + cz + d = 0\)</div><p class="from">Piano: \((a, b, c)\) è perpendicolare a ogni vettore che sta nel piano. (3.1)</p></div>
+  <div><div class="formula">\(\overrightarrow{OP} = \overrightarrow{OP_0} + t\vec{v}\)</div><p class="from">Retta: si parte da \(P_0\) e si avanza di \(t\) volte \(\vec{v}\). (3.2)</p></div>
+  <div><div class="formula">\(\dfrac{|ax_P + by_P + cz_P + d|}{\sqrt{a^2 + b^2 + c^2}}\)</div><p class="from">Distanza di un punto da un piano: un'ombra sulla normale. (3.4)</p></div>
+  <div><div class="formula">\(r = \sqrt{R^2 - h^2}\)</div><p class="from">Sezione di una sfera a distanza \(h\) dal centro: triangolo rettangolo. (3.5)</p></div>
+  <div><div class="formula">Sezioni uguali, volumi uguali</div><p class="from">Principio di Cavalieri: la pila di fogli spinta di lato. (4.1)</p></div>
+  <div><div class="formula">\(V = B \cdot h\)</div><p class="from">Prisma e cilindro, anche obliqui: le sezioni sono uguali alla base. (4.1, 4.3)</p></div>
+  <div><div class="formula">\(V = \frac{1}{3}\,B \cdot h\)</div><p class="from">Piramide e cono: un cubo è fatto di tre piramidi uguali. (4.2, 4.3)</p></div>
+  <div><div class="formula">\(V = \frac{4}{3}\,\pi R^3\)</div><p class="from">Semisfera uguale a cilindro meno cono. (4.4)</p></div>
+  <div><div class="formula">\(S = 4\pi R^2\)</div><p class="from">La sfera divisa in piramidi sottili alte \(R\). (4.5)</p></div>
+  <div><div class="formula">\(2\pi rh\) e \(\pi ra\)</div><p class="from">Laterali di cilindro e cono: un rettangolo e un settore stesi sul tavolo. (4.5)</p></div>
+  <div><div class="formula">\(V - S + F = 2\)</div><p class="from">Ogni spigolo nuovo aggiunge un vertice o una faccia. (4.6)</p></div>
+  <div><div class="formula">Cinque poliedri regolari</div><p class="from">In un vertice gli angoli delle facce sommano meno di 360°. (4.6)</p></div>
+  <div><div class="formula">\(k,\ k^2,\ k^3\)</div><p class="from">Lunghezze, aree e volumi in scala \(k\). (4.7)</p></div>
+  <div><div class="formula">\(V = |\vec{w} \cdot (\vec{u} \times \vec{v})|\)</div><p class="from">Parallelepipedo: area di base per ombra di \(\vec{w}\). Un sesto per il tetraedro. (4.8)</p></div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">8</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 15 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Dati \(A(2, -1, 3)\) e \(B(4, 1, 4)\), calcola la distanza tra \(A\) e \(B\), e trova il punto \(C\) tale che \(B\) sia il punto medio di \(AC\).</p></li>
+  <li><p>Calcola l'angolo tra \((2, 1, 1)\) e \((1, -1, 2)\).</p></li>
+  <li><p>Nel piano, spiega perché \(u_xv_x + u_yv_y = |\vec{u}||\vec{v}|\cos\theta\). Indica quale teorema usi e scrivi i passaggi.</p></li>
+  <li><p>Scrivi \(\vec{v} = (1, 5, 3)\) come somma di un vettore parallelo a \((1, 1, 1)\) e di uno perpendicolare.</p></li>
+  <li><p>Trova l'equazione del piano per \(P(1, -2, 3)\) perpendicolare alla retta \((1 + 2t,\ 3t,\ 4 - t)\), e il punto in cui il piano taglia l'asse \(z\).</p></li>
+  <li><p>Le rette \((1 + t,\ 2 - t,\ 3 + 2t)\) e \((3 + s,\ 2 + s,\ 4 - s)\) sono parallele, incidenti o sghembe? Se si incontrano, dove?</p></li>
+  <li><p>Il piano \(2x + 2y - z = 9\) taglia la sfera \(x^2 + y^2 + z^2 - 2y - 4z - 8 = 0\) in un cerchio. Trova il raggio del cerchio.</p></li>
+  <li><p>Spiega perché il volume di una piramide è un terzo di quello del prisma con la stessa base e la stessa altezza. Parti da un cubo, e di' perché il risultato vale anche per le altre piramidi.</p></li>
+  <li><p>Una piramide regolare ha per base un quadrato di lato 10 ed è alta 12. Calcola il volume e l'area laterale, e spiega perché l'apotema è perpendicolare allo spigolo di base.</p></li>
+  <li><p>In un recipiente cilindrico di raggio 6 centimetri c'è dell'acqua. Si immerge completamente una sfera di raggio 3 centimetri, e l'acqua non trabocca. Di quanto sale il livello?</p></li>
+  <li><p>Perché non esiste un poliedro regolare con le facce esagonali? E quante facce ha quello con quattro triangoli in ogni vertice? Ricavalo dalla formula di Eulero.</p></li>
+  <li><p>Il modello di una statua, in scala 1 a 5, pesa 2 chili e si è verniciato con 40 grammi di vernice. Quanto pesa la statua, se è dello stesso materiale? Quanta vernice serve, con lo stesso spessore?</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata. Poi dimmi il punteggio e quali esercizi hai sbagliato.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 14. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>

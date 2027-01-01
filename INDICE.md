@@ -34,6 +34,7 @@ Capitoli pronti:
 - Capitolo 11, Esponenziali e logaritmi: [capitoli/parte-1/cap11-esponenziali-e-logaritmi.html](capitoli/parte-1/cap11-esponenziali-e-logaritmi.html) (soluzioni della verifica: [capitoli/parte-1/cap11-soluzioni-verifica.html](capitoli/parte-1/cap11-soluzioni-verifica.html))
 - Capitolo 12, Trigonometria: [capitoli/parte-1/cap12-trigonometria.html](capitoli/parte-1/cap12-trigonometria.html) (soluzioni della verifica: [capitoli/parte-1/cap12-soluzioni-verifica.html](capitoli/parte-1/cap12-soluzioni-verifica.html))
 - Capitolo 13, Numeri complessi: [capitoli/parte-1/cap13-numeri-complessi.html](capitoli/parte-1/cap13-numeri-complessi.html) (soluzioni della verifica: [capitoli/parte-1/cap13-soluzioni-verifica.html](capitoli/parte-1/cap13-soluzioni-verifica.html))
+- Capitolo 14, Geometria dello spazio e vettori: [capitoli/parte-1/cap14-spazio-e-vettori.html](capitoli/parte-1/cap14-spazio-e-vettori.html) (soluzioni della verifica: [capitoli/parte-1/cap14-soluzioni-verifica.html](capitoli/parte-1/cap14-soluzioni-verifica.html))
 
 <!-- /capitoli -->
 

@@ -1,0 +1,200 @@
+<section id="solidi">
+<h2><span class="n">4</span>Solidi</h2>
+
+<h3><span class="n">4.1</span>Prismi e fette</h3>
+<p>Il volume conta i cubetti di lato 1. Una scatola di lati 2, 6 e 3 ha uno strato di base con \(2 \cdot 6 = 12\) cubetti, e 3 strati: 36. In generale, <strong>area della base per altezza</strong>.</p>
+<p>Un <strong>prisma</strong> ha due basi uguali, poligoni su due piani paralleli, unite da facce che sono parallelogrammi. È <strong>retto</strong> se gli spigoli laterali sono perpendicolari alle basi. Per il prisma retto la regola della scatola vale ancora: la base si può dividere in triangoli rettangoli, ogni triangolo rettangolo è metà di un rettangolo, e il prisma che ci sta sopra è metà di una scatola.</p>
+<p>E se il prisma è storto? Si pensi a una pila di fogli. Spingendola di lato cambia la forma, ma la carta è sempre quella.</p>
+<figure>
+<!--FIG:cavalieri-->
+<figcaption>Tre pile con gli stessi 14 fogli. A ogni altezza il foglio verde è sempre lo stesso: il volume non cambia.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Principio di Cavalieri</p>
+  <p>Due solidi stanno tra gli stessi due piani paralleli. Se ogni piano parallelo a questi li taglia in due sezioni di area uguale, i due solidi hanno lo stesso volume.</p>
+  <p>Se a ogni altezza una sezione è \(k\) volte l'altra, anche il volume è \(k\) volte l'altro.</p>
+</div>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>I fogli veri hanno uno spessore, e una pila obliqua ha i bordi a gradini. Il principio dice che cosa succede quando lo spessore tende a zero: qui lo assumiamo. Nel Capitolo 18, paragrafo 4.3, il volume diventa un integrale delle aree delle sezioni, e il principio diventa una conseguenza.</p>
+</div>
+<p>Le sezioni orizzontali di un prisma obliquo sono uguali alla base, come quelle del prisma retto con la stessa base e la stessa altezza. Quindi la formula è una sola:</p>
+\[ V = B \cdot h \]
+<p>Qui \(B\) è l'area della base e \(h\) è l'<strong>altezza</strong>, cioè la distanza tra i due piani delle basi. Nel prisma obliquo è più corta dello spigolo laterale.</p>
+<p>Attenzione a una parola del principio: <strong>ogni</strong> piano. Non basta che siano uguali le basi, o qualche sezione.</p>
+
+<h3><span class="n">4.2</span>La piramide è un terzo del prisma</h3>
+<p>Una <strong>piramide</strong> ha per base un poligono, e tutti gli altri spigoli vanno a un solo punto, il vertice. L'altezza è la distanza del vertice dal piano della base. Un triangolo è metà del rettangolo con la stessa base e la stessa altezza. Perché una piramide non è metà del prisma?</p>
+<p>Si comincia da un caso in cui la risposta si vede. Dal vertice \(V\) di un cubo, tre facce sono lontane: quelle che non lo toccano. Ognuna fa da base a una piramide con vertice \(V\).</p>
+<figure>
+<!--FIG:cubo_piramidi-->
+<figcaption>Il cubo e le tre piramidi in cui si divide, separate. Hanno tutte il vertice in \(V\); le basi sono le tre facce del cubo che non toccano \(V\).</figcaption>
+</figure>
+<p><strong>Le tre piramidi riempiono il cubo senza sovrapporsi.</strong> Di un punto del cubo si guardano tre distanze: quanto si è allontanato da \(V\) lungo ciascuna delle tre direzioni degli spigoli. Il punto sta nella piramide che ha per base la faccia verso cui si è allontanato di più. Se due distanze sono uguali, sta sulla parete tra due piramidi.</p>
+<p><strong>Le tre piramidi sono uguali.</strong> Girando il cubo di 120° attorno alla diagonale che parte da \(V\), i tre spigoli che escono da \(V\) si scambiano di posto, e con loro le tre piramidi.</p>
+<p>Se lo spigolo è \(h\), ogni piramide ha volume \(\frac{h^3}{3}\): un terzo della base \(h^2\) per l'altezza \(h\).</p>
+<p class="idea">In un quadrato le direzioni sono due, e la diagonale lo divide in due triangoli uguali. In un cubo le direzioni sono tre, e le piramidi uguali sono tre. Il 3 della formula è il numero delle dimensioni.</p>
+<p><strong>Tutte le altre piramidi.</strong> Sia data una piramide qualunque, con base di area \(B\) e altezza \(h\). Si confronta con quella del cubo di spigolo \(h\), che ha la stessa altezza.</p>
+<figure>
+<!--FIG:sezioni_piramide-->
+<figcaption>Due piramidi con la stessa altezza \(h\), tagliate alla stessa distanza \(y\) dal vertice. Ogni sezione è la base rimpicciolita del fattore \(\frac{y}{h}\).</figcaption>
+</figure>
+<p>Un piano parallelo alla base, a distanza \(y\) dal vertice, taglia ogni spigolo nel rapporto \(\frac{y}{h}\), per i triangoli simili. La sezione è quindi la base in scala \(\frac{y}{h}\), e le aree vanno con il quadrato della scala (Capitolo 7, paragrafo 5.4):</p>
+\[ B \cdot \frac{y^2}{h^2} \qquad \text{e} \qquad h^2 \cdot \frac{y^2}{h^2} = y^2 \]
+<p>La prima è \(\frac{B}{h^2}\) volte la seconda, a qualunque distanza \(y\). Per il principio di Cavalieri anche il volume è \(\frac{B}{h^2}\) volte quello della piramide del cubo:</p>
+\[ V = \frac{B}{h^2} \cdot \frac{h^3}{3} = \frac{B \cdot h}{3} \]
+<div class="rule-box">
+  <p class="tag">Volume della piramide</p>
+  \[ V = \frac{1}{3}\,B \cdot h \]
+  <p>Vale per qualunque base, e anche se il vertice non sta sopra il centro della base.</p>
+</div>
+<p>La piramide di Cheope era alta circa 147 metri, con la base quadrata di lato 230: \(\frac{1}{3} \cdot 230^2 \cdot 147 = 2\,592\,100\), cioè circa 2,6 milioni di metri cubi.</p>
+
+<h3><span class="n">4.3</span>Cilindro e cono</h3>
+<p>Un cilindro ha per base un cerchio, e le sue sezioni orizzontali sono tutte uguali alla base: vale la formula del prisma. Le sezioni di un cono sono la base in scala \(\frac{y}{h}\), come in una piramide: nel ragionamento di 4.2 la forma della base non è mai servita, solo la sua area.</p>
+<div class="rule-box">
+  <p class="tag">Cilindro e cono di raggio \(r\) e altezza \(h\)</p>
+  \[ V_{\text{cilindro}} = \pi r^2h \qquad V_{\text{cono}} = \frac{1}{3}\,\pi r^2h \]
+</div>
+<p>Si ottengono anche facendo ruotare una figura piana attorno a un suo lato: un rettangolo genera un cilindro, un triangolo rettangolo che ruota attorno a un cateto genera un cono. Sono <strong>solidi di rotazione</strong>.</p>
+<p>Il triangolo è metà del rettangolo, ma il cono non è metà del cilindro. I pezzi lontani dall'asse, ruotando, fanno un giro più lungo e contano di più, e il triangolo che manca è proprio quello più lontano. Per lo stesso motivo un rettangolo di lati 3 e 4 genera due cilindri diversi: \(\pi \cdot 9 \cdot 4 = 36\pi\) attorno al lato lungo 4, \(\pi \cdot 16 \cdot 3 = 48\pi\) attorno a quello lungo 3.</p>
+<p>In un cono retto, cioè con il vertice sopra il centro della base, la distanza tra il vertice e un punto del bordo si chiama <strong>apotema</strong>. Per Pitagora \(a = \sqrt{r^2 + h^2}\).</p>
+
+<h3><span class="n">4.4</span>La sfera</h3>
+<p>Le sezioni di una sfera non sono la base in scala. Serve un altro solido con cui confrontarla: un cilindro scavato. È noto come scodella di Galileo, che lo descrive nei <em>Discorsi</em> del 1638.</p>
+<figure>
+<!--FIG:scodella-->
+<figcaption>A sinistra la scodella: un cilindro di raggio \(R\) e altezza \(R\), meno una semisfera. A destra un cono con il vertice in basso. Alla stessa altezza \(y\) l'anello e il cerchio hanno la stessa area.</figcaption>
+</figure>
+<p>La scodella è ciò che resta di un cilindro di raggio \(R\) e altezza \(R\) dopo aver tolto una semisfera di raggio \(R\), appoggiata sulla base. Si taglia a distanza \(y\) dalla base.</p>
+<ol>
+  <li>Il piano è a distanza \(y\) dal centro della semisfera, e la taglia in un cerchio di raggio \(\sqrt{R^2 - y^2}\) (3.5).</li>
+  <li>La sezione della scodella è un anello, cioè il cerchio di raggio \(R\) meno quello: \(\pi R^2 - \pi(R^2 - y^2) = \pi y^2\).</li>
+  <li>Il cono ha raggio di base \(R\) e altezza \(R\). A distanza \(y\) dal vertice la sezione è la base in scala \(\frac{y}{R}\), quindi ha raggio \(y\) e area \(\pi y^2\).</li>
+</ol>
+<p>Le due aree sono uguali a ogni altezza. Per il principio di Cavalieri la scodella ha lo stesso volume del cono, \(\frac{1}{3}\pi R^3\). La semisfera è il resto del cilindro:</p>
+\[ \pi R^3 - \frac{1}{3}\pi R^3 = \frac{2}{3}\pi R^3 \]
+<div class="rule-box">
+  <p class="tag">Volume della sfera</p>
+  \[ V = \frac{4}{3}\,\pi R^3 \]
+</div>
+<p>Cono, semisfera e cilindro con lo stesso raggio \(R\) e la stessa altezza \(R\) stanno quindi come 1, 2 e 3. Archimede conosceva già il rapporto tra la sfera e il cilindro che la contiene, due terzi, e lo volle inciso sulla sua tomba.</p>
+<p>Per \(R = 3\) il volume è \(36\pi \approx 113{,}1\).</p>
+
+<h3><span class="n">4.5</span>Superfici</h3>
+<p>Cilindro e cono sono curvi, ma si possono tagliare e stendere su un tavolo senza deformarli. L'area si misura lì.</p>
+<figure>
+<!--FIG:sviluppi-->
+<figcaption>La superficie laterale del cilindro si stende in un rettangolo, quella del cono in un settore circolare. In entrambi i casi un bordo è la circonferenza di base.</figcaption>
+</figure>
+<p><strong>Cilindro.</strong> Il rettangolo ha per lati l'altezza e la circonferenza di base: \(2\pi rh\).</p>
+<p><strong>Piramide regolare.</strong> Una piramide è <strong>regolare</strong> se la base è un poligono regolare e il vertice sta sopra il suo centro. Le facce laterali sono triangoli isosceli uguali. La loro altezza, che parte dal vertice e arriva a metà dello spigolo di base, è l'<strong>apotema</strong> \(a\). Che sia perpendicolare allo spigolo lo dice il teorema delle tre perpendicolari (2.2): dal centro della base si va a metà dello spigolo, ad angolo retto. Sommando le aree dei triangoli, le basi danno il perimetro \(p\): l'area laterale è \(\frac{1}{2}p\,a\).</p>
+<p><strong>Cono.</strong> Il settore ha raggio \(a\), perché tutti i punti del bordo distano \(a\) dal vertice, e arco \(2\pi r\). L'area di un settore è metà dell'arco per il raggio (Capitolo 7, paragrafo 6.7): \(\frac{1}{2} \cdot 2\pi r \cdot a = \pi ra\). È la formula della piramide, con la circonferenza al posto del perimetro.</p>
+<p>Con \(r = 3\) e \(h = 4\) l'apotema è 5 e l'area laterale è \(15\pi\). Il settore ha un angolo di \(\frac{2\pi \cdot 3}{2\pi \cdot 5} \cdot 360° = 216°\).</p>
+<p><strong>Sfera.</strong> Una sfera non si può stendere: ogni carta geografica deforma qualcosa. Ma l'area si ricava dal volume, che è già noto. Si divide la superficie in tante piccole tessere, e si unisce ognuna al centro. Si ottengono piramidi sottili, alte circa \(R\), e la somma delle loro basi è l'area \(S\):</p>
+\[ \begin{aligned} V &= \tfrac{1}{3}R \cdot S \\ \tfrac{4}{3}\pi R^3 &= \tfrac{1}{3}R \cdot S \\ S &= 4\pi R^2 \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Superfici</p>
+  <ul>
+    <li>Laterale del cilindro: \(2\pi rh\)</li>
+    <li>Laterale della piramide regolare: \(\frac{1}{2}p\,a\)</li>
+    <li>Laterale del cono retto: \(\pi ra\)</li>
+    <li>Sfera: \(4\pi R^2\)</li>
+  </ul>
+</div>
+<p>La superficie della sfera è quindi quattro volte il cerchio dello stesso raggio. Ma \(4\pi R^2\) è anche \(2\pi R \cdot 2R\), cioè l'area laterale del cilindro che contiene la sfera.</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Le tessere sono un po' curve, e le piramidi sono alte \(R\) solo circa. L'errore sparisce rimpicciolendo le tessere, ma dimostrarlo richiede di definire l'area di una superficie curva: si fa in Analisi 2 (Parte III). Che la sfera non si possa stendere senza deformarla si dimostra in Geometria 3 (Parte III).</p>
+</div>
+
+<h3><span class="n">4.6</span>I poliedri regolari sono cinque</h3>
+<p>Un <strong>poliedro</strong> è un solido limitato da poligoni. È <strong>regolare</strong> se è convesso, le facce sono poligoni regolari tutti uguali, in ogni vertice se ne incontra lo stesso numero, e due facce vicine formano sempre lo stesso diedro. Di poligoni regolari ce n'è uno per ogni numero di lati, da 3 in su. Qui invece la lista finisce subito, e il motivo sta in un solo vertice.</p>
+<p><strong>Attorno a un vertice c'è meno di un giro.</strong> In un vertice di un poliedro convesso la somma degli angoli delle facce è minore di 360°. Se fosse esattamente 360° le facce starebbero distese su un piano, e non ci sarebbe nessuna punta.</p>
+<p>Lo si vede con una piramide regolare di vertice \(V\). Sia \(H\) il centro della base, \(M\) il punto medio di uno spigolo di base e \(A\) un suo estremo. Gli angoli attorno ad \(H\), nel piano della base, sommano 360°. Il segmento \(HM\) è un cateto del triangolo \(VHM\), e \(VM\) è l'ipotenusa: \(VM > HM\). I triangoli rettangoli \(AMV\) e \(AMH\) hanno in comune il cateto \(AM\), e quello con l'altro cateto più lungo ha in cima l'angolo più piccolo. Ogni angolo in \(V\) è quindi minore di quello corrispondente in \(H\), e la somma è minore di 360°. Nei poliedri regolari ogni vertice è la punta di una piramide così.</p>
+<p>In un vertice si incontrano almeno tre facce. Si provano tutti i casi:</p>
+<ul>
+  <li><strong>triangoli</strong>, 60° l'uno: tre fanno 180°, quattro 240°, cinque 300°; sei fanno 360°, troppo;</li>
+  <li><strong>quadrati</strong>, 90°: tre fanno 270°; quattro fanno 360°, troppo;</li>
+  <li><strong>pentagoni</strong>, 108°: tre fanno 324°; quattro fanno 432°, troppo;</li>
+  <li><strong>esagoni</strong>, 120°: già tre fanno 360°. Con più lati l'angolo cresce, e va peggio.</li>
+</ul>
+<figure>
+<!--FIG:ventagli-->
+<figcaption>I cinque casi possibili, con le facce stese sul piano. Il vuoto è ciò che manca a 360°: chiudendolo, le facce si sollevano e nasce una punta.</figcaption>
+</figure>
+<p>I casi sono cinque, e a ognuno corrisponde al più un poliedro, a parte la grandezza. Il tipo di punta fissa il diedro tra le facce; partendo da una faccia, le altre si attaccano in un modo solo. Il ragionamento dice quindi che non ce ne possono essere più di cinque. Che esistano tutti e cinque va mostrato costruendoli.</p>
+<figure>
+<!--FIG:cinque-->
+<figcaption>Tetraedro, cubo, ottaedro, dodecaedro, icosaedro. Il nome conta le facce: 4, 6 (il cubo è anche l'esaedro), 8, 12, 20.</figcaption>
+</figure>
+<ul>
+  <li>Il <strong>cubo</strong> c'è.</li>
+  <li>Il <strong>tetraedro</strong>: quattro vertici del cubo, presi in modo che nessuno spigolo ne unisca due. Distano tutti una diagonale di faccia.</li>
+  <li>L'<strong>ottaedro</strong>: i centri delle sei facce del cubo.</li>
+  <li>L'<strong>icosaedro</strong>: i dodici punti \((0, \pm 1, \pm\varphi)\), \((\pm 1, \pm\varphi, 0)\), \((\pm\varphi, 0, \pm 1)\), dove \(\varphi = \frac{1 + \sqrt{5}}{2}\) è il numero aureo (Capitolo 6, paragrafo 7.2). Ogni punto ne ha cinque alla distanza minima, che è 2.</li>
+  <li>Il <strong>dodecaedro</strong>: i centri delle venti facce dell'icosaedro.</li>
+</ul>
+<p><strong>Quante facce?</strong> Il numero di facce si può ricavare senza costruire niente. Siano \(V\) i vertici, \(S\) gli spigoli, \(F\) le facce.</p>
+<div class="rule-box">
+  <p class="tag">Formula di Eulero</p>
+  \[ V - S + F = 2 \]
+  <p>per ogni poliedro convesso.</p>
+</div>
+<p>Il motivo, in breve. Si immagina di disegnare la rete degli spigoli sulla superficie, un tratto alla volta, sempre attaccato a ciò che c'è già. All'inizio c'è un solo punto: \(V = 1\), \(S = 0\), e una sola regione, tutta la superficie. \(V - S + F = 2\). Ogni nuovo spigolo fa una di queste due cose:</p>
+<ul>
+  <li>arriva in un vertice nuovo: \(S\) e \(V\) crescono di 1, e \(V - S + F\) non cambia;</li>
+  <li>unisce due vertici già disegnati: chiude un anello e divide in due una regione. \(S\) e \(F\) crescono di 1, e \(V - S + F\) non cambia.</li>
+</ul>
+<p>Che un anello chiuso divida sempre una regione in due è vero sulla superficie di un poliedro convesso, ma non su una ciambella. È un fatto di topologia che qui si usa senza dimostrarlo (Geometria 2, Parte III).</p>
+<p>Per tre pentagoni in ogni vertice: le \(F\) facce hanno in tutto \(5F\) lati, e ogni spigolo è il lato di due facce, quindi \(S = \frac{5F}{2}\). Hanno anche \(5F\) vertici, e ogni vertice del poliedro è contato tre volte, quindi \(V = \frac{5F}{3}\). Allora</p>
+\[ \frac{5F}{3} - \frac{5F}{2} + F = \frac{F}{6} = 2 \]
+<p>e \(F = 12\).</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>vertici</th><th>spigoli</th><th>facce</th><th>facce per vertice</th></tr>
+  <tr><th>tetraedro</th><td>4</td><td>6</td><td>4 triangoli</td><td>3</td></tr>
+  <tr><th>cubo</th><td>8</td><td>12</td><td>6 quadrati</td><td>3</td></tr>
+  <tr><th>ottaedro</th><td>6</td><td>12</td><td>8 triangoli</td><td>4</td></tr>
+  <tr><th>dodecaedro</th><td>20</td><td>30</td><td>12 pentagoni</td><td>3</td></tr>
+  <tr><th>icosaedro</th><td>12</td><td>30</td><td>20 triangoli</td><td>5</td></tr>
+</table>
+</div>
+<p>Cubo e ottaedro hanno gli stessi numeri, con vertici e facce scambiati; così dodecaedro e icosaedro. Sono coppie di <strong>duali</strong>: i centri delle facce dell'uno sono i vertici dell'altro. Il tetraedro è il duale di sé stesso.</p>
+
+<h3><span class="n">4.7</span>Ingrandire, e tagliare la punta</h3>
+<p>Ingrandendo di un fattore \(k\), un cubetto di lato 1 diventa un cubo di lato \(k\): ogni faccia ha area \(k^2\), il volume è \(k^3\). Superfici e volumi si misurano in quadratini e cubetti, quindi la regola vale per ogni solido.</p>
+<div class="rule-box">
+  <p class="tag">Solidi in scala \(k\)</p>
+  <p>Le lunghezze si moltiplicano per \(k\), le aree per \(k^2\), i volumi per \(k^3\).</p>
+</div>
+<p>Un animale due volte più grande in ogni dimensione pesa 8 volte tanto, ma la sezione delle sue ossa è solo 4 volte più larga: ogni centimetro quadrato di osso regge il doppio. Per questo un elefante non ha le proporzioni di un topo. Al contrario, per raddoppiare un volume basta moltiplicare le lunghezze per \(\sqrt[3]{2} \approx 1{,}26\).</p>
+<p><strong>Il tronco di cono.</strong> Un secchio è un cono a cui è stata tagliata la punta. Si conoscono i due raggi \(R > r\) e l'altezza \(h\).</p>
+<figure class="narrow">
+<!--FIG:tronco-->
+<figcaption>Il tronco è il cono grande meno il cono piccolo. L'altezza \(x\) della punta non si conosce, ma i due coni sono simili. La figura non è in scala.</figcaption>
+</figure>
+<p>Nei coni simili \(\frac{x}{r} = \frac{x + h}{R}\). Da qui \(Rx = rx + rh\), quindi \(x = \frac{hr}{R - r}\) e, aggiungendo \(h\), \(x + h = \frac{hR}{R - r}\). Il volume è la differenza dei due coni:</p>
+\[ \begin{aligned} V &= \frac{\pi}{3}\left(R^2 \cdot \frac{hR}{R - r} - r^2 \cdot \frac{hr}{R - r}\right) \\ &= \frac{\pi h}{3} \cdot \frac{R^3 - r^3}{R - r} \\ &= \frac{\pi h}{3}\left(R^2 + Rr + r^2\right) \end{aligned} \]
+<p>L'ultimo passaggio è la differenza di due cubi (Capitolo 2, paragrafo 4.7). La punta è sparita dalla formula. <strong>Controllo:</strong> con \(r = 0\) si ritrova il cono; con \(r = R\) viene \(\pi R^2h\), il cilindro.</p>
+<p>Un secchio con raggi 15 e 10 centimetri e alto 24 contiene \(\frac{24\pi}{3}(225 + 150 + 100) = 3800\pi\) centimetri cubi. Sono circa \(11\,938\), quasi 12 litri.</p>
+
+<h3><span class="n">4.8</span>Volumi con i vettori</h3>
+<p>I due metodi del capitolo si incontrano qui. Tre vettori non complanari, disegnati dallo stesso punto, sono gli spigoli di una scatola obliqua: un prisma con tutte le facce a parallelogramma, detto <strong>parallelepipedo</strong>.</p>
+<figure>
+<!--FIG:misto-->
+<figcaption>La base è il parallelogramma di lati \(\vec{u}\) e \(\vec{v}\). L'altezza \(h\) è l'ombra di \(\vec{w}\) sulla direzione di \(\vec{u} \times \vec{v}\).</figcaption>
+</figure>
+<p>L'area della base è \(|\vec{u} \times \vec{v}|\) (2.5). L'altezza è l'ombra di \(\vec{w}\) sulla perpendicolare alla base (1.5):</p>
+\[ h = \frac{|\vec{w} \cdot (\vec{u} \times \vec{v})|}{|\vec{u} \times \vec{v}|} \]
+<p>Moltiplicando per l'area della base, il denominatore si semplifica.</p>
+<div class="rule-box">
+  <p class="tag">Volume con tre vettori</p>
+  \[ V = |\vec{w} \cdot (\vec{u} \times \vec{v})| \]
+  <p>Il tetraedro con gli stessi tre spigoli ha un sesto di questo volume. I tre vettori stanno in uno stesso piano se e solo se il risultato è zero.</p>
+</div>
+<p>Un sesto, perché la base del tetraedro è un triangolo, metà del parallelogramma, e una piramide è un terzo del prisma: \(\frac{1}{2} \cdot \frac{1}{3}\).</p>
+<p>Per esempio, il tetraedro di vertici \(O\), \(A(6, 0, 0)\), \(B(0, 4, 0)\), \(C(0, 0, 2)\). Con \(\overrightarrow{OA} \times \overrightarrow{OB} = (0, 0, 24)\) si ha \(\overrightarrow{OC} \cdot (0, 0, 24) = 48\), e il volume è \(\frac{48}{6} = 8\).</p>
+<p><strong>Controllo.</strong> Prendiamo come base il triangolo \(ABC\), che ha area 14 (2.5). L'altezza è la distanza dell'origine dal piano \(2x + 3y + 6z = 12\), cioè \(\frac{12}{7}\) (3.4). Il volume è \(\frac{1}{3} \cdot 14 \cdot \frac{12}{7} = 8\).</p>
+<p>Il numero \(\vec{w} \cdot (\vec{u} \times \vec{v})\), scritto per esteso, è il <strong>determinante</strong> delle nove componenti. Nel Capitolo 4 quello di quattro numeri era un'area; questo è un volume. In Algebra lineare (Parte III) se ne definisce uno per ogni dimensione.</p>
+</section>

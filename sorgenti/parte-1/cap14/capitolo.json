@@ -1,0 +1,30 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap14-spazio-e-vettori.html",
+      "titolo": "Capitolo 14 Spazio e vettori",
+      "cerca": "Capitolo 14 di un manuale di matematica in italiano: vettori, prodotto scalare e prodotto vettoriale, rette e piani nello spazio, equazioni, distanze, sfera, principio di Cavalieri, volumi di piramide, cono e sfera, poliedri regolari. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-vettori.html",
+        "02-spazio.html",
+        "03-equazioni.html",
+        "04-solidi.html",
+        "05-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap14-soluzioni-verifica.html",
+      "titolo": "Capitolo 14 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 14, geometria dello spazio e vettori, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.1 1.2 2.1 3.2 4.1 4.3",
+    "2": "1.3 1.5 2.3 2.4 3.1 3.3 3.5 4.5 4.7 4.8",
+    "3": "1.4 2.2 2.5 3.4 4.2 4.4 4.6"
+  }
+}

@@ -1,0 +1,129 @@
+<section id="spazio">
+<h2><span class="n">2</span>Lo spazio</h2>
+
+<h3><span class="n">2.1</span>Rette e piani: come possono stare</h3>
+<p>Uno sgabello con tre gambe non traballa mai, uno con quattro può farlo. Per tre punti passa sempre un piano; il quarto punto può starne fuori.</p>
+<p>Come nel Capitolo 7, qualche proprietà si prende per buona:</p>
+<ul>
+  <li>per tre punti non allineati passa un solo piano;</li>
+  <li>se una retta ha due punti in un piano, ci sta tutta;</li>
+  <li>se due piani diversi hanno un punto in comune, hanno in comune una retta, e nient'altro.</li>
+</ul>
+<p>Ne segue che un piano è fissato anche da una retta e un punto fuori, da due rette che si incontrano, da due rette parallele: in ognuno dei casi si trovano tre punti non allineati.</p>
+<p>La novità dello spazio è un'altra. Nel piano due rette che non si incontrano sono parallele. Qui no.</p>
+<figure>
+<!--FIG:posizioni-->
+<figcaption>La retta \(p\) è parallela a \(r\), la retta \(i\) la incontra. La retta \(s\) non la incontra, ma non le è parallela: \(r\) e \(s\) sono sghembe.</figcaption>
+</figure>
+<p>Due rette sono <strong>parallele</strong> se stanno in uno stesso piano e non si incontrano. Sono <strong>sghembe</strong> se nessun piano le contiene entrambe.</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>in comune</th><th>niente in comune</th></tr>
+  <tr><th>due rette</th><td class="l">un punto: incidenti</td><td class="l">parallele, oppure sghembe</td></tr>
+  <tr><th>retta e piano</th><td class="l">un punto: incidenti; tutta la retta: contenuta</td><td class="l">paralleli</td></tr>
+  <tr><th>due piani</th><td class="l">una retta: incidenti</td><td class="l">paralleli</td></tr>
+</table>
+</div>
+<p>Due conseguenze serviranno più avanti.</p>
+<p><strong>Un piano taglia due piani paralleli in due rette parallele.</strong> Le due rette stanno nello stesso piano, quello che taglia. E non si incontrano, perché i due piani paralleli non hanno punti in comune.</p>
+<p><strong>Una retta \(r\), fuori da un piano \(\alpha\) e parallela a una retta \(s\) di \(\alpha\), è parallela ad \(\alpha\).</strong> Le rette \(r\) e \(s\) stanno in un piano \(\beta\), che incontra \(\alpha\) lungo \(s\). Se \(r\) avesse un punto in comune con \(\alpha\), quel punto starebbe in \(\alpha\) e in \(\beta\), quindi su \(s\). Ma \(r\) e \(s\) non si incontrano.</p>
+
+<h3><span class="n">2.2</span>Perpendicolare a un piano</h3>
+<p>Un palo è piantato dritto se forma un angolo retto con il terreno in ogni direzione. Per controllarlo bisogna misurare tutti gli angoli? No: ne bastano due.</p>
+<p>Una retta \(r\) che incontra un piano \(\alpha\) in \(P\) è <strong>perpendicolare ad \(\alpha\)</strong> se è perpendicolare a tutte le rette di \(\alpha\) che passano per \(P\).</p>
+<div class="rule-box">
+  <p class="tag">Due bastano</p>
+  <p>Se \(r\) è perpendicolare a due rette di \(\alpha\) che passano per \(P\), è perpendicolare a tutte.</p>
+</div>
+<figure>
+<!--FIG:due_bastano-->
+<figcaption>\(r\) è perpendicolare a \(PB\) e a \(PC\). Che cosa succede con \(PD\)? I triangoli \(ABC\) e \(A'BC\) sono uno la copia dell'altro, ribaltata attorno a \(BC\).</figcaption>
+</figure>
+<p>Le due rette sono \(PB\) e \(PC\); la terza, qualunque, è \(PD\). I tre punti si scelgono su una retta di \(\alpha\) che le taglia tutte, quindi \(B\), \(C\) e \(D\) sono allineati. Su \(r\) si prendono \(A\) e \(A'\), da parti opposte e alla stessa distanza da \(P\). L'idea è far vedere che \(D\) è equidistante da \(A\) e da \(A'\).</p>
+<ol>
+  <li>\(PB\) è perpendicolare ad \(AA'\) nel suo punto medio, quindi è l'asse di \(AA'\), e i punti dell'asse sono equidistanti dagli estremi (Capitolo 7, paragrafo 1.5): \(BA = BA'\). Allo stesso modo \(CA = CA'\).</li>
+  <li>I triangoli \(ABC\) e \(A'BC\) hanno i tre lati uguali: sono congruenti. Quindi \(\widehat{ABD} = \widehat{A'BD}\).</li>
+  <li>I triangoli \(ABD\) e \(A'BD\) hanno uguali due lati e l'angolo compreso: sono congruenti, e \(DA = DA'\).</li>
+  <li>Il triangolo \(ADA'\) è isoscele e \(DP\) è la mediana della base. Nell'isoscele è anche l'altezza (Capitolo 7, paragrafo 1.5): \(PD\) è perpendicolare a \(r\).</li>
+</ol>
+<p>Nel paragrafo 2.4 lo stesso teorema prenderà una riga.</p>
+<p>Per ogni punto passa una e una sola perpendicolare a un piano: anche questo lo assumiamo. Se la perpendicolare da un punto \(P\) incontra \(\alpha\) in \(H\), il punto \(H\) è il <strong>piede</strong> della perpendicolare, o <strong>proiezione</strong> di \(P\), e \(PH\) è la <strong>distanza</strong> di \(P\) dal piano. È il percorso più corto: per ogni altro punto \(Q\) del piano, \(PQ\) è l'ipotenusa di un triangolo rettangolo in \(H\).</p>
+<p>Ora una domanda pratica. Nel piano \(\alpha\) c'è una retta \(r\). Dove cade la perpendicolare da \(P\) a \(r\)? Si può fare in due tappe: prima scendere da \(P\) nel piano, in \(H\), poi andare da \(H\) alla retta restando nel piano.</p>
+<figure>
+<!--FIG:tre_perpendicolari-->
+<figcaption>\(PH\) è perpendicolare al piano, \(HK\) è perpendicolare alla retta \(r\). Allora anche \(PK\) è perpendicolare a \(r\).</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Teorema delle tre perpendicolari</p>
+  <p>Se \(PH\) è perpendicolare al piano \(\alpha\), e \(HK\) è perpendicolare in \(K\) a una retta \(r\) di \(\alpha\), allora \(PK\) è perpendicolare a \(r\).</p>
+</div>
+<p>Si prende un altro punto \(R\) su \(r\) e si usa Pitagora tre volte. \(PH\) è perpendicolare a tutte le rette di \(\alpha\) per \(H\), quindi i triangoli \(PHR\) e \(PHK\) sono rettangoli in \(H\). Il triangolo \(HKR\) è rettangolo in \(K\) per ipotesi.</p>
+\[ \begin{aligned} PR^2 &= PH^2 + HR^2 \\ &= PH^2 + HK^2 + KR^2 \\ &= PK^2 + KR^2 \end{aligned} \]
+<p>Un triangolo i cui lati soddisfano questa uguaglianza è rettangolo (Capitolo 7, paragrafo 4.3). Quindi l'angolo in \(K\) tra \(PK\) e \(r\) è retto. Se \(H\) sta già su \(r\), allora \(K = H\) e non c'è niente da dimostrare.</p>
+
+<h3><span class="n">2.3</span>Angoli nello spazio</h3>
+<p>Gli angoli che servono sono tre. Ognuno va ricondotto a un angolo in un piano.</p>
+<p><strong>Due rette.</strong> Se sono sghembe non hanno un vertice comune. Si sposta una delle due parallelamente a sé stessa finché incontra l'altra, e si misura l'angolo lì: le direzioni sono rimaste le stesse. Nella scatola del paragrafo 2.1 le rette \(r\) e \(s\) sono sghembe e perpendicolari.</p>
+<p><strong>Una retta e un piano.</strong> Una retta obliqua forma angoli diversi con le diverse rette del piano. Si sceglie il più piccolo, che è quello con la sua proiezione.</p>
+<figure>
+<!--FIG:angoli_spazio-->
+<figcaption>A sinistra l'angolo tra una retta \(r\) e un piano, misurato con la proiezione \(OH\). A destra l'angolo tra due piani, misurato in perpendicolare allo spigolo.</figcaption>
+</figure>
+<p>Perché il più piccolo? Sia \(P\) un punto di \(r\) e \(H\) la sua proiezione: \(\cos\widehat{POH} = \frac{OH}{OP}\). Si prende un'altra retta del piano per \(O\), e si chiama \(K\) il piede della perpendicolare da \(H\) a questa retta. Per il teorema delle tre perpendicolari \(PK\) è perpendicolare a \(OK\), quindi \(\cos\widehat{POK} = \frac{OK}{OP}\). Ma \(OK\) è un cateto del triangolo \(OKH\) e \(OH\) è l'ipotenusa: \(OK &lt; OH\). A coseno minore corrisponde angolo maggiore.</p>
+<p><strong>Due piani.</strong> Due semipiani con il bordo in comune formano un <strong>diedro</strong>; il bordo è lo <strong>spigolo</strong>. L'angolo si misura tra due semirette, una per semipiano, che partono dallo stesso punto dello spigolo e gli sono perpendicolari. Le perpendicolari non sono un dettaglio. In un libro aperto a 90° si possono tracciare due semirette, una per pagina, tutte e due quasi aderenti alla costa: formano un angolo quasi nullo, oppure quasi piatto. Con le perpendicolari invece l'angolo è sempre 90°, in ogni punto della costa.</p>
+<p>Due piani sono <strong>perpendicolari</strong> se formano un diedro di 90°. Succede appena uno dei due contiene una retta \(r\) perpendicolare all'altro. Infatti \(r\) è perpendicolare sia allo spigolo sia alla retta dell'altro piano che è perpendicolare allo spigolo nello stesso punto: l'angolo tra queste due rette è l'angolo del diedro, ed è retto. Per questo una porta resta verticale in ogni posizione: contiene l'asse dei cardini.</p>
+
+<h3><span class="n">2.4</span>Tre coordinate</h3>
+<p>Si prendono tre assi perpendicolari a due a due: qui \(x\) viene verso chi legge, \(y\) va a destra, \(z\) sale. Un punto dello spazio è una terna \((x, y, z)\).</p>
+<figure>
+<!--FIG:coordinate-->
+<figcaption>Il punto \(P(2, 6, 3)\) è il vertice di una scatola di lati 2, 6 e 3. \(H\) è la sua proiezione sul piano degli assi \(x\) e \(y\).</figcaption>
+</figure>
+<p>Quanto dista \(P\) dall'origine? Si usa Pitagora due volte. Nella base \(OH^2 = 2^2 + 6^2 = 40\). Il triangolo \(OHP\) è rettangolo in \(H\), perché \(HP\) è perpendicolare alla base, quindi \(OP^2 = 40 + 3^2 = 49\). La distanza è 7.</p>
+<p>La radice di 40 non si calcola mai: nella seconda applicazione serve il quadrato. Per questo le tre coordinate finiscono nella formula alla pari.</p>
+<div class="rule-box">
+  <p class="tag">Vettori nello spazio</p>
+  \[ \begin{aligned} |\vec{v}| &= \sqrt{v_x^2 + v_y^2 + v_z^2} \\ \vec{u} \cdot \vec{v} &= u_xv_x + u_yv_y + u_zv_z \\ &= |\vec{u}||\vec{v}|\cos\theta \end{aligned} \]
+</div>
+<p>Perché il prodotto scalare funziona ancora? Nel paragrafo 1.4 si partiva da un triangolo, e un triangolo sta sempre in un piano, anche nello spazio: il teorema del coseno vale. Dall'altra parte \(|\vec{v} - \vec{u}|^2\) ha ora tre quadrati, e quindi un doppio prodotto in più. Il resto del ragionamento è identico. Tutta la parte 1 si trasporta così: somme, multipli, punti medi, proiezioni. I versori degli assi diventano tre, \(\vec{i}\), \(\vec{j}\), \(\vec{k}\).</p>
+<p><strong>Le diagonali del cubo.</strong> È la domanda iniziale. In un cubo di spigolo 1 con un vertice nell'origine, una diagonale va da \((0, 0, 0)\) a \((1, 1, 1)\), un'altra da \((1, 0, 0)\) a \((0, 1, 1)\). Le direzioni sono \((1, 1, 1)\) e \((-1, 1, 1)\):</p>
+\[ \cos\theta = \frac{-1 + 1 + 1}{\sqrt{3} \cdot \sqrt{3}} = \frac{1}{3} \]
+<p>L'angolo è di circa 70,5° (arcocoseno di \(\frac{1}{3}\), Capitolo 12, paragrafo 2.4).</p>
+<p><strong>Il teorema «due bastano», in una riga.</strong> Siano \(\vec{u}\) e \(\vec{v}\) le direzioni di due rette del piano che si incontrano, \(\vec{n}\) la direzione di \(r\). Ogni altra direzione del piano è una combinazione \(a\vec{u} + b\vec{v}\) (1.3). Se \(\vec{n} \cdot \vec{u} = 0\) e \(\vec{n} \cdot \vec{v} = 0\), allora</p>
+\[ \vec{n} \cdot (a\vec{u} + b\vec{v}) = a \cdot 0 + b \cdot 0 = 0 \]
+<p>Nella dimostrazione con i triangoli si vede il meccanismo; in questa si vede quanto lavoro fanno le regole di calcolo.</p>
+
+<h3><span class="n">2.5</span>Il prodotto vettoriale</h3>
+<p>Dati due vettori non paralleli, spesso serve un vettore perpendicolare a entrambi. Chiamiamolo \(\vec{n}\). Le condizioni sono due, le incognite tre:</p>
+\[ \begin{cases} u_xn_x + u_yn_y + u_zn_z = 0 \\ v_xn_x + v_yn_y + v_zn_z = 0 \end{cases} \]
+<p>Un'incognita resta libera, ed è giusto così: se \(\vec{n}\) va bene, vanno bene tutti i suoi multipli. Trattiamo \(n_z\) come un numero noto. Per eliminare \(n_y\) si moltiplica la prima equazione per \(v_y\), la seconda per \(u_y\), e si sottrae. Per eliminare \(n_x\) si fa lo stesso con \(u_x\) e \(v_x\). Si ottiene:</p>
+\[ \begin{aligned} (u_xv_y - u_yv_x)\,n_x &= (u_yv_z - u_zv_y)\,n_z \\ (u_xv_y - u_yv_x)\,n_y &= (u_zv_x - u_xv_z)\,n_z \end{aligned} \]
+<p>Il valore più comodo per \(n_z\) è proprio \(u_xv_y - u_yv_x\): si semplifica, e restano solo le altre due parentesi.</p>
+<div class="rule-box">
+  <p class="tag">Prodotto vettoriale</p>
+  \[ \vec{u} \times \vec{v} = \begin{pmatrix} u_yv_z - u_zv_y \\ u_zv_x - u_xv_z \\ u_xv_y - u_yv_x \end{pmatrix} \]
+  <p>È un <strong>vettore</strong>, perpendicolare a \(\vec{u}\) e a \(\vec{v}\).</p>
+</div>
+<p>Le tre righe sono scritte in colonna solo per comodità. In ognuna manca una lettera, quella della componente che si calcola, e le altre due compaiono nell'ordine \(x \to y \to z \to x\).</p>
+<p>La formula è nata supponendo di poter semplificare. Ma funziona sempre, e si controlla direttamente: svolgendo \(\vec{u} \cdot (\vec{u} \times \vec{v})\) si ottengono sei prodotti, che si cancellano a due a due.</p>
+\[ \begin{aligned} & u_xu_yv_z - u_xu_zv_y + u_yu_zv_x \\ & - u_yu_xv_z + u_zu_xv_y - u_zu_yv_x = 0 \end{aligned} \]
+<p>Con \(\vec{v}\) succede lo stesso. Un esempio, che tornerà nella parte 3: \(\vec{u} = (-6, 4, 0)\) e \(\vec{v} = (-6, 0, 2)\).</p>
+\[ \begin{aligned} \vec{u} \times \vec{v} &= \begin{pmatrix} 4 \cdot 2 - 0 \cdot 0 \\ 0 \cdot (-6) - (-6) \cdot 2 \\ (-6) \cdot 0 - 4 \cdot (-6) \end{pmatrix} = \begin{pmatrix} 8 \\ 12 \\ 24 \end{pmatrix} \end{aligned} \]
+<p><strong>La lunghezza è un'area.</strong> Nel piano \(|u_xv_y - u_yv_x|\) è l'area del parallelogramma costruito sui due vettori: lo mostra il Capitolo 4, paragrafo 4.6. Nello spazio quel ruolo passa al modulo di \(\vec{u} \times \vec{v}\).</p>
+<figure>
+<!--FIG:vettoriale-->
+<figcaption>\(\vec{u} \times \vec{v}\) è perpendicolare al piano di \(\vec{u}\) e \(\vec{v}\), e tanto più lungo quanto più grande è il parallelogramma.</figcaption>
+</figure>
+<p>Il motivo: il prodotto \(|\vec{u}|^2|\vec{v}|^2\), svolto, contiene nove termini del tipo \(u_x^2v_y^2\), uno per ogni coppia di componenti. Il quadrato \((\vec{u} \cdot \vec{v})^2\) contiene i tre in cui la lettera è la stessa, come \(u_x^2v_x^2\), e tre doppi prodotti. Nella differenza i tre termini comuni spariscono. Restano sei quadrati e tre doppi prodotti, che si ricompongono in tre gruppi così:</p>
+\[ \begin{aligned} & u_x^2v_y^2 + u_y^2v_x^2 - 2u_xv_x\,u_yv_y \\ &= (u_xv_y - u_yv_x)^2 \end{aligned} \]
+<p>I tre gruppi sono i quadrati delle tre componenti di \(\vec{u} \times \vec{v}\). Quindi</p>
+\[ \begin{aligned} |\vec{u} \times \vec{v}|^2 &= |\vec{u}|^2|\vec{v}|^2 - (\vec{u} \cdot \vec{v})^2 \\ &= |\vec{u}|^2|\vec{v}|^2(1 - \cos^2\theta) \\ &= |\vec{u}|^2|\vec{v}|^2\sin^2\theta \end{aligned} \]
+<div class="rule-box">
+  <p class="tag">Modulo del prodotto vettoriale</p>
+  \[ |\vec{u} \times \vec{v}| = |\vec{u}||\vec{v}|\sin\theta \]
+  <p>È l'area del parallelogramma di lati \(\vec{u}\) e \(\vec{v}\): base \(|\vec{u}|\), altezza \(|\vec{v}|\sin\theta\). La metà è l'area del triangolo.</p>
+</div>
+<p>Nell'esempio \((8, 12, 24) = 4 \cdot (2, 3, 6)\), e \((2, 3, 6)\) ha modulo 7: il parallelogramma ha area 28, il triangolo 14.</p>
+<p><strong>Il verso.</strong> Le perpendicolari hanno due versi. La formula ne sceglie uno: con i versori degli assi dà \(\vec{i} \times \vec{j} = \vec{k}\). Con la mano destra, se le dita piegate vanno da \(\vec{u}\) verso \(\vec{v}\), il pollice indica \(\vec{u} \times \vec{v}\). Che la regola della mano valga per ogni coppia lo usiamo senza dimostrarlo. L'idea è che, spostando a poco a poco \(\vec{i}\) e \(\vec{j}\) fino a \(\vec{u}\) e \(\vec{v}\) senza mai farli diventare paralleli, il prodotto non si annulla mai, e non può quindi passare dall'altra parte. La versione precisa è in Algebra lineare (Parte III).</p>
+<p>Di conseguenza l'ordine conta: \(\vec{v} \times \vec{u} = -\,\vec{u} \times \vec{v}\). Il prodotto è nullo quando i vettori sono paralleli, perché \(\sin\theta = 0\). E non vale la proprietà associativa: \((\vec{i} \times \vec{i}) \times \vec{j} = \vec{0}\), mentre \(\vec{i} \times (\vec{i} \times \vec{j}) = \vec{i} \times \vec{k} = -\vec{j}\).</p>
+</section>
