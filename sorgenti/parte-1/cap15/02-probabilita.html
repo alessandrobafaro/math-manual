@@ -18,7 +18,7 @@
 \[ \frac{\binom{5}{2} \cdot \binom{4}{1}}{\binom{9}{3}} = \frac{10 \cdot 4}{84} = \frac{10}{21} \]
 
 <h3><span class="n">2.2</span>Eventi e insiemi</h3>
-<p>L'insieme di tutti i risultati possibili si chiama <strong>spazio degli eventi</strong> e si indica con \(\Omega\) (omega). Un <strong>evento</strong> è un suo sottoinsieme: «la somma è 7» è l'insieme di 6 coppie. Così le frasi sugli eventi diventano operazioni del Capitolo 1:</p>
+<p>L'insieme di tutti i risultati possibili si chiama <strong>spazio campionario</strong> e si indica con \(\Omega\) (omega). Un <strong>evento</strong> è un suo sottoinsieme: «la somma è 7» è l'insieme di 6 coppie. Così le frasi sugli eventi diventano operazioni del Capitolo 1:</p>
 <div class="scroll">
 <table>
   <tr><th>A parole</th><th>Insiemi</th></tr>
@@ -95,7 +95,7 @@
   <li>Con «la somma è 7»: \(\frac{1}{6} \cdot \frac{6}{36} = \frac{1}{36}\), uguale alla probabilità di (3, 4). Sono indipendenti.</li>
   <li>Con «la somma è 6»: \(\frac{1}{6} \cdot \frac{5}{36} = \frac{5}{216}\), diverso da \(\frac{1}{36}\). Non lo sono: sapere che il primo è 3 esclude il 6, che renderebbe impossibile la somma.</li>
 </ul>
-<p>Due eventi incompatibili con probabilità non nulla non sono <em>mai</em> indipendenti: se succede uno, l'altro è escluso. È il legame più forte che ci sia.</p>
+<p>Due eventi incompatibili con probabilità non nulla non sono <em>mai</em> indipendenti: se succede uno, l'altro ha probabilità zero, e prima non l'aveva.</p>
 <p>Con più eventi si chiede che il prodotto valga per ogni gruppo di essi, non solo per le coppie. Dieci lanci di una moneta sono indipendenti, e dieci teste di fila hanno probabilità \(\left(\frac{1}{2}\right)^{10} = \frac{1}{1024}\). Ma se sono già uscite nove teste, la decima ha ancora probabilità \(\frac{1}{2}\): la moneta non ricorda.</p>
 
 <h3><span class="n">2.6</span>Il teorema di Bayes</h3>
@@ -120,7 +120,7 @@
 <figcaption>In scala, con il 20% di malati. In rosso i malati positivi, area \(0{,}2 \cdot 0{,}9 = 0{,}18\). In giallo i sani positivi, \(0{,}8 \cdot 0{,}1 = 0{,}08\). La risposta è la parte rossa di tutta l'area colorata.</figcaption>
 </figure>
 \[ \frac{0{,}18}{0{,}18 + 0{,}08} = \frac{9}{13} \approx 69\% \]
-<p>Per questo motivo il teorema si usa anche a catena. Chi è positivo al primo esame parte da \(\frac{1}{12}\), non più da \(\frac{1}{100}\). Se ripete l'esame, e gli errori delle due prove sono indipendenti, un secondo positivo porta la probabilità a</p>
+<p>Il teorema si usa anche a catena. Chi è positivo al primo esame parte da \(\frac{1}{12}\), non più da \(\frac{1}{100}\). Se ripete l'esame, e gli errori delle due prove sono indipendenti, un secondo positivo porta la probabilità a</p>
 \[ \frac{\frac{1}{12} \cdot 0{,}9}{\frac{1}{12} \cdot 0{,}9 + \frac{11}{12} \cdot 0{,}1} = \frac{0{,}9}{0{,}9 + 1{,}1} = 45\% \]
 
 <h3><span class="n">2.7</span>Che cosa significa una probabilità</h3>

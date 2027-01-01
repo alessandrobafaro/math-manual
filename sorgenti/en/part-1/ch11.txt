@@ -1,0 +1,614 @@
+1	Mathematics Manual · Part I · Chapter 11
+2	Exponentials and logarithms
+3	A logarithm is the answer to a question: how many times? How many times do you have to multiply by 2, starting from 1, to reach 1024? Ten. The properties of logarithms, which at school are a list to remember, are the rules of powers seen from the side of the exponent.
+4	What it is for
+5	€1000 at 4% compound interest becomes $1$ after $2$ years (Chapter 0, section 6.7). How much you have after 10 years is a plain computation: €1480.24. Usually, though, the interesting question is the opposite one: after how many years does the money double? You have to find $3$ in
+6	Here the unknown is in the exponent. The moves of Chapters 4, 5 and 6, that is sums, products, powers and roots, act on the base and do not reach it. You need a new operation, one that goes from the result of a power back to the exponent. It is the logarithm.
+7	Together, the exponential and the logarithm describe everything that grows or shrinks in proportion to how much is already there: money, populations, radioactive substances, drugs in the blood, objects that are cooling.
+8	Where it is used later: the number $1$ comes back in complex numbers (Chapter 13), in the bell curve (Chapter 15) and in limits (Chapter 16); $2$ is the easiest function to differentiate (Chapter 17); almost all the differential equations of Chapter 18 have an exponential in the solution.
+9	Prerequisites
+10	From [[Chapter 0]] you need powers (part 4) and percent increases written as multiplications (6.2). From [[Chapter 5]] fractional exponents (part 5). From [[Chapter 10]] the inverse function and transformations of graphs. The equations and inequalities use Chapters [[4]] and [[6]]. Then five questions. What counts is the why.
+11	A sum of money grows by 7% a year. Why does it take the same time to go from €1000 to €2000 as from €2000 to €4000?
+12	A bank credits interest every second instead of every day. Why do you gain almost nothing extra?
+13	Why does $1$ not exist, while a logarithm can equal $2$?
+14	Why is the logarithm of a product the sum of the logarithms?
+15	Why does $1$ give $2$, with the inequality sign reversed?
+16	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 1.5, 2.1, 3.1, 3.3 and 5.1.
+17	In this chapter
+18	[[The exponential function]]
+19	[[The number e]]
+20	[[The logarithm]]
+21	[[Equations]]
+22	[[Inequalities]]
+23	[[Models]]
+24	[[Common mistakes]]
+25	[[Exercises]]
+26	[[Summary sheet]]
+27	[[Final test]]
+28	#The exponential function
+29	#Doubling at every step
+30	A colony of bacteria doubles every hour. If there are a thousand at the start, counting in thousands: 1, 2, 4, 8, 16.
+31	In blue what was there an hour before, in yellow what has been added. The two pieces are always equal: the increase grows together with the quantity.
+32	In linear growth (Chapter 8, section 2.3) at every step you always __add__ the same amount. Here at every step you always __multiply__ by the same number.
+33	Exponential growth
+34	$1$ is the initial value, because $2$. $3$ is the **factor** of one step: each value is the previous one times $4$.
+35	It is a geometric progression (Chapter 10, section 6.3). A fixed percentage per step is a fixed factor (Chapter 0, section 6.2): 4% more is $1$, 15% less is $2$.
+36	So “exponential” does not mean “fast”. At 4% you gain 48% in ten years, and on a short graph the growth looks like a straight line. It means that the increase in one step is proportional to how much is already there:
+37	With $1$ the increase is exactly $2$, the yellow pieces in the figure. With $3$ it is $4$.
+38	When there are many steps, intuition goes wrong. A sheet of paper 0.1 mm thick, if it could be folded 42 times, would be $1$ mm thick: about 440,000 km, more than the average distance to the Moon (384,400 km). With 41 folds you get to 220,000. A single doubling adds more than all the previous ones put together, because $2$ (Chapter 2, section 4.7).
+39	#From integer exponents to real exponents
+40	$1$ gives the money after $2$ whole years. And after six months? Let $3$ be the factor for half a year, the same for both halves. Two half years make a year, so
+41	Not 1.02: two increases of 2% give 1.0404. This is the meaning of the fractional exponent chosen in Chapter 5 (5.1 and 5.2): $1$ is the factor of half a step, $2$ the factor of an eighth of a step. With shorter steps the points of the graph get closer together.
+42	The points of $1$ for $2$ a multiple of 1, of $3$ and of $4$. Each new point falls between two old ones, on the same curve.
+43	That leaves the exponents that are not fractions. For $1$ you squeeze the exponent between decimals (Chapter 5, section 5.3): it lies between $2$ and $3$, then between $4$ and $5$, which both begin with 2.665.
+44	The method works if larger exponents give larger powers. For $1$ this is so, and the reason is a product. A power of $2$ with a positive rational exponent is greater than 1: $3$ is, being a product of factors greater than 1, and so is its $4$th root, because the powers of a positive number that does not exceed 1 do not exceed 1. Then, if $5$,
+45	because $1$ is multiplied by a number greater than 1.
+46	Exponential function
+47	For every base $1$, with $2$, it is the function $3$, defined for every real $4$. The rules of Chapter 0 remain valid:
+48	The base must be positive, otherwise fractional exponents stop making sense: $1$ would be the root of a negative number. 1 is excluded because $2$ is always equal to 1, and there is nothing to study.
+49	The first rule is the heart of the chapter: the exponential turns sums into products. Equal steps on the $1$-axis correspond to multiplications by the same number on the $2$-axis.
+50	What is left open
+51	Two things are used without proof: that narrower and narrower intervals pin down a number, and only one, and that the rules also hold for irrational exponents. The first is the completeness of the real numbers (Chapter 22), the second is obtained with limits (Chapter 16).
+52	#The graph and the properties
+53	In blue two bases greater than 1, in red a base less than 1. All the graphs pass through $1$. The red curve is $2$ mirrored.
+54	Everything you see has a reason.
+55	**They all pass through $1$ and through $2$**, because $3$ and $4$.
+56	**They never touch the $1$-axis and do not go below it.** $2$: if $3$ were zero, the product could not equal 1. And $4$ is the square of $5$, so it is not negative.
+57	**With $1$ the graph goes up.** It is the argument of section 1.2: moving to the right multiplies by a number greater than 1.
+58	**With $1$ it goes down.** $2$, that is $3$ with $4$ in place of $5$: the graph is mirrored in the $6$-axis (Chapter 10, section 3.3), and a climb seen in the mirror is a descent.
+59	**With $1$ it passes any height.** At every step you add $2$, which is at least $3$. After $4$ steps you have reached at least $5$, and with $6$ large enough you pass any number.
+60	**On the other side it gets as close to zero as you like.** $1$, and the denominator passes any number. The $2$-axis is an asymptote, like those of the hyperbola (Chapter 9, section 5.2).
+61	**A larger base lies above on the right and below on the left.** $1$ is greater than 1 for $2$ and less than 1 for $3$.
+62	Properties of $1$
+63	Domain $1$, range $2$. Strictly increasing if $3$, strictly decreasing if $4$. In both cases it is injective:
+64	Injectivity follows from monotonicity (Chapter 10, section 5.5): if the exponents are different, one is larger than the other, and the powers are different too. That the range is __all__ of $1$, with no values skipped, is a matter of continuity, and the theorem that guarantees it is in Chapter 16 (section 4.4). Here we use it.
+65	#Exponential versus power
+66	$1$ and $2$ use the same symbols in swapped places. In $3$ the base varies, in $4$ the exponent varies. Which one grows more?
+67	For $1$ they meet at 2 and at 4. After 4, $2$ pulls away. The two scales are different: vertically one grid square is worth 4.
+68	The reason shows up if you compare one step, from $1$ to $2$. $3$ gets multiplied by 2, always. $4$ gets multiplied by
+69	which equals 4 for $1$, but 1.56 for $2$ and 1.21 for $3$. The further you go, the closer it gets to 1. A factor that stays 2 beats a factor that dies away.
+70	Raising the exponent of the power puts off the overtaking but does not prevent it. Here is $1$:
+71	In one step $1$ is multiplied by $2$. From $3$ on this factor is less than 2, and $4$ starts to catch up. From $5$ on it is at most 1.63: the ratio $6$ is then multiplied at every step by at least $7$, more than 1.22. A number multiplied many times by 1.22 passes any threshold (1.3).
+72	Comparison
+73	An exponential with base $1$ eventually overtakes any power $2$, and the ratio $3$ grows beyond every bound.
+74	The argument is the same for every $1$ and every $2$: sooner or later the factor $3$ drops below $4$ and stays there. In the language of limits it comes back in Chapter 16, section 3.7.
+75	#Doubling time and half-life
+76	At 7% a year €1000 becomes €2000 in a little over 10 years: $1$ and $2$. Does it take longer to go from €2000 to €4000, since the amount to be gained is twice as large?
+77	$1$. The steps all have the same width $2$, and each one doubles the height. The amount to be gained is twice as large, but so is the interest.
+78	No, the same time. Waiting $1$ years, from whatever moment $2$ you start, gives
+79	that is, it multiplies the money by $1$. The factor $2$ contains neither $3$ nor the amount of money. If $4$ is chosen so that $5$, every interval of length $6$ doubles.
+80	This time is called the **doubling time**. For a quantity that decreases there is the **halving time**, also called half-life. If you know $1$ you can write the formula right away: the exponent must increase by 1 every time a time $2$ goes by, so it is $3$.
+81	Doubling and halving
+82	Doubling: $1$. Halving: $2$.
+83	$1$ is the number of doublings, or halvings, that have happened in the time $2$. It need not be a whole number.
+84	A drug has a half-life of 6 hours and the dose is 200 mg. After 12 hours 50 are left. After 9 hours there have been one and a half halvings:
+85	Not 75, which would be halfway between 100 and 50: in an exponential decline the first half of the time takes away more. After 5 halvings $1$ is left, about 3%.
+86	So far $1$ has been found by trial and error. To compute it you have to solve $2$, and that is the job of part 3.
+87	#The number e
+88	#Compounding more and more often
+89	An imaginary bank offers 100% a year. With €1 you have €2 at the end of the year. A second bank offers the same rate but credits 50% every six months: in the second half-year the first 50 cents also earn interest, and you get to $1$ euros. With four payments of 25% you get to $2$. And if interest is credited every day, every second, continuously?
+90	€1 at 100% a year, with 1, 2 and 4 interest payments. Between one payment and the next you earn at a constant pace; at each payment the broken line bends upward. In blue the curve that the broken lines approach. The vertical axis starts at 1.
+91	With $1$ payments each one is worth $2$, and the factor for one year is
+92	One payment every
+93	After one year
+94	year
+95	six months
+96	month
+97	day
+98	hour
+99	minute
+100	The values go up, but by less and less: from daily to hourly the extra gain is less than four thousandths of a euro. The base $1$ goes down toward 1 while the exponent goes up, and the two effects keep each other in balance.
+101	That a certain figure cannot be exceeded is proved by thinking about discounts. Take $1$ and look at the reciprocal of the base:
+102	Dividing by $1$ means taking a 1% discount. Fifty discounts of 1%, one after another, take off less than 50%, because from the second one on the 1% is computed on an already reduced price (Chapter 0, section 6.4). So $2$, and its square $3$ is greater than $4$. Taking reciprocals:
+103	With a different $1$ only the count changes: each discount is $2$, and $3$ discounts take off at most a half (if $4$ is even you take $5$ of them). No number of payments gets you to €4.
+104	A sequence that always increases and never exceeds a certain level approaches a definite number. This is a theorem, and it is proved in Chapter 16 (section 1.6).
+105	The number e
+106	It is the number that $1$ approaches as $2$ grows:
+107	Like $1$ and $2$, $3$ is not a fraction: the group 1828 repeats twice by chance, then the digits go on without a period. The proof is in Analysis 1, in Part III.
+108	#Why this base is special
+109	The broken lines also say something else. On a piece that starts at height $1$ and lasts $2$ of a year you gain $3$. Its slope (Chapter 8, section 2.1) is
+110	Each piece has slope equal to the height it starts from. So the limit curve should have, at __every__ point, slope equal to its own height. Let us check with numbers.
+111	The slope of $1$ at the point $2$ is estimated by taking a second point very close by, with $x$-coordinate $3$:
+112	base 2
+113	base $1$
+114	base 3
+115	With base 2 the slope is about 0.69, with base 3 about 1.10. The base that gives 1 is in between. The definition suggests that it is exactly $1$: if $2$ is small, $3$. Raising to the power $4$ gives $5$, that is $6$.
+116	On the right, magnified ten times, what happens near $1$. The three curves look like straight lines, with slopes 0.69, 1 and 1.10. The yellow line is $2$: $3$, the solid curve, is the only one that rests against it.
+117	For the other points there is no need to redo the table. Starting from any $1$:
+118	The slope at $1$ is the slope at the origin multiplied by the height $2$. With base 2 you have to carry along the factor 0.69, with base 3 the factor 1.10. With base $3$ the factor is 1.
+119	The property of $1$
+120	At every point the graph of $1$ has **slope equal to height**.
+121	The tangent lines at three points. In each triangle the slope, height divided by base, equals the height: so the base is always 1.
+122	This is why mathematics prefers this base, which at first sight is the most awkward one. When you study how a quantity changes, with $1$ the correction factors disappear. Chapter 17 will start from here.
+123	The numbers in this part are strong evidence, not a proof. Three things are missing: that $1$ really does always increase and approach a single number (Chapter 16, 1.6); that $2$ approaches exactly 1 (Chapter 16, 3.6); what, precisely, the slope of a curve at a point is (Chapter 17, 1.2, and for $3$ 2.6).
+124	#Any rate
+125	The 100% was there to keep the computations clean. With a rate $1$ (for 4%, $2$) and $3$ payments, each payment is $4$. To get back the familiar form, set $5$, so that $6$ and $7$:
+126	If $1$ grows, $2$ grows too, and the square bracket approaches $3$. In one year the factor is $4$, in $5$ years $6$.
+127	Continuous growth
+128	An amount $1$ at the annual rate $2$, with interest credited continuously, is worth after $3$ years
+129	Here $1$ need not be a whole number, and for a decline $2$ is negative: that the result does not change is checked in Chapter 16, section 3.6.
+130	In one year, €1000 at 4% becomes €1040 with a single interest payment, €1040.74 with monthly payments, €1040.81 with continuous crediting. With ordinary rates the frequency matters little. With high ones it matters: “12% a year, charged monthly” means 1% a month, that is $1$. The true cost is 12.68%. In contracts the first number is the nominal rate; the second, with fees added, is the APR.
+131	**A useful inequality.** For $1$, $2$ increases of $3$ one after another give at least the increase $4$ taken all at once. For $5$ between $6$ and 0, $7$ discounts take off at most as much as a single discount. In both cases $8$, and therefore
+132	For $1$ it is true all the same, because the right side is not a positive number. This is what the slope figure shows: the curve lies above the line and touches it only at $2$. That it touches it only there can be seen by using the inequality with $3$: for $4$
+133	and the last term is zero only for $1$.
+134	#The logarithm
+135	#The inverse question
+136	How many times do you have to multiply by 2, starting from 1, to reach 32? Five, because $1$. And to reach 5? Twice is too few, because you are at 4, and three times is too many, because you are at 8. With real exponents the question still has an answer, and only one: the curve $2$ passes exactly once through every positive height (1.3).
+137	The same curve read in two directions. In blue you start from the exponent and look for the value: that is the exponential. In green you start from the value and look for the exponent: that is the logarithm.
+138	Definition
+139	The **logarithm to base $1$ of $2$** is the exponent you must give to $3$ to obtain $4$. The number $5$ is called the **argument**. The conditions are $6$, $7$, $8$.
+140	A logarithm is an exponent. To compute it you read the question:
+141	$1$: 2 raised to what power gives 32?
+142	$1$, because $2$.
+143	$1$, because $2$.
+144	$1$, because $2$.
+145	**The conditions.** A positive base raised to any exponent gives a positive number (1.3). So “2 to what power gives $1$?” has no answer: $2$ is $3$, not $4$. The argument must be positive. The result, instead, is an exponent, and it can be negative or zero: $5$. Base 1 is excluded because its powers are always 1.
+146	From the definition, with no further computation:
+147	The last one looks complicated and says only one thing: the exponent that turns $1$ into $2$, placed on top of $3$, gives $4$.
+148	**Notation.** The logarithm to base $1$ is called the **natural logarithm** and is written $2$: $3$. For other bases the base is always written here. Outside this manual “log” with no base can mean different things: base 10 on calculators, base $4$ in many university texts and in programming languages.
+149	**How it is computed.** By squeezing. $1$ and $2$, so $3$ is between 9 and 10. $4$ and $5$, so it is between 9.96 and 9.97. A calculator uses faster methods, but it answers the same question. The result is almost never a fraction; for $6$ the proof is in Chapter 20, section 2.4.
+150	#Graph and domain
+151	$1$ is the inverse function of $2$: each undoes what the other does (Chapter 10, section 5.2). If $3$ is on the graph of $4$, then $6$ is on the graph of $5$. Swapping the coordinates means reflecting in the line $7$.
+152	$1$ and $2$, each the reflection of the other. The pairs of points have their coordinates swapped.
+153	Every property of the logarithm is a property of the exponential with the axes swapped:
+154	domain
+155	range
+156	passes through
+157	asymptote
+158	$1$-axis
+159	$1$-axis
+160	increasing
+161	decreasing
+162	So the logarithm is injective too, for every base: for positive numbers, $1$.
+163	**The sign.** With $1$ the logarithm is positive for $2$ and negative for $3$. You get to a number smaller than 1 by dividing, that is with a negative exponent.
+164	**The slowness.** For $1$ to increase by 1, $2$ must double. Drawn on a sheet with a unit of 1 cm, to climb 40 cm the graph has to go $3$ cm to the right, about 11 million kilometers. It is the folded paper of section 1.1, seen from the other side. Yet there is no ceiling: to pass the height $4$ it is enough to take $5$.
+165	**Bases less than 1.** $1$ means $2$, that is $3$, that is $4$. So $5$: the same graph, turned upside down.
+166	#The properties come from those of powers
+167	What is $1$? To reach 8 you multiply by 2 three times. From 8, to reach $2$, you multiply five more times. In all $3$ times:
+168	With letters it is the same argument. Call $1$ and $2$. By definition $3$ and $4$. Then
+169	The exponent you must give to $1$ to obtain $2$ is $3$. But that exponent is called $4$. So $5$.
+170	The other two arise in the same way. $1$ takes away three of the five multiplications: $2$. $3$ repeats a group of three four times: $4$. With letters:
+171	Properties of logarithms
+172	For positive $1$ and $2$ and any real $3$:
+173	Special cases of the third: $1$ with $2$, and $3$ with $4$.
+174	When you multiply two powers, the exponents add. The logarithm __is__ the exponent: that is why it turns products into sums.
+175	You can even multiply with a ruler. On the scale below each number $1$ is written at distance $2$ from the start.
+176	If you lay end to end the segment that reaches 2 and the one that reaches 3, you end up at 6. The lengths add, the numbers multiply.
+177	This was the slide rule. And for three and a half centuries, before calculators, products of numbers with many digits were done with tables: you looked up two logarithms, added them, and searched for the matching number.
+178	A few values are enough to get many. From $1$ and $2$:
+179	**How many digits a number has.** The integers with 4 digits go from $1$ to $2$, excluding the last: their $3$ has integer part 3. So the number of digits is the integer part of the logarithm, plus 1. For $4$ we have $5$: 31 digits. The number is $6$, about $7$.
+180	**For sums there is nothing.** $1$, while $2$. It could not be otherwise: there is no rule for $3$ either (Chapter 0, section 4.1).
+181	**With letters the sign matters.** $1$ exists for every $2$; $3$ only for $4$. Since $5$, the form that is always right is $6$. In the same way $7$ exists also when both factors are negative, $8$ does not. Applying a property can change the domain, and in equations this will have consequences (4.4).
+182	#Changing base
+183	A calculator has two keys, one for $1$ and one for $2$. For $3$ you go back to the definition: it is the number $4$ for which $5$. The two sides are the same number, so they have the same base-10 logarithm:
+184	With letters, from $1$ you get $2$, and you can divide because $3$, since $4$.
+185	Change of base
+186	The new base $1$ is chosen freely.
+187	The road from 1 to 1000, measured in “times 2” steps (above) and in “times 10” steps (below). Three big steps are almost ten small steps.
+188	The figure tells what is going on. $1$ counts the “times 2” steps, $2$ counts the “times 10” steps, and the road is the same. One “times 10” step is worth $3$ “times 2” steps, so $4$. **Changing base is changing the unit of measurement.** The graphs of logarithms are all the same graph, stretched vertically.
+189	Three convenient cases, with $1$ well chosen:
+190	with $1$: $2$;
+191	with $1$ and base $2$: $3$;
+192	with $1$ and base $2$: $3$. For example $4$.
+193	**All exponentials in base $1$.** Since $2$, we have
+194	For example $1$. In place of $2$ you can always write $3$, with $4$: positive if the quantity grows, negative if it decreases. This is the form found in physics books and in Chapters 17 and 18.
+195	This explains the numbers 0.693 and 1.099 of section 2.2: they are $1$ and $2$. Indeed, with $3$,
+196	and for small $1$ the last fraction is close to 1. The slope of $2$ at the origin is $3$.
+197	#Logarithmic scales
+198	A bacterium is about 2 thousandths of a millimeter long, an ant 5 mm, a person 1.7 m. Everest is 8849 m high, the Earth has a diameter of about 12,742 km. Can they all be put on the same line?
+199	Above, an ordinary scale in millions of meters: four points out of five fall on zero. Below, a logarithmic scale: each tick is 10 times the one before.
+200	On a **logarithmic scale** you mark, in place of the number, its logarithm. Equal distances correspond to equal __ratios__, not to equal differences. There is no zero: no power of 10 gets there.
+201	Some quantities are measured directly in this way:
+202	**Decibels.** The level of a sound of intensity $1$ is $2$, where $3$ is a reference intensity, close to the faintest one that can be heard. Multiplying the intensity by 10 adds 10 decibels. Doubling it adds $4$: two 70 dB vacuum cleaners together make 73, not 140.
+203	**pH.** It is $1$ of the concentration of hydrogen ions, in moles per liter. One point __less__ means a concentration 10 times higher.
+204	**Earthquake magnitude.** One point more corresponds to an energy $1$ times larger; two points, 1000 times.
+205	In all three cases adding on the scale means multiplying in reality. A magnitude 8 is not “twice” a magnitude 4: the energy is $1$ times larger.
+206	In graphs a logarithmic scale on the vertical axis turns an exponential into a straight line: equal horizontal steps correspond to equal factors, that is to equal vertical distances. Section 6.3 uses this fact to recognize a law from data.
+207	#Equations
+208	An exponential equation has the unknown in the exponent, a logarithmic one has it in the argument of a logarithm. There are two new moves, and each is the inverse of the other: removing an equal base from both sides, or taking the logarithm of both sides. Both rest on injectivity.
+209	#Same base
+210	In $1$ the bases are different but related: both are powers of 2.
+211	The step from the first line to the second is not a cancellation of the 2. It is injectivity (1.3): $1$ never takes the same value twice, so equal powers have equal exponents, and conversely. **Check:** $2$.
+212	**When there are sums** the exponents cannot be compared. You factor out, because $1$ and $2$:
+213	so $1$.
+214	**When the exponents are equal** you divide the two sides. $1$ becomes $2$, whose only solution is $3$.
+215	Before computing it pays to look at the sign. $1$ and $2$ have no solutions, because an exponential is always positive.
+216	#Different bases: taking the logarithm
+217	In $1$ the 2 is not a convenient power of 1.04. You take the logarithm of both sides, which brings the exponent down:
+218	This is allowed in both directions: two positive numbers are equal if and only if their logarithms are (3.2). The base is free, because the final ratio does not depend on it (3.4). And this is the answer to the opening question: at 4% money doubles in about 17 years and 8 months. If interest is credited only at the end of the year, you have to wait for the eighteenth.
+219	The same method works with two bases. In $1$:
+220	$1$ and $2$ are numbers, even though they are written with letters: the equation is linear. **Check:** for $3$ both sides are about 31.86.
+221	#Substitutions
+222	$1$ is a quadratic equation in disguise, because $2$. You give a name to $3$, as in Chapter 6, section 4.2: $4$, with $5$.
+223	Going back to $1$: $2$ gives $3$, $4$ gives $5$.
+224	The condition $1$ does its work here: in $2$, with $3$, you find $4$ and $5$. The second does not correspond to any $6$. What remains is $7$, $8$.
+225	Two other forms that reduce to this one:
+226	**Opposite exponents.** In $1$ we have $2$, so $3$. Multiplying by $4$, which is not zero, you get back $5$.
+227	**Three related bases.** In $1$ the bases are $2$, $3$ and $4$. Dividing everything by $5$, never zero, you get $6$ with $7$. From $8$ follows $9$, from $10$ follows $11$.
+228	#Logarithmic equations, and the conditions
+229	With a single logarithm you use the definition: $1$ means $2$, so $3$. That the argument is positive is guaranteed, because it equals 16.
+230	With two logarithms you have to combine them:
+231	The solutions of the last one are 2 and $1$. The first is fine: $2$. The second is not: for $3$ you would have to compute $4$ and $5$.
+232	Where did $1$ come from? From the second line. The product $2$ is positive, and its logarithm exists; those of the two factors do not. Combining two logarithms enlarges the set on which the equation makes sense (3.3), and in the added part there can be a false solution. That is why the conditions are written on the __original__ equation.
+233	Conditions: every argument, just as it is written at the start, must be positive.
+234	Using the properties you get to a single logarithm on each side, or to one logarithm equal to a number.
+235	You remove the logarithms: $1$ becomes $2$, and $3$ becomes $4$.
+236	You solve, and keep only the solutions that satisfy the conditions.
+237	**Going the other way is more dangerous**, because it loses solutions and the final check does not notice. $1$ gives $2$, that is $3$ and $4$. Writing $5$ you find only 4. The correct step is $6$.
+238	**Different bases** are brought to the same one. In $1$ we have $2$ (3.4), so $3$ and $4$.
+239	**Substitutions.** In $1$ set $2$. Here $3$ can have any sign, because a logarithm can be negative. You find $4$ and $5$, so $6$ and $7$. Be careful not to confuse $8$ with $9$: only in the second can the exponent be brought out in front.
+240	#When there is no formula
+241	In $1$ the unknown is both in the exponent and outside it. Taking the logarithm gives $2$, which is no simpler. None of the moves seen so far isolates it. You can, however, draw it (Chapter 10, section 2.7).
+242	$1$ in blue, $2$ in yellow. The $x$-coordinates of the two intersection points are the solutions.
+243	There are two solutions. To get their values you squeeze. For $1$ the exponential is below (4 against 5), for $2$ it is above (8 against 6): they meet in between. At 2.44 it is below, at 2.45 above. The solution is $3$, and by continuing you can find as many digits as you want. The other is about $4$.
+244	That there are __only__ two is suggested by the figure. How to prove it is in Chapter 17 (section 4.5), with a much faster method for the digits (5.3).
+245	Sometimes, though, a solution is found by trying, and you can be sure that it is the only one. In $1$, $2$ works. The left side is a sum of two increasing functions, so it is increasing, and it takes the value 13 only once.
+246	#Inequalities
+247	#Exponentials: when the inequality sign reverses
+248	The same question, “where is the graph below 4?”, for $1$ and for $2$. In yellow on the $3$-axis the solutions: to the left of 2 if the graph goes up, to the right of $4$ if it goes down.
+249	With an increasing function smaller values correspond to smaller $1$. With a decreasing one it is the opposite (Chapter 10, section 2.2). Passing from the powers to the exponents keeps the inequality sign in the first case and flips it in the second.
+250	Rule
+251	If $1$: $2$.
+252	If $1$: $2$.
+253	For example $1$ is $2$, so $3$.
+254	This is not one more rule. It is the change of direction of Chapter 4 (section 3.2), where you multiply by a negative number. In base 2 the inequality becomes $1$, so $2$, so $3$.
+255	The same flip shows up a third time when you take the logarithm. A substance loses 4% every hour: when is less than half of it left?
+256	Taking $1$ does not change the direction, because it is increasing. Dividing by $2$ does, because it is about $3$: the logarithm of a number less than 1 is negative. After about 17 hours.
+257	**With a substitution** you first solve in $1$, then go back to $2$. $3$ becomes $4$, so $5$, that is $6$, that is $7$. In $8$ you find $9$ or $10$: the first part never happens, the second gives $11$.
+258	**With a negative number or zero** on the right no computation is needed: $1$ is true for every $2$, $3$ for none.
+259	#Logarithmic ones
+260	Where is the logarithm below 1? With base 2 between 0 and 2: on the left the solution stops because the domain ends. With base $1$ to the right of $2$.
+261	The same two rules for the direction apply, with one more condition: the arguments must be positive. $1$ is not just $2$. It is the system
+262	For $1$ the inequality $2$ is true, but the logarithm of $3$ does not exist. With the opposite direction, $4$, the condition is contained in the rest: if $5$, it is also positive.
+263	If $1$: $2$.
+264	If $1$: $2$.
+265	The condition on the smaller argument is enough: the other one is then automatically positive.
+266	With a base less than 1: $1$. The inequality sign flips, so the smaller argument is $2$:
+267	If the number on the right is not a logarithm, you turn it into one: $1$, $2$.
+268	**With a substitution** you go back using the exponential. $1$ gives $2$, that is $3$.
+269	#Domains
+270	Logarithms add a third entry to the list of Chapter 10 (section 1.4):
+271	a denominator must be different from zero;
+272	under a root of even index there must be a number greater than **or equal to** zero;
+273	inside a logarithm there must be a number greater than zero, without the “equal”.
+274	An exponential adds no conditions. When the conditions are nested you start from the innermost one. In $1$ you need $2$ and $3$, that is $4$. The domain is $5$.
+275	In $1$ you need $2$ and $3$: the domain is $4$.
+276	In $1$ the quotient must be positive, so $2$ or $3$ (Chapter 4, section 3.6). In $4$ both pieces must be positive, so $5$. They are two different functions, which agree only where both exist.
+277	**Variable base and exponent.** $1$ is not a power function, which has a fixed exponent, and it is not an exponential, which has a fixed base. It is defined by bringing it to base $2$, as in section 3.4:
+278	The domain of $1$ is $2$. The formula will be used to differentiate these functions (Chapter 17, section 2.9).
+279	#Models
+280	#Decay and dating
+281	A carbon-14 atom sooner or later turns into nitrogen. It does not age: the probability that this happens in the next year is the same, whether it has existed for one day or for ten thousand years. So in a sample, where there are billions of billions of atoms, the same __fraction__ of the remaining ones transforms every year. It is a fixed factor per step, that is an exponential. The half-life is about 5730 years.
+282	While a tree is alive it exchanges carbon with the air, and its share of carbon-14 stays constant. When it dies the exchange ends, and the share drops:
+283	A beam contains 30% of the carbon-14 of living wood. How many halvings have there been? $1$ is equivalent to $2$, so
+284	and $1$ years.
+285	Going back to the time
+286	The logarithm counts the halvings, $1$ says how long each one lasts.
+287	**How reliable it is.** If the measurement were 31% or 29% you would get about 9680 and 10,230 years: one percentage point shifts the date by almost three centuries. After 10 halvings, 57,300 years, less than a thousandth of the carbon-14 is left, too little to measure well: for older rocks and fossils other atoms are used, with much longer times. Finally, the model assumes that the share in the air has always been the same. This is only partly true, and in practice it is corrected using samples of known age.
+288	In base $1$ the same law is $2$, with $3$. For short times $4$ (2.2): every year about 0.0121% goes away.
+289	#Cooling and money
+290	**A cup of coffee.** It is at 90 °C, the room at 20 °C. After 5 minutes it has dropped to 70 °C. When will it be at 40?
+291	The temperature cannot fall exponentially: it would head toward zero, and instead it stops at 20. What falls in this way is the __difference__ from the room. The larger it is, the more heat flows: the loss is proportional to what is left to lose. The law is derived in Chapter 18 (section 5.4). Here the difference goes in 5 minutes from 70 to 50, with factor $1$:
+292	A decreasing exponential shifted up by 20: the asymptote is the room temperature. The first 20 degrees go in 5 minutes, the next 30 in almost 14.
+293	You isolate the power, then take the logarithm:
+294	About 19 minutes. By continuing to take off 20 degrees every 5 minutes you would have answered 12 and a half.
+295	**Money.** In $1$ there are four quantities, and each is obtained from the other three with a different operation. $2$ is a power, $3$ a division. For the rate $4$ you need a root: to double in 10 years you need $5$, that is 7.2%. For the time $6$ you need a logarithm.
+296	A power has two inverses, because base and exponent cannot be swapped. The root finds the base, the logarithm finds the exponent.
+297	**The rule of 70.** To find in how many years money doubles, divide 70 by the percentage rate: at 4%, 17.5 years. The reason: the exact value is $1$. For small $2$ we have $3$ (2.2), so $4$, and what remains is
+298	At 2% it gives 35 years (the exact value is 35.0), at 4% 17.5 (17.7), at 20% 3.5 (3.8): the higher the rate, the less accurate it is.
+299	No exponential growth lasts forever. Sooner or later space, food or customers run out, and the factor drops. The model that takes this into account is in Chapter 18, section 5.4.
+300	#Recognizing an exponential or a power from data
+301	You have some measurements and you want the law. A rising curve can be an exponential, a power or something else, and by eye they look alike. Only one thing is easy to recognize by eye: a straight line. So you change coordinates until the points line up.
+302	Take the logarithm of the two models:
+303	In the first line $1$ is a linear function of $2$: $3$ and $4$ are numbers. In the second it is a linear function of $5$.
+304	Linearizing
+305	If the points $1$ lie on a line, the law is an **exponential**, and the slope is $2$.
+306	If the points $1$ lie on a line, the law is a **power**, and the slope is the exponent $2$.
+307	This also holds with $1$ in place of $2$.
+308	**First case.** Five measurements:
+309	The same five measurements. On the left $1$, on the right $2$: the points line up, so the law is exponential.
+310	The slope, taken between the first and the last point, is $1$. So $2$. For $3$ you read $4$. The law is $5$.
+311	**Second case.** The average distance from the Sun, in units in which the Earth's is 1, and the length of the year of six planets, in Earth years:
+312	distance $1$
+313	period $1$
+314	Mercury
+315	Venus
+316	Earth
+317	Mars
+318	Jupiter
+319	Saturn
+320	Logarithmic scale on both axes; the ticks show the actual values. The six planets lie on a line of slope $1$.
+321	The slope between Mercury and Saturn is
+322	The line passes through the Earth's point, which has both logarithms equal to zero, so $1$. The law is $2$, that is $3$: Kepler's third law, read off a graph.
+323	There is also a check without logarithms. In an exponential, equal __steps__ in $1$ correspond to equal factors in $2$. In a power they correspond to equal __factors__ in $3$: if $4$, doubling $5$ multiplies $6$ by $7$, from whatever point you start.
+324	Real data never lie exactly on a line. How to choose the best one is in Chapter 15, section 4.4. And a law that works between 0 and 6 guarantees nothing for $1$.
+325	#Common mistakes
+326	Splitting the logarithm of a sum
+327	Wrong
+328	Right
+329	$1$ stays as it is. It is $2$ that equals $3$.
+330	How to spot it: with $1$ on the left there is $2$, on the right $3$.
+331	Confusing the quotient of logarithms with the logarithm of a quotient
+332	$1$, that is $2$. Instead $3$.
+333	How to spot it: a quotient __inside__ becomes a difference; a quotient __outside__ is a change of base.
+334	Combining a coefficient and a base
+335	$1$ cannot be simplified. It is $2$ that equals $3$.
+336	How to spot it: with $1$ you get 18 versus 36. Bases combine only if they have the same exponent.
+337	Adding the exponents of a sum
+338	$1$, so $2$, so $3$.
+339	$1$, so $2$.
+340	How to spot it: $1$, not 32. Exponents can be compared only between two powers standing alone.
+341	Discarding a solution because it is negative
+342	$1$ gives $2$, which is negative: no solution.
+343	$1$ is fine: $2$.
+344	How to spot it: what has to be positive is the argument, not the unknown.
+345	Forgetting the condition in an inequality
+346	$1$, so $2$.
+347	How to spot it: trying $1$, which would be among the solutions, the logarithm does not exist.
+348	Dividing by a negative logarithm without reversing the inequality
+349	$1$, so $2$
+350	$1$, because $2$.
+351	How to spot it: a decreasing quantity is below a threshold __after__ a certain time, not before. For $1$ you would have $2$.
+352	Treating exponential growth as linear
+353	At 10% a year money doubles in 10 years.
+354	$1$ years. After 10 years the factor is $2$.
+355	How to spot it: ten times 10% makes 100% only if it is always computed on the initial amount.
+356	#Exercises
+357	Three levels. There are not many: each one checks a different idea. Try each exercise on paper before opening the solution. The calculator is only for the last step, when an approximate value is asked for.
+358	Level 1: routine
+359	Compute by reading the question “to what power”:|a) $1$|b) $2$|c) $3$|d) $4$|e) $5$|f) $6$
+360	Solution
+361	a) 3
+362	b) $1$
+363	c) $1$: $2$ and $3$, so $4$.
+364	d) $1$: $2$.
+365	e) $1$: $2$.
+366	f) $1$, and $2$.
+367	A substance weighs 240 g and loses 15% every hour. How much does it weigh after 3 hours? And after half an hour? In half an hour does it lose 7.5%?
+368	$1$, with $2$ in hours.
+369	$1$ g.
+370	$1$ g.
+371	The half-hour factor is $1$: it loses 7.8%. Two drops of 7.5% would give $2$, a little less than 15%.
+372	Use the properties.|a) Write $1$ in terms of $2$ and $3$, for positive $4$ and $5$.|b) Write $6$ as a single logarithm.|c) Compute $7$ knowing only that $8$ and $9$.
+373	a) $1$. The first 3 is $2$.
+374	b) $1$
+375	c) $1$, so $2$.
+376	Solve without logarithms:|a) $1$|b) $2$|c) $3$
+377	a) $1$, so $2$.
+378	b) $1$, that is $2$: $3$ and $4$.
+379	c) $1$, so $2$ and $3$.
+380	Solve $1$. Before computing, find which consecutive integers the solution lies between.
+381	For $1$: $2$. For $3$: $4$. The solution is between 1 and 2.
+382	$1$, so $2$.
+383	Dividing by $1$ you get to the same thing: $2$.
+384	Solve:|a) $1$|b) $2$|c) $3$
+385	a) $1$, so $2$.
+386	b) Conditions: $1$. Then $2$, with solutions 3 and $3$. What remains is $4$.
+387	c) With $1$: $2$, so $3$ and $4$. Both are fine: $5$ and $6$.
+388	Solve:|a) $1$|b) $2$|c) $3$
+389	a) The base is less than 1: $1$.
+390	b) $1$, so $2$.
+391	c) $1$, so $2$.
+392	Level 2: reasoning
+393	The algae in a pond double every day and cover all of it on the thirtieth day. When did they cover an eighth of it? What part did they cover on the twentieth day? And if the pond were four times as large, when would it be covered?
+394	An eighth is three halvings: the twenty-seventh day.
+395	Ten halvings: $1$, less than a thousandth. After two thirds of the time the problem can hardly be seen.
+396	Four times as large takes only two more doublings: the thirty-second day.
+397	The graph of $1$ is obtained from that of $2$ in two different ways: by shifting it or by stretching it. Describe them. Then find the two ways to go from $3$ to $4$.
+398	$1$ is $2$ shifted 3 to the left. But $3$: it is also $4$ stretched vertically by a factor of 8.
+399	$1$: shifted 3 up, or squeezed horizontally by a factor of 8.
+400	They are the same pair with the axes swapped: for exponentials and logarithms, adding on one axis is multiplying on the other.
+401	Find the errors.|a) $1$|b) $2$, so $3$, so $4$, so $5$.|c) $6$ is negative for every $7$ in the domain.
+402	a) The quotient of logarithms is a change of base: it equals $1$. It is $2$ that equals 4.
+403	b) The first “so”: $1$ is negative, and multiplying by a negative number reverses the inequality. The other steps are right.
+404	c) For $1$ the logarithm is negative, and its opposite is positive: with $2$ it equals 2.
+405	Computers write numbers in base 2, with only the digits 0 and 1: for example $1$ is written 1001. How many digits are needed to write one million? Find the general rule.
+406	In base 2 the numbers with $1$ digits go from $2$ to $3$, excluding the last, just as in base 10 they go from $4$ to $5$.
+407	$1$ and $2$: one million has 20 digits.
+408	In general it is the integer part of $1$, plus 1. Here $2$.
+409	A machine produces a noise of 70 dB. How many decibels do ten identical machines produce together? How many are needed to reach 100 dB? By how much does the level drop if the intensity is reduced to a quarter?
+410	Intensity times 10: 10 dB more, so 80 dB.
+411	30 dB more is three factors of 10: 1000 machines.
+412	$1$: it drops by about 6 dB.
+413	How many solutions does the equation $1$ have, as $2$ varies?
+414	With $1$ it becomes $2$. Every positive $3$ gives one $4$, and only one; every negative or zero $5$ gives none. So you count the __positive__ solutions in $6$.
+415	The discriminant divided by 4 is $1$. The sum of the solutions is 6, the product is $2$ (Chapter 6, section 2.1).
+416	$1$: none. $2$: one, $3$.
+417	$1$: product and sum positive, so two positive solutions: two.
+418	$1$: $2$ and $3$, so one. $4$: the product is negative, one solution is positive and one negative, so one.
+419	Find the domain:|a) $1$|b) $2$|c) $3$
+420	a) You need $1$, so $2$. The condition $3$ is included.
+421	b) You need $1$, so $2$, so $3$.
+422	c) $1$ gives $2$, and $3$: $4$.
+423	Solve $1$.
+424	With $1$: $2$, so $3$ or $4$.
+425	$1$ gives $2$; $3$ gives $4$.
+426	In the first piece zero must be excluded: this comes from the domain, not from the inequality in $1$.
+427	Three tables. One is linear, one exponential, one is a power. Which is which? Write the three formulas.
+428	A
+429	B
+430	C
+431	A: at equal steps, constant factor 2. Exponential: $1$.
+432	B: at equal steps, constant difference 5. Linear: $1$.
+433	C: the factor is always 4, but $1$ does not advance in equal steps, it __doubles__. It is a power, with $2$: $3$.
+434	A credit card charges 2% a month. How much is that in a year? What annual rate $1$, with continuous interest, would give the same result? After how many months does an unpaid debt double?
+435	$1$: 26.8%, not 24%.
+436	$1$, so $2$: 23.8%.
+437	$1$ months, less than three years.
+438	Level 3: challenge
+439	Compute without a calculator
+440	Writing everything in base $1$:
+441	Each numerator cancels with the next denominator. What remains is $1$.
+442	Read as a change of units: going from 2 to 3, from 3 to 4, up to 8, is going from 2 to 8.
+443	Prove that $1$ is not a fraction. Why does the same argument not work for $2$?
+444	By contradiction (Chapter 1, section 5.3). $1$ is positive; if it were $2$ with $3$ and $4$ positive integers, we would have $5$, that is $6$.
+445	On the left there is a multiple of 5, on the right a product of 2s only, which is not divisible by 5. Contradiction.
+446	For $1$ we would get $2$. Here there are only factors of 2 on both sides, and the equality is possible: with $3$ and $4$ it gives $5$. Indeed $6$.
+447	Let $1$. Explain why it is invertible and find the formula for the inverse.
+448	$1$ is increasing. $2$ is decreasing, so $3$ is increasing. The sum of two increasing functions is increasing, hence injective.
+449	Solve $1$ with $2$:
+450	$1$ is greater than $2$: with the minus sign $3$ would be negative, with the plus sign it is positive for every $4$. Therefore
+451	**Check** with $1$: the root is $2$, $3$, and $4$.
+452	A drug has a half-life of 8 hours. A dose of 100 mg is taken every 8 hours. How much of it is in the body right after the fourth dose? And right after the $1$th? Going on for weeks, does the amount grow without bound? After how many doses does it exceed 199 mg?
+453	Right after the fourth dose there is the whole of the last one, half of the third, a quarter of the second, an eighth of the first: $1$ mg.
+454	After $1$ doses it is the sum of a geometric progression with ratio $2$ (Chapter 10, section 6.3):
+455	It always stays below 200. At that level 100 mg are eliminated in 8 hours, exactly as much as is taken.
+456	To exceed 199 you need $1$, that is $2$: eight doses.
+457	Which is larger, $1$ or $2$? Answer without a calculator, using $3$, true for every $4$ (section 2.3). Hint: choose $5$ so that $6$ is $7$.
+458	With $1$, which is not zero, we have $2$.
+459	Multiplying by $1$: $2$.
+460	Raising to the power $1$, which is positive and therefore preserves the order: $2$.
+461	About $1$ we have used only that it is positive and different from $2$. The same argument gives $3$ for every other positive number $4$.
+462	#Summary sheet
+463	If the line under a rule no longer tells you anything, go back to the section indicated.
+464	Equal steps, equal factors. The increase is proportional to what is already there. (1.1)
+465	Sums in the exponents, products in the values. It holds for real exponents. (1.2)
+466	$1$; increases if $2$, decreases if $3$
+467	$1$, and moving to the right multiplies by a factor greater or less than 1. (1.3)
+468	$1$ overtakes every $2$, if $3$
+469	The factor of one step stays $1$; that of the power goes down toward 1. (1.4)
+470	$1$ and $2$
+471	$1$ counts the doublings or halvings. $2$ does not depend on where you start. (1.5)
+472	€1 at 100% with interest credited more and more often. (2.1)
+473	$1$: slope equal to height
+474	Near zero $1$. With another base there is a factor $2$. (2.2, 3.4)
+475	$1$, and $2$
+476	Rate $1$ credited continuously; many small increases against a single one. (2.3)
+477	The logarithm is the exponent. The argument is positive because powers are. (3.1)
+478	When multiplying powers the exponents add. (3.3)
+479	$1$. With $2$ and a negative $3$ you need the absolute value. (3.3)
+480	Same road, steps of a different length. (3.4)
+481	$1$. It is also used for $2$. (3.4, 5.3)
+482	Logarithmic scale
+483	Equal distances, equal ratios: 10 dB more is times 10. (3.5)
+484	Injectivity. With different bases you take the logarithm. (4.1, 4.2)
+485	$1$, with $2$
+486	Negative solutions in $1$ give no $2$. (4.3)
+487	Conditions on the original equation
+488	Combining logarithms adds false solutions, splitting them loses some. (4.4)
+489	Base between 0 and 1: the inequality sign reverses
+490	The function decreases. And every logarithm brings its own condition. (5.1, 5.2)
+491	Length of one half-life times number of half-lives. (6.1)
+492	Line in $1$ or in $2$
+493	Exponential in the first case, power in the second. (6.3)
+494	#Final test
+495	Twelve exercises, closed book, in 90 minutes. The calculator is only for the approximate values in exercises 2, 5 and 11. Each exercise is worth 1 point; where there are several questions, the point is split equally. Where a reason is asked for, an answer without a reason is worth zero.
+496	**You move on to Chapter 12 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and retake the test with new exercises, which you can ask me for.
+497	Compute:|a) $1$|b) $2$|c) $3$|d) $4$
+498	A population of 800 individuals increases by 50% every 6 hours. Write the formula. How many are there after 15 hours? By what percentage do they increase in one hour?
+499	Explain why $1$, first with $2$, then in general.
+500	Draw $1$ and $2$ in the same plane, with at least two points of each. How do you get from one to the other? For which $3$ is $4$, and why?
+501	Solve:|a) $1$|b) $2$|c) $3$
+502	Solve $1$. Then explain, without computing, why $2$ has no solutions.
+503	On a graph with a logarithmic vertical scale the values of a quantity, measured every year, lie on a straight line. In year 0 the value is 10, in year 4 it is 1000. What was it in year 2? By what factor is it multiplied each year?
+504	Solve $1$. One of the two solutions found must be discarded: explain which step introduced it.
+505	Solve:|a) $1$|b) $2$
+506	Find the domain of $1$.
+507	A radioactive substance halves in 8 days. What percentage of it is left after 20 days? After how many days is 1% left?
+508	Two friends are discussing $1$ for very large $2$. The first: “$3$ becomes 1, and 1 raised to any number is 1”. The second: “it is a number greater than 1 raised to larger and larger exponents, so it exceeds any figure”. What really happens, and where is each one's mistake?
+509	When you have finished the test, correct it with the [[solutions]], which are on a separate page.
+510	Mathematics Manual, Chapter 11. The results in the theory, exercises and test are checked by a program.
+511	Solutions to the final test
+512	Open only after you have finished the test. For each exercise you find the solution and the section to review in case of a mistake.
+513	How to score
+514	1 point per exercise, split equally among the questions. Where a reason is asked for, no point is given without it. Threshold: 10 out of 12.
+515	a) $1$, because $2$.
+516	b) 4, because $1$.
+517	c) $1$, because $2$.
+518	d) $1$.
+519	To review: 3.1, and 3.3 for d). In c) whoever writes 3 has forgotten that the base is less than 1.
+520	$1$, with $2$ in hours.
+521	After 15 hours: $1$.
+522	The one-hour factor is $1$: about 7.0%.
+523	To review: 1.2 and 1.5. Whoever answers 8.3% has divided 50% by 6, as if the growth were linear.
+524	$1$ and $2$, so $3$: to reach the product you multiply by 2 twice and then four more times. $4$.
+525	In general, with $1$ and $2$ we have $3$ and $4$. Then $5$, and the exponent $6$ is by definition $7$.
+526	To review: 3.3. Only the numerical example: half a point.
+527	$1$ passes through $2$ and $3$, goes up and has the $4$-axis as asymptote on the left. $5$ passes through $6$ and $7$, exists only for $8$ and has the $9$-axis as asymptote.
+528	You reflect in the line $1$, that is you swap the coordinates, because the two functions are inverses of each other.
+529	For $1$: to get a number less than 1 from a base greater than 1 you need a negative exponent.
+530	To review: 3.2. The most likely mistake is letting the logarithm touch the $1$-axis, or writing $2$ without the zero.
+531	a) $1$, so $2$.
+532	b) Dividing by $1$: $2$, so $3$.
+533	c) $1$.
+534	To review: 4.1 for a) and b), 4.2 for c). In b) $1$ is not $2$.
+535	With $1$: $2$, so $3$ and $4$. The solutions are $5$ and $6$.
+536	In the second equation $1$, $2$ and 3 are all positive: the sum cannot be zero.
+537	To review: 4.3 and 1.3. Whoever answers 1 and 3 has stopped at $1$.
+538	A straight line on a logarithmic scale is an exponential: equal times, equal factors. In 4 years the factor is 100, so in 2 years it is 10: in year 2 the value was 100.
+539	The one-year factor is $1$.
+540	To review: 3.5 and 6.3. Whoever answers 505 has averaged the values, as on an ordinary scale.
+541	Conditions: $1$ and $2$, so $3$.
+542	$1$, that is $2$: $3$ and $4$. What remains is $5$. Indeed $6$.
+543	$1$ came in when the two logarithms were combined: for $2$ the product $3$ is positive and has a logarithm, the two factors do not.
+544	To review: 4.4. Half a point for the solution, half for the explanation.
+545	a) $1$. The base is less than 1: $2$, so $3$.
+546	b) $1$. The inequality sign reverses and the argument must be positive: $2$, so $3$.
+547	To review: 5.1 and 5.2. In b) the 2 on the left is often missing.
+548	$1$ gives $2$.
+549	The root is in the denominator, so $1$ must be positive, not just non-negative: $2$, that is $3$. This includes $4$.
+550	Domain: $1$.
+551	To review: 5.3. Whoever includes 2 has a denominator equal to zero.
+552	$1$: about 17.7%.
+553	1% is a factor of 100: $1$ days.
+554	To review: 1.5 and 6.1. A mental check: 100 is between $1$ and $2$, so the halvings are between 6 and 7.
+555	The values increase, but stay below 4, and approach $1$.
+556	The first sends the base to 1 while holding the exponent fixed; the second makes the exponent grow while holding the base fixed. Instead they change together: the larger the exponent, the closer the base is to 1. The first would also have to explain how one ends up at 1 when already for $1$ one has 2 and then it goes up.
+557	To review: 2.1. Half a point for the value, half for the two mistakes.
+558	Mathematics Manual, Chapter 11, solutions to the final test. Results checked by a program.
+F1	Columns of height 1, 2, 4, 8, 16. Each column is made of two equal halves: the blue one is as tall as the previous column, the yellow one is the increase.
+F2	hours
+F3	The points of the graph of 2 to the x with step 1, then 1/2, then 1/8: they get closer together along the same curve.
+F4	step 1
+F5	step 1/2
+F6	step 1/8
+F7	Graphs of 2 to the x and 3 to the x, increasing, and of one half to the x, decreasing. All pass through the point (0, 1).
+F8	Graphs of 2 to the x and of x squared: they meet at x equal to 2 and to 4, then 2 to the x is above.
+F9	Exponential curve with three steps of width T, about 10.2 years: the height goes from C to 2C, from 2C to 4C, from 4C to 8C.
+F10	years
+F11	Three broken lines that start from 1 and after one year reach 2, 2.25 and 2.44; above them, the limit curve, which reaches about 2.718.
+F12	1 payment: 2
+F13	2 payments: 2.25
+F14	4 payments: 2.44
+F15	continuous: 2.718…
+F16	On the left 2 to the x, e to the x, 3 to the x and the line 1 plus x, all through the point (0, 1). On the right the magnification near that point: the line almost coincides with e to the x.
+F17	Graph of e to the x with the tangent lines at the points with x equal to 0, 1 and 2. Each tangent crosses the x-axis exactly 1 unit before the point.
+F18	The graph of 2 to the x. A blue arrow starts at x = 3 and reaches height 8; a green arrow starts at height 5 and goes down to x = 2.32.
+F19	The graph of 2 to the x and that of the base-2 logarithm of x, symmetric with respect to the line y = x. The point (3, 8) corresponds to (8, 3).
+F20	log₂ x
+F21	Logarithmic scale from 1 to 10. The segment from 1 to 2 followed by a segment as long as the one from 1 to 3 reaches 6.
+F22	log₁₀ 2 = 0.301
+F23	log₁₀ 3 = 0.477
+F24	A single line from 1 to 1024. Above, the ticks of the powers of 2, below those of the powers of 10: a times-10 step is as long as 3.32 times-2 steps.
+F25	each step: times 2
+F26	3.32 “times 2” steps
+F27	each step: times 10
+F28	The same five lengths on two lines. On the ordinary one four points coincide with zero and one is at the far end. On the logarithmic one they are well separated.
+F29	millions of meters
+F30	the other four
+F31	Earth
+F32	meters
+F33	bacterium
+F34	ant
+F35	person
+F36	Everest
+F37	The graphs of 2 to the x and of x + 3 meet at two points, with x-coordinates about −2.86 and 2.44.
+F38	On the left 2 to the x is below 4 for x less than 2. On the right one half to the x is below 4 for x greater than −2.
+F39	On the left the base-2 logarithm is below 1 between 0 and 2. On the right the base one-half one is below 1 for x greater than one half.
+F40	Temperature of the coffee: 90 degrees at the start, 70 after 5 minutes, 40 after about 18.6 minutes. The curve approaches 20 without reaching it.
+F41	room
+F42	coffee
+F43	18.6 minutes
+F44	minutes
+F45	Five measurements. On the left they lie on a curve that rises faster and faster; on the right, with the natural logarithm of y on the vertical axis, they are in a straight line.
+F46	ln y
+F47	Six planets on a graph with logarithmic scales: distance from the Sun horizontally, length of the year vertically. They all lie on a line of slope three halves.
+F48	Mercury
+F49	Venus
+F50	Mars
+F51	Jupiter
+F52	Saturn
+F53	distance d
+F54	period T
+T1	mg
+T2	or

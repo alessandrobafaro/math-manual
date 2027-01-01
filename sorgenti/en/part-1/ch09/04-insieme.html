@@ -1,0 +1,103 @@
+<section id="insieme">
+<h2><span class="n">6</span>The overall picture</h2>
+
+<h3><span class="n">6.1</span>A single definition: focus, directrix, eccentricity</h3>
+<p>The parabola is defined by a focus and a line, the ellipse and hyperbola by two foci. They look like definitions of different kinds, but the last two hide a line. Take again the distance from the right focus, found in sections 4.1 and 5.1, and factor out \(\frac{c}{a}\). For the ellipse:</p>
+\[ PF_2 = a - \frac{c}{a}x = \frac{c}{a}\left(\frac{a^2}{c} - x\right) \]
+<p>For the hyperbola, on the right branch:</p>
+\[ PF_2 = \frac{c}{a}x - a = \frac{c}{a}\left(x - \frac{a^2}{c}\right) \]
+<p>On the left branch the signs swap, and we get back the line for the ellipse. In parentheses is the distance from \(P\) to the vertical line \(x = \frac{a^2}{c}\). In all cases the distance from the focus is \(e = \frac{c}{a}\) times the distance from that line. For the parabola the ratio is 1. By symmetry the same holds with the left focus and the line \(x = -\frac{a^2}{c}\).</p>
+<div class="rule-box">
+  <p class="tag">A single definition</p>
+  <p>Given a focus \(F\), a directrix \(d\) and a number \(e > 0\), the locus of points \(P\) with</p>
+  \[ PF = e \cdot PH \]
+  <p>where \(PH\) is the distance from \(d\), is an ellipse if \(e &lt; 1\), a parabola if \(e = 1\), a hyperbola if \(e > 1\).</p>
+</div>
+<figure>
+<!--FIG:una_famiglia-->
+<figcaption>Same focus and same directrix, three eccentricities: \(\frac{1}{2}\) blue, 1 yellow, 2 green. The parabola separates the closed curves from those in two pieces.</figcaption>
+</figure>
+<p>Why is 1 the boundary? Put the focus at the origin and the directrix at \(x = -3\), as in the figure. The two sides of \(PF = e \cdot PH\) are nonnegative, and we square:</p>
+\[ \begin{aligned} & x^2 + y^2 = e^2(x + 3)^2 \\ & (1 - e^2)x^2 + y^2 - 6e^2x - 9e^2 = 0 \end{aligned} \]
+<p>Everything depends on the sign of \(1 - e^2\). If \(e &lt; 1\) the coefficients of \(x^2\) and \(y^2\) have the same sign. If \(e > 1\) they have opposite signs. If \(e = 1\) the \(x^2\) term disappears. This is the test we will use in the next section. For \(e \neq 1\), completing the square, \(\frac{9e^2}{1 - e^2}\) remains on the right, which is never zero: the locus is always a genuine curve.</p>
+<p>The circle is left out: with \(e = 0\) the formula would give the single point \(F\). It is a limiting case. If in an ellipse \(a\) stays fixed and \(c\) approaches zero, the directrix \(x = \frac{a^2}{c}\) moves away without bound.</p>
+<p>The eccentricity decides the shape, the rest decides the size and position. Two conics with the same \(e\) are similar: doubling the distance between focus and directrix doubles the whole drawing. Parabolas all have \(e = 1\), and this explains again why they are all the same up to scale (3.1).</p>
+
+<h3><span class="n">6.2</span>Recognizing a conic from its equation</h3>
+<p>A second-degree equation without an \(xy\) term is written</p>
+\[ Ax^2 + Cy^2 + Dx + Ey + F = 0 \]
+<p>with \(A\) and \(C\) not both zero. The procedure is always the same: complete the squares and look at what remains. For example:</p>
+\[ \begin{aligned} & 4x^2 - y^2 - 8x - 4y - 4 = 0 \\ & 4(x^2 - 2x) - (y^2 + 4y) = 4 \\ & 4\left[(x - 1)^2 - 1\right] - \left[(y + 2)^2 - 4\right] = 4 \\ & 4(x - 1)^2 - (y + 2)^2 = 4 \\ & (x - 1)^2 - \frac{(y + 2)^2}{4} = 1 \end{aligned} \]
+<p>It is a hyperbola with center \((1, -2)\), with \(a = 1\), \(b = 2\), \(c = \sqrt{5}\). The asymptotes pass through the center with slope \(\pm 2\).</p>
+<p>The type is recognized from the signs of \(A\) and \(C\). Under translation the coefficients of the squares do not change.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(A\) and \(C\)</th><th>As a rule</th><th>Degenerate cases</th></tr>
+  <tr><td class="l">same sign</td><td class="l">ellipse; circle if \(A = C\)</td><td class="l">a point, no points</td></tr>
+  <tr><td class="l">opposite signs</td><td class="l">hyperbola; rectangular if \(A = -C\)</td><td class="l">two intersecting lines</td></tr>
+  <tr><td class="l">one of the two is zero</td><td class="l">parabola</td><td class="l">two parallel lines, one line, no points</td></tr>
+</table>
+</div>
+<p>The left side has to be examined, because the type alone does not rule out degenerate cases:</p>
+<ul>
+  <li>\(x^2 + 4y^2 - 2x + 1 = 0\) is \((x - 1)^2 + 4y^2 = 0\): the single point \((1, 0)\).</li>
+  <li>\(x^2 - 4y^2 = 0\) is \((x - 2y)(x + 2y) = 0\): two lines, by the zero-product property.</li>
+  <li>\(y^2 - 4y + 3 = 0\) is \((y - 1)(y - 3) = 0\): the two parallel lines \(y = 1\) and \(y = 3\). The \(x\) is missing altogether, and for this reason it is not a parabola.</li>
+</ul>
+<p>In the cone the degenerate cases are obtained with planes through the vertex: a shallow plane touches the cone only there, a steep one cuts it along two generators, one parallel to a generator touches it along that generator. A cone does not give the two parallel lines: they are obtained by cutting a cylinder. Even “no points” happens only in equations, because every plane meets the cone.</p>
+<div class="note">
+  <p class="tag">What is left open</p>
+  <p>If there is an \(xy\) term, the curve is a conic with tilted axes, like \(xy = 2\) in section 5.3. To straighten it one must rotate the axes. The general method, and the proof that there are no other cases, are in the module Linear algebra and geometry of Part III.</p>
+</div>
+
+<h3><span class="n">6.3</span>Intersections, tangents, problems</h3>
+<p><strong>A line and a conic</strong> have at most two points in common, unless the line is part of a degenerate conic: substituting \(y = mx + q\) gives an equation of degree at most 2. If the coefficient of \(x^2\) vanishes there is only one point, without tangency: this happens with lines parallel to the axis of a parabola and with lines parallel to the asymptotes of a hyperbola.</p>
+<p><strong>A single rule for the tangent.</strong> So far we have found it in a different way for each curve. There is one idea that covers them all: look at the curve from the point of contact. Let \(P(x_0, y_0)\) be a point of \(Ax^2 + Cy^2 + Dx + Ey + F = 0\). Move the origin there, with \(x = x_0 + u\) and \(y = y_0 + v\). Expanding, the terms without \(u\) and \(v\) give the value of the left side at \(P\), which is zero. What remains is</p>
+\[ \begin{aligned} & Au^2 + Cv^2 \\ & + (2Ax_0 + D)u + (2Cy_0 + E)v = 0 \end{aligned} \]
+<p>A line through \(P\) is \(v = mu\). Substituting and factoring out \(u\):</p>
+\[ \begin{aligned} u \cdot [\, & (A + Cm^2)u \\ & + (2Ax_0 + D) + (2Cy_0 + E)m \,] = 0 \end{aligned} \]
+<p>One solution is \(u = 0\), that is, \(P\). The line is tangent when the other is also zero, and this happens when the part inside the parentheses that does not contain \(u\) vanishes. Multiplying by \(u\), with \(mu = v\), the condition is \((2Ax_0 + D)u + (2Cy_0 + E)v = 0\). If the tangent is vertical, \(u = 0\), the calculation is the same with the roles swapped.</p>
+<div class="rule-box">
+  <p class="tag">Tangent at a point of a conic</p>
+  \[ \begin{aligned} & (2Ax_0 + D)(x - x_0) \\ & + (2Cy_0 + E)(y - y_0) = 0 \end{aligned} \]
+  <p>Move the origin to the point and keep only the first-degree terms.</p>
+</div>
+<p>The reason in words: near \(P\) the numbers \(u\) and \(v\) are small, and their squares are much smaller. What remains after removing them is the line that most resembles the curve. This is already the idea of the derivative.</p>
+<p>Let us try it on the hyperbola \(16x^2 - 9y^2 - 144 = 0\) at the point \(\left(5, \frac{16}{3}\right)\):</p>
+\[ \begin{aligned} 160(x - 5) - 96\left(y - \tfrac{16}{3}\right) &= 0 \\ 5x - 3y &= 9 \end{aligned} \]
+<p>For \(\frac{x^2}{a^2} \pm \frac{y^2}{b^2} = 1\) the rule gives \(\frac{x_0x}{a^2} \pm \frac{y_0y}{b^2} = 1\), with the same sign as the curve.</p>
+<p><strong>Two conics</strong> can have up to four common points. There is no single method: we try to eliminate an unknown. In \(y = x^2 - 1\) and \(x^2 + y^2 = 13\) it is convenient to eliminate \(x^2\), which equals \(y + 1\):</p>
+\[ y^2 + y - 12 = 0 \]
+<p>The solutions are \(y = 3\) and \(y = -4\). The first gives \(x^2 = 4\) and the points \((\pm 2, 3)\). The second would give \(x^2 = -3\): it must be discarded. By eliminating \(x^2\) we lost the information that it is a square, and we recover it only by going back to \(x\).</p>
+<p><strong>A problem.</strong> Two tunnels are 10 meters wide at the base and 4 high at the center. One has the profile of half an ellipse, the other of a parabola. A truck 6 meters wide and 3 high goes through, staying in the center: does it fit?</p>
+<figure>
+<!--FIG:gallerie-->
+<figcaption>Same width, same height. The truck passes under the half-ellipse (blue), not under the parabola (green).</figcaption>
+</figure>
+<p>With the origin at the center of the base, the top corners of the truck are at \(x = \pm 3\).</p>
+<ul>
+  <li><strong>Half-ellipse</strong>, semi-axes 5 and 4: \(y = 4\sqrt{1 - \frac{9}{25}} = 4 \cdot \frac{4}{5} = 3.2\). It passes, with 20 centimeters to spare.</li>
+  <li><strong>Parabola</strong> with vertex \((0, 4)\) passing through \((5, 0)\): \(y = 4 - \frac{4}{25}x^2\), and for \(x = 3\) we find \(y = 2.56\). It does not fit.</li>
+</ul>
+
+<h3><span class="n">6.4</span>Why the cone gives exactly these curves</h3>
+<p>The debt from section 1.1 remains: to prove that cutting a cone produces the loci \(PF = e \cdot PH\). The idea, found in the nineteenth century by Dandelin, is to rest a sphere inside the cone.</p>
+<p>The cone has a vertical axis and is cut by a tilted plane. Between the vertex and the plane we put a ball and inflate it until it touches the cone all around, along a horizontal circle, and the plane at one point. That point is \(F\).</p>
+<figure class="wide">
+<!--FIG:dandelin-->
+<figcaption>The sphere touches the cone along the dashed parallel and the plane at \(F\). The directrix \(d\) is the intersection of the cutting plane with the horizontal plane of that parallel.</figcaption>
+</figure>
+<p>Let \(P\) be a point of the section. We connect it to three things.</p>
+<ul>
+  <li><strong>To the focus</strong>, by \(PF\), which lies in the cutting plane.</li>
+  <li><strong>To the circle of contact</strong>, by \(PA\), along the generator through \(P\).</li>
+  <li><strong>To the line \(d\)</strong>, by the perpendicular \(PH\), in the cutting plane.</li>
+</ul>
+<p><strong>\(PF = PA\).</strong> Both start at \(P\) and touch the sphere without crossing it. As for the circle, the radius at the point of contact is perpendicular to the tangent segment. If \(S\) is the center and \(r\) the radius, by Pythagoras both equal \(\sqrt{PS^2 - r^2}\).</p>
+<p><strong>\(PA\) and \(PH\) are proportional.</strong> \(A\) and \(H\) lie in the same horizontal plane. Let \(t\) be the difference in height between that plane and \(P\). The generators all have the same slope, so covering a height difference \(t\) along a generator costs a length proportional to \(t\): \(PA = g \cdot t\), where \(g\) depends only on the cone. \(PH\) also always follows the same slope, the steepest one of the cutting plane: \(PH = s \cdot t\), where \(s\) depends only on the plane. Therefore</p>
+\[ \frac{PF}{PH} = \frac{PA}{PH} = \frac{g \cdot t}{s \cdot t} = \frac{g}{s} \]
+<p>The height difference cancels out. The ratio is the same for all points of the section: it is the eccentricity.</p>
+<p>And we recover the initial classification. The steeper a climb, the less distance is needed for the same height difference. If the plane is less steep than the generators, \(s > g\) and \(e &lt; 1\): ellipse. If it is equally steep, \(e = 1\): parabola. If it is steeper, \(e > 1\): hyperbola. If the plane is horizontal the line \(d\) does not exist, but \(PF = PA\) is the same for all points, because \(P\) is always at the same height: circle.</p>
+<p><strong>And conversely?</strong> Does a point \(P\) of the cutting plane with \(PF = e \cdot PH\) really lie on the cone? If \(t\) is its height difference, \(PF = g \cdot t\), and by Pythagoras \(PS^2 = r^2 + g^2t^2\). So its distance from \(S\) is the one that points of the cone at the same height have. But at equal height, whoever is equally far from \(S\) is equally far from the axis: \(P\) is on the circle of the cone at that height.</p>
+<p>The few properties of space used here, about the sphere and perpendicularity, are found in Chapter 14.</p>
+</section>

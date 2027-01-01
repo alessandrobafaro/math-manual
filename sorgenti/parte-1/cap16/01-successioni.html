@@ -1,0 +1,229 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 16</p>
+<h1>Limiti e continuità</h1>
+
+<p class="lead">«Si avvicina quanto si vuole» è comparso in quasi tutti i capitoli, sempre come promessa. Qui diventa una definizione, e la definizione è una gara: qualcuno fissa una precisione, qualunque essa sia, e bisogna saper dire quanto basta avvicinarsi per rispettarla.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Ci sono domande a cui un conto finito non arriva. Quanto fa \(0{,}999\ldots\)? Quanto è lunga una circonferenza, se si sanno misurare solo segmenti? A che velocità va un'auto <em>in un istante</em>, se in un istante non percorre niente? In tutti questi casi si sa calcolare qualcosa di vicino, e di sempre più vicino. Il limite è il modo di passare dai valori vicini a quello esatto senza imbrogliare.</p>
+<p>Il capitolo salda anche molti conti lasciati aperti: gli esponenti reali (Capitolo 5), \(\pi\) come limite di poligoni (Capitolo 7), gli asintoti (Capitoli 9 e 12), il numero \(e\) (Capitolo 11), e il fatto, usato di continuo, che una curva senza interruzioni non salta nessuna quota.</p>
+<p>Dove si usa dopo: la derivata (Capitolo 17) è il limite di una pendenza, e le derivate di seno ed esponenziale sono i limiti dei paragrafi 3.5 e 3.6; l'integrale (Capitolo 18) è il limite di una somma di rettangoli; l'Analisi 1, nella Parte III, riparte da queste definizioni.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP1}}">Capitolo 1</a> servono «per ogni» ed «esiste», dal <a href="{{CAP5}}">Capitolo 5</a> la completezza dei numeri reali (1.5), dal <a href="{{CAP6}}">Capitolo 6</a> il valore assoluto come distanza (6.1 e 6.3), dal <a href="{{CAP10}}">Capitolo 10</a> le successioni (parte 6), dal <a href="{{CAP11}}">Capitolo 11</a> e dal <a href="{{CAP12}}">Capitolo 12</a> esponenziali, logaritmi e radianti. Poi cinque domande. Conta il perché.</p>
+<ol>
+  <li>Perché «si avvicina sempre di più a 1» non basta per dire che il limite è 1?</li>
+  <li>Perché \(0{,}999\ldots\) è uguale a 1, e non un po' meno?</li>
+  <li>Nella definizione di limite con \(\varepsilon\) e \(\delta\), perché \(\delta\) si sceglie dopo \(\varepsilon\)?</li>
+  <li>Perché \(\frac{0}{0}\) può dare qualunque risultato, mentre \(\frac{1}{0}\) no?</li>
+  <li>Una funzione continua è negativa in \(a\) e positiva in \(b\). Perché si annulla in mezzo? E perché con le sole frazioni non sarebbe vero?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.1, 1.7, 2.2, 3.1 e 4.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#successioni">Successioni</a></li>
+  <li><a href="#funzioni">Limiti di funzioni</a></li>
+  <li><a href="#indeterminate">Forme indeterminate</a></li>
+  <li><a href="#continuita">Continuità</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="successioni">
+<h2><span class="n">1</span>Successioni</h2>
+
+<h3><span class="n">1.1</span>Avvicinarsi quanto si vuole</h3>
+<p>I termini di \(a_n = \frac{n}{n + 1}\) crescono e restano sotto 1 (Capitolo 10, paragrafo 6.1): 0,5, poi 0,667, 0,75, 0,8… Dove vanno a finire? Verrebbe da rispondere: si avvicinano a 1.</p>
+<p>Ma si avvicinano anche a 2. La distanza da 2 è</p>
+\[ 2 - \frac{n}{n + 1} = 1 + \frac{1}{n + 1} \]
+<p>e diminuisce a ogni passo. Che cosa ha 1 che 2 non ha? La distanza da 2 diminuisce, ma non scende mai sotto 1. La distanza da 1 è \(\frac{1}{n + 1}\), e scende sotto <em>qualunque</em> numero positivo.</p>
+<p>Conviene pensarla come una gara. Il primo giocatore fissa una tolleranza. Il secondo deve indicare un posto, dopo il quale i termini distano da 1 meno della tolleranza. Con \(\frac{1}{n + 1}\):</p>
+<div class="scroll">
+<table>
+  <tr><th>Tolleranza</th><th>Serve</th><th>Va bene per</th></tr>
+  <tr><td>0,1</td><td>\(n + 1 > 10\)</td><td>ogni \(n > 9\)</td></tr>
+  <tr><td>0,01</td><td>\(n + 1 > 100\)</td><td>ogni \(n > 99\)</td></tr>
+  <tr><td>0,0001</td><td>\(n + 1 > 10\,000\)</td><td>ogni \(n > 9999\)</td></tr>
+</table>
+</div>
+<p>Il secondo giocatore ha sempre una risposta. Se il traguardo fosse 2, perderebbe subito: con la tolleranza 0,5 nessun termine va bene.</p>
+<p>Resta una parola da pesare: <strong>ogni</strong> \(n\), da quel posto in poi. Prendiamo la successione che vale \(\frac{1}{n}\), tranne quando \(n\) è una potenza di 10: lì vale 1. Arriva vicino a 0 quanto si vuole, infinite volte, ma ogni tanto scappa, e non smette mai di farlo. Non diremo che va a 0. Avvicinarsi non basta: bisogna <strong>restare</strong> vicini.</p>
+<p>Non si chiede invece di avvicinarsi a ogni passo. \(\frac{2 + (-1)^n}{n}\) fa 1, poi 1,5, poi 0,33, poi 0,75: va avanti e indietro. Però non supera mai \(\frac{3}{n}\), e sotto una tolleranza fissata prima o poi ci resta.</p>
+
+<h3><span class="n">1.2</span>La definizione</h3>
+<p>La gara si scrive con i quantificatori. La tolleranza si indica per tradizione con la lettera greca \(\varepsilon\) (epsilon), il posto con \(N\).</p>
+<div class="rule-box">
+  <p class="tag">Limite di una successione</p>
+  <p>\(a_n\) ha per limite il numero \(L\) se <strong>per ogni</strong> \(\varepsilon > 0\) <strong>esiste</strong> un \(N\) tale che, per ogni \(n > N\),</p>
+  \[ |a_n - L| &lt; \varepsilon \]
+  <p>Si scrive \(\displaystyle\lim_{n \to +\infty} a_n = L\), oppure \(a_n \to L\), e si dice che la successione <strong>converge</strong>, o tende, a \(L\).</p>
+</div>
+<p>\(|a_n - L| &lt; \varepsilon\) significa che \(a_n\) sta nell'intervallo \((L - \varepsilon,\ L + \varepsilon)\) (Capitolo 6, paragrafo 6.1). Nel grafico è una striscia orizzontale.</p>
+<figure class="wide">
+<!--FIG:striscia-->
+<figcaption>\(a_n = 1 + \frac{2 \cdot (-1)^n}{n}\). Con la striscia larga (\(\varepsilon = 0{,}6\)) i termini restano dentro dopo \(N = 3\), con quella stretta (\(\varepsilon = 0{,}25\)) dopo \(N = 8\). Comunque si stringa la striscia, fuori ne resta solo un numero finito.</figcaption>
+</figure>
+<p><strong>L'ordine delle parole conta.</strong> \(N\) viene dopo \(\varepsilon\), e può dipendere da \(\varepsilon\): strisce più strette chiedono posti più lontani. Scambiando i quantificatori (Capitolo 1, paragrafo 4.5) si chiederebbe un solo \(N\) buono per tutte le tolleranze. Allora dopo \(N\) la distanza da \(L\) sarebbe più piccola di ogni numero positivo, cioè zero: la successione sarebbe costante da lì in poi. È una richiesta molto più forte.</p>
+<p><strong>Una dimostrazione completa.</strong> Mostriamo che \(\frac{2n + 1}{n + 3} \to 2\). Si parte dalla distanza e la si semplifica:</p>
+\[ \begin{aligned} \left| \frac{2n + 1}{n + 3} - 2 \right| &= \left| \frac{2n + 1 - 2n - 6}{n + 3} \right| \\[0.4em] &= \frac{5}{n + 3} &lt; \frac{5}{n} \end{aligned} \]
+<p>È dato un \(\varepsilon > 0\). Se \(n > \frac{5}{\varepsilon}\), allora \(\frac{5}{n} &lt; \varepsilon\), e la distanza è ancora più piccola. Quindi basta prendere \(N = \frac{5}{\varepsilon}\), che può anche non essere intero. Per \(\varepsilon = 0{,}01\) è \(N = 500\). Il primo posto davvero buono è un po' prima, 498, ma non importa: si chiede che un \(N\) esista, non che sia il più piccolo. Per questo, strada facendo, si può sostituire la distanza con qualcosa di più grande e più comodo.</p>
+<p><strong>Il limite è uno solo.</strong> Se i termini tendessero sia a \(L\) sia a \(M\), con \(L \neq M\), prendiamo come tolleranza metà della distanza tra i due. Le due strisce non hanno punti in comune. Da un certo posto in poi i termini dovrebbero stare in tutte e due: impossibile.</p>
+<p>Infine, l'inizio non conta. Cambiando i primi mille termini, o un milione, il limite resta lo stesso: basta prendere \(N\) più avanti.</p>
+
+<h3><span class="n">1.3</span>Andare all'infinito, o da nessuna parte</h3>
+<p>\(n^2\) non si avvicina a nessun numero, ma ha un comportamento preciso: supera qualunque soglia, e dopo non torna indietro.</p>
+<div class="rule-box">
+  <p class="tag">Limite infinito</p>
+  <p>\(a_n \to +\infty\) se per ogni numero \(M\) esiste un \(N\) tale che \(a_n > M\) per ogni \(n > N\). \(a_n \to -\infty\) se vale lo stesso con \(a_n &lt; M\).</p>
+</div>
+<p>È di nuovo una gara, con una soglia al posto della tolleranza. Serve una definizione a parte perché \(+\infty\) <strong>non è un numero</strong>: \(|a_n - \infty| &lt; \varepsilon\) non significa niente. In questo caso si dice che la successione <strong>diverge</strong>, non che converge.</p>
+<p>C'è una terza possibilità. I termini di \((-1)^n\) sono \(1, -1, 1, -1, \ldots\) Una striscia di raggio \(\frac{1}{2}\) è alta 1, mentre \(1\) e \(-1\) distano 2: non possono starci insieme, dovunque la si metta. Questa successione <strong>non ha limite</strong>, né finito né infinito. Lo stesso vale per \((-1)^n \cdot n\): si allontana da zero oltre ogni soglia, ma cambia segno a ogni passo.</p>
+<p><strong>Le potenze \(q^n\)</strong> mostrano tutti i casi. Serve una disuguaglianza, già usata a voce nel Capitolo 11.</p>
+<div class="rule-box">
+  <p class="tag">Disuguaglianza di Bernoulli</p>
+  \[ (1 + h)^n \geq 1 + nh \qquad \text{per } h \geq -1 \]
+</div>
+<p>Per \(n = 1\) è un'uguaglianza. Se vale per un certo \(n\), vale per il successivo: si moltiplicano i due lati per \(1 + h\), che non è negativo,</p>
+\[ \begin{aligned} (1 + h)^{n + 1} &\geq (1 + nh)(1 + h) \\ &= 1 + (n + 1)h + nh^2 \\ &\geq 1 + (n + 1)h \end{aligned} \]
+<p>e così, un passo alla volta, si arriva a ogni \(n\).</p>
+<ul>
+  <li><strong>\(q > 1\).</strong> Si scrive \(q = 1 + h\), con \(h > 0\). Allora \(q^n \geq 1 + nh\), che supera qualunque \(M\): \(q^n \to +\infty\).</li>
+  <li><strong>\(-1 &lt; q &lt; 1\).</strong> Se \(q \neq 0\), \(\frac{1}{|q|}\) è maggiore di 1 e si scrive \(1 + h\). Allora \(|q^n| = \frac{1}{(1 + h)^n} &lt; \frac{1}{nh}\), che scende sotto ogni \(\varepsilon\): \(q^n \to 0\). (Per \(q = 0\) i termini sono tutti zero.)</li>
+  <li><strong>\(q = 1\).</strong> Sempre 1.</li>
+  <li><strong>\(q \leq -1\).</strong> I segni si alternano, e i valori distano da zero almeno 1: nessun limite.</li>
+</ul>
+
+<h3><span class="n">1.4</span>Calcolare con i limiti</h3>
+<p>Nessuno calcola i limiti cercando ogni volta un \(N\). La definizione serve a dimostrare, una volta per tutte, alcune regole.</p>
+<p><strong>La somma.</strong> Se \(a_n \to a\) e \(b_n \to b\), dove va \(a_n + b_n\)? Supponiamo di volere la somma con un errore minore di 0,01. Basta chiedere a ciascuno dei due un errore minore di 0,005: nel caso peggiore gli errori si sommano. È la disuguaglianza triangolare (Capitolo 6, paragrafo 6.3):</p>
+\[ \begin{aligned} & |(a_n + b_n) - (a + b)| \\ &= |(a_n - a) + (b_n - b)| \\ &\leq |a_n - a| + |b_n - b| \end{aligned} \]
+<p>Con una tolleranza \(\varepsilon\) qualunque: esiste un posto dopo il quale \(|a_n - a| &lt; \frac{\varepsilon}{2}\), e uno dopo il quale \(|b_n - b| &lt; \frac{\varepsilon}{2}\). Dopo il più lontano dei due valgono entrambe, e la somma dista da \(a + b\) meno di \(\varepsilon\). Quindi \(a_n + b_n \to a + b\).</p>
+<p><strong>Il prodotto.</strong> Un prodotto è un'area, e l'errore è una cornice.</p>
+<figure>
+<!--FIG:cornice-->
+<figcaption>In blu \(a \cdot b\). Il rettangolo intero è \(a_n \cdot b_n\). L'errore sono le due strisce: sottili quando \(a_n\) è vicino ad \(a\) e \(b_n\) a \(b\).</figcaption>
+</figure>
+\[ a_n b_n - ab = a_n(b_n - b) + b(a_n - a) \]
+<p>L'uguaglianza vale con qualunque segno: sviluppando, \(a_n b\) si cancella. Ogni striscia ha un lato piccolo e uno che non può crescere troppo: da un certo posto in poi \(|a_n| &lt; |a| + 1\), perché la distanza da \(a\) è minore di 1. Sia \(K\) il più grande tra \(|a| + 1\) e \(|b|\). L'errore è al massimo \(K|b_n - b| + K|a_n - a|\), e per averlo minore di \(\varepsilon\) basta chiedere a ciascuna distanza di essere minore di \(\frac{\varepsilon}{2K}\).</p>
+<p><strong>Il reciproco.</strong> Sia \(b_n \to b\), con \(b \neq 0\). Con la tolleranza \(\frac{|b|}{2}\), da un certo posto in poi \(|b_n| > \frac{|b|}{2}\): i termini restano lontani da zero, e si può dividere. Allora</p>
+\[ \left| \frac{1}{b_n} - \frac{1}{b} \right| = \frac{|b - b_n|}{|b_n| \cdot |b|} \leq \frac{2}{b^2}\,|b_n - b| \]
+<p>e basta chiedere \(|b_n - b| &lt; \frac{b^2}{2}\varepsilon\). Il quoziente è un prodotto per un reciproco.</p>
+<div class="rule-box">
+  <p class="tag">Operazioni con i limiti</p>
+  <p>Se \(a_n \to a\) e \(b_n \to b\), con \(a\) e \(b\) <strong>numeri</strong>:</p>
+  \[ a_n + b_n \to a + b \qquad a_n \cdot b_n \to a \cdot b \]
+  <p>e, se \(b \neq 0\), \(\ \dfrac{a_n}{b_n} \to \dfrac{a}{b}\).</p>
+</div>
+<p>L'esempio del paragrafo 1.2 diventa un conto di una riga. Sopra e sotto si divide per \(n\):</p>
+\[ \frac{2n + 1}{n + 3} = \frac{2 + \frac{1}{n}}{1 + \frac{3}{n}} \to \frac{2 + 0}{1 + 0} = 2 \]
+<p>Dividere prima è necessario: \(2n + 1\) e \(n + 3\) non hanno un limite finito, e la regola del quoziente non si potrebbe applicare.</p>
+<p><strong>Quando ci sono infiniti</strong> alcune regole restano, e si dimostrano con le soglie. Se \(a_n \to a\) e \(b_n \to +\infty\), la somma va a \(+\infty\): da un certo posto in poi \(a_n > a - 1\), e per superare \(M\) basta chiedere a \(b_n\) di superare \(M - a + 1\). Le altre si dimostrano allo stesso modo.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(a_n\) tende a</th><th>\(b_n\) tende a</th><th>allora</th></tr>
+  <tr><td>\(a\), oppure \(+\infty\)</td><td>\(+\infty\)</td><td>\(a_n + b_n \to +\infty\)</td></tr>
+  <tr><td>\(a > 0\), oppure \(+\infty\)</td><td>\(+\infty\)</td><td>\(a_n \cdot b_n \to +\infty\)</td></tr>
+  <tr><td>\(a\)</td><td>\(\pm\infty\)</td><td>\(\frac{a_n}{b_n} \to 0\)</td></tr>
+  <tr><td>\(a > 0\), oppure \(+\infty\)</td><td>0, con \(b_n > 0\)</td><td>\(\frac{a_n}{b_n} \to +\infty\)</td></tr>
+</table>
+</div>
+<p>Con gli altri segni si ragiona come sempre: un fattore negativo ribalta. Nella tabella mancano \(\infty - \infty\), \(0 \cdot \infty\), \(\frac{\infty}{\infty}\) e \(\frac{0}{0}\). Non è una dimenticanza: sono l'argomento della parte 3.</p>
+
+<h3><span class="n">1.5</span>Il teorema del confronto</h3>
+<p>\(\frac{\sin n}{n}\) ha un limite? I valori di \(\sin n\) saltano senza uno schema semplice. Ma stanno tra \(-1\) e 1, e tanto basta:</p>
+\[ -\frac{1}{n} \leq \frac{\sin n}{n} \leq \frac{1}{n} \]
+<figure class="wide">
+<!--FIG:confronto-->
+<figcaption>I punti di \(\frac{\sin n}{n}\) sono chiusi tra \(\frac{1}{n}\), in verde, e \(-\frac{1}{n}\), in giallo. Le due curve vanno allo stesso numero, e chi sta in mezzo non ha scelta.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Teorema del confronto</p>
+  <p>Se, da un certo posto in poi, \(a_n \leq c_n \leq b_n\), e se \(a_n\) e \(b_n\) tendono allo <strong>stesso</strong> limite \(L\), allora \(c_n \to L\).</p>
+</div>
+<p>È dato \(\varepsilon\). Da un certo posto in poi \(a_n\) e \(b_n\) stanno tutti e due nell'intervallo \((L - \varepsilon, L + \varepsilon)\). Un numero compreso tra due numeri di un intervallo sta nell'intervallo. Quindi ci sta \(c_n\).</p>
+<p><strong>Un caso che servirà.</strong> Per \(a > 1\), dove va \(a^{1/n}\)? Si scrive \(a^{1/n} = 1 + t_n\), con \(t_n > 0\). Per Bernoulli \(a = (1 + t_n)^n \geq 1 + n\,t_n\), quindi \(0 &lt; t_n \leq \frac{a - 1}{n}\). Gli estremi tendono a zero, perciò \(t_n \to 0\) e</p>
+\[ a^{1/n} \to 1 \]
+<p>Lo stesso vale per \(0 &lt; a &lt; 1\), passando ai reciproci.</p>
+<p><strong>I limiti rispettano l'ordine.</strong> Due fatti dello stesso tipo.</p>
+<ul>
+  <li><strong>Permanenza del segno.</strong> Se \(a_n \to L\) e \(L > 0\), da un certo posto in poi \(a_n > 0\): basta la tolleranza \(\varepsilon = L\).</li>
+  <li>Se \(a_n \leq b_n\) per ogni \(n\), e i limiti sono \(a\) e \(b\), allora \(a \leq b\). Infatti, se fosse \(a > b\), la differenza \(a_n - b_n\) tenderebbe a un numero positivo, e da un certo posto in poi sarebbe positiva.</li>
+</ul>
+<p>Nel secondo caso il \(\leq\) non si può sostituire con \(&lt;\): \(0 &lt; \frac{1}{n}\) per ogni \(n\), ma i due limiti sono uguali.</p>
+
+<h3><span class="n">1.6</span>Successioni crescenti e limitate, e il numero e</h3>
+<p>Per usare la definizione bisogna già sapere quale numero è \(L\). Con \(\left(1 + \frac{1}{n}\right)^n\) non lo si sa: resta sotto 4 (Capitolo 11, paragrafo 2.1), sembra crescere e fermarsi vicino a 2,718. C'è davvero un numero, lì? Diciamo <strong>non decrescente</strong> una successione in cui ogni termine è maggiore <em>o uguale</em> al precedente.</p>
+<div class="rule-box">
+  <p class="tag">Teorema</p>
+  <p>Una successione non decrescente i cui termini non superano mai un certo numero \(M\) ha un limite finito.</p>
+</div>
+<p>L'idea è cercarlo per dimezzamenti.</p>
+<figure class="wide">
+<!--FIG:dimezzare-->
+<figcaption>In blu i termini di \(\left(1 + \frac{1}{n}\right)^n\), da \(n = 1\) a \(n = 40\). Ogni riga tiene la metà buona di quella sopra, in giallo, e scarta l'altra. A ogni riga, da un certo posto in poi, i termini sono tutti nella parte gialla.</figcaption>
+</figure>
+<p>Si parte dall'intervallo che va dal primo termine, \(a_1\), a \(M\): contiene tutti i termini. Lo si divide a metà nel punto \(c\). Ci sono due casi.</p>
+<ul>
+  <li><strong>Un termine supera \(c\).</strong> Da lì in poi lo superano tutti, perché la successione non torna indietro. Si tiene la metà destra.</li>
+  <li><strong>Nessun termine supera \(c\).</strong> Si tiene la metà sinistra.</li>
+</ul>
+<p>In tutti e due i casi l'intervallo scelto contiene tutti i termini <em>da un certo posto in poi</em>. Si ripete. Gli intervalli stanno uno dentro l'altro, e la loro lunghezza, \(\frac{M - a_1}{2^k}\) dopo \(k\) passi, scende sotto qualunque numero positivo. Per la completezza (Capitolo 5, paragrafo 1.5) c'è un numero \(L\) che sta in tutti.</p>
+<p>\(L\) è il limite. Dato \(\varepsilon\), prendiamo un intervallo più corto di \(\varepsilon\). Contiene \(L\) e, da un certo posto in poi, tutti i termini: quindi la loro distanza da \(L\) è minore di \(\varepsilon\).</p>
+<p>La completezza è indispensabile. \(1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\ldots\) sono frazioni, crescono e restano sotto 2, ma tra le frazioni un limite non ce l'hanno: il posto dove vanno è \(\sqrt{2}\).</p>
+<p>Ribaltando i segni il teorema vale per le successioni non crescenti che restano sopra un certo numero. Se invece una successione non decrescente supera ogni \(M\), va a \(+\infty\). Quindi chi non torna mai indietro un limite ce l'ha sempre, finito o infinito.</p>
+<p><strong>Il numero \(e\).</strong> Chiamiamo \(e_n = \left(1 + \frac{1}{n}\right)^n = \left(\frac{n + 1}{n}\right)^n\). Che non superi 4 è dimostrato nel Capitolo 11. Manca che cresca sempre. Dividiamo un termine per il precedente, con \(n \geq 2\):</p>
+\[ \begin{aligned} \frac{e_n}{e_{n - 1}} &= \left(\frac{n + 1}{n}\right)^n \left(\frac{n - 1}{n}\right)^{n - 1} \\[0.4em] &= \left(\frac{n + 1}{n} \cdot \frac{n - 1}{n}\right)^n \cdot \frac{n}{n - 1} \\[0.4em] &= \left(1 - \frac{1}{n^2}\right)^n \cdot \frac{n}{n - 1} \end{aligned} \]
+<p>Nel secondo passaggio si è aggiunto un fattore \(\frac{n - 1}{n}\) per avere lo stesso esponente, e lo si è compensato. Ora Bernoulli, con \(h = -\frac{1}{n^2}\): la potenza è almeno \(1 - \frac{1}{n}\), cioè \(\frac{n - 1}{n}\). Il rapporto è almeno \(\frac{n - 1}{n} \cdot \frac{n}{n - 1} = 1\), quindi la successione non scende mai. Il limite esiste, e si chiama \(e\).</p>
+<p><strong>Il numero \(\pi\).</strong> Nel Capitolo 7 (paragrafo 6.7) i perimetri dei poligoni inscritti, raddoppiando ogni volta i lati, crescono e restano sotto il perimetro di un quadrato circoscritto. Il teorema garantisce che tendono a un numero. È quel numero che si chiama lunghezza della circonferenza.</p>
+
+<h3><span class="n">1.7</span>La somma di infiniti termini</h3>
+<p>Sommare infiniti numeri, alla lettera, non si può: l'ultima addizione non arriva mai. Si può però guardare dove vanno le somme parziali.</p>
+<div class="rule-box">
+  <p class="tag">Definizione</p>
+  <p>Data una successione \(a_0, a_1, a_2, \ldots\), siano \(s_n = a_0 + a_1 + \ldots + a_n\) le sue <strong>somme parziali</strong>. La somma infinita, o <strong>serie</strong>, è il loro limite, se c'è:</p>
+  \[ \sum_{k=0}^{\infty} a_k = \lim_{n \to +\infty} s_n \]
+</div>
+<p>Il caso più importante è la progressione geometrica. Per \(q \neq 1\) la somma parziale è \(\frac{1 - q^{n+1}}{1 - q}\) (Capitolo 10, paragrafo 6.3). Se \(-1 &lt; q &lt; 1\), \(q^{n+1} \to 0\) (1.3).</p>
+<div class="rule-box">
+  <p class="tag">Serie geometrica</p>
+  \[ 1 + q + q^2 + q^3 + \ldots = \frac{1}{1 - q} \qquad \text{se } |q| &lt; 1 \]
+  <p>Per gli altri \(q\) una somma finita non c'è. Se il primo termine è \(a\), si moltiplica tutto per \(a\).</p>
+</div>
+<figure class="wide">
+<!--FIG:passi-->
+<figcaption>\(q = \frac{2}{3}\), passi lunghi \(1, \frac{2}{3}, \frac{4}{9}, \ldots\) Il traguardo è 3. Ogni passo copre un terzo della strada che manca, quindi la strada che manca si moltiplica ogni volta per \(\frac{2}{3}\), e va a zero.</figcaption>
+</figure>
+<p><strong>Quanto fa \(0{,}999\ldots\)?</strong> Una scrittura con infinite cifre è una somma infinita: \(0{,}999\ldots = \frac{9}{10} + \frac{9}{100} + \frac{9}{1000} + \ldots\) È per definizione il limite di</p>
+\[ 0{,}9 \qquad 0{,}99 \qquad 0{,}999 \qquad \ldots \]
+<p>Il termine con \(n\) cifre dista da 1 esattamente \(\frac{1}{10^n}\), che scende sotto qualunque \(\varepsilon\). Il limite è 1. Quindi \(0{,}999\ldots = 1\), senza nessun «quasi». Chi pensa che sia un po' meno guarda i termini: quelli sì, sono tutti minori di 1. Ma \(0{,}999\ldots\) non è uno di loro: è il numero a cui tendono. Anche la serie geometrica lo conferma, con primo termine \(\frac{9}{10}\) e \(q = \frac{1}{10}\): \(\frac{9}{10} : \left(1 - \frac{1}{10}\right) = 1\).</p>
+<p>Con la stessa definizione diventano leciti i calcoli del Capitolo 0 sui periodici: moltiplicare per 10 e sottrarre sono operazioni sui limiti (1.4).</p>
+<p><strong>Termini che vanno a zero non bastano.</strong> Se la somma esiste, i termini devono tendere a zero: \(a_n = s_n - s_{n-1}\), e le due somme parziali hanno lo stesso limite. Il contrario è falso. L'esempio classico è</p>
+\[ 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \ldots \]
+<figure>
+<!--FIG:armonica-->
+<figcaption>I termini raggruppati in blocchi di 1, 2, 4, 8. Ogni blocco è almeno \(\frac{1}{2}\): per esempio, nel terzo ci sono quattro termini, ciascuno almeno \(\frac{1}{8}\).</figcaption>
+</figure>
+<p>I blocchi non finiscono mai e ognuno aggiunge almeno \(\frac{1}{2}\), quindi le somme parziali superano qualunque soglia. Lentamente: per superare 10 servono 12 367 termini.</p>
+
+<h3><span class="n">1.8</span>Le regole delle potenze, con esponenti reali</h3>
+<p>\(a^x\) con \(x\) irrazionale è stato definito stringendo \(x\) tra frazioni (Capitolo 5, paragrafo 5.3). Che le regole restassero vere era una promessa. Ecco la dimostrazione, per \(a > 1\).</p>
+<p><strong>Il punto di appoggio.</strong> Sia \(r_n\) il numero \(x\) troncato dopo \(n\) cifre decimali: \(x\) sta tra \(r_n\) e \(r_n + \frac{1}{10^n}\) (se \(x\) è negativo si tronca per difetto). Siccome \(a^x\) è stato scelto in modo da rispettare l'ordine,</p>
+\[ a^{r_n} \leq a^x \leq a^{r_n} \cdot a^{1/10^n} \]
+<p>Dividendo per \(a^{r_n}\), il rapporto \(\frac{a^x}{a^{r_n}}\) sta tra 1 e \(a^{1/10^n}\), che tende a 1 (1.5). Per il confronto tende a 1 anche lui, e quindi \(a^{r_n} \to a^x\).</p>
+<p><strong>La regola della somma.</strong> Siano \(r_n\) e \(s_n\) i troncamenti di \(x\) e \(y\). Sono frazioni, e per le frazioni la regola è nota:</p>
+\[ a^{r_n} \cdot a^{s_n} = a^{r_n + s_n} \]
+<p>A sinistra il limite è \(a^x \cdot a^y\), per la regola del prodotto. A destra \(r_n + s_n\) dista da \(x + y\) al massimo \(\frac{2}{10^n}\), e il ragionamento di prima dà \(a^{x + y}\). Le due successioni sono la stessa, e il limite è uno solo:</p>
+\[ a^x \cdot a^y = a^{x + y} \]
+<p>Allo stesso modo si ottiene \((ab)^x = a^x b^x\).</p>
+<p><strong>Potenza di potenza.</strong> Prima con \(s = \frac{m}{k}\) razionale. La regola della somma, usata più volte, dice che \(\left(a^{xm/k}\right)^k = a^{xm} = (a^x)^m\). Quindi \(a^{xm/k}\) è la radice \(k\)-esima di \((a^x)^m\), cioè \((a^x)^{m/k}\). Per \(y\) reale si passa al limite in \((a^x)^{s_n} = a^{x s_n}\), con \(s_n\) troncamento di \(y\): a sinistra si ottiene \((a^x)^y\), a destra \(a^{xy}\), perché \(x s_n\) dista da \(xy\) al massimo \(\frac{|x|}{10^n}\).</p>
+<p>Per \(0 &lt; a &lt; 1\) si passa al reciproco, \(a^x = \left(\frac{1}{a}\right)^{-x}\).</p>
+<p class="idea">È lo schema di molte dimostrazioni dell'analisi: un'uguaglianza vera per tutti i casi semplici, che si approssimano a un caso qualunque, passa al limite e resta vera.</p>
+</section>

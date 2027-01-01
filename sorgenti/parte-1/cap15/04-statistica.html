@@ -1,0 +1,113 @@
+<section id="statistica">
+<h2><span class="n">4</span>Statistica</h2>
+<p>Finora il meccanismo era noto e si calcolava che cosa può succedere. In statistica si parte da ciò che è successo, i <strong>dati</strong>. I numeri degli esempi di questa parte sono inventati, scelti perché i conti siano brevi.</p>
+
+<h3><span class="n">4.1</span>Media, mediana, moda</h3>
+<p>In una ditta gli stipendi mensili, in euro, sono 1300, 1300, 1400, 1500, 1600, 1700, 1800, 2000, 9000. Qual è lo stipendio tipico? Ci sono tre risposte.</p>
+<ul>
+  <li>La <strong>media</strong> \(\overline{x}\) è la somma divisa per il numero di dati: \(21\,600 : 9 = 2400\). È lo stipendio che avrebbero tutti se il totale fosse diviso in parti uguali.</li>
+  <li>La <strong>mediana</strong> è il dato centrale, una volta messi in ordine: il quinto su nove, 1600. Metà dei dati sta sotto, metà sopra. Con un numero pari di dati si prende la media dei due centrali.</li>
+  <li>La <strong>moda</strong> è il valore più frequente: 1300.</li>
+</ul>
+<figure>
+<!--FIG:stipendi-->
+<figcaption>La media è il punto in cui l'asta sta in equilibrio: otto pesi vicini a sinistra, uno lontano a destra. La mediana, in verde, lascia quattro pesi per parte.</figcaption>
+</figure>
+<p>Otto persone su nove guadagnano meno della media. Se lo stipendio più alto passa da 9000 a 90 000, la media sale a 11 400 e la mediana resta 1600. La media usa tutti i valori, ma un dato estremo la trascina. La mediana resiste, perché guarda solo l'ordine. La moda serve quando i dati non sono numeri, come il colore più venduto.</p>
+<p>L'immagine dell'equilibrio è un'uguaglianza: la somma degli scarti dalla media è zero.</p>
+\[ \sum_{i=1}^{n} (x_i - \overline{x}) = \sum_{i=1}^{n} x_i - n \overline{x} = 0 \]
+<p>Da qui segue una proprietà che servirà due volte. Prendiamo un numero \(c\) qualunque al posto della media, e sommiamo i quadrati degli scarti da \(c\). Scrivendo \(x_i - c = (x_i - \overline{x}) + (\overline{x} - c)\) e sviluppando il quadrato, il doppio prodotto contiene la somma degli scarti dalla media, che è zero. Resta:</p>
+<div class="rule-box">
+  <p class="tag">La media è il centro dei quadrati</p>
+  \[ \sum_{i=1}^{n} (x_i - c)^2 = \sum_{i=1}^{n} (x_i - \overline{x})^2 + n(\overline{x} - c)^2 \]
+  <p>La somma è minima per \(c = \overline{x}\), perché l'ultimo termine non è mai negativo.</p>
+</div>
+<p>La mediana rende minima invece la somma delle <em>distanze</em>. Se a sinistra di \(c\) ci sono più dati che a destra, spostando \(c\) a sinistra le distanze che si accorciano sono più di quelle che si allungano; il punto migliore è dove i due gruppi sono pari.</p>
+<p>Una trappola: la media delle medie. Una classe di 20 studenti ha media 6, una di 30 ha media 7. La media di tutti non è 6,5: si ricostruiscono i totali, \(\frac{20 \cdot 6 + 30 \cdot 7}{50} = 6{,}6\). È una media <strong>pesata</strong>, come il valore atteso, con i pesi \(\frac{20}{50}\) e \(\frac{30}{50}\).</p>
+
+<h3><span class="n">4.2</span>Varianza e deviazione standard</h3>
+<p>Due autobus hanno questi ritardi, in minuti. Linea A: 4, 5, 5, 6. Linea B: 0, 2, 8, 10. La media è 5 per tutti e due, ma della linea A ci si può fidare. La misura è quella del paragrafo 3.3, con ogni dato che pesa \(\frac{1}{n}\):</p>
+<div class="rule-box">
+  <p class="tag">Varianza dei dati</p>
+  \[ \sigma^2 = \frac{1}{n} \sum_{i=1}^{n} (x_i - \overline{x})^2 = \frac{1}{n} \sum_{i=1}^{n} x_i^2 - \overline{x}^2 \]
+  <p>«Media dei quadrati meno quadrato della media.»</p>
+</div>
+<p>Linea A: \(\frac{1 + 0 + 0 + 1}{4} = 0{,}5\), e \(\sigma \approx 0{,}7\) minuti. Linea B: \(\frac{25 + 9 + 9 + 25}{4} = 17\), e \(\sigma \approx 4{,}1\) minuti. Con la seconda forma: \(\frac{0 + 4 + 64 + 100}{4} - 25 = 42 - 25 = 17\).</p>
+<p>Anche \(\sigma\) è sensibile ai dati estremi. L'alternativa che accompagna la mediana sono i <strong>quartili</strong>, i tre valori che dividono i dati ordinati in quattro parti ugualmente numerose: tra il primo e il terzo sta la metà centrale dei dati.</p>
+<p>Molte calcolatrici hanno due tasti, uno che divide per \(n\) e uno che divide per \(n - 1\). Non è un capriccio. Il secondo serve quando i dati sono un <strong>campione</strong>, cioè pochi estratti da una popolazione più grande, e si vuole stimare la varianza \(\sigma^2\) di tutta la popolazione. La media vera \(\mu\) non si conosce, e si usa quella del campione. Ma quella del campione è il centro dei quadrati: gli scarti da lì sono più piccoli degli scarti da \(\mu\), e la varianza viene sottostimata.</p>
+<p>Di quanto? Lo dice la formula del paragrafo precedente con \(c = \mu\). Chiamiamo \(S\) la somma dei quadrati degli scarti da \(\overline{x}\):</p>
+\[ \sum_{i=1}^{n} (x_i - \mu)^2 = S + n(\overline{x} - \mu)^2 \]
+<p>Prendiamo il valore atteso. A sinistra ci sono \(n\) termini di media \(\sigma^2\). A destra, \((\overline{x} - \mu)^2\) ha per media la varianza di \(\overline{x}\). La media di \(n\) estrazioni indipendenti è \(\frac{1}{n}\) per la loro somma, quindi ha varianza \(\frac{1}{n^2} \cdot n\sigma^2 = \frac{\sigma^2}{n}\). Allora</p>
+\[ n\sigma^2 = E(S) + n \cdot \frac{\sigma^2}{n} \quad \Rightarrow \quad E(S) = (n - 1)\sigma^2 \]
+<p>Per ottenere \(\sigma^2\), in media, \(S\) va divisa per \(n - 1\).</p>
+
+<h3><span class="n">4.3</span>Leggere un grafico senza farsi ingannare</h3>
+<p>Un grafico può contenere solo numeri giusti e dare un'impressione falsa.</p>
+<figure>
+<!--FIG:assi-->
+<figcaption>Gli stessi due numeri, 50 e 52. A sinistra l'asse parte da 49 e la seconda barra è alta il triplo. A destra parte da 0, e si vede l'aumento reale: il 4%.</figcaption>
+</figure>
+<p>In un grafico a barre l'occhio confronta le lunghezze, quindi l'asse deve partire da 0. In un grafico a linea l'occhio confronta le pendenze, e si può partire da altrove, purché sia scritto. Prima di credere a un grafico:</p>
+<ul>
+  <li><strong>Da dove parte l'asse, e con che passo?</strong> Su una scala logaritmica (Capitolo 11, paragrafo 3.5) passi uguali sono fattori uguali.</li>
+  <li><strong>Che cosa rappresenta la quantità: una lunghezza o un'area?</strong> Un pupazzetto alto il doppio è largo il doppio e occupa quattro volte lo spazio: un raddoppio sembra un quadruplo.</li>
+  <li><strong>Percentuale di che cosa?</strong> «Rischio raddoppiato» può essere da 1 a 2 casi su un milione.</li>
+  <li><strong>Da quando?</strong> Scegliendo il punto di partenza, la stessa serie sale o scende.</li>
+  <li><strong>Chi manca?</strong> Un sondaggio online non raggiunge chi non è online, per quanti rispondano.</li>
+  <li><strong>In un istogramma, le classi sono larghe uguali?</strong> Se no, la quantità deve essere l'area della barra, non l'altezza.</li>
+</ul>
+
+<h3><span class="n">4.4</span>La retta che si adatta meglio</h3>
+<p>Cinque studenti hanno studiato \(x\) ore e risolto \(y\) esercizi: (1, 2), (2, 3), (3, 5), (4, 4), (5, 6). I punti non sono allineati. Quale retta \(y = mx + q\) li descrive meglio?</p>
+<p>Bisogna decidere che cosa vuol dire «meglio». Per ogni punto l'errore è la distanza <em>verticale</em> tra il dato e la retta, \(y_i - (mx_i + q)\), perché la retta serve a prevedere \(y\) a partire da \(x\). Gli errori hanno segni diversi, e per non farli compensare se ne sommano i quadrati. La retta migliore è quella con la somma più piccola: da qui il nome <strong>minimi quadrati</strong>.</p>
+<figure>
+<!--FIG:minimi-->
+<figcaption>La retta migliore per i cinque punti. Ogni errore è il lato di un quadrato giallo; qualunque altra retta dà un'area gialla totale maggiore. Il punto verde ha per coordinate le due medie.</figcaption>
+</figure>
+<p>Le incognite sono due, \(m\) e \(q\). Si trovano una alla volta, senza niente di più del completamento del quadrato.</p>
+<ol class="steps">
+  <li>
+    <p class="what">Si fissa \(m\) e si cerca \(q\).</p>
+    <p>L'errore è \((y_i - mx_i) - q\). Con \(m\) fissato, i numeri \(y_i - mx_i\) sono \(n\) numeri noti, e si cerca il \(q\) che rende minima la somma dei quadrati degli scarti. Per il paragrafo 4.1 è la loro media:</p>
+    \[ q = \overline{y} - m\overline{x} \]
+    <p>Cioè \(\overline{y} = m\overline{x} + q\): la retta passa per il punto delle medie, qualunque sia \(m\).</p>
+  </li>
+  <li>
+    <p class="what">Si sposta l'origine nel punto delle medie.</p>
+    <p>Con \(X_i = x_i - \overline{x}\) e \(Y_i = y_i - \overline{y}\) l'errore diventa \(Y_i - mX_i\). La somma dei quadrati dipende solo da \(m\):</p>
+    \[ \sum Y_i^2 - 2m \sum X_i Y_i + m^2 \sum X_i^2 \]
+    <p>Diamo un nome alle tre somme: \(S_{xx} = \sum X_i^2\), \(S_{xy} = \sum X_i Y_i\), \(S_{yy} = \sum Y_i^2\).</p>
+  </li>
+  <li>
+    <p class="what">Si completa il quadrato in \(m\).</p>
+    <p>È un trinomio di secondo grado, \(S_{xx} m^2 - 2S_{xy} m + S_{yy}\) (Capitolo 6, paragrafo 1.2):</p>
+    \[ S_{xx}\left(m - \frac{S_{xy}}{S_{xx}}\right)^2 + S_{yy} - \frac{S_{xy}^2}{S_{xx}} \]
+    <p>Il minimo si ha quando il quadrato è zero.</p>
+  </li>
+</ol>
+<div class="rule-box">
+  <p class="tag">Retta dei minimi quadrati</p>
+  \[ m = \frac{\sum (x_i - \overline{x})(y_i - \overline{y})}{\sum (x_i - \overline{x})^2}, \qquad q = \overline{y} - m\overline{x} \]
+  <p>Serve che le \(x_i\) non siano tutte uguali.</p>
+</div>
+<p>Nell'esempio \(\overline{x} = 3\) e \(\overline{y} = 4\). Gli scarti sono \(-2, -1, 0, 1, 2\) e \(-2, -1, 1, 0, 2\). Quindi \(S_{xx} = 10\) e \(S_{xy} = 4 + 1 + 0 + 0 + 4 = 9\). La retta è \(y = 0{,}9x + 1{,}3\): circa un esercizio in più ogni ora.</p>
+<p>La retta descrive i dati nell'intervallo in cui sono stati raccolti. Per \(x = 100\) ore prevede 91,3 esercizi, e nessuno dei cinque punti dice se è vero. Scambiando i ruoli di \(x\) e \(y\) si ottiene una retta diversa, perché gli errori si misurano nell'altra direzione.</p>
+
+<h3><span class="n">4.5</span>Correlazione</h3>
+<p>Una retta migliore esiste sempre, anche per punti sparsi a caso. Quanto è buona? Lo dice ciò che resta nel passo 3, l'area gialla che non si riesce a eliminare:</p>
+\[ S_{yy} - \frac{S_{xy}^2}{S_{xx}} = S_{yy} \left( 1 - \frac{S_{xy}^2}{S_{xx} S_{yy}} \right) \]
+<p>\(S_{yy}\) è l'area che si avrebbe senza usare \(x\), prevedendo sempre \(\overline{y}\). La parentesi è la frazione che resta dopo aver usato la retta.</p>
+<div class="rule-box">
+  <p class="tag">Coefficiente di correlazione</p>
+  \[ r = \frac{S_{xy}}{\sqrt{S_{xx} S_{yy}}}, \qquad -1 \leq r \leq 1 \]
+  <p>\(r^2\) è la parte della varianza di \(y\) spiegata dalla retta. Il segno di \(r\) è quello della pendenza.</p>
+</div>
+<p>I limiti vengono dalla formula sopra: una somma di quadrati non è negativa, quindi \(1 - r^2 \geq 0\). Vale zero solo se tutti gli errori sono nulli: \(r = 1\) o \(r = -1\) significa punti allineati. Nell'esempio \(S_{yy} = 10\), \(r = \frac{9}{\sqrt{100}} = 0{,}9\) e \(r^2 = 0{,}81\): l'area gialla è scesa da 10 a 1,9.</p>
+<p>Chi ha letto il Capitolo 14 riconosce la forma: prodotto scalare diviso per i moduli. \(r\) è il coseno dell'angolo tra il vettore degli scarti di \(x\) e quello degli scarti di \(y\), in uno spazio con tante coordinate quanti sono i dati.</p>
+<figure>
+<!--FIG:correlazioni-->
+<figcaption>Quattro insiemi di punti inventati, con il loro \(r\) calcolato. Nell'ultimo il legame tra \(x\) e \(y\) è perfetto, ma non è una retta, e \(r\) è 0.</figcaption>
+</figure>
+<p>\(r\) misura solo il legame <em>lineare</em>. \(r = 0\) non vuol dire «nessun legame»: il grafico va guardato sempre.</p>
+<p>E una correlazione non è una causa. Nei mesi in cui si vendono più gelati ci sono più annegamenti. Non è colpa dei gelati: in estate fa caldo, si mangiano gelati e si fa il bagno. Quando \(x\) e \(y\) sono correlate può essere che \(x\) causi \(y\), che \(y\) causi \(x\), che una terza cosa causi entrambe, o che sia un caso, se si sono provate molte coppie. I dati da soli non scelgono: serve un esperimento, in cui il valore di \(x\) lo decide chi sperimenta, a sorte.</p>
+</section>

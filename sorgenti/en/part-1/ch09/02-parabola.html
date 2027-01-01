@@ -1,0 +1,127 @@
+<section id="parabola">
+<h2><span class="n">3</span>Parabola</h2>
+
+<h3><span class="n">3.1</span>A point and a line: where \(y = ax^2\) comes from</h3>
+<p>Given are a point \(F\) and a line \(d\) that does not pass through \(F\). Where are the points equidistant from both? One is halfway between them. The others, as you move farther to the side, must rise: the distance from \(F\) grows horizontally too, and the distance from the line has to keep up.</p>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  <p>The <strong>parabola</strong> with <strong>focus</strong> \(F\) and <strong>directrix</strong> \(d\) is the locus of points \(P\) that have the same distance from \(F\) and from \(d\).</p>
+</div>
+<figure>
+<!--FIG:parabola_def-->
+<figcaption>Each point has two equal yellow segments: one goes to the focus, the other drops perpendicularly to the directrix.</figcaption>
+</figure>
+<p>For the equation we place the axes where the calculations are shortest: the origin halfway between \(F\) and \(d\), the \(y\)-axis through \(F\). Then \(F(0, p)\) and the directrix is \(y = -p\). The distance from \(P(x, y)\) to the directrix is \(|y + p|\), and the property says</p>
+\[ \sqrt{x^2 + (y - p)^2} = |y + p| \]
+<p>Both sides are nonnegative: squaring is reversible (1.2).</p>
+\[ \begin{aligned} x^2 + (y - p)^2 &= (y + p)^2 \\ x^2 + y^2 - 2py + p^2 &= y^2 + 2py + p^2 \\ x^2 &= 4py \end{aligned} \]
+<p>The two \(y^2\) terms cancel, which is why \(y\) ends up appearing only to the first degree. The result is \(y = \frac{1}{4p}x^2\): the function \(y = ax^2\) from high school, with \(a = \frac{1}{4p}\).</p>
+<div class="rule-box">
+  <p class="tag">Focus and directrix of \(y = ax^2\)</p>
+  <p>\(p = \dfrac{1}{4a}\). The focus is \((0, p)\), the directrix is \(y = -p\).</p>
+  <p>If \(a\) is negative, so is \(p\): the focus is below, the directrix above, the curve opens downward.</p>
+</div>
+<p><strong>Check</strong> with \(y = \frac{1}{4}x^2\), so \(p = 1\). The point \((4, 4)\) is at distance \(\sqrt{16 + 9} = 5\) from the focus \((0, 1)\) and at distance \(4 + 1 = 5\) from the directrix \(y = -1\).</p>
+<p>The \(y\)-axis is an axis of symmetry, because \(x\) and \(-x\) give the same \(y\). It is called the <strong>axis</strong> of the parabola, and the point where the curve meets it is the <strong>vertex</strong>.</p>
+<p><strong>All parabolas have the same shape.</strong> Take \(y = ax^2\) with \(a > 0\) (if it is negative, first flip the figure) and enlarge the drawing by a factor \(a\), that is, set \(X = ax\) and \(Y = ay\). Then \(Y = a \cdot ax^2 = (ax)^2 = X^2\). So \(y = 4x^2\), enlarged 4 times, is exactly \(y = x^2\). A parabola that looks narrower is the same parabola seen from farther away, just as all circles are the same at different scales. It will not be so for ellipses (4.2).</p>
+
+<h3><span class="n">3.2</span>Vertex, axis, focus and directrix in the general case</h3>
+<p>Move the vertex to \((h, k)\). In a translation we replace \(x\) with \(x - h\) and \(y\) with \(y - k\) (Chapter 8, section 4.4):</p>
+\[ y - k = a(x - h)^2 \]
+<p>Expanding gives an equation \(y = ax^2 + bx + c\). The real problem is the reverse: from the coefficients to the figure. Take \(y = \frac{1}{4}x^2 - 2x + 2\) and complete the square, as in Chapter 6, section 3.1:</p>
+\[ \begin{aligned} y &= \frac{1}{4}(x^2 - 8x) + 2 \\ &= \frac{1}{4}\left[(x - 4)^2 - 16\right] + 2 \\ &= \frac{1}{4}(x - 4)^2 - 2 \end{aligned} \]
+<p>The vertex is \(V(4, -2)\) and the axis is the line \(x = 4\). Translating the curve also moves the focus and directrix with it, at the same distance \(p = \frac{1}{4a} = 1\) from the vertex: \(F(4, -1)\) and \(y = -3\).</p>
+<figure>
+<!--FIG:parabola_gen-->
+<figcaption>\(y = \frac{1}{4}x^2 - 2x + 2\). The two points at the same height 2 are symmetric: the axis passes halfway between them.</figcaption>
+</figure>
+<p><strong>Finding the vertex without a formula.</strong> The curve passes through height \(c\) at \(x = 0\). Does it pass there again? The rest, \(ax^2 + bx = x(ax + b)\), must be zero: this happens for \(x = 0\) and for \(x = -\frac{b}{a}\). Two points at the same height are symmetric with respect to the axis, so the axis is halfway:</p>
+<div class="rule-box">
+  <p class="tag">Vertex of \(y = ax^2 + bx + c\)</p>
+  \[ x_V = -\frac{b}{2a} \]
+  <p>It is the midpoint between 0 and \(-\frac{b}{a}\). For \(y_V\) substitute \(x_V\) into the equation.</p>
+  <p>Focus and directrix are at distance \(\frac{1}{4|a|}\) from the vertex, on opposite sides. The focus is on the side toward which the curve opens.</p>
+</div>
+<p>In the example: height 2 occurs for \(x = 0\) and \(x = 8\), so \(x_V = 4\) and \(y_V = 4 - 8 + 2 = -2\).</p>
+<p>The formula \(y_V = -\frac{\Delta}{4a}\) is found in books and comes from the same completing of the square. There is no need to remember it.</p>
+<p>The three coefficients are read as follows:</p>
+<ul>
+  <li>\(a\) decides the direction and the opening. If \(|a|\) is large, \(\frac{1}{4|a|}\) is small: the focus is close to the vertex and the curve is narrow.</li>
+  <li>\(c\) is the height at which the curve crosses the \(y\)-axis.</li>
+  <li>\(b\) is the slope with which it crosses it. We will see why in section 3.4.</li>
+</ul>
+
+<h3><span class="n">3.3</span>Parabolas with a horizontal axis</h3>
+<p>If the directrix is vertical, \(x\) and \(y\) swap roles in the formulas. Swapping the coordinates means reflecting the figure across the line \(y = x\) (Chapter 8, section 4.4).</p>
+<figure>
+<!--FIG:parabola_oriz-->
+<figcaption>\(y = x^2\) and its mirror image in \(y = x\). The point \((2, 4)\) becomes \((4, 2)\). The upper half of \(x = y^2\) is \(y = \sqrt{x}\).</figcaption>
+</figure>
+<p>An equation \(x = ay^2 + by + c\) is therefore studied with the same calculations, reading \(y\) where there was \(x\) before. For \(x = y^2 - 2y - 3\):</p>
+\[ x = (y - 1)^2 - 4 \]
+<p>The vertex is \((-4, 1)\): the number subtracted from \(y\) is its ordinate. The axis is the horizontal line \(y = 1\). The curve opens to the right, because the coefficient of \(y^2\) is positive. With \(p = \frac{1}{4}\) the focus is \(\left(-\frac{15}{4}, 1\right)\) and the directrix \(x = -\frac{17}{4}\).</p>
+<p>For every \(x > -4\) there are two values of \(y\), \(y = 1 \pm \sqrt{x + 4}\). As for the circle, the whole curve is not the graph of a single formula \(y = \ldots\), but its two halves are. This is why graphs with a square root are half parabolas.</p>
+
+<h3><span class="n">3.4</span>Line and parabola, tangents</h3>
+<p>Take again \(y = \frac{1}{4}x^2 - 2x + 2\) and lower a line of slope 1, \(y = x + q\). At the common points the two \(y\) values are equal:</p>
+\[ \frac{1}{4}x^2 - 3x + 2 - q = 0, \qquad \Delta = 7 + q \]
+<figure>
+<!--FIG:rette_parabola-->
+<figcaption>Parallel lines moving down: two common points closer and closer, then only one, then none.</figcaption>
+</figure>
+<p>With \(q = -6\) there are two points, at \(x = 4\) and \(x = 8\). With \(q = -7\) they have merged into one, at \(x = 6\). With \(q = -9\) there are none. The line that separates the two cases is the one with \(\Delta = 0\).</p>
+<div class="rule-box">
+  <p class="tag">Tangent line to a conic</p>
+  <p>It is a line that meets the curve in <strong>two coincident points</strong>: substitution gives a second-degree equation with \(\Delta = 0\).</p>
+</div>
+<p>It is not enough to say “only one point in common”. A vertical line, parallel to the axis, meets the parabola in a single point and crosses it: substituting \(x = 6\) does not give a second-degree equation, and there is no discriminant at all. For a line with \(\Delta = 0\), instead, the difference between curve and line is a square: here \(y_{\text{curve}} - y_{\text{line}} = \frac{1}{4}(x - 6)^2\). It is never negative: the curve touches the line and stays entirely on one side.</p>
+<p>What a tangent is for an arbitrary curve we will see in Chapter 17. For conics this definition gives the same lines.</p>
+<p><strong>At a point of the curve.</strong> What is the slope of the tangent to \(y = ax^2 + bx + c\) at the point with abscissa \(x_0\)? A line through that point is \(y = y_0 + m(x - x_0)\), with \(y_0 = ax_0^2 + bx_0 + c\). The difference between curve and line is</p>
+\[ \begin{aligned} & a(x^2 - x_0^2) + b(x - x_0) - m(x - x_0) \\ &= (x - x_0)\left[a(x + x_0) + b - m\right] \end{aligned} \]
+<p>One solution is \(x_0\), and we knew that. The other is the one that makes the square bracket zero. The line is tangent when the other one is also \(x_0\):</p>
+\[ a(x_0 + x_0) + b - m = 0 \]
+<div class="rule-box">
+  <p class="tag">Slope of the tangent to a parabola</p>
+  <p>At the point with abscissa \(x_0\) the tangent to \(y = ax^2 + bx + c\) has slope \(m = 2ax_0 + b\).</p>
+</div>
+<p>For \(x_0 = 6\) in the example: \(m = 2 \cdot \frac{1}{4} \cdot 6 - 2 = 1\), which is the line found earlier. For \(x_0 = 0\) the slope is \(b\), as announced. At the vertex it is zero: setting \(2ax_0 + b = 0\) we recover \(x_V\). In Chapter 17 this expression will be the first derivative we compute.</p>
+<p><strong>From an external point.</strong> From \(E(3, -4)\) to the same parabola. The lines through \(E\) are \(y = m(x - 3) - 4\). Setting them equal:</p>
+\[ \begin{aligned} & \frac{1}{4}x^2 - (2 + m)x + 6 + 3m = 0 \\ & \Delta = (2 + m)^2 - (6 + 3m) \\ & \phantom{\Delta} = m^2 + m - 2 \end{aligned} \]
+<p>\(\Delta = 0\) for \(m = 1\) and \(m = -2\). The tangents are \(y = x - 7\), which touches at \((6, -1)\), and \(y = -2x + 2\), which touches at \((0, 2)\).</p>
+
+<h3><span class="n">3.5</span>Why the focus is called focus</h3>
+<p>A mirror shaped like a parabola, turned toward the Sun, concentrates all the rays at one point. It is the point \(F\) of the definition, and <em>focus</em> in Latin means the hearth. What do equal distances have to do with bouncing?</p>
+<figure>
+<!--FIG:antenna-->
+<figcaption>Rays parallel to the axis, after bouncing, all pass through the focus.</figcaption>
+</figure>
+<p>From physics we need only one thing: a ray bounces off a mirror making equal angles before and after, and a curved mirror behaves, at each point, like its tangent line. So this is what has to be proved.</p>
+<div class="rule-box">
+  <p class="tag">Theorem</p>
+  <p>At every point \(P\) of the parabola, the tangent makes equal angles with the line \(PF\) and with the parallel to the axis through \(P\).</p>
+</div>
+<figure>
+<!--FIG:riflessione-->
+<figcaption>\(PF = PH\), so triangle \(FPH\) is isosceles. The tangent (green) is the perpendicular bisector of its base \(FH\). The three marked angles are equal.</figcaption>
+</figure>
+<p>Let \(H\) be the foot of the perpendicular from \(P\) to the directrix. By definition \(PF = PH\).</p>
+<p><strong>First step: the tangent at \(P\) is the perpendicular bisector of \(FH\).</strong> \(P\) is equidistant from \(F\) and from \(H\), so it lies on that bisector. The bisector is not vertical, because \(FH\) is not horizontal: \(H\) is on the directrix and \(F\) is not. So it meets the vertical through \(H\) in the single point \(P\).</p>
+<p>Take another point \(Q\) on the bisector, and let \(K\) be the foot of its perpendicular to the directrix. By what was just said, \(K\) is not \(H\). The perpendicular is the shortest segment from a point to a line, so \(QH > QK\). But \(QF = QH\), because \(Q\) lies on the perpendicular bisector of \(FH\). So \(QF > QK\): the point \(Q\) is not equidistant from the focus and the directrix, and is not on the parabola.</p>
+<p>The perpendicular bisector of \(FH\) has only the point \(P\) in common with the parabola, and it is not vertical. So substitution gives a second-degree equation with a single solution, that is, \(\Delta = 0\). It is the tangent.</p>
+<p><strong>Second step: the angles.</strong> In an isosceles triangle the perpendicular bisector of the base bisects the angle at the apex (Chapter 7, sections 1.4 and 1.5). So the tangent makes equal angles with \(PF\) and with \(PH\). The ray coming from above lies on the extension of \(HP\), and its angle with the tangent is vertically opposite to that of \(PH\): it is also equal (Chapter 7, section 1.2). The incoming ray and the line \(PF\) make the same angle with the tangent, so the reflection goes to \(F\).</p>
+<p>There remains the vertex, where \(F\), \(P\) and \(H\) are collinear and there is no triangle. There the tangent is perpendicular to the axis, and the ray goes back through \(F\).</p>
+<p>The argument does not depend on \(P\): it holds for all rays. And it can be run backward: a lamp at the focus produces a parallel beam, as in a headlight.</p>
+<p><strong>An antenna.</strong> A symmetric satellite dish is 60 cm wide and 9 cm deep. At what distance from the bottom should the receiver be placed? With the vertex at the origin the rim is the point \((30, 9)\). From \(9 = a \cdot 900\) we get \(a = \frac{1}{100}\), and \(p = \frac{1}{4a} = 25\) cm.</p>
+
+<h3><span class="n">3.6</span>Finding a parabola from three conditions</h3>
+<p>\(y = ax^2 + bx + c\) contains three numbers, so three conditions are needed. The system with three unknowns always works, but it is often the long way. It is better to choose the form that already contains what you know.</p>
+<ul>
+  <li><strong>The vertex is known</strong> \((2, -1)\) and a point, \((4, 3)\). The vertex counts as two conditions: \(y = a(x - 2)^2 - 1\). The point gives \(3 = 4a - 1\), so \(a = 1\).</li>
+  <li><strong>The intercepts with the \(x\)-axis are known</strong>, \(-1\) and 3, and a point, \((1, -8)\). The roots give the factors (Chapter 2, section 5.4): \(y = a(x + 1)(x - 3)\). The point gives \(-8 = -4a\), so \(a = 2\).</li>
+  <li><strong>Any three points are known</strong>, \((-1, 6)\), \((1, 2)\), \((2, 3)\). Then the system:</li>
+</ul>
+\[ \begin{aligned} a - b + c &= 6 \\ a + b + c &= 2 \\ 4a + 2b + c &= 3 \end{aligned} \]
+<p>Subtracting the first from the second, \(2b = -4\), that is, \(b = -2\). There remain \(a + c = 4\) and \(4a + c = 7\): \(a = 1\), \(c = 3\). The parabola is \(y = x^2 - 2x + 3\).</p>
+<p>For three points with different abscissas there is always a solution: take the line through the first two and add \(a(x - x_1)(x - x_2)\), which is zero at those two points. The number \(a\) is chosen so as to pass through the third. And there is only one, because two polynomials of degree at most 2 that agree at three values have the same coefficients (Chapter 2, section 5.6). If the three points are collinear the system answers \(a = 0\): the curve found is the line.</p>
+<p>Tangency to a line is another condition: \(\Delta = 0\) in the equation for the common points.</p>
+</section>

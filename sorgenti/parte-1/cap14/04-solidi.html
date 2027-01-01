@@ -61,7 +61,7 @@
 <p>In un cono retto, cioè con il vertice sopra il centro della base, la distanza tra il vertice e un punto del bordo si chiama <strong>apotema</strong>. Per Pitagora \(a = \sqrt{r^2 + h^2}\).</p>
 
 <h3><span class="n">4.4</span>La sfera</h3>
-<p>Le sezioni di una sfera non sono la base in scala. Serve un altro solido con cui confrontarla, e Cavalieri ne trovò uno: un cilindro scavato.</p>
+<p>Le sezioni di una sfera non sono la base in scala. Serve un altro solido con cui confrontarla: un cilindro scavato. È noto come scodella di Galileo, che lo descrive nei <em>Discorsi</em> del 1638.</p>
 <figure>
 <!--FIG:scodella-->
 <figcaption>A sinistra la scodella: un cilindro di raggio \(R\) e altezza \(R\), meno una semisfera. A destra un cono con il vertice in basso. Alla stessa altezza \(y\) l'anello e il cerchio hanno la stessa area.</figcaption>
@@ -163,7 +163,7 @@
 <p>Cubo e ottaedro hanno gli stessi numeri, con vertici e facce scambiati; così dodecaedro e icosaedro. Sono coppie di <strong>duali</strong>: i centri delle facce dell'uno sono i vertici dell'altro. Il tetraedro è il duale di sé stesso.</p>
 
 <h3><span class="n">4.7</span>Ingrandire, e tagliare la punta</h3>
-<p>Ingrandendo un solido di un fattore \(k\), una scatola di lati \(a\), \(b\), \(c\) diventa di lati \(ka\), \(kb\), \(kc\). Ogni volume si misura con piccoli cubi, e ogni cubo si comporta così.</p>
+<p>Ingrandendo di un fattore \(k\), un cubetto di lato 1 diventa un cubo di lato \(k\): ogni faccia ha area \(k^2\), il volume è \(k^3\). Superfici e volumi si misurano in quadratini e cubetti, quindi la regola vale per ogni solido.</p>
 <div class="rule-box">
   <p class="tag">Solidi in scala \(k\)</p>
   <p>Le lunghezze si moltiplicano per \(k\), le aree per \(k^2\), i volumi per \(k^3\).</p>
@@ -177,7 +177,7 @@
 <p>Nei coni simili \(\frac{x}{r} = \frac{x + h}{R}\). Da qui \(Rx = rx + rh\), quindi \(x = \frac{hr}{R - r}\) e, aggiungendo \(h\), \(x + h = \frac{hR}{R - r}\). Il volume è la differenza dei due coni:</p>
 \[ \begin{aligned} V &= \frac{\pi}{3}\left(R^2 \cdot \frac{hR}{R - r} - r^2 \cdot \frac{hr}{R - r}\right) \\ &= \frac{\pi h}{3} \cdot \frac{R^3 - r^3}{R - r} \\ &= \frac{\pi h}{3}\left(R^2 + Rr + r^2\right) \end{aligned} \]
 <p>L'ultimo passaggio è la differenza di due cubi (Capitolo 2, paragrafo 4.7). La punta è sparita dalla formula. <strong>Controllo:</strong> con \(r = 0\) si ritrova il cono; con \(r = R\) viene \(\pi R^2h\), il cilindro.</p>
-<p>Un secchio con raggi 15 e 10 centimetri e alto 24 contiene \(\frac{24\pi}{3}(225 + 150 + 100) = 3800\pi \approx 11\,938\) centimetri cubi, circa 12 litri.</p>
+<p>Un secchio con raggi 15 e 10 centimetri e alto 24 contiene \(\frac{24\pi}{3}(225 + 150 + 100) = 3800\pi\) centimetri cubi. Sono circa \(11\,938\), quasi 12 litri.</p>
 
 <h3><span class="n">4.8</span>Volumi con i vettori</h3>
 <p>I due metodi del capitolo si incontrano qui. Tre vettori non complanari, disegnati dallo stesso punto, sono gli spigoli di una scatola obliqua: un prisma con tutte le facce a parallelogramma, detto <strong>parallelepipedo</strong>.</p>
@@ -185,7 +185,9 @@
 <!--FIG:misto-->
 <figcaption>La base è il parallelogramma di lati \(\vec{u}\) e \(\vec{v}\). L'altezza \(h\) è l'ombra di \(\vec{w}\) sulla direzione di \(\vec{u} \times \vec{v}\).</figcaption>
 </figure>
-<p>L'area della base è \(|\vec{u} \times \vec{v}|\) (2.5). L'altezza è l'ombra di \(\vec{w}\) sulla perpendicolare alla base, cioè \(\frac{|\vec{w} \cdot (\vec{u} \times \vec{v})|}{|\vec{u} \times \vec{v}|}\) (1.5). Nel prodotto il modulo si semplifica:</p>
+<p>L'area della base è \(|\vec{u} \times \vec{v}|\) (2.5). L'altezza è l'ombra di \(\vec{w}\) sulla perpendicolare alla base (1.5):</p>
+\[ h = \frac{|\vec{w} \cdot (\vec{u} \times \vec{v})|}{|\vec{u} \times \vec{v}|} \]
+<p>Moltiplicando per l'area della base, il denominatore si semplifica.</p>
 <div class="rule-box">
   <p class="tag">Volume con tre vettori</p>
   \[ V = |\vec{w} \cdot (\vec{u} \times \vec{v})| \]

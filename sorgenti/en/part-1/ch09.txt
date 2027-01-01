@@ -271,7 +271,7 @@
 271	$1$ is on the extension of $2$, with $3$. The green line is the perpendicular bisector of $4$. For any other point $5$ on it the path $6$ is longer.
 272	The proof follows the one for the parabola. Let $1$ be a point of the ellipse off the line of the foci. Extend $2$ to $3$, with $4$. Then $5$. Triangle $6$ is isosceles, and the perpendicular bisector of $7$ passes through $8$ and bisects the angle $9$.
 273	Let $1$ be another point on the bisector. We have $2$, so
-274	by the triangle inequality, since $1$ is not on the line $2$: the bisector meets it only at $3$. Therefore $4$ is not on the ellipse: the bisector meets it only at $5$, and it is the tangent. The angle between the tangent and $6$ equals the one with $7$, which is vertically opposite to the one with $8$. The two rays make equal angles with the tangent.
+274	by the triangle inequality, since $1$ is not on the line $2$: the bisector meets that line only at $3$. Therefore $4$ is not on the ellipse: the bisector meets the ellipse only at $5$, and it is the tangent. The angle between the tangent and $6$ equals the one with $7$, which is vertically opposite to the one with $8$. The two rays make equal angles with the tangent.
 275	At the two vertices on the line of the foci the ray goes back along the line itself, and there too it meets the other focus.
 276	#Hyperbola
 277	#A constant difference
@@ -378,3 +378,279 @@
 378	**A problem.** Two tunnels are 10 meters wide at the base and 4 high at the center. One has the profile of half an ellipse, the other of a parabola. A truck 6 meters wide and 3 high goes through, staying in the center: does it fit?
 379	Same width, same height. The truck passes under the half-ellipse (blue), not under the parabola (green).
 380	With the origin at the center of the base, the top corners of the truck are at $1$.
+381	**Half-ellipse**, semi-axes 5 and 4: $1$. It passes, with 20 centimeters to spare.
+382	**Parabola** with vertex $1$ passing through $2$: $3$, and for $4$ we find $5$. It does not fit.
+383	#Why the cone gives exactly these curves
+384	The debt from section 1.1 remains: to prove that cutting a cone produces the loci $1$. The idea, found in the nineteenth century by Dandelin, is to rest a sphere inside the cone.
+385	The cone has a vertical axis and is cut by a tilted plane. Between the vertex and the plane we put a ball and inflate it until it touches the cone all around, along a horizontal circle, and the plane at one point. That point is $1$.
+386	The sphere touches the cone along the dashed parallel and the plane at $1$. The directrix $2$ is the intersection of the cutting plane with the horizontal plane of that parallel.
+387	Let $1$ be a point of the section. We connect it to three things.
+388	**To the focus**, by $1$, which lies in the cutting plane.
+389	**To the circle of contact**, by $1$, along the generator through $2$.
+390	**To the line $1$**, by the perpendicular $2$, in the cutting plane.
+391	**$1$.** Both start at $2$ and touch the sphere without crossing it. As for the circle, the radius at the point of contact is perpendicular to the tangent segment. If $3$ is the center and $4$ the radius, by Pythagoras both equal $5$.
+392	**$1$ and $2$ are proportional.** $3$ and $4$ lie in the same horizontal plane. Let $5$ be the difference in height between that plane and $6$. The generators all have the same slope, so covering a height difference $7$ along a generator costs a length proportional to $8$: $9$, where $10$ depends only on the cone. $11$ also always follows the same slope, the steepest one of the cutting plane: $12$, where $13$ depends only on the plane. Therefore
+393	The height difference cancels out. The ratio is the same for all points of the section: it is the eccentricity.
+394	And we recover the initial classification. The steeper a climb, the less distance is needed for the same height difference. If the plane is less steep than the generators, $1$ and $2$: ellipse. If it is equally steep, $3$: parabola. If it is steeper, $4$: hyperbola. If the plane is horizontal the line $5$ does not exist, but $6$ is the same for all points, because $7$ is always at the same height: circle.
+395	**And conversely?** Does a point $1$ of the cutting plane with $2$ really lie on the cone? If $3$ is its height difference, $4$, and by Pythagoras $5$. So its distance from $6$ is the one that points of the cone at the same height have. But at equal height, whoever is equally far from $7$ is equally far from the axis: $8$ is on the circle of the cone at that height.
+396	The few properties of space used here, about the sphere and perpendicularity, are found in Chapter 14.
+397	#Common mistakes
+398	Reading the center with the wrong signs
+399	Wrong
+400	$1$ has center $2$ and radius 16.
+401	Right
+402	Center $1$, radius 4.
+403	How to catch it: at the center the two squares must be zero. And on the right there is $1$, not $2$.
+404	Completing the square while forgetting the factor taken out
+405	How to catch it: with $1$ the left side is 0, the wrong one is 12.
+406	Calling every equation with $1$ a circle
+407	$1$ is a circle with center $2$.
+408	It is $1$: no points.
+409	How to catch it: always complete the squares all the way, and look at the sign of the number on the right.
+410	“Only one point in common, so it is tangent”
+411	$1$ meets $2$ only at $3$, so it is tangent.
+412	The line crosses the curve. The tangent at that point is $1$.
+413	How to catch it: tangency requires $1$, and here there is no second-degree equation at all. The same happens with lines parallel to the asymptotes of a hyperbola.
+414	Losing the vertical tangent
+415	From an external point we find only one $1$, so there is only one tangent.
+416	The other one is the vertical line through that point.
+417	How to catch it: the $1$ terms canceled, and the equation dropped in degree.
+418	Getting the focal distance of a parabola wrong
+419	$1$ has its focus at $2$, or at $3$.
+420	$1$: the focus is $2$.
+421	How to catch it: try a point. $1$ tells nothing, $2$ must be at the same distance from focus and directrix: $3$ and $4$.
+422	Reading the semi-axes without dividing, or without the square root
+423	$1$ has semi-axes 4 and 9, or 9 and 4.
+424	$1$: semi-axes 3 and 2.
+425	How to catch it: with $1$ we have $2$, that is, $3$.
+426	Using the ellipse relation for the hyperbola
+427	$1$: $2$, and the asymptotes are $3$.
+428	$1$, asymptotes $2$.
+429	How to catch it: in the hyperbola the foci lie beyond the vertices, so $1$; $2$ is less than 3. For the asymptotes put 0 in place of 1 and solve for $3$.
+430	#Exercises
+431	Three levels. Each exercise checks a different idea. Try it on paper before opening the solution, with a sketch of the curve: almost all sign errors show up there.
+432	Level 1: mechanical
+433	Write the equation of the circle that has as a diameter the segment with endpoints $1$ and $2$. Is the origin inside, outside or on the curve?
+434	Solution
+435	The center is the midpoint, $1$. The radius is the distance from an endpoint: $2$.
+436	At the origin the left side equals $1$, more than 25: it is outside, by a little.
+437	What does each equation describe?|a) $1$|b) $2$|c) $3$|d) $4$
+438	a) $1$: circle with center $2$ and radius 3.
+439	b) $1$: the single point $2$.
+440	c) $1$: no points.
+441	d) Divide by 2: $1$. Center $2$, radius $3$.
+442	For $1$ find the axis, vertex, focus, directrix and the points on the $2$-axis.
+443	Height $1$ occurs when $2$, that is, for $3$ and $4$. The axis is $5$. The vertex is $6$.
+444	$1$. The curve opens downward, so the focus is below the vertex: $2$. The directrix is above: $3$.
+445	$1$ gives $2$: the points are $3$ and $4$.
+446	For $1$ find the semi-axes, foci, eccentricity. What is the sum of the distances from the foci? Check it at a vertex.
+447	$1$. The semi-axes are 2, horizontal, and 3, vertical.
+448	The long axis is the vertical one: the foci are $1$, because $2$. $3$.
+449	The sum is twice the long semi-axis, 6. At the vertex $1$ the two distances are $2$ and 3.
+450	For $1$ find the vertices, foci and asymptotes.
+451	$1$. The positive term is the one in $2$: vertices and foci lie on the $3$-axis.
+452	Vertices $1$. $2$, foci $3$.
+453	Asymptotes: $1$ factors as $2$, that is, $3$.
+454	Rewrite $1$ as a translated hyperbola. Find the center, asymptotes and in which quadrants relative to the asymptotes the branches lie.
+455	$1$, so $2$, that is, $3$.
+456	Center $1$, asymptotes $2$ and $3$.
+457	The product is negative: the branches are at the upper left and lower right.
+458	Identify the curves.|a) $1$|b) $2$|c) $3$
+459	a) $1$, that is, $2$: ellipse with center $3$ and semi-axes 2 and 1.
+460	b) $1$: parabola with horizontal axis, vertex $2$, opening to the right.
+461	c) $1$. The signs are those of a hyperbola, but on the right there is zero: they are the two lines $2$ and $3$.
+462	Level 2: reasoning
+463	Find the locus of points for which the sum of the __squares__ of the distances from $1$ and $2$ is 26. Is it an ellipse? What happens if 26 is replaced by 8, or 5?
+464	$1$. Setting it equal to 26 gives $2$.
+465	It is a circle, with its center at the midpoint. The ellipse comes from the sum of the distances, not of their squares.
+466	With 8 what remains is $1$, only the midpoint. With 5 there are no points: the sum of the squares is at least 8.
+467	On the points of the circle $1$, what is the largest value of $2$? And the smallest? At which points?
+468	Call the value $1$. The points with $2$ form the line $3$. The value $4$ is possible if the line meets the circle.
+469	The distance from the origin is $1$, and it must not exceed $2$: $3$.
+470	The maximum is 10, the minimum $1$, and they occur where the line is tangent. The system gives $2$ and $3$.
+471	Find the circles tangent to both axes that pass through $1$.
+472	Being tangent to the axes means that the center is at distance $1$ from both. The point is in the first quadrant, so the circle is too: the center is $2$.
+473	Passing through $1$: $2$, that is, $3$.
+474	$1$ or $2$: there are two circles, $3$ and $4$. Three conditions do not guarantee a unique solution if they are not of first degree.
+475	A parabola with a vertical axis passes through $1$ and $2$, and its minimum value is $3$. Find it without writing a system.
+476	The two points have the same height, so the axis is halfway between: $1$. The vertex is $2$.
+477	$1$, and at $2$ it must give 3: $3$, $4$.
+478	The line $1$ does not meet the parabola $2$. Which point of the parabola is closest to the line, and how far is it? Use the lines parallel to the given one.
+479	The points at a certain distance from the line lie on a parallel. Moving the parallel toward the parabola, the first contact is a tangency: the point we want is the one where the tangent has slope 4.
+480	The slope at $1$ is $2$, so $3$ and the point is $4$.
+481	Distance from $1$: $2$.
+482	In a parabolic antenna the signals arrive parallel to the axis and bounce into the focus. Show that all paths, from one line perpendicular to the axis to the focus, have the same length. Why does it matter?
+483	Let $1$ be the directrix and $2$ the starting line. A signal descends from height $3$ to $4$, then goes to $5$: it travels $6$.
+484	But $1$. The total is $2$, which does not depend on $3$.
+485	Signals that set out together arrive together, and at the focus they add up without getting out of phase.
+486	Halley's comet travels along an ellipse with the Sun at one focus. The semi-major axis is about 17.8 times the Earth-Sun distance, the eccentricity about 0.967. With a calculator, find the minimum and maximum distance from the Sun, and the semi-minor axis.
+487	$1$, with $2$ between $3$ and $4$: the distance goes from $5$ to $6$.
+488	Minimum: $1$. Maximum: $2$. In units of the Earth-Sun distance.
+489	$1$. It passes closer to the Sun than we are, then moves away to about 60 times that.
+490	What percentage of a rectangle is occupied by the ellipse that touches the four sides at their midpoints? Does it depend on the rectangle? Give the reason in two ways: with the formula and without.
+491	With the formula: the rectangle has sides $1$ and $2$, and $3$. It does not depend on the rectangle.
+492	Without the formula: flattening a square with its inscribed circle gives a rectangle with its ellipse. The two areas are multiplied by the same number, and their ratio stays the original one.
+493	Two microphones are 1000 meters apart. One records a bang 2 seconds before the other; sound travels 340 meters per second. Write the equation of the curve on which the bang occurred. On which branch? At which point, if it occurred on the segment between the microphones? And what if the delay had been 3 seconds?
+494	$1$ and $2$, so $3$, $4$, $5$.
+495	The branch is the one near the microphone that heard it first. On the segment the point is the vertex: 340 meters from the center, that is, 160 from the nearest microphone.
+496	With 3 seconds the difference would be 1020 meters, more than the distance between the microphones: impossible by the triangle inequality. At least one piece of data would be wrong.
+497	True or false? Correct the false statements.|a) $1$ is a circle for every $2$.|b) If one ellipse has $3$ and another, larger one, has $4$, the second is an enlargement of the first.|c) $5$ has semi-axes 3 and 4.|d) In a hyperbola $6$ is always less than $7$.
+498	a) False. It is $1$: only for $2$.
+499	b) True: $1$ fixes the ratio $2$, here $3$.
+500	c) False. $1$: the semi-axes are $2$ and $3$.
+501	d) False. $1$ can be any positive number: in $2$ we have $3$, $4$. In an ellipse with foci on the $5$-axis, instead, $6$.
+502	Level 3: challenge
+503	Show that from every point of the directrix of $1$ the two tangents to the parabola are perpendicular.
+504	With $1$ the slope at $2$ is $3$, and the tangent is $4$.
+505	It must pass through a point $1$ of the directrix. Substituting and multiplying by $2$:
+506	The two solutions are the abscissas of the points of contact. Their product is $1$ (Chapter 6, section 2.1). The product of the slopes is $2$.
+507	There was no need to find the two tangents: the product was enough.
+508	A ladder 3 meters long slides with one end on the floor and the other on the wall. What curve is traced by the rung 1 meter from the lower end? And by the one in the middle?
+509	The lower end is $1$, the upper one $2$, with $3$.
+510	The rung is one third of the ladder from the bottom: it has height $1$ and distance from the wall $2$. So $3$ and $4$. Substituting:
+511	It is a quarter of an ellipse, with semi-axes 2 and 1: the two parts into which the rung divides the ladder. In the middle the two parts are equal, $1$ and $2$, and the curve is a quarter of a circle.
+512	Two circles have radii 3 and 1 and their centers 6 apart. Where are the centers of the circles externally tangent to both? Find the equation, without computing with square roots.
+513	Let $1$ and $2$ be the centers, $3$ the center and $4$ the radius of a tangent circle. External tangency means $5$ and $6$.
+514	The radius $1$ is different for each $2$, but in the difference it disappears: $3$. It is a hyperbola with foci at the two centers.
+515	$1$ and $2$, so $3$, $4$, $5$. With the origin halfway between the centers and $6$ on the right: $7$, only the right branch, the one near the small circle. All its points work: $8$ is at least $9$, so $10$ is positive.
+516	Show that every tangent to the hyperbola $1$, with $2$, forms with the axes a triangle of area $3$, and that the point of contact is the midpoint of the segment between the axes.
+517	Let $1$ be the line. Substituting into $2$: $3$. The line is tangent if $4$, and in that case the double solution is $5$.
+518	The line cuts the $1$-axis at $2$, which is $3$. It cuts the $4$-axis at $5$, and since $6$, we have $7$.
+519	The two intercepts are $1$ and $2$: their midpoint is $3$. The area is $4$.
+520	#Summary sheet
+521	If the line under a rule no longer tells you anything, go back to the section indicated.
+522	Between distances, squaring adds no solutions. (1.2)
+523	Pythagoras for the radius. From the expanded form: two completions of the square. (2.1, 2.2)
+524	Line and circle: $1$ against $2$
+525	$1$; the chord is $2$. (2.3)
+526	Tangent: perpendicular to the radius. From outside: $1$, and watch out for the vertical one. (2.4)
+527	Two circles: subtract the equations
+528	The squares disappear, the line of the common chord remains. (2.5)
+529	From $1$. Focus and directrix are at distance $2$ from the vertex, on opposite sides. (3.1)
+530	Halfway between 0 and $1$, the two points at height $2$. (3.2)
+531	Tangent: $1$
+532	Two common points that merge. A single point is not enough. (3.4)
+533	Slope of the tangent: $1$
+534	Curve minus line is $1$. (3.4)
+535	Rays parallel to the axis $1$
+536	The tangent is the perpendicular bisector of $1$ in the isosceles triangle $2$. (3.5)
+537	Sum $1$. The hypotenuse is half the string. (4.1, 4.2)
+538	Decides the shape: $1$ in the ellipse. (4.2)
+539	Circle with heights multiplied by $1$. (4.3)
+540	Difference $1$. The foci lie on the axis of the positive term. (5.1)
+541	Asymptotes: 0 in place of 1
+542	Two factors with product 1: if one grows, the other goes toward zero. (5.2)
+543	Rectangular hyperbola seen from its asymptotes. (5.3)
+544	Separate the integer part: asymptotes $1$, $2$. (5.4)
+545	$1$ ellipse, $2$ parabola, $3$ hyperbola. (6.1, 6.4)
+546	$1$: the signs of $2$ and $3$
+547	Then complete the squares, to uncover the degenerate cases. (6.2)
+548	Tangent to a conic: only the first-degree terms
+549	After moving the origin to the point. (6.3)
+550	#Final test
+551	Twelve exercises, closed book and without a calculator, in 100 minutes. Each exercise is worth 1 point; where there are several requests, the point is split into equal parts. Where a reason is asked for, an answer without a reason is worth zero.
+552	**You move on to Chapter 10 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and retake the test with new exercises, which you can ask me for.
+553	Write the equation of the circle with center $1$ passing through $2$. Is the point $3$ inside or outside?
+554	Find the center and radius of $1$. For which numbers in place of 20 does the equation have no points?
+555	Find the tangents to $1$ drawn from $2$.
+556	Derive, starting from the definition, the equation of the parabola with focus $1$ and directrix $2$. Explain why in your calculation squaring adds no points.
+557	For $1$ find the vertex, focus, directrix and the points on the axes.
+558	For which $1$ is the line $2$ tangent to the parabola $3$? At which point?
+559	With a drawing, explain why a ray parallel to the axis of a parabola bounces into the focus. Point out where you use the definition of a parabola.
+560	An ellipse has foci at $1$ and the sum of the distances is 10. Find the equation, eccentricity and area. Why would a sum equal to 7 be impossible?
+561	Identify $1$. Find the center, semi-axes and foci.
+562	For $1$ find the vertices, foci and asymptotes. Explain why the curve approaches the asymptotes without touching them.
+563	Find the center and asymptotes of $1$. For which number in place of 3 is the curve no longer a hyperbola, and what does it become?
+564	Find the common points of $1$ and $2$. What curves are they?
+565	When you have finished the test, correct it with the [[solutions]], which are on a separate page. Then tell me your score and which exercises you got wrong.
+566	Mathematics Manual, Chapter 9. The results of theory, exercises and test are checked by a program.
+567	Final test solutions
+568	Open only after finishing the test. For each exercise you find the solution and the section to review in case of error.
+569	How to grade
+570	1 point per exercise, split equally among the requests. Where a reason is asked for, no reason means no point. Threshold: 10 out of 12.
+571	$1$. The equation is $2$.
+572	At $1$ the left side equals $2$, less than 25: it is inside.
+573	To review: 2.1. The most likely error is $1$: the center has ordinate $2$.
+574	$1$: center $2$, radius 3.
+575	With a number $1$ in place of 20, on the right there is $2$. No points for $3$.
+576	To review: 2.2. With $1$ there is still a point: the center.
+577	Lines $1$, that is, $2$. Distance from the origin equal to $3$:
+578	$1$ or $2$. The tangents are $3$ and $4$.
+579	Check: they touch at $1$ and $2$.
+580	To review: 2.4. If you used the formula for the tangent at a point with $1$, read again: that point is not on the circle.
+581	$1$ is $2$. Squaring:
+582	So $1$. Check: the vertex $2$ is halfway between focus and directrix.
+583	Both sides are distances, hence nonnegative. Among nonnegative numbers, equal squares means equal numbers.
+584	To review: 3.1 and 1.2. Half a point for the equation, half for the reason.
+585	$1$: vertex $2$.
+586	$1$: focus $2$, directrix $3$.
+587	$1$-axis: $2$. $3$-axis: $4$ and $5$.
+588	To review: 3.2. Focus and directrix are counted from the vertex, not from the $1$-axis.
+589	$1$. $2$, which is zero for $3$.
+590	The double solution is $1$, and the point is $2$.
+591	Another way: the slope of the tangent is $1$, so $2$.
+592	To review: 3.4.
+593	Let $1$ be the point hit and $2$ the foot of the perpendicular from $3$ to the directrix. By definition $4$: triangle $5$ is isosceles.
+594	The tangent at $1$ is the perpendicular bisector of $2$: every other point $3$ of the bisector has $4$, so it is not on the curve. The bisector bisects the angle $5$.
+595	The incoming ray lies on the extension of $1$: it makes with the tangent an angle vertically opposite to that of $2$, hence equal to that of $3$. The reflection goes to $4$.
+596	To review: 3.5. Half a point for the isosceles triangle, a quarter for the tangent as bisector, a quarter for the vertically opposite angles.
+597	$1$, $2$, $3$. Equation $4$, eccentricity $5$, area $6$.
+598	The foci are 8 apart. In a triangle the sum of two sides cannot be less than the third: 7 is not enough.
+599	To review: 4.1, 4.2 and 4.3. Whoever wrote $1$ used $2$ in place of $3$.
+600	$1$, that is, $2$.
+601	It is an ellipse with center $1$, semi-axes 1 horizontal and 2 vertical.
+602	$1$ on the long axis, the vertical one: foci $2$.
+603	To review: 4.4 and 6.2. Watch out for the 4 taken out: on the right goes $1$.
+604	$1$, $2$, $3$. Vertices $4$, foci $5$, asymptotes $6$.
+605	The equation is $1$. Far from the origin one factor becomes very large, so the other, which is its reciprocal, approaches zero: the point approaches the line on which that factor vanishes. It cannot be zero, because the product is 1.
+606	To review: 5.1 and 5.2. Half a point for the data, half for the explanation.
+607	$1$: center $2$, asymptotes $3$ and $4$.
+608	With 2 in place of 3 the numerator is $1$: $2$ for every $3$. It is a horizontal line with one point missing.
+609	To review: 5.4.
+610	The first is a circle of radius $1$, the second a rectangular hyperbola with the coordinate axes as asymptotes.
+611	$1$ and $2$. Therefore $3$ and $4$.
+612	There are four points: $1$, $2$, $3$, $4$.
+613	To review: 6.3 and 5.3. Whoever finds two has forgotten the $1$ sign of $2$. Substituting $3$ is also fine.
+614	Mathematics Manual, Chapter 9, final test solutions. Results checked by a program.
+F1	A double cone cut by four increasingly steep planes: circle, ellipse, parabola, hyperbola in two pieces.
+F2	circle
+F3	plane perpendicular to the axis
+F4	ellipse
+F5	less steep than the generators
+F6	parabola
+F7	as steep as the generators
+F8	hyperbola
+F9	steeper than the generators
+F10	Circle with center (4, 0) and radius 2. A point P on it is about 5.3 from O and 2.65 from A(3, 0).
+F11	center
+F12	Circle with center (2, 1) and radius 5, with the right triangle with legs |x − 2| and |y − 1| and hypotenuse 5.
+F13	The line x − 2y + 5 = 0 cuts the circle at A(−3, 1) and B(5, 5). H is the midpoint of the chord, CH the distance d from the center.
+F14	From the point E(9, 2) the two tangents touch the circle at T(5, 5) and S(6, −2), perpendicular to the radii.
+F15	Two circles intersecting at (3, 4) and (5, 0), with the line 2x + y = 10 through the two points, perpendicular to the line of the centers.
+F16	Parabola with focus F(0, 1) and directrix y = −1. From three points of the curve, two equal segments: one to the focus, one to the directrix.
+F17	Parabola with vertex (4, −2), focus (4, −1), directrix y = −3. The points (0, 2) and (8, 2) are at distance 4 from the axis x = 4.
+F18	axis
+F19	The parabola y = x², dashed, and its reflection x = y² across the line y = x. The point (2, 4) goes to (4, 2).
+F20	The parabola y = x²/4 − 2x + 2 and three lines of slope 1: y = x − 6 cuts it at two points, y = x − 7 touches it at x = 6, y = x − 9 does not meet it.
+F21	Six vertical rays hit a parabola and all bounce into the focus F.
+F22	Parabola with P, the focus F and the foot H on the directrix. The tangent at P is perpendicular to FH at its midpoint and bisects the angle at P.
+F23	tangent
+F24	radius
+F25	Ellipse with foci 6 apart. The string F1 P F2 is 6.8 plus 3.2 long; the string F1 Q F2 is 5 plus 5 long.
+F26	Ellipse with the vertices A and B. In the right triangle O, B, F2 the legs are b and c and the hypotenuse is a.
+F27	Three ellipses with the same horizontal semi-axis 5 and eccentricity 0, 0.6 and 0.9. The heights are 5, 4 and about 2.2; the foci are at the center, at 3 and at 4.5.
+F28	A dashed circle of radius 5 flattened vertically into the ellipse with semi-axes 5 and 3. A vertical strip 8 high becomes 4.8 high.
+F29	radius a
+F30	Ellipse with the foci F1 and F2, a point P and the tangent at P. G is the mirror image of F2 in the tangent and lies on the extension of F1 P.
+F31	Hyperbola with foci (−5, 0) and (5, 0) and vertices at −3 and 3. The point P is 34/3 from F1 and 16/3 from F2.
+F32	Hyperbola x²/9 − y²/16 = 1 with the rectangle with sides 6 and 8, its diagonals as asymptotes, and the circle of radius 5 that carries the vertex of the rectangle onto the focus.
+F33	On the left the hyperbola x² − y² = a² with asymptotes at 45°; on the right the same curve rotated, with the asymptotes on the axes. The rectangle with opposite vertex at P has the same area in both drawings.
+F34	xy = k
+F35	Hyperbola y = (2x + 1)/(x − 1) with asymptotes x = 1 and y = 2. The points (2, 5) and (0, −1) are symmetric with respect to the center (1, 2).
+F36	With the same focus and the same directrix: an ellipse with eccentricity one half, a parabola, a hyperbola in two branches with eccentricity 2.
+F37	A rectangle 6 wide and 3 high fits under the half-ellipse, but its corners stick out of the parabola with the same base and height.
+F38	truck, 3 m high
+F39	A cone with the vertex at the top, a sphere touching it along a parallel and touching the cutting plane at the point F. From the point P of the section start PF, PA along the generator and PH to the line d.
+F40	cutting plane
+T1	curve
+T2	line

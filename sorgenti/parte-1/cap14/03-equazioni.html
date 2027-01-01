@@ -5,7 +5,7 @@
 <p>Nel piano una retta si fissa con un punto e una direzione. Un piano nello spazio di direzioni ne contiene infinite. Ma di direzione perpendicolare ne ha una sola, ed è quella che lo individua.</p>
 <figure>
 <!--FIG:piano_normale-->
-<figcaption>\(\vec{n}\) è perpendicolare al piano. Per il punto \(P\), che sta nel piano, \(\overrightarrow{P_0P}\) è perpendicolare a \(\vec{n}\). Per il punto \(Q\), che sta fuori, no.</figcaption>
+<figcaption>\(\vec{n}\) è perpendicolare al piano. Per il punto \(P\), che sta nel piano, \(\overrightarrow{P_0P}\) è perpendicolare a \(\vec{n}\). Per il punto \(Q\), che sta fuori, non lo è; il tratteggio scende da \(Q\) al piano.</figcaption>
 </figure>
 <p>Siano \(P_0(x_0, y_0, z_0)\) un punto del piano e \(\vec{n} = (a, b, c)\) un vettore perpendicolare al piano, detto <strong>vettore normale</strong>. Un punto \(P(x, y, z)\) sta nel piano se e solo se \(\vec{n} \cdot \overrightarrow{P_0P} = 0\):</p>
 \[ a(x - x_0) + b(y - y_0) + c(z - z_0) = 0 \]
@@ -53,9 +53,9 @@
 <p><strong>Retta e piano.</strong> Si sostituiscono le coordinate del punto generico della retta nell'equazione del piano. Con la retta \((3 - t,\ 1 + 2t,\ 1 + t)\) e il piano \(2x - y + 2z = 3\):</p>
 \[ \begin{aligned} 2(3 - t) - (1 + 2t) + 2(1 + t) &= 3 \\ 7 - 2t &= 3 \\ t &= 2 \end{aligned} \]
 <p>Il punto comune è \((1, 5, 3)\). Il coefficiente di \(t\), \(-2\), è \(\vec{n} \cdot \vec{v} = 2 \cdot (-1) + (-1) \cdot 2 + 2 \cdot 1\). Se fosse zero la retta sarebbe perpendicolare alla normale, cioè parallela al piano. In quel caso \(t\) sparisce, e l'equazione è sempre vera (retta contenuta nel piano) o sempre falsa (nessun punto comune). Sono i casi «tutte» e «nessuna» del Capitolo 4, paragrafo 1.4.</p>
-<p><strong>Due rette.</strong> Siano \(r\) la retta di prima e \(s\) quella dei punti \((s,\ 3,\ 3 + s)\). I due parametri devono avere nomi diversi: interessa se i due percorsi si incrociano, non se due viaggiatori ci passano nello stesso momento.</p>
-\[ \begin{cases} 3 - t = s \\ 1 + 2t = 3 \\ 1 + t = 3 + s \end{cases} \]
-<p>La seconda dà \(t = 1\), la prima \(s = 2\), e la terza diventa \(2 = 5\), falsa. Le rette non si incontrano, e le direzioni \((-1, 2, 1)\) e \((1, 0, 1)\) non sono parallele: sono sghembe. Tre equazioni per due incognite spiegano perché, nello spazio, due rette prese a caso di solito non si toccano.</p>
+<p><strong>Due rette.</strong> Siano \(r\) la retta di prima e \(s\) quella dei punti \((k,\ 3,\ 3 + k)\). I due parametri devono avere nomi diversi: interessa se i due percorsi si incrociano, non se due viaggiatori ci passano nello stesso momento.</p>
+\[ \begin{cases} 3 - t = k \\ 1 + 2t = 3 \\ 1 + t = 3 + k \end{cases} \]
+<p>La seconda dà \(t = 1\), la prima \(k = 2\), e la terza diventa \(2 = 5\), falsa. Le rette non si incontrano, e le direzioni \((-1, 2, 1)\) e \((1, 0, 1)\) non sono parallele: sono sghembe. Tre equazioni per due incognite spiegano perché, nello spazio, due rette prese a caso di solito non si toccano.</p>
 <p><strong>Due piani.</strong> Se le normali non sono parallele, i piani si tagliano in una retta. Se sono parallele, i piani sono paralleli o coincidono: coincidono quando le equazioni intere sono proporzionali, termine noto compreso.</p>
 <p><strong>Tre piani.</strong> È il sistema di tre equazioni in tre incognite (Capitolo 4, paragrafo 4.7). Aggiungiamo un terzo piano ai due di prima, che si tagliano nella retta \((4 - t,\ 2,\ t)\):</p>
 <ul>
@@ -87,7 +87,9 @@
 <!--FIG:distanza_piano-->
 <figcaption>La distanza \(h\) di \(P\) dal piano è uguale alla lunghezza dell'ombra di \(\overrightarrow{P_0P}\) sulla direzione di \(\vec{n}\), da qualunque \(P_0\) si parta.</figcaption>
 </figure>
-<p>La lunghezza di una proiezione è il prodotto scalare diviso il modulo (1.5): \(h = \frac{|\vec{n} \cdot \overrightarrow{P_0P}|}{|\vec{n}|}\). Il numeratore è il primo membro dell'equazione del piano, calcolato nelle coordinate \((x_P, y_P, z_P)\) di \(P\).</p>
+<p>La lunghezza di una proiezione è il prodotto scalare diviso il modulo (1.5):</p>
+\[ h = \frac{|\vec{n} \cdot \overrightarrow{P_0P}|}{|\vec{n}|} \]
+<p>Dentro il valore assoluto c'è il primo membro dell'equazione del piano, \(ax + by + cz + d\), calcolato nelle coordinate \((x_P, y_P, z_P)\) di \(P\).</p>
 <div class="rule-box">
   <p class="tag">Distanza di un punto da un piano</p>
   \[ h = \frac{|ax_P + by_P + cz_P + d|}{\sqrt{a^2 + b^2 + c^2}} \]
@@ -106,7 +108,7 @@
 <p>Guardando dall'alto, lungo la perpendicolare, le due rette si incrociano in un punto. Lì il segmento che le unisce è perpendicolare a entrambe ed è il più corto possibile. La sua lunghezza è l'ombra di \(\overrightarrow{AB}\):</p>
 \[ h = \frac{|\overrightarrow{AB} \cdot (\vec{v} \times \vec{w})|}{|\vec{v} \times \vec{w}|} \]
 <p>Per le due rette sghembe del paragrafo 3.3, \(A(3, 1, 1)\) e \(B(0, 3, 3)\) danno \(\overrightarrow{AB} = (-3, 2, 2)\), e \((-1, 2, 1) \times (1, 0, 1) = (2, 2, -2)\). Il prodotto scalare è \(-6\), il modulo è \(\sqrt{12} = 2\sqrt{3}\): la distanza è \(\frac{6}{2\sqrt{3}} = \sqrt{3}\).</p>
-<p>Se il numeratore è zero i due piani coincidono, e le rette si incontrano. È il modo più rapido per saperlo.</p>
+<p>Se il numeratore è zero i due piani coincidono, e le rette si incontrano. È il modo più rapido per saperlo. Con due rette parallele invece la formula non si può usare, perché \(\vec{v} \times \vec{w}\) è nullo: la distanza è quella di un punto qualunque dell'una dall'altra.</p>
 
 <h3><span class="n">3.5</span>La sfera</h3>
 <p>La <strong>superficie sferica</strong> di centro \(C\) e raggio \(R\) è l'insieme dei punti a distanza \(R\) da \(C\). La <strong>sfera</strong> è il solido che sta dentro; spesso si usa questa parola per entrambe. Con \(C(x_C, y_C, z_C)\):</p>
@@ -126,7 +128,7 @@
   \[ r = \sqrt{R^2 - h^2} \]
   <p>Se \(h = R\) il punto in comune è uno solo: il piano è <strong>tangente</strong>, e perpendicolare al raggio in quel punto. Se \(h > R\) non ce n'è nessuno.</p>
 </div>
-<p>Il piano \(2x - y + 2z = 13\) dista da \((1, -2, 0)\) \(\frac{|2 + 2 - 13|}{3} = 3\): taglia la sfera dell'esempio in un cerchio di raggio \(\sqrt{25 - 9} = 4\).</p>
+<p>La distanza tra il centro \((1, -2, 0)\) della sfera dell'esempio e il piano \(2x - y + 2z = 13\) è \(\frac{|2 + 2 - 13|}{3} = 3\). Il piano taglia quindi la sfera in un cerchio di raggio \(\sqrt{25 - 9} = 4\).</p>
 <p>Il piano tangente in un punto \(T\) si scrive subito, perché la sua normale è \(\overrightarrow{CT}\). Per \(x^2 + y^2 + z^2 = 9\) e \(T(1, 2, 2)\) è \(x + 2y + 2z = 9\).</p>
 <p>Per una retta e una sfera si sostituiscono le equazioni parametriche: viene un'equazione di secondo grado in \(t\), e il discriminante dice se i punti comuni sono due, uno o nessuno (Capitolo 6, paragrafo 1.4).</p>
 </section>

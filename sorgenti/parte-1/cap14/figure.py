@@ -329,8 +329,8 @@ def due_bastano():
     p += [S.tratto(per(-0.3, X), per(1.0 if X is D else 1.1, X), "l1") for X in (B, C, D)]
     p += [S.tratto(B, C, "l2")] + [S.tratto(A, X, "l2") for X in (B, C, D)]
     p += [S.retto(P0, (0, 0, 1), B, 0.28), S.retto(P0, (0, 0, 1), C, 0.28)]
-    p += [S.punto(A, "A", 9, -2), S.punto(A1, "A′", 9, 10), S.punto(P0, "P", 6, -14), S.punto(B, "B", -9, 12, anchor="end"), S.punto(C, "C", 5, 17), S.punto(D, "D", -4, 17, anchor="middle"),
-          S.nome((0, 0, 3.0), "r", -9, 4, "v t3"), S.nome((-2.3, 3.1, 0), "α", -16, 17, "v t1")]
+    p += [S.punto(A, "A", 9, -2), S.punto(A1, "A′", 9, 10), S.punto(P0, "P", 6, -14), S.punto(B, "B", -12, -5, anchor="end"), S.punto(C, "C", 9, -6), S.punto(D, "D", -4, 17, anchor="middle"),
+          S.nome((0, 0, 3.0), "r", -9, 4, "v t3"), S.nome((-2.3, 3.1, 0), "α", -24, 7, "v t1")]
     return svg(360, 288, p, "Una retta r attraversa il piano alfa in P. A e A primo sono simmetrici rispetto a P. B, C e D stanno nel piano, allineati; "
                             "i triangoli ABC e A primo BC sono uguali.")
 
@@ -343,20 +343,20 @@ def tre_perpendicolari():
     p += [S.tratto((2.2, -1.6, 0), (2.2, 5.0, 0), "l1"), S.tratto(P0, H, "l3"), S.tratto(H, K, "l3"), S.tratto(P0, K, "l2"), S.tratto(H, R, "l0 nas"), S.tratto(P0, R, "l0")]
     p += [S.retto(H, (1, 0, 0), (0, 0, 1), 0.28), S.retto(K, (-1, 0, 0), (0, 1, 0), 0.3), S.retto(K, meno(P0, K), (0, 1, 0), 0.3)]
     p += [S.punto(P0, "P", 0, -10, anchor="middle"), S.punto(H, "H", 9, 3), S.punto(K, "K", -4, 17, anchor="middle"), S.punto(R, "R", 2, 17, anchor="middle"),
-          S.nome((2.2, 4.8, 0), "r", 2, 16, "v t1"), S.nome((-1.0, 5.0, 0), "α", -16, 17, "v t1")]
+          S.tratto((2.2, 5.0, 0), (2.2, 5.35, 0), "l1"), S.nome((2.2, 5.35, 0), "r", 9, 7, "v t1"), S.nome((-1.0, 5.0, 0), "α", -24, 7, "v t1")]
     return svg(360, 232, p, "P sta sopra il piano alfa, H è il piede della perpendicolare. Da H la perpendicolare alla retta r la incontra in K. "
                             "R è un altro punto di r. L'angolo PKR è retto.")
 
 
 def angoli_spazio():
-    S = Spazio(34, 72, 118)
+    S = Spazio(34, 72, 104)
     q, riemp, b = _piano_z(S, -0.8, 2.2, -1.0, 3.6)
     O, P0, H = (0.6, 0, 0), (0.6, 2.9, 2.1), (0.6, 2.9, 0)
     p = [riemp, b, S.tratto(O, H, "l4"), S.tratto(P0, H, "l3"), S.tratto(O, piu(O, meno(P0, O), 1.25), "l2"),
          S.arco(O, (0, 1, 0), meno(P0, O), 1.0, "l0 fine", "θ", 1.35), S.retto(H, (0, -1, 0), (0, 0, 1), 0.26)]
-    p += [S.punto(O, "O", -8, -4, anchor="end"), S.punto(P0, "P", -8, -6, anchor="end"), S.punto(H, "H", 4, 15), S.nome(piu(O, meno(P0, O), 1.25), "r", 10, 4, "v t2")]
+    p += [S.punto(O, "O", -8, -4, anchor="end"), S.punto(P0, "P", -8, -6, anchor="end"), S.punto(H, "H", 9, 2), S.nome(piu(O, meno(P0, O), 1.25), "r", 10, 4, "v t2")]
     # diedro: due semipiani con lo spigolo comune lungo x
-    T = Spazio(33, 288, 132)
+    T = Spazio(33, 288, 118)
     g = radians(58)
     w = (0, cos(g), sin(g))
     q1 = [(-1.5, 0, 0), (2.2, 0, 0), (2.2, 2.9, 0), (-1.5, 2.9, 0)]
@@ -367,7 +367,7 @@ def angoli_spazio():
           T.tratto((-1.5, 0, 0), (2.2, 0, 0), "l0"), T.tratto(O2, a, "l4", []), T.tratto(O2, c, "l4"),
           T.arco(O2, (0, 1, 0), w, 0.75, "l0 fine", "θ", 1.5), T.retto(O2, (1, 0, 0), (0, 1, 0), 0.26), T.retto(O2, (1, 0, 0), w, 0.26), T.punto(O2, "", r=3)]
     p.append(T.nome((2.2, 0, 0), "spigolo", 0, 15, "small"))
-    return svg(410, 200, p, "A sinistra una retta r incontra un piano in O; P è un suo punto, H la proiezione, theta l'angolo tra r e OH. "
+    return svg(410, 172, p, "A sinistra una retta r incontra un piano in O; P è un suo punto, H la proiezione, theta l'angolo tra r e OH. "
                             "A destra due semipiani con lo spigolo comune; l'angolo theta si misura tra due semirette perpendicolari allo spigolo.")
 
 
@@ -389,23 +389,23 @@ def coordinate():
           S.retto((2, 0, 0), (-1, 0, 0), (0, 1, 0), 0.3)]
     p += [S.punto((0, 0, 0), "O", -8, -3, anchor="end"), S.punto(P0, "P", 6, 15), S.punto(H, "H", 3, 17),
           S.nome((1, 0, 0), "2", -9, 2), S.nome((2, 3, 0), "6", 0, 17), S.nome((2, 6, 1.5), "3", -9, 5, "t3"),
-          S.nome(per(0.42, H), "√40", -4, 17, "t2"), S.nome(per(0.5, P0), "7", -3, -8, "t4")]
+          S.nome(per(0.2, H), "√40", -7, 15, "t2"), S.nome(per(0.5, P0), "7", -3, -8, "t4")]
     return svg(384, 262, p, "Il punto P (2, 6, 3) come vertice di una scatola di lati 2, 6 e 3. La diagonale della base è radice di 40, quella della scatola è 7.")
 
 
 def vettoriale():
-    S = Spazio(38, 118, 176)
+    S = Spazio(44, 132, 128)
     O = (0, 0, 0)
-    u, v = (2.4, 0.6, 0), (-0.3, 3.4, 0)
+    u, v = (3.0, 0.5, 0), (-0.2, 3.4, 0)
     k = croce(u, v)[2]
-    n = (0, 0, k / 2.6)
+    n = (0, 0, k / 4.2)
     p = [punta("ve-1", "arrowhead1"), punta("ve-2", "arrowhead"), punta("ve-3", "arrowhead3")]
     p += [S.faccia([O, u, piu(u, v), v], "b4"), S.tratto(u, piu(u, v), "l0 nas"), S.tratto(v, piu(u, v), "l0 nas"),
           S.vettore(O, u, "ve-1", "l1"), S.vettore(O, v, "ve-2", "l2"), S.vettore(O, n, "ve-3", "l3"),
           S.retto(O, u, n, 0.28), S.retto(O, v, n, 0.28), S.arco(O, u, v, 0.7, "l0 fine", "θ", 1.5, 0, 6)]
     p += [S.nome(per(0.6, u), "u", -11, 2, "v t1"), S.nome(per(0.7, v), "v", 2, -9, "v t2"), S.nome(n, "u × v", 10, 6, "v t3", "start"),
-          S.nome(piu(per(0.5, u), v, 0.55), "area = |u × v|", 6, 8, "t4")]
-    return svg(310, 260, p, "Due vettori u e v e il parallelogramma che formano. Il vettore u per v è perpendicolare a entrambi e la sua lunghezza è l'area del parallelogramma.")
+          S.nome(piu(u, v, 0.5), "area = |u × v|", -4, 25, "t4")]
+    return svg(330, 236, p, "Due vettori u e v e il parallelogramma che formano. Il vettore u per v è perpendicolare a entrambi e la sua lunghezza è l'area del parallelogramma.")
 
 
 # === Parte 3: equazioni nello spazio ==================================================================
@@ -415,19 +415,20 @@ def _sghembo(a=(2.2, -0.9, -0.55), b=(0.35, 2.6, -0.2)):
 
 
 def piano_normale():
-    S = Spazio(38, 176, 128)
+    S = Spazio(38, 176, 116)
     a, b, n = _sghembo()
     q = [piu(piu((0, 0, 0), a, i), b, j) for i, j in ((-0.85, -1), (1, -1), (1, 1.05), (-0.85, 1.05))]
     P0, P1 = (0, 0, 0), piu(per(0.45, a), b, 0.72)
-    Q = piu(piu(per(-0.1, a), b, 0.62), n, 1.7)
+    F = piu(per(-0.25, a), b, 0.6)
+    Q = piu(F, n, 2.6)
     p = [punta("pn-3", "arrowhead3"), punta("pn-1", "arrowhead1"), punta("pn-2", "arrowhead"), S.faccia(q, "b1"), bordo(S, q, "l1 fine")]
-    p += [S.vettore(P0, per(2.2, n), "pn-3", "l3"), S.vettore(P0, P1, "pn-1", "l1"), S.vettore(P0, Q, "pn-2", "l2"), S.retto(P0, P1, n, 0.34)]
-    p += [S.punto(P0, "P₀", -7, 14, anchor="end"), S.punto(P1, "P", 8, 12), S.punto(Q, "Q", 9, -2), S.nome(per(2.2, n), "n", 11, 4, "v t3")]
-    return svg(330, 226, p, "Un piano per il punto P zero con il vettore n perpendicolare. Il punto P sta nel piano e P zero P forma con n un angolo retto; il punto Q sta fuori e l'angolo non è retto.")
+    p += [S.tratto(Q, F, "l0 nas"), S.vettore(P0, per(2.5, n), "pn-3", "l3"), S.vettore(P0, P1, "pn-1", "l1"), S.vettore(P0, Q, "pn-2", "l2"), S.retto(P0, P1, n, 0.34)]
+    p += [S.punto(P0, "P₀", -7, 14, anchor="end"), S.punto(P1, "P", 8, 12), S.punto(Q, "Q", 9, -2), S.nome(per(2.5, n), "n", 11, 4, "v t3")]
+    return svg(330, 206, p, "Un piano per il punto P zero con il vettore n perpendicolare. Il punto P sta nel piano e P zero P forma con n un angolo retto; il punto Q sta fuori e l'angolo non è retto.")
 
 
 def piano_assi():
-    S = Spazio(36, 178, 92)
+    S = Spazio(36, 178, 100)
     A, B, C = (6, 0, 0), (0, 4, 0), (0, 0, 2)
     T = [A, B, C]
     p = [_assi(S, "pa-a", 7.2, 5.4, 2.6, [T]), punta("pa-3", "arrowhead3"), S.faccia(T, "b1"), bordo(S, T, "l1")]
@@ -435,7 +436,7 @@ def piano_assi():
     n = per(0.3, (2, 3, 6))
     p += [S.vettore(G, piu(G, n), "pa-3", "l3"), S.punto(A, "6", -10, -3, "", "end"), S.punto(B, "4", 5, -9), S.punto(C, "2", 9, -2), S.punto(G, "", r=3), S.retto(G, meno(B, G), n, 0.34),
           S.nome(piu(G, n), "n", 11, 6, "v t3")]
-    return svg(380, 200, p, "Il piano 2x + 3y + 6z = 12 taglia gli assi in 6, 4 e 2. Il vettore n, di direzione (2, 3, 6), gli è perpendicolare.")
+    return svg(380, 210, p, "Il piano 2x + 3y + 6z = 12 taglia gli assi in 6, 4 e 2. Il vettore n, di direzione (2, 3, 6), gli è perpendicolare.")
 
 
 def retta_t():
@@ -448,7 +449,7 @@ def retta_t():
         p += [S.tratto(X, (X[0], X[1], 0), "l0 nas"), S.punto((X[0], X[1], 0), "", r=2)]
     p += [S.tratto(piu(P0, v, -0.45), piu(P0, v, 2.5), "l4"), S.vettore(P0, piu(P0, v), "rt-1", "l1")]
     p += [S.punto(P0, "t = 0", -4, -12, "", "end"), S.punto(piu(P0, v), "t = 1", -2, -12, "", "end"), S.punto(piu(P0, v, 2), "t = 2", -2, -12, "", "end"),
-          S.nome(piu(P0, v, 0.5), "v", 8, 16, "v t1")]
+          S.nome(piu(P0, v, 0.62), "v", 9, 17, "v t1")]
     return svg(400, 250, p, "La retta che parte da (3, 1, 1) con direzione (−1, 2, 1). A ogni unità di t si avanza di un vettore v: (2, 3, 2) per t = 1, (1, 5, 3) per t = 2.")
 
 
@@ -482,7 +483,7 @@ def tre_piani():
 
 
 def distanza_piano():
-    S = Spazio(38, 176, 150)
+    S = Spazio(38, 176, 122)
     a, b, n = _sghembo()
     q = [piu(piu((0, 0, 0), a, i), b, j) for i, j in ((-0.85, -1), (1, -1), (1, 1.05), (-0.85, 1.05))]
     P0 = piu(per(0.1, a), b, -0.55)
@@ -491,25 +492,25 @@ def distanza_piano():
     p = [punta("dp-3", "arrowhead3"), punta("dp-2", "arrowhead"), S.faccia(q, "b1"), bordo(S, q, "l1 fine")]
     p += [S.tratto(P0, H, "l1 nas"), S.tratto(piu(P0, n, 2.1), Q, "l0 nas"), S.tratto(Q, H, "l4 grossa"), S.tratto(P0, piu(P0, n, 2.1), "l4 grossa"),
           S.vettore(P0, piu(P0, n, 1.2), "dp-3", "l3"), S.vettore(P0, Q, "dp-2", "l2"), S.retto(H, meno(P0, H), n, 0.26), S.retto(piu(P0, n, 2.1), meno(Q, piu(P0, n, 2.1)), per(-1, n), 0.26)]
-    p += [S.punto(P0, "P₀", -6, 14, anchor="end"), S.punto(H, "H", 8, 12), S.punto(Q, "P", 9, -2), S.nome(piu(P0, n, 0.7), "n", -11, 4, "v t3"), S.nome(piu(H, n, 1.05), "h", 11, 4, "v t4"),
+    p += [S.punto(P0, "P₀", -6, 14, anchor="end"), S.punto(H, "H", 8, 12), S.punto(Q, "P", 9, -2), S.nome(piu(P0, n, 0.45), "n", -11, 4, "v t3"), S.nome(piu(H, n, 1.05), "h", 11, 4, "v t4"),
           S.nome(piu(P0, n, 1.75), "h", -9, 4, "v t4")]
-    return svg(330, 246, p, "Un punto P sopra un piano, il suo piede H e un punto qualunque P zero del piano. La distanza h è la proiezione di P zero P sulla direzione della normale n.")
+    return svg(330, 212, p, "Un punto P sopra un piano, il suo piede H e un punto qualunque P zero del piano. La distanza h è la proiezione di P zero P sulla direzione della normale n.")
 
 
 def sghembe():
-    S = Spazio(36, 156, 164)
+    S = Spazio(36, 156, 142)
     h = 2.4
     q1 = [(-1.8, -2.4, 0), (2.4, -2.4, 0), (2.4, 3.2, 0), (-1.8, 3.2, 0)]
     q2 = [(x, y, h) for x, y, _ in q1]
     v, w = uno((0.35, 1, 0)), uno((1, -0.75, 0))
-    A, B = piu((0, 0, 0), v, -2.0), piu((0, 0, h), w, 1.5)
+    A, B = piu((0, 0, 0), v, 1.9), piu((0, 0, h), w, 1.5)
     p = [punta("sg-1", "arrowhead1"), punta("sg-2", "arrowhead"), S.faccia(q1, "b1"), bordo(S, q1, "l1 fine", [q2]),
-         S.tratto(piu((0, 0, 0), v, -2.5), piu((0, 0, 0), v, 3.1), "l1", [q2]), S.tratto(A, B, "l0 nas"), S.faccia(q2, "b2"), bordo(S, q2, "l2 fine"),
+         S.tratto(piu((0, 0, 0), v, -2.3), piu((0, 0, 0), v, 2.9), "l1", [q2]), S.tratto(A, B, "l0 nas"), S.faccia(q2, "b2"), bordo(S, q2, "l2 fine"),
          S.tratto(piu((0, 0, h), w, -2.0), piu((0, 0, h), w, 2.5), "l2"), S.tratto((0, 0, 0), (0, 0, h), "l3 grossa", [q2]),
          S.retto((0, 0, 0), v, (0, 0, 1), 0.28), S.retto((0, 0, h), per(-1, w), (0, 0, -1), 0.28)]
-    p += [S.punto(A, "A", -3, 17, anchor="middle"), S.punto(B, "B", -8, -6, anchor="end"), S.punto((0, 0, 0), "", r=3), S.punto((0, 0, h), "", r=3),
-          S.nome((0, 0, h / 2), "h", 11, 12, "v t3"), S.nome(piu((0, 0, 0), v, 3.1), "r", -4, 16, "v t1"), S.nome(piu((0, 0, h), w, -2.0), "s", 10, 2, "v t2")]
-    return svg(330, 254, p, "Due rette sghembe, r in un piano e s in un piano parallelo più in alto. Il segmento perpendicolare a entrambe è la distanza h tra i due piani. A è un punto di r, B un punto di s.")
+    p += [S.punto(A, "A", -2, 18, anchor="middle"), S.punto(B, "B", -2, -10, anchor="middle"), S.punto((0, 0, 0), "", r=3), S.punto((0, 0, h), "", r=3),
+          S.nome((0, 0, h / 2), "h", 12, 6, "v t3"), S.nome(piu((0, 0, 0), v, 2.9), "r", 9, 4, "v t1"), S.nome(piu((0, 0, h), w, -2.0), "s", 2, 17, "v t2")]
+    return svg(330, 214, p, "Due rette sghembe, r in un piano e s in un piano parallelo più in alto. Il segmento perpendicolare a entrambe è la distanza h tra i due piani. A è un punto di r, B un punto di s.")
 
 
 def _sfera(S, c, R, cls="1", davanti=()):
@@ -634,7 +635,7 @@ def scodella():
     p += [S.cerchio(O, R, "l0", [], DES, SU, 0, pi), o]
     Q = piu(Y, DES, x)
     p += [S.tratto(O, Y, "l3"), S.tratto(Y, Q, "l0"), S.tratto(O, Q, "l1"), S.punto(O, "", r=2.6)]
-    p += [S.nome((0, 0, 0.16), "y", -8, 4, "v t3"), S.nome(per(0.5, Q), "R", 9, 10, "v t1")]
+    p += [S.nome((0, 0, 0.16), "y", -8, 4, "v t3"), S.nome(per(0.55, Q), "R", -7, -4, "v t1")]
     T = Spazio(84, 302, 134)
     f, o = _cilindro(T, O, R, R, "0")
     p.append(o.replace('class="l0', 'class="l0 fine'))
@@ -660,7 +661,7 @@ def sviluppi():
     S = Spazio(u, 48, 214)
     O, V = (0, 0, 0), (0, 0, h)
     f, o = _cono(S, O, r, h)
-    p += [f, o, S.tratto(O, piu(O, DES, r), "l2"), S.nome(piu(O, DES, r / 2), "r", -2, 12, "v t2"), S.nome(piu(V, meno(piu(O, DES, r), V), 0.5), "a", 11, 0, "v t1")]
+    p += [f, o, S.tratto(O, piu(O, DES, r), "l2"), S.nome(piu(O, DES, r / 2), "r", -6, -5, "v t2"), S.nome(piu(V, meno(piu(O, DES, r), V), 0.5), "a", 11, 0, "v t1")]
     ra, g = a * u, 2 * pi * r / a
     cx, cy = x0 + L / 2, 188
     Q = lambda t: (cx + ra * sin(t), cy - ra * cos(t))
@@ -674,7 +675,7 @@ def sviluppi():
 def ventagli():
     p = []
     casi = [(3, 3), (3, 4), (3, 5), (4, 3), (5, 3)]
-    centri = [(66, 62), (192, 62), (318, 62), (110, 196), (254, 196)]
+    centri = [(66, 64), (192, 64), (318, 64), (110, 200), (254, 200)]
     for (n, m), (cx, cy) in zip(casi, centri):
         L = {3: 46, 4: 34, 5: 31}[n]
         ang = 180 - 360 / n
@@ -689,11 +690,11 @@ def ventagli():
             p.append(poligono(q, "f1"))
             g += ang
         p.append(arco_angolo(cx, cy, 17, 90 - vuoto_ / 2, 90 + vuoto_ / 2, "l3", "", rt=30))
-        p.append(text(cx, cy - (44 if vuoto_ < 40 else 26), f"{vuoto_:g}°", "t3"))
+        p.append(text(cx, cy - (44 if vuoto_ < 40 else 30 if vuoto_ < 70 else 26), f"{vuoto_:g}°", "t3"))
         p.append(circle(cx, cy, 3, "pt"))
         nomi = {3: "triangoli", 4: "quadrati", 5: "pentagoni"}
         p.append(text(cx, cy + (62 if n == 3 else 62), f"{m} {nomi[n]}", "small"))
-    return svg(384, 270, p, "Cinque modi di disporre facce uguali attorno a un punto lasciando uno spazio vuoto: 3, 4 o 5 triangoli, 3 quadrati, 3 pentagoni. L'angolo vuoto è di 180, 120, 60, 90 e 36 gradi.")
+    return svg(384, 272, p, "Cinque modi di disporre facce uguali attorno a un punto lasciando uno spazio vuoto: 3, 4 o 5 triangoli, 3 quadrati, 3 pentagoni. L'angolo vuoto è di 180, 120, 60, 90 e 36 gradi.")
 
 
 def _solidi():
@@ -734,7 +735,7 @@ def _gira(v, g):
 
 def cinque():
     p = []
-    centri = {"tetraedro": (64, 66, 58, 0), "cubo": (192, 62, 56, 0), "ottaedro": (320, 62, 56, 12), "dodecaedro": (118, 196, 57, 14), "icosaedro": (266, 196, 57, 20)}
+    centri = {"tetraedro": (64, 66, 58, 0), "cubo": (192, 62, 56, 0), "ottaedro": (320, 62, 56, 12), "dodecaedro": (118, 206, 57, 14), "icosaedro": (266, 206, 57, 20)}
     num = {"tetraedro": (4, 3), "cubo": (6, 4), "ottaedro": (8, 3), "dodecaedro": (12, 5), "icosaedro": (20, 3)}
     for nome, V in _solidi():
         cx, cy, u, g = centri[nome]
@@ -742,8 +743,8 @@ def cinque():
         W = [_gira(v, g) for v in V]
         F = facce_convesse(W)
         assert len(F) == num[nome][0] and all(len(f) == num[nome][1] for f in F)
-        p += [S.poliedro(W, F, "1"), text(cx, cy + 72, nome, "small")]
-    return svg(384, 276, p, "I cinque poliedri regolari: tetraedro, cubo, ottaedro, dodecaedro, icosaedro.")
+        p += [S.poliedro(W, F, "1"), text(cx, (62 if cy < 100 else 206) + 72, nome, "small")]
+    return svg(384, 286, p, "I cinque poliedri regolari: tetraedro, cubo, ottaedro, dodecaedro, icosaedro.")
 
 
 def tronco():
@@ -764,7 +765,7 @@ def tronco():
 
 
 def misto():
-    S = Spazio(40, 86, 190)
+    S = Spazio(40, 86, 152)
     O = (0, 0, 0)
     u, v, w = (2.2, 0.2, 0), (0.1, 3.6, 0), (-0.3, 1.1, 2.4)
     V = [piu(piu(per(i, u), v, j), w, k) for k in (0, 1) for j in (0, 1) for i in (0, 1)]
@@ -774,5 +775,5 @@ def misto():
     p = [punta("mi-1", "arrowhead1"), punta("mi-2", "arrowhead"), punta("mi-4", "arrowhead4"), punta("mi-3", "arrowhead3"), S.faccia(q[0], "b4"), S.poliedro(V, F, "0", extra=" lieve").replace('class="l0"', 'class="l0 fine"')]
     p += [S.vettore(O, (0, 0, 3.4), "mi-3", "l3"), S.vettore(O, u, "mi-1", "l1"), S.vettore(O, v, "mi-2", "l2"), S.vettore(O, w, "mi-4", "l4"), S.tratto(w, H, "l3 nas"), S.tratto(w, (0, 0, w[2]), "l0 nas"),
           S.retto((0, 0, w[2]), w[:2] + (0,), (0, 0, -1), 0.24)]
-    p += [S.nome(per(0.5, u), "u", -9, -3, "v t1"), S.nome(per(0.72, v), "v", 0, 16, "v t2"), S.nome(per(0.6, w), "w", 11, 5, "v t4"), S.nome((0, 0, 3.4), "u × v", -8, 6, "v t3", "end"), S.nome((w[0], w[1], 1.0), "h", 9, 6, "v t3")]
-    return svg(320, 262, p, "Un parallelepipedo obliquo costruito sui vettori u, v e w. L'altezza h è la proiezione di w sulla direzione di u per v.")
+    p += [S.nome(per(0.5, u), "u", -9, -3, "v t1"), S.nome(per(0.72, v), "v", 0, 16, "v t2"), S.nome(per(0.42, w), "w", 13, 6, "v t4"), S.nome((0, 0, 3.4), "u × v", -8, 6, "v t3", "end"), S.nome((w[0], w[1], 1.3), "h", 10, 6, "v t3")]
+    return svg(320, 224, p, "Un parallelepipedo obliquo costruito sui vettori u, v e w. L'altezza h è la proiezione di w sulla direzione di u per v.")

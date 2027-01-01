@@ -1,0 +1,27 @@
+{
+  "lingua": "en",
+  "figure": "sorgenti/parte-1/cap09/figure.py",
+  "uscita": "chapters/part-1",
+  "pagine": [
+    {
+      "file": "ch09-conics.html",
+      "titolo": "Chapter 9 Conics",
+      "pezzi": [
+        "01-famiglia-circonferenza.html",
+        "02-parabola.html",
+        "03-ellisse-iperbole.html",
+        "04-insieme.html",
+        "05-esercizi.html"
+      ],
+      "cerca": "Chapter 9 of a mathematics manual in English: circle, parabola, ellipse, hyperbola, loci, foci, directrices, asymptotes, tangents, linear fractional function. A study page that derives every equation from the geometric property, with figures, common mistakes, exercises with solutions to open, a summary sheet and a final test."
+    },
+    {
+      "file": "ch09-test-solutions.html",
+      "titolo": "Chapter 9 Test solutions",
+      "pezzi": [
+        "90-soluzioni.html"
+      ],
+      "cerca": "Solutions to the final test of Chapter 9, conics, of a mathematics manual in English. Twelve solved exercises, with the scoring and the section to review."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<section id="variabili">
+<h2><span class="n">3</span>Variabili aleatorie</h2>
+
+<h3><span class="n">3.1</span>Un numero che dipende dal caso</h3>
+<p>Spesso del risultato interessa solo un numero: la somma dei dadi, la vincita, quante teste. Una <strong>variabile aleatoria</strong> \(X\) è una regola che a ogni risultato associa un numero. È una funzione (Capitolo 10) da \(\Omega\) a \(\mathbb{R}\): con due dadi, alla coppia (2, 5) associa 7.</p>
+<p>La <strong>distribuzione</strong> di \(X\) dice quali valori prende e con quale probabilità. Per la somma di due dadi si ottiene raccogliendo per diagonali la tabella del paragrafo 2.1.</p>
+<figure>
+<!--FIG:dadi_isto-->
+<figcaption>La somma di due dadi. Ogni barra è una diagonale della tabella: 1 casella per il 2, 6 per il 7, 1 per il 12. Il triangolino segna la media, 7.</figcaption>
+</figure>
+<p>\(P(X = 7) = \frac{6}{36}\), e la somma di tutte le probabilità è 1, perché gli eventi «\(X = 2\)», «\(X = 3\)» e così via formano una partizione.</p>
+
+<h3><span class="n">3.2</span>Valore atteso</h3>
+<p>Alla roulette europea i numeri sono 37, da 0 a 36. Puntando 1 euro su un numero si guadagnano 35 euro se esce, e si perde l'euro se non esce. Conviene? Una partita sola non dice niente. Su 37 000 partite, però, il numero uscirà circa 1000 volte, e non uscirà circa 36 000. Il guadagno medio per partita è circa</p>
+\[ \frac{35 \cdot 1000 - 1 \cdot 36\,000}{37\,000} = 35 \cdot \frac{1}{37} - 1 \cdot \frac{36}{37} = -\frac{1}{37} \]
+<p>Il numero di partite si è semplificato. Resta ogni valore moltiplicato per la sua probabilità.</p>
+<div class="rule-box">
+  <p class="tag">Valore atteso</p>
+  \[ E(X) = \sum_{i} x_i \cdot P(X = x_i) \]
+  <p>È la media dei valori, pesata con le probabilità. Si chiama anche <strong>media</strong> di \(X\), e si indica con \(\mu\) (mi).</p>
+</div>
+<p>In media si perdono 2,7 centesimi per euro giocato. «Atteso» non vuol dire «che ci si aspetta di vedere»: \(-\frac{1}{37}\) non esce mai. Anche per un dado \(E(X) = \frac{1 + 2 + \ldots + 6}{6} = 3{,}5\), che non è una faccia.</p>
+<p>La proprietà più utile riguarda le somme. Per la somma di due dadi si potrebbero sommare undici prodotti, ma \(3{,}5 + 3{,}5 = 7\) è più rapido. È lecito?</p>
+<div class="rule-box">
+  <p class="tag">Linearità</p>
+  \[ \begin{aligned} E(aX + b) &= a \, E(X) + b \\ E(X + Y) &= E(X) + E(Y) \end{aligned} \]
+  <p>La seconda vale sempre, anche se \(X\) e \(Y\) non sono indipendenti.</p>
+</div>
+<p>Il motivo si vede sommando sui risultati invece che sui valori. Ogni risultato \(\omega\) contribuisce alla media con \(X(\omega) \cdot P(\omega)\): raggruppando i risultati che danno lo stesso valore si torna alla definizione. Allora</p>
+\[ \begin{aligned} E(X + Y) &= \sum_{\omega} (X(\omega) + Y(\omega)) \cdot P(\omega) \\ &= \sum_{\omega} X(\omega) P(\omega) + \sum_{\omega} Y(\omega) P(\omega) \end{aligned} \]
+<p>È la proprietà distributiva. Non è servito sapere come \(X\) e \(Y\) sono legate. La prima regola si ottiene allo stesso modo, ricordando che le probabilità hanno somma 1.</p>
+
+<h3><span class="n">3.3</span>Varianza</h3>
+<p>Alla roulette si può puntare 1 euro anche sul rosso. I numeri rossi sono 18: si guadagna 1 con probabilità \(\frac{18}{37}\), si perde 1 con probabilità \(\frac{19}{37}\). Il valore atteso è \(-\frac{1}{37}\), lo stesso di prima. Eppure le due giocate non si somigliano: con il rosso si vince o si perde poco e spesso, con il numero si perde quasi sempre e ogni tanto si vince molto. Serve un secondo numero, che misuri quanto i valori si allontanano dalla media.</p>
+<p>La prima idea è la media degli scarti \(X - \mu\). Non funziona: \(E(X - \mu) = E(X) - \mu = 0\) sempre, perché gli scarti positivi e negativi si compensano. Con il quadrato tutti gli scarti diventano positivi.</p>
+<div class="rule-box">
+  <p class="tag">Varianza e deviazione standard</p>
+  \[ \mathrm{Var}(X) = E\big((X - \mu)^2\big) = E(X^2) - \mu^2 \]
+  <p>La <strong>deviazione standard</strong> è \(\sigma = \sqrt{\mathrm{Var}(X)}\) (sigma): ha la stessa unità di misura di \(X\).</p>
+</div>
+<p>La seconda forma viene dal quadrato di un binomio e dalla linearità, dove \(\mu\) è un numero fisso:</p>
+\[ \begin{aligned} E(X^2 - 2\mu X + \mu^2) &= E(X^2) - 2\mu \cdot \mu + \mu^2 \\ &= E(X^2) - \mu^2 \end{aligned} \]
+<p>Per il rosso \(X^2\) vale sempre 1, e \(\sigma = \sqrt{1 - \frac{1}{37^2}} \approx 1{,}00\) euro. Per il numero \(E(X^2) = \frac{35^2 + 36}{37} = \frac{1261}{37}\), e \(\sigma \approx 5{,}84\) euro. Stessa media, rischio quasi sei volte maggiore.</p>
+<p>Anche il valore assoluto degli scarti li renderebbe positivi. Il quadrato è preferito perché si combina bene con le somme:</p>
+<div class="rule-box">
+  <p class="tag">Regole per la varianza</p>
+  \[ \mathrm{Var}(aX + b) = a^2 \, \mathrm{Var}(X) \]
+  <p>Se \(X\) e \(Y\) sono indipendenti:</p>
+  \[ \mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) \]
+</div>
+<p>La prima: aggiungere \(b\) sposta valori e media insieme, quindi gli scarti non cambiano; moltiplicare per \(a\) moltiplica gli scarti per \(a\), e i quadrati per \(a^2\).</p>
+<p>La seconda: chiamiamo \(U\) e \(V\) gli scarti di \(X\) e \(Y\) dalle loro medie. Lo scarto della somma è \(U + V\), e \((U + V)^2 = U^2 + 2UV + V^2\). In media i quadrati danno le due varianze. Resta il doppio prodotto. Due variabili sono <strong>indipendenti</strong> quando \(P(X = x \text{ e } Y = y) = P(X = x) \cdot P(Y = y)\) per tutti i valori. In quel caso la somma di tutti i prodotti \(u \cdot v\), pesati con le probabilità, si raccoglie come un rettangolo diviso in caselle:</p>
+\[ \begin{aligned} E(UV) &= \sum_{u, v} u v \cdot P(U = u) P(V = v) \\ &= \left( \sum_u u P(U = u) \right) \left( \sum_v v P(V = v) \right) \\ &= E(U) \cdot E(V) = 0 \cdot 0 = 0 \end{aligned} \]
+<p>Il doppio prodotto sparisce. L'indipendenza serve davvero: se \(Y = X\), la somma è \(2X\) e la varianza è \(4 \, \mathrm{Var}(X)\), non il doppio.</p>
+<p>Si sommano le varianze, non le deviazioni standard. Un dado ha varianza \(\frac{91}{6} - 3{,}5^2 = \frac{35}{12}\); la somma di due dadi ha \(\frac{35}{6}\), quindi \(\sigma\) diventa \(\sqrt{2}\) volte più grande, non il doppio.</p>
+
+<h3><span class="n">3.4</span>La distribuzione binomiale</h3>
+<p>Si lancia un dado 5 volte. Con quale probabilità escono esattamente due 6? Scriviamo S per «6» e N per «non 6». La sequenza SSNNN ha probabilità \(\left(\frac{1}{6}\right)^2 \left(\frac{5}{6}\right)^3\), perché i lanci sono indipendenti. Ma anche NSNSN ha due 6, e la stessa probabilità: gli stessi fattori in un altro ordine. Le sequenze con due S sono tante quante le scelte di 2 posti su 5:</p>
+\[ \binom{5}{2} \left(\frac{1}{6}\right)^2 \left(\frac{5}{6}\right)^3 = \frac{1250}{7776} \approx 0{,}161 \]
+<div class="rule-box">
+  <p class="tag">Distribuzione binomiale</p>
+  <p>In \(n\) prove indipendenti, ognuna con probabilità di successo \(p\), la probabilità di esattamente \(k\) successi è</p>
+  \[ P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k} \]
+</div>
+<p>Il nome viene dal binomio di Newton. Sommando su tutti i \(k\) si ottiene lo sviluppo di \((p + (1 - p))^n = 1^n = 1\), come deve essere.</p>
+<p>Media e varianza non richiedono conti con i fattoriali. Il numero di successi è una somma, \(X = X_1 + \ldots + X_n\), dove \(X_i\) vale 1 se la prova \(i\) riesce e 0 se non riesce. Per una prova \(E(X_i) = 1 \cdot p + 0 \cdot (1 - p) = p\). Poiché \(0^2 = 0\) e \(1^2 = 1\), anche \(E(X_i^2) = p\), e la varianza è \(p - p^2 = p(1 - p)\). Le prove sono indipendenti, quindi si sommano sia le medie sia le varianze:</p>
+<div class="rule-box">
+  <p class="tag">Media e varianza della binomiale</p>
+  \[ \mu = np, \qquad \sigma^2 = np(1 - p) \]
+</div>
+<p>In 180 lanci di un dado i 6 attesi sono 30, con \(\sigma = \sqrt{180 \cdot \frac{1}{6} \cdot \frac{5}{6}} = 5\). Le condizioni vanno controllate: numero di prove fissato prima, stessa \(p\) ogni volta, prove indipendenti. Estrarre palline senza rimetterle le viola.</p>
+
+<h3><span class="n">3.5</span>La curva a campana</h3>
+<p>Che forma ha la binomiale quando le prove sono molte? Contiamo i 6 in \(n\) lanci di un dado. Per confrontare istogrammi con medie diverse si usa la stessa unità per tutti: la distanza dalla media misurata in deviazioni standard.</p>
+\[ z = \frac{x - \mu}{\sigma} \]
+<p>\(z = 2\) significa «due deviazioni standard sopra la media».</p>
+<figure>
+<!--FIG:binomiali-->
+<figcaption>Numero di 6 in 6, 30 e 180 lanci. Le barre sono le probabilità vere, disegnate con area totale 1. Con 6 lanci la forma è storta, con 180 segue la curva rossa quasi ovunque.</figcaption>
+</figure>
+<p>La curva rossa è la stessa nei tre disegni. Si chiama <strong>curva normale</strong>, o gaussiana:</p>
+\[ f(z) = \frac{1}{\sqrt{2\pi}} \, e^{-z^2/2} \]
+<p>L'esponente spiega la forma: vale 0 al centro, dove \(f\) è massima; dipende da \(z^2\), quindi la curva è simmetrica; diventa molto negativo lontano, dove \(f\) scende quasi a zero. Il fattore davanti serve perché l'area totale sia 1.</p>
+<p>La stessa forma compare partendo da una moneta, da un dado truccato, e spesso anche quando si sommano quantità diverse, purché siano tante, indipendenti e nessuna domini sulle altre. Per questo errori di misura e stature ci si avvicinano.</p>
+<div class="note">
+  <p class="tag">Che cosa resta aperto</p>
+  <p>Qui la convergenza è stata mostrata con tre istogrammi, non dimostrata. È il <strong>teorema del limite centrale</strong>, che si dimostra nel corso di Probabilità, Parte IV. Anche il fatto che l'area sotto \(e^{-z^2/2}\) sia \(\sqrt{2\pi}\) richiede l'analisi del secondo anno.</p>
+</div>
+<p>Con una curva al posto delle barre la probabilità diventa un'<strong>area</strong>: la probabilità che \(z\) stia tra due valori è l'area sotto la curva tra quei valori. Un valore preciso ha probabilità zero, perché una striscia senza larghezza non ha area. Ha senso chiedere con quale probabilità una statura sta tra 174,5 e 175,5 cm, non se è <em>esattamente</em> 175.</p>
+<figure>
+<!--FIG:campana-->
+<figcaption>Aree sotto la curva: entro 1 deviazione standard circa il 68%, entro 2 il 95%, entro 3 il 99,7%.</figcaption>
+</figure>
+<p>Queste tre percentuali bastano per un giudizio rapido. Una moneta lanciata 400 volte dà 230 teste: è truccata? Per una moneta regolare \(\mu = 200\) e \(\sigma = \sqrt{400 \cdot \frac{1}{4}} = 10\), quindi \(z = 3\). Uno scarto così grande, in un verso o nell'altro, capita circa 3 volte su 1000. Non è una prova, ma un buon motivo per sospettare. Con 210 teste, \(z = 1\), non ci sarebbe niente da spiegare.</p>
+
+<h3><span class="n">3.6</span>Perché le frequenze si avvicinano alla probabilità</h3>
+<p>Nel paragrafo 2.7 la frequenza delle teste si stringeva intorno a \(\frac{1}{2}\). Ora si può dimostrare. In \(n\) prove la frequenza è \(F = \frac{X}{n}\), con \(X\) binomiale. Dalle regole della media e della varianza, con \(a = \frac{1}{n}\):</p>
+\[ E(F) = \frac{np}{n} = p, \qquad \mathrm{Var}(F) = \frac{np(1 - p)}{n^2} = \frac{p(1 - p)}{n} \]
+<p>La media è sempre \(p\), e la varianza si riduce al crescere di \(n\). La deviazione standard è proporzionale a \(\frac{1}{\sqrt{n}}\): per dimezzarla servono il quadruplo delle prove.</p>
+<p>Resta da dire che una varianza piccola costringe i valori a stare vicino alla media. Nella varianza di una variabile qualunque, conserviamo solo i valori lontani da \(\mu\) almeno \(d\). Gli altri termini non sono negativi, e toglierli non può far crescere la somma. Ognuno di quelli rimasti ha quadrato almeno \(d^2\). Quindi \(\mathrm{Var}(X) \geq d^2 \cdot P(|X - \mu| \geq d)\), cioè:</p>
+<div class="rule-box">
+  <p class="tag">Disuguaglianza di Čebyšëv</p>
+  \[ P(|X - \mu| \geq d) \leq \frac{\mathrm{Var}(X)}{d^2} \]
+</div>
+<p>Applicata alla frequenza, dice che \(P(|F - p| \geq d) \leq \frac{p(1 - p)}{n d^2}\). Per qualunque margine \(d\), anche piccolissimo, basta prendere \(n\) grande e la probabilità di sbagliare più di \(d\) diventa piccola quanto si vuole. È la legge dei grandi numeri.</p>
+<p>La disuguaglianza vale per ogni distribuzione, e per questo è prudente: con \(d = 2\sigma\) garantisce solo \(\frac{1}{4}\), mentre per la curva a campana fuori da \(2\sigma\) c'è circa il 5%.</p>
+</section>

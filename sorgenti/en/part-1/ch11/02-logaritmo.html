@@ -1,0 +1,121 @@
+<section id="logaritmo">
+<h2><span class="n">3</span>The logarithm</h2>
+
+<h3><span class="n">3.1</span>The inverse question</h3>
+<p>How many times do you have to multiply by 2, starting from 1, to reach 32? Five, because \(2^5 = 32\). And to reach 5? Twice is too few, because you are at 4, and three times is too many, because you are at 8. With real exponents the question still has an answer, and only one: the curve \(2^x\) passes exactly once through every positive height (1.3).</p>
+<figure>
+<!--FIG:due_letture-->
+<figcaption>The same curve read in two directions. In blue you start from the exponent and look for the value: that is the exponential. In green you start from the value and look for the exponent: that is the logarithm.</figcaption>
+</figure>
+<div class="rule-box">
+  <p class="tag">Definition</p>
+  \[ \log_a b = x \ \Leftrightarrow\ a^x = b \]
+  <p>The <strong>logarithm to base \(a\) of \(b\)</strong> is the exponent you must give to \(a\) to obtain \(b\). The number \(b\) is called the <strong>argument</strong>. The conditions are \(a > 0\), \(a \neq 1\), \(b > 0\).</p>
+</div>
+<p>A logarithm is an exponent. To compute it you read the question:</p>
+<ul>
+  <li>\(\log_2 32 = 5\): 2 raised to what power gives 32?</li>
+  <li>\(\log_3 \frac{1}{9} = -2\), because \(3^{-2} = \frac{1}{9}\).</li>
+  <li>\(\log_{25} 5 = \frac{1}{2}\), because \(\sqrt{25} = 5\).</li>
+  <li>\(\log_{1/2} 8 = -3\), because \(\left(\frac{1}{2}\right)^{-3} = 2^3\).</li>
+</ul>
+<p><strong>The conditions.</strong> A positive base raised to any exponent gives a positive number (1.3). So “2 to what power gives \(-8\)?” has no answer: \(2^{-3}\) is \(\frac{1}{8}\), not \(-8\). The argument must be positive. The result, instead, is an exponent, and it can be negative or zero: \(\log_2 \frac{1}{256} = -8\). Base 1 is excluded because its powers are always 1.</p>
+<p>From the definition, with no further computation:</p>
+\[ \begin{aligned} \log_a 1 &= 0 & \log_a a &= 1 \\ \log_a(a^x) &= x & a^{\log_a b} &= b \end{aligned} \]
+<p>The last one looks complicated and says only one thing: the exponent that turns \(a\) into \(b\), placed on top of \(a\), gives \(b\).</p>
+<p><strong>Notation.</strong> The logarithm to base \(e\) is called the <strong>natural logarithm</strong> and is written \(\ln\): \(\ln b = \log_e b\). For other bases the base is always written here. Outside this manual “log” with no base can mean different things: base 10 on calculators, base \(e\) in many university texts and in programming languages.</p>
+<p><strong>How it is computed.</strong> By squeezing. \(2^9 = 512\) and \(2^{10} = 1024\), so \(\log_2 1000\) is between 9 and 10. \(2^{9.96} \approx 996.0\) and \(2^{9.97} \approx 1002.9\), so it is between 9.96 and 9.97. A calculator uses faster methods, but it answers the same question. The result is almost never a fraction; for \(\log_2 3\) the proof is in Chapter 20, section 2.4.</p>
+
+<h3><span class="n">3.2</span>Graph and domain</h3>
+<p>\(\log_a x\) is the inverse function of \(a^x\): each undoes what the other does (Chapter 10, section 5.2). If \((3, 8)\) is on the graph of \(2^x\), then \((8, 3)\) is on the graph of \(\log_2 x\). Swapping the coordinates means reflecting in the line \(y = x\).</p>
+<figure>
+<!--FIG:specchio-->
+<figcaption>\(2^x\) and \(\log_2 x\), each the reflection of the other. The pairs of points have their coordinates swapped.</figcaption>
+</figure>
+<p>Every property of the logarithm is a property of the exponential with the axes swapped:</p>
+<div class="scroll">
+<table>
+  <tr><th></th><th>\(a^x\)</th><th>\(\log_a x\)</th></tr>
+  <tr><th>domain</th><td>\(\mathbb{R}\)</td><td>\((0, +\infty)\)</td></tr>
+  <tr><th>range</th><td>\((0, +\infty)\)</td><td>\(\mathbb{R}\)</td></tr>
+  <tr><th>passes through</th><td>\((0, 1)\), \((1, a)\)</td><td>\((1, 0)\), \((a, 1)\)</td></tr>
+  <tr><th>asymptote</th><td>\(x\)-axis</td><td>\(y\)-axis</td></tr>
+  <tr><th>\(a > 1\)</th><td>increasing</td><td>increasing</td></tr>
+  <tr><th>\(0 &lt; a &lt; 1\)</th><td>decreasing</td><td>decreasing</td></tr>
+</table>
+</div>
+<p>So the logarithm is injective too, for every base: for positive numbers, \(\log_a x_1 = \log_a x_2 \Leftrightarrow x_1 = x_2\).</p>
+<p><strong>The sign.</strong> With \(a > 1\) the logarithm is positive for \(x > 1\) and negative for \(0 &lt; x &lt; 1\). You get to a number smaller than 1 by dividing, that is with a negative exponent.</p>
+<p><strong>The slowness.</strong> For \(\log_2 x\) to increase by 1, \(x\) must double. Drawn on a sheet with a unit of 1 cm, to climb 40 cm the graph has to go \(2^{40}\) cm to the right, about 11 million kilometers. It is the folded paper of section 1.1, seen from the other side. Yet there is no ceiling: to pass the height \(M\) it is enough to take \(x > 2^M\).</p>
+<p><strong>Bases less than 1.</strong> \(y = \log_{1/2} x\) means \(\left(\frac{1}{2}\right)^y = x\), that is \(2^{-y} = x\), that is \(-y = \log_2 x\). So \(\log_{1/2} x = -\log_2 x\): the same graph, turned upside down.</p>
+
+<h3><span class="n">3.3</span>The properties come from those of powers</h3>
+<p>What is \(\log_2(8 \cdot 32)\)? To reach 8 you multiply by 2 three times. From 8, to reach \(8 \cdot 32\), you multiply five more times. In all \(3 + 5\) times:</p>
+\[ 8 \cdot 32 = 2^3 \cdot 2^5 = 2^{3 + 5} \]
+<p>With letters it is the same argument. Call \(x = \log_a b\) and \(y = \log_a c\). By definition \(b = a^x\) and \(c = a^y\). Then</p>
+\[ b \cdot c = a^x \cdot a^y = a^{x + y} \]
+<p>The exponent you must give to \(a\) to obtain \(bc\) is \(x + y\). But that exponent is called \(\log_a(bc)\). So \(\log_a(bc) = \log_a b + \log_a c\).</p>
+<p>The other two arise in the same way. \(\log_2 \frac{32}{8}\) takes away three of the five multiplications: \(5 - 3\). \(\log_2(8^4)\) repeats a group of three four times: \(4 \cdot 3\). With letters:</p>
+\[ \frac{b}{c} = \frac{a^x}{a^y} = a^{x - y} \qquad b^r = (a^x)^r = a^{rx} \]
+<div class="rule-box">
+  <p class="tag">Properties of logarithms</p>
+  <p>For positive \(b\) and \(c\) and any real \(r\):</p>
+  \[ \begin{aligned} \log_a(bc) &= \log_a b + \log_a c \\ \log_a \frac{b}{c} &= \log_a b - \log_a c \\ \log_a(b^r) &= r \cdot \log_a b \end{aligned} \]
+  <p>Special cases of the third: \(\log_a \frac{1}{b} = -\log_a b\) with \(r = -1\), and \(\log_a \sqrt[n]{b} = \frac{1}{n} \log_a b\) with \(r = \frac{1}{n}\).</p>
+</div>
+<p class="idea">When you multiply two powers, the exponents add. The logarithm <em>is</em> the exponent: that is why it turns products into sums.</p>
+<p>You can even multiply with a ruler. On the scale below each number \(b\) is written at distance \(\log_{10} b\) from the start.</p>
+<figure>
+<!--FIG:regolo-->
+<figcaption>If you lay end to end the segment that reaches 2 and the one that reaches 3, you end up at 6. The lengths add, the numbers multiply.</figcaption>
+</figure>
+<p>This was the slide rule. And for three and a half centuries, before calculators, products of numbers with many digits were done with tables: you looked up two logarithms, added them, and searched for the matching number.</p>
+<p>A few values are enough to get many. From \(\log_{10} 2 \approx 0.3010\) and \(\log_{10} 3 \approx 0.4771\):</p>
+\[ \begin{aligned} \log_{10} 6 &\approx 0.3010 + 0.4771 = 0.7781 \\ \log_{10} 5 &= 1 - \log_{10} 2 \approx 0.6990 \\ \log_{10} 72 &= \log_{10}(2^3 \cdot 3^2) \approx 1.8572 \end{aligned} \]
+<p><strong>How many digits a number has.</strong> The integers with 4 digits go from \(10^3\) to \(10^4\), excluding the last: their \(\log_{10}\) has integer part 3. So the number of digits is the integer part of the logarithm, plus 1. For \(2^{100}\) we have \(100 \cdot 0.30103 = 30.103\): 31 digits. The number is \(10^{30} \cdot 10^{0.103}\), about \(1.27 \cdot 10^{30}\).</p>
+<p><strong>For sums there is nothing.</strong> \(\log_2(8 + 8) = \log_2 16 = 4\), while \(\log_2 8 + \log_2 8 = 6\). It could not be otherwise: there is no rule for \(a^x + a^y\) either (Chapter 0, section 4.1).</p>
+<p><strong>With letters the sign matters.</strong> \(\log_2(x^2)\) exists for every \(x \neq 0\); \(2\log_2 x\) only for \(x > 0\). Since \(x^2 = |x|^2\), the form that is always right is \(\log_2(x^2) = 2\log_2 |x|\). In the same way \(\log_2(x(x - 3))\) exists also when both factors are negative, \(\log_2 x + \log_2(x - 3)\) does not. Applying a property can change the domain, and in equations this will have consequences (4.4).</p>
+
+<h3><span class="n">3.4</span>Changing base</h3>
+<p>A calculator has two keys, one for \(\ln\) and one for \(\log_{10}\). For \(\log_2 1000\) you go back to the definition: it is the number \(x\) for which \(2^x = 1000\). The two sides are the same number, so they have the same base-10 logarithm:</p>
+\[ \begin{aligned} \log_{10}(2^x) &= \log_{10} 1000 \\ x \cdot \log_{10} 2 &= 3 \\ x &= \frac{3}{\log_{10} 2} \approx 9.966 \end{aligned} \]
+<p>With letters, from \(a^x = b\) you get \(x \cdot \log_c a = \log_c b\), and you can divide because \(\log_c a \neq 0\), since \(a \neq 1\).</p>
+<div class="rule-box">
+  <p class="tag">Change of base</p>
+  \[ \log_a b = \frac{\log_c b}{\log_c a} \]
+  <p>The new base \(c\) is chosen freely.</p>
+</div>
+<figure>
+<!--FIG:due_unita-->
+<figcaption>The road from 1 to 1000, measured in “times 2” steps (above) and in “times 10” steps (below). Three big steps are almost ten small steps.</figcaption>
+</figure>
+<p>The figure tells what is going on. \(\log_2\) counts the “times 2” steps, \(\log_{10}\) counts the “times 10” steps, and the road is the same. One “times 10” step is worth \(\log_2 10 \approx 3.32\) “times 2” steps, so \(\log_2 b = 3.32 \cdot \log_{10} b\). <strong>Changing base is changing the unit of measurement.</strong> The graphs of logarithms are all the same graph, stretched vertically.</p>
+<p>Three convenient cases, with \(c\) well chosen:</p>
+<ul>
+  <li>with \(c = b\): \(\log_a b = \frac{1}{\log_b a}\);</li>
+  <li>with \(c = a\) and base \(\frac{1}{a}\): \(\log_{1/a} b = \frac{\log_a b}{-1} = -\log_a b\);</li>
+  <li>with \(c = a\) and base \(a^n\): \(\log_{a^n} b = \frac{1}{n}\log_a b\). For example \(\log_8 32 = \frac{1}{3} \log_2 32 = \frac{5}{3}\).</li>
+</ul>
+<p><strong>All exponentials in base \(e\).</strong> Since \(a = e^{\ln a}\), we have</p>
+\[ a^x = \left(e^{\ln a}\right)^x = e^{x \ln a} \]
+<p>For example \(2^x \approx e^{0.693x}\). In place of \(C \cdot a^t\) you can always write \(C \cdot e^{kt}\), with \(k = \ln a\): positive if the quantity grows, negative if it decreases. This is the form found in physics books and in Chapters 17 and 18.</p>
+<p>This explains the numbers 0.693 and 1.099 of section 2.2: they are \(\ln 2\) and \(\ln 3\). Indeed, with \(k = \ln 2\),</p>
+\[ \frac{2^h - 1}{h} = \frac{e^{kh} - 1}{h} = k \cdot \frac{e^{kh} - 1}{kh} \]
+<p>and for small \(h\) the last fraction is close to 1. The slope of \(a^x\) at the origin is \(\ln a\).</p>
+
+<h3><span class="n">3.5</span>Logarithmic scales</h3>
+<p>A bacterium is about 2 thousandths of a millimeter long, an ant 5 mm, a person 1.7 m. Everest is 8849 m high, the Earth has a diameter of about 12,742 km. Can they all be put on the same line?</p>
+<figure>
+<!--FIG:scale-->
+<figcaption>Above, an ordinary scale in millions of meters: four points out of five fall on zero. Below, a logarithmic scale: each tick is 10 times the one before.</figcaption>
+</figure>
+<p>On a <strong>logarithmic scale</strong> you mark, in place of the number, its logarithm. Equal distances correspond to equal <em>ratios</em>, not to equal differences. There is no zero: no power of 10 gets there.</p>
+<p>Some quantities are measured directly in this way:</p>
+<ul>
+  <li><strong>Decibels.</strong> The level of a sound of intensity \(I\) is \(10 \log_{10} \frac{I}{I_0}\), where \(I_0\) is a reference intensity, close to the faintest one that can be heard. Multiplying the intensity by 10 adds 10 decibels. Doubling it adds \(10 \log_{10} 2 \approx 3\): two 70 dB vacuum cleaners together make 73, not 140.</li>
+  <li><strong>pH.</strong> It is \(-\log_{10}\) of the concentration of hydrogen ions, in moles per liter. One point <em>less</em> means a concentration 10 times higher.</li>
+  <li><strong>Earthquake magnitude.</strong> One point more corresponds to an energy \(10^{1.5} \approx 32\) times larger; two points, 1000 times.</li>
+</ul>
+<p>In all three cases adding on the scale means multiplying in reality. A magnitude 8 is not “twice” a magnitude 4: the energy is \(10^6\) times larger.</p>
+<p>In graphs a logarithmic scale on the vertical axis turns an exponential into a straight line: equal horizontal steps correspond to equal factors, that is to equal vertical distances. Section 6.3 uses this fact to recognize a law from data.</p>
+</section>

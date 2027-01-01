@@ -1,0 +1,136 @@
+<p class="eyebrow">Manuale di Matematica · Parte I · Capitolo 17</p>
+<h1>Derivate</h1>
+
+<p class="lead">Il contachilometri dice dove sei, il tachimetro dice quanto in fretta stai cambiando posto. La derivata è il tachimetro di una funzione: in ogni punto dice quanto in fretta cambia il valore. Si ottiene da una divisione, e le regole che a scuola sono un elenco nascono tutte dal guardare che cosa succede a quella divisione.</p>
+
+<section id="a-cosa-serve">
+<h2>A cosa serve</h2>
+<p>Nel Capitolo 10 (1.1 e 2.3) una scatola ricavata da un foglio quadrato ha volume \(V(x) = x(12 - 2x)^2\), e il taglio migliore, \(x = 2\), è stato indovinato da una tabella. Con un'altra scatola bisognerebbe rifare la tabella e sperare che il numero sia intero. Serve un modo per <em>calcolare</em> dove una funzione smette di salire e comincia a scendere.</p>
+<p>In quel punto il grafico non sale e non scende: la sua pendenza è zero. Il problema diventa dare una pendenza a una curva, punto per punto. È lo stesso problema di dare una velocità a un istante. Risolto quello, si sa dove una funzione cresce, dove ha massimi e minimi, come si piega, quante volte vale zero, e si può sostituire una funzione difficile con una retta che le somiglia.</p>
+<p>Dove si usa dopo: l'integrale (Capitolo 18) è l'operazione inversa, e si calcola leggendo al contrario le regole di questo capitolo; le equazioni differenziali legano una funzione alla sua derivata; Analisi 1, nella Parte III, riprende tutto con le dimostrazioni complete; la fisica è scritta quasi per intero con le derivate.</p>
+</section>
+
+<section id="prerequisiti">
+<h2>Prerequisiti</h2>
+<p>Dal <a href="{{CAP16}}">Capitolo 16</a> servono i limiti (2.1 e 2.6), i limiti notevoli di \(\frac{\sin x}{x}\) e di \(e\) (3.5 e 3.6) e la continuità (parte 4). Dal <a href="{{CAP8}}">Capitolo 8</a> la pendenza di una retta (2.1) e la retta per un punto (2.4). Dal <a href="{{CAP10}}">Capitolo 10</a> crescita, massimi e minimi (2.2 e 2.3), composizione (4.4) e funzione inversa (parte 5). Servono poi i Capitoli <a href="{{CAP11}}">11</a> e <a href="{{CAP12}}">12</a>. Ora cinque domande. Conta il perché.</p>
+<ol>
+  <li>In un istante un'auto percorre zero metri in zero secondi. Perché ha senso dire che in quell'istante va a 90 km/h?</li>
+  <li>La derivata di \(x^3\) è \(3x^2\). Da dove viene il 3?</li>
+  <li>Perché la derivata di un prodotto non è il prodotto delle derivate?</li>
+  <li>Perché in un punto di massimo la derivata vale zero? Quando non è vero?</li>
+  <li>\(\frac{1}{x}\) ha derivata negativa in tutto il suo dominio. Perché non si può dire che è decrescente in tutto il suo dominio?</li>
+</ol>
+<p>Se sai rispondere a tutte e cinque con un motivo, vai alla <a href="#verifica">verifica finale</a>. Le risposte sono, nell'ordine, nei paragrafi 1.1, 2.2, 2.3, 3.1 e 3.3.</p>
+</section>
+
+<section id="indice">
+<h2>In questo capitolo</h2>
+<ol class="toc">
+  <li><a href="#definizione">L'idea</a></li>
+  <li><a href="#regole">Le regole</a></li>
+  <li><a href="#teoremi">Che cosa dice la derivata</a></li>
+  <li><a href="#studio">Studio di funzione</a></li>
+  <li><a href="#problemi">Problemi</a></li>
+  <li><a href="#errori">Errori tipici</a></li>
+  <li><a href="#esercizi">Esercizi</a></li>
+  <li><a href="#scheda">Scheda di sintesi</a></li>
+  <li><a href="#verifica">Verifica finale</a></li>
+</ol>
+</section>
+
+<section id="definizione">
+<h2><span class="n">1</span>L'idea</h2>
+
+<h3><span class="n">1.1</span>La velocità in un istante</h3>
+<p>Un sasso lasciato cadere percorre in \(t\) secondi circa \(s(t) = 5t^2\) metri (il coefficiente vero è 4,9). Quanto va veloce <em>esattamente</em> dopo 2 secondi?</p>
+<p>La velocità è spazio diviso tempo. Ma in un istante il tempo trascorso è zero, e lo spazio pure: \(\frac{0}{0}\) non è un numero. Si può però calcolare la velocità media su un intervallo che parte da 2 e dura \(h\) secondi:</p>
+\[ \begin{aligned} \frac{s(2 + h) - s(2)}{h} &= \frac{5(4 + 4h + h^2) - 20}{h} \\ &= \frac{20h + 5h^2}{h} = 20 + 5h \end{aligned} \]
+<div class="scroll">
+<table>
+  <tr><th>\(h\) (secondi)</th><td>1</td><td>0,1</td><td>0,01</td><td>−0,01</td><td>−0,1</td></tr>
+  <tr><th>velocità media (m/s)</th><td>25</td><td>20,5</td><td>20,05</td><td>19,95</td><td>19,5</td></tr>
+</table>
+</div>
+<p>Con \(h\) negativo l'intervallo finisce a 2 invece di cominciare da lì. Dalle due parti le medie si stringono intorno a 20, e a nessun altro numero. Se il tachimetro del sasso segnasse 20,3 sbaglierebbe: per \(h\) abbastanza piccolo tutte le medie sono più vicine a 20 di così.</p>
+<p class="idea">La velocità in un istante non è uno spazio diviso un tempo. È il limite a cui tendono le velocità medie quando l'intervallo si accorcia.</p>
+<p>Per \(h = 0\) il rapporto continua a non esistere, e non serve che esista: un limite guarda solo i valori <em>vicini</em> (Capitolo 16, paragrafo 2.1). È per questo che si è potuto semplificare \(h\), che vicino a zero non è mai zero.</p>
+
+<h3><span class="n">1.2</span>La pendenza di una curva</h3>
+<p>Una retta ha una pendenza sola: dislivello diviso avanzamento, tra due punti qualsiasi. Una curva cambia pendenza di continuo, e con un punto solo la divisione non si può fare. Con due sì: è la pendenza della corda, cioè la variazione media del Capitolo 10 (2.2). Poi si fa scivolare il secondo punto verso il primo.</p>
+<figure>
+<!--FIG:corde-->
+<figcaption>\(y = \frac{x^2}{4}\), punto \(P(2, 1)\). Le rette per \(P\) e per \(Q_1\), \(Q_2\), \(Q_3\) (rosse) hanno pendenza 1,75, 1,5 e 1,25, e ruotano verso la retta gialla, di pendenza 1.</figcaption>
+</figure>
+<p>In formule: se \(Q\) ha ascissa \(2 + h\), la corda ha pendenza</p>
+\[ \frac{\frac{(2 + h)^2}{4} - 1}{h} = \frac{4h + h^2}{4h} = 1 + \frac{h}{4} \]
+<p>e per \(h \to 0\) il limite è 1. È lo stesso conto del sasso: la velocità media è la pendenza di una corda nel grafico dello spazio, la velocità istantanea è la pendenza della curva.</p>
+<div class="rule-box">
+  <p class="tag">Retta tangente</p>
+  <p>La tangente a un grafico nel punto \(P\) è la retta per \(P\) che ha per pendenza il limite delle pendenze delle corde \(PQ\), quando \(Q\) si avvicina a \(P\) da una parte e dall'altra.</p>
+</div>
+<p>Che cosa ha di speciale quella retta si capisce ingrandendo.</p>
+<figure class="wide">
+<!--FIG:zoom-->
+<figcaption>Lo stesso punto \(P\) visto sempre più da vicino: ogni riquadro è l'ingrandimento del quadratino del precedente. La curva diventa indistinguibile dalla sua tangente.</figcaption>
+</figure>
+<p>La distanza verticale tra curva e tangente, a \(h\) da \(P\), è \(\frac{h^2}{4}\). Quando \(h\) diventa dieci volte più piccolo, il riquadro si riduce di dieci volte e la distanza di cento. Una retta per \(P\) con un'altra pendenza si stacca invece in proporzione ad \(h\), e nell'ingrandimento resta staccata.</p>
+<p>«Retta che tocca in un punto solo» non è la definizione giusta. La tangente a \(y = x^3\) in \((1, 1)\) è \(y = 3x - 2\), e incontra la curva anche in \((-2, -8)\), perché</p>
+\[ x^3 - (3x - 2) = (x - 1)^2(x + 2) \]
+<p>Conta che cosa succede <em>vicino</em> al punto. Il fattore \((x - 1)^2\) è il segno della tangenza: due intersezioni fuse in 1. È la definizione di tangente usata per le coniche (Capitolo 9, paragrafo 3.4), e dà le stesse rette: il perché è nel paragrafo 2.10.</p>
+
+<h3><span class="n">1.3</span>La definizione, e i primi calcoli</h3>
+<div class="rule-box">
+  <p class="tag">Derivata</p>
+  <p>La <strong>derivata</strong> di \(f\) in \(x\) è il numero</p>
+  \[ f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} \]
+  <p>se questo limite esiste ed è un numero; allora \(f\) si dice <strong>derivabile</strong> in \(x\). La frazione si chiama <strong>rapporto incrementale</strong>.</p>
+  <p>La tangente nel punto di ascissa \(x_0\) è \(y = f(x_0) + f'(x_0)(x - x_0)\).</p>
+</div>
+<p>L'equazione della tangente è la retta per un punto con pendenza data (Capitolo 8, paragrafo 2.4). Il calcolo segue sempre lo stesso schema: il rapporto parte come \(\frac{0}{0}\), si trasforma finché \(h\) al denominatore si semplifica, e solo allora si passa al limite.</p>
+<p><strong>Il trinomio \(ax^2 + bx + c\).</strong></p>
+\[ \begin{aligned} & \frac{a(x + h)^2 + b(x + h) + c - ax^2 - bx - c}{h} \\ &= \frac{2axh + ah^2 + bh}{h} = 2ax + ah + b \end{aligned} \]
+<p>Il limite è \(2ax + b\), la pendenza trovata nel Capitolo 9 con il discriminante. Dentro ci sono tre casi: \(x^2\) ha derivata \(2x\) (in 3 vale 6, come suggeriva \(6 + h\) nel Capitolo 3, 2.4); la retta \(mx + q\) ha derivata \(m\), ovunque; una costante ha derivata 0.</p>
+<p><strong>\(\frac{1}{x}\).</strong> Il rapporto è stato semplificato nel Capitolo 3 (3.6):</p>
+\[ \frac{\frac{1}{x + h} - \frac{1}{x}}{h} = -\frac{1}{x(x + h)} \ \to\ -\frac{1}{x^2} \]
+<p>È sempre negativa: \(\frac{1}{x}\) scende dappertutto, ripida vicino a zero e quasi piatta lontano.</p>
+<p><strong>\(\sqrt{x}\), con \(x > 0\).</strong> Al numeratore c'è una differenza di radici, e si moltiplica sopra e sotto per la somma (Capitolo 5, paragrafo 4.2):</p>
+\[ \begin{aligned} \frac{\sqrt{x + h} - \sqrt{x}}{h} &= \frac{(x + h) - x}{h\left(\sqrt{x + h} + \sqrt{x}\right)} \\ &= \frac{1}{\sqrt{x + h} + \sqrt{x}} \ \to\ \frac{1}{2\sqrt{x}} \end{aligned} \]
+<p>L'ultimo passaggio usa la continuità della radice: \(\sqrt{x + h} \to \sqrt{x}\).</p>
+<p>Lo stesso limite si può scrivere chiamando \(x\) il punto mobile e \(x_0\) quello fisso, cioè ponendo \(h = x - x_0\):</p>
+\[ f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} \]
+<p>A volte è più comodo, perché il numeratore si scompone. Si ritrova così la variazione media di \(x^3 - 3x\), che nel Capitolo 10 (2.2) è risultata \(a^2 + ab + b^2 - 3\): facendo tendere \(b\) ad \(a\) diventa \(3a^2 - 3\).</p>
+
+<h3><span class="n">1.4</span>La derivata è una funzione</h3>
+<p>Cambiando punto cambia la pendenza. A ogni \(x\) corrisponde un numero \(f'(x)\), quindi \(f'\) è una funzione, e ha il suo grafico. Si costruisce misurando pendenze.</p>
+<figure>
+<!--FIG:due_piani-->
+<figcaption>Sopra \(f(x) = x^3 - 3x\) con alcune tangenti; sotto, in verde, \(f'(x) = 3x^2 - 3\). L'<em>altezza</em> del grafico di sotto è la <em>pendenza</em> di quello di sopra, sulla stessa verticale.</figcaption>
+</figure>
+<p>Nei due punti in cui la curva blu ha tangente orizzontale la verde taglia l'asse. Dove la blu scende, la verde è sotto l'asse. In 0 la discesa è la più ripida, \(-3\), e la verde ha il suo punto più basso. Spostando la curva blu in alto o in basso, la verde non cambia: aggiungere una costante non cambia le pendenze. Quindi \(f'\) non basta per ricostruire \(f\), manca l'altezza di partenza. Se ne riparla nel Capitolo 18 (2.4).</p>
+<p><strong>Notazioni.</strong> \(f'(x)\) si legge «effe primo di x». Un'altra scrittura, dovuta a Leibniz, è</p>
+\[ \frac{df}{dx} \qquad \text{oppure} \qquad \frac{d}{dx}\left(x^3 - 3x\right) \]
+<p>Ricorda da dove viene, una variazione divisa per una variazione, ma è un simbolo unico: il limite è già stato fatto. Per calcolo breve si scrive anche \((x^3 - 3x)' = 3x^2 - 3\).</p>
+<p><strong>Unità di misura.</strong> Un limite di rapporti ha l'unità dei rapporti. Se \(s\) è in metri e \(t\) in secondi, \(s'\) è in metri al secondo. Se \(C(q)\) è il costo in euro di \(q\) chilogrammi, \(C'\) è in euro al chilogrammo: è il costo del prossimo chilogrammo, quasi.</p>
+<p><strong>Derivata seconda.</strong> \(f'\) è una funzione, e si può derivare di nuovo. \(f''\) dice come cambia la pendenza. Se \(s\) è una posizione, \(s'\) è la velocità e \(s''\) l'accelerazione. Per il sasso \(s' = 10t\) e \(s'' = 10\): ogni secondo la velocità aumenta di 10 m/s.</p>
+
+<h3><span class="n">1.5</span>Dove la derivata non c'è</h3>
+<p>Il limite può non esistere. Ci sono tre modi, e nel grafico sono ben riconoscibili.</p>
+<figure class="wide">
+<!--FIG:non_derivabili-->
+<figcaption>Un angolo, una tangente verticale, una cuspide, tutti nel punto 0. In tutti e tre i casi la funzione è continua.</figcaption>
+</figure>
+<ul>
+  <li><strong>Angolo.</strong> Per \(|x|\) in 0 il rapporto è \(\frac{|h|}{h}\), che vale 1 per \(h > 0\) e \(-1\) per \(h &lt; 0\). I due limiti laterali, detti <strong>derivata destra</strong> e <strong>derivata sinistra</strong>, sono diversi. Ingrandendo, l'angolo resta un angolo.</li>
+  <li><strong>Tangente verticale.</strong> Per \(\sqrt[3]{x}\) in 0 il rapporto è \(\frac{\sqrt[3]{h}}{h} = \frac{1}{\sqrt[3]{h^2}}\), che tende a \(+\infty\) dalle due parti. Le corde tendono alla posizione verticale, e una retta verticale non ha pendenza.</li>
+  <li><strong>Cuspide.</strong> Per \(\sqrt{|x|}\) in 0 il rapporto tende a \(+\infty\) da destra e a \(-\infty\) da sinistra.</li>
+</ul>
+<p>C'è un quarto modo: un salto. Se la funzione non è continua in un punto, lì non è derivabile.</p>
+<div class="rule-box">
+  <p class="tag">Derivabile, quindi continua</p>
+  <p>Se \(f\) è derivabile in \(x\), allora \(f\) è continua in \(x\). Il viceversa è falso.</p>
+</div>
+<p>Il motivo è una moltiplicazione. Per \(h \neq 0\)</p>
+\[ f(x + h) - f(x) = \frac{f(x + h) - f(x)}{h} \cdot h \]
+<p>Il primo fattore tende a \(f'(x)\), che è un numero; il secondo tende a 0. Il prodotto tende a 0, cioè \(f(x + h) \to f(x)\): è la continuità. Detto altrimenti, una frazione con il denominatore che va a zero può avere un limite finito solo se va a zero anche il numeratore.</p>
+<p>Il viceversa è smentito da \(|x|\). Le funzioni che si scrivono con le formule solite hanno al massimo qualche punto isolato senza derivata. Esistono però funzioni continue che non sono derivabili in <em>nessun</em> punto, fatte solo di angoli a ogni ingrandimento: se ne costruisce una in Analisi, nella Parte III.</p>
+</section>
