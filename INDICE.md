@@ -30,6 +30,7 @@ Capitoli pronti:
 - Capitolo 8, Piano cartesiano e retta: [capitoli/parte-1/cap08-piano-cartesiano-e-retta.html](capitoli/parte-1/cap08-piano-cartesiano-e-retta.html) (soluzioni della verifica: [capitoli/parte-1/cap08-soluzioni-verifica.html](capitoli/parte-1/cap08-soluzioni-verifica.html))
 - Capitolo 9, Coniche: [capitoli/parte-1/cap09-coniche.html](capitoli/parte-1/cap09-coniche.html) (soluzioni della verifica: [capitoli/parte-1/cap09-soluzioni-verifica.html](capitoli/parte-1/cap09-soluzioni-verifica.html))
 - Capitolo 10, Funzioni: [capitoli/parte-1/cap10-funzioni.html](capitoli/parte-1/cap10-funzioni.html) (soluzioni della verifica: [capitoli/parte-1/cap10-soluzioni-verifica.html](capitoli/parte-1/cap10-soluzioni-verifica.html))
+- Capitolo 11, Esponenziali e logaritmi: [capitoli/parte-1/cap11-esponenziali-e-logaritmi.html](capitoli/parte-1/cap11-esponenziali-e-logaritmi.html) (soluzioni della verifica: [capitoli/parte-1/cap11-soluzioni-verifica.html](capitoli/parte-1/cap11-soluzioni-verifica.html))
 - Capitolo 13, Numeri complessi: [capitoli/parte-1/cap13-numeri-complessi.html](capitoli/parte-1/cap13-numeri-complessi.html) (soluzioni della verifica: [capitoli/parte-1/cap13-soluzioni-verifica.html](capitoli/parte-1/cap13-soluzioni-verifica.html))
 
 <!-- /capitoli -->

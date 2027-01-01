@@ -325,6 +325,7 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 **2 Il numero e**
 - 2.1 Capitalizzare sempre più spesso
 - 2.2 Perché questa base è speciale (pendenza 1 nell'origine: anticipo, dimostrazione nei Capitoli 16 e 17)
+- 2.3 Un tasso qualsiasi (\(C e^{rt}\), \(e^x \geq 1 + x\))
 
 **3 Il logaritmo**
 - 3.1 La domanda inversa
@@ -338,6 +339,7 @@ La pagina `prove/formula-secondo-grado.html` è già stata approvata dal lettore
 - 4.2 Basi diverse: prendere il logaritmo
 - 4.3 Sostituzioni
 - 4.4 Equazioni logaritmiche, e le condizioni
+- 4.5 Quando non c'è una formula
 
 **5 Disequazioni**
 - 5.1 Esponenziali: quando il verso cambia

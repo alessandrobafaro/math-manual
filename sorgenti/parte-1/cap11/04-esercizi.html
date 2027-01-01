@@ -1,0 +1,391 @@
+<section id="errori">
+<h2><span class="n">7</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Spezzare il logaritmo di una somma</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\ln(x + 3) = \ln x + \ln 3\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\ln(x + 3)\) resta com'è. È \(\ln(3x)\) che fa \(\ln x + \ln 3\).</p>
+    <p class="why">Come accorgersene: con \(x = 1\) a sinistra c'è \(\ln 4\), a destra \(\ln 3\).</p>
+  </div>
+  <div class="err">
+    <h3>Confondere il quoziente dei logaritmi con il logaritmo del quoziente</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{\log_2 32}{\log_2 8} = \log_2 4 = 2\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{\log_2 32}{\log_2 8} = \dfrac{5}{3}\), cioè \(\log_8 32\). Invece \(\log_2 \dfrac{32}{8} = 5 - 3 = 2\).</p>
+    <p class="why">Come accorgersene: un quoziente <em>dentro</em> diventa una differenza; un quoziente <em>fuori</em> è un cambiamento di base.</p>
+  </div>
+  <div class="err">
+    <h3>Unire un coefficiente e una base</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(2 \cdot 3^x = 6^x\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(2 \cdot 3^x\) non si semplifica. È \(2^x \cdot 3^x\) che fa \(6^x\).</p>
+    <p class="why">Come accorgersene: con \(x = 2\) si ha 18 contro 36. Le basi si uniscono solo se hanno lo stesso esponente.</p>
+  </div>
+  <div class="err">
+    <h3>Sommare gli esponenti di una somma</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(2^x + 2^3 = 2^5\), quindi \(x + 3 = 5\), quindi \(x = 2\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(2^x = 32 - 8 = 24\), quindi \(x = \log_2 24 \approx 4{,}58\).</p>
+    <p class="why">Come accorgersene: \(2^2 + 2^3 = 12\), non 32. Gli esponenti si confrontano solo tra due potenze sole.</p>
+  </div>
+  <div class="err">
+    <h3>Scartare una soluzione perché è negativa</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\log_2(x + 5) = 2\) dà \(x = -1\), che è negativo: nessuna soluzione.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x = -1\) va bene: \(\log_2(-1 + 5) = \log_2 4 = 2\).</p>
+    <p class="why">Come accorgersene: deve essere positivo l'argomento, non l'incognita.</p>
+  </div>
+  <div class="err">
+    <h3>Dimenticare la condizione in una disequazione</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\log_3 x &lt; 2\), quindi \(x &lt; 9\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(0 &lt; x &lt; 9\)</p>
+    <p class="why">Come accorgersene: provando \(x = -1\), che sarebbe tra le soluzioni, il logaritmo non esiste.</p>
+  </div>
+  <div class="err">
+    <h3>Dividere per un logaritmo negativo senza cambiare verso</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(0{,}8^t &lt; 0{,}1\), quindi \(t &lt; \dfrac{\ln 0{,}1}{\ln 0{,}8} \approx 10{,}3\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(t > 10{,}3\), perché \(\ln 0{,}8 &lt; 0\).</p>
+    <p class="why">Come accorgersene: una quantità che cala sta sotto una soglia <em>dopo</em> un certo tempo, non prima. Per \(t = 0\) si avrebbe \(1 &lt; 0{,}1\).</p>
+  </div>
+  <div class="err">
+    <h3>Trattare una crescita esponenziale come lineare</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>Con il 10% all'anno si raddoppia in 10 anni.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{\ln 2}{\ln 1{,}1} \approx 7{,}3\) anni. Dopo 10 anni il fattore è \(1{,}1^{10} \approx 2{,}59\).</p>
+    <p class="why">Come accorgersene: dieci volte il 10% fa il 100% solo se si calcola sempre sulla cifra iniziale.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">8</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. La calcolatrice serve solo per l'ultimo passaggio, quando è chiesto un valore approssimato.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Calcola leggendo la domanda «elevato a quanto»:<br>a) \(\log_5 125\)<br>b) \(\log_3 \frac{1}{81}\)<br>c) \(\log_{16} 8\)<br>d) \(\log_{1/3} 9\)<br>e) \(\ln \frac{1}{\sqrt{e}}\)<br>f) \(\log_2(\log_3 81)\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) 3</p>
+    <p>b) \(-4\)</p>
+    <p>c) \(\frac{3}{4}\): \(16 = 2^4\) e \(8 = 2^3\), quindi \(16^{3/4} = 8\).</p>
+    <p>d) \(-2\): \(\left(\frac{1}{3}\right)^{-2} = 3^2\).</p>
+    <p>e) \(-\frac{1}{2}\): \(\frac{1}{\sqrt{e}} = e^{-1/2}\).</p>
+    <p>f) \(\log_3 81 = 4\), e \(\log_2 4 = 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Una sostanza pesa 240 g e perde il 15% ogni ora. Quanto pesa dopo 3 ore? E dopo mezz'ora? In mezz'ora perde il 7,5%?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(f(t) = 240 \cdot 0{,}85^t\), con \(t\) in ore.</p>
+    <p>\(f(3) = 240 \cdot 0{,}614125 \approx 147{,}4\) g.</p>
+    <p>\(f\left(\frac{1}{2}\right) = 240 \cdot \sqrt{0{,}85} \approx 221{,}3\) g.</p>
+    <p>Il fattore di mezz'ora è \(\sqrt{0{,}85} \approx 0{,}922\): perde il 7,8%. Due cali del 7,5% darebbero \(0{,}925^2 \approx 0{,}856\), un po' meno del 15%.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Usa le proprietà.<br>a) Scrivi \(\log_2 \frac{8x^3}{\sqrt{y}}\) con \(\log_2 x\) e \(\log_2 y\), per \(x\) e \(y\) positivi.<br>b) Scrivi \(2\ln 3 + \ln 5 - \ln 15\) come un solo logaritmo.<br>c) Calcola \(\log_{10} 0{,}15\) sapendo solo che \(\log_{10} 2 \approx 0{,}3010\) e \(\log_{10} 3 \approx 0{,}4771\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(3 + 3\log_2 x - \frac{1}{2}\log_2 y\). Il primo 3 è \(\log_2 8\).</p>
+    <p>b) \(\ln \frac{3^2 \cdot 5}{15} = \ln 3\)</p>
+    <p>c) \(0{,}15 = \frac{3 \cdot 10}{2 \cdot 100} = \frac{3}{2 \cdot 10}\), quindi \(0{,}4771 - 0{,}3010 - 1 = -0{,}8239\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Risolvi senza logaritmi:<br>a) \(9^{x + 1} = 27^{x - 1}\)<br>b) \(5^{x^2 - x} = 25\)<br>c) \(3^{x + 2} - 3^x = 72\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(2(x + 1) = 3(x - 1)\), quindi \(x = 5\).</p>
+    <p>b) \(x^2 - x = 2\), cioè \((x - 2)(x + 1) = 0\): \(x = 2\) e \(x = -1\).</p>
+    <p>c) \(3^x(9 - 1) = 72\), quindi \(3^x = 9\) e \(x = 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Risolvi \(2^{x + 1} = 3^x\). Prima di fare conti, trova tra quali interi consecutivi sta la soluzione.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per \(x = 1\): \(4 > 3\). Per \(x = 2\): \(8 &lt; 9\). La soluzione sta tra 1 e 2.</p>
+    <p>\((x + 1)\ln 2 = x \ln 3\), quindi \(x(\ln 3 - \ln 2) = \ln 2\).</p>
+    <p>\(x = \frac{\ln 2}{\ln 3 - \ln 2} \approx 1{,}71\).</p>
+    <p>Dividendo per \(2^x\) si arriva alla stessa cosa: \(\left(\frac{3}{2}\right)^x = 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Risolvi:<br>a) \(\log_5(2x + 1) = 2\)<br>b) \(\log_2(x + 6) = 2\log_2 x\)<br>c) \((\log_{10} x)^2 = \log_{10}(x^3) + 4\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(2x + 1 = 25\), quindi \(x = 12\).</p>
+    <p>b) Condizioni: \(x > 0\). Poi \(x + 6 = x^2\), con soluzioni 3 e \(-2\). Resta \(x = 3\).</p>
+    <p>c) Con \(t = \log_{10} x\): \(t^2 - 3t - 4 = 0\), quindi \(t = 4\) e \(t = -1\). Vanno bene entrambi: \(x = 10\,000\) e \(x = \frac{1}{10}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Risolvi:<br>a) \(\left(\frac{2}{3}\right)^x > \frac{4}{9}\)<br>b) \(\log_2(x + 1) \leq 3\)<br>c) \(\left(\frac{1}{2}\right)^{x^2} \geq \frac{1}{16}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) La base è minore di 1: \(x &lt; 2\).</p>
+    <p>b) \(0 &lt; x + 1 \leq 8\), quindi \(-1 &lt; x \leq 7\).</p>
+    <p>c) \(x^2 \leq 4\), quindi \(-2 \leq x \leq 2\).</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="8">Le alghe di uno stagno raddoppiano ogni giorno e lo coprono tutto il trentesimo giorno. Quando ne coprivano un ottavo? Quale parte ne coprivano il ventesimo giorno? E se lo stagno fosse quattro volte più grande, quando sarebbe coperto?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Un ottavo è tre dimezzamenti: il ventisettesimo giorno.</p>
+    <p>Dieci dimezzamenti: \(\frac{1}{1024}\), meno di un millesimo. Dopo due terzi del tempo il problema quasi non si vede.</p>
+    <p>Quattro volte più grande richiede solo due raddoppi in più: il trentaduesimo giorno.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">Il grafico di \(y = 2^{x + 3}\) si ottiene da quello di \(y = 2^x\) in due modi diversi: spostandolo oppure stirandolo. Descrivili. Poi trova i due modi per passare da \(y = \log_2 x\) a \(y = \log_2(8x)\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(2^{x + 3}\) è \(2^x\) spostato di 3 a sinistra. Ma \(2^{x + 3} = 8 \cdot 2^x\): è anche \(2^x\) stirato in verticale di un fattore 8.</p>
+    <p>\(\log_2(8x) = 3 + \log_2 x\): spostato di 3 in alto, oppure stretto in orizzontale di un fattore 8.</p>
+    <p>Sono la stessa coppia con gli assi scambiati: per gli esponenziali e i logaritmi sommare su un asse è moltiplicare sull'altro.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Trova gli errori.<br>a) \(\log_2 48 : \log_2 3 = \log_2 16 = 4\)<br>b) \(3 > 2\), quindi \(3\ln\frac{1}{2} > 2\ln\frac{1}{2}\), quindi \(\ln\frac{1}{8} > \ln\frac{1}{4}\), quindi \(\frac{1}{8} > \frac{1}{4}\).<br>c) \(-\log_2 x\) è negativo per ogni \(x\) del dominio.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Il quoziente dei logaritmi è un cambiamento di base: vale \(\log_3 48 \approx 3{,}52\). È \(\log_2 48 - \log_2 3\) che fa 4.</p>
+    <p>b) Il primo «quindi»: \(\ln\frac{1}{2}\) è negativo, e moltiplicando per un negativo il verso cambia. Gli altri passaggi sono giusti.</p>
+    <p>c) Per \(0 &lt; x &lt; 1\) il logaritmo è negativo, e il suo opposto positivo: con \(x = \frac{1}{4}\) vale 2.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">I computer scrivono i numeri in base 2, con le sole cifre 0 e 1: per esempio \(9 = 8 + 1\) si scrive 1001. Quante cifre servono per scrivere un milione? Trova la regola generale.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>In base 2 i numeri con \(k\) cifre vanno da \(2^{k - 1}\) a \(2^k\), escluso l'ultimo, come in base 10 vanno da \(10^{k - 1}\) a \(10^k\).</p>
+    <p>\(2^{19} = 524\,288\) e \(2^{20} = 1\,048\,576\): un milione ha 20 cifre.</p>
+    <p>In generale sono la parte intera di \(\log_2 N\), più 1. Qui \(\log_2 10^6 = 6\log_2 10 \approx 19{,}93\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="12">Una macchina produce un rumore di 70 dB. Quanti decibel producono dieci macchine uguali insieme? Quante ne servono per arrivare a 100 dB? Di quanto scende il livello se l'intensità si riduce a un quarto?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Intensità per 10: 10 dB in più, quindi 80 dB.</p>
+    <p>30 dB in più sono tre fattori 10: 1000 macchine.</p>
+    <p>\(10\log_{10}\frac{1}{4} = -20\log_{10} 2 \approx -6\): scende di circa 6 dB.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Quante soluzioni ha l'equazione \(4^x - 6 \cdot 2^x + k = 0\), al variare di \(k\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con \(t = 2^x\) diventa \(t^2 - 6t + k = 0\). Ogni \(t\) positivo dà un \(x\), e uno solo; ogni \(t\) negativo o nullo non ne dà nessuno. Quindi si contano le soluzioni <em>positive</em> in \(t\).</p>
+    <p>Il discriminante diviso 4 è \(9 - k\). La somma delle soluzioni è 6, il prodotto è \(k\) (Capitolo 6, paragrafo 2.1).</p>
+    <p>\(k > 9\): nessuna. \(k = 9\): una, \(t = 3\).</p>
+    <p>\(0 &lt; k &lt; 9\): prodotto e somma positivi, quindi due soluzioni positive: due.</p>
+    <p>\(k = 0\): \(t = 0\) e \(t = 6\), quindi una. \(k &lt; 0\): il prodotto è negativo, una soluzione è positiva e una negativa, quindi una.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Trova il dominio:<br>a) \(\ln(\ln x)\)<br>b) \(\ln(\ln(\ln x))\)<br>c) \(\dfrac{\sqrt{9 - 3^x}}{x}\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Serve \(\ln x > 0\), quindi \(x > 1\). La condizione \(x > 0\) è compresa.</p>
+    <p>b) Serve \(\ln(\ln x) > 0\), quindi \(\ln x > 1\), quindi \(x > e\).</p>
+    <p>c) \(3^x \leq 9\) dà \(x \leq 2\), e \(x \neq 0\): \((-\infty, 0) \cup (0, 2]\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Risolvi \((\log_2 x)^2 - \log_2 x - 6 \geq 0\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con \(t = \log_2 x\): \((t - 3)(t + 2) \geq 0\), quindi \(t \leq -2\) oppure \(t \geq 3\).</p>
+    <p>\(\log_2 x \leq -2\) dà \(0 &lt; x \leq \frac{1}{4}\); \(\log_2 x \geq 3\) dà \(x \geq 8\).</p>
+    <p>Nel primo pezzo lo zero va escluso: viene dal dominio, non dalla disequazione in \(t\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Tre tabelle. Una è lineare, una esponenziale, una è una potenza. Quale è quale? Scrivi le tre formule.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>\(x\)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th>A</th><td>6</td><td>12</td><td>24</td><td>48</td></tr>
+    <tr><th>B</th><td>6</td><td>11</td><td>16</td><td>21</td></tr>
+  </table>
+  </div>
+  <div class="scroll">
+  <table>
+    <tr><th>\(x\)</th><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+    <tr><th>C</th><td>5</td><td>20</td><td>80</td><td>320</td></tr>
+  </table>
+  </div>
+  <details><summary>Soluzione</summary><div>
+    <p>A: a passi uguali, fattore costante 2. Esponenziale: \(3 \cdot 2^x\).</p>
+    <p>B: a passi uguali, differenza costante 5. Lineare: \(5x + 1\).</p>
+    <p>C: il fattore è sempre 4, ma \(x\) non avanza a passi uguali, <em>raddoppia</em>. È una potenza, con \(2^p = 4\): \(5x^2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Una carta di credito chiede il 2% al mese. Quanto è in un anno? Quale tasso annuo \(r\), con interessi di continuo, darebbe lo stesso risultato? Dopo quanti mesi un debito non pagato raddoppia?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(1{,}02^{12} \approx 1{,}268\): il 26,8%, non il 24%.</p>
+    <p>\(e^r = 1{,}02^{12}\), quindi \(r = 12\ln 1{,}02 \approx 0{,}238\): il 23,8%.</p>
+    <p>\(\frac{\ln 2}{\ln 1{,}02} \approx 35{,}0\) mesi, meno di tre anni.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="18">Calcola senza calcolatrice</p>
+  \[ \begin{aligned} & \log_2 3 \cdot \log_3 4 \cdot \log_4 5 \\ & {} \cdot \log_5 6 \cdot \log_6 7 \cdot \log_7 8 \end{aligned} \]
+  <details><summary>Soluzione</summary><div>
+    <p>Portando tutto in base \(e\):</p>
+    \[ \frac{\ln 3}{\ln 2} \cdot \frac{\ln 4}{\ln 3} \cdot \frac{\ln 5}{\ln 4} \cdot \ldots \cdot \frac{\ln 8}{\ln 7} = \frac{\ln 8}{\ln 2} \]
+    <p>Ogni numeratore si semplifica con il denominatore dopo. Resta \(\log_2 8 = 3\).</p>
+    <p>Letto come cambio di unità: passare da 2 a 3, da 3 a 4, fino a 8, è passare da 2 a 8.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Dimostra che \(\log_{10} 2\) non è una frazione. Perché lo stesso ragionamento non funziona per \(\log_4 8\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per assurdo (Capitolo 1, paragrafo 5.3). \(\log_{10} 2\) è positivo; se fosse \(\frac{m}{n}\) con \(m\) e \(n\) interi positivi, si avrebbe \(10^{m/n} = 2\), cioè \(10^m = 2^n\).</p>
+    <p>A sinistra c'è un multiplo di 5, a destra un prodotto di soli 2, che non è divisibile per 5. Contraddizione.</p>
+    <p>Per \(\log_4 8\) si arriverebbe a \(4^m = 8^n\). Qui da entrambe le parti ci sono soltanto fattori 2, e l'uguaglianza si può avere: con \(m = 3\) e \(n = 2\) fa \(64 = 64\). Infatti \(\log_4 8 = \frac{3}{2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="20">Sia \(f(x) = \frac{e^x - e^{-x}}{2}\). Spiega perché è invertibile e trova la formula dell'inversa.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(e^x\) è crescente. \(e^{-x}\) è decrescente, quindi \(-e^{-x}\) è crescente. La somma di due funzioni crescenti è crescente, quindi iniettiva.</p>
+    <p>Si risolve \(\frac{e^x - e^{-x}}{2} = y\) con \(t = e^x\):</p>
+    \[ \begin{aligned} t - \frac{1}{t} &= 2y \\ t^2 - 2yt - 1 &= 0 \\ t &= y \pm \sqrt{y^2 + 1} \end{aligned} \]
+    <p>\(\sqrt{y^2 + 1}\) è maggiore di \(|y|\): con il segno meno \(t\) sarebbe negativo, con il più è positivo per ogni \(y\). Quindi</p>
+    \[ x = \ln\left(y + \sqrt{y^2 + 1}\right) \]
+    <p><strong>Controllo</strong> con \(y = \frac{3}{4}\): la radice è \(\frac{5}{4}\), \(x = \ln 2\), e \(\frac{1}{2}\left(2 - \frac{1}{2}\right) = \frac{3}{4}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Un farmaco ha emivita di 8 ore. Se ne prende una dose da 100 mg ogni 8 ore. Quanto ce n'è nel corpo subito dopo la quarta dose? E subito dopo la \(n\)-esima? Continuando per settimane, la quantità cresce senza limite? Dopo quante dosi si superano i 199 mg?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Subito dopo la quarta dose c'è l'ultima intera, metà della terza, un quarto della seconda, un ottavo della prima: \(100 + 50 + 25 + 12{,}5 = 187{,}5\) mg.</p>
+    <p>Dopo \(n\) dosi è la somma di una progressione geometrica di fattore \(\frac{1}{2}\) (Capitolo 10, paragrafo 6.3):</p>
+    \[ 100 \cdot \frac{1 - \left(\frac{1}{2}\right)^n}{1 - \frac{1}{2}} = 200 \cdot \left(1 - \left(\tfrac{1}{2}\right)^n\right) \]
+    <p>Resta sempre sotto 200. A quel livello in 8 ore se ne smaltiscono 100 mg, esattamente quanti se ne prendono.</p>
+    <p>Per superare 199 serve \(\left(\frac{1}{2}\right)^n &lt; \frac{1}{200}\), cioè \(n > \log_2 200 \approx 7{,}6\): otto dosi.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="22">È più grande \(e^\pi\) o \(\pi^e\)? Rispondi senza calcolatrice, usando \(e^x > 1 + x\), vera per ogni \(x \neq 0\) (paragrafo 2.3). Suggerimento: scegli \(x\) in modo che \(1 + x\) sia \(\frac{\pi}{e}\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Con \(x = \frac{\pi}{e} - 1\), che non è zero, si ha \(e^{\pi/e - 1} > \frac{\pi}{e}\).</p>
+    <p>Moltiplicando per \(e\): \(e^{\pi/e} > \pi\).</p>
+    <p>Elevando a \(e\), che è positivo e quindi mantiene l'ordine: \(e^\pi > \pi^e\).</p>
+    <p>Di \(\pi\) si è usato solo che è positivo e diverso da \(e\). Lo stesso ragionamento dà \(e^a > a^e\) per ogni altro numero positivo \(a\).</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">9</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(f(n) = C \cdot a^n\)</div>
+    <p class="from">A passi uguali, fattori uguali. L'aumento è proporzionale a ciò che c'è già. (1.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^{x + y} = a^x \cdot a^y\)</div>
+    <p class="from">Somme negli esponenti, prodotti nei valori. Vale per esponenti reali. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^x > 0\); cresce se \(a > 1\), cala se \(0 &lt; a &lt; 1\)</div>
+    <p class="from">\(a^x \cdot a^{-x} = 1\), e andare a destra moltiplica per un fattore maggiore o minore di 1. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^x\) supera ogni \(x^n\), se \(a > 1\)</div>
+    <p class="from">Il fattore di un passo resta \(a\); quello della potenza scende verso 1. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(C \cdot 2^{t/T}\) e \(C \cdot \left(\frac{1}{2}\right)^{t/T}\)</div>
+    <p class="from">\(\frac{t}{T}\) conta i raddoppi o i dimezzamenti. \(T\) non dipende da dove si parte. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(\left(1 + \frac{1}{n}\right)^n \to e \approx 2{,}718\)</div>
+    <p class="from">1 € al 100% con interessi accreditati sempre più spesso. (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(y = e^x\): pendenza uguale all'altezza</div>
+    <p class="from">Vicino a zero \(e^h \approx 1 + h\). Con un'altra base c'è un fattore \(\ln a\). (2.2, 3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(C \cdot e^{rt}\), e \(e^x \geq 1 + x\)</div>
+    <p class="from">Tasso \(r\) accreditato di continuo; tanti piccoli aumenti contro uno solo. (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\log_a b = x \Leftrightarrow a^x = b\)</div>
+    <p class="from">Il logaritmo è l'esponente. L'argomento è positivo perché lo sono le potenze. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\log_a(bc) = \log_a b + \log_a c\)</div>
+    <p class="from">Moltiplicando le potenze gli esponenti si sommano. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\log_a(b^r) = r \log_a b\)</div>
+    <p class="from">\((a^x)^r = a^{rx}\). Con \(x^2\) e un \(x\) negativo ci vuole il valore assoluto. (3.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\log_a b = \dfrac{\log_c b}{\log_c a}\)</div>
+    <p class="from">Stessa strada, passi di lunghezza diversa. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^x = e^{x \ln a}\)</div>
+    <p class="from">\(a = e^{\ln a}\). Serve anche per \(f(x)^{g(x)}\). (3.4, 5.3)</p>
+  </div>
+  <div>
+    <div class="formula">Scala logaritmica</div>
+    <p class="from">Distanze uguali, rapporti uguali: più 10 dB è per 10. (3.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(a^{f} = a^{g} \Leftrightarrow f = g\)</div>
+    <p class="from">Iniettività. Con basi diverse si prende il logaritmo. (4.1, 4.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(t = a^x\), con \(t > 0\)</div>
+    <p class="from">Le soluzioni negative in \(t\) non danno nessun \(x\). (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">Condizioni sull'equazione di partenza</div>
+    <p class="from">Unire logaritmi aggiunge soluzioni false, spezzarli ne fa perdere. (4.4)</p>
+  </div>
+  <div>
+    <div class="formula">Base tra 0 e 1: il verso cambia</div>
+    <p class="from">La funzione decresce. E ogni logaritmo porta la sua condizione. (5.1, 5.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(t = T \cdot \log_2 \frac{N_0}{N}\)</div>
+    <p class="from">Durata di un dimezzamento per numero di dimezzamenti. (6.1)</p>
+  </div>
+  <div>
+    <div class="formula">Retta in \((x, \ln y)\) o in \((\ln x, \ln y)\)</div>
+    <p class="from">Esponenziale nel primo caso, potenza nel secondo. (6.3)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">10</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso, in 90 minuti. La calcolatrice serve solo per i valori approssimati degli esercizi 2, 5 e 11. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 12 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Calcola:<br>a) \(\log_4 \frac{1}{2}\)<br>b) \(\log_{\sqrt{3}} 9\)<br>c) \(\log_{0{,}1} 1000\)<br>d) \(3^{2\log_3 5}\)</p></li>
+  <li><p>Una popolazione di 800 individui aumenta del 50% ogni 6 ore. Scrivi la formula. Quanti sono dopo 15 ore? Di quale percentuale aumentano in un'ora?</p></li>
+  <li><p>Spiega perché \(\log_a(bc) = \log_a b + \log_a c\), prima con \(\log_2(4 \cdot 16)\), poi in generale.</p></li>
+  <li><p>Disegna sullo stesso piano \(y = 3^x\) e \(y = \log_3 x\), con almeno due punti di ciascuna. Come si passa da una all'altra? Per quali \(x\) si ha \(\log_3 x &lt; 0\), e perché?</p></li>
+  <li><p>Risolvi:<br>a) \(4^{x + 1} = 8^{x - 2}\)<br>b) \(3 \cdot 2^x = 2 \cdot 3^x\)<br>c) \(7^x = 20\)</p></li>
+  <li><p>Risolvi \(9^x - 4 \cdot 3^x + 3 = 0\). Poi spiega, senza fare conti, perché \(9^x + 4 \cdot 3^x + 3 = 0\) non ha soluzioni.</p></li>
+  <li><p>In un grafico con la scala verticale logaritmica i valori di una grandezza, misurata ogni anno, stanno su una retta. All'anno 0 il valore è 10, all'anno 4 è 1000. Quanto era all'anno 2? Per quale fattore si moltiplica ogni anno?</p></li>
+  <li><p>Risolvi \(\log_2(x + 3) + \log_2(x - 4) = 3\). Una delle due soluzioni trovate va scartata: spiega quale passaggio l'ha introdotta.</p></li>
+  <li><p>Risolvi:<br>a) \(\left(\frac{1}{3}\right)^{2x} \leq \frac{1}{81}\)<br>b) \(\log_{1/3}(x - 2) \geq -1\)</p></li>
+  <li><p>Trova il dominio di \(f(x) = \dfrac{\ln(5 - x)}{\sqrt{\log_2 x - 1}}\).</p></li>
+  <li><p>Una sostanza radioattiva si dimezza in 8 giorni. Quale percentuale ne resta dopo 20 giorni? Dopo quanti giorni ne resta l'1%?</p></li>
+  <li><p>Due amici discutono di \(\left(1 + \frac{1}{n}\right)^n\) per \(n\) molto grande. Il primo: «\(1 + \frac{1}{n}\) diventa 1, e 1 elevato a qualunque numero fa 1». Il secondo: «è un numero maggiore di 1 elevato a esponenti sempre più grandi, quindi supera qualunque cifra». Che cosa succede davvero, e dov'è l'errore di ciascuno?</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 11. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
