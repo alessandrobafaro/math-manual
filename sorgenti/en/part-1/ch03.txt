@@ -1,0 +1,436 @@
+1	Mathematics Manual · Part I · Chapter 3
+2	Algebraic fractions
+3	An algebraic fraction is a division of polynomials left written out. You compute with it by the rules for numerical fractions, which all come from the definition of division. There is just one new thing: the denominator changes with $1$, and for some value it can become zero.
+4	What it is for
+5	Adding, subtracting and multiplying polynomials gives polynomials. Dividing does not. To keep calculating you need a new object, and as with the integers it is the fraction.
+6	Letters end up in the denominator every time you divide by a quantity that can vary: a speed, a time, a number of people. I go somewhere at speed $1$ and come back at speed $2$: the average speed is $3$. The reason is in section 4.4.
+7	Where it is used later: equations and inequalities with the unknown in the denominator (Chapter 4) start from the restrictions; hyperbolas (Chapter 9) are read by separating the whole part; limits (Chapter 16) ask what happens near the excluded values; the derivative (Chapter 17) is an algebraic fraction in which a factor cancels; many integrals (Chapter 18) are computed by breaking a fraction into simple pieces.
+8	Prerequisites
+9	From [[Chapter 0]] you need the definition of division, fractions and negative exponents. From [[Chapter 2]] you need factoring, division with remainder and the maximum number of roots of a polynomial. Then five questions. What counts is the why.
+10	Why does the 3 cancel in $1$ but not in $2$?
+11	Are $1$ and $2$ the same thing?
+12	Why does dividing by a fraction add a condition that does not come from any denominator?
+13	When you add two fractions, what happens if you take the product as the common denominator instead of the LCM?
+14	How do you find $1$ in your head for $2$?
+15	If you can answer all five with a reason, go to the [[final test]]. The answers are, in order, in sections 2.2, 2.4, 3.2, 3.4 and 4.1.
+16	In this chapter
+17	[[What an algebraic fraction is]]
+18	[[Simplifying]]
+19	[[Operations]]
+20	[[Reading and rewriting a fraction]]
+21	[[Common mistakes]]
+22	[[Exercises]]
+23	[[Summary sheet]]
+24	[[Final test]]
+25	#What an algebraic fraction is
+26	#A division left written out
+27	$1$ does not give an integer. You write $2$ and carry on calculating. The same happens with polynomials: $3$ gives $4$, while $5$ gives quotient $6$ and remainder 2. This second division is left written out:
+28	An **algebraic fraction** is an expression $1$ in which $2$ and $3$ are polynomials and $4$ is not the zero polynomial. Polynomials are included, with denominator 1, just as the integers are included among the fractions.
+29	When you give $1$ a value, it becomes a division of numbers:
+30	For $1$ there is $2$ on top and $3$ on the bottom. So the numerator and the denominator can be any numbers, while the rules of Chapter 0 were derived with an integer numerator and denominator. To use them here they have to be derived again, from a definition that does not mention integers.
+31	$1$ is the number that, multiplied by $2$, gives $3$.
+32	All the rules of this chapter come from this one line. In a figure: if $1$ is the area of a rectangle and $2$ its height, $3$ is the base.
+33	#Where it exists
+34	The last cell of the table holds no number. $1$ would have to be a number that gives 2 when multiplied by 0, and there is none (Chapter 0, section 1.6). For $2$ the fraction is not zero and it is not infinity: it does not exist.
+35	The **restrictions**, the values for which the expression exists, say for which values of the letters an algebraic fraction is a number: all of them, except those that make the denominator zero. To find them you factor, because a product is zero when at least one of the factors is zero (Chapter 2, section 6.1):
+36	The denominator is zero if $1$ __or__ $2$. So the fraction exists if $3$ __and__ $4$. The “or” became an “and” because the sentence was negated (Chapter 1, section 3.3). Writing “$5$ or $6$” would exclude nothing: every number is different from at least one of the two.
+37	Restrictions
+38	Factor the denominator and require **every** factor containing letters to be different from zero. In the example: restrictions $1$ and $2$.
+39	Sometimes there is nothing to exclude: in $1$ the denominator is always at least 4. With several letters the condition excludes not a number but a relation: $2$ has denominator $3$, so the restrictions are $4$ and $5$.
+40	The numerator imposes no conditions, because it may be zero. In fact, that is the only way a fraction can be zero. If $1$, then $2$; with $3$ and $4$, it is $5$ that must be zero. The fraction in the example is zero only for $6$, where the denominator is 12.
+41	#When two algebraic fractions are the same thing
+42	For $3$, $1$ and $2$ give $4$ and $5$, that is, the same number. For $6$, however, the first does not exist and the second equals $7$. We had better decide what “equal” means.
+43	Two algebraic fractions are called **equivalent**, and are joined by the sign $1$, when they give the same value for every number at which **both exist**. Outside those numbers the equality says nothing. That is why the restrictions are written next to it.
+44	How do you check all the values of $1$ at once? For each single value, $2$ is a proportion between numbers, and it is equivalent to $3$ (Chapter 0, section 5.2). Here $4$ and $5$ are polynomials, and we know how to compare polynomials.
+45	Cross-multiplication
+46	On the right there is an equality of **polynomials**: the same coefficients after multiplying out.
+47	The two directions:
+48	**From right to left.** If $1$ and $2$ are the same polynomial, they give the same value for every $3$. Where $4$ and $5$ are not zero, divide by $6$ to get $7$.
+49	**From left to right.** If the fractions are equivalent, $1$ and $2$ give the same value for every $3$ that does not make $4$ or $5$ zero. There are finitely many excluded values, because a polynomial has at most as many roots as its degree. That leaves infinitely many values at which $6$ and $7$ agree, and two polynomials that agree at infinitely many values have the same coefficients (Chapter 2, section 5.6).
+50	The second direction says more than it seems to. $1$ and $2$ are the same polynomial, so they agree __even__ at the excluded values, where the fractions do not exist. We will need this in section 4.2.
+51	In the example: $1$, so the two fractions are equivalent. On the other hand, $2$ is not $3$: the products are $4$ and $5$, different polynomials. They agree only for $6$, which is why testing with 0 is misleading.
+52	With several letters the criterion is the same: you reason about one letter at a time, holding the others fixed.
+53	#Simplifying
+54	#Dividing top and bottom by the same factor
+55	$1$ is reduced after factoring: $2$. With polynomials the irreducible factors play the role of prime numbers, and a common factor can be canceled. Here is the reason, from the definition: let $3$, that is, $4$. Multiply both sides by $5$:
+56	This line says that $1$ is also $2$, provided $3$ is not zero.
+57	Simplification
+58	$1$ can be a number, a letter or a whole expression in parentheses.
+59	The condition on $1$ is not a formality. $2$ and $3$ are the areas of two rectangles with the same height $4$, and the fraction is their ratio.
+60	Bases 3 and 8, same height $1$. The ratio of the areas is always $2$, whatever the height. If the height is zero the areas are 0 and 0: the ratio of the bases is still there, but you can no longer read it from the areas.
+61	In practice, for $1$:
+62	**Factor** top and bottom.
+63	**Write the restrictions** by looking at the factored denominator, before canceling: $1$ and $2$.
+64	**Cancel** the common factors.
+65	**Check** with $1$: $2$ and $3$. This is the first case in the figure, with $4$.
+66	With monomials you count the factors: $1$, with $2$ and $3$. We divided in one stroke by the GCD, $4$ (Chapter 2, section 2.4). When no common factor is left on top and bottom, the fraction is **in lowest terms**.
+67	#Only factors, never terms
+68	In $1$ the 3 is both on top and on the bottom. Canceling it would leave $2$. But for $3$ the fraction equals $4$, not 6. What goes wrong?
+69	Dividing an area by 3 means finding the base of a rectangle of height 3. Let us do it for $1$ and for $2$.
+70	In $1$ there are three bars and three small squares: each row gets a whole bar, and the base is $2$. In $3$ there is only one bar: to make three rows it has to be cut in three, and the base is $4$.
+71	In the first case the 3 multiplies __the whole__ numerator, $1$: it says how many equal rows there are. Dividing by 3 means taking one of them, and the 3 disappears. It is a **factor**. In the second the 3 is a **term**, one of the pieces to be divided. Whoever cancels it makes two mistakes at once: they throw away the small squares and forget to cut the bar.
+72	In symbols, everything depends on how division treats a product and a sum:
+73	to divide a **product** you divide __just one__ factor: $1$;
+74	to divide a **sum** you divide __every__ term: $1$.
+75	Then there is the case where the same term is on top and on the bottom, as in $1$. Canceling $2$ would mean __subtracting__ $3$ from top and bottom. But a fraction stays the same when its numerator and denominator are multiplied or divided by the same number, not when the same amount is added or taken away: adding 1 to top and bottom, $4$ becomes $5$. The reason again lies in the definition. From $6$ it follows that $7$. But $8$ is $9$, not $10$.
+76	What can be canceled
+77	Only a factor of **the whole** numerator and of **the whole** denominator. To recognize it, look at the **last operation**: if the top or the bottom is a sum, factor it first.
+78	Two cases that look alike. In $1$ the last operation on top is a sum, but it factors: $2$, with $3$. In
+79	the parentheses $1$ can be seen on top and on the bottom, but on top it is a factor of the first term only. It does not cancel. You can divide term by term: $2$.
+80	#Opposite factors
+81	$1$ and $2$ look different, but $3$: they are opposites. So they cancel, and a sign is left.
+82	Opposite factors
+83	An example, with restrictions $1$ and $2$:
+84	**Check** with $1$: $2$ and $3$.
+85	The minus sign can go in front, on top or on the bottom, in one place only (Chapter 0, section 2.2). If it goes on top or on the bottom, it changes all the signs: $1$ is $2$, and it is also $3$.
+86	With even exponents the sign disappears, with odd ones it stays: $1$, $2$. And $3$ is not the opposite of $4$: there is nothing to cancel between the two.
+87	#The conditions do not go away
+88	$1$ factors and simplifies:
+89	The two forms give the same values: for $1$ both give 5.99, for $2$ both give 6.01. But for $3$ the second equals 6, and the first is $4$. They are not the same thing all the way.
+90	The values of $1$: $2$ horizontally, the result vertically. It is the line $3$ with one point missing.
+91	Canceling $1$ means dividing top and bottom by $2$. For $3$ that would be dividing by zero, so the step is valid only for the other values. After simplifying, no trace of that factor is left: the condition has to be written alongside.
+92	Rule
+93	The restrictions are read from the **original** expression, and they stay with the result to the end:
+94	The excluded values are not all of the same kind. Take again the example of section 2.1, which excludes 2 and $1$:
+95	For $1$ the factor that becomes zero has been canceled completely. What remains is a **hole**: near 2 the values are close to $2$, and at 2 itself there is nothing.
+96	For $1$ the factor that becomes zero is still in the denominator. Simplifying has not removed the obstacle, and near $2$ the values become enormous: we will see this in section 4.3.
+97	Keeping track matters in two situations.
+98	**In equations** an excluded value can look like a solution. When is $1$ equal to 6? From $2$ you get $3$, exactly the forbidden value: the answer is “never” (Chapter 4, section 1.6).
+99	**In derivatives** the hole is the point of interest. In $1$ you cannot put $2$, but after simplifying you get $3$, and you can read which number you approach when $4$ is tiny: 6. Chapter 16 will make the word “approach” precise.
+100	#Operations
+101	For every allowed value of the letters, two algebraic fractions are two numbers. The rules of the operations are those of Chapter 0, and each one follows in one line from the definition of division.
+102	#Multiplying, simplifying first
+103	Let $1$ and $2$, that is, $3$ and $4$. Multiplying the two equalities:
+104	So $1$ is $2$: numerators together, denominators together.
+105	Multiplying out the polynomials right away is wasted work, though, because you would then have to factor the result. It is better to factor the pieces and leave the product written out:
+106	Restrictions: $1$, $2$, $3$ and $4$. Only the first can be seen in the result.
+107	A factor on top in the first fraction canceled with one on the bottom in the second. This is allowed because the product is **a single fraction**, and all those factors are above or below the same line. Between two fractions separated by a $1$ it is not.
+108	A polynomial that multiplies a fraction has denominator 1, so it goes only on top: $1$.
+109	#Dividing, and the extra condition
+110	Dividing by $1$ means multiplying by the reciprocal $2$. The check is the one in Chapter 0, section 2.5: $3$, multiplied by $4$, gives back $5$.
+111	What is new is the conditions. For the division to make sense both fractions must exist, so $1$ and $2$. In addition, the **divisor must not be zero**, and $3$ is zero when $4$ is zero.
+112	Division
+113	Restrictions: $1$, $2$ and $3$. In the divisor, neither the denominator nor the numerator can be zero.
+114	An example in which the three conditions are different:
+115	Restriction
+116	Where it comes from
+117	denominator of the first fraction
+118	denominator of the second
+119	the second would be zero, and you cannot divide by zero
+120	Whoever flips the fraction before writing the restrictions loses $1$: after flipping, $2$ is on top, and no denominator mentions it anymore. Here too you look at the original expression.
+121	**Check** with $1$: $2$, and $3$.
+122	#Powers and negative exponents
+123	A power is a repeated product, so $1$.
+124	Chapter 2 left one case open: a division of monomials with too few factors on top. You simplify it like any other fraction:
+125	The rule “subtract the exponents” would give $1$. The two results agree, because $2$ was defined on purpose as $3$, for $4$ (Chapter 0, section 4.2). So with integer exponents the rules of powers hold without checking which of the two is larger.
+126	Negative exponents
+127	The second also requires $1$: it is a division by $2$, and there is the extra condition of section 3.2.
+128	Restrictions: $1$ and $2$.
+129	A shortcut follows: a **factor** can move to the other side of the fraction line by changing the sign of its exponent. So $1$. This works only for factors, for the same reason as in section 2.2. In $2$ the numerator is a sum, and $3$ cannot move down:
+130	(The last step multiplies top and bottom by $1$.) An exponent applies only to what it is attached to: $2$ is $3$, while $4$ is $5$.
+131	#Adding: the common denominator
+132	With the same denominator you add the numerators. If $1$ and $2$, by the distributive property $3$, that is,
+133	With different denominators you first rewrite the fractions with the same denominator. The simplest case is $1$.
+134	A square of area 1 cut into $1$ equal cells. A column is $2$ and has $3$ cells; a row is $4$ and has $5$. (Drawn with $6$ and $7$.)
+135	The cells can be counted together because they are equal. The numerator of $1$ has become $2$, that is, the factor that its denominator was missing.
+136	The product of the denominators always works, but it is often larger than necessary. For $1$:
+137	with the **product**, $1$, you get $2$, which still has to be simplified by $3$;
+138	with the **LCM**, $1$, you get the reduced result at once:
+139	The $1$ is no accident. It is the GCD of the two denominators, and their product equals GCD times LCM (Chapter 0, section 1.6): by taking the product you carry the GCD along, on top and on the bottom. The LCM is the common denominator with as few factors as possible.
+140	Sum
+141	The common denominator is the LCM of the denominators. Each numerator is multiplied by the factors that its denominator is **missing** to reach the LCM.
+142	If there is a minus sign in front of a fraction, the sign applies to the whole numerator, because the fraction line acts as parentheses:
+143	#Denominators that need factoring
+144	To find the LCM of polynomials you factor them. In Chapter 2, section 6.9, we found that the LCM of $1$ and $2$ is $3$. Now we need it:
+145	The denominators are $1$ and $2$, so the restrictions are $3$ and $4$. The first is missing a factor $5$, the second is missing $6$:
+146	The numerator is multiplied out, because like terms have to be added. The denominator is left factored, because it is needed for the last question: does anything cancel? Not here, $1$ is irreducible. **Check** with $2$: $3$, and $4$.
+147	At other times something does, and to notice it you have to **factor the final numerator**:
+148	Restrictions: $1$, $2$, $3$. The LCM does not guarantee a reduced result: the factor $4$ appeared in the numerator only after adding.
+149	**Opposite denominators.** In $1$ the LCM is not the product. Change the sign of the second denominator and the sign in front of the fraction (2.3):
+150	**Polynomial plus fraction.** The polynomial has denominator 1: $1$.
+151	#Complex fractions
+152	The longest line is the main division, and it acts as parentheses around everything above and below it (Chapter 0, section 2.8). There are two ways to work.
+153	**First way: work out top and bottom, then divide.** The example comes from Chapter 17: how much does $1$ change when $2$ increases by $3$, relative to $4$?
+154	Restrictions: $1$, $2$, $3$. The last one can no longer be seen in the result: it is the hole of section 2.4 again, and it serves the same purpose, reading what happens when $4$ is tiny.
+155	**Second way: multiply top and bottom** by the LCM of the small denominators, which then all disappear at once. This is the rule of section 2.1 read from right to left. Here the LCM is $1$:
+156	Restrictions: $1$, $2$, and the bottom of the big fraction must not be zero, that is, $3$.
+157	In a complex fraction **every fraction line imposes its own condition**: the small ones and the main one.
+158	The shortest example:
+159	The small line requires $1$, the main one $2$, that is, $3$. The result shows only the second.
+160	#Expressions: in what order to work, and how to check
+161	**Factor everything**: denominators always, numerators where you multiply or divide.
+162	**Write the restrictions**: every denominator, and every divisor, different from zero.
+163	**One level of parentheses at a time**, simplifying as soon as you can. A reduced fraction goes into the next step with fewer factors.
+164	**Factor the final numerator** and simplify one last time.
+165	**Test a number** in the first line and in the last.
+166	Example:
+167	Restrictions: $1$ and $2$ from the denominators, $3$ from the divisor. Inside the parentheses the LCM is $4$:
+168	The whole expression equals $1$, except at three points where it does not exist.
+169	**Check** with $1$: the parentheses give $2$, the divisor is $3$, and $4$.
+170	The test number must not be an excluded value, and it is best to avoid 0 and 1. If the test fails, substitute the same number into a line halfway through the calculation: the error is in the half where the value changes.
+171	How much is this test worth? If it fails, there is certainly an error. If it succeeds, an error is unlikely but not ruled out. By section 1.3 an equality of fractions is an equality of polynomials, $1$: if their degree is at most $2$, it takes $3$ values for the tests to become a proof.
+172	#Reading and rewriting a fraction
+173	So far we have looked for a single fraction, as reduced as possible. Sometimes you need the opposite: to break it into pieces, to see what values it takes.
+174	#Separating the whole part
+175	$1$ is $2$: from the division with remainder $3$, dividing everything by 5. With polynomials you start from $4$ and divide everything by $5$.
+176	Whole part and remainder
+177	$1$ and $2$ are the quotient and remainder of $3$. It is useful when the degree of $4$ is at least that of $5$; otherwise $6$ and there is nothing to separate.
+178	For the fraction we started from, the quotient is $1$ and the remainder 2:
+179	$1$ is a rectangle with sides $2$ and $3$ plus two small squares. To have a single rectangle of height $4$, the two squares are spread over the whole height: they become a strip of width $5$. (Drawn with $6$.)
+180	In this form the value can be estimated by eye. For $1$ the fraction equals $2$, that is, 1002.002. In the original form you needed $3$.
+181	If the denominator has degree 1 you can skip the division: make the denominator appear inside the numerator, adding and subtracting whatever is needed.
+182	Before, $1$ appeared twice; now it appears once. As with completing the square, this lets you read new things: the value is never 2, because $2$ is never zero, and it is closer to 2 the farther $3$ is from zero. In Chapter 9 this rewriting will give the graph of all fractions of the form $4$, which are hyperbolas.
+183	#Splitting into partial fractions
+184	Adding takes you from two fractions to one:
+185	Can you go back, knowing only the last one? This is needed, for example, in integrals (Chapter 18): on the two pieces the calculation is immediate, on the whole fraction it is not. We look for two numbers $1$ and $2$ such that
+186	Adding on the right gives the same denominator, so the numerators must agree:
+187	This is an equality of polynomials, and it holds for every $1$. We choose the values that make one piece at a time disappear:
+188	$1$ makes the second piece zero: $2$, so $3$;
+189	$1$ makes the first zero: $2$, so $3$.
+190	These are the two numbers we started with. But 2 and $1$ are exactly the excluded values. Is it legitimate to use them? Yes, and the reason is in section 1.3. The equality between the __fractions__ makes no sense at those points. The one between the __numerators__ is an equality of polynomials: true for infinitely many values, therefore true for all of them, including those where the fraction does not exist.
+191	**Can the two numbers always be found?** Take a numerator $1$ of degree at most 1 and the denominator $2$, with $3$. The two substitutions give
+192	The divisions are allowed because $1$. With these numbers the polynomials $2$ and $3$ have the same value at $4$ and at $5$. They have degree at most 1 and agree at two values: they are the same polynomial (Chapter 2, section 5.6). With three different factors the reasoning is the same, with degree at most 2 and three values, and so on.
+193	Partial fractions
+194	If the denominator is a product of first-degree factors with roots that are **all different**, and the numerator has **lower degree**, the fraction is a sum of fractions with a number on top and a single factor on the bottom. The numbers are found by substituting the roots into the equality of the numerators.
+195	When this is not enough
+196	If the numerator has equal or higher degree, first separate the whole part (4.1). If a factor is repeated, or has degree 2 and does not factor, you need pieces of another kind: for example $1$. These cases are in Chapter 18, section 3.4.
+197	#Near an excluded value, and very far away
+198	$1$ does not exist for $2$. What happens close to it? And for very large $3$? The form $4$ answers both questions.
+199	sum
+200	does not exist
+201	**Near 1** the second piece is in charge. Dividing 2 by a tiny number gives an enormous number: positive to the right of 1, where $1$ is positive, negative to the left. By taking $2$ close enough you get past any bound. This is not the hole of section 2.4: there the nearby values approached 6, here they approach nothing.
+202	**Far away** the roles are swapped. The second piece equals 0.02 for $1$, 0.002 for $2$, $3$ for $4$: it becomes negligible, and the fraction behaves like the quotient $5$.
+203	The values of $1$. In red, the excluded value, which the curve does not touch. In green, the quotient $2$, which the curve closes in on far away. (The two scales are different.)
+204	For any fraction the distinction can be read from the reduced form:
+205	the factor that gives $1$ **cancels completely**: at $2$ there is a hole;
+206	the factor **stays in the denominator**: near $1$ the values exceed any bound, positive or negative.
+207	And far from zero it is the degrees that count:
+208	**numerator of lower degree:** the values approach 0. Dividing top and bottom by $1$, the numerator of $2$ becomes $3$, and the denominator $4$: for enormous $5$ the first is almost zero, the second almost 1;
+209	**same degree:** the whole part is a number, the ratio of the leading coefficients, and the values approach it. $1$ tends to 2;
+210	**numerator of higher degree:** the fraction follows its quotient, and like it exceeds any bound.
+211	What is left open
+212	“Approaches,” “negligible” and “enormous” are just words here, supported by tables. The precise definition is that of a limit: the hole, the vertical asymptote and the slant asymptote are in Chapter 16, parts 2, 3 and 4.
+213	#True formulas with letters in the denominator
+214	**There and back.** On a 60 km road, going at 30 km/h and returning at 60, the average speed was 40 and not 45 (Chapter 0, section 5.5). With letters you see what matters. The distance is $1$, the speeds are $2$ and $3$, the times $4$ and $5$, the total distance $6$:
+215	The $1$ has canceled: the result does not depend on the distance. With 30 and 60 it gives $2$.
+216	Base: time. Height: speed. Area: distance. The two rectangles have the same area. The average is the height of a single rectangle with the same total area: what sticks out above the line, $1$, fills what is missing below it, $2$.
+217	I always go at 30. At what speed $1$ must I return to average 60? The formula becomes $2$. Let us separate the whole part, with $3$:
+218	The piece being subtracted is always positive. The average stays below 60 for every $1$: at 270 km/h it is 54, at 870 it is 58. The concrete reason is that covering 120 km at an average of 60 takes 2 hours, and the outward trip has already used them all up.
+219	**Working together.** One faucet fills a tank in $1$ hours, another in $2$ hours. How long do they take together? The times do not add: together they are faster. What adds are the fractions of the tank filled in one hour, $3$ and $4$. In one hour they fill $5$ of it, so the time is the reciprocal:
+220	With 6 and 3 hours: $1$ hours. A formula like this can also be checked without numbers, using cases where the answer is known. Two identical faucets must take half the time, and with $2$ you get $3$. Together they must be faster than either alone, and indeed the time is $4$, that is, $5$ times a number less than 1.
+221	In word problems the conditions come first of all from the meaning: times and speeds are positive, so $1$ and $2$ are never zero.
+222	#Common mistakes
+223	Canceling a term
+224	Wrong
+225	Right
+226	$1$ is already in lowest terms.
+227	How to catch it: with $1$ it equals $2$. And if $3$ disappeared, the value would no longer depend on $4$.
+228	Canceling a factor of just one addend
+229	How to catch it: the last operation on top is a sum. With $1$ the fraction equals 1, the wrong result 3.
+230	Writing the conditions after simplifying
+231	$1$, restrictions $2$
+232	$1$, restrictions $2$ and $3$
+233	How to catch it: every canceled factor must have its condition. Here $1$ was canceled.
+234	Making the numerator vanish instead of leaving 1
+235	How to catch it: with $1$ you get $2$, not 7. Canceling is dividing, and $3$ divided by itself gives 1.
+236	Giving the minus sign only to the first term of the numerator
+237	How to catch it: with $1$ the left-hand side is $2$, the wrong result 0.
+238	Throwing away the denominator
+239	How to catch it: with $1$ the sum is $2$, not 3. In an equation you can multiply both sides by the denominator (Chapter 4). Here there is only one side, and multiplying it changes the value.
+240	Taking the reciprocal of a sum piece by piece
+241	How to catch it: with $1$ you get $2$, and the wrong sum gives 1. As $3$ increases the denominator grows and the fraction must decrease.
+242	Forgetting that the divisor cannot be zero
+243	$1$, restrictions $2$
+244	Same result, with restrictions $1$ and $2$.
+245	How to catch it: count the conditions by where they come from. The denominators give $1$, the nonzero divisor gives $2$.
+246	#Exercises
+247	Three levels, a different idea in each exercise. Try every exercise on paper before opening the solution. The restrictions are always part of the answer, and a number substituted at the start and at the end checks almost everything.
+248	Level 1: mechanical
+249	Write the restrictions:|a) $1$|b) $2$|c) $3$|d) $4$
+250	Solution
+251	a) $1$: $2$ and $3$.
+252	b) The denominator is at least 9: it exists for every $1$.
+253	c) $1$: $2$, $3$, $4$.
+254	d) $1$: a relation between the two letters, not a number.
+255	Simplify. Each part calls for a different kind of factoring.|a) $1$|b) $2$|c) $3$|d) $4$
+256	a) $1$, with $2$ and $3$.
+257	b) $1$, with $2$.
+258	c) $1$, with $2$ and $3$. $4$ and $5$ are opposites.
+259	d) $1$, with $2$.
+260	Compute $1$. For each restriction, write where it comes from.
+261	Restrictions: $1$ and $2$ from the first denominator (the second repeats $3$); $4$ so that the divisor is not zero.
+262	Compute $1$, and check with $2$.
+263	The denominators are $1$ and $2$. The LCM is $3$. Restrictions: $4$.
+264	With $1$: $2$, and $3$.
+265	Write as a single fraction, without negative exponents:|a) $1$|b) $2$|c) $3$
+266	a) $1$, with $2$ and $3$.
+267	b) $1$, with $2$ and $3$.
+268	c) $1$, with $2$. It is a sum: it needs a common denominator, not a rule about exponents.
+269	Separate the whole part of $1$. Then compute its value in your head for $2$.
+270	Quotient $1$, remainder 2: $2$, with $3$.
+271	For $1$: $2$.
+272	Split $1$ into two partial fractions.
+273	The denominator is $1$. We look for $2$.
+274	With $1$: $2$, $3$. With $4$: $5$, $6$.
+275	$1$, with $2$ and $3$.
+276	Level 2: reasoning
+277	Which of these simplifications are correct? Correct the others, if possible.|a) $1$|b) $2$|c) $3$|d) $4$|e) $5$
+278	a) No. The 3 is a factor of $1$ only: $2$.
+279	b) Yes, with $1$: $2$ is a factor of the whole numerator, $3$.
+280	c) No. It is true only for $1$. The fraction is already in lowest terms.
+281	d) Yes, with $1$: factor out $2$ and the numerator is $3$.
+282	e) No. $1$ is a factor of the first term only: $2$.
+283	For which $1$ does the fraction $2$ equal 7? For which does it equal 4?
+284	For $1$ the fraction equals $2$. It equals 7 for $3$.
+285	To equal 4 we would need $1$, which is excluded: it never equals 4. That is the only number the fraction does not reach.
+286	Simplify $1$. How many fraction lines are there, and what condition does each one impose?
+287	Multiplying top and bottom by $1$:
+288	There are three lines. The two small ones give $1$. The main one requires $2$, that is, $3$.
+289	Compute the value of this expression for $1$ and for $2$. What do you suspect? Prove it.
+290	For $1$: $2$. For $3$: $4$. The suspicion is that it always equals 4, but two tests do not prove it.
+291	Inside the parentheses the numerator is $1$:
+292	Restrictions: $1$, and $2$ for the divisor. Wherever it exists, it equals 4.
+293	For which integers $1$ is the number $2$ an integer?
+294	It is an integer when $1$ divides 7, that is, equals 1, $2$, 7 or $3$. So $4$ is $5$, $6$, 5 or $7$.
+295	The values are 8, $1$, 2 and 0. In the original form $2$ was in two places and you could not tell where to look.
+296	$1$, $2$ and $3$ are positive. If you add $4$ to the top and bottom of $5$, does the fraction increase or decrease? Compute the difference $6$. In which case does it not change?
+297	The denominator is positive, so $1$ decides. If $2$ the fraction increases, if $3$ it decreases: in both cases it gets closer to 1.
+298	It does not change only if $1$, that is, if it was already equal to 1. This is the exact measure of the error made by someone who cancels a term.
+299	For which value of $1$ does the fraction $2$ have the same value for every allowed $3$?
+300	If it always equals $1$, then $2$ and $3$ are the same polynomial (section 1.3).
+301	The coefficients must agree: $1$, so $2$, and $3$.
+302	Indeed $1$, with $2$.
+303	Two printers together finish a job in 4 hours. The first one alone takes 6. How long does the second one take alone? Then find the formula with $1$ in place of 4 and $2$ in place of 6. Why must $3$?
+304	In one hour together they do $1$ of the job, the first does $2$. The second does $3$: it takes 12 hours.
+305	In general $1$, and the time is $2$.
+306	Two printers together are faster than one, so $1$. With $2$ the denominator is zero: it would mean that the second prints nothing, and there is no time.
+307	Write an algebraic fraction that does not exist for $1$ and for $2$, such that at 2 there is a hole and near $3$ the values exceed any bound. What number do the values of your fraction approach near 2?
+308	The factor $1$ must be one that cancels, $2$ one that does not. For example
+309	Near 2 the values approach $1$. Any other fraction with $2$ on top and bottom and $3$ only on the bottom is also fine.
+310	Level 3: challenge
+311	The formula $1$ is wrong. But sometimes a wrong formula happens to give the right number. Are there two real numbers $2$ and $3$ for which this happens?
+312	No, never. Where everything exists, the left-hand side is $1$, and cross-multiplication gives $2$, that is, $3$.
+313	Completing the square:
+314	Two squares have sum zero only if both are zero: $1$ and then $2$, which are excluded.
+315	Split $1$ into partial fractions, and use the result to add up, without a calculator,
+316	We look for $1$. With $2$: $3$. With $4$: $5$.
+317	For $1$ you get all the terms. In the sum, each fraction that enters with a minus sign comes back with a plus sign in the next term:
+318	Simplify this fraction until $1$ disappears from the main denominator. What is left when $2$ is very close to zero?
+319	Restrictions: $1$, $2$, $3$. The numerator of the top fraction is a difference of squares: $4$.
+320	With $1$ almost zero, what is left is about $2$. In Chapter 17 this will be called the derivative of $3$.
+321	$1$, $2$ and $3$ are three numbers, all different from one another. Compute
+322	They look like six different factors, but they are three, in opposite pairs. Choose $1$, $2$, $3$ and rewrite the signs:
+323	$1$: one minus sign;
+324	$1$: two minus signs, which cancel out.
+325	The common denominator is $1$, and the numerator
+326	The sum is zero, whatever the three numbers are.
+327	#Summary sheet
+328	If the line under a rule no longer means anything to you, go back to the section indicated.
+329	$1$ is the number that times $2$ gives $3$
+330	All the rules come from here. In a figure: area, height, base. (1.1)
+331	Restrictions: every factor of the denominator $1$
+332	You cannot divide by zero. The conditions hold all together: “and,” not “or.” (1.2)
+333	Equality of polynomials: it holds at the excluded values too. (1.3)
+334	$1$, with $2$
+335	Same height, same ratio of areas. (2.1)
+336	You cancel factors, not terms
+337	A product is divided in one factor, a sum in every term. (2.2)
+338	They are opposites. (2.3)
+339	$1$, with $2$
+340	The restrictions are read at the start and stay to the end. (2.4)
+341	Factor and simplify before multiplying. (3.1)
+342	Extra condition: $1$, so that the divisor is not zero. (3.2)
+343	A factor changes side by changing the sign of its exponent. (3.3)
+344	Sum: LCM as denominator
+345	Each numerator gets the factors that its denominator is missing. (3.4)
+346	After adding, factor the numerator again
+347	A common factor can appear at the end. (3.5)
+348	Complex fractions: one condition for each line
+349	Either divide, or multiply top and bottom by the LCM. (3.6)
+350	Division with remainder, divided by $1$. (4.1)
+351	Substitute $1$ and $2$ into the equality of the numerators. (4.2)
+352	Excluded value: a hole, or values beyond any bound
+353	It depends on whether the factor cancels or stays in the denominator. (4.3)
+354	Average speed there and back: $1$
+355	Total distance divided by total time; the distance cancels. (4.4)
+356	Time working together: $1$
+357	Add the parts done in one hour, then take the reciprocal. (4.4)
+358	#Final test
+359	Twelve exercises, closed book and without a calculator, in 90 minutes. Each exercise is worth 1 point; where there are several questions, the point is split equally among them. The restrictions are always part of the answer: if they are missing or incomplete, you lose half the point. Where a reason is asked for, an answer without a reason is worth zero.
+360	**You move on to Chapter 4 with at least 10 points out of 12.** With fewer than 10, review the sections indicated in the solutions and retake the test with new exercises, which you can ask me for.
+361	For which $1$ do they exist?|a) $2$|b) $3$|c) $4$
+362	Simplify:|a) $1$|b) $2$
+363	A friend writes $1$. He tries $2$ and it works out. Explain to him what he really did by canceling $3$, and why it is not allowed.
+364	A program computes $1$, and with $2$ it stops with an error. A colleague suggests replacing the formula with $3$. What changes in the results, and what does not? Explain.
+365	Compute $1$. For each restriction, write where it comes from.
+366	Compute $1$.
+367	Write $1$ without negative exponents.
+368	Simplify $1$.
+369	Compute $1$ and check the result with $2$.
+370	Separate the whole part of $1$. What number do the values approach for very large $2$? What happens near $3$?
+371	Split $1$ into partial fractions. To find the numerators you substitute $2$, which is an excluded value: why is this legitimate?
+372	A car covers the first half of a road at speed $1$ and the second half at speed $2$. What is the average speed? Why is it not $3$?
+373	When you have finished the test, grade it with the [[solutions]], which are on a separate page.
+374	Mathematics Manual, Chapter 3. The results in the theory, exercises and test are checked by a program.
+375	Final test solutions
+376	Open only after finishing the test. For each exercise you will find the solution and the section to review if you got it wrong.
+377	How to grade
+378	1 point per exercise, split equally among the questions. Restrictions missing or incomplete: half the point. Where a reason is asked for, no point without a reason. Passing score: 10 out of 12.
+379	a) $1$: $2$ and $3$.
+380	b) The denominator is at least 1: it exists for every $1$.
+381	c) $1$: $2$, $3$, $4$.
+382	To review: 1.2 and 2.4. If in a) you wrote only $1$, you simplified before looking; in c) the same mistake loses $2$.
+383	a) $1$, with $2$.
+384	b) $1$, with $2$ and $3$.
+385	To review: 2.1 and 2.3. In b) the most likely mistake is losing the minus sign.
+386	By canceling $1$ he __subtracted__ $2$ from top and bottom. A fraction stays the same if numerator and denominator are multiplied or divided by the same number, not if the same amount is taken away: $3$ here is a term, not a factor.
+387	The test with 0 works out because taking away zero changes nothing. With $1$ the fraction equals $2$.
+388	To review: 2.2. A counterexample alone is worth half a point: the question asks for the reason.
+389	$1$, with $2$. For every $3$ different from 2 the results are identical.
+390	For $1$ the old formula is $2$ and gives no number; the new one gives 5. That is the number the nearby values approach, but it is not a value of the old formula: using it is a choice, to be made knowingly.
+391	To review: 2.4. Half a point for “equal if $1$,” half for what happens at 2.
+392	Restrictions: $1$ from the two denominators; $2$ and $3$ so that the divisor is not zero.
+393	To review: 3.2. The most likely mistake is stopping at $1$, the only condition visible in the result.
+394	The LCM is $1$. Restrictions: $2$ and $3$.
+395	To review: 3.4 and 3.5. If you stopped at the fraction with $1$ on top and bottom, you did not look at the numerator again: half the point.
+396	To review: 3.3. The exponent applies to the 2 as well: whoever gets $1$ has forgotten it.
+397	Multiplying top and bottom by $1$:
+398	Restrictions: $1$ from the small lines, $2$ from the main one.
+399	To review: 3.6. The result is a polynomial, but the two conditions remain. Whoever multiplies only by $1$ is left with a fraction still to sort out.
+400	Restrictions: $1$; $2$ and $3$ for the divisor.
+401	Check: $1$, and $2$.
+402	To review: 3.7 and 3.2. Half a point for the calculation with the restrictions, half for the check.
+403	$1$, with $2$.
+404	For very large $1$, $2$ is negligible: the values approach 3.
+405	Near 2 the piece $1$ exceeds any bound: positive to the right, negative to the left.
+406	To review: 4.1 and 4.3. A third of a point for each question.
+407	$1$. With $2$: $3$, $4$. With $5$: $6$, $7$.
+408	Restrictions: $1$ and $2$.
+409	It is legitimate because you substitute into the equality of the numerators, which is between polynomials. It holds for all the infinitely many allowed $1$, so the two polynomials have the same coefficients and agree at 1 as well.
+410	To review: 4.2 and 1.3. Half a point for the numbers, half for the reason.
+411	Let $1$ be the whole distance. The times are $2$ and $3$, in total $4$. The average is $5$.
+412	It is not $1$ because the two stretches are equally long but do not last equally long: the slow one takes three times as long and counts for more.
+413	To review: 4.4. Half a point for the calculation, half for the reason. With the formula from the section: $1$.
+414	Mathematics Manual, Chapter 3, final test solutions. Results checked by a program.
+F1	Three pairs of rectangles with bases 3 and 8 and the same height K, equal to 4, then 1.5, then 0. The ratio of the areas is always 3 to 8, as long as K is not zero.
+F2	Top: three bars of length x and three small squares form a rectangle of height 3 and base x+1. Bottom: a single bar of length x has to be cut in three, and with the three small squares it forms a rectangle of height 3 and base x/3+1.
+F3	Graph of (x² − 9)/(x − 3): the line y = x + 3 with an open circle at the point (3, 6).
+F4	undefined
+F5	Two squares of area 1 cut into 5 columns and 3 rows. In the first one column is colored, 3 cells; in the second one row, 5 cells.
+F6	a columns
+F7	b rows
+F8	1/a: b cells out of ab
+F9	1/b: a cells out of ab
+F10	Left, x² + 1 as a rectangle with sides x + 1 and x − 1 plus two small squares. Right, the two squares become a strip of height x − 1 and width 2 over x − 1, placed next to the rectangle.
+F11	base of the fraction
+F12	Graph of (x² + 1)/(x − 1): two branches. Near x = 1 the right branch goes up and the left one goes down without stopping; far away the two branches close in on the line y = x + 1.
+F13	Two rectangles of the same area: base 2 hours and height 30, base 1 hour and height 60. The dashed line at 40 is the average height.
+F14	out: 60 km
+F15	back:
+F16	60 km
+F17	30 km/h
+F18	60 km/h
+F19	avg. 40
+F20	2 hours
+F21	1 hour
+T1	where

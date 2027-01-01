@@ -23,7 +23,7 @@ BLOCCO = re.compile(r"(<!--FIG:\w+-->|</?(?:p|li|ul|ol|h[1-6]|td|th|tr|table|fig
 
 PAROLE = {"MCD": "GCD", "mcm": "LCM", "con ": "with ", "per ogni ": "for every ", "quando": "when",
           "mentre": "while", " fattori": " factors", "equivale a": "means", "parte": "part",
-          "tasso": "rate", "totale": "whole", "nuovo": "new", "vecchio": "old"}
+          "tasso": "rate", "totale": "whole", "nuovo": "new", "vecchio": "old", "C.E. ": "with "}
 
 
 MISURE = {"km", "dm", "cm", "mm", "kg", "ml", "km/h", "m/s", "min", "rad"}

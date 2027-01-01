@@ -1,0 +1,95 @@
+<section id="riscrivere">
+<h2><span class="n">4</span>Reading and rewriting a fraction</h2>
+<p>So far we have looked for a single fraction, as reduced as possible. Sometimes you need the opposite: to break it into pieces, to see what values it takes.</p>
+
+<h3><span class="n">4.1</span>Separating the whole part</h3>
+<p>\(\frac{17}{5}\) is \(3 + \frac{2}{5}\): from the division with remainder \(17 = 5 \cdot 3 + 2\), dividing everything by 5. With polynomials you start from \(A = B \cdot Q + R\) and divide everything by \(B\).</p>
+<div class="rule-box">
+  <p class="tag">Whole part and remainder</p>
+  \[ \frac{A}{B} = Q + \frac{R}{B} \]
+  <p>\(Q\) and \(R\) are the quotient and remainder of \(A \div B\). It is useful when the degree of \(A\) is at least that of \(B\); otherwise \(Q = 0\) and there is nothing to separate.</p>
+</div>
+<p>For the fraction we started from, the quotient is \(x + 1\) and the remainder 2:</p>
+\[ \frac{x^2 + 1}{x - 1} = x + 1 + \frac{2}{x - 1} \]
+<figure class="wide">
+<!--FIG:parte_intera-->
+<figcaption>\(x^2 + 1\) is a rectangle with sides \(x + 1\) and \(x - 1\) plus two small squares. To have a single rectangle of height \(x - 1\), the two squares are spread over the whole height: they become a strip of width \(\frac{2}{x - 1}\). (Drawn with \(x = 4\).)</figcaption>
+</figure>
+<p>In this form the value can be estimated by eye. For \(x = 1001\) the fraction equals \(1002 + \frac{2}{1000}\), that is, 1002.002. In the original form you needed \(1001^2\).</p>
+<p>If the denominator has degree 1 you can skip the division: make the denominator appear inside the numerator, adding and subtracting whatever is needed.</p>
+\[ \begin{aligned} \frac{2x + 7}{x + 3} &= \frac{2(x + 3) + 1}{x + 3} \\[0.5em] &= 2 + \frac{1}{x + 3} \end{aligned} \]
+<p>Before, \(x\) appeared twice; now it appears once. As with completing the square, this lets you read new things: the value is never 2, because \(\frac{1}{x + 3}\) is never zero, and it is closer to 2 the farther \(x + 3\) is from zero. In Chapter 9 this rewriting will give the graph of all fractions of the form \(\frac{ax + b}{cx + d}\), which are hyperbolas.</p>
+
+<h3><span class="n">4.2</span>Splitting into partial fractions</h3>
+<p>Adding takes you from two fractions to one:</p>
+\[ \begin{aligned} \frac{3}{x - 2} + \frac{2}{x + 1} &= \frac{3(x + 1) + 2(x - 2)}{(x - 2)(x + 1)} \\[0.5em] &= \frac{5x - 1}{(x - 2)(x + 1)} \end{aligned} \]
+<p>Can you go back, knowing only the last one? This is needed, for example, in integrals (Chapter 18): on the two pieces the calculation is immediate, on the whole fraction it is not. We look for two numbers \(M\) and \(N\) such that</p>
+\[ \frac{5x - 1}{(x - 2)(x + 1)} = \frac{M}{x - 2} + \frac{N}{x + 1} \]
+<p>Adding on the right gives the same denominator, so the numerators must agree:</p>
+\[ 5x - 1 = M(x + 1) + N(x - 2) \]
+<p>This is an equality of polynomials, and it holds for every \(x\). We choose the values that make one piece at a time disappear:</p>
+<ul>
+  <li>\(x = 2\) makes the second piece zero: \(9 = 3M\), so \(M = 3\);</li>
+  <li>\(x = -1\) makes the first zero: \(-6 = -3N\), so \(N = 2\).</li>
+</ul>
+<p>These are the two numbers we started with. But 2 and \(-1\) are exactly the excluded values. Is it legitimate to use them? Yes, and the reason is in section 1.3. The equality between the <em>fractions</em> makes no sense at those points. The one between the <em>numerators</em> is an equality of polynomials: true for infinitely many values, therefore true for all of them, including those where the fraction does not exist.</p>
+<p><strong>Can the two numbers always be found?</strong> Take a numerator \(P(x)\) of degree at most 1 and the denominator \((x - a)(x - b)\), with \(a \neq b\). The two substitutions give</p>
+\[ M = \frac{P(a)}{a - b} \qquad N = \frac{P(b)}{b - a} \]
+<p>The divisions are allowed because \(a \neq b\). With these numbers the polynomials \(P(x)\) and \(M(x - b) + N(x - a)\) have the same value at \(a\) and at \(b\). They have degree at most 1 and agree at two values: they are the same polynomial (Chapter 2, section 5.6). With three different factors the reasoning is the same, with degree at most 2 and three values, and so on.</p>
+<div class="rule-box">
+  <p class="tag">Partial fractions</p>
+  <p>If the denominator is a product of first-degree factors with roots that are <strong>all different</strong>, and the numerator has <strong>lower degree</strong>, the fraction is a sum of fractions with a number on top and a single factor on the bottom. The numbers are found by substituting the roots into the equality of the numerators.</p>
+</div>
+<div class="note">
+  <p class="tag">When this is not enough</p>
+  <p>If the numerator has equal or higher degree, first separate the whole part (4.1). If a factor is repeated, or has degree 2 and does not factor, you need pieces of another kind: for example \(\dfrac{x}{(x - 1)^2} = \dfrac{1}{x - 1} + \dfrac{1}{(x - 1)^2}\). These cases are in Chapter 18, section 3.4.</p>
+</div>
+
+<h3><span class="n">4.3</span>Near an excluded value, and very far away</h3>
+<p>\(\dfrac{x^2 + 1}{x - 1}\) does not exist for \(x = 1\). What happens close to it? And for very large \(x\)? The form \(x + 1 + \dfrac{2}{x - 1}\) answers both questions.</p>
+<div class="scroll">
+<table>
+  <tr><th>\(x\)</th><td>0.9</td><td>0.99</td><td>1</td><td>1.01</td><td>1.1</td></tr>
+  <tr><th>\(x + 1\)</th><td>1.9</td><td>1.99</td><td>2</td><td>2.01</td><td>2.1</td></tr>
+  <tr><th>\(\frac{2}{x - 1}\)</th><td>−20</td><td>−200</td><td class="no">\(\frac{2}{0}\)</td><td>200</td><td>20</td></tr>
+  <tr><th>sum</th><td>−18.1</td><td>−198.01</td><td class="no">does not exist</td><td>202.01</td><td>22.1</td></tr>
+</table>
+</div>
+<p><strong>Near 1</strong> the second piece is in charge. Dividing 2 by a tiny number gives an enormous number: positive to the right of 1, where \(x - 1\) is positive, negative to the left. By taking \(x\) close enough you get past any bound. This is not the hole of section 2.4: there the nearby values approached 6, here they approach nothing.</p>
+<p><strong>Far away</strong> the roles are swapped. The second piece equals 0.02 for \(x = 101\), 0.002 for \(x = 1001\), \(-0.02\) for \(x = -99\): it becomes negligible, and the fraction behaves like the quotient \(x + 1\).</p>
+<figure>
+<!--FIG:vicino_lontano-->
+<figcaption>The values of \(\dfrac{x^2 + 1}{x - 1}\). In red, the excluded value, which the curve does not touch. In green, the quotient \(x + 1\), which the curve closes in on far away. (The two scales are different.)</figcaption>
+</figure>
+<p>For any fraction the distinction can be read from the reduced form:</p>
+<ul>
+  <li>the factor that gives \(x \neq a\) <strong>cancels completely</strong>: at \(a\) there is a hole;</li>
+  <li>the factor <strong>stays in the denominator</strong>: near \(a\) the values exceed any bound, positive or negative.</li>
+</ul>
+<p>And far from zero it is the degrees that count:</p>
+<ul>
+  <li><strong>numerator of lower degree:</strong> the values approach 0. Dividing top and bottom by \(x^2\), the numerator of \(\dfrac{3x + 1}{x^2 + 1}\) becomes \(\dfrac{3}{x} + \dfrac{1}{x^2}\), and the denominator \(1 + \dfrac{1}{x^2}\): for enormous \(x\) the first is almost zero, the second almost 1;</li>
+  <li><strong>same degree:</strong> the whole part is a number, the ratio of the leading coefficients, and the values approach it. \(\frac{2x + 7}{x + 3} = 2 + \frac{1}{x + 3}\) tends to 2;</li>
+  <li><strong>numerator of higher degree:</strong> the fraction follows its quotient, and like it exceeds any bound.</li>
+</ul>
+<div class="note">
+  <p class="tag">What is left open</p>
+  <p>“Approaches,” “negligible” and “enormous” are just words here, supported by tables. The precise definition is that of a limit: the hole, the vertical asymptote and the slant asymptote are in Chapter 16, parts 2, 3 and 4.</p>
+</div>
+
+<h3><span class="n">4.4</span>True formulas with letters in the denominator</h3>
+<p><strong>There and back.</strong> On a 60 km road, going at 30 km/h and returning at 60, the average speed was 40 and not 45 (Chapter 0, section 5.5). With letters you see what matters. The distance is \(d\), the speeds are \(v\) and \(w\), the times \(\frac{d}{v}\) and \(\frac{d}{w}\), the total distance \(2d\):</p>
+\[ \begin{aligned} \frac{2d}{\frac{d}{v} + \frac{d}{w}} &= 2d \div \frac{d(w + v)}{vw} \\[0.5em] &= 2d \cdot \frac{vw}{d(v + w)} = \frac{2vw}{v + w} \end{aligned} \]
+<p>The \(d\) has canceled: the result does not depend on the distance. With 30 and 60 it gives \(\frac{3600}{90} = 40\).</p>
+<figure>
+<!--FIG:media-->
+<figcaption>Base: time. Height: speed. Area: distance. The two rectangles have the same area. The average is the height of a single rectangle with the same total area: what sticks out above the line, \(20 \cdot 1\), fills what is missing below it, \(10 \cdot 2\).</figcaption>
+</figure>
+<p>I always go at 30. At what speed \(w\) must I return to average 60? The formula becomes \(\frac{60w}{w + 30}\). Let us separate the whole part, with \(60w = 60(w + 30) - 1800\):</p>
+\[ \frac{60w}{w + 30} = 60 - \frac{1800}{w + 30} \]
+<p>The piece being subtracted is always positive. The average stays below 60 for every \(w\): at 270 km/h it is 54, at 870 it is 58. The concrete reason is that covering 120 km at an average of 60 takes 2 hours, and the outward trip has already used them all up.</p>
+<p><strong>Working together.</strong> One faucet fills a tank in \(a\) hours, another in \(b\) hours. How long do they take together? The times do not add: together they are faster. What adds are the fractions of the tank filled in one hour, \(\frac{1}{a}\) and \(\frac{1}{b}\). In one hour they fill \(\frac{a + b}{ab}\) of it, so the time is the reciprocal:</p>
+\[ \frac{1}{\frac{1}{a} + \frac{1}{b}} = \frac{ab}{a + b} \]
+<p>With 6 and 3 hours: \(\frac{18}{9} = 2\) hours. A formula like this can also be checked without numbers, using cases where the answer is known. Two identical faucets must take half the time, and with \(b = a\) you get \(\dfrac{a^2}{2a} = \dfrac{a}{2}\). Together they must be faster than either alone, and indeed the time is \(a \cdot \frac{b}{a + b}\), that is, \(a\) times a number less than 1.</p>
+<p>In word problems the conditions come first of all from the meaning: times and speeds are positive, so \(v + w\) and \(a + b\) are never zero.</p>
+</section>
