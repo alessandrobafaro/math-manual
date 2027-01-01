@@ -3,8 +3,10 @@
 
 Uso: python3 strumenti/pagina_programma.py
 
-Parte da programma.json. Un capitolo risulta scritto quando esistono i suoi sorgenti; in inglese,
-quando esiste la pagina tradotta. Ogni capitolo pesa nel programma quanto le sue ore stimate;
+Aggiorna anche l'elenco dei capitoli pronti in README.md, INDICE.md e INDEX.md.
+
+Parte da programma.json. Un capitolo compare quando lì ha "pronto": true; in inglese,
+quando esiste anche la pagina tradotta. Ogni capitolo pesa nel programma quanto le sue ore stimate;
 dentro il capitolo ogni paragrafo pesa per lunghezza e difficoltà (vedi costruisci.py).
 """
 import json
@@ -69,7 +71,7 @@ def dati():
     for parte in p["parti"]:
         for v in parte["voci"]:
             d = RADICE / "sorgenti" / parte["cartella"] / ("cap" + v["id"][1:])
-            if not v["id"].startswith("c") or not (RADICE / v["file_it"]).exists() or not (d / "capitolo.json").exists():
+            if not v.pop("pronto", False):
                 continue
             titoli = {}
             if (RADICE / v["file_en"]).exists():
@@ -136,14 +138,36 @@ def pagina(p, lingua):
 """
 
 
+def elenchi(p):
+    """Aggiorna le parti generate di README, INDICE e INDEX, tra <!-- capitoli --> e <!-- /capitoli -->."""
+    voci = [v for q in p["parti"] for v in q["voci"] if "sez" in v]
+    sol = {"it": lambda f: re.sub(r"(cap\d\d)-.*", r"\1-soluzioni-verifica.html", f), "en": lambda f: re.sub(r"(ch\d\d)-.*", r"\1-test-solutions.html", f)}
+    tabella = ["| Capitolo | Italiano | English |", "| --- | --- | --- |"]
+    it, en = [], []
+    for v in voci:
+        n, a, b = int(v["id"][1:]), v["file_it"], v["file_en"]
+        inglese = f"[{v['en']}]({b}) · [solutions]({sol['en'](b)})" if v["ha_en"] else "being translated"
+        tabella.append(f"| {n} | [{v['it']}]({a}) · [soluzioni]({sol['it'](a)}) | {inglese} |")
+        it.append(f"- Capitolo {n}, {v['it']}: [{a}]({a}) (soluzioni della verifica: [{sol['it'](a)}]({sol['it'](a)}))")
+        if v["ha_en"]:
+            en.append(f"- Chapter {n}, {v['en']}: [{b}]({b}) (test solutions: [{sol['en'](b)}]({sol['en'](b)}))")
+    for nome, righe in (("README.md", tabella), ("INDICE.md", it), ("INDEX.md", en)):
+        f = RADICE / nome
+        t = f.read_text(encoding="utf-8")
+        nuovo = re.sub(r"(<!-- capitoli -->\n).*?(<!-- /capitoli -->)", lambda m: m[1] + "\n" + "\n".join(righe) + "\n\n" + m[2], t, flags=re.S)
+        assert nuovo.count("<!-- capitoli -->") == 1, nome
+        f.write_text(nuovo, encoding="utf-8")
+
+
 def scrivi():
     p = dati()
+    elenchi(p)
     (RADICE / "index.html").write_text(pagina(p, "it"), encoding="utf-8")
     (RADICE / "index-en.html").write_text(pagina(p, "en"), encoding="utf-8")
     righe = json.dumps(p, ensure_ascii=False, separators=(",", ":")).replace('{"id"', '\n{"id"').replace("<", "\\u003c")
     (RADICE / "comune" / "programma.js").write_text(
         "/* Generato da strumenti/pagina_programma.py: non modificare a mano. */\nwindow.PROGRAMMA = " + righe + ";\n", encoding="utf-8")
-    print("index.html, index-en.html, comune/programma.js")
+    print("index.html, index-en.html, comune/programma.js, elenchi in README, INDICE, INDEX")
 
 
 if __name__ == "__main__":

@@ -136,9 +136,9 @@ def parabola_base():
 def parabola_spostata():
     p = Piano(-2.5, 4.6, -1.6, 5, u=36)
     f, g = (lambda x: x * x), (lambda x: (x - 2) ** 2 - 1)
-    q = [punta("ps-1"), p.griglia(), p.assi(tacche_x=(), tacche_y=(1, 2, 3, 4), mid="ps-2"), p.curva(f, cls="curve tratt"), p.retta(2, -1.4, 2, 4.8, "guide"),
+    q = [punta("ps-1"), p.griglia(), p.assi(tacche_x=(), tacche_y=(1, 2, 3), mid="ps-2"), p.curva(f, cls="curve tratt"), p.retta(2, -1.4, 2, 4.8, "guide"),
          p.curva(g), freccia(p.X(0) + 5, p.Y(0) + 3, p.X(2) - 6, p.Y(-1) - 3, "ps-1"), p.punto(0, 0), p.punto(2, -1), p.punto(1, 0, cls="pt2"), p.punto(3, 0, cls="pt2")]
-    q += [text(p.X(1) + 9, p.Y(0) - 8, "1", "t2", "start"), text(p.X(3) - 9, p.Y(0) - 8, "3", "t2", "end"), text(p.X(2) + 6, p.Y(0) - 8, "2", "small", "start"),
+    q += [text(p.X(1) + 9, p.Y(0) - 8, "1", "t2", "start"), text(p.X(3) - 9, p.Y(0) - 8, "3", "t2", "end"), text(p.X(2) + 6, p.Y(0) + 15, "2", "small", "start"),
           text(p.X(2) + 9, p.Y(-1) + 14, "vertice", "small", "start")]
     return svg(p.w, p.h, q, "La parabola y=x² tratteggiata e la parabola y=(x−2)²−1, uguale ma con il vertice nel punto di coordinate 2 e meno 1. Incontra la retta orizzontale in 1 e in 3.")
 
@@ -156,7 +156,7 @@ def segno_sei():
             f = lambda x, a=a, c=c: a * (x * x + c)
             zeri = [-1, 1] if c < 0 else [0] if c == 0 else []
             p += [rect(cx - W / 2 + 4, yb, W - 8, H, "f0"), line(cx - W / 2 + 10, asse, cx + W / 2 - 10, asse, "axis")]
-            m = sqrt((2.45 if a > 0 else 2.45) - c) if c < 0 else sqrt(2.45 - c)
+            m = sqrt(2.45 - c)
             q = [-m, *zeri, m]
             for u, v in zip(q, q[1:]):
                 pts = [u + (v - u) * i / 40 for i in range(41)]
@@ -248,7 +248,7 @@ def gemella():
     q += [p.retta(-2, -2, 5, 5, "segno"), p.retta(2, -2, -5, 5, "segno tratt")]
     q += [p.retta(3, 0, 3, 3, "guide"), p.retta(-2, 0, -2, 2, "guide"), p.punto(3, 3, cls="pt2"), p.punto(-2, 2, cls="pt3")]
     q += [text(p.X(3), p.Y(0) + 17, "3", "t2"), text(p.X(-2) - 3, p.Y(0) + 17, n(-2), "t3"), text(p.X(-6), p.Y(0) + 17, n(-6), "small"),
-          text(p.X(4.6) + 2, p.Y(4) + 6, "y = x", "", "start"), text(p.X(-4.4), p.Y(4.4) + 4, f"y = {MENO}x", "", "start"), text(p.X(-5.6), p.Y(1.7), "y = √(x + 6)", "t1", "end") if False else text(p.X(-6.8), p.Y(2.1), "y = √(x + 6)", "t1", "start")]
+          text(p.X(4.6) + 2, p.Y(4) + 6, "y = x", "", "start"), text(p.X(-4.5), p.Y(3.8), f"y = {MENO}x", "", "end"), text(p.X(-6.8), p.Y(2.1), "y = √(x + 6)", "t1", "start")]
     return svg(p.w + 22, p.h, q, "Curva y=√(x+6) e due rette, y=x e y=−x. La prima retta incontra la curva in 3, la seconda in meno 2.")
 
 
@@ -283,7 +283,7 @@ def ribaltata():
     q = [p.griglia(1, 2), p.assi(mid="rb-2"), p.curva(g, -2, 2, "curve tratt"), p.curva(f, passi=400), p.retta(-1.6, -4.8, 4.6, 13.8, "segno")]
     q += [p.retta(1, 0, 1, 3, "guide"), p.retta(4, 0, 4, 12, "guide"), p.punto(1, 3, cls="pt2"), p.punto(4, 12, cls="pt2"), p.punto(-1, -3, cls="pt3")]
     q += [text(p.X(1), p.Y(0) + 17, "1", "t2"), text(p.X(4), p.Y(0) + 17, "4", "t2"), text(p.X(-1) - 3, p.Y(0) - 7, n(-1), "t3"), p.retta(-1, 0, -1, -3, "guide"),
-          text(p.X(-2), p.Y(0) + 17, n(-2), "small"), text(p.X(2) + 4, p.Y(0) + 17, "2", "small"), text(p.X(2.45), p.Y(9), "y = 3x", "", "end"),
+          text(p.X(-2) - 8, p.Y(0) + 17, n(-2), "small", "end"), text(p.X(2) + 4, p.Y(0) + 17, "2", "small"), text(p.X(2.45), p.Y(9), "y = 3x", "", "end"),
           text(p.X(-3.05), p.Y(10), "y = |x² − 4|", "t1", "start")]
     return svg(p.w, p.h, q, "Grafico di y uguale valore assoluto di x²−4, con la gobba tra meno 2 e 2 rivolta in alto, e la retta y=3x che lo incontra in 1 e in 4.")
 
@@ -309,7 +309,7 @@ def passi():
         a = Asse(0, 8, 24, 300, 66 + 76 * k)
         p.append(a.disegna(1, (0, 2, 5, 8) if k else (0, 5, 8)))
         p += [arco(a.X(0), a.X(5), a.y - 7, 52, "pa-1", "arc1"), arco(a.X(5), a.X(5 + b), a.y - (7 if k == 0 else 7), 40 if k == 0 else 26, "pa-2")]
-        p += [text(a.X(2.5) if k == 0 else a.X(1.6), a.y - 38, "5", "t1"), text(a.X(5 + b / 2), a.y - (32 if k == 0 else 7) + (0 if k == 0 else -18 + 14), "3" if k == 0 else f"{MENO}3", "t2")]
+        p += [text(a.X(2.5) if k == 0 else a.X(1.6), a.y - 38, "5", "t1"), text(a.X(5 + b / 2), a.y - (32 if k == 0 else 23), "3" if k == 0 else f"{MENO}3", "t2")]
         p += [circle(a.X(0), a.y), circle(a.X(5 + b), a.y, 5, "pt2"), text(336, a.y - 6, e, "", "start"), text(336, a.y + 12, "|5| + |3| = 8" if k == 0 else f"|5| + |{MENO}3| = 8", "small", "start")]
     return svg(440, 172, p, "Due linee dei numeri. Da 0 un passo di 5 e poi uno di 3 nello stesso verso arrivano a 8; un passo di 5 e poi uno di 3 all'indietro arrivano a 2.")
 
@@ -317,8 +317,8 @@ def passi():
 # ---------------------------------------------------------------- parte 7
 def retta_circonferenza():
     p = Piano(-6, 6, -6, 6, u=22)
-    q = [p.griglia(), p.assi(tacche_x=(5,), mid="rc-2"), p.parametrica(lambda t: 5 * cos(t), lambda t: 5 * sin(t), 0, 2 * pi), p.retta(-6, -5, 5, 6, "segno")]
-    q += [p.punto(3, 4, "(3, 4)", 8, 4, "pt2", "t2"), p.punto(-4, -3, f"({MENO}4, {MENO}3)", 10, 6, "pt2", "t2")]
+    q = [p.griglia(), p.assi(mid="rc-2"), p.parametrica(lambda t: 5 * cos(t), lambda t: 5 * sin(t), 0, 2 * pi), p.retta(-6, -5, 5, 6, "segno")]
+    q += [p.punto(3, 4, "(3, 4)", 8, 4, "pt2", "t2"), p.punto(-4, -3, f"({MENO}4, {MENO}3)", 10, 6, "pt2", "t2"), text(p.X(5) + 6, p.Y(0) + 15, "5", "small", "start")]
     return svg(p.w, p.h, q, "Circonferenza di centro l'origine e raggio 5, e la retta y=x+1: si incontrano nei punti (3, 4) e (−4, −3).")
 
 

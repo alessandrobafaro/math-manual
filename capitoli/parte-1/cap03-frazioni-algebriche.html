@@ -578,7 +578,7 @@ window.MathJax = {
 <p>La linea più lunga è la divisione principale, e fa da parentesi a tutto ciò che ha sopra e sotto (Capitolo 0, paragrafo 2.8). Ci sono due modi di lavorare.</p>
 <p><strong>Primo modo: calcolare i due piani, poi dividere.</strong> L'esempio viene dal Capitolo 17: di quanto cambia \(\frac{1}{x}\) quando \(x\) aumenta di \(h\), in rapporto ad \(h\)?</p>
 \[ \begin{aligned} \frac{\frac{1}{x + h} - \frac{1}{x}}{h} &= \frac{x - (x + h)}{x(x + h)} : h \\[0.5em] &= \frac{-h}{x(x + h)} \cdot \frac{1}{h} \\[0.5em] &= -\frac{1}{x(x + h)} \end{aligned} \]
-<p>C.E.: \(x \neq 0\), \(x + h \neq 0\), \(h \neq 0\). L'ultima non si vede più nel risultato: è di nuovo il buco del paragrafo 2.4, con lo stesso scopo.</p>
+<p>C.E.: \(x \neq 0\), \(x + h \neq 0\), \(h \neq 0\). L'ultima non si vede più nel risultato: è di nuovo il buco del paragrafo 2.4, e serve per la stessa ragione, leggere che cosa succede quando \(h\) è piccolissimo.</p>
 <p><strong>Secondo modo: moltiplicare sopra e sotto</strong> per il mcm dei denominatori piccoli, che spariscono tutti insieme. È la regola del paragrafo 2.1 letta da destra a sinistra. Qui il mcm è \(xy\):</p>
 \[ \frac{\frac{1}{x} + \frac{1}{y}}{\frac{1}{x} - \frac{1}{y}} = \frac{\left(\frac{1}{x} + \frac{1}{y}\right) \cdot xy}{\left(\frac{1}{x} - \frac{1}{y}\right) \cdot xy} = \frac{y + x}{y - x} \]
 <p>C.E.: \(x \neq 0\), \(y \neq 0\), e il piano di sotto non deve essere zero, cioè \(x \neq y\).</p>
@@ -586,10 +586,11 @@ window.MathJax = {
   <p class="tag">Regola</p>
   <p>In una frazione a più piani <strong>ogni linea di frazione mette la sua condizione</strong>: quelle piccole e quella principale.</p>
 </div>
+<p>L'esempio più corto:</p>
 \[ \frac{1}{1 + \frac{1}{x}} = \frac{x}{x + 1} \]
 <p>La linea piccola chiede \(x \neq 0\), quella principale \(1 + \frac{1}{x} \neq 0\), cioè \(x \neq -1\). Il risultato mostra solo la seconda.</p>
 
-<label class="fatto"><input type="checkbox" data-sez="c03-3-6" data-w="10.8"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
+<label class="fatto"><input type="checkbox" data-sez="c03-3-6" data-w="11.1"><span>Studiato</span><span class="peso">difficoltà 2 su 3 · 2% del capitolo</span></label>
 <h3 id="c03-3-7"><span class="n">3.7</span>Espressioni: in che ordine lavorare, e come controllare</h3>
 <ol>
   <li><strong>Scomporre tutto</strong>: i denominatori sempre, i numeratori dove si moltiplica o si divide.</li>
@@ -659,7 +660,7 @@ window.MathJax = {
 
 <label class="fatto"><input type="checkbox" data-sez="c03-4-2" data-w="19.5"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 4% del capitolo</span></label>
 <h3 id="c03-4-3"><span class="n">4.3</span>Vicino a un valore escluso, e molto lontano</h3>
-<p>\(\dfrac{x^2 + 1}{x - 1}\) non esiste per \(x = 1\). Che cosa succede lì vicino? E per \(x\) molto grande? La forma \(x + 1 + \frac{2}{x - 1}\) risponde a entrambe le domande.</p>
+<p>\(\dfrac{x^2 + 1}{x - 1}\) non esiste per \(x = 1\). Che cosa succede lì vicino? E per \(x\) molto grande? La forma \(x + 1 + \dfrac{2}{x - 1}\) risponde a entrambe le domande.</p>
 <div class="scroll">
 <table>
   <tr><th>\(x\)</th><td>0,9</td><td>0,99</td><td>1</td><td>1,01</td><td>1,1</td></tr>
@@ -681,7 +682,7 @@ window.MathJax = {
 </ul>
 <p>E lontano dallo zero contano i gradi:</p>
 <ul>
-  <li><strong>numeratore di grado minore:</strong> i valori si avvicinano a 0. Dividendo sopra e sotto per \(x^2\), il numeratore di \(\dfrac{3x + 1}{x^2 + 1}\) diventa \(\dfrac{3}{x} + \dfrac{1}{x^2}\), quasi zero, e il denominatore \(1 + \dfrac{1}{x^2}\), quasi 1;</li>
+  <li><strong>numeratore di grado minore:</strong> i valori si avvicinano a 0. Dividendo sopra e sotto per \(x^2\), il numeratore di \(\dfrac{3x + 1}{x^2 + 1}\) diventa \(\dfrac{3}{x} + \dfrac{1}{x^2}\), e il denominatore \(1 + \dfrac{1}{x^2}\): per \(x\) enorme il primo è quasi zero, il secondo quasi 1;</li>
   <li><strong>stesso grado:</strong> la parte intera è un numero, il rapporto tra i coefficienti direttivi, e i valori gli si avvicinano. \(\frac{2x + 7}{x + 3} = 2 + \frac{1}{x + 3}\) va verso 2;</li>
   <li><strong>numeratore di grado maggiore:</strong> la frazione segue il suo quoziente, e come lui supera qualunque soglia.</li>
 </ul>
@@ -690,7 +691,7 @@ window.MathJax = {
   <p>«Si avvicina», «trascurabile» ed «enorme» qui sono parole, sostenute da tabelle. La definizione precisa è quella di limite: il buco, l'asintoto verticale e quello obliquo sono nel Capitolo 16, parti 2, 3 e 4.</p>
 </div>
 
-<label class="fatto"><input type="checkbox" data-sez="c03-4-3" data-w="18.1"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 4% del capitolo</span></label>
+<label class="fatto"><input type="checkbox" data-sez="c03-4-3" data-w="18.5"><span>Studiato</span><span class="peso">difficoltà 3 su 3 · 4% del capitolo</span></label>
 <h3 id="c03-4-4"><span class="n">4.4</span>Formule vere con lettere al denominatore</h3>
 <p><strong>Andata e ritorno.</strong> Con 60 km di strada, andata a 30 km/h e ritorno a 60, la velocità media era 40 e non 45 (Capitolo 0, paragrafo 5.5). Con le lettere si vede che cosa conta. La distanza è \(d\), le velocità sono \(v\) e \(w\), i tempi \(\frac{d}{v}\) e \(\frac{d}{w}\), lo spazio totale \(2d\):</p>
 \[ \begin{aligned} \frac{2d}{\frac{d}{v} + \frac{d}{w}} &= 2d : \frac{d(w + v)}{vw} \\[0.5em] &= 2d \cdot \frac{vw}{d(v + w)} = \frac{2vw}{v + w} \end{aligned} \]
@@ -785,7 +786,7 @@ window.MathJax = {
 <p>Tre livelli, un'idea diversa per ogni esercizio. Ogni esercizio va tentato su carta prima di aprire la soluzione. Le C.E. fanno sempre parte della risposta, e un numero sostituito all'inizio e alla fine controlla quasi tutto.</p>
 <h3 id="c03-es1">Livello 1: meccanici</h3>
 <div class="ex">
-  <p class="q" data-n="1">Scrivi le condizioni di esistenza:<br>a) \(\dfrac{x}{x^2 - 7x + 12}\)<br>b) \(\dfrac{5}{x^2 + 9}\)<br>c) \(\dfrac{x - 1}{x^3 - 4x}\)<br>d) \(\dfrac{1}{a - 2b}\)</p>
+  <p class="q" data-n="1">Scrivi le condizioni di esistenza:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x}{x^2 - 7x + 12}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{5}{x^2 + 9}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x - 1}{x^3 - 4x}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{1}{a - 2b}\)</p>
   <details><summary>Soluzione</summary><div>
     <p>a) \((x - 3)(x - 4)\): \(x \neq 3\) e \(x \neq 4\).</p>
     <p>b) Il denominatore vale almeno 9: esiste per ogni \(x\).</p>
@@ -794,7 +795,7 @@ window.MathJax = {
   </div></details>
 </div>
 <div class="ex">
-  <p class="q" data-n="2">Semplifica. Ogni punto richiede una scomposizione diversa.<br>a) \(\dfrac{15a^3b}{20ab^4}\)<br>b) \(\dfrac{x^2 + 6x + 9}{x^2 - 9}\)<br>c) \(\dfrac{4 - x^2}{x^2 - 2x}\)<br>d) \(\dfrac{x^3 - 8}{x^2 - 4}\)</p>
+  <p class="q" data-n="2">Semplifica. Ogni punto richiede una scomposizione diversa.<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{15a^3b}{20ab^4}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 + 6x + 9}{x^2 - 9}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{4 - x^2}{x^2 - 2x}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^3 - 8}{x^2 - 4}\)</p>
   <details><summary>Soluzione</summary><div>
     <p>a) \(\dfrac{3a^2}{4b^3}\), con \(a \neq 0\) e \(b \neq 0\).</p>
     <p>b) \(\dfrac{(x + 3)^2}{(x + 3)(x - 3)} =\) \(\dfrac{x + 3}{x - 3}\), con \(x \neq \pm 3\).</p>
@@ -818,7 +819,7 @@ window.MathJax = {
   </div></details>
 </div>
 <div class="ex">
-  <p class="q" data-n="5">Scrivi come una sola frazione, senza esponenti negativi:<br>a) \(\left(\dfrac{3x^{-2}}{y}\right)^{-2}\)<br>b) \(\dfrac{a^{-2}b^3}{ab^{-1}}\)<br>c) \(x^{-1} - x^{-2}\)</p>
+  <p class="q" data-n="5">Scrivi come una sola frazione, senza esponenti negativi:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\left(\dfrac{3x^{-2}}{y}\right)^{-2}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{a^{-2}b^3}{ab^{-1}}\)<br>c) \(x^{-1} - x^{-2}\)</p>
   <details><summary>Soluzione</summary><div>
     <p>a) \(\left(\dfrac{3}{x^2y}\right)^{-2} =\) \(\left(\dfrac{x^2y}{3}\right)^{2} =\) \(\dfrac{x^4y^2}{9}\), con \(x \neq 0\) e \(y \neq 0\).</p>
     <p>b) \(\dfrac{b^3 \cdot b}{a \cdot a^2} = \dfrac{b^4}{a^3}\), con \(a \neq 0\) e \(b \neq 0\).</p>
@@ -843,7 +844,7 @@ window.MathJax = {
 <label class="fatto"><input type="checkbox" data-sez="c03-es1" data-w="28"><span>Esercizi svolti</span><span class="peso">6% del capitolo</span></label>
 <h3 id="c03-es2">Livello 2: di ragionamento</h3>
 <div class="ex">
-  <p class="q" data-n="8">Quali di queste semplificazioni sono giuste? Correggi le altre, se si può.<br>a) \(\dfrac{3x + y}{3} = x + y\)<br>b) \(\dfrac{x^2 + 2x}{x} = x + 2\)<br>c) \(\dfrac{x + 2}{x + 4} = \dfrac{1}{2}\)<br>d) \(\dfrac{(x + 2) + y(x + 2)}{x + 2} = 1 + y\)<br>e) \(\dfrac{x(x - 1) + 1}{x - 1} = x + 1\)</p>
+  <p class="q" data-n="8">Quali di queste semplificazioni sono giuste? Correggi le altre, se si può.<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{3x + y}{3} =\) \(x + y\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 + 2x}{x} =\) \(x + 2\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x + 2}{x + 4} =\) \(\dfrac{1}{2}\)<br>d) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{(x + 2) + y(x + 2)}{x + 2} =\) \(1 + y\)<br>e) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x(x - 1) + 1}{x - 1} =\) \(x + 1\)</p>
   <details><summary>Soluzione</summary><div>
     <p>a) No. Il 3 è fattore solo di \(3x\): \(x + \frac{y}{3}\).</p>
     <p>b) Sì, con \(x \neq 0\): \(x\) è fattore di tutto il numeratore, \(x(x + 2)\).</p>
@@ -1048,8 +1049,8 @@ window.MathJax = {
 <p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 90 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Le condizioni di esistenza fanno sempre parte della risposta: se mancano o sono incomplete, si perde metà del punto. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
 <p><strong>Si passa al Capitolo 4 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
 <ol class="exam">
-  <li><p>Per quali \(x\) esistono?<br>a) \(\dfrac{x - 5}{x^2 - 25}\)<br>b) \(\dfrac{3}{x^2 + 1}\)<br>c) \(\dfrac{x}{x^3 + 2x^2 - 15x}\)</p></li>
-  <li><p>Semplifica:<br>a) \(\dfrac{2x^2 - 8}{x^2 + 4x + 4}\)<br>b) \(\dfrac{x^2 - 5x}{25 - x^2}\)</p></li>
+  <li><p>Per quali \(x\) esistono?<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x - 5}{x^2 - 25}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{3}{x^2 + 1}\)<br>c) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x}{x^3 + 2x^2 - 15x}\)</p></li>
+  <li><p>Semplifica:<br>a) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{2x^2 - 8}{x^2 + 4x + 4}\)<br>b) \(\rule[-1.15em]{0pt}{2.9em}\dfrac{x^2 - 5x}{25 - x^2}\)</p></li>
   <li><p>Un amico scrive \(\dfrac{x + 8}{x + 4} = 2\). Prova con \(x = 0\) e gli torna. Spiegagli che cosa ha fatto davvero cancellando le \(x\), e perché non è lecito.</p></li>
   <li><p>Un programma calcola \(\dfrac{x^2 + x - 6}{x - 2}\), e con \(x = 2\) si ferma con un errore. Un collega propone di sostituire la formula con \(x + 3\). Che cosa cambia nei risultati, e che cosa no? Spiega.</p></li>
   <li><p>Calcola \(\dfrac{x + 3}{x} : \dfrac{x^2 - 9}{x^2}\). Per ogni condizione scrivi da dove viene.</p></li>

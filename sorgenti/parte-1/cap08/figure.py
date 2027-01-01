@@ -33,7 +33,7 @@ def _retto(p, x, y, dx, dy, d=9):
 
 def condizioni():
     p = Piano(-1, 6, -1, 5, u=36)
-    return svg(p.w, p.h, [p.griglia(), p.assi(tacche_x=(2, 4), tacche_y=(2, 4), mid="co-a"),
+    return svg(p.w, p.h, [p.griglia(), p.assi(tacche_x=(2,), tacche_y=(4,), mid="co-a"),
                           p.retta(4, -1, 4, 5), p.retta(-1, 2, 6, 2, "curve4"),
                           p.scritta(4, 5, "x = 4", "t1", "start", 6, 10), p.scritta(6, 2, "y = 2", "t4", "end", 0, -8),
                           _punto(p, 4, 2, "P(4, 2)", 8, 18, "pt3", ctesto="t3"), _punto(p, 2, 4, "(2, 4)")],
@@ -43,9 +43,9 @@ def condizioni():
 def distanza():
     p = Piano(-4, 6, -1, 8, u=30)
     return svg(p.w, p.h, [p.griglia(), p.poligono([(-3, 1), (5, 1), (5, 7)], "f2"),
-                          p.assi(tacche_x=(-3, 5), tacche_y=(1, 7), mid="di-a"), p.retta(-3, 1, 5, 7, "curve3"),
+                          p.assi(mid="di-a"), p.retta(-3, 1, 5, 7, "curve3"),
                           _retto(p, 5, 1, 0, 1), p.scritta(1.6, 1, "8", "t2", dy=17), p.scritta(5, 4, "6", "t2", "start", 8, 5),
-                          p.scritta(1, 4, "10", "t3", "end", -8, -2), _punto(p, -3, 1, "A", -8, -8, anchor="end"), _punto(p, 5, 7, "B", 8, -6)],
+                          p.scritta(1, 4, "10", "t3", "end", -8, -2), _punto(p, -3, 1, "A(−3, 1)", -4, 20, anchor="middle"), _punto(p, 5, 7, "B(5, 7)", -2, -11, anchor="middle")],
                "Triangolo rettangolo con ipotenusa AB, da (−3, 1) a (5, 7): cateti 8 e 6, ipotenusa 10.")
 
 
@@ -69,19 +69,19 @@ def determinante(a=5, b=1, c=2, d=4, u=44, x0=44, y0=18):
     s += [text(X(3.55), Y(0) - 7, "½ab", "t2"), text(X(3.45), Y(b + d) + 17, "½ab", "t2"),
           text(X(0.55), Y(2.6), "½cd", "t2"), text(X(6.45), Y(2.3), "½cd", "t2"),
           text(X(a + c / 2), Y(b / 2) + 5, "bc", "t4"), text(X(c / 2), Y(d + b / 2) + 5, "bc", "t4"),
-          text(X(3.5), Y(2.5) - 12, "ad − bc", "t1")]
+          text(X(4.5), Y(3.1), "ad − bc", "t1")]
     s += [graffa_o(X(0), X(a) - 2, Y(0) + 5), graffa_o(X(a) + 2, X(a + c), Y(0) + 5), text(X(a / 2), Y(0) + 27, "a", "v"), text(X(a + c / 2), Y(0) + 27, "c", "v"),
           text(X(0) - 13, Y(d / 2) + 5, "d", "v"), text(X(0) - 13, Y(d + b / 2) + 5, "b", "v")]
-    s += [text(X(0) - 9, Y(0) + 6, "A", "", "end"), text(X(a) - 12, Y(b) - 9, "B"), text(X(c) + 12, Y(d) + 17, "C")]
+    s += [text(X(0) - 9, Y(0) + 6, "A", "", "end"), text(X(a) - 30, Y(b) - 4, "B"), text(X(c) + 27, Y(d) + 9, "C")]
     return svg(X(a + c) + 16, Y(0) + 36, s, "Parallelogramma di lati (a, b) e (c, d) dentro un rettangolo di base a più c e altezza b più d. "
                                             "Avanzano quattro triangoli e due rettangoli.")
 
 
 def cerchio():
     p = Piano(-6, 6, -6, 6, u=22)
-    return svg(p.w, p.h, [p.griglia(), p.assi(tacche_x=(-5, 3, 5), tacche_y=(-5, 4, 5), mid="ce-a"),
+    return svg(p.w, p.h, [p.griglia(), p.assi(tacche_x=(3,), tacche_y=(4,), mid="ce-a"), p.scritta(5, 0, "5", "small", dx=9, dy=17),
                           p.parametrica(lambda t: 5 * cos(t), lambda t: 5 * sin(t), 0, 6.28319), p.guide(3, 4), p.retta(0, 0, 3, 4, "curve3"),
-                          _punto(p, 3, 4, "(3, 4)", 8, -5, "pt3", ctesto="t3"), _punto(p, 2, 3, "(2, 3)", 9, 14)],
+                          _punto(p, 3, 4, "(3, 4)", 8, -5, "pt3", ctesto="t3"), _punto(p, 2, 3, "(2, 3)", -8, 2, anchor="end")],
                "Circonferenza di centro nell'origine e raggio 5. Il punto (3, 4) sta sulla curva, il punto (2, 3) è interno.")
 
 
@@ -98,7 +98,7 @@ def pendenza():
 
 def ventaglio():
     p = Piano(-0.6, 2.4, -2.3, 2.3, u=72, margine=30)
-    s = [p.assi(tacche_x=(1,), tacche_y=(-2, -1, 1, 2), mid="ve-a"), p.retta(1, -2.3, 1, 2.3, "guide")]
+    s = [p.assi(tacche_y=(-2, -1, 1, 2), mid="ve-a"), p.scritta(1, 0, "1", "small", dx=9, dy=17), p.retta(1, -2.3, 1, 2.3, "guide")]
     for m, n in ((2, "2"), (1, "1"), (0.5, "½"), (0, "0"), (-0.5, "−½"), (-1, "−1"), (-2, "−2")):
         x = min(2.1, 2.3 / abs(m)) if m else 2.1
         s += [p.curva(lambda t, m=m: m * t, -0.5, x, passi=2) if m else p.retta(-0.5, 0, x, 0), _punto(p, 1, m, cls="pt3"),
@@ -108,7 +108,7 @@ def ventaglio():
 
 def verticale():
     p = Piano(-1, 8, -1, 7, u=34)
-    return svg(p.w, p.h, [p.griglia(), p.assi(tacche_x=(4,), tacche_y=(2, 4), mid="vt-a"), p.retta(4, -1, 4, 7, "guide"),
+    return svg(p.w, p.h, [p.griglia(), p.assi(tacche_y=(4,), mid="vt-a"), p.scritta(4, 0, "4", "small", dx=9, dy=17), p.retta(4, -1, 4, 7, "guide"),
                           _retta(p, 1, -2, 4), p.guide(4, 4), _punto(p, 0, 2, "(0, q)", -8, -10, "pt1", "end"),
                           _punto(p, 4, 4, "y = ½x + 2", 10, 18, "pt3", ctesto="t3"), _punto(p, 4, 5.6, "y > ½x + 2", 10, 1),
                           _punto(p, 4, 1.4, "y &lt; ½x + 2", 10, 4), p.scritta(8, 6, "r", "v", dx=-8, dy=-8)],
@@ -132,7 +132,7 @@ def dislivello():
     s1 = [p.griglia(), p.assi(mid="ds-a"), p.curva(r, passi=2), p.curva(lambda x: x / 2 + 1, cls="curve4", passi=2)]
     s1 += [p.retta(x, x / 2 + 1, x, r(x), "curve3") + p.scritta(x, x / 2 + 2, "2", "t3", "start", 5, 5) for x in (1, 2, 3, 4)]
     s2 = [q.griglia(), q.assi(mid="ds-b"), q.curva(r, passi=2), q.curva(lambda x: x + 1, cls="curve4", passi=2)]
-    s2 += [q.retta(x, x + 1, x, r(x), "curve3") for x in (1, 2, 3)] + [q.scritta(1, 2.75, "1,5", "t3", "start", 5, 5), q.scritta(2, 3.5, "1", "t3", "start", 5, 5), q.scritta(3, 4.25, "0,5", "t3", "end", -5, 5)]
+    s2 += [q.retta(x, x + 1, x, r(x), "curve3") for x in (1, 2, 3)] + [q.scritta(1, 2.75, "1,5", "t3", "end", -5, 5), q.scritta(2, 3.5, "1", "t3", "end", -5, 5), q.scritta(3, 4.5, "0,5", "t3", "middle", 0, -8)]
     s2 += [_punto(q, 4, 5, "0", 0, 20, "pt3", "middle", "t3")]
     return svg(2 * p.w + 12, p.h, s1 + [f'<g transform="translate({p.w + 12} 0)">'] + s2 + ["</g>"],
                "A sinistra due rette parallele con dislivello sempre uguale a 2. A destra due rette con pendenze diverse: il dislivello cala di un mezzo a ogni passo e diventa zero.")
@@ -146,7 +146,7 @@ def rotazione():
          _retta(p, 1, -2, 0), _retta(p, 2, 1, 0, "curve4"), _retto(p, 4, 0, 0, 1), _retto(p, 0, 4, -1, 0),
          angolo_retto(p.X(0), p.Y(0), a, 13, "segno"), path(f"M{P(a + 4)}A{r} {r} 0 0 0 {P(a + 86)}", "arc", ' marker-end="url(#ro-1)"'),
          p.scritta(2, 0, "4", "t2", dy=18), p.scritta(4, 1, "2", "t2", "start", 8, 5), p.scritta(0, 2.4, "4", "t2", "start", 7, 5), p.scritta(-1, 4, "2", "t2", dy=-8),
-         p.scritta(1.35, 1.35, "90°", "", "start", 0, 0), _punto(p, 0, 0, "P", -10, 16, anchor="end"),
+         p.scritta(1.35, 1.35, "90°", "", "start", 0, 0), _punto(p, 0, 0, "P", -4, 21, anchor="middle"),
          p.scritta(6, 3, "r", "v", dx=-10, dy=-10), p.scritta(-3, 6, "s", "v", dx=20, dy=12)]
     return svg(p.w, p.h, s, "Il triangolo di cateti 4 e 2 sulla retta r, ruotato di 90 gradi intorno a P, dà un triangolo con cateto verticale 4 e cateto orizzontale 2 verso sinistra, sulla retta s.")
 
@@ -155,8 +155,8 @@ def rotazione():
 
 def riduzione():
     p = Piano(-1, 9, -1, 6, u=34)
-    return svg(p.w, p.h, [p.griglia(), p.assi(tacche_x=(2, 8), tacche_y=(3,), mid="ri-a"), _retta(p, 1, 2, -8), _retta(p, 3, -2, 0, "curve4"),
-                          p.retta(2, -1, 2, 6, "curve3 tratt"), p.retta(-1, 3, 9, 3, "curve3 tratt"), _punto(p, 2, 3, "(2, 3)", 13, 18, "pt3", ctesto="t3"),
+    return svg(p.w, p.h, [p.griglia(), p.assi(mid="ri-a"), _retta(p, 1, 2, -8), _retta(p, 3, -2, 0, "curve4"),
+                          p.retta(2, -1, 2, 6, "curve3 tratt"), p.retta(-1, 3, 9, 3, "curve3 tratt"), _punto(p, 2, 3, "(2, 3)", 22, -7, "pt3", ctesto="t3"),
                           p.scritta(6, 1, "x + 2y = 8", "t1", "start", 2, -8), p.scritta(4, 6, "3x − 2y = 0", "t4", "start", 0, 14),
                           p.scritta(2, 6, "x = 2", "t3", "end", -6, 12), p.scritta(9, 3, "y = 3", "t3", "end", 0, -8)],
                "Le rette x + 2y = 8 e 3x − 2y = 0 e, tratteggiate, le rette x = 2 e y = 3: passano tutte per (2, 3).")
@@ -168,9 +168,9 @@ def fascio():
     for k in (0, 0.5, 1, 2, 5, -4, -1):
         s.append(_retta(p, k + 1, k - 2, -3))
     s.append(_retta(p, 1, 1, 0, "curve3 tratt"))
-    s += [p.scritta(7, 2, "k = 0", "t1", "end", 0, 16), p.scritta(5.6, 3.6, "k = ½", "t1", "start", 6, 8), p.scritta(3.5, 4, "k = 1", "t1", "start", 3, 8), p.scritta(1, 4, "k = 2", "t1", "start", 5, 6),
-          p.scritta(-1.5, 4, "k = 5", "t1", "start", 7, 6), p.scritta(7, -1, "k = −1", "t1", "end", 0, 16), p.scritta(7, -4, "k = −4", "t1", "end", 0, -13),
-          p.scritta(-4, 4, "x + y = 0", "t3", "start", 14, 7), _punto(p, 1, -1, "(1, −1)", -14, 17, "pt3", "end")]
+    s += [p.scritta(7, 2, "k = 0", "t1", "end", 0, -7), p.scritta(5.6, 3.6, "k = ½", "t1", "start", 10, 10), p.scritta(3.5, 4, "k = 1", "t1", "start", 3, 8), p.scritta(1, 4, "k = 2", "t1", "start", 5, 6),
+          p.scritta(-1.5, 4, "k = 5", "t1", "start", 13, 18), p.scritta(7, -1, "k = −1", "t1", "end", 0, 16), p.scritta(7, -4, "k = −4", "t1", "end", 0, 15),
+          p.scritta(-4, 4, "x + y = 0", "t3", "start", 14, 7), _punto(p, 1, -1, cls="pt3"), p.scritta(1, -1, "(1, −1)", "t3 alone", "end", -16, 22)]
     return svg(p.w, p.h, s, "Sette rette del fascio per il punto (1, −1), con i valori di k, e la retta tratteggiata x + y = 0 che nessun k produce.")
 
 
@@ -180,7 +180,7 @@ def _regione(p):
 
 def regione():
     p = Piano(-1, 9, -1, 7, u=32)
-    return svg(p.w, p.h, [p.griglia(), _regione(p), p.assi(tacche_x=(4, 8), tacche_y=(4, 6), mid="re-a"), _retta(p, 1, 2, -8), _retta(p, 3, 2, -12, "curve4"),
+    return svg(p.w, p.h, [p.griglia(), _regione(p), p.assi(tacche_x=(4, 8), tacche_y=(6,), mid="re-a"), p.scritta(0, 4, "4", "small", "end", -8, 14), _retta(p, 1, 2, -8), _retta(p, 3, 2, -12, "curve4"),
                           p.scritta(6, 1, "x + 2y = 8", "t1", "start", 2, -8), p.scritta(1, 4.5, "3x + 2y = 12", "t4", "start", 8, -8),
                           _punto(p, 0, 0), _punto(p, 4, 0), _punto(p, 2, 3, "(2, 3)", 10, -4), _punto(p, 0, 4), p.vuoto(8, 0, "var(--muted)")],
                "Quadrilatero di vertici (0, 0), (4, 0), (2, 3), (0, 4), delimitato dagli assi e dalle rette x + 2y = 8 e 3x + 2y = 12.")
@@ -189,8 +189,8 @@ def regione():
 def livelli():
     p = Piano(-1, 8, -1, 7, u=34)
     G = lambda g, c: _retta(p, 50, 40, -g, c)
-    return svg(p.w, p.h, [p.griglia(), _regione(p), p.assi(tacche_x=(4,), tacche_y=(4,), mid="li-a"), G(120, "guide"), G(300, "guide"), G(220, "curve3"),
-                          p.scritta(-0.6, 3.75, "120 €", "small", "end", 20, -10), p.scritta(1.2, 6, "300 €", "small", "start", 8, 0), p.scritta(3.6, 1, "220 €", "t3", "start", 8, 0),
+    return svg(p.w, p.h, [p.griglia(), _regione(p), p.assi(tacche_x=(4,), mid="li-a"), G(120, "guide"), G(300, "guide"), G(220, "curve3"),
+                          p.scritta(1.2, 1.5, "120 €", "small", "start", 7, 0), p.scritta(1.2, 6, "300 €", "small", "start", 8, 0), p.scritta(3.6, 1, "220 €", "t3", "start", 8, 0),
                           _punto(p, 0, 0), _punto(p, 4, 0), _punto(p, 2, 3, "(2, 3)", 10, -4, "pt3"), _punto(p, 0, 4)],
                "La regione dei vincoli e tre rette parallele di guadagno 120, 220 e 300 euro. Quella da 220 tocca la regione nel vertice (2, 3), quella da 300 non la tocca.")
 
@@ -211,7 +211,7 @@ def asse():
     p = Piano(-2, 6, -1, 7, u=36)
     return svg(p.w, p.h, [p.griglia(), p.assi(mid="as-a"), p.retta(-1, 1, 5, 3), _retta(p, 3, 1, -8, "curve3"), p.retta(1, 5, -1, 1, "guide"), p.retta(1, 5, 5, 3, "guide"),
                           _retto(p, 2, 2, 3, 1), _punto(p, -1, 1, "A(−1, 1)", 0, 20, "pt1", "middle"), _punto(p, 5, 3, "B(5, 3)", 0, 20, "pt1", "middle"),
-                          _punto(p, 2, 2, "M", -8, 15, "pt", "end"), _punto(p, 1, 5, "P(1, 5)", 9, -4, "pt3"), p.scritta(0, 3, "√20", "", "end", -8, 4), p.scritta(3, 4, "√20", "", "start", 4, -6)],
+                          _punto(p, 2, 2, "M", -5, 21, "pt", "end"), _punto(p, 1, 5, "P(1, 5)", 9, -4, "pt3"), p.scritta(0, 3, "√20", "", "end", -8, 4), p.scritta(3, 4, "√20", "", "start", 4, -6)],
                "Il segmento da A(−1, 1) a B(5, 3) e il suo asse, perpendicolare nel punto medio M(2, 2). Il punto P(1, 5) dell'asse ha la stessa distanza da A e da B.")
 
 
@@ -220,7 +220,7 @@ def bisettrici():
     return svg(p.w, p.h, [p.griglia(), p.assi(mid="bi-a"), p.retta(-4, 0, 7, 0), _retta(p, 4, -3, 0, "curve4"), _retta(p, 1, -2, 0, "curve3"), _retta(p, 2, 1, 0, "curve3"),
                           p.retta(4, 2, 4, 0, "band"), p.retta(4, 2, 2.4, 3.2, "band"), _retto(p, 4, 0, 1, 0), _retto(p, 2.4, 3.2, 3, 4), _retto(p, 0, 0, 2, 1, 11),
                           _punto(p, 4, 2, "(4, 2)", 6, 18, "pt3"), p.scritta(4, 1, "2", "t2", "end", -7, 5), p.scritta(3.2, 2.6, "2", "t2", "start", 5, -7),
-                          p.scritta(3.75, 5, "4x − 3y = 0", "t4", "start", 6, 10), p.scritta(7, 0, "y = 0", "t1", "end", 0, 16),
+                          p.scritta(3.75, 5, "4x − 3y = 0", "t4", "start", 6, 10), p.scritta(7, 0, "y = 0", "t1", "end", -14, 16),
                           p.scritta(7, 3.5, "y = ½x", "t3", "end", 0, -4), p.scritta(1.6, -3.2, "y = −2x", "t3", "start", 7, 4)],
                "Le rette y = 0 e 4x − 3y = 0 e le loro due bisettrici, y = ½x e y = −2x, perpendicolari tra loro. Il punto (4, 2) dista 2 da entrambe le rette.")
 
@@ -262,5 +262,5 @@ def traslazione():
     s = [punta("tr-1"), p.griglia(), p.assi(tacche_x=(3,), tacche_y=(1,), mid="tr-a"), _retta(p, 2, -1, 0), _retta(p, 2, -1, -5, "curve4")]
     s += [F(x, 2 * x, 0) for x in (0, 1, 2)]
     s += [_punto(p, x, 2 * x, cls="pt1") + _punto(p, x + 3, 2 * x + 1, cls="pt4") for x in (0, 1, 2)]
-    s += [p.scritta(3, 6, "y = 2x", "t1", "end", -12, 14), p.scritta(5, 5, "(x, y)", "t4", "start", 9, 6), p.scritta(2, 4, "(x − 3, y − 1)", "t1", "end", -10, 2)]
+    s += [p.scritta(3, 6, "y = 2x", "t1", "end", -12, 14), p.scritta(5, 5, "(x, y)", "t4", "start", 9, 6), p.scritta(2, 4, "(x − 3, y − 1)", "t1 alone", "end", -10, 2)]
     return svg(p.w, p.h, s, "La retta y = 2x e la stessa retta spostata di 3 a destra e 1 in alto. Tre frecce portano i punti della prima in quelli della seconda.")

@@ -13,16 +13,16 @@ def sposta(dx, dy, parti):
 
 
 def _spese(alto=0):
-    p = Piano(0, 7, 0, 36, u=44, uy=6, margine=34)
+    p = Piano(0, 7, 0, 36, u=44, uy=6, margine=37)
     base = [p.griglia(1, 10)]
     rette = [p.retta(0, 0, 7, 35, "curve"), p.retta(0, 12, 7, 26, "curve2"), p.scritta(6.05, 34, "5x", "t1", "end"),
-             p.scritta(6.95, 25, "2x + 12", "t2", "end", dy=16), p.scritta(7, 0, "ingressi", "small", "end", dy=32)]
+             p.scritta(6.95, 23.4, "2x + 12", "t2", "end", dy=17), p.scritta(7, 0, "ingressi", "small", "end", dy=32)]
     return p, base, rette
 
 
 def piscina():
     p, base, rette = _spese()
-    q = [p.retta(x, 5 * x, x, 2 * x + 12, "segno") + p.scritta(x, (7 * x + 12) / 2, 12 - 3 * x, "small", "start", dx=5, dy=4) for x in range(4)]
+    q = [p.retta(x, 5 * x, x, 2 * x + 12, "segno") + p.scritta(x, (7 * x + 12) / 2, 12 - 3 * x, "small", "end" if x == 3 else "start", dx=-4 if x == 3 else 5, dy=4) for x in range(4)]
     q += [p.guide(4, 20), p.punto(4, 20, cls="pt4"), p.scritta(4, 20, "4 ingressi, 20 €", "t4", "start", dx=9, dy=14)]
     return svg(p.w, p.h, base + [p.assi("", "€", range(1, 8), (10, 20, 30), mid="pi-a")] + rette + q,
                "Due rette che partono da 0 e da 12. La loro distanza verticale è 12, 9, 6, 3 per 0, 1, 2, 3 ingressi, e si annulla a 4 ingressi, dove la spesa è 20 euro.")
@@ -93,7 +93,7 @@ def tre_casi():
         parti = [q.assi("x", "", mid=f"tc-{k}"), q.curva(f, cls="curve"), q.curva(g, cls="curve2" + (" tratt" if k == 2 else ""))]
         if k == 0:
             parti.append(q.punto(2, 6, cls="pt4"))
-        parti += [text(q.w / 2, q.h + 12, eq), text(q.w / 2, q.h + 30, ris, "t4")]
+        parti += [text(q.w / 2, q.h + 12, eq), text(q.w / 2, q.h + 30, ris, "t3" if k == 1 else "t4")]
         p.append(sposta(4 + k * 148, 0, parti))
     return svg(440, 194, p, "Tre grafici. Due rette che si incrociano in un punto; due rette parallele; due rette sovrapposte.")
 
@@ -223,11 +223,11 @@ r2 = lambda x: 14 - 4 * x
 
 def retta():
     p = Piano(-1, 8, -1, 5, u=40)
-    q = [p.griglia(), p.assi(tacche_x=(3, 6), tacche_y=(2, 4), mid="re-a")]
+    q = [p.griglia(), p.assi(tacche_x=(3, 6), tacche_y=(2,), mid="re-a")]
     q += [p.retta(-1, r1(-1), 0, 4, "curve tratt"), p.retta(0, 4, 6, 0, "curve"), p.retta(6, 0, 7.5, -1, "curve tratt")]
     q += [punta("re-1"), freccia(p.X(0) + 5, p.Y(4), p.X(3), p.Y(4), "re-1"), freccia(p.X(3), p.Y(4), p.X(3), p.Y(2) - 6, "re-1"),
           freccia(p.X(3) + 5, p.Y(2), p.X(6), p.Y(2), "re-1"), freccia(p.X(6), p.Y(2), p.X(6), p.Y(0) - 6, "re-1")]
-    q += [p.scritta(1.5, 4, "+3", "t2", dy=-7), p.scritta(3, 3, f"{MENO}2", "t2", "start", dx=7, dy=4), p.scritta(4.5, 2, "+3", "t2", dy=-7), p.scritta(6, 1, f"{MENO}2", "t2", "start", dx=7, dy=4)]
+    q += [p.scritta(2, 4, "+3", "t2", dy=-7), p.scritta(3, 3, f"{MENO}2", "t2", "start", dx=7, dy=4), p.scritta(4.5, 2, "+3", "t2", dy=-7), p.scritta(6, 1, f"{MENO}2", "t2", "start", dx=7, dy=4)]
     q += [p.punto(x, r1(x), cls="pt1") for x in (0, 1.5, 3, 4.5, 6)]
     q += [p.scritta(0, 4, "(0, 4)", "t1", "start", dx=8, dy=-9), p.scritta(3, 2, "(3, 2)", "t1", "end", dx=-4, dy=18), p.scritta(6, 0, "(6, 0)", "t1", "start", dx=9, dy=-8)]
     return svg(p.w, p.h, q, "Le coppie (0,4), (3,2), (6,0) e altre stanno su una stessa retta che scende: ogni 3 unità a destra scende di 2.")
@@ -235,7 +235,7 @@ def retta():
 
 def _due(extra=()):
     p = Piano(-1, 7, -1, 6, u=42)
-    q = [p.griglia(), p.assi(tacche_x=(1, 2, 3, 4, 5, 6), tacche_y=(1, 2, 3, 4, 5), mid="du-" + ("b" if extra else "a"))]
+    q = [p.griglia(), p.assi(tacche_x=(1, 2, 4, 5, 6) if extra else (1, 2, 3, 4, 5, 6), tacche_y=(1, 3, 4, 5) if extra else (1, 2, 3, 4, 5), mid="du-" + ("b" if extra else "a"))]
     q += list(extra[0](p)) if extra else []
     q += [p.retta(-1, r1(-1), 7, r1(7), "curve"), p.retta(2, 6, 3.75, -1, "curve2")]
     return p, q
@@ -248,10 +248,10 @@ def incontro():
 
 
 def fascio():
-    p, q = _due((lambda p: [p.retta(1 / 3, 6, 5, -1, "guide")],))
+    p, q = _due((lambda p: [p.retta(1.7, 3.95, 5, -1, "guide")],))
     q += [p.retta(3, -1, 3, 6, "curve4"), p.retta(-1, 2, 7, 2, "curve4"), p.punto(3, 2, cls="pt4")]
-    q += [p.scritta(5.4, r1(5.4), "2x + 3y = 12", "t1", "start", dx=-24, dy=30), p.scritta(3.5, 0, "4x + y = 14", "t2", "start", dx=10, dy=-8), p.scritta(6.9, 2, "y = 2", "t4", "end", dy=-8),
-          p.scritta(3, 5.6, "x = 3", "t4", "start", dx=8, dy=4), p.scritta(0.5, 5.6, "6x + 4y = 26", "small", "end", dx=-2)]
+    q += [p.scritta(5.1, r1(5.1), "2x + 3y = 12", "t1", "start", dx=2, dy=-9), p.scritta(2.2, 5.2, "4x + y = 14", "t2", "end", dx=-7, dy=4), p.scritta(6.9, 2, "y = 2", "t4", "end", dy=-8),
+          p.scritta(3, 5.6, "x = 3", "t4", "start", dx=8, dy=4), p.scritta(5, -0.9, "6x + 4y = 26", "small", "start", dx=5)]
     return svg(p.w, p.h, q, "Cinque rette che passano tutte per (3, 2): le due del sistema, la loro somma, la retta orizzontale y=2 e quella verticale x=3.")
 
 
@@ -263,10 +263,10 @@ def casi_rette():
         g.append(p.retta(-1, 11 / 3, 6, -1, "curve2") if k == 0 else p.retta(-1, r1(-1), 7, r1(7), "curve2 tratt"))
         g += [p.scritta(1.6, r1(1.6), "2x + 3y = 12", "t1", "start", dx=4, dy=-6)] if k == 0 else [p.scritta(1.2, r1(1.2), "2x + 3y = 12", "t1", "start", dx=5, dy=-22), p.scritta(1.2, r1(1.2), "4x + 6y = 24", "t2", "start", dx=5, dy=-6)]
         if k == 0:
-            g.append(p.scritta(0.15, 1, "4x + 6y = 18", "t2", "start", dy=8))
+            g.append(p.scritta(4.9, -0.75, "4x + 6y = 18", "t2", "end"))
         g.append(text(p.w / 2, p.h + 12, ("nessuna soluzione", "infinite soluzioni")[k], "t4" if k else "t3"))
-        parti.append(sposta(4 + k * 220, 0, g))
-    return svg(436, 190, parti, "A sinistra due rette parallele senza punti in comune. A destra due rette sovrapposte.")
+        parti.append(sposta(4 + k * 220, 7, g))
+    return svg(436, 196, parti, "A sinistra due rette parallele senza punti in comune. A destra due rette sovrapposte.")
 
 
 def determinante(a=5, b=1, c=2, d=3, u=46):

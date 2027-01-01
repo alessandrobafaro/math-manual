@@ -6,7 +6,7 @@ giallo f2; secondo numero (b) verde f4; ciò che manca, resta scoperto o non si 
 from fractions import Fraction as F
 from math import sqrt
 
-from disegno import (MENO, Asse, Piano, angolo_retto, arco_angolo, circle, freccia, graffa_o, line, n, path, poligono, punta, rect, svg, text)
+from disegno import (MENO, Asse, Piano, circle, freccia, graffa_o, line, n, path, poligono, punta, rect, svg, text)
 
 R2 = sqrt(2)
 
@@ -36,7 +36,7 @@ def quadrato_due():
 
 
 def ingrandimenti():
-    x0, x1, dy, p = 34, 366, 74, []
+    x0, x1, dy, p = 34, 366, 80, []
     livelli = [(F(1), F(2)), (F(14, 10), F(15, 10)), (F(141, 100), F(142, 100))]
     r = F(141421356, 10**8)
     for k, (a, b) in enumerate(livelli):
@@ -45,7 +45,7 @@ def ingrandimenti():
         p.append(s.disegna(passo))
         if k < 2:
             c, d = livelli[k + 1]
-            p += [line(s.X(c), y, s.X(d), y, "band"), line(s.X(c), y + 24, x0, y + dy - 8, "guide"), line(s.X(d), y + 24, x1, y + dy - 8, "guide")]
+            p += [line(s.X(c), y, s.X(d), y, "band"), line(s.X(c), y + 24, x0, y + dy - 22, "guide"), line(s.X(d), y + 24, x1, y + dy - 22, "guide")]
             p += [text(s.X(c) - 4, y + 19, n(float(c)), "small"), text(s.X(d) + 4, y + 19, n(float(d)), "small")]
         p += [text(x0, y + 19, n(float(a)), "small"), text(x1, y + 19, n(float(b)), "small")]
         p += [circle(s.X(r), y, 4.5, "pt1"), text(s.X(r), y - 11, "√2", "t1")]
@@ -139,16 +139,16 @@ def mezzi_passi():
               text((X(k) + X(k + 1)) / 2, y0 + 50, "· √2", "t2")]
     for k in (0, 2):
         p += [path(f"M{X(k)} {y0 + 30}Q{X(k + 1)} {y0 + 110} {X(k + 2)} {y0 + 30}", "arc1", ' marker-end="url(#mp-2)"'), text(X(k + 1), y0 + 88, "· 2", "t1")]
-    p.append(text(368, y0 - 8, "ore", "small"))
+    p.append(text(378, y0 + 18, "ore", "small"))
     return svg(396, y0 + 96, p, "Cinque colonne di altezza 1, radice di 2, 2, due radice di 2, 4, sopra gli esponenti 0, un mezzo, 1, uno e mezzo, 2. "
                                 "Ogni mezzo passo moltiplica per radice di 2, ogni passo intero per 2.")
 
 
 def potenze_due():
-    g = Piano(-1, 2.1, 0, 4, u=104, uy=52, margine=30)
+    g = Piano(0, 2.1, 0, 4, u=140, uy=52, margine=36)
     f = lambda x: 2**x
-    p = [g.griglia(), g.assi(tacche_x=(-1, 1, 2), tacche_y=(1, 2, 4), mid="pd-a")]
-    p += [circle(g.X(k / 8), g.Y(f(k / 8)), 3, "pt") for k in range(-8, 17)]
+    p = [g.griglia(), g.assi(tacche_x=(1, 2), tacche_y=(1, 2, 4), mid="pd-a")]
+    p += [circle(g.X(k / 8), g.Y(f(k / 8)), 3, "pt") for k in range(17)]
     p += [g.retta(R2, 0, R2, f(R2), "guide"), g.retta(0, f(R2), R2, f(R2), "guide"), g.vuoto(R2, f(R2))]
     p += [text(g.X(R2), g.Y(0) + 17, "√2", "t1"), text(g.X(0) - 8, g.Y(f(R2)) + 6, esp("2", "√2", -5), "t1", "end")]
     return svg(g.w, g.h, p, "Nel piano, i punti con ascissa multipla di un ottavo e altezza pari alla potenza di 2 corrispondente salgono lungo una curva. "

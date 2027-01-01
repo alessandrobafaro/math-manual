@@ -39,7 +39,7 @@ for n, d in sorted(cartelle.items()):
     t = re.sub(r"\s+", " ", t)
     fuori = []
     # Citazioni con il capitolo davanti: «Capitolo 5, paragrafo 1.3», «Capitolo 5, 1.3», «paragrafo 1.3 del Capitolo 5».
-    for m in re.finditer(rf"Capitolo (\d+)(?:,? (?:al |il |nel |ai |i )?paragraf[oi]|,) ({ELENCO})", t):
+    for m in re.finditer(rf"Capitolo (\d+)(?:,? \(?(?:al |il |nel |ai |i )?paragraf[oi]|,| \() ({ELENCO})", t):
         fuori.append(m.span()); c = int(m[1])
         for x in re.findall(NUM, m[2]):
             if x not in esiste.get(c, piano.get(c, set())):

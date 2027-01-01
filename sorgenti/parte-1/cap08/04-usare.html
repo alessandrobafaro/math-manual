@@ -5,12 +5,12 @@
 <p>Quanto dista \(P(3, 9)\) dalla retta \(r\) di equazione \(3x - 4y + 7 = 0\)? La distanza è la lunghezza del segmento perpendicolare \(PH\), ed è il percorso più corto: per ogni altro punto \(K\) di \(r\), \(PK\) è l'ipotenusa del triangolo rettangolo \(PHK\), quindi è più lungo di \(PH\).</p>
 <p>Si potrebbe scrivere la perpendicolare per \(P\), intersecarla con \(r\) e calcolare la distanza da \(H\). Funziona, ma il conto va rifatto ogni volta. Partiamo invece da un segmento più facile, quello <strong>verticale</strong>. Il punto \(Q\) di \(r\) sotto \(P\) ha ascissa 3, e da \(9 - 4y + 7 = 0\) viene \(y = 4\). Quindi \(PQ = 9 - 4 = 5\).</p>
 <p>La distanza è più corta della verticale. Di quanto? Lo dice la pendenza della retta.</p>
-<figure class="wide">
+<figure>
 <!--FIG:punto_retta-->
 <figcaption>In giallo il triangolo della pendenza di \(r\): 8 in orizzontale, 6 in verticale, 10 lungo la retta. In rosso il triangolo della distanza. Hanno in \(Q\) lo stesso angolo.</figcaption>
 </figure>
 <p>I due triangoli sono rettangoli, uno in \(B\) e uno in \(H\). In \(Q\) hanno angoli opposti al vertice, quindi uguali. Sono simili. \(PH\) è il lato di fronte all'angolo in \(Q\), e nel triangolo giallo di fronte a quell'angolo c'è il cateto orizzontale. Le due ipotenuse sono \(PQ\) e il tratto di retta. Allora</p>
-\[ \frac{PH}{PQ} = \frac{8}{10} \quad \text{cioè} \quad PH = 5 \cdot \frac{8}{10} = 4 \]
+\[ \frac{PH}{PQ} = \frac{8}{10} \;\Longrightarrow\; PH = 5 \cdot \frac{8}{10} = 4 \]
 <p>Con le lettere si può prendere il triangolo della pendenza con cateto orizzontale 1. Quello verticale è lungo \(|m|\) e l'ipotenusa \(\sqrt{1 + m^2}\). Il segmento verticale dal punto \(P(x_0, y_0)\) alla retta è lungo \(|y_0 - mx_0 - q|\). Quindi:</p>
 \[ d = \frac{|y_0 - mx_0 - q|}{\sqrt{1 + m^2}} \]
 <p>Per passare alla forma generale si mettono \(m = -\frac{a}{b}\) e \(q = -\frac{c}{b}\):</p>
@@ -21,7 +21,8 @@
   \[ d = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}} \]
   <p>Il numeratore viene dal segmento verticale, il denominatore dall'inclinazione della retta.</p>
 </div>
-<p>Con una retta verticale il ragionamento non si può fare, perché \(b = 0\). La formula però dà \(\frac{|ax_0 + c|}{|a|} = \left|x_0 - \left(-\frac{c}{a}\right)\right|\), che è la distanza giusta da \(x = -\frac{c}{a}\). Controllo sull'esempio: \(\frac{|9 - 36 + 7|}{\sqrt{9 + 16}} = \frac{20}{5} = 4\).</p>
+<p>Con una retta verticale il ragionamento non si può fare, perché \(b = 0\). La formula però dà \(\frac{|ax_0 + c|}{|a|} = \left|x_0 - \left(-\frac{c}{a}\right)\right|\), che è la distanza giusta da \(x = -\frac{c}{a}\).</p>
+<p><strong>Controllo</strong> sull'esempio: \(\frac{|9 - 36 + 7|}{\sqrt{9 + 16}} = \frac{20}{5} = 4\).</p>
 <p><strong>Un secondo modo, che trova anche \(H\).</strong> Il numero \(ax_0 + by_0 + c\) è zero sulla retta, e il suo segno dice da che parte si trova il punto (3.3). Partiamo da \(P\) e camminiamo perpendicolarmente a \(r\), cioè nella direzione \((a, b)\) del paragrafo 2.7. Dopo \(t\) volte quello spostamento siamo in \((x_0 + ta,\ y_0 + tb)\), e lì l'espressione vale</p>
 \[ \begin{aligned} & a(x_0 + ta) + b(y_0 + tb) + c \\ &= (ax_0 + by_0 + c) + t(a^2 + b^2) \end{aligned} \]
 <p>Si arriva in \(H\) quando questo numero diventa zero:</p>
@@ -79,7 +80,7 @@
   <li>Questa retta taglia l'asse y dove \(cy + ab = 0\), cioè in \(y = -\frac{ab}{c}\).</li>
   <li>Per l'altezza da \(B\) il conto è lo stesso con \(a\) e \(b\) scambiati. Taglia l'asse y in \(-\frac{ba}{c}\): è lo stesso numero.</li>
 </ol>
-<p>Le tre altezze passano dunque per \(\left(0, -\frac{ab}{c}\right)\), l'ortocentro. Nel disegno è \((0, 3)\).</p>
+<p>Le tre altezze passano dunque per \(\left(0, -\frac{ab}{c}\right)\), l'ortocentro. Nel disegno è \((0, 3)\). Nel Capitolo 7, paragrafo 6.6, serviva l'idea di un triangolo più grande. Qui l'idea è la scelta degli assi, e il calcolo dice anche dove cade il punto.</p>
 <p class="idea">Gli assi si possono scegliere, la figura no.</p>
 <p>Mettere \(C\) sopra il punto medio di \(AB\) renderebbe i conti più corti, ma dimostrerebbe il teorema solo per i triangoli isosceli.</p>
 
@@ -96,9 +97,9 @@
 <table>
   <tr><th>Movimento</th><th>\((x, y)\) va in</th></tr>
   <tr><td class="l">Traslazione di \(h\) e \(k\)</td><td>\((x + h,\ y + k)\)</td></tr>
-  <tr><td class="l">Simmetria rispetto all'asse x</td><td>\((x,\ -y)\)</td></tr>
+  <tr><td class="l">Simmetria rispetto all'asse x</td><td>\((x,\ {-y})\)</td></tr>
   <tr><td class="l">Simmetria rispetto all'asse y</td><td>\((-x,\ y)\)</td></tr>
-  <tr><td class="l">Simmetria rispetto all'origine</td><td>\((-x,\ -y)\)</td></tr>
+  <tr><td class="l">Simmetria rispetto all'origine</td><td>\((-x,\ {-y})\)</td></tr>
   <tr><td class="l">Simmetria rispetto al punto \((h, k)\)</td><td>\((2h - x,\ 2k - y)\)</td></tr>
   <tr><td class="l">Simmetria rispetto a \(x = h\)</td><td>\((2h - x,\ y)\)</td></tr>
   <tr><td class="l">Simmetria rispetto a \(y = x\)</td><td>\((y,\ x)\)</td></tr>

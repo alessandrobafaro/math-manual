@@ -31,10 +31,10 @@
 <p>Le soluzioni sono 1 e 4. <strong>Controllo:</strong> \(\lvert 1 - 4 \rvert = 3\) e \(\lvert 16 - 4 \rvert = 12\).</p>
 <figure>
 <!--FIG:ribaltata-->
-<figcaption>\(y = |x^2 - 4|\) è la parabola con la parte negativa ribaltata verso l'alto. La retta \(y = 3x\) la incontra in 1 e in 4. Tratteggiati i tratti che la definizione non usa: lì la retta passerebbe per \(-1\).</figcaption>
+<figcaption>\(y = |x^2 - 4|\) è la parabola con la parte negativa ribaltata verso l'alto. La retta \(y = 3x\) la incontra in 1 e in 4. Il tratteggio mostra dove stava la parte ribaltata: la retta lo incontra in \(-1\), il numero scartato.</figcaption>
 </figure>
 <p>C'è una via più breve quando il valore assoluto è uno solo. \(|A| = B\) vuol dire che \(A\) è \(B\) o il suo opposto, e che \(B\) non è negativo:</p>
-\[ |A| = B \ \Leftrightarrow\ B \geq 0 \ \land\ (A = B \ \lor\ A = -B) \]
+\[ |A| = B \ \Leftrightarrow\ \begin{cases} B \geq 0 \\ A = B \ \lor\ A = -B \end{cases} \]
 <p>Qui la condizione è \(x \geq 0\), e scarta subito \(-1\) e \(-4\). Se invece ci sono due valori assoluti uguali tra loro, \(|A| = |B|\), le distanze da zero coincidono e serve solo \(A = B\) oppure \(A = -B\), senza condizioni.</p>
 <p><strong>Una somma di distanze.</strong> \(|x - 1| + |x - 4| = 5\) chiede quali numeri hanno distanze da 1 e da 4 che sommate fanno 5. I due punti distano 3.</p>
 <figure>
@@ -79,7 +79,9 @@
 \[ |x - z| \leq |x - y| + |y - z| \]
 <p>Per andare da \(x\) a \(z\), passare da \(y\) non accorcia mai la strada. Nel piano diventa: un lato di un triangolo è minore della somma degli altri due (Capitolo 7, paragrafo 1.6).</p>
 <p>Serve per controllare gli errori. Se due misure sbagliano al massimo di 0,1 e di 0,2, la loro somma sbaglia al massimo di 0,3, qualunque segno abbiano i due errori. Con questo ragionamento il Capitolo 16 dimostrerà che il limite di una somma è la somma dei limiti.</p>
-<p>C'è anche una versione che limita dal basso. Da \(|a| = |(a - b) + b| \leq |a - b| + |b|\) si ha \(|a| - |b| \leq |a - b|\). Scambiando i due numeri si ha \(|b| - |a| \leq |a - b|\), perché \(|b - a| = |a - b|\). Le due insieme dicono che \(\big||a| - |b|\big| \leq |a - b|\): i valori assoluti di due numeri non distano mai più dei numeri stessi.</p>
+<p>C'è anche una versione che limita dal basso. Da \(|a| = |(a - b) + b| \leq |a - b| + |b|\) si ha \(|a| - |b| \leq |a - b|\). Scambiando i due numeri si ha \(|b| - |a| \leq |a - b|\), perché \(|b - a| = |a - b|\). Le due insieme danno</p>
+\[ \bigl|\,|a| - |b|\,\bigr| \leq |a - b| \]
+<p>I valori assoluti di due numeri non distano mai più dei numeri stessi.</p>
 </section>
 
 <section id="sistemi">
@@ -93,7 +95,7 @@
 <!--FIG:retta_circonferenza-->
 <figcaption>I punti con \(x^2 + y^2 = 25\) formano una circonferenza di raggio 5, quelli con \(y = x + 1\) una retta. Le due coppie sono i punti in comune.</figcaption>
 </figure>
-<p>Il discriminante dell'equazione finale dice in quanti punti si incontrano le due linee: due, uno se la retta sfiora la curva, nessuno. Ne vivrà tutto il Capitolo 9.</p>
+<p>Il discriminante dell'equazione finale dice in quanti punti si incontrano le due linee: due, uno se la retta sfiora la curva, nessuno. Il Capitolo 9 userà questo strumento di continuo.</p>
 <p>Un sistema si dice <strong>simmetrico</strong> se scambiando \(x\) e \(y\) resta uguale. Il caso di base è conoscere somma e prodotto, ed è il paragrafo 2.4. Gli altri si riportano a quello con \(x^2 + y^2 = (x + y)^2 - 2xy\).</p>
 \[ \begin{cases} x + y = 7 \\ x^2 + y^2 = 29 \end{cases} \]
 <p>Si ha \(29 = 49 - 2xy\), quindi \(xy = 10\). I due numeri risolvono \(t^2 - 7t + 10 = 0\): sono 2 e 5. Le soluzioni sono \((2, 5)\) e \((5, 2)\). La simmetria garantisce che se una coppia va bene va bene anche quella scambiata.</p>
@@ -105,7 +107,7 @@
 \[ \frac{240}{v} - \frac{240}{v + 20} = 1 \]
 <p>Moltiplicando per \(v(v + 20)\) si ha \(4800 = v^2 + 20v\), cioè \(v^2 + 20v - 4800 = 0\). Con la formula ridotta \(v = -10 \pm 70\): 60 e \(-80\). Una velocità qui è positiva, quindi 60 km/h. <strong>Controllo:</strong> \(240 : 60 = 4\) ore, \(240 : 80 = 3\) ore.</p>
 <p><strong>Due da tenere.</strong> Un sasso lanciato verso l'alto a 20 metri al secondo si trova, dopo \(t\) secondi, a circa \(20t - 5t^2\) metri di altezza. La legge viene dalla fisica (modulo Fisica 1), con un arrotondamento e senza la resistenza dell'aria. Quando è a 15 metri? \(20t - 5t^2 = 15\) diventa \(t^2 - 4t + 3 = 0\), con soluzioni 1 e 3. Sono giuste tutte e due: il sasso passa da lì salendo e poi scendendo. L'altezza massima è nel vertice, a metà tra i due istanti: per \(t = 2\) è \(40 - 20 = 20\) metri. A 25 metri non arriva, e infatti \(t^2 - 4t + 5 = 0\) ha \(\Delta = -4\).</p>
-<p><strong>La sezione aurea.</strong> Esiste un rettangolo che, dopo aver tolto un quadrato, resta della stessa forma? Prendiamo il lato corto lungo 1 e il lato lungo \(x\). Tolto un quadrato di lato 1 resta un rettangolo di lati 1 e \(x - 1\). La forma è la stessa se il rapporto tra lato lungo e lato corto non cambia:</p>
+<p><strong>La sezione aurea.</strong> Esiste un rettangolo che, dopo aver tolto un quadrato, resta della stessa forma? Prendiamo il lato corto lungo 1 e il lato lungo \(x\). Tolto un quadrato di lato 1 resta un rettangolo di lati 1 e \(x - 1\). Il suo lato lungo è 1: se fosse \(x - 1\), per avere la stessa forma servirebbe \(x - 1 = x\), impossibile. La forma è la stessa se il rapporto tra lato lungo e lato corto non cambia:</p>
 \[ \frac{x}{1} = \frac{1}{x - 1} \]
 <figure>
 <!--FIG:aurea-->

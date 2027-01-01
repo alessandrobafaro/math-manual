@@ -40,7 +40,7 @@
 <p>Quindi \(y = 2\). Per trovare \(x\) si può sostituire, oppure ripetere eliminando \(y\): il triplo della seconda meno la prima dà \(10x = 30\), cioè \(x = 3\).</p>
 <figure>
 <!--FIG:fascio-->
-<figcaption>Le due rette del sistema e altre ottenute combinandole. La somma delle due equazioni, \(6x + 4y = 26\), è la retta tratteggiata. Passano tutte per \((3, 2)\), perché quella coppia soddisfa ogni combinazione. Tra tutte, la riduzione cerca le due più semplici: \(y = 2\) e \(x = 3\).</figcaption>
+<figcaption>In blu e in giallo le due rette del sistema, e altre tre ottenute combinandole. La somma delle due equazioni, \(6x + 4y = 26\), è la retta tratteggiata. Passano tutte per \((3, 2)\), perché quella coppia soddisfa ogni combinazione. Tra tutte, la riduzione cerca le due più semplici: \(y = 2\) e \(x = 3\).</figcaption>
 </figure>
 <p class="idea">Le operazioni sulle equazioni cambiano le rette, non il punto in cui si incontrano.</p>
 
@@ -70,7 +70,7 @@
 \[ S = \{ (3t,\ 4 - 2t) \mid t \in \mathbb{R} \} \]
 <p>Per \(t = 0\), 1, 2 si ritrovano \((0, 4)\), \((3, 2)\), \((6, 0)\).</p>
 <p>I casi possibili sono sempre e solo tre: una soluzione, nessuna, infinite. La ragione è nel paragrafo 1.4. Eliminata una lettera, resta un'equazione del tipo \(ax = b\), che può comportarsi solo in quei tre modi. Un sistema lineare con esattamente due soluzioni non esiste.</p>
-<p>Il caso speciale si presenta quando i primi membri sono <strong>proporzionali</strong>, cioè uno si ottiene moltiplicando l'altro per un numero. Allora si guardano i termini noti: se stanno nella stessa proporzione le soluzioni sono infinite, altrimenti non ce n'è nessuna.</p>
+<p>Il caso speciale si presenta quando i primi membri sono <strong>proporzionali</strong>, cioè uno si ottiene moltiplicando l'altro per un numero (il motivo è nel paragrafo 4.6). Allora si guardano i termini noti: se stanno nella stessa proporzione le soluzioni sono infinite, altrimenti non ce n'è nessuna.</p>
 
 <h3><span class="n">4.6</span>La regola di Cramer, e da dove viene \(ad - bc\)</h3>
 <p>Invece di ripetere la riduzione con numeri diversi, la facciamo una volta con le lettere. Dati i coefficienti \(a, b, c, d\) e i termini noti \(p, q\):</p>
@@ -88,27 +88,28 @@
   <p>Se \(D = 0\) il sistema è impossibile oppure ha infinite soluzioni.</p>
 </div>
 <p>Al numeratore di \(x\) c'è \(\begin{vmatrix} p & b \\ q & d \end{vmatrix}\), al numeratore di \(y\) \(\begin{vmatrix} a & p \\ c & q \end{vmatrix}\): i termini noti prendono il posto della colonna dell'incognita cercata. Nel sistema del museo \(D = 2 \cdot 1 - 3 \cdot 4 = -10\), e</p>
-\[ \begin{aligned} x &= \frac{12 \cdot 1 - 3 \cdot 14}{-10} = \frac{-30}{-10} = 3 \\ y &= \frac{2 \cdot 14 - 4 \cdot 12}{-10} = \frac{-20}{-10} = 2 \end{aligned} \]
+\[ \begin{aligned} x &= \frac{12 \cdot 1 - 3 \cdot 14}{-10} = \frac{-30}{-10} = 3 \\[6pt] y &= \frac{2 \cdot 14 - 4 \cdot 12}{-10} = \frac{-20}{-10} = 2 \end{aligned} \]
 <p><strong>La dimostrazione è completa?</strong> Non ancora. Per ora sappiamo che <em>se</em> una coppia risolve il sistema, allora è quella della formula: abbiamo moltiplicato per lettere che possono valere zero, quindi il ritorno non è garantito. Che la coppia sia davvero una soluzione si vede sostituendola. Per la prima equazione:</p>
-\[ \begin{aligned} & a \cdot \frac{pd - bq}{D} + b \cdot \frac{aq - cp}{D} \\ &= \frac{apd - abq + abq - bcp}{D} \\ &= \frac{p(ad - bc)}{D} = p \end{aligned} \]
+\[ \begin{aligned} & a \cdot \frac{pd - bq}{D} + b \cdot \frac{aq - cp}{D} \\[6pt] &= \frac{apd - abq + abq - bcp}{D} \\[6pt] &= \frac{p(ad - bc)}{D} = p \end{aligned} \]
 <p>Per la seconda il conto è lo stesso.</p>
 <p><strong>E se \(D = 0\)?</strong> Se non ci sono soluzioni non c'è altro da dire. Se ce n'è una, \((x_0, y_0)\), ce n'è anche un'altra: \((x_0 + b,\ y_0 - a)\). Infatti nella prima equazione si aggiunge \(ab - ba = 0\), e nella seconda \(cb - da = -D = 0\). Ripetendo lo spostamento se ne trovano infinite. (Se \(a\) e \(b\) sono tutti e due zero lo spostamento non sposta: si usa allora \((x_0 + d,\ y_0 - c)\). Se sono zero tutti e quattro i coefficienti, le equazioni non contengono incognite e vanno bene tutte le coppie o nessuna.)</p>
 <p>Questo numero ha anche un significato geometrico, che nell'Algebra lineare diventerà il centro del discorso.</p>
 <figure>
 <!--FIG:determinante-->
-<figcaption>Due frecce: la prima va avanti di \(a\) e in su di \(b\), la seconda avanti di \(c\) e in su di \(d\). Dal rettangolo di lati \(a + c\) e \(b + d\) si tolgono due rettangoli \(bc\) (rossi), due triangoli che insieme fanno \(ab\) e due che insieme fanno \(cd\). Quello che resta, il parallelogramma verde, ha area \(ad - bc\).</figcaption>
+<figcaption>Due frecce: la prima va avanti di \(a\) e in su di \(b\), la seconda avanti di \(c\) e in su di \(d\). Dal rettangolo di lati \(a + c\) e \(b + d\) si tolgono due rettangoli \(bc\) (rossi), due triangoli che insieme fanno \(ab\) (blu) e due che insieme fanno \(cd\) (gialli). Quello che resta, il parallelogramma verde, ha area \(ad - bc\).</figcaption>
 </figure>
-<p>Il conto è \((a + c)(b + d) - ab - cd - 2bc = ad - bc\). Se l'area è zero le due frecce sono allineate, una è un multiplo dell'altra: i primi membri sono proporzionali. È il caso speciale del paragrafo 4.5, riconosciuto con un solo numero. Scambiando le due frecce il risultato cambia segno, come nel sistema del museo: l'area è 10, il determinante \(-10\).</p>
+<p>Il conto è \((a + c)(b + d) - ab - cd - 2bc = ad - bc\). Se l'area è zero le due frecce sono allineate, una è un multiplo dell'altra: i primi membri sono proporzionali. Lo conferma il calcolo: se \(a \neq 0\) e si pone \(k = \frac{c}{a}\), allora \(c = ka\), e da \(ad = bc\) si ricava \(d = \frac{bc}{a} = kb\). (Se \(a = 0\) e \(b \neq 0\) si fa lo stesso con \(k = \frac{d}{b}\).) È il caso speciale del paragrafo 4.5, riconosciuto con un solo numero. Scambiando le due frecce il risultato cambia segno, come nel sistema del museo: l'area è 10, il determinante \(-10\).</p>
 <p>Con i numeri la riduzione è di solito più rapida. Cramer conviene quando i coefficienti contengono lettere, o quando interessa solo sapere quante soluzioni ci sono.</p>
 
 <h3><span class="n">4.7</span>Tre incognite: eliminare a scala</h3>
+<p>La riduzione funziona anche con più incognite. Con tre servono tre condizioni:</p>
 \[ \begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases} \]
 <p>L'idea non cambia: si riduce il numero di incognite, una alla volta. Si usa la prima equazione per togliere \(x\) dalle altre due.</p>
 <ul>
   <li>Seconda meno il doppio della prima: \(-3y - z = -9\).</li>
   <li>Terza meno la prima: \(y - 2z = -4\).</li>
 </ul>
-<p>Le ultime due formano un sistema con due incognite. Conviene mettere per prima quella con \(y\) da sola e usarla per togliere \(y\) dall'altra. La seconda più il triplo di questa dà \(-7z = -21\). Il sistema è diventato</p>
+<p>Le ultime due formano un sistema con due incognite. Conviene mettere per prima quella in cui \(y\) ha coefficiente 1, e usarla per togliere \(y\) dall'altra: \(-3y - z = -9\) più il triplo di \(y - 2z = -4\) dà \(-7z = -21\). Il sistema è diventato</p>
 \[ \begin{array}{rcrcrcr} x &+& y &+& z &=& 6 \\ & & y &-& 2z &=& -4 \\ & & &-& 7z &=& -21 \end{array} \]
 <p>Una forma così si dice <strong>a scala</strong>: ogni riga ha un'incognita in meno di quella sopra. Si risolve dal basso, dove l'incognita è una sola: \(z = 3\), poi \(y = 2 \cdot 3 - 4 = 2\), poi \(x = 6 - 2 - 3 = 1\).</p>
 <p><strong>Controllo:</strong> \(1 + 2 + 3 = 6\), \(2 - 2 + 3 = 3\), \(1 + 4 - 3 = 2\).</p>

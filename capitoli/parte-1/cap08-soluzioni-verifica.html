@@ -259,6 +259,9 @@ html:has(.avanza) { scroll-padding-top: calc(3.2rem + env(safe-area-inset-top, 0
 .tratt { stroke-dasharray: 6 5; }
 .pt4 { fill: var(--f4-line); stroke: var(--paper); stroke-width: 1.5; }
 .segno { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+
+/* Capitolo 8: scritta con un alone, leggibile anche sopra una retta */
+svg text.alone { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
 </style>
 <script>
 window.MathJax = {
@@ -342,8 +345,8 @@ window.MathJax = {
   </li>
   <li>
     <p>In \(P\) l'espressione vale \(8 - 9 - 9 = -10\). La distanza è \(\frac{10}{\sqrt{16 + 9}} = 2\).</p>
-    <p>Per arrivare alla retta si cammina di \(t = \frac{10}{25} = 0{,}4\) volte \((4, 3)\); per il simmetrico, del doppio: \((2 + 0{,}8 \cdot 4;\ -3 + 0{,}8 \cdot 3) =\) \((5{,}2;\ -0{,}6)\).</p>
-    <p class="why">Da rivedere: 4.1 e 4.4. Si può anche intersecare la perpendicolare con la retta: si trova \(H(3{,}6;\ -1{,}8)\), che è il punto medio tra \(P\) e il simmetrico.</p>
+    <p>Per arrivare alla retta si cammina di \(t = \frac{10}{25} = 0{,}4\) volte \((4, 3)\); per il simmetrico, del doppio: \((2 + 0{,}8 \cdot 4;\ {-3} + 0{,}8 \cdot 3) =\) \((5{,}2;\ {-0{,}6})\).</p>
+    <p class="why">Da rivedere: 4.1 e 4.4. Si può anche intersecare la perpendicolare con la retta: si trova \(H(3{,}6;\ {-1{,}8})\), che è il punto medio tra \(P\) e il simmetrico.</p>
   </li>
   <li>
     <p>I vertici sono \((0, 0)\), \((5, 0)\), \((4, 2)\), \((0, 6)\). In questi punti \(3x + 2y\) vale 0, 15, 16, 12. Il massimo è 16, in \((4, 2)\).</p>

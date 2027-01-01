@@ -71,7 +71,7 @@
 <p>Andata e ritorno insieme fanno un «se e solo se» (Capitolo 1, paragrafo 3.6): per ogni \(x\) le due uguaglianze sono tutte e due vere o tutte e due false. Quindi hanno le stesse soluzioni.</p>
 <div class="rule-box">
   <p class="tag">Principi di equivalenza</p>
-  \[ \begin{aligned} A = B &\;\Leftrightarrow\; A + c = B + c \\ A = B &\;\Leftrightarrow\; cA = cB \quad \text{ se } c \neq 0 \end{aligned} \]
+  \[ \begin{aligned} A = B &\;{}\Leftrightarrow{}\; A + c = B + c \\ A = B &\;{}\Leftrightarrow{}\; cA = cB \quad \text{ se } c \neq 0 \end{aligned} \]
   <p>Sottrarre è aggiungere l'opposto, dividere è moltiplicare per il reciproco: sono già compresi.</p>
 </div>
 <p>Che cosa si rompe con \(c = 0\)? L'andata vale: da \(A = B\) segue \(0 = 0\). Il ritorno no. \(0 = 0\) è vera per ogni \(x\), e non ricorda più niente dell'equazione di partenza.</p>
@@ -126,9 +126,10 @@
 <p>«La soluzione è zero» e «non ci sono soluzioni» sono risposte diverse. \(5x = 0\) ha una soluzione, il numero 0: \(S = \{0\}\). \(0 \cdot x = 5\) non ne ha: \(S = \varnothing\).</p>
 
 <h3><span class="n">1.5</span>Frazioni numeriche</h3>
+<p>I due principi bastano anche quando i coefficienti sono frazioni:</p>
 \[ \frac{x + 1}{2} - \frac{x - 3}{4} = \frac{x}{3} \]
 <p>Si potrebbe lavorare con le frazioni fino in fondo. È più comodo farle sparire subito, con il secondo principio: si moltiplicano i due membri per un numero che sia multiplo di tutti i denominatori. Qualunque multiplo comune va bene; il minimo, 12, dà i numeri più piccoli.</p>
-\[ \begin{aligned} 12 \cdot \frac{x + 1}{2} - 12 \cdot \frac{x - 3}{4} &= 12 \cdot \frac{x}{3} \\ 6(x + 1) - 3(x - 3) &= 4x \\ 6x + 6 - 3x + 9 &= 4x \\ 3x + 15 &= 4x \\ 15 &= x \end{aligned} \]
+\[ \begin{aligned} 12 \cdot \frac{x + 1}{2} - 12 \cdot \frac{x - 3}{4} &= 12 \cdot \frac{x}{3} \\[4pt] 6(x + 1) - 3(x - 3) &= 4x \\ 6x + 6 - 3x + 9 &= 4x \\ 3x + 15 &= 4x \\ 15 &= x \end{aligned} \]
 <p><strong>Controllo:</strong> \(\frac{16}{2} - \frac{12}{4} = 8 - 3 = 5\) e \(\frac{15}{3} = 5\).</p>
 <p>Due avvertenze. La linea di frazione vale come una parentesi: il meno davanti a \(\frac{x - 3}{4}\) riguarda tutto il numeratore, quindi la parentesi va scritta. E si moltiplica <em>ogni</em> termine, compresi quelli senza denominatore.</p>
 <p>«Eliminare i denominatori» si può fare solo in un'equazione. In un'espressione da sola, come \(\frac{x + 1}{2} - \frac{x - 3}{4}\), moltiplicare per 4 ne cambierebbe il valore: non c'è un secondo membro che cambia insieme al primo. Lì serve il denominatore comune (Capitolo 3, paragrafo 3.4).</p>
@@ -136,8 +137,9 @@
 \[ \begin{aligned} 30x - 120 &= 5x + 80 \\ 25x &= 200 \\ x &= 8 \end{aligned} \]
 
 <h3><span class="n">1.6</span>L'incognita al denominatore</h3>
+<p>Cambia qualcosa se \(x\) sta sotto la linea di frazione?</p>
 \[ \frac{3}{x - 2} = \frac{5}{x + 4} \]
-<p>Un'equazione con l'incognita al denominatore si chiama <strong>fratta</strong>. Prima di tutto ci si chiede dove ha senso: \(x\) non può essere 2 né \(-4\), perché un denominatore varrebbe zero (Capitolo 3, paragrafo 1.2). Quei due numeri non possono essere soluzioni.</p>
+<p>Un'equazione di questo tipo si chiama <strong>fratta</strong>. Prima di tutto ci si chiede dove ha senso: \(x\) non può essere 2 né \(-4\), perché un denominatore varrebbe zero (Capitolo 3, paragrafo 1.2). Quei due numeri non possono essere soluzioni.</p>
 <p>Escluderli all'inizio risolve anche un'altra difficoltà. Per togliere i denominatori si moltiplica per \((x - 2)(x + 4)\), e il secondo principio chiede che non sia zero. Vale zero solo per 2 e \(-4\), cioè per i valori già esclusi.</p>
 \[ \begin{aligned} 3(x + 4) &= 5(x - 2) \\ 3x + 12 &= 5x - 10 \\ 22 &= 2x \\ x &= 11 \end{aligned} \]
 <p>11 non è tra i valori esclusi, quindi è la soluzione. <strong>Controllo:</strong> \(\frac{3}{9}\) e \(\frac{5}{15}\) sono entrambi \(\frac{1}{3}\).</p>
@@ -157,16 +159,15 @@
 <p>Infine, anche «tutte le soluzioni» va letto con le condizioni. \(\frac{2x - 4}{x - 2} = 2\) diventa \(2x - 4 = 2x - 4\), vera sempre: ma le soluzioni sono tutti i numeri tranne 2.</p>
 
 <h3><span class="n">1.7</span>Un prodotto che fa zero</h3>
-<p>\((x - 2)(x + 5) = 0\) non è di primo grado: sviluppando compare \(x^2\). Eppure si risolve subito, grazie a una proprietà dello zero anticipata nel Capitolo 2 (paragrafo 6.1).</p>
-<div class="rule-box">
-  <p class="tag">Legge di annullamento del prodotto</p>
-  \[ a \cdot b = 0 \;\Leftrightarrow\; a = 0 \ \lor\ b = 0 \]
-</div>
-<p>Dimostriamo i due versi.</p>
+<p>\((x - 2)(x + 5) = 0\) non è di primo grado: sviluppando compare \(x^2\). Eppure si risolve subito, grazie a una proprietà dello zero (Capitolo 2, paragrafo 6.1): un prodotto fa zero se e solo se fa zero almeno uno dei fattori. Dimostriamo i due versi.</p>
 <ul>
   <li><strong>Se uno dei fattori è zero, il prodotto è zero.</strong> Bisogna mostrare che \(0 \cdot b = 0\). Poiché \(0 = 0 + 0\), per la distributiva \(0 \cdot b = 0 \cdot b + 0 \cdot b\). Togliendo \(0 \cdot b\) dai due lati resta \(0 = 0 \cdot b\).</li>
   <li><strong>Se il prodotto è zero, almeno un fattore è zero.</strong> Per casi. Se \(a = 0\) non c'è altro da dire. Se \(a \neq 0\), esiste \(\frac{1}{a}\), e moltiplicando \(ab = 0\) per \(\frac{1}{a}\) si ottiene \(b = 0\).</li>
 </ul>
+<div class="rule-box">
+  <p class="tag">Legge di annullamento del prodotto</p>
+  \[ a \cdot b = 0 \;\Leftrightarrow\; a = 0 \ \lor\ b = 0 \]
+</div>
 <p>Con più di due fattori si ripete il ragionamento: un prodotto è zero se e solo se lo è almeno uno dei fattori. Quindi \((x - 2)(x + 5) = 0\) equivale a «\(x - 2 = 0\) oppure \(x + 5 = 0\)», e \(S = \{2, -5\}\). L'«oppure» unisce le soluzioni dei singoli fattori.</p>
 <p>Questo spiega perché conviene portare tutto da una parte e scomporre. Funziona con ogni grado, se si trovano i fattori:</p>
 \[ \begin{aligned} x^3 &= 4x \\ x^3 - 4x &= 0 \\ x(x + 2)(x - 2) &= 0 \end{aligned} \]
@@ -198,7 +199,7 @@
 <p><strong>Isolare una lettera in una formula.</strong> I gradi Fahrenheit si ottengono dai Celsius con \(F = \frac{9}{5}C + 32\). Per tornare indietro si tratta \(C\) come incognita e \(F\) come un numero noto. Le mosse sono le stesse:</p>
 \[ \begin{aligned} F - 32 &= \tfrac{9}{5}C \\ C &= \tfrac{5}{9}(F - 32) \end{aligned} \]
 <p>Se la lettera compare più volte, la si riunisce raccogliendola. La superficie di una scatola di spigoli \(a\), \(b\), \(c\) è \(S = 2ab + 2ac + 2bc\). Per ricavare \(a\):</p>
-\[ \begin{aligned} S - 2bc &= 2ab + 2ac \\ S - 2bc &= 2a(b + c) \\ a &= \frac{S - 2bc}{2(b + c)} \end{aligned} \]
+\[ \begin{aligned} S - 2bc &= 2ab + 2ac \\ S - 2bc &= 2a(b + c) \\[4pt] a &= \frac{S - 2bc}{2(b + c)} \end{aligned} \]
 <p>L'ultimo passaggio divide per \(2(b + c)\), che qui è positivo perché \(b\) e \(c\) sono lunghezze. Con le lettere la domanda «sto dividendo per zero?» va fatta ogni volta, perché la risposta non si vede.</p>
 <p><strong>Discutere un parametro.</strong> A volte la lettera in più è un numero fissato ma non precisato, e la soluzione dipende da lui. Risolviamo rispetto a \(x\):</p>
 \[ \begin{aligned} k(kx - 1) &= x - 1 \\ k^2x - k &= x - 1 \\ (k^2 - 1)x &= k - 1 \end{aligned} \]

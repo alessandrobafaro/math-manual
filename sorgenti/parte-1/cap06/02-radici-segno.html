@@ -53,7 +53,7 @@
   <li>Un fattore di primo grado \(px + q\), con \(p\) e \(q\) razionali e \(p \neq 0\), si annulla in \(r = -\frac{q}{p}\). È un numero razionale, ed è una radice del trinomio.</li>
   <li>Mettiamo \(r\) nell'identità del paragrafo 1.3. Il primo membro è zero, quindi \((2ar + b)^2 = \Delta\).</li>
   <li>\(2ar + b\) è razionale, perché si ottiene da numeri razionali con prodotti e somme. Dunque \(\Delta\), che è un intero, è il quadrato di un numero razionale.</li>
-  <li>Un numero razionale il cui quadrato è intero è intero anche lui. È il ragionamento del Capitolo 5, paragrafo 1.3. Scriviamolo \(\frac{h}{k}\), ridotto ai minimi termini, con \(k &gt; 0\). Da \(\frac{h^2}{k^2} = \Delta\) segue \(h^2 = \Delta \cdot k^2\). Se \(k\) avesse un fattore primo, quel primo dividerebbe \(h^2\), quindi anche \(h\). Ma \(h\) e \(k\) non hanno primi in comune. Quindi \(k = 1\).</li>
+  <li>Un numero razionale il cui quadrato è intero è intero anche lui. Nel Capitolo 5, paragrafo 1.3, si era visto contando i primi; ecco la versione breve. Scriviamolo \(\frac{h}{k}\), ridotto ai minimi termini, con \(k &gt; 0\). Da \(\frac{h^2}{k^2} = \Delta\) segue \(h^2 = \Delta \cdot k^2\). Se \(k\) avesse un fattore primo, quel primo dividerebbe \(h^2\), quindi anche \(h\). Ma \(h\) e \(k\) non hanno primi in comune. Quindi \(k = 1\).</li>
 </ol>
 <p><strong>Da B a C.</strong></p>
 <ol>
@@ -62,7 +62,7 @@
   <li>Restano da controllare i denominatori: \(b + d\) e \(b - d\) devono essere pari. Da \(d^2 = b^2 - 4ac\) si vede che \(b^2\) e \(d^2\) differiscono per un numero pari, quindi sono tutti e due pari o tutti e due dispari. Il quadrato di un pari è pari, quello di un dispari è dispari: allora anche \(b\) e \(d\) sono tutti e due pari o tutti e due dispari. In entrambi i casi somma e differenza sono pari.</li>
 </ol>
 <p><strong>Da C ad A.</strong> Si moltiplica il trinomio per \(a\) e si sostituiscono \(b\) e \(ac\):</p>
-\[ \begin{aligned} a(ax^2 + bx + c) &= a^2x^2 + a(m + n)x + mn \\ &= (ax + m)(ax + n) \end{aligned} \]
+\[ \begin{aligned} & a(ax^2 + bx + c) \\ &= a^2x^2 + a(m + n)x + mn \\ &= (ax + m)(ax + n) \end{aligned} \]
 <p>Dividendo per \(a\) il primo fattore si ha \(ax^2 + bx + c = \left(x + \frac{m}{a}\right)(ax + n)\), con coefficienti razionali. Il cerchio è chiuso.</p>
 <p>In particolare, se i due interi non esistono C è falsa, e allora è falsa anche A. È ciò che il Capitolo 2 aveva lasciato in sospeso.</p>
 <p><strong>In pratica</strong> i due interi non si cercano, si calcolano. Per \(12x^2 + 5x - 28\) il prodotto è \(-336\), e provare le coppie è lungo. Il discriminante è \(25 + 1344 = 1369 = 37^2\). È un quadrato, quindi i due interi esistono e sono \(\frac{5 + 37}{2} = 21\) e \(\frac{5 - 37}{2} = -16\):</p>
@@ -71,6 +71,9 @@
 <p><strong>Perché alla fine le frazioni spariscono.</strong> Nell'esempio i fattori hanno coefficienti interi, non solo razionali. Succede sempre. Sia \(h\) il MCD di \(a\) e \(m\): si può scrivere \(a = ha'\) e \(m = hm'\), dove \(a'\) e \(m'\) non hanno primi in comune. Da \(mn = ac\), dividendo per \(h\), si ha \(m'n = a'c\). Quindi \(a'\) divide \(m'n\), e siccome non ha primi in comune con \(m'\) divide \(n\): \(n = a'n'\), e di conseguenza \(c = m'n'\). Allora</p>
 \[ \begin{aligned} & ax^2 + mx + nx + c \\ &= hx(a'x + m') + n'(a'x + m') \\ &= (a'x + m')(hx + n') \end{aligned} \]
 <p>È il raccoglimento parziale del Capitolo 2. Le due parentesi vengono uguali non per fortuna, ma perché \(mn = ac\).</p>
+<div class="note">
+  <p>Due volte si è ragionato sui primi: «divide \(h^2\), quindi divide \(h\)» e «divide \(m'n\), quindi divide \(n\)». Tutti e due i passaggi usano il fatto che la scomposizione in primi è unica, accettato nel Capitolo 0, paragrafo 1.6, e dimostrato nel modulo Algebra 1 della Parte III.</p>
+</div>
 
 <h3><span class="n">2.4</span>Due numeri di cui si sanno somma e prodotto</h3>
 <p>Un rettangolo ha perimetro 26 e area 40. Quanto misurano i lati? Hanno somma 13 e prodotto 40. Due numeri con somma \(s\) e prodotto \(p\) sono le radici di \((t - m)(t - n) = t^2 - (m + n)t + mn\), quindi si trovano risolvendo un'equazione.</p>

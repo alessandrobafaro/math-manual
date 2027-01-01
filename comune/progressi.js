@@ -108,8 +108,8 @@
       });
     });
     /* Riprendi: la prima unità non segnata del capitolo toccato per ultimo, o del primo non finito. */
-    var scritti = tutte().filter(function (v) { return v.sez; });
-    var v = ultimo && frazione(ultimo) < 1 ? ultimo : scritti.filter(function (x) { return frazione(x) < 1; })[0];
+    var scritti = tutte().filter(function (v) { return v.sez && (!en || v.ha_en); });
+    var v = ultimo && frazione(ultimo) < 1 && scritti.indexOf(ultimo) >= 0 ? ultimo : scritti.filter(function (x) { return frazione(x) < 1; })[0];
     var a = document.getElementById('riprendi');
     if (!v) { a.hidden = true; return; }
     var s = v.sez.filter(function (x) { return !fatta(v.id + '-' + x[0]); })[0];
@@ -186,7 +186,7 @@
   /* In fondo al capitolo, il collegamento al successivo */
   if (caselle.length && P) {
     var v = tutte(), k = v.findIndex(function (x) { return x.id === html.dataset.cap; }), dopo = v[k + 1], piede = document.querySelector('footer');
-    if (dopo && dopo.sez && piede) {
+    if (dopo && dopo.sez && (!en || dopo.ha_en) && piede) {
       var p = document.createElement('p'), a = document.createElement('a');
       p.className = 'seguente';
       a.href = radice + dopo[en ? 'file_en' : 'file_it'];
