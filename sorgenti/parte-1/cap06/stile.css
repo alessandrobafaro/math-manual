@@ -1,0 +1,4 @@
+
+/* Capitolo 6: estremi degli insiemi di soluzioni, segnati in giallo sulla linea dei numeri */
+.pieno2 { fill: var(--f2-line); stroke: var(--f2-line); stroke-width: 2; }
+.vuoto2 { fill: var(--bg); stroke: var(--f2-line); stroke-width: 2; }

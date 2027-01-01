@@ -1,0 +1,30 @@
+{
+  "uscita": "capitoli/parte-1",
+  "pagine": [
+    {
+      "file": "cap06-secondo-grado.html",
+      "titolo": "Capitolo 6 Secondo grado",
+      "cerca": "Capitolo 6 di un manuale di matematica in italiano: equazioni di secondo grado, da dove viene la formula risolutiva, discriminante, parabola e segno, disequazioni, grado superiore, equazioni irrazionali, valore assoluto. Pagina di studio che spiega il perché delle regole con figure, errori tipici, esercizi con soluzione da aprire, scheda di sintesi e verifica finale.",
+      "pezzi": [
+        "01-equazione.html",
+        "02-radici-segno.html",
+        "03-superiore-irrazionali.html",
+        "04-assoluto-sistemi.html",
+        "05-esercizi.html"
+      ]
+    },
+    {
+      "file": "cap06-soluzioni-verifica.html",
+      "titolo": "Capitolo 6 Soluzioni della verifica",
+      "cerca": "Soluzioni della verifica finale del Capitolo 6, secondo grado e oltre, di un manuale di matematica in italiano. Dodici esercizi risolti, con il punteggio e il paragrafo da rivedere.",
+      "pezzi": [
+        "90-soluzioni.html"
+      ]
+    }
+  ],
+  "difficolta": {
+    "1": "1.1 1.2 1.4 2.1 4.1 4.4 6.1",
+    "2": "1.5 1.6 2.2 2.4 3.1 3.2 3.3 4.2 5.2 5.3 6.2 7.1 7.2",
+    "3": "1.3 2.3 2.5 3.4 4.3 5.1 5.4 6.3"
+  }
+}

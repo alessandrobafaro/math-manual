@@ -1,0 +1,387 @@
+<section id="errori">
+<h2><span class="n">8</span>Errori tipici</h2>
+<div class="errors">
+  <div class="err">
+    <h3>Dimenticare che \(-b\) cambia il segno di \(b\)</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x^2 - 5x + 6 = 0\), quindi \(x = \dfrac{-5 \pm 1}{2}\): \(-2\) e \(-3\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(b = -5\), quindi \(-b = 5\) e \(x = \dfrac{5 \pm 1}{2}\): 3 e 2.</p>
+    <p class="why">Come accorgersene: la somma delle soluzioni deve essere \(-\frac{b}{a} = 5\), non \(-5\).</p>
+  </div>
+  <div class="err">
+    <h3>Dividere per \(2a\) solo la radice</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x^2 + 6x - 16 = 0\), quindi \(x = -6 \pm \dfrac{10}{2}\): \(-1\) e \(-11\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x = \dfrac{-6 \pm 10}{2} = -3 \pm 5\): 2 e \(-8\).</p>
+    <p class="why">Come accorgersene: centro più o meno passo. Anche il centro è diviso per \(2a\).</p>
+  </div>
+  <div class="err">
+    <h3>Perdere un segno in \(-4ac\)</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>In \(x^2 + 6x - 16 = 0\): \(\Delta = 36 - 64 = -28\), nessuna soluzione.</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\Delta = 36 - 4 \cdot 1 \cdot (-16) = 36 + 64 = 100\).</p>
+    <p class="why">Come accorgersene: con \(a\) e \(c\) di segno opposto il discriminante è sempre positivo.</p>
+  </div>
+  <div class="err">
+    <h3>Dividere per un'espressione che può essere zero</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x^2 = 7x\), quindi \(x = 7\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x(x - 7) = 0\), quindi \(x = 0\) oppure \(x = 7\).</p>
+    <p class="why">Come accorgersene: se il termine noto manca, lo zero è sempre una soluzione.</p>
+  </div>
+  <div class="err">
+    <h3>Dimenticare la \(a\) nella scomposizione</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(3x^2 - 5x - 2 = (x - 2)\left(x + \dfrac{1}{3}\right)\)</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(3(x - 2)\left(x + \dfrac{1}{3}\right) = (x - 2)(3x + 1)\)</p>
+    <p class="why">Come accorgersene: il primo termine del prodotto deve essere \(3x^2\).</p>
+  </div>
+  <div class="err">
+    <h3>Estrarre la radice in una disequazione</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(x^2 &gt; 9\), quindi \(x &gt; \pm 3\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x &lt; -3\) oppure \(x &gt; 3\).</p>
+    <p class="why">Come accorgersene: \(x &gt; \pm 3\) non significa niente. E \(-4\) è una soluzione, perché \(16 &gt; 9\).</p>
+  </div>
+  <div class="err">
+    <h3>Eliminare il denominatore in una disequazione</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\dfrac{1}{x} &lt; 2\), quindi \(1 &lt; 2x\), quindi \(x &gt; \dfrac{1}{2}\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(\dfrac{1 - 2x}{x} &lt; 0\), quindi \(x &lt; 0\) oppure \(x &gt; \dfrac{1}{2}\).</p>
+    <p class="why">Come accorgersene: con \(x = -1\) il primo membro è \(-1\), minore di 2. Moltiplicare per \(x\) ha perso tutti i negativi.</p>
+  </div>
+  <div class="err">
+    <h3>Non controllare dopo aver elevato al quadrato</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(\sqrt{x + 6} = x\), quindi \(x^2 - x - 6 = 0\), quindi 3 e \(-2\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>Solo 3, perché serve \(x \geq 0\).</p>
+    <p class="why">Come accorgersene: con \(-2\) la radice vale 2 e il secondo membro \(-2\).</p>
+  </div>
+  <div class="err">
+    <h3>Unire due intervalli lontani in una catena</h3>
+    <p class="verdict no">Sbagliato</p>
+    <p>\(|x| &gt; 3\), quindi \(-3 &gt; x &gt; 3\).</p>
+    <p class="verdict yes">Corretto</p>
+    <p>\(x &lt; -3\) oppure \(x &gt; 3\).</p>
+    <p class="why">Come accorgersene: la catena chiede tutte e due le condizioni insieme, e direbbe anche \(-3 &gt; 3\). Qui ne basta una.</p>
+  </div>
+</div>
+</section>
+
+<section id="esercizi">
+<h2><span class="n">9</span>Esercizi</h2>
+<p>Tre livelli. Non sono tanti: ognuno controlla un'idea diversa. Ogni esercizio va tentato su carta prima di aprire la soluzione. Un controllo che vale quasi sempre: rimettere i numeri trovati nell'equazione di partenza, oppure confrontare somma e prodotto.</p>
+<h3>Livello 1: meccanici</h3>
+<div class="ex">
+  <p class="q" data-n="1">Risolvi senza la formula:<br>a) \(4x^2 = 9\)<br>b) \(3x^2 = 7x\)<br>c) \(2x^2 + 8 = 0\)<br>d) \((x + 2)^2 = 5\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(x^2 = \frac{9}{4}\), quindi \(x = \pm\frac{3}{2}\).</p>
+    <p>b) \(x(3x - 7) = 0\), quindi \(x = 0\) o \(x = \frac{7}{3}\).</p>
+    <p>c) \(x^2 = -4\): nessuna soluzione.</p>
+    <p>d) \(x + 2 = \pm\sqrt{5}\), quindi \(x = -2 \pm \sqrt{5}\). Il quadrato c'è già: svilupparlo complica.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="2">Risolvi \(x^2 - 10x + 13 = 0\) completando il quadrato, senza la formula. Quale numero va aggiunto ai due membri, e perché proprio quello?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(x^2 - 10x = -13\). Si aggiunge 25, il quadrato della metà di \(-10\): così a sinistra c'è \(x^2 - 10x + 25 = (x - 5)^2\).</p>
+    <p>\((x - 5)^2 = 12\), quindi \(x = 5 \pm \sqrt{12} = 5 \pm 2\sqrt{3}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="3">Prima di risolvere, di' quante sono le soluzioni.<br>a) \(6x^2 + x - 2 = 0\)<br>b) \(9x^2 - 6x + 1 = 0\)<br>c) \(2x^2 - 3x + 4 = 0\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Due, perché \(a\) e \(c\) hanno segni opposti. \(\Delta = 1 + 48 = 49\), \(x = \frac{-1 \pm 7}{12}\): \(\frac{1}{2}\) e \(-\frac{2}{3}\).</p>
+    <p>b) \(\Delta = 36 - 36 = 0\): una sola, \(\frac{6}{18} = \frac{1}{3}\). Il trinomio è \((3x - 1)^2\).</p>
+    <p>c) \(\Delta = 9 - 32 = -23\): nessuna.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="4">Risolvi \(\dfrac{x^2}{2} - \dfrac{2x}{3} = \dfrac{1}{6}\), con i numeri più piccoli possibile.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Si moltiplica per 6 e si porta tutto a sinistra: \(3x^2 - 4x - 1 = 0\).</p>
+    <p>\(b = -4\) è pari: \(k = -2\) e \(k^2 - ac = 4 + 3 = 7\).</p>
+    <p>\(x = \frac{2 \pm \sqrt{7}}{3}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="5">Risolvi \(\dfrac{x}{x - 3} - \dfrac{3}{x} = \dfrac{9}{x(x - 3)}\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Condizioni: \(x \neq 0\) e \(x \neq 3\).</p>
+    <p>Moltiplicando per \(x(x - 3)\): \(x^2 - 3(x - 3) = 9\), cioè \(x^2 - 3x = 0\).</p>
+    <p>I numeri trovati sono 0 e 3, e le condizioni li escludono tutti e due. L'equazione non ha soluzioni.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="6">Decidi con un calcolo, senza tentativi, se il trinomio si scompone con coefficienti razionali. Poi scomponilo, con i numeri reali se serve.<br>a) \(10x^2 - 19x + 6\)<br>b) \(x^2 - 2x - 1\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(\Delta = 361 - 240 = 121 = 11^2\): si scompone. Le radici sono \(\frac{19 \pm 11}{20}\), cioè \(\frac{3}{2}\) e \(\frac{2}{5}\).</p>
+    <p>\(10\left(x - \frac{3}{2}\right)\left(x - \frac{2}{5}\right) = (2x - 3)(5x - 2)\).</p>
+    <p>b) \(\Delta = 8\) non è un quadrato: con i razionali no. Con i reali le radici sono \(1 \pm \sqrt{2}\), e il trinomio è \((x - 1 - \sqrt{2})(x - 1 + \sqrt{2})\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="7">Risolvi:<br>a) \(x^2 + x \leq 12\)<br>b) \(-x^2 + 6x - 9 &lt; 0\)<br>c) \(x^2 &gt; 2x - 3\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) \(x^2 + x - 12 \leq 0\), radici \(-4\) e 3. Il trinomio è negativo tra le radici: \(-4 \leq x \leq 3\).</p>
+    <p>b) È \(-(x - 3)^2 &lt; 0\): vera per ogni \(x\) tranne 3, dove il trinomio vale zero.</p>
+    <p>c) \(x^2 - 2x + 3 &gt; 0\), con \(\Delta = -8\) e \(a &gt; 0\): vera per ogni \(x\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="8">Risolvi \(\dfrac{6}{x} \geq x - 1\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Non si moltiplica per \(x\), di cui non si conosce il segno. Si porta tutto a sinistra:</p>
+    \[ \begin{aligned} \frac{6 - x(x - 1)}{x} &\geq 0 \\[4pt] \frac{-x^2 + x + 6}{x} &\geq 0 \end{aligned} \]
+    <p>Il numeratore ha radici \(-2\) e 3 ed è positivo tra le radici. Il denominatore è positivo per \(x &gt; 0\).</p>
+    <p>I segni del quoziente, da sinistra: più, meno, più, meno, con cambi in \(-2\), 0 e 3. Le soluzioni sono \(x \leq -2\) oppure \(0 &lt; x \leq 3\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="9">Risolvi con una sostituzione:<br>a) \(4x^4 - 13x^2 + 9 = 0\)<br>b) \(x - \sqrt{x} - 6 = 0\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Con \(t = x^2\): \(4t^2 - 13t + 9 = 0\). I coefficienti sommati danno zero, quindi \(t = 1\) e \(t = \frac{9}{4}\). Le soluzioni sono \(\pm 1\) e \(\pm\frac{3}{2}\).</p>
+    <p>b) Con \(t = \sqrt{x}\) si ha \(x = t^2\): \(t^2 - t - 6 = 0\), quindi \(t = 3\) o \(t = -2\). Una radice non è negativa, quindi resta \(\sqrt{x} = 3\), cioè \(x = 9\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="10">Risolvi \(\sqrt{3x + 4} = x - 2\). Di quale altra equazione è soluzione il numero scartato?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Serve \(x \geq 2\). Elevando al quadrato: \(3x + 4 = x^2 - 4x + 4\), cioè \(x^2 - 7x = 0\), cioè 0 e 7.</p>
+    <p>Resta 7: \(\sqrt{25} = 5 = 7 - 2\).</p>
+    <p>0 risolve la gemella \(\sqrt{3x + 4} = 2 - x\): infatti \(\sqrt{4} = 2\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="11">Leggi ogni scrittura come una distanza e risolvi:<br>a) \(|x - 4| = 9\)<br>b) \(|x + 1| \geq 3\)<br>c) \(|2x - 3| &lt; 5\)<br>Poi scrivi con un valore assoluto: «il peso \(x\) di una confezione da 250 grammi può sbagliare al massimo di 4 grammi».</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Distanza 9 da 4: \(-5\) e 13.</p>
+    <p>b) Distanza almeno 3 da \(-1\): \(x \leq -4\) oppure \(x \geq 2\).</p>
+    <p>c) È \(|x - 1{,}5| &lt; 2{,}5\): \(-1 &lt; x &lt; 4\).</p>
+    <p>\(|x - 250| \leq 4\).</p>
+  </div></details>
+</div>
+<h3>Livello 2: di ragionamento</h3>
+<div class="ex">
+  <p class="q" data-n="12">Trova gli errori e correggi.<br>a) \((x - 3)(x + 2) = 2(x - 3)\), quindi \(x + 2 = 2\), quindi \(x = 0\).<br>b) \(\dfrac{x + 1}{x - 2} &gt; 1\), quindi \(x + 1 &gt; x - 2\), quindi ogni \(x\) va bene.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Dividendo per \(x - 3\) si è persa la soluzione 3. Portando tutto a sinistra: \((x - 3)(x + 2 - 2) = 0\), quindi 3 e 0.</p>
+    <p>b) Si è moltiplicato per \(x - 2\) senza conoscerne il segno. Invece \(\frac{x + 1}{x - 2} - 1 = \frac{3}{x - 2}\), che è positivo solo per \(x &gt; 2\). Infatti con \(x = 0\) il primo membro è \(-\frac{1}{2}\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="13">Senza calcolare le soluzioni di \(x^2 - 5x + 2 = 0\), di' quante sono e che segno hanno. Poi trova la somma dei loro quadrati e la somma dei loro reciproci. Infine scrivi un'equazione a coefficienti interi che abbia come soluzioni i due reciproci.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(\Delta = 25 - 8 = 17\): sono due. Il prodotto 2 è positivo, la somma 5 anche: sono tutte e due positive.</p>
+    <p>Somma dei quadrati: \(5^2 - 2 \cdot 2 = 21\).</p>
+    <p>Somma dei reciproci: \(\frac{1}{x_1} + \frac{1}{x_2} = \frac{x_1 + x_2}{x_1x_2} = \frac{5}{2}\).</p>
+    <p>Il prodotto dei reciproci è \(\frac{1}{2}\), quindi l'equazione è \(t^2 - \frac{5}{2}t + \frac{1}{2} = 0\), cioè \(2t^2 - 5t + 1 = 0\). I coefficienti sono gli stessi in ordine inverso.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="14">Per quali valori di \(k\) il trinomio \(x^2 - 2kx + k + 6\) è positivo per ogni \(x\)?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Il primo coefficiente è positivo, quindi serve \(\Delta &lt; 0\). Con \(b\) pari: \(\frac{\Delta}{4} = k^2 - (k + 6) = k^2 - k - 6\).</p>
+    <p>È un trinomio in \(k\), con radici \(-2\) e 3, negativo in mezzo: \(-2 &lt; k &lt; 3\).</p>
+    <p>Si usa la regola del segno due volte, prima per \(x\) e poi per \(k\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="15">Con 40 metri di rete si recinta un orto rettangolare appoggiato a un muro lungo, quindi la rete serve solo per tre lati. Quali misure danno l'area più grande?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Se \(x\) è la profondità, i lati con la rete sono \(x\), \(x\) e \(40 - 2x\). L'area è \(x(40 - 2x) = -2x^2 + 40x\).</p>
+    <p>È una parabola che si apre verso il basso: il massimo è nel vertice, \(x = \frac{40}{4} = 10\). L'orto è 10 per 20, con area 200 metri quadrati.</p>
+    <p>Non viene un quadrato, perché il lato lungo si paga una volta sola. Viene uguale la rete usata: 20 metri per i due lati corti, 20 per il lungo.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="16">Per quali numeri il cubo è maggiore o uguale al quadrato?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>\(x^3 \geq x^2\) diventa \(x^2(x - 1) \geq 0\).</p>
+    <p>Partendo da destra il segno è più, cambia in 1, non cambia in 0 perché la molteplicità è 2. Quindi il prodotto è positivo per \(x &gt; 1\) e nullo in 1 e in 0.</p>
+    <p>Le soluzioni sono \(x \geq 1\) oppure \(x = 0\). Lo zero è una soluzione isolata.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="17">Spiega, senza elevare al quadrato, perché queste equazioni non hanno soluzioni.<br>a) \(\sqrt{x + 7} = -2\)<br>b) \(\sqrt{x - 5} + \sqrt{3 - x} = 1\)<br>c) \(\sqrt{x^2 + 9} = x\)</p>
+  <details><summary>Soluzione</summary><div>
+    <p>a) Una radice quadrata non è mai negativa.</p>
+    <p>b) La prima radice esiste per \(x \geq 5\), la seconda per \(x \leq 3\): non esistono mai insieme.</p>
+    <p>c) \(x\) non può essere negativo. Se non lo è, \(x = \sqrt{x^2}\), e \(\sqrt{x^2 + 9}\) è più grande, perché lo è il radicando.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="18">Risolvi \(\sqrt{2x + 15} &lt; x\). Poi ricava, senza altri conti, le soluzioni di \(\sqrt{2x + 15} &gt; x\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Servono \(2x + 15 \geq 0\), cioè \(x \geq -7{,}5\), poi \(x &gt; 0\), poi \(2x + 15 &lt; x^2\).</p>
+    <p>L'ultima è \(x^2 - 2x - 15 &gt; 0\), con radici \(-3\) e 5: \(x &lt; -3\) oppure \(x &gt; 5\). Insieme alle altre resta \(x &gt; 5\).</p>
+    <p>Dove la radice esiste, cioè per \(x \geq -7{,}5\), vale una sola tra «minore», «uguale» e «maggiore». «Minore» vale per \(x &gt; 5\), «uguale» per \(x = 5\). Quindi «maggiore» vale per \(-7{,}5 \leq x &lt; 5\).</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="19">Un triangolo rettangolo ha perimetro 30 e ipotenusa 13. Trova i cateti.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>I cateti \(x\) e \(y\) hanno somma 17, e per il teorema di Pitagora \(x^2 + y^2 = 169\). Il sistema è simmetrico.</p>
+    <p>\(2xy = 17^2 - 169 = 120\), quindi \(xy = 60\).</p>
+    <p>\(t^2 - 17t + 60 = 0\), con \(\Delta = 289 - 240 = 49\): 12 e 5.</p>
+  </div></details>
+</div>
+<h3>Livello 3: di sfida</h3>
+<div class="ex">
+  <p class="q" data-n="20">Dimostra che se \(a\), \(b\) e \(c\) sono tutti e tre dispari, l'equazione \(ax^2 + bx + c = 0\) non ha soluzioni razionali. Suggerimento: usa la condizione C del paragrafo 2.3.</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Per assurdo, supponiamo che ci sia una soluzione razionale \(r\). Allora il trinomio è divisibile per \(x - r\), e il quoziente è di primo grado a coefficienti razionali. Vale la condizione A del teorema, quindi anche la C: esistono due interi \(m\) e \(n\) con \(m + n = b\) e \(mn = ac\).</p>
+    <p>\(ac\) è un prodotto di dispari, quindi è dispari. Allora \(m\) e \(n\) sono tutti e due dispari, perché con un fattore pari il prodotto sarebbe pari.</p>
+    <p>Ma la somma di due dispari è pari, e \(b\) è dispari. Contraddizione.</p>
+    <p>Per esempio \(7x^2 + 13x + 5\) non si scompone con i razionali, e non c'è bisogno di calcolare il discriminante.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="21">Risolvi \(2x^4 - 7x^3 + 9x^2 - 7x + 2 = 0\). Suggerimento: i coefficienti si leggono uguali nei due sensi. Dividi per \(x^2\) e poni \(t = x + \frac{1}{x}\).</p>
+  <details><summary>Soluzione</summary><div>
+    <p>Dividere si può, perché 0 non è una soluzione: con \(x = 0\) il primo membro vale 2. Raggruppando i termini con lo stesso coefficiente:</p>
+    \[ 2\left(x^2 + \frac{1}{x^2}\right) - 7\left(x + \frac{1}{x}\right) + 9 = 0 \]
+    <p>Il quadrato di \(t\) è \(x^2 + 2 + \frac{1}{x^2}\), quindi la prima parentesi è \(t^2 - 2\). L'equazione diventa \(2t^2 - 7t + 5 = 0\), con soluzioni 1 e \(\frac{5}{2}\).</p>
+    <p>\(x + \frac{1}{x} = \frac{5}{2}\) dà \(2x^2 - 5x + 2 = 0\), cioè 2 e \(\frac{1}{2}\). \(x + \frac{1}{x} = 1\) dà \(x^2 - x + 1 = 0\), che non ha soluzioni.</p>
+    <p>Le soluzioni sono 2 e \(\frac{1}{2}\): se un numero risolve un'equazione così, la risolve anche il suo reciproco.</p>
+  </div></details>
+</div>
+<div class="ex">
+  <p class="q" data-n="22">Lungo una strada diritta ci sono tre case, ai chilometri 1, 4 e 9. Dove conviene scavare un pozzo perché la somma delle distanze dalle tre case sia la più piccola possibile? E se si aggiunge una quarta casa al chilometro 11?</p>
+  <details><summary>Soluzione</summary><div>
+    <p>La somma è \(|x - 1| + |x - 4| + |x - 9|\). Si considerano insieme le due case estreme: \(|x - 1| + |x - 9|\) vale 8 per ogni punto tra le due, e di più fuori (paragrafo 6.2). La distanza dalla casa di mezzo è almeno zero, e vale zero solo in 4.</p>
+    <p>In \(x = 4\) le due parti sono minime insieme. Il pozzo va al chilometro 4, e la somma è 8. Non è il punto a metà strada: conta solo quale casa sta in mezzo.</p>
+    <p>Con quattro case si accoppiano la prima con l'ultima e le due interne. \(|x - 1| + |x - 11|\) è minima, 10, tra 1 e 11; \(|x - 4| + |x - 9|\) è minima, 5, tra 4 e 9. Va bene qualunque punto tra 4 e 9, con somma 15.</p>
+  </div></details>
+</div>
+</section>
+
+<section id="scheda">
+<h2><span class="n">10</span>Scheda di sintesi</h2>
+<p>Se la riga sotto una regola non ti dice più niente, torna al paragrafo indicato.</p>
+<div class="sheet">
+  <div>
+    <div class="formula">\(x^2 = k \Leftrightarrow x = \pm\sqrt{k}\), con \(k \geq 0\)</div>
+    <p class="from">Due numeri opposti hanno lo stesso quadrato. (1.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(ax^2 + bx = 0\): si raccoglie \(x\)</div>
+    <p class="from">Dividendo per \(x\) si perde lo zero. (1.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + bx = k\): si aggiunge \(\left(\frac{b}{2}\right)^2\)</div>
+    <p class="from">L'angolo che manca al quadrato, dopo aver tagliato in due il rettangolo. (1.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}\)</div>
+    <p class="from">Il completamento del quadrato fatto con le lettere: centro più o meno passo. (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(4a(ax^2 + bx + c) = (2ax + b)^2 - \Delta\)</div>
+    <p class="from">La stessa cosa senza frazioni, vera per ogni \(x\). (1.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(\Delta = b^2 - 4ac\): due, una, nessuna</div>
+    <p class="from">Dice se il quadrato è uguale a un numero positivo, zero o negativo. (1.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(b = 2k\): \(x = \dfrac{-k \pm \sqrt{k^2 - ac}}{a}\)</div>
+    <p class="from">La formula semplificata per 2. (1.5)</p>
+  </div>
+  <div>
+    <div class="formula">\(x_1 + x_2 = -\dfrac{b}{a}\), \(x_1x_2 = \dfrac{c}{a}\)</div>
+    <p class="from">Nella somma il passo si cancella, nel prodotto si cancella \(b^2\). (2.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(ax^2 + bx + c = a(x - x_1)(x - x_2)\)</div>
+    <p class="from">Da somma e prodotto. La \(a\) resta davanti. (2.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\Delta\) quadrato \(\Leftrightarrow\) si scompone con i razionali</div>
+    <p class="from">Coefficienti interi. I due numeri di somma \(b\) e prodotto \(ac\) hanno lo stesso \(\Delta\). (2.3)</p>
+  </div>
+  <div>
+    <div class="formula">Somma \(s\), prodotto \(p\): \(t^2 - st + p = 0\)</div>
+    <p class="from">Il prodotto massimo è \(\frac{s^2}{4}\), con i numeri uguali. (2.4)</p>
+  </div>
+  <div>
+    <div class="formula">Parametro davanti a \(x^2\)</div>
+    <p class="from">Il valore che lo annulla dà un'equazione di primo grado: a parte. (2.5)</p>
+  </div>
+  <div>
+    <div class="formula">Vertice in \(x = -\dfrac{b}{2a}\)</div>
+    <p class="from">La parabola \(y = ax^2\), spostata. È il centro della formula. (3.1)</p>
+  </div>
+  <div>
+    <div class="formula">Il trinomio ha il segno di \(a\)</div>
+    <p class="from">Tranne tra le due radici, se ci sono. (3.2)</p>
+  </div>
+  <div>
+    <div class="formula">Disequazione fratta: segni di sopra e di sotto</div>
+    <p class="from">Il denominatore non si elimina. Le sue radici sono escluse. (3.4)</p>
+  </div>
+  <div>
+    <div class="formula">Biquadratica: \(t = x^2\)</div>
+    <p class="from">Ogni \(t\) positivo dà due soluzioni, ogni \(t\) negativo nessuna. (4.2)</p>
+  </div>
+  <div>
+    <div class="formula">Molteplicità dispari: il segno cambia</div>
+    <p class="from">Pari: non cambia, perché il fattore è un quadrato. (4.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(A^2 = B^2 \Leftrightarrow A = B\) o \(A = -B\)</div>
+    <p class="from">Le soluzioni false vengono dall'equazione gemella. (5.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt{A} = B \Leftrightarrow B \geq 0 \land A = B^2\)</div>
+    <p class="from">Una radice non è negativa. \(A \geq 0\) è compreso. (5.2)</p>
+  </div>
+  <div>
+    <div class="formula">\(\sqrt{A} &lt; B\): \(A \geq 0\), \(B &gt; 0\), \(A &lt; B^2\)</div>
+    <p class="from">Il quadrato conserva l'ordine solo tra non negativi. Con \(&gt;\) i casi sono due. (5.4)</p>
+  </div>
+  <div>
+    <div class="formula">\(|x - a| &lt; r \Leftrightarrow a - r &lt; x &lt; a + r\)</div>
+    <p class="from">I punti che distano da \(a\) meno di \(r\). (6.1)</p>
+  </div>
+  <div>
+    <div class="formula">\(|a + b| \leq |a| + |b|\)</div>
+    <p class="from">Due passi in direzioni opposte portano meno lontano. (6.3)</p>
+  </div>
+  <div>
+    <div class="formula">\(x^2 + y^2 = (x + y)^2 - 2xy\)</div>
+    <p class="from">Riporta i sistemi simmetrici a somma e prodotto. (7.1)</p>
+  </div>
+</div>
+</section>
+
+<section id="verifica">
+<h2><span class="n">11</span>Verifica finale</h2>
+<p>Dodici esercizi, a libro chiuso e senza calcolatrice, in 100 minuti. Ogni esercizio vale 1 punto; dove ci sono più richieste, il punto si divide in parti uguali. Dove è chiesto un motivo, la risposta senza motivo vale zero.</p>
+<p><strong>Si passa al Capitolo 7 con almeno 10 punti su 12.</strong> Con meno di 10 si rivedono i paragrafi indicati nelle soluzioni e si ripete la verifica con esercizi nuovi, che puoi chiedermi.</p>
+<ol class="exam">
+  <li><p>Risolvi \(5x^2 = 2x\) e \(3x^2 - 10 = 0\). Poi spiega perché nella prima equazione non si può dividere per \(x\).</p></li>
+  <li><p>Risolvi \(x^2 + 12x = 13\) con il disegno del quadrato da completare: indica la larghezza di una striscia e l'area dell'angolo che manca. Quale soluzione il disegno non mostra?</p></li>
+  <li><p>Ricava la formula risolutiva partendo da \(ax^2 + bx + c = 0\), con il motivo di ogni passaggio. Indica in quale punto serve \(a \neq 0\) e in quale \(b^2 - 4ac \geq 0\).</p></li>
+  <li><p>Risolvi \(3x^2 - 2x - 8 = 0\) e controlla il risultato con la somma e il prodotto delle soluzioni.</p></li>
+  <li><p>Decidi con un calcolo se si scompongono con coefficienti razionali, e scomponi quando è possibile:<br>a) \(8x^2 + 10x - 7\)<br>b) \(8x^2 + 10x - 5\)</p></li>
+  <li><p>Per quali valori di \(k\) l'equazione \(kx^2 - 4x + 2 = 0\) ha due soluzioni diverse?</p></li>
+  <li><p>Risolvi:<br>a) \(2x^2 \leq 5x\)<br>b) \(-x^2 + 2x + 15 &gt; 0\)<br>c) \(x^2 - 2x + 4 \leq 0\)</p></li>
+  <li><p>Risolvi \(\dfrac{(x - 1)^2(x - 4)}{x + 2} \geq 0\).</p></li>
+  <li><p>Risolvi:<br>a) \(x^3 - 6x^2 + 7x + 4 = 0\)<br>b) \(x^4 - 3x^2 - 4 = 0\)</p></li>
+  <li><p>Risolvi \(\sqrt{x + 10} = x - 2\). Spiega da dove viene il numero che si scarta.</p></li>
+  <li><p>Risolvi, e per la prima di' che cosa significa in termini di distanza:<br>a) \(|x - 5| &lt; 2\)<br>b) \(|2x + 1| \geq 7\)</p></li>
+  <li><p>Un gruppo di amici affitta un pulmino a 480 €, dividendo la spesa in parti uguali. Se fossero due in più, ognuno pagherebbe 8 € in meno. Quanti sono?</p></li>
+</ol>
+<p>Finita la verifica, correggila con le <a href="{{SOLUZIONI}}">soluzioni</a>, che stanno in una pagina separata.</p>
+</section>
+
+<footer>Manuale di Matematica, Capitolo 6. I risultati di teoria, esercizi e verifica sono controllati da un programma.</footer>
